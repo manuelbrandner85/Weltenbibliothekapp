@@ -5,6 +5,7 @@ import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
 import { erneuereModelle } from '../lib/ki-kette.js';
 import { runWissenIndex } from '../lib/wissen.js';
+import { endHiddenMutes } from './hidden-mutes.js';
 import { dispatchDailyNumerology } from './numerology.js';
 import { runResearchWatches } from './watch.js';
 import { enqueuePush, logAudit } from '../lib/admin-helpers.js';
@@ -265,6 +266,12 @@ export async function runScheduled(event, env, ctx) {
       }
     } catch (e) {
       console.error('cron ban-expiry failed:', e.message);
+    }
+
+    try {
+      await endHiddenMutes(pushAuth);
+    } catch (e) {
+      console.error('cron hidden-mutes failed:', e.message);
     }
 
     // 🔒 v124: profile_sessions 90-Tage-Retention. Loescht alles wo

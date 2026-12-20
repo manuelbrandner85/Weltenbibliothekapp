@@ -116,6 +116,13 @@ export function scopesFromProfileFlags(row, now = Date.now()) {
   return out;
 }
 
+/** Ends one stored area block of a profile. False when the database refused. */
+export function endAreaBlock(svcHeaders, profileId, scope) {
+  return fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(profileId)}&scope=eq.${scope}`, {
+    method: 'DELETE', headers: svcHeaders,
+  }).then((r) => r.ok, () => false);
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Reads muted_until/shadow_banned for a user (by UUID, legacy id or username). */

@@ -1,9 +1,10 @@
-import { callerLevel, canonicalUserId, checkOutranks, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
+import { callerLevel, canonicalUserId, checkOutranks, endAreaBlock, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
 import { berlinDay, fetchNamedProfiles, joinedWithinDays } from '../../lib/admin-stats.js';
 import { readProgress } from '../../lib/module-progress.js';
 import { recordProfileSession } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { blockRuns } from './block-change.js';
 import { warnPerson } from '../../lib/warnings.js';
 import { parseSuggestRequest, suggestNoticeTexts } from '../../lib/schalter-ki.js';
 
@@ -98,6 +99,8 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
           const body = await request.json().catch(() => ({}));
           const enable = body.enable !== false;
+          // This switch knows no end: a stored hidden mute with one is replaced.
+          if (!await endAreaBlock(svcHeaders, userId, 'shadow_mute')) return errorResponse('Das hat nicht geklappt. Bitte nochmal versuchen.', 502);
           const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
             method: 'PATCH',
             headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
@@ -130,6 +133,8 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           const mutedUntil = durationMinutes > 0
             ? new Date(Date.now() + durationMinutes * 60 * 1000).toISOString()
             : null;
+          // Lifting also ends a chat block that was changed or set as an area.
+          if (!mutedUntil && !await endAreaBlock(svcHeaders, userId, 'chat')) return errorResponse('Stummschaltung aufheben hat nicht geklappt.', 502);
           const patchRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
             method: 'PATCH',
             headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
@@ -338,6 +343,12 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
           };
           const patch = (target, body) => write(target, { method: 'PATCH', body: JSON.stringify(body) });
+          // A stored block of the area is a later decision and not undone here.
+          const changedSince = async (scope) => {
+            const r = await fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(payload.user_id)}&scope=eq.${scope}&select=is_permanent,expires_at`, { headers: svcHeaders });
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return (await r.json()).some((row) => blockRuns(row));
+          };
           if (undoAction === 'feature_flag_restore' && !payload.before) {
             await write(`feature_flags?key=eq.${encodeURIComponent(payload.key)}`, { method: 'DELETE' });
           } else if (undoAction === 'feature_flag_restore') {
@@ -354,6 +365,8 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             });
           } else if (!person && undoAction !== 'app_config_restore') {
             return errorResponse('Das lässt sich nicht rückgängig machen.', 422);
+          } else if (['shadow_unban', 'temp_unmute'].includes(undoAction) && await changedSince(undoAction === 'temp_unmute' ? 'chat' : 'shadow_mute')) {
+            return errorResponse('Diese Sperre wurde inzwischen geändert. Hebe sie bei der Person unter „Bereiche sperren“ auf.', 409);
           } else if (undoAction === 'shadow_unban' || undoAction === 'shadow_ban') {
             await patch(person, { shadow_banned: undoAction === 'shadow_ban' });
           } else if (undoAction === 'temp_unmute') {

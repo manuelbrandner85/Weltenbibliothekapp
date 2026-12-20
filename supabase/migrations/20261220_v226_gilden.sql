@@ -42,6 +42,14 @@ BEGIN
     PRIMARY KEY (guild_id, user_id)
   );
   CREATE INDEX IF NOT EXISTS guild_requests_user_idx ON public.guild_requests (user_id);
+  -- Whoever was removed by the lead comes back only with the lead's consent.
+  CREATE TABLE IF NOT EXISTS public.guild_removals (
+    guild_id   uuid NOT NULL REFERENCES public.guilds(id) ON DELETE CASCADE,
+    user_id    uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (guild_id, user_id)
+  );
+  CREATE INDEX IF NOT EXISTS guild_removals_user_idx ON public.guild_removals (user_id);
 
   -- Rows of a sign-in move to the profile bound to it.
   DELETE FROM public.guild_members m
@@ -91,7 +99,7 @@ DO $$
 DECLARE t text; r record;
 BEGIN
   FOREACH t IN ARRAY ARRAY['guilds', 'guild_members', 'guild_challenges',
-    'guild_challenge_progress', 'guild_requests', 'guild_quests'] LOOP
+    'guild_challenge_progress', 'guild_requests', 'guild_removals', 'guild_quests'] LOOP
     IF to_regclass('public.' || t) IS NULL THEN CONTINUE; END IF;
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t);
     FOR r IN SELECT policyname FROM pg_policies WHERE schemaname = 'public' AND tablename = t LOOP
@@ -138,9 +146,9 @@ REVOKE ALL ON FUNCTION public.guild_follow_members() FROM PUBLIC, anon, authenti
 DO $$
 BEGIN
   IF to_regclass('public.guild_members') IS NULL OR to_regclass('public.guilds') IS NULL THEN RETURN; END IF;
+  -- The trigger waits until founder and roles are right: an older row that
+  -- only claims to lead must not win over the leader of record.
   DROP TRIGGER IF EXISTS guild_follow_members ON public.guild_members;
-  CREATE TRIGGER guild_follow_members AFTER INSERT OR UPDATE OF role OR DELETE ON public.guild_members
-    FOR EACH ROW EXECUTE FUNCTION public.guild_follow_members();
 
   -- Older guilds: the founder was never a member row of his own.
   INSERT INTO public.guild_members (guild_id, user_id, role)
@@ -151,6 +159,8 @@ BEGIN
   UPDATE public.guild_members m SET role = CASE WHEN m.user_id = g.leader_id THEN 'leader' ELSE 'member' END
     FROM public.guilds g WHERE g.id = m.guild_id AND g.leader_id IS NOT NULL
       AND (m.role = 'leader') IS DISTINCT FROM (m.user_id = g.leader_id);
+  CREATE TRIGGER guild_follow_members AFTER INSERT OR UPDATE OF role OR DELETE ON public.guild_members
+    FOR EACH ROW EXECUTE FUNCTION public.guild_follow_members();
   -- Guilds whose leader has no account any more: the trigger picks the next.
   UPDATE public.guild_members m SET role = m.role FROM public.guilds g
     WHERE g.id = m.guild_id AND g.leader_id IS NULL;
@@ -348,8 +358,18 @@ END $$;
 -- people cannot take the last place at the same time.
 CREATE OR REPLACE FUNCTION public.guild_take_in(p_guild uuid, p_person uuid) RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
-DECLARE places integer;
+DECLARE places integer; ids text[]; names text[];
 BEGIN
+  -- Also when somebody else lets the person in: a block of the team holds for
+  -- the profile, the sign-in bound to it and the name.
+  SELECT array_agg(q.id::text) || array_remove(array_agg(q.auth_uid::text), NULL),
+      COALESCE(array_agg(q.username) FILTER (WHERE q.username <> ''), '{}')
+    INTO ids, names FROM public.profiles p
+    JOIN public.profiles q ON q.id = p.id OR q.id = p.auth_uid WHERE p.id = p_person;
+  IF ids IS NULL THEN RAISE EXCEPTION 'Dieses Konto gibt es nicht mehr.'; END IF;
+  IF public.area_blocked(ids, names, 'all') THEN
+    RAISE EXCEPTION 'Diese Person ist gerade gesperrt und kann nicht beitreten.';
+  END IF;
   SELECT COALESCE(max_members, 12) INTO places FROM public.guilds WHERE id = p_guild FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'Diese Gilde gibt es nicht mehr.'; END IF;
   IF (SELECT count(*) FROM public.guild_members m WHERE m.guild_id = p_guild) >= places THEN
@@ -358,9 +378,11 @@ BEGIN
   INSERT INTO public.guild_members (guild_id, user_id, role) VALUES (p_guild, p_person, 'member')
     ON CONFLICT (guild_id, user_id) DO NOTHING;
   DELETE FROM public.guild_requests WHERE guild_id = p_guild AND user_id = p_person;
+  DELETE FROM public.guild_removals WHERE guild_id = p_guild AND user_id = p_person;
 END $$;
 
--- Gives 'joined', or 'requested' for a guild that checks who comes in.
+-- Gives 'joined', or 'requested' for a guild that checks who comes in and for
+-- somebody the lead has removed before.
 CREATE OR REPLACE FUNCTION public.guild_join(p_guild uuid) RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 DECLARE me uuid := public.guild_me('all'); g record;
@@ -368,7 +390,8 @@ BEGIN
   SELECT * INTO g FROM public.guilds WHERE id = p_guild FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'Diese Gilde gibt es nicht mehr.'; END IF;
   IF public.guild_role(p_guild, me) IS NOT NULL THEN RETURN 'joined'; END IF;
-  IF COALESCE(g.is_public, true) THEN
+  IF COALESCE(g.is_public, true) AND NOT EXISTS (
+      SELECT 1 FROM public.guild_removals x WHERE x.guild_id = p_guild AND x.user_id = me) THEN
     PERFORM public.guild_take_in(p_guild, me);
     RETURN 'joined';
   END IF;
@@ -460,6 +483,7 @@ BEGIN
     RAISE EXCEPTION 'Das darf nur, wer die Gilde leitet.';
   END IF;
   DELETE FROM public.guild_members WHERE guild_id = p_guild AND user_id = p_person;
+  INSERT INTO public.guild_removals (guild_id, user_id) VALUES (p_guild, p_person) ON CONFLICT DO NOTHING;
   PERFORM public.guild_notice(p_person, 'Nicht mehr in der Gilde',
     'Die Leitung hat dich aus „' || nam || '“ entfernt.', p_guild);
 END $$;
