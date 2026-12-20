@@ -3,10 +3,11 @@
 
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../providers/livekit_call_provider.dart';
 import '../services/account_service.dart';
-import '../services/livekit_call_service.dart';
 import '../services/restriction_guard.dart';
 import '../services/unified_profile_service.dart';
 
@@ -215,16 +216,16 @@ class _RestrictionLockViewState extends State<RestrictionLockView> {
 
 /// Around the whole app: reads the state, ends a running livestream or call
 /// when its area is closed and covers everything while the account is closed.
-class AccountBlockHost extends StatefulWidget {
+class AccountBlockHost extends ConsumerStatefulWidget {
   const AccountBlockHost({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<AccountBlockHost> createState() => _AccountBlockHostState();
+  ConsumerState<AccountBlockHost> createState() => _AccountBlockHostState();
 }
 
-class _AccountBlockHostState extends State<AccountBlockHost>
+class _AccountBlockHostState extends ConsumerState<AccountBlockHost>
     with WidgetsBindingObserver {
   final _guard = RestrictionGuard.instance;
 
@@ -256,7 +257,7 @@ class _AccountBlockHostState extends State<AccountBlockHost>
 
   void _leaveClosedRoom() {
     if (_guard.scopes.isEmpty) return;
-    final live = LiveKitCallService.instance;
+    final live = ref.read(livekitCallServiceProvider);
     if (live.isConnected && _guard.isRestricted(liveArea(live.roomName))) {
       unawaited(live.leaveRoom());
     }
