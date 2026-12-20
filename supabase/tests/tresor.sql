@@ -31,7 +31,10 @@ GRANT EXECUTE ON FUNCTION public.my_profile_id() TO authenticated;
 INSERT INTO profiles (id, username, display_name, auth_uid, role) VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'Weltenbibliothek', 'Inhaber', '00000000-0000-0000-0000-0000000000f1', 'root_admin'),
   ('00000000-0000-0000-0000-0000000000b2', 'Ben', 'Ben', NULL, NULL),
-  ('00000000-0000-0000-0000-0000000000c3', 'Clara', 'Clara', NULL, 'admin');
+  ('00000000-0000-0000-0000-0000000000c3', 'Clara', 'Clara', NULL, 'admin'),
+  -- two people whose names differ only in case
+  ('00000000-0000-0000-0000-0000000000d4', 'Dora', 'Dora M.', NULL, NULL),
+  ('00000000-0000-0000-0000-0000000000e5', 'DORA', 'Dora K.', NULL, NULL);
 
 \ir ../migrations/20261220_v231_tresor.sql
 -- Every push runs the file again.
@@ -81,9 +84,20 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries) >= 60, 'root reads all';
   ASSERT tresor_grant('nobody') ->> 'error' LIKE 'Diesen Benutzernamen%', 'unknown name';
   ASSERT tresor_grant('Weltenbibliothek') ->> 'error' LIKE 'Der Hauptadmin%', 'root needs no unlock';
-  ASSERT (tresor_grant(' ben ') ->> 'ok')::boolean, 'unlock by name';
+  ASSERT (tresor_grant(' ben ') ->> 'ok')::boolean, 'one profile in any case';
   ASSERT (tresor_grant('Ben') ->> 'ok')::boolean, 'twice does no harm';
-  ASSERT (SELECT count(*) FROM tresor_access_list()) = 1, 'list of unlocked people';
+  ASSERT tresor_grant('dora') ->> 'error' LIKE 'Mehrere Profile%', 'never guesses between two';
+  ASSERT (SELECT count(*) FROM tresor_access WHERE user_id IN
+    ('00000000-0000-0000-0000-0000000000d4', '00000000-0000-0000-0000-0000000000e5')) = 0, 'nobody unlocked by the guess';
+  ASSERT (tresor_grant('Dora') ->> 'ok')::boolean, 'exact name wins';
+  ASSERT (SELECT count(*) FROM tresor_access WHERE user_id = '00000000-0000-0000-0000-0000000000d4') = 1, 'the right Dora';
+  ASSERT (SELECT count(*) FROM tresor_search('dor')) = 2, 'both in the list';
+  ASSERT (SELECT count(*) FROM tresor_search('dor') WHERE unlocked) = 1, 'list shows who is in';
+  ASSERT (SELECT count(*) FROM tresor_search('d')) = 0, 'two letters at least';
+  ASSERT (tresor_grant_user('00000000-0000-0000-0000-0000000000e5') ->> 'ok')::boolean, 'unlock from the list';
+  ASSERT tresor_grant_user('00000000-0000-0000-0000-000000000099') ->> 'error' IS NOT NULL, 'unknown profile';
+  ASSERT tresor_grant_user('00000000-0000-0000-0000-0000000000a1') ->> 'error' LIKE 'Der Hauptadmin%', 'root by id';
+  ASSERT (SELECT count(*) FROM tresor_access_list()) = 3, 'list of unlocked people';
 END $$;
 UPDATE tresor_entries SET summary = summary WHERE id = 'cryptome';
 
@@ -93,6 +107,8 @@ DO $$ BEGIN
   ASSERT (tresor_status() ->> 'allowed')::boolean, 'status says yes';
   ASSERT (SELECT count(*) FROM tresor_entries) >= 60, 'unlocked member reads';
   ASSERT (SELECT count(*) FROM tresor_access_list()) = 0, 'list only for root';
+  ASSERT (SELECT count(*) FROM tresor_search('dor')) = 0, 'search only for root';
+  ASSERT tresor_grant_user('00000000-0000-0000-0000-0000000000c3') ->> 'error' IS NOT NULL, 'no unlocking by id';
   ASSERT (SELECT count(*) FROM tresor_access) = 1, 'sees his own unlock';
 END $$;
 UPDATE tresor_entries SET title = 'x' WHERE id = 'cryptome';

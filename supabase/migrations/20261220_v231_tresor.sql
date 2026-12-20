@@ -123,27 +123,63 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT jsonb_build_object('allowed', public.tresor_allowed(), 'root', public.tresor_is_root())
 $$;
 
-CREATE OR REPLACE FUNCTION public.tresor_grant(p_username text) RETURNS jsonb
+-- Unlocks one profile, chosen by its id from the search list.
+CREATE OR REPLACE FUNCTION public.tresor_grant_user(p_user uuid) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
-DECLARE v_target uuid; v_role text;
+DECLARE v_role text; v_found boolean;
 BEGIN
   IF NOT public.tresor_is_root() THEN
     RETURN jsonb_build_object('error', 'Nur der Hauptadmin kann den Tresor freischalten.');
   END IF;
-  SELECT p.id, p.role INTO v_target, v_role FROM public.profiles p
-   WHERE lower(p.username) = lower(btrim(COALESCE(p_username, '')))
-   ORDER BY (p.role = 'root_admin') IS TRUE DESC LIMIT 1;
-  IF v_target IS NULL THEN
-    RETURN jsonb_build_object('error', 'Diesen Benutzernamen gibt es nicht.');
+  SELECT true, p.role INTO v_found, v_role FROM public.profiles p WHERE p.id = p_user;
+  IF v_found IS NOT TRUE THEN
+    RETURN jsonb_build_object('error', 'Dieses Profil gibt es nicht mehr.');
   END IF;
   IF v_role = 'root_admin' THEN
     RETURN jsonb_build_object('error', 'Der Hauptadmin sieht den Tresor ohnehin.');
   END IF;
   INSERT INTO public.tresor_access (user_id, granted_by)
-  VALUES (v_target, public.my_profile_id())
+  VALUES (p_user, public.my_profile_id())
   ON CONFLICT (user_id) DO NOTHING;
   RETURN jsonb_build_object('ok', true);
 END $$;
+
+-- Unlock by name: the exact name first; without it the name in any case,
+-- but only when exactly one profile has it.
+CREATE OR REPLACE FUNCTION public.tresor_grant(p_username text) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE v_name text := btrim(COALESCE(p_username, '')); v_ids uuid[];
+BEGIN
+  IF NOT public.tresor_is_root() THEN
+    RETURN jsonb_build_object('error', 'Nur der Hauptadmin kann den Tresor freischalten.');
+  END IF;
+  SELECT array_agg(p.id) INTO v_ids FROM public.profiles p WHERE p.username = v_name;
+  IF v_ids IS NULL THEN
+    SELECT array_agg(p.id) INTO v_ids FROM public.profiles p WHERE lower(p.username) = lower(v_name);
+  END IF;
+  IF v_ids IS NULL THEN
+    RETURN jsonb_build_object('error', 'Diesen Benutzernamen gibt es nicht.');
+  END IF;
+  IF cardinality(v_ids) > 1 THEN
+    RETURN jsonb_build_object('error', 'Mehrere Profile heißen so. Bitte die Person in der Liste antippen.');
+  END IF;
+  RETURN public.tresor_grant_user(v_ids[1]);
+END $$;
+
+-- Profiles whose name or display name contains the search, for the list.
+CREATE OR REPLACE FUNCTION public.tresor_search(p_query text)
+RETURNS TABLE (user_id uuid, username text, display_name text, role text, unlocked boolean)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT p.id, p.username, p.display_name, p.role,
+         EXISTS (SELECT 1 FROM public.tresor_access a WHERE a.user_id = p.id)
+  FROM public.profiles p
+  WHERE public.tresor_is_root()
+    AND length(btrim(COALESCE(p_query, ''))) >= 2
+    AND (strpos(lower(COALESCE(p.username, '')), lower(btrim(p_query))) > 0
+      OR strpos(lower(COALESCE(p.display_name, '')), lower(btrim(p_query))) > 0)
+  ORDER BY (lower(p.username) = lower(btrim(p_query))) IS TRUE DESC, p.username
+  LIMIT 20
+$$;
 
 CREATE OR REPLACE FUNCTION public.tresor_revoke(p_user uuid) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
@@ -166,10 +202,14 @@ $$;
 
 REVOKE ALL ON FUNCTION public.tresor_status() FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.tresor_grant(text) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.tresor_grant_user(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.tresor_search(text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.tresor_revoke(uuid) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.tresor_access_list() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.tresor_status() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.tresor_grant(text) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.tresor_grant_user(uuid) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.tresor_search(text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.tresor_revoke(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.tresor_access_list() TO authenticated;
 

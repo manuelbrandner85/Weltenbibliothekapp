@@ -26,6 +26,23 @@ class TresorFreigabe {
   final DateTime? seit;
 }
 
+/// One profile found by the search of the root admin.
+class TresorTreffer {
+  const TresorTreffer(
+      this.userId, this.name, this.anzeige, this.rolle, this.freigeschaltet);
+  final String userId;
+  final String name;
+  final String anzeige;
+  final String rolle;
+  final bool freigeschaltet;
+
+  bool get istRoot => rolle == 'root_admin';
+
+  /// Display name and user name, so two similar names stay apart.
+  String get titel =>
+      anzeige.trim().isEmpty || anzeige == name ? name : '$anzeige ($name)';
+}
+
 class TresorService {
   TresorService({SupabaseClient? db, http.Client? client})
       : _dbFix = db,
@@ -98,14 +115,32 @@ class TresorService {
     if (r is Map && r['error'] != null) throw TresorFehler('${r['error']}');
   }
 
-  /// Unlocks the person with this user name. Only the root admin may.
-  Future<void> freischalten(String name) async {
-    if (name.trim().length < 2) {
-      throw const TresorFehler('Bitte den Benutzernamen eingeben.');
+  /// Profiles whose name contains [suche], for choosing in the admin area.
+  Future<List<TresorTreffer>> suchen(String suche) async {
+    if (suche.trim().length < 2) return const [];
+    try {
+      final rows =
+          await _db.rpc('tresor_search', params: {'p_query': suche.trim()});
+      return [
+        for (final r in (rows as List).whereType<Map>())
+          TresorTreffer(
+            '${r['user_id']}',
+            '${r['username'] ?? ''}',
+            '${r['display_name'] ?? ''}',
+            '${r['role'] ?? ''}',
+            r['unlocked'] == true,
+          ),
+      ];
+    } catch (_) {
+      throw const TresorFehler(_keinNetz);
     }
+  }
+
+  /// Unlocks the profile chosen from the list. Only the root admin may.
+  Future<void> freischalten(String userId) async {
     try {
       await _antwort(
-          await _db.rpc('tresor_grant', params: {'p_username': name.trim()}));
+          await _db.rpc('tresor_grant_user', params: {'p_user': userId}));
     } on TresorFehler {
       rethrow;
     } catch (_) {

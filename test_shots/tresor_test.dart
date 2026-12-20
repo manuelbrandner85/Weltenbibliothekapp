@@ -31,6 +31,10 @@ void main() {
         body: SafeArea(
           child: TresorAdminSection(
             accent: const Color(0xFFEBBE3A),
+            demoTreffer: const [
+              TresorTreffer('3', 'Dora', 'Dora M.', '', false),
+              TresorTreffer('4', 'DORA', 'Dora K.', '', true),
+            ],
             demo: [
               TresorFreigabe('1', 'Ben (ben)', DateTime(2026, 12, 20)),
               TresorFreigabe('2', 'Clara (clara)', DateTime(2026, 12, 18)),

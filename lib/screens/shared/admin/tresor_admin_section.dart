@@ -12,12 +12,17 @@ const _card = Color(0xFF15110F);
 
 class TresorAdminSection extends StatefulWidget {
   const TresorAdminSection(
-      {super.key, required this.accent, this.service, this.demo});
+      {super.key,
+      required this.accent,
+      this.service,
+      this.demo,
+      this.demoTreffer});
   final Color accent;
   final TresorService? service;
 
   /// Fixed list for preview pictures; skips the database.
   final List<TresorFreigabe>? demo;
+  final List<TresorTreffer>? demoTreffer;
 
   @override
   State<TresorAdminSection> createState() => _TresorAdminSectionState();
@@ -27,17 +32,24 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
   TresorService get _service => widget.service ?? TresorService.instance;
   final _name = TextEditingController();
   List<TresorFreigabe>? _liste;
+  List<TresorTreffer> _treffer = const [];
   String? _fehler;
-  bool _arbeitet = false;
+  String? _suchFehler;
+  bool _sucht = false;
+  String? _arbeitetAn;
+  Timer? _warte;
+  int _anfrage = 0;
 
   @override
   void initState() {
     super.initState();
+    _treffer = widget.demoTreffer ?? const [];
     unawaited(_laden());
   }
 
   @override
   void dispose() {
+    _warte?.cancel();
     _name.dispose();
     super.dispose();
   }
@@ -64,18 +76,48 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
   void _melde(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
-  Future<void> _freischalten() async {
-    final name = _name.text.trim();
-    setState(() => _arbeitet = true);
+  void _tippt(String text) {
+    _warte?.cancel();
+    _warte = Timer(const Duration(milliseconds: 350), () => unawaited(_suche()));
+  }
+
+  Future<void> _suche() async {
+    final text = _name.text.trim();
+    final nr = ++_anfrage;
+    if (text.length < 2) {
+      setState(() {
+        _treffer = const [];
+        _suchFehler = null;
+        _sucht = false;
+      });
+      return;
+    }
+    setState(() => _sucht = true);
     try {
-      await _service.freischalten(name);
-      _name.clear();
-      if (mounted) _melde('$name kann den Tresor jetzt öffnen.');
+      final t = await _service.suchen(text);
+      if (!mounted || nr != _anfrage) return;
+      setState(() {
+        _treffer = t;
+        _suchFehler = null;
+      });
+    } on TresorFehler catch (e) {
+      if (mounted && nr == _anfrage) setState(() => _suchFehler = e.text);
+    } finally {
+      if (mounted && nr == _anfrage) setState(() => _sucht = false);
+    }
+  }
+
+  Future<void> _freischalten(TresorTreffer t) async {
+    setState(() => _arbeitetAn = t.userId);
+    try {
+      await _service.freischalten(t.userId);
+      if (mounted) _melde('${t.titel} kann den Tresor jetzt öffnen.');
       await _laden();
+      await _suche();
     } on TresorFehler catch (e) {
       if (mounted) _melde(e.text);
     } finally {
-      if (mounted) setState(() => _arbeitet = false);
+      if (mounted) setState(() => _arbeitetAn = null);
     }
   }
 
@@ -100,9 +142,42 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
       await _service.sperren(f.userId);
       if (mounted) _melde('${f.name} ist wieder gesperrt.');
       await _laden();
+      await _suche();
     } on TresorFehler catch (e) {
       if (mounted) _melde(e.text);
     }
+  }
+
+  Widget _trefferZeile(TresorTreffer t) {
+    final Widget rechts;
+    if (t.istRoot) {
+      rechts = const Text('Hauptadmin', style: TextStyle(color: Colors.white60));
+    } else if (t.freigeschaltet) {
+      rechts = const Text('Freigeschaltet',
+          style: TextStyle(color: Colors.white60));
+    } else {
+      rechts = FilledButton(
+        onPressed: _arbeitetAn == null ? () => unawaited(_freischalten(t)) : null,
+        style: FilledButton.styleFrom(
+            backgroundColor: widget.accent, minimumSize: const Size(48, 48)),
+        child: Semantics(
+            label: '${t.titel} freischalten',
+            excludeSemantics: true,
+            child: const Text('Freischalten')),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(children: [
+        const Icon(Icons.person_add_alt_1_rounded, color: Colors.white54),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(t.titel,
+              style: const TextStyle(color: Colors.white, fontSize: 16)),
+        ),
+        rechts,
+      ]),
+    );
   }
 
   String _datum(DateTime? d) {
@@ -119,7 +194,7 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
       padding: const EdgeInsets.all(16),
       children: [
         const Text(
-          'Den Tresor sehen nur du und die Menschen, die du hier freischaltest. '
+          'Den Tresor sehen nur du und die Menschen, die du hier aus der Liste freischaltest. '
           'Alle anderen sehen weder die Kachel noch die Akten.',
           style: TextStyle(color: Colors.white70, fontSize: 15, height: 1.45),
         ),
@@ -132,24 +207,28 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             TextField(
               controller: _name,
-              enabled: !_arbeitet,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => unawaited(_freischalten()),
+              onChanged: _tippt,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => unawaited(_suche()),
               style: const TextStyle(color: Colors.white, fontSize: 16),
               decoration: const InputDecoration(
-                labelText: 'Benutzername',
-                hintText: 'Genau wie im Profil',
+                labelText: 'Person suchen',
+                hintText: 'Benutzername oder Anzeigename',
               ),
             ),
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              onPressed: _arbeitet ? null : () => unawaited(_freischalten()),
-              style: FilledButton.styleFrom(
-                  backgroundColor: widget.accent,
-                  minimumSize: const Size(48, 48)),
-              icon: const Icon(Icons.person_add_alt_1_rounded),
-              label: const Text('Freischalten'),
-            ),
+            const SizedBox(height: 8),
+            if (_sucht)
+              const Padding(
+                padding: EdgeInsets.all(12),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (_suchFehler != null)
+              Text(_suchFehler!, style: const TextStyle(color: Colors.white70))
+            else if (_name.text.trim().length >= 2 && _treffer.isEmpty)
+              const Text('Niemand gefunden.',
+                  style: TextStyle(color: Colors.white70, fontSize: 15))
+            else
+              for (final t in _treffer) _trefferZeile(t),
           ]),
         ),
         const SizedBox(height: 20),
