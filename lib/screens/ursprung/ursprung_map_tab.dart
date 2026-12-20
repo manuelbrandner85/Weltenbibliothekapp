@@ -41,8 +41,8 @@ class UrsprungMapTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Future<void> go(Widget seite) => Navigator.push<void>(
-        context, MaterialPageRoute(builder: (_) => seite));
+    Future<void> go(Widget seite) =>
+        Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
     return WBScaffold(
       fullWidth: true,
       world: WBWorld.ursprung,
