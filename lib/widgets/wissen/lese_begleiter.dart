@@ -415,6 +415,8 @@ Future<void> zeigeKernaussagen(BuildContext context,
   // Asked once; the sheet rebuilds while it is dragged.
   final future = WissenService.instance
       .zusammenfassung(titel, text, tabelle: tabelle, id: id);
+  // Shown in the sheet, also when it fails before the sheet is built.
+  future.ignore();
   return _blatt<void>(
     context,
     FutureBuilder<WissenZusammenfassung>(
@@ -483,6 +485,8 @@ Future<void> zeigeErklaerung(
 }) {
   final future =
       WissenService.instance.erklaeren(begriff, kontext: kontext, welt: welt);
+  // Shown in the sheet, also when it fails before the sheet is built.
+  future.ignore();
   return _blatt<void>(
     context,
     FutureBuilder<WissenErklaerung>(

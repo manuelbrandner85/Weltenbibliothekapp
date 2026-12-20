@@ -258,8 +258,9 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
       builder: (context, value, child) {
         return Transform.scale(
           scale: value,
+          // The curve swings a little past 1.
           child: Opacity(
-            opacity: value,
+            opacity: value.clamp(0.0, 1.0),
             child: child,
           ),
         );
