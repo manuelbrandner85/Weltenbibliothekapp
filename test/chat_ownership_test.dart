@@ -23,4 +23,11 @@ void main() {
         isFalse);
     expect(own(<String, dynamic>{}, userId: '', username: ''), isFalse);
   });
+
+  test('automatic account names are never shown', () {
+    expect(chatSenderLabel('user_${'0a1b2c3d' * 4}'), 'Mitglied');
+    expect(chatSenderLabel('Mira'), 'Mira');
+    expect(chatSenderLabel('user_friendly'), 'user_friendly');
+    expect(chatSenderLabel(null), 'Unbekannt');
+  });
 }

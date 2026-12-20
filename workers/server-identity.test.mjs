@@ -158,6 +158,10 @@ test('team names stay with the team', async () => {
   assert.equal((await senderName(ENV, actorOf('Weltenbibliothek', 'root_admin'), '', {})).name, 'Weltenbibliothek');
   assert.equal((await senderName(ENV, actorOf('W3ltenbib1iothek', 'user'), '', {})).name, 'Mitglied');
   assert.equal((await senderName(ENV, actorOf('Anna', 'user'), 'Admin', {})).name, 'Anna');
+  const auto = 'user_' + '0a1b2c3d'.repeat(4);
+  for (const wanted of ['Weltenbibliothek', '', auto]) {
+    assert.equal((await senderName(ENV, actorOf(auto, 'user'), wanted, {})).name, 'Mitglied', 'automatic names stay hidden');
+  }
   assert.ok(reservedName('\u0410dmin'), 'Cyrillic look-alike');
   assert.ok(reservedName('M0derator'));
   assert.ok(!reservedName('Badminton'));

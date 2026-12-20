@@ -14,3 +14,13 @@ bool isOwnChatMessage(
   final name = (msg['username'] ?? '').toString().trim().toLowerCase();
   return mine.isNotEmpty && name == mine;
 }
+
+final _autoName = RegExp(r'^user_[0-9a-f_]{8,}$', caseSensitive: false);
+
+/// Name shown above a message. Accounts get an automatic name until the
+/// person picks one; such a name is never shown.
+String chatSenderLabel(Object? username) {
+  final name = username?.toString().trim() ?? '';
+  if (name.isEmpty) return 'Unbekannt';
+  return _autoName.hasMatch(name) ? 'Mitglied' : name;
+}
