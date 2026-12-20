@@ -3,6 +3,7 @@
 import 'package:intl/intl.dart';
 
 import '../../services/profile_sync_service.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_material.dart';
 
 class KontoWiederfindenDialog extends StatefulWidget {
