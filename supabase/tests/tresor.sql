@@ -36,9 +36,18 @@ INSERT INTO profiles (id, username, display_name, auth_uid, role) VALUES
   ('00000000-0000-0000-0000-0000000000d4', 'Dora', 'Dora M.', NULL, NULL),
   ('00000000-0000-0000-0000-0000000000e5', 'DORA', 'Dora K.', NULL, NULL);
 
+-- Stand-in for the notice function: records who gets told.
+CREATE TABLE test_notices (user_id uuid, title text, body text);
+CREATE FUNCTION public.fn_insert_notification_both(p_user_id uuid, p_type text, p_title text, p_body text, p_data jsonb)
+RETURNS void LANGUAGE sql SECURITY DEFINER AS $$
+  INSERT INTO test_notices VALUES (p_user_id, p_title, p_body)
+$$;
+
 \ir ../migrations/20261220_v231_tresor.sql
--- Every push runs the file again.
+\ir ../migrations/20261220_v232_tresor_interaktiv.sql
+-- Every push runs all files again, in order.
 \ir ../migrations/20261220_v231_tresor.sql
+\ir ../migrations/20261220_v232_tresor_interaktiv.sql
 
 CREATE FUNCTION refused(p_sql text) RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
@@ -55,6 +64,19 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries WHERE url !~ '^https://') = 0, 'only https';
   ASSERT (SELECT count(*) FROM tresor_entries WHERE search @@ plainto_tsquery('german', 'Abkommen')) >= 1, 'full text search';
   ASSERT (SELECT count(*) FROM tresor_links) >= 5, 'links with proof';
+  -- v232 runs after v231, so the versions survive the second run.
+  ASSERT jsonb_array_length((SELECT versions FROM tresor_entries WHERE id = 'jfk-2025')) = 6, 'versions survive';
+  ASSERT jsonb_array_length((SELECT transcript FROM tresor_entries WHERE id = 'kennedy-rede-1961')) >= 50, 'transcript';
+  ASSERT (SELECT media_url FROM tresor_entries WHERE id = 'kennedy-rede-1961') LIKE 'https://archive.org/%', 'media';
+  ASSERT (SELECT count(*) FROM tresor_cases) >= 6, 'cases';
+  ASSERT (SELECT count(DISTINCT world) FROM tresor_cases) >= 3, 'cases in several worlds';
+  ASSERT (SELECT count(*) FROM tresor_cases c WHERE EXISTS (
+    SELECT 1 FROM jsonb_array_elements(c.steps) s
+    WHERE NOT EXISTS (SELECT 1 FROM tresor_entries e WHERE e.id = s ->> 'akte')
+       OR (s ->> 'richtig')::int >= jsonb_array_length(s -> 'antworten')))) = 0, 'every step has its proof';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE full_text <> '') >= 10, 'full texts';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE place_lat IS NULL) <= 10, 'most entries have a place';
+  ASSERT (SELECT count(*) FROM test_notices) = 0, 'nobody follows yet';
 END $$;
 
 SET ROLE authenticated;
@@ -121,6 +143,108 @@ END $$;
 SET test.uid = '00000000-0000-0000-0000-0000000000b2';
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries) = 0, 'locked again';
+END $$;
+
+-- ── v232: pinboards, chat, follows, cases, search ─────────────────────────
+SET test.uid = '00000000-0000-0000-0000-0000000000f1';
+DO $$ BEGIN
+  ASSERT (tresor_grant_user('00000000-0000-0000-0000-0000000000b2') ->> 'ok')::boolean, 'Ben unlocked again';
+END $$;
+
+-- Ben works on his own board.
+SET test.uid = '00000000-0000-0000-0000-0000000000b2';
+INSERT INTO tresor_boards (title, owner) VALUES ('Akte Test', '00000000-0000-0000-0000-0000000000a1');
+INSERT INTO tresor_board_items (board_id, kind, ref, x, y)
+  SELECT id, 'akte', 'northwoods-original', 40, 40 FROM tresor_boards WHERE title = 'Akte Test';
+INSERT INTO tresor_board_items (board_id, kind, ref, x, y)
+  SELECT id, 'person', 'lemnitzer', 300, 60 FROM tresor_boards WHERE title = 'Akte Test';
+INSERT INTO tresor_board_threads (board_id, from_item, to_item, label)
+  SELECT b.id, (SELECT id FROM tresor_board_items WHERE ref = 'northwoods-original'),
+         (SELECT id FROM tresor_board_items WHERE ref = 'lemnitzer'), 'unterschrieb'
+  FROM tresor_boards b WHERE b.title = 'Akte Test';
+INSERT INTO tresor_follows (topic) VALUES ('alles'), ('rubrik:Machenschaften');
+INSERT INTO tresor_chat (body, author) VALUES ('Wer kennt die Vorlage?', '00000000-0000-0000-0000-0000000000a1');
+DO $$ BEGIN
+  ASSERT (SELECT owner FROM tresor_boards WHERE title = 'Akte Test') = '00000000-0000-0000-0000-0000000000b2', 'board belongs to Ben';
+  ASSERT (tresor_status() ->> 'me') = '00000000-0000-0000-0000-0000000000b2', 'status names the profile';
+  ASSERT (SELECT owner_name FROM tresor_boards WHERE title = 'Akte Test') = 'Ben', 'owner name';
+  ASSERT (SELECT count(*) FROM tresor_board_items) = 2, 'two items';
+  ASSERT (SELECT count(*) FROM tresor_board_threads) = 1, 'one thread';
+  ASSERT (SELECT author FROM tresor_chat) = '00000000-0000-0000-0000-0000000000b2', 'chat author cannot be faked';
+  ASSERT (SELECT author_name FROM tresor_chat) = 'Ben', 'chat name';
+  ASSERT (SELECT count(*) FROM tresor_cases) >= 6, 'unlocked member reads cases';
+  ASSERT (SELECT count(*) FROM tresor_find('Kuba Guantanamo') WHERE id = 'northwoods-original') = 1, 'full text finds';
+  ASSERT (SELECT snippet FROM tresor_find('Guantanamo') WHERE id = 'northwoods-original') LIKE '%«%»%', 'hits are marked';
+  ASSERT (SELECT count(*) FROM tresor_find('x')) = 0, 'two letters at least';
+  ASSERT refused($q$INSERT INTO tresor_board_threads (board_id, from_item, to_item)
+    SELECT board_id, id, id FROM tresor_board_items LIMIT 1$q$), 'no thread to itself';
+  ASSERT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'http://example.org/a.jpg' FROM tresor_boards LIMIT 1$q$), 'pictures only over https';
+  ASSERT refused($q$INSERT INTO tresor_follows (user_id, topic) VALUES ('00000000-0000-0000-0000-0000000000d4', 'alles')$q$), 'follows only for oneself';
+END $$;
+
+-- Dora is unlocked too, but the board is still private.
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_boards) = 0, 'private board hidden';
+  ASSERT (SELECT count(*) FROM tresor_board_items) = 0, 'its items hidden';
+  ASSERT (SELECT count(*) FROM tresor_chat) = 1, 'the chat is shared';
+END $$;
+INSERT INTO tresor_follows (topic) VALUES ('welt:materie');
+DELETE FROM tresor_chat;
+
+-- Ben shares the board: now everybody with access investigates together.
+SET test.uid = '00000000-0000-0000-0000-0000000000b2';
+UPDATE tresor_boards SET shared = true WHERE title = 'Akte Test';
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
+INSERT INTO tresor_board_items (board_id, kind, body, x, y)
+  SELECT id, 'notiz', 'Siehe Freigabe 1997', 120, 200 FROM tresor_boards WHERE title = 'Akte Test';
+UPDATE tresor_boards SET title = 'Doras Akte';
+DELETE FROM tresor_boards;
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_boards) = 1, 'shared board visible';
+  ASSERT (SELECT count(*) FROM tresor_board_items) = 3, 'Dora adds a note';
+  ASSERT (SELECT title FROM tresor_boards) = 'Akte Test', 'only the owner renames';
+  ASSERT (SELECT count(*) FROM tresor_chat) = 1, 'nobody deletes the messages of others';
+  ASSERT refused($q$INSERT INTO tresor_boards (title, owner, shared) VALUES ('x', '00000000-0000-0000-0000-0000000000a1', true)$q$) IS FALSE, 'own board, owner set by the server';
+END $$;
+
+-- Clara was never unlocked: nothing of all that.
+SET test.uid = '00000000-0000-0000-0000-0000000000c3';
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_boards) = 0, 'no boards without access';
+  ASSERT (tresor_status() ->> 'me') IS NULL, 'no profile id without access';
+  ASSERT (SELECT count(*) FROM tresor_board_items) = 0, 'no items without access';
+  ASSERT (SELECT count(*) FROM tresor_chat) = 0, 'no chat without access';
+  ASSERT (SELECT count(*) FROM tresor_cases) = 0, 'no cases without access';
+  ASSERT (SELECT count(*) FROM tresor_find('Guantanamo')) = 0, 'no search without access';
+  ASSERT refused($q$INSERT INTO tresor_chat (body) VALUES ('hallo')$q$), 'no writing in the chat';
+  ASSERT refused($q$INSERT INTO tresor_follows (topic) VALUES ('alles')$q$), 'no following';
+  ASSERT refused($q$INSERT INTO tresor_boards (title) VALUES ('x')$q$), 'no boards';
+END $$;
+
+-- A new entry tells the followers who may still open the Tresor.
+SET test.uid = '00000000-0000-0000-0000-0000000000f1';
+DO $$ BEGIN
+  ASSERT (tresor_revoke('00000000-0000-0000-0000-0000000000d4') ->> 'ok')::boolean, 'Dora locked';
+END $$;
+INSERT INTO tresor_entries (id, world, section, kind, title, url)
+  VALUES ('test-neu', 'materie', 'Machenschaften', 'dokument', 'Neue Akte', 'https://example.org/');
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM test_notices) = 1, 'one notice, not two, and none for Dora';
+  ASSERT (SELECT user_id FROM test_notices) = '00000000-0000-0000-0000-0000000000b2', 'Ben is told';
+  ASSERT (SELECT body FROM test_notices) LIKE 'Neue Akte%', 'notice names the entry';
+END $$;
+DELETE FROM tresor_chat;
+DELETE FROM tresor_entries WHERE id = 'test-neu';
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_chat) = 0, 'root removes messages';
+  ASSERT (SELECT count(*) FROM tresor_boards) = 2, 'root sees the shared boards';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_boards) = 0, 'locked again: shared board gone';
+  ASSERT (SELECT count(*) FROM tresor_follows) = 0, 'locked again: own follows hidden';
 END $$;
 
 -- ── Signed out ────────────────────────────────────────────────────────────

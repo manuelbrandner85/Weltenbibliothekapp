@@ -70,6 +70,16 @@ class MapLayers {
     icon: Icons.psychology,
   );
 
+  /// Places of the Tresor. Not in [all]: it shows only to people who may
+  /// open the Tresor, and its pins come from the server.
+  static const tresor = MapLayer(
+    id: 'tresor',
+    label: 'Tresor',
+    world: 'materie',
+    color: Color(0xFFEBBE3A),
+    icon: Icons.lock_rounded,
+  );
+
   static const List<MapLayer> all = [
     geopolitik,
     kraftorte,
@@ -82,8 +92,9 @@ class MapLayers {
   static MapLayer forWorld(String world) =>
       all.firstWhere((l) => l.world == world, orElse: () => geopolitik);
 
-  static MapLayer byId(String id) =>
-      all.firstWhere((l) => l.id == id, orElse: () => geopolitik);
+  static MapLayer byId(String id) => id == tresor.id
+      ? tresor
+      : all.firstWhere((l) => l.id == id, orElse: () => geopolitik);
 
   /// Default-active layer ids per world (each world highlights its own data
   /// first; the others can be toggled on for the cross-world view).

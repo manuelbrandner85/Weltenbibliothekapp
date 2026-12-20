@@ -77,15 +77,21 @@ class TresorQuelle {
 
 /// The same document in another release, for comparing blackened parts.
 class TresorVersion {
-  const TresorVersion(this.titel, this.url, this.datum);
+  const TresorVersion(this.titel, this.url, this.datum, [this.stand = '']);
   final String titel;
   final String url;
+
+  /// Year or date of the release.
   final String datum;
+
+  /// How much is blackened, for example "teilweise geschwärzt".
+  final String stand;
 
   static List<TresorVersion> ausListe(Object? v) => [
         for (final m in _liste(v))
           if (_s(m['url']).startsWith('https://'))
-            TresorVersion(_s(m['titel']), _s(m['url']), _s(m['datum'])),
+            TresorVersion(_s(m['titel']), _s(m['url']), _s(m['datum']),
+                _s(m['stand'])),
       ];
 }
 
@@ -176,6 +182,7 @@ class TresorAkte {
     this.transkript = const [],
     this.personen = const [],
     this.sortierung = 0,
+    this.medienUrl,
   });
 
   final String id;
@@ -209,6 +216,9 @@ class TresorAkte {
   final List<TresorAbschnitt> transkript;
   final List<TresorPerson> personen;
   final int sortierung;
+
+  /// Direct address of the recording, for playing it with the transcript.
+  final String? medienUrl;
 
   bool get hatOrt => lat != null && lng != null;
 
@@ -258,22 +268,31 @@ class TresorAkte {
       transkript: TresorAbschnitt.ausListe(m['transcript']),
       personen: leute,
       sortierung: (m['sort'] as num?)?.toInt() ?? 0,
+      medienUrl: _s(m['media_url']).startsWith('https://')
+          ? _s(m['media_url'])
+          : null,
     );
   }
 }
 
 /// What the server says about the person asking.
 class TresorStatus {
-  const TresorStatus({this.darf = false, this.root = false});
+  const TresorStatus({this.darf = false, this.root = false, this.ich = ''});
   final bool darf;
   final bool root;
+
+  /// Profile id of the person asking, empty without access.
+  final String ich;
 
   static const zu = TresorStatus();
 
   factory TresorStatus.aus(Object? v) {
     if (v is! Map) return zu;
     final root = v['root'] == true;
-    return TresorStatus(darf: root || v['allowed'] == true, root: root);
+    return TresorStatus(
+        darf: root || v['allowed'] == true,
+        root: root,
+        ich: v['me'] == null ? '' : '${v['me']}');
   }
 }
 

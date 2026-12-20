@@ -7,22 +7,29 @@ import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/tresor/tresor_interaktiv.dart';
 import '../../../data/tresor/tresor_modell.dart';
 import '../../../services/tresor_service.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../shared/unified_world_map_screen.dart';
+import 'tresor_analyse_screen.dart';
+import 'tresor_bausteine.dart';
+import 'tresor_chat_screen.dart';
+import 'tresor_faelle_screen.dart';
+import 'tresor_folgen_screen.dart';
+import 'tresor_mitlesen_screen.dart';
+import 'tresor_netz_screen.dart';
+import 'tresor_pinnwand_screen.dart';
+import 'tresor_suche_screen.dart';
+import 'tresor_vergleich_screen.dart';
+import 'tresor_zeitleiste_screen.dart';
 
-const _rot = Color(0xFFE57373);
-const _gelb = Color(0xFFE6B450);
-const _gruen = Color(0xFF81C784);
+export 'tresor_bausteine.dart' show tresorBelegFarbe;
 
-Color tresorBelegFarbe(String beleg) => switch (beleg) {
-      'widerlegt' => _rot,
-      'umstritten' => _gelb,
-      _ => _gruen,
-    };
+const _rot = tresorRot;
 
 class TresorScreen extends StatefulWidget {
   const TresorScreen({super.key, this.eintraege, this.service});
@@ -30,6 +37,9 @@ class TresorScreen extends StatefulWidget {
   /// Fixed entries for preview pictures; skips the database.
   final List<TresorAkte>? eintraege;
   final TresorService? service;
+
+  /// In preview pictures the bells stay off the network.
+  bool get vorschau => eintraege != null;
 
   @override
   State<TresorScreen> createState() => _TresorScreenState();
@@ -111,7 +121,9 @@ class _TresorScreenState extends State<TresorScreen> {
           'allen vier Welten. Zu jeder Akte: was sie zeigt, was dagegen '
           'spricht, und das Original.',
           style: verborgenText),
-      const SizedBox(height: 14),
+      const SizedBox(height: 16),
+      _werkzeuge(alle),
+      const SizedBox(height: 18),
       _chips<String?>(
         [null, ...tresorWelten.keys],
         (w) => w == null ? 'Alle Welten' : tresorWelten[w]!,
@@ -128,21 +140,73 @@ class _TresorScreenState extends State<TresorScreen> {
       const SizedBox(height: 8),
       Text('${gezeigt.length} Akten', style: verborgenSub),
       for (final g in tresorGruppen(gezeigt)) ...[
-        const SizedBox(height: 22),
-        Text(
-          _welt == null
-              ? '${tresorWelten[g.welt] ?? g.welt} · ${g.rubrik}'
-              : g.rubrik,
-          style: verborgenName.copyWith(color: verborgenGold, fontSize: 18),
-        ),
-        for (final e in g.eintraege)
-          VerborgenZeile(
-            titel: e.titel,
-            satz: '${e.kopfzeile}\n${e.kurz}',
-            onTap: () => verborgenGeh(context, TresorAkteScreen(e)),
+        const SizedBox(height: 18),
+        Row(children: [
+          Expanded(
+            child: Text(
+              _welt == null
+                  ? '${tresorWelten[g.welt] ?? g.welt} · ${g.rubrik}'
+                  : g.rubrik,
+              style: verborgenName.copyWith(color: verborgenGold, fontSize: 18),
+            ),
           ),
+          TresorFolgenKnopf(tresorThemaRubrik(g.rubrik),
+              service: widget.service, an: widget.vorschau ? false : null),
+        ]),
+        for (final e in g.eintraege)
+          TresorAkteZeile(e,
+              onTap: () => verborgenGeh(
+                  context,
+                  TresorAkteScreen(e,
+                      service: widget.service, vorschau: widget.vorschau))),
       ],
     ];
+  }
+
+  Widget _werkzeuge(List<TresorAkte> alle) {
+    final s = widget.service;
+    final werkzeuge = <Widget>[
+      TresorWerkzeug(Icons.hub_rounded, 'Personennetz',
+          'Wer mit wem, jede Linie mit Beleg',
+          onTap: () => verborgenGeh(
+              context, TresorNetzScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.timeline_rounded, 'Zeitleiste',
+          'Durch die Jahrzehnte wischen',
+          onTap: () => verborgenGeh(
+              context, TresorZeitleisteScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.map_rounded, 'Karte', 'Die Orte der Akten',
+          onTap: () => verborgenGeh(
+              context,
+              UnifiedWorldMapScreen(
+                  world: 'materie', tresorAkten: alle, tresorZuerst: true))),
+      TresorWerkzeug(Icons.push_pin_rounded, 'Pinnwand',
+          'Akten, Personen und Fäden ordnen',
+          onTap: () => verborgenGeh(
+              context, TresorPinnwandListeScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.emoji_events_rounded, 'Fälle lösen',
+          'Ermitteln und Punkte sammeln',
+          onTap: () => verborgenGeh(
+              context, TresorFaelleScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.search_rounded, 'Volltextsuche',
+          'In allen Texten mit Fundstelle',
+          onTap: () => verborgenGeh(
+              context, TresorSucheScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.forum_rounded, 'Tresor-Chat',
+          'Mit allen, die den Tresor sehen',
+          onTap: () =>
+              verborgenGeh(context, TresorChatScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.notifications_active_rounded, 'Hinweise',
+          'Themen folgen, Neues erfahren',
+          onTap: () => verborgenGeh(
+              context, TresorFolgenScreen(akten: alle, service: s))),
+    ];
+    return LayoutBuilder(builder: (context, c) {
+      final spalten = c.maxWidth > 560 ? 4 : 2;
+      final breite = (c.maxWidth - 10 * (spalten - 1)) / spalten;
+      return Wrap(spacing: 10, runSpacing: 10, children: [
+        for (final w in werkzeuge) SizedBox(width: breite, child: w),
+      ]);
+    });
   }
 
   Widget _chips<T>(List<T> werte, String Function(T) name, T gewaehlt,
@@ -158,9 +222,13 @@ class _TresorScreenState extends State<TresorScreen> {
 }
 
 class TresorAkteScreen extends StatefulWidget {
-  const TresorAkteScreen(this.eintrag, {super.key, this.service});
+  const TresorAkteScreen(this.eintrag,
+      {super.key, this.service, this.vorschau = false});
   final TresorAkte eintrag;
   final TresorService? service;
+
+  /// In preview pictures the bell stays off the network.
+  final bool vorschau;
 
   @override
   State<TresorAkteScreen> createState() => _TresorAkteScreenState();
@@ -196,7 +264,17 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
         Text(e.titel, style: verborgenName.copyWith(fontSize: 22, height: 1.3)),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 6, children: [
-          _marke(tresorBelege[e.beleg] ?? e.beleg, tresorBelegFarbe(e.beleg)),
+          Semantics(
+            button: true,
+            label: 'Beleg-Ampel: Quellen zeigen',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () => unawaited(zeigeTresorAmpel(context, e)),
+              child: _marke(tresorBelege[e.beleg] ?? e.beleg,
+                  tresorBelegFarbe(e.beleg),
+                  punkt: true),
+            ),
+          ),
           _marke(tresorArtEinzeln[e.art] ?? e.art, Colors.white70),
           if (e.zeit.isNotEmpty) _marke(e.zeit, Colors.white70),
         ]),
@@ -246,6 +324,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
               label: const Text('Seite auf Deutsch öffnen'),
             ),
         ]),
+        const SizedBox(height: 10),
+        _werkzeuge(e),
         if (e.fremdsprachig)
           Padding(
             padding: const EdgeInsets.only(top: 8),
@@ -258,19 +338,11 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
           Text('Personen in dieser Akte',
               style: verborgenName.copyWith(color: verborgenGold)),
           for (final p in e.personen)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                      p.rolleHier.isEmpty
-                          ? p.name
-                          : '${p.name} · ${p.rolleHier}',
-                      style: verborgenName),
-                  if (p.rolle.isNotEmpty) Text(p.rolle, style: verborgenSub),
-                ],
-              ),
+            VerborgenZeile(
+              titel: p.rolleHier.isEmpty ? p.name : '${p.name} · ${p.rolleHier}',
+              satz: p.rolle.isEmpty ? 'Im Personennetz zeigen' : p.rolle,
+              onTap: () => verborgenGeh(context,
+                  TresorNetzScreen(start: p.id, service: widget.service)),
             ),
         ],
         if (e.quellen.isNotEmpty) ...[
@@ -330,14 +402,63 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
     );
   }
 
-  Widget _marke(String text, Color farbe) => Container(
+  Widget _marke(String text, Color farbe, {bool punkt = false}) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: farbe.withValues(alpha: 0.6)),
         ),
-        child: Text(text,
-            style: TextStyle(
-                color: farbe, fontSize: 14, fontWeight: FontWeight.w600)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          if (punkt) ...[
+            TresorAmpelPunkt(widget.eintrag.beleg, groesse: 10),
+            const SizedBox(width: 6),
+          ],
+          Text(text,
+              style: TextStyle(
+                  color: farbe, fontSize: 14, fontWeight: FontWeight.w600)),
+        ]),
       );
+
+  Widget _knopf(IconData icon, String text, VoidCallback onTap) =>
+      OutlinedButton.icon(
+        onPressed: onTap,
+        style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+        icon: Icon(icon, size: 18),
+        label: Text(text),
+      );
+
+  /// What can be done with the entry beyond reading it.
+  Widget _werkzeuge(TresorAkte e) {
+    final s = widget.service;
+    return Wrap(spacing: 10, runSpacing: 8, children: [
+      _knopf(Icons.psychology_rounded, 'Was steht hier wirklich?',
+          () => verborgenGeh(context, TresorAnalyseScreen(e, service: s))),
+      if (e.versionen.isNotEmpty)
+        _knopf(Icons.compare_rounded, 'Schwärzungen vergleichen',
+            () => verborgenGeh(context, TresorVergleichScreen(e))),
+      if (e.transkript.isNotEmpty && e.medienUrl != null)
+        _knopf(Icons.record_voice_over_rounded, 'Abspielen und mitlesen',
+            () => verborgenGeh(context, TresorMitlesenScreen(e))),
+      if (e.hatOrt)
+        _knopf(
+            Icons.map_rounded,
+            'Auf der Karte',
+            () => verborgenGeh(
+                context,
+                UnifiedWorldMapScreen(
+                    world: e.welt,
+                    lat: e.lat,
+                    lon: e.lng,
+                    tresorZuerst: true))),
+      _knopf(Icons.push_pin_rounded, 'An die Pinnwand',
+          () => unawaited(tresorAnPinnwand(context, 'akte', e.id, service: s))),
+      _knopf(
+          Icons.forum_rounded,
+          'Im Tresor-Chat besprechen',
+          () => verborgenGeh(
+              context, TresorChatScreen(service: s, zuAkte: e))),
+      TresorFolgenKnopf(tresorThemaRubrik(e.rubrik),
+          service: s, an: widget.vorschau ? false : null, mitText: true),
+    ]);
+  }
 }
