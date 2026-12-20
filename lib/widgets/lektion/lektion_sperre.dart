@@ -62,10 +62,11 @@ String sperrZeile(ModulZeile m, Iterable<ModulZeile> alle) {
 }
 
 /// One line for the final test of an area.
-String pruefungFehlt(List<ModulZeile> fehlend, int gesamt) => fehlend.length == 1
-    ? 'Dir fehlt noch eine Lektion: ${lektionsNamen(fehlend)}.'
-    : 'Dir fehlen noch ${fehlend.length} von $gesamt Lektionen: '
-        '${lektionsNamen(fehlend)}.';
+String pruefungFehlt(List<ModulZeile> fehlend, int gesamt) =>
+    fehlend.length == 1
+        ? 'Dir fehlt noch eine Lektion: ${lektionsNamen(fehlend)}.'
+        : 'Dir fehlen noch ${fehlend.length} von $gesamt Lektionen: '
+            '${lektionsNamen(fehlend)}.';
 
 /// Says why [m] is closed and leads to the lessons before it.
 Future<void> zeigeLektionSperre(

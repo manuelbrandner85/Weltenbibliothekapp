@@ -625,9 +625,8 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
                   final picked = await showDatePicker(
                     context: ctx,
                     initialDate: alter ?? heute.add(const Duration(days: 30)),
-                    firstDate: alter != null && alter.isBefore(heute)
-                        ? alter
-                        : heute,
+                    firstDate:
+                        alter != null && alter.isBefore(heute) ? alter : heute,
                     lastDate:
                         alter != null && alter.isAfter(spaet) ? alter : spaet,
                   );
@@ -667,7 +666,8 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
                   final titel = titleCtrl.text.trim();
                   final mehr = descCtrl.text.trim();
                   final ok = alt == null
-                      ? await _neu(titel, mehr.isEmpty ? null : mehr, targetDate)
+                      ? await _neu(
+                          titel, mehr.isEmpty ? null : mehr, targetDate)
                       : await _dienst.aendern(
                           alt,
                           title: titel,
@@ -753,28 +753,28 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
                   },
                 )
               : _goals.isEmpty
-              ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(32),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        WBEmptyText(
-                          'Noch keine Ziele.\nTippe unten auf „Neues Ziel“, um zu beginnen.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.6),
-                              height: 1.5),
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            WBEmptyText(
+                              'Noch keine Ziele.\nTippe unten auf „Neues Ziel“, um zu beginnen.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.6),
+                                  height: 1.5),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+                      itemCount: _goals.length,
+                      itemBuilder: (_, i) => _goalCard(_goals[i]),
                     ),
-                  ),
-                )
-              : ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-                  itemCount: _goals.length,
-                  itemBuilder: (_, i) => _goalCard(_goals[i]),
-                ),
     );
   }
 

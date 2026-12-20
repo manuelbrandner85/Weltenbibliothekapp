@@ -150,8 +150,7 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
 
   Future<void> _load() async {
     try {
-      final modules =
-          await (widget.laden ?? WorldModules.load)(widget.world);
+      final modules = await (widget.laden ?? WorldModules.load)(widget.world);
       if (mounted) {
         setState(() {
           _modules = modules;

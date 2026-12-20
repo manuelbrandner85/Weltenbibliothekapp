@@ -129,7 +129,10 @@ List<UnseenGruppe> unseenGruppen() {
           '${unseenPlaces.length} Orte mit Geschichte', unseenPlaces),
       way('wildejagd', Icons.map, 'Sagen aus deiner Gegend',
           'Mit Karte und Entfernung', const LegendsScreen()),
-      way('llorona', Icons.public, 'Weltkarte',
+      way(
+          'llorona',
+          Icons.public,
+          'Weltkarte',
           'Spukorte, Sagen und Rätsel auf einer Karte',
           const HauntedWorldScreen()),
     ]),
@@ -153,7 +156,9 @@ List<UnseenGruppe> unseenGruppen() {
     UnseenGruppe('Tod und Bewusstsein', 'Ist da mehr als der Körper?', [
       list('irrlicht', Icons.nights_stay, 'Nahtod',
           'Berichte und große Studien', unseenNearDeath),
-      seite(Icons.article, 'Neue Nahtod-Studien',
+      seite(
+          Icons.article,
+          'Neue Nahtod-Studien',
           'Frisch aus der Datenbank der Forscher',
           const NearDeathStudiesScreen()),
       list('lemuren', Icons.explore, 'Sind wir mehr?',
@@ -171,7 +176,10 @@ List<UnseenGruppe> unseenGruppen() {
     ]),
     UnseenGruppe('Echte Aufnahmen und Akten', archivHinweis, archivWege()),
     UnseenGruppe('Selbst erlebt', 'Prüfen, messen und mit anderen reden.', [
-      way('kopfloser', Icons.help_outline, 'Spuk-Prüfer',
+      way(
+          'kopfloser',
+          Icons.help_outline,
+          'Spuk-Prüfer',
           'Etwas erlebt? Mögliche Ursachen finden',
           const UnseenCheckerScreen()),
       seite(

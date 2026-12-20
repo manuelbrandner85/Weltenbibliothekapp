@@ -134,8 +134,8 @@ void main() {
   testWidgets('ein Ladefehler heißt nicht „noch keine Ziele“', (t) async {
     final d = _Dienst([_ziel('a', 'Malen lernen')])..offline = true;
     await _zeige(t, d);
-    expect(find.text('Deine Ziele konnten nicht geladen werden'),
-        findsOneWidget);
+    expect(
+        find.text('Deine Ziele konnten nicht geladen werden'), findsOneWidget);
     expect(find.textContaining('Noch keine Ziele'), findsNothing);
   });
 }

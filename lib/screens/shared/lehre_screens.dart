@@ -121,9 +121,8 @@ class _LehreBibliothekScreenState extends State<LehreBibliothekScreen> {
         ],
         if (kurse.isNotEmpty) ...[
           WbSectionHeader(
-              label: widget.world == WBWorld.ursprung
-                  ? 'Alle Lehren'
-                  : 'Lehren'),
+              label:
+                  widget.world == WBWorld.ursprung ? 'Alle Lehren' : 'Lehren'),
           for (final l in kurse) row(l),
         ],
         if (_englischeQuellen(widget.world).isNotEmpty) ...[

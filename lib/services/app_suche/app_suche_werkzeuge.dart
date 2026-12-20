@@ -388,10 +388,16 @@ List<SuchTreffer> _ursprung() => [
           () => const GatewayRoomScreen(), 'Hemi-Sync Monroe'),
       _w('ursprung', 'Atemmeister', 'Vier Atemübungen mit Anleitung',
           () => const BreathmasterScreen(), 'Atmen'),
-      _w('ursprung', 'Atem anhalten', 'Training mit Bestzeit und Verlauf',
+      _w(
+          'ursprung',
+          'Atem anhalten',
+          'Training mit Bestzeit und Verlauf',
           () => const BreathHoldTimerScreen(),
           'CO2-Toleranz CO₂-Toleranz Atemhalte-Timer Luft anhalten'),
-      _w('ursprung', 'Realitäts-Architekt', 'Ein Ziel in sechs Schritten',
+      _w(
+          'ursprung',
+          'Realitäts-Architekt',
+          'Ein Ziel in sechs Schritten',
           () => const RealityArchitectScreen(),
           'Meine Ziele Ziel bearbeiten Manifestation'),
       _w('ursprung', 'Fernwahrnehmung', 'Verborgene Bilder erspüren',
