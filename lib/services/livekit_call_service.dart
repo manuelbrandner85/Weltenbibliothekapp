@@ -24,7 +24,6 @@ import 'package:http/http.dart' as http;
 import 'package:livekit_client/livekit_client.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart'
     if (dart.library.html) '../stubs/flutter_webrtc_stub.dart' as rtc;
-import 'package:audioplayers/audioplayers.dart' as ap;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -42,6 +41,7 @@ import 'voice_session_service.dart';
 import 'live_audio_state.dart';
 import 'live_foreground.dart';
 import 'live_tools.dart';
+import 'phone_sound.dart';
 import 'live_community_service.dart';
 import 'live_picture_show.dart';
 import 'live_show_service.dart';
@@ -219,6 +219,9 @@ class LiveKitCallService extends ChangeNotifier {
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ setSpeaker failed: $e');
     }
+    if (!isConnected) return;
+    LiveAudioState.hold(this, speaker: on);
+    await _holdTalkSound();
   }
 
   String? _localDisplayName;
@@ -538,6 +541,9 @@ class LiveKitCallService extends ChangeNotifier {
     }
 
     _setState(LiveKitConnectionState.connecting);
+    // From here on nobody else may put the phone back to normal sound.
+    LiveAudioState.hold(this, speaker: speaker);
+    _deadMic.reset();
     _roomName = roomName;
     _world = world;
     _errorMessage = null;
@@ -889,14 +895,8 @@ class LiveKitCallService extends ChangeNotifier {
         }
       }
 
-      // Speakerphone an — sonst hört User durch Hörmuschel statt Lautsprecher
-      try {
-        await Hardware.instance.setPreferSpeakerOutput(_speakerOn);
-      } catch (e) {
-        if (kDebugMode) debugPrint('⚠️ setPreferSpeakerOutput failed: $e');
-      }
-
       _setState(LiveKitConnectionState.connected);
+      await _holdTalkSound();
       _startDurationTimer();
 
       // 🎙️ B8: Caption-Service mit Raum verknüpfen
@@ -973,6 +973,8 @@ class LiveKitCallService extends ChangeNotifier {
         if (kDebugMode) debugPrint('⚠️ [LiveKit] Disconnect bei Fehler: $e');
       }
       _room = null;
+      LiveAudioState.release(this);
+      await _givePhoneAudioBack();
       rethrow;
     }
   }
@@ -992,10 +994,7 @@ class LiveKitCallService extends ChangeNotifier {
     listener.on<RoomReconnectedEvent>((_) {
       _reconnects++;
       _setState(LiveKitConnectionState.connected);
-      // Speakerphone nach Reconnect wiederherstellen — sonst Audio über Hörmuschel
-      Hardware.instance
-          .setPreferSpeakerOutput(_speakerOn)
-          .catchError((_) => false);
+      _talkSoundSoon();
     });
     listener.on<RoomDisconnectedEvent>((event) {
       if (kDebugMode) {
@@ -1075,6 +1074,8 @@ class LiveKitCallService extends ChangeNotifier {
       if (v != null && event.track is RemoteAudioTrack) {
         _applyTrackVolume(event.track as RemoteAudioTrack, v);
       }
+      // Android switches its sound when a voice arrives: set ours after it.
+      if (event.track is RemoteAudioTrack) _talkSoundSoon();
       notifyListeners();
     });
     listener.on<TrackUnsubscribedEvent>((event) {
@@ -1360,7 +1361,9 @@ class LiveKitCallService extends ChangeNotifier {
       if (kDebugMode) debugPrint('⚠️ [LiveKit] Room disconnect: $e');
     }
     try {
-      _room?.dispose();
+      // Waited for: Android puts its own sound settings back in here, and
+      // ours have to come after that.
+      await _room?.dispose().timeout(const Duration(seconds: 5));
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ [LiveKit] Room dispose: $e');
     }
@@ -2143,8 +2146,9 @@ class LiveKitCallService extends ChangeNotifier {
     _connectionState = state;
     if (state == LiveKitConnectionState.connected ||
         state == LiveKitConnectionState.reconnecting) {
-      LiveAudioState.hold(this, speaker: Hardware.instance.preferSpeakerOutput);
-    } else if (state == LiveKitConnectionState.disconnected) {
+      LiveAudioState.hold(this, speaker: _speakerOn);
+    } else if (state == LiveKitConnectionState.disconnected ||
+        state == LiveKitConnectionState.error) {
       LiveAudioState.release(this);
     }
     notifyListeners();
@@ -2165,6 +2169,8 @@ class LiveKitCallService extends ChangeNotifier {
   /// Once a second: weak for long enough -> sound only; good again -> offer
   /// the picture back. Rebuilds only when something changes.
   void _netTick() {
+    if (_callDurationSeconds % 5 == 0) _hearEverybody();
+    unawaited(_watchMic());
     final now = DateTime.now();
     // Already sound only by choice: nothing to switch, nothing to undo.
     if (!_audioOnlyMode && _netWatch.shouldSwitch(now)) {
@@ -2469,27 +2475,94 @@ class LiveKitCallService extends ChangeNotifier {
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ clear call device: $e');
     }
-    // audioplayers applies the stored context on the next call, so it is set
-    // twice: the second call puts normal mode and the earpiece default back.
-    final normal = ap.AudioContext(
-      android: const ap.AudioContextAndroid(
-        isSpeakerphoneOn: false,
-        stayAwake: false,
-        audioFocus: ap.AndroidAudioFocus.none,
-        audioMode: ap.AndroidAudioMode.normal,
-      ),
-    );
+    if (LiveAudioState.active) return;
+    await PhoneSound.normal();
+    await PhoneSound.openMicrophone();
+    // Android ends its call sound a moment later and would bring back what
+    // was set before the call, which can be call mode again.
+    Timer(const Duration(milliseconds: 1500), () {
+      if (LiveAudioState.active) return;
+      unawaited(PhoneSound.normal());
+      unawaited(PhoneSound.openMicrophone());
+    });
+  }
+
+  Timer? _talkSoundTimer;
+
+  void _talkSoundSoon() {
+    _talkSoundTimer?.cancel();
+    _talkSoundTimer =
+        Timer(const Duration(milliseconds: 500), () => _holdTalkSound());
+  }
+
+  /// Makes the others audible on this phone: call mode, and the loudspeaker or
+  /// the ear as chosen. A headset is left to WebRTC, which prefers it.
+  Future<void> _holdTalkSound() async {
+    if (!isConnected) return;
     try {
-      await ap.AudioPlayer.global.setAudioContext(normal);
-      await ap.AudioPlayer.global.setAudioContext(normal);
+      await Hardware.instance.setPreferSpeakerOutput(_speakerOn);
     } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ normal audio mode: $e');
+      if (kDebugMode) debugPrint('⚠️ setPreferSpeakerOutput failed: $e');
+    }
+    if (await headsetConnected() || !isConnected) return;
+    await PhoneSound.talk(speaker: _speakerOn);
+  }
+
+  /// Every voice in the room is asked for again when it got lost.
+  void _hearEverybody() {
+    final r = _room;
+    if (r == null || !isConnected) return;
+    for (final p in r.remoteParticipants.values) {
+      for (final pub in p.audioTrackPublications) {
+        try {
+          if (!pub.enabled) pub.enable().ignore();
+          if (!pub.subscribed && pub.subscriptionAllowed) {
+            pub.subscribe().ignore();
+          }
+        } catch (e) {
+          if (kDebugMode) debugPrint('⚠️ hear everybody: $e');
+        }
+      }
+    }
+  }
+
+  final DeadMicWatch _deadMic = DeadMicWatch();
+  bool _micCheckRunning = false;
+
+  /// A microphone that is on but delivers nothing is started again, so that
+  /// the others hear this person.
+  Future<void> _watchMic() async {
+    if (_micCheckRunning || _micToggleInFlight || !isConnected) return;
+    _micCheckRunning = true;
+    try {
+      final level = _micEnabled ? await localMicSourceLevel() : null;
+      if (!_deadMic.tick(on: _micEnabled, level: level)) return;
+      final lp = _room?.localParticipant;
+      if (lp == null || _micToggleInFlight) return;
+      _micToggleInFlight = true;
+      try {
+        await PhoneSound.openMicrophone();
+        for (final pub in lp.audioTrackPublications) {
+          if (pub.source != TrackSource.microphone) continue;
+          final track = pub.track;
+          if (track != null) {
+            await track.restartTrack().timeout(const Duration(seconds: 5));
+          }
+        }
+      } finally {
+        _micToggleInFlight = false;
+      }
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ mic restart: $e');
+    } finally {
+      _micCheckRunning = false;
     }
   }
 
   @override
   void dispose() {
     LiveAudioState.release(this);
+    _talkSoundTimer?.cancel();
     unawaited(_givePhoneAudioBack());
     _focusTimer?.cancel();
     _stopDurationTimer();
