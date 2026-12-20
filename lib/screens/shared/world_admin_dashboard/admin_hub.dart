@@ -505,7 +505,7 @@ class _AdminHubState extends State<_AdminHub> {
       image: g.image,
       icon: g.icon,
       title: g.title,
-      subtitle: g.subtitle,
+      subtitle: _groupSubtitle(g, widget.role),
       height: 116,
       badge: badge,
       trailing:
@@ -668,7 +668,7 @@ class _AdminGroupPage extends StatelessWidget {
             image: group.image,
             icon: group.icon,
             title: group.title,
-            subtitle: group.subtitle,
+            subtitle: _groupSubtitle(group, role),
             height: 150,
           ),
           const SizedBox(height: 16),

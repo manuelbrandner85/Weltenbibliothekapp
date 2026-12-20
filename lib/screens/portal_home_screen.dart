@@ -1326,7 +1326,8 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                         ][index.clamp(0, 3)]}'
                             '.webp',
                         semanticLabel: '3D-Weltkugel $title',
-                        size: 96,
+                        // Small enough to stay below the subtitle.
+                        size: 84,
                         initialTurn: index * 0.23,
                         secondsPerTurn: 24 + index * 3,
                         placeholder: Container(
