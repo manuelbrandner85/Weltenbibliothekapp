@@ -45,6 +45,7 @@ import '../../widgets/error_display_widget.dart'; // 🎨 ERROR DISPLAY (NEW)
 // 💬 Enhanced Message Bubble
 import '../../widgets/message_reactions_widget.dart'
     show ReactionPickerSheet; // 😀 Reaction picker
+import '../../utils/chat_ownership.dart';
 import '../../widgets/message_edit_widget.dart'; // ✏️ Message Edit
 // 🗑️ Message Delete
 import '../../widgets/message_search_widget.dart'; // 🔍 Message Search
@@ -1114,8 +1115,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                 lastSeen != null &&
                 ts != null &&
                 ts.isAfter(lastSeen)) {
-              final isOwnMsg = (msg['username']?.toString() == _username) ||
-                  (msg['user_id']?.toString() == _userId);
+              final isOwnMsg = _isOwn(msg);
               if (!isOwnMsg) {
                 chatItems.add({'type': 'unread_separator'});
                 unreadSeparatorInserted = true;
@@ -1511,19 +1511,28 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
 
   Future<void> _saveEditedMessage(
       Map<String, dynamic> msg, String newContent) async {
+    final messageId =
+        msg['id']?.toString() ?? msg['message_id']?.toString() ?? '';
+    // The list shows copies of the messages, so change the stored one.
+    int indexOfMsg() => _messages.indexWhere(
+        (m) => (m['id'] ?? m['message_id'])?.toString() == messageId);
+    final at = messageId.isEmpty ? -1 : indexOfMsg();
+    final original = at < 0 ? null : Map<String, dynamic>.from(_messages[at]);
     if (mounted) {
       setState(() {
-        msg['message'] = newContent;
-        msg['content'] = newContent;
-        msg['edited'] = true;
-        msg['editedAt'] = DateTime.now().toIso8601String();
+        if (at >= 0) {
+          _messages[at] = {
+            ..._messages[at],
+            'message': newContent,
+            'content': newContent,
+            'edited': true,
+            'editedAt': DateTime.now().toIso8601String(),
+          };
+        }
         _editingMessageId = null;
       });
     }
 
-    // Server update in the background; the optimistic text stays on error.
-    final messageId =
-        msg['id']?.toString() ?? msg['message_id']?.toString() ?? '';
     if (messageId.isEmpty || _isPreview) return;
     try {
       await _api.editChatMessage(
@@ -1534,11 +1543,29 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
         newMessage: newContent,
         realm: _w,
       );
-      if (kDebugMode) debugPrint('✅ $_label Edit gespeichert');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Nachricht aktualisiert'),
+          backgroundColor: Colors.green,
+          duration: Duration(seconds: 2),
+        ),
+      );
     } catch (e) {
-      if (kDebugMode) {
-        debugPrint('⚠️ $_label Edit server error (optimistic bleibt): $e');
-      }
+      if (kDebugMode) debugPrint('❌ $_label Edit fehlgeschlagen: $e');
+      if (!mounted) return;
+      // Not saved: bring the old text back and say so.
+      setState(() {
+        final now = indexOfMsg();
+        if (now >= 0 && original != null) _messages[now] = original;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Bearbeitung konnte nicht gespeichert werden'),
+          backgroundColor: Colors.red,
+          duration: Duration(seconds: 4),
+        ),
+      );
     }
   }
 
@@ -1605,7 +1632,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   // 🛠️ MESSAGE OPTIONS
   Future<void> _showMessageOptions(
       BuildContext context, Map<String, dynamic> msg) async {
-    final isOwnMessage = msg['username'] == _username;
+    final isOwnMessage = _isOwn(msg);
 
     // ✅ SECURE: Check admin status from Backend Role (EXACT Dashboard Match!)
     final storage = StorageService();
@@ -1847,12 +1874,8 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   }
 
   /// The message was sent from this account.
-  bool _isOwn(Map<String, dynamic> msg) {
-    final msgUserId =
-        msg['userId']?.toString() ?? msg['user_id']?.toString() ?? '';
-    return (msgUserId.isNotEmpty && msgUserId == _userId) ||
-        (msg['username']?.toString() == _username && _username.isNotEmpty);
-  }
+  bool _isOwn(Map<String, dynamic> msg) =>
+      isOwnChatMessage(msg, userId: _userId, username: _username);
 
   Widget _buildReadReceiptRow(Map<String, dynamic> msg) {
     if (!_isOwn(msg)) return const SizedBox.shrink();
@@ -2309,12 +2332,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   // Chat 7.0: one shared bubble for all worlds (ChatMessageBubble) with the
   // world's own design; voice, pictures, tools, answers and read state.
   Widget _buildEnhancedMessageBubble(Map<String, dynamic> msg) {
-    // isOwn: compare userId (camelCase) and user_id (snake_case), username
-    // as fallback.
-    final msgUserId =
-        msg['userId']?.toString() ?? msg['user_id']?.toString() ?? '';
-    final isOwn = (msgUserId.isNotEmpty && msgUserId == _userId) ||
-        (msg['username']?.toString() == _username && _username.isNotEmpty);
+    final isOwn = _isOwn(msg);
     final id = ChatJumpController.idOf(msg);
     return ListenableBuilder(
       listenable: Listenable.merge([_jump, ChatThemeService.instance]),

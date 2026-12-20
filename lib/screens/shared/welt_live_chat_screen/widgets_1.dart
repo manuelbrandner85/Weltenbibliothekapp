@@ -110,8 +110,7 @@ extension _Widgets1 on _WeltLiveChatScreenState {
                           2));
         });
         if (!exists) {
-          final isOwn = (newMsg['username']?.toString() == _username) ||
-              (newMsg['user_id']?.toString() == _userId);
+          final isOwn = _isOwn(newMsg);
           setState(() {
             _messages.add(newMsg);
             if (!_isAtBottom && !isOwn) _newMessagesCount++;
