@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:tools="http://schemas.android.com/tools" xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Internet & Network Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -120,6 +120,29 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/provider_paths" />
         </provider>
+
+        <!-- Checked onion pages. Own process: the Tor proxy never touches the rest of the app. -->
+        <activity
+            android:name=".DoorActivity"
+            android:process=":door"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <service
+            android:name="org.torproject.jni.TorService"
+            android:process=":door"
+            android:exported="false"
+            tools:replace="android:exported" />
+
+        <!-- flutter_callkit_incoming would register our calls with Android Telecom, which
+             then blocks phone calls, voice recording and volume while it holds one.
+             Without this service Android refuses the registration and the plugin goes on
+             without it. MANAGE_OWN_CALLS has to stay: since Android 14 the plugin's
+             foreground service (type phoneCall) must not start without it. -->
+        <service
+            android:name="com.hiennv.flutter_callkit_incoming.CallkitConnectionService"
+            tools:node="remove" />
 
         <!-- Result of the native APK update (ApkInstaller.kt, PackageInstaller session) -->
         <receiver

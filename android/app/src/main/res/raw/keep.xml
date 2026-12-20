@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only Dart code names this icon (notifications); resource shrinking must not remove it. -->
+<!-- Only Dart code names these (notification icon, ringtone); resource shrinking must not remove them. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@mipmap/ic_launcher" />
+    tools:keep="@mipmap/ic_launcher,@raw/weltenbibliothek_anruf" />

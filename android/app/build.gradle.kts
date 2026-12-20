@@ -61,6 +61,8 @@ android {
         // x86_64 wird weggelassen – Shorebird unterstützt es nicht im Prod-Release
         ndk {
             abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a"))
+            // Only for the emulator test in CI (-Pemulator=true).
+            if (project.hasProperty("emulator")) abiFilters.add("x86_64")
         }
     }
 
@@ -99,6 +101,9 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
     // NotificationCompat for the live call service (LiveCallService.kt).
     implementation("androidx.core:core-ktx:1.13.1")
+    // Embedded Tor and its WebView proxy for checked onion pages (DoorActivity.kt).
+    implementation("info.guardianproject:tor-android:0.4.9.18.1")
+    implementation("androidx.webkit:webkit:1.12.1")
 }
 
 flutter {

@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_callkit_incoming/entities/entities.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../door_service.dart';
 
 /// The ringing screen of the phone (also on the lock screen and when the app
 /// is closed). Works in the push isolate too, so it needs nothing of the
@@ -37,7 +40,29 @@ class CallRinger {
 
   static final Map<String, DateTime> _rung = {};
 
-  static CallKitParams paramsFor(Map<String, dynamic> data, {int? ringMillis}) {
+  static const _ownToneKey = 'call_own_ringtone';
+
+  /// Our ringtone lies in res/raw since version 5.82.0. The push isolate
+  /// cannot ask the native side, so the running app leaves a note for it.
+  static Future<void> noteOwnTone() async {
+    try {
+      final has = await DoorService.available();
+      await (await SharedPreferences.getInstance()).setBool(_ownToneKey, has);
+    } catch (_) {/* then the phone's own tone rings */}
+  }
+
+  static Future<bool> _hasOwnTone() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      return prefs.getBool(_ownToneKey) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static CallKitParams paramsFor(Map<String, dynamic> data,
+      {int? ringMillis, bool ownTone = false}) {
     final callId = '${data['call_id'] ?? ''}';
     final name = '${data['caller_name'] ?? 'Mitglied'}';
     final avatar = '${data['caller_avatar'] ?? ''}';
@@ -70,7 +95,8 @@ class CallRinger {
         textDecline: 'Ablehnen',
         isCustomNotification: true,
         isShowLogo: false,
-        ringtonePath: 'system_ringtone_default',
+        ringtonePath:
+            ownTone ? 'weltenbibliothek_anruf' : 'system_ringtone_default',
         backgroundColor: '#0E0B16',
         actionColor: '#3DDC84',
         textColor: '#FFFFFF',
@@ -108,7 +134,7 @@ class CallRinger {
       _rung[id] = now;
       if ((await activeCalls()).any((c) => c.id == id)) return;
       await FlutterCallkitIncoming.showCallkitIncoming(
-          paramsFor(data, ringMillis: left));
+          paramsFor(data, ringMillis: left, ownTone: await _hasOwnTone()));
     } catch (e) {
       if (kDebugMode) debugPrint('call ring failed: $e');
     }

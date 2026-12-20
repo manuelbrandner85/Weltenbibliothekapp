@@ -92,3 +92,7 @@
 -keepattributes RuntimeVisibleAnnotations
 -keepattributes AnnotationDefault
 -renamesourcefileattribute SourceFile
+
+# Embedded Tor: native code looks these classes up by name
+-keep class org.torproject.jni.** { *; }
+-keep class net.freehaven.tor.control.** { *; }
