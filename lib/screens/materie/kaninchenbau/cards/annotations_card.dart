@@ -93,8 +93,8 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
     }
   }
 
-  void _say(String text) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(text)));
+  void _say(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   @override
   Widget build(BuildContext context) {

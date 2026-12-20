@@ -33,8 +33,8 @@ void main() {
 
     test('all pages are loaded, each video once', () async {
       final starts = <int>[];
-      final all = await ArchiveVideoService.allPages(source(518, starts),
-          size: 200);
+      final all =
+          await ArchiveVideoService.allPages(source(518, starts), size: 200);
       expect(all, [for (var i = 0; i < 518; i++) i]);
       expect(starts, [0, 200, 400]);
     });

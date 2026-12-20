@@ -850,93 +850,95 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
     final preview = RemoteNotice.fromValue(
         widget.maintenance ? 'maintenance' : 'banner_preview', _value.encode());
     return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (did, _) {
-        if (!did) _leave();
-      },
-      child: WBAlertDialog(
-      backgroundColor: const Color(0xFF161311),
-      shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-      title: Text(widget.title, style: const TextStyle(color: Colors.white)),
-      content: SizedBox(
-        width: 420,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              TextField(
-                controller: _text,
-                maxLines: 4,
-                minLines: 2,
-                maxLength: NoticeValue.maxText,
-                autofocus: true,
-                style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: widget.maintenance
-                      ? 'Leer lassen für den Standardtext'
-                      : 'Was sollen alle lesen?',
-                  hintStyle: const TextStyle(color: Colors.white60),
-                  filled: true,
-                  fillColor: Colors.white.withValues(alpha: 0.05),
-                  border: WBInsetBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide.none),
-                ),
-              ),
-              if (!widget.maintenance) ...[
-                _label('Art'),
-                Wrap(spacing: 8, runSpacing: 4, children: [
-                  for (final k in NoticeKind.worldKinds)
-                    ChoiceChip(
-                      selected: _kind == k,
-                      // The kind icon stays visible when selected.
-                      showCheckmark: false,
-                      onSelected: (_) => setState(() => _kind = k),
-                      avatar: Icon(WbRemoteNoticeCard.iconFor(k),
-                          size: 18, color: WbRemoteNoticeCard.colorFor(k)),
-                      label: Text(NoticeKind.label(k)),
+        canPop: false,
+        onPopInvokedWithResult: (did, _) {
+          if (!did) _leave();
+        },
+        child: WBAlertDialog(
+          backgroundColor: const Color(0xFF161311),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
+          title:
+              Text(widget.title, style: const TextStyle(color: Colors.white)),
+          content: SizedBox(
+            width: 420,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  TextField(
+                    controller: _text,
+                    maxLines: 4,
+                    minLines: 2,
+                    maxLength: NoticeValue.maxText,
+                    autofocus: true,
+                    style: const TextStyle(color: Colors.white),
+                    decoration: InputDecoration(
+                      hintText: widget.maintenance
+                          ? 'Leer lassen für den Standardtext'
+                          : 'Was sollen alle lesen?',
+                      hintStyle: const TextStyle(color: Colors.white60),
+                      filled: true,
+                      fillColor: Colors.white.withValues(alpha: 0.05),
+                      border: WBInsetBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide.none),
                     ),
-                ]),
-              ],
-              if (widget.suggest != null) _aiSection(),
-              if (widget.maintenance) ...[
-                _label('Voraussichtlich fertig'),
-                _NoticeTimeChoice(
-                  value: _end,
-                  noneLabel: 'keine Angabe',
-                  onChanged: (t) => setState(() => _end = t),
-                ),
-              ],
-              _label('Automatisch aus'),
-              _NoticeTimeChoice(
-                value: _until,
-                noneLabel: 'kein Ende',
-                onChanged: (t) => setState(() => _until = t),
+                  ),
+                  if (!widget.maintenance) ...[
+                    _label('Art'),
+                    Wrap(spacing: 8, runSpacing: 4, children: [
+                      for (final k in NoticeKind.worldKinds)
+                        ChoiceChip(
+                          selected: _kind == k,
+                          // The kind icon stays visible when selected.
+                          showCheckmark: false,
+                          onSelected: (_) => setState(() => _kind = k),
+                          avatar: Icon(WbRemoteNoticeCard.iconFor(k),
+                              size: 18, color: WbRemoteNoticeCard.colorFor(k)),
+                          label: Text(NoticeKind.label(k)),
+                        ),
+                    ]),
+                  ],
+                  if (widget.suggest != null) _aiSection(),
+                  if (widget.maintenance) ...[
+                    _label('Voraussichtlich fertig'),
+                    _NoticeTimeChoice(
+                      value: _end,
+                      noneLabel: 'keine Angabe',
+                      onChanged: (t) => setState(() => _end = t),
+                    ),
+                  ],
+                  _label('Automatisch aus'),
+                  _NoticeTimeChoice(
+                    value: _until,
+                    noneLabel: 'kein Ende',
+                    onChanged: (t) => setState(() => _until = t),
+                  ),
+                  _label('So sieht es aus'),
+                  if (preview != null)
+                    WbRemoteNoticeCard(notice: preview)
+                  else
+                    const _FlagWarning(
+                        'Kein Text eingetragen – Nutzer sehen nichts'),
+                ],
               ),
-              _label('So sieht es aus'),
-              if (preview != null)
-                WbRemoteNoticeCard(notice: preview)
-              else
-                const _FlagWarning(
-                    'Kein Text eingetragen – Nutzer sehen nichts'),
-            ],
+            ),
           ),
-        ),
-      ),
-      actions: [
-        TextButton(
-            onPressed: _leave,
-            child: const Text('Abbrechen',
-                style: TextStyle(color: Colors.white70))),
-        ElevatedButton(
-          onPressed: () => Navigator.pop(context, _value),
-          style: ElevatedButton.styleFrom(
-              backgroundColor: widget.accent, foregroundColor: Colors.black),
-          child: Text(widget.saveLabel),
-        ),
-      ],
-    ));
+          actions: [
+            TextButton(
+                onPressed: _leave,
+                child: const Text('Abbrechen',
+                    style: TextStyle(color: Colors.white70))),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, _value),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: widget.accent,
+                  foregroundColor: Colors.black),
+              child: Text(widget.saveLabel),
+            ),
+          ],
+        ));
   }
 }
 
