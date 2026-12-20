@@ -390,8 +390,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
                     MaterialPageRoute<void>(
                         builder: (_) => const BlockedPeopleScreen())),
                 style: TextButton.styleFrom(foregroundColor: _accent),
-                child:
-                    Text('Blockierte Personen (${_blocks.people.length})'),
+                child: Text('Blockierte Personen (${_blocks.people.length})'),
               ),
           ],
         ),

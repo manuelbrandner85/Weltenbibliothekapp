@@ -8,8 +8,8 @@ import '../utils/wb_toast.dart';
 const _sheetColor = Color(0xFF15161A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.4);
 const _soft = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);
-const _title = TextStyle(
-    color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600);
+const _title =
+    TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600);
 
 /// Reasons a member can give, as the server knows them.
 const Map<String, String> reportReasons = {
@@ -180,8 +180,8 @@ Future<bool> confirmAndBlock(BuildContext context,
     ),
   );
   if (yes != true) return false;
-  final problem = await (service ?? UserBlockService.instance)
-      .block(id: id, name: name);
+  final problem =
+      await (service ?? UserBlockService.instance).block(id: id, name: name);
   if (context.mounted) {
     if (problem == null) {
       WBToast.success(context, '$name ist blockiert.');

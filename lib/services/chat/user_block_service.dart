@@ -120,8 +120,8 @@ class UserBlockService extends ChangeNotifier {
     }
   }
 
-  static final _uuid =
-      RegExp(r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$', caseSensitive: false);
+  static final _uuid = RegExp(r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$',
+      caseSensitive: false);
 
   static Map<String, dynamic> _target(String idOrName, bool blocked) => {
         if (_uuid.hasMatch(idOrName)) 'id': idOrName else 'name': idOrName,
