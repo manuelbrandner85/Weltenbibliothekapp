@@ -4,6 +4,21 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { RESTRICTION_SCOPES, SCOPE_LABELS, personId } from './user-restrictions.js';
 
 const YEAR_MS = 366 * 24 * 3600 * 1000;
+/** profiles.muted_until of a chat block without an end. */
+export const MUTED_FOREVER = '9999-12-31T00:00:00.000Z';
+
+/**
+ * Some readers know only the profile (rankings, list of people, mute check),
+ * so it says the same as the stored rows while a block runs. A hidden mute
+ * with an end is taken back by endHiddenMutes(). Null: nothing to write.
+ */
+export function profileFlags(scopes, until) {
+  const flags = {
+    ...(scopes.includes('chat') ? { muted_until: until || MUTED_FOREVER } : {}),
+    ...(scopes.includes('shadow_mute') ? { shadow_banned: true } : {}),
+  };
+  return Object.keys(flags).length ? flags : null;
+}
 
 /** True while a stored block (restriction or ban row) still counts. */
 export function blockRuns(row, now = Date.now()) {
@@ -26,7 +41,8 @@ export function mergeBlocks(rows, ban, profile, now = Date.now()) {
   });
   if (profile?.is_banned === true && !has('all')) flag('all', blockRuns(ban, now) ? ban : null);
   if (Date.parse(profile?.muted_until || '') > now && !has('chat')) {
-    flag('chat', { expires_at: profile.muted_until });
+    const open = Date.parse(profile.muted_until) >= Date.parse(MUTED_FOREVER);
+    flag('chat', { expires_at: open ? null : profile.muted_until });
   }
   if (profile?.shadow_banned === true && !has('shadow_mute')) flag('shadow_mute', null);
   return out;
@@ -108,19 +124,20 @@ export async function handleAdminBlockChange(request, env, url, path, method, ca
     const end = { reason: change.reason, is_permanent: change.permanent, expires_at: change.until };
     const since = current.created_at || new Date().toISOString();
 
+    // Written first: if the row fails, trying again still finds the old end.
+    const flags = profileFlags([scope], change.until);
+    let ok = !flags || await write(`profiles?id=eq.${encodeURIComponent(userId)}`, 'PATCH', flags);
+
     // A mute that only stood in the profile gets its row here; a ban set with
     // the quick action stays in admin_bans alone, where it is lifted as well.
-    let ok = (scope === 'all' && !current.id) || await write('user_restrictions?on_conflict=user_id,scope', 'POST', {
+    ok = ok && ((scope === 'all' && !current.id) || await write('user_restrictions?on_conflict=user_id,scope', 'POST', {
       user_id: userId, username: now.username, scope, created_by: current.created_by || caller.username, created_at: since, ...end,
-    }, merge);
+    }, merge));
     if (ok && scope === 'all') {
       ok = await write('admin_bans?on_conflict=user_id', 'POST', {
         user_id: userId, username: now.username, banned_by: current.created_by || caller.username, created_at: since, ...end,
       }, merge);
     }
-    // The row holds the end now; the old end in the profile must not outlast it.
-    if (ok && scope === 'chat') ok = await write(`profiles?id=eq.${encodeURIComponent(userId)}`, 'PATCH', { muted_until: null });
-    if (ok && scope === 'shadow_mute') ok = await write(`profiles?id=eq.${encodeURIComponent(userId)}`, 'PATCH', { shadow_banned: false });
     if (!ok) return errorResponse('Die Sperre ließ sich nicht ändern. Bitte nochmal versuchen.', 502);
 
     // Nobody is told about a hidden mute.

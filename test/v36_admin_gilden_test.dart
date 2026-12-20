@@ -177,6 +177,7 @@ void main() {
             ),
           ));
       await t.tap(find.text('Dauerhaft'));
+      await _settle(t);
       await t.enterText(find.byType(TextField), 'Immer wieder Spam');
       await t.tap(find.text('Änderung speichern'));
       await _settle(t);

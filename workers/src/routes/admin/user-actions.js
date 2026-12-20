@@ -1,4 +1,4 @@
-import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
+import { checkOutranks, endAreaBlock, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
 import { checkAdminRateLimit } from '../../lib/auth.js';
 import { UUID_RE, allowed, pgValue } from '../../lib/actor.js';
 import { personId } from './user-restrictions.js';
@@ -720,6 +720,7 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           const target = await checkOutranks(caller, rawUserId, svcHeaders);
           if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
           const userId = target.profileId;
+          if (!await endAreaBlock(svcHeaders, userId, 'chat')) return errorResponse('Stummschaltung aufheben hat nicht geklappt.', 502);
           const unmuteRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
             method: 'PATCH',
             headers: svcHeaders,

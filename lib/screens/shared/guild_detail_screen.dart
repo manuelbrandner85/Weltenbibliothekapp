@@ -241,7 +241,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> {
         final sure = await askGuild(context,
             title: '${p.name} entfernen?',
             text: '${p.name} bekommt einen Hinweis und gehört dann nicht '
-                'mehr zur Gilde.',
+                'mehr zur Gilde. Zurück geht es nur mit einer Anfrage, die '
+                'du annimmst.',
             action: 'Entfernen');
         if (!sure || !mounted) return;
         await _do(() => _service.removeMember(g.id, p.id),

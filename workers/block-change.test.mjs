@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import { _hmacSha256Hex } from './src/lib/auth.js';
-import { blockRuns, mergeBlocks, readChange, untilText } from './src/routes/admin/block-change.js';
+import { endHiddenMutes } from './src/cron/hidden-mutes.js';
+import { scopesFromProfileFlags } from './src/lib/admin-helpers.js';
+import { MUTED_FOREVER, blockRuns, mergeBlocks, readChange, untilText } from './src/routes/admin/block-change.js';
 import worker from './api-worker.js';
 
 const realFetch = globalThis.fetch;
@@ -53,6 +55,8 @@ async function as(name, path, body, method = 'POST') {
 const change = (name, id, body) => as(name, `/api/admin/users/${id}/block-change`, body);
 const chat = (extra = {}) => ({ id: 'r1', scope: 'chat', reason: 'Streit', is_permanent: false, expires_at: inDays(1), created_by: 'Ada', created_at: inDays(-1), ...extra });
 
+const flagsOf = (calls) => calls.find((c) => c.method === 'PATCH' && c.url.includes('/profiles?'))?.body;
+
 test('a block runs until its end', () => {
   assert.equal(blockRuns(null), false);
   assert.equal(blockRuns(chat()), true);
@@ -100,7 +104,7 @@ test('an area block gets a new end: stored, told and logged', async () => {
   assert.equal(row.expires_at, end);
   assert.equal(row.is_permanent, false);
   assert.equal(row.created_by, 'Ada');
-  assert.ok(calls.some((c) => c.url.includes('/profiles?') && c.body.muted_until === null));
+  assert.equal(flagsOf(calls).muted_until, end);
   const note = calls.find((c) => c.url.endsWith('/notifications')).body;
   assert.match(note.body, /Chat.*jetzt bis .* gesperrt\. Grund: Wieder Streit/);
   const log = calls.find((c) => c.url.includes('admin_audit_log')).body;
@@ -172,4 +176,105 @@ test('a guild is removed by the team only, with reason, notice and log', async (
   assert.equal(calls.length, 0);
   server({ leader: ID(3) });
   assert.equal((await as('Mo', path, { reason: 'x' })).status, 200);
+});
+
+test('a mute made shorter or longer ends at the new time in row and profile', async () => {
+  // Once as a quick mute that only stands in the profile, once with a row.
+  for (const setup of [{ uli: { muted_until: inDays(5) } }, { rows: [chat({ expires_at: inDays(5) })], uli: { muted_until: inDays(5) } }]) {
+    for (const days of [1, 20]) {
+      const calls = server(setup);
+      const end = inDays(days);
+      assert.equal((await change('Mo', ID(4), { scope: 'chat', expires_at: end })).status, 200);
+      assert.equal(flagsOf(calls).muted_until, end);
+      assert.equal(calls.find((c) => c.url.includes('user_restrictions?on_conflict')).body.expires_at, end);
+      assert.deepEqual(scopesFromProfileFlags(flagsOf(calls), Date.parse(end) - 1), ['chat']);
+      assert.deepEqual(scopesFromProfileFlags(flagsOf(calls), Date.parse(end) + 1), []);
+    }
+  }
+});
+
+test('a permanent mute holds for readers of the profile too', async () => {
+  const calls = server({ uli: { muted_until: inDays(1) } });
+  assert.equal((await change('Mo', ID(4), { scope: 'chat', permanent: true })).status, 200);
+  assert.equal(flagsOf(calls).muted_until, MUTED_FOREVER);
+  assert.deepEqual(scopesFromProfileFlags(flagsOf(calls), Date.now() + 50 * 366 * 86400000), ['chat']);
+  const shown = mergeBlocks([], null, flagsOf(calls))[0];
+  assert.equal(shown.is_permanent, true);
+  assert.equal(shown.expires_at, null);
+});
+
+test('a changed hidden mute stays in the profile and ends with its time', async () => {
+  let calls = server({ uli: { shadow_banned: true } });
+  const end = inDays(3);
+  assert.equal((await change('Mo', ID(4), { scope: 'shadow_mute', expires_at: end })).status, 200);
+  assert.deepEqual(flagsOf(calls), { shadow_banned: true });
+  assert.equal(calls.find((c) => c.url.includes('user_restrictions?on_conflict')).body.expires_at, end);
+  // The cron job: profile first, then the finished row.
+  const later = Date.parse(end) + 60000;
+  calls = server({ rows: [{ id: 'r7', user_id: ID(4) }] });
+  assert.equal(await endHiddenMutes({}, later), 1);
+  assert.deepEqual(calls.map((c) => c.method), ['PATCH', 'DELETE']);
+  assert.deepEqual(calls[0].body, { shadow_banned: false });
+  assert.ok(calls[0].url.includes(ID(4)));
+  assert.ok(calls[1].url.includes('id=in.(r7)') && calls[1].url.includes('expires_at=lte.'));
+  calls = server();
+  assert.equal(await endHiddenMutes({}, later), 0);
+  assert.equal(calls.length, 0);
+});
+
+test('a failed profile stops the change before the row', async () => {
+  const calls = server({ rows: [chat()] });
+  const inner = globalThis.fetch;
+  globalThis.fetch = async (u, init = {}) => (init.method === 'PATCH' ? new Response('', { status: 500 }) : inner(u, init));
+  assert.equal((await change('Mo', ID(4), { scope: 'chat', permanent: true })).status, 502);
+  assert.equal(calls.length, 0);
+});
+
+test('lifting ends row and profile, whichever button is used', async () => {
+  const gone = (calls, scope) => calls.some((c) => c.method === 'DELETE' && c.url.includes('user_restrictions?') && c.url.includes(scope));
+  let calls = server({ rows: [chat({ scope: 'shadow_mute' })] });
+  assert.equal((await as('Mo', `/api/admin/users/${ID(4)}/unrestrict`, { scopes: ['shadow_mute'] })).status, 200);
+  assert.ok(gone(calls, 'shadow_mute'));
+  assert.deepEqual(flagsOf(calls), { shadow_banned: false });
+  calls = server();
+  assert.equal((await as('Root', `/api/admin/users/${ID(4)}/shadow-ban`, { enable: false })).status, 200);
+  assert.ok(gone(calls, 'shadow_mute'));
+  assert.deepEqual(flagsOf(calls), { shadow_banned: false });
+  for (const [path, body] of [
+    [`/api/admin/users/${ID(4)}/temp-mute`, { duration_minutes: 0 }],
+    [`/api/admin/users/${ID(4)}/unmute`, {}],
+    ['/api/moderation/unmute-user', { user_id: ID(4) }],
+  ]) {
+    calls = server();
+    assert.equal((await as('Mo', path, body)).status, 200, path);
+    assert.ok(gone(calls, 'eq.chat'), path);
+    assert.deepEqual(flagsOf(calls), { muted_until: null }, path);
+  }
+  // A new mute leaves a stored block alone.
+  calls = server();
+  assert.equal((await as('Mo', `/api/admin/users/${ID(4)}/temp-mute`, { duration_minutes: 5 })).status, 200);
+  assert.equal(gone(calls, 'eq.chat'), false);
+});
+
+test('a new area block replaces the end in the profile', async () => {
+  const calls = server({ uli: { muted_until: MUTED_FOREVER } });
+  assert.equal((await as('Mo', `/api/admin/users/${ID(4)}/restrict`, { scopes: ['chat', 'shadow_mute'], duration_h: 24 })).status, 200);
+  const row = calls.find((c) => c.url.includes('user_restrictions?on_conflict')).body[0];
+  assert.deepEqual(flagsOf(calls), { muted_until: row.expires_at, shadow_banned: true });
+});
+
+test('undoing a mute does not lift a block changed since', async () => {
+  const undo = async (rows) => {
+    const calls = server({ rows });
+    const inner = globalThis.fetch;
+    globalThis.fetch = async (u, init = {}) => (String(u).includes('admin_audit_log?id=eq.') && !init.method
+      ? Response.json([{ id: 'a1', undo_payload: { action: 'temp_unmute', user_id: ID(4) } }]) : inner(u, init));
+    return { r: await as('Root', '/api/admin/audit-log/a1/undo', {}), calls };
+  };
+  const kept = await undo([chat()]);
+  assert.equal(kept.r.status, 409);
+  assert.equal(flagsOf(kept.calls), undefined);
+  const done = await undo([]);
+  assert.equal(done.r.status, 200);
+  assert.deepEqual(flagsOf(done.calls), { muted_until: null });
 });

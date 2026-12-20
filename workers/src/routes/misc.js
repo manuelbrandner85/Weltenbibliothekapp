@@ -3,7 +3,7 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
 import { requireAdmin, verifyAnonJwt } from '../lib/auth.js';
 import { UUID_RE, allowed, clampInt, pgValue, profileForUid, resolveActor } from '../lib/actor.js';
-import { canonicalUserId, checkOutranks, logAudit, outOfReach } from '../lib/admin-helpers.js';
+import { canonicalUserId, checkOutranks, endAreaBlock, logAudit, outOfReach } from '../lib/admin-helpers.js';
 import { rateLimitKey } from '../../media.mjs';
 import {
   chatFlagId, fileChatReport, fileCommentReport, findCommunityItem, listChatFlags, removeCommunityItem, updateReportStatus,
@@ -271,6 +271,7 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
           const checked = await checkOutranks(auth.caller, target, svcHeaders);
           if (checked.error) return errorResponse(checked.error.message, checked.error.status);
           const { profileId } = checked;
+          if (!await endAreaBlock(svcHeaders, profileId, 'chat')) return errorResponse('Stummschaltung aufheben hat nicht geklappt.', 502);
           const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${pgValue(profileId)}`, {
             method: 'PATCH', headers: svcHeaders,
             body: JSON.stringify({ muted_until: null }),

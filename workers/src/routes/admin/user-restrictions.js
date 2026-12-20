@@ -4,7 +4,7 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { linkProfile } from '../../lib/profile-link.js';
 import { warnPerson } from '../../lib/warnings.js';
 import { UUID_RE, profileForUid } from '../../lib/actor.js';
-import { loadBlocks } from './block-change.js';
+import { loadBlocks, profileFlags } from './block-change.js';
 
 export const RESTRICTION_SCOPES = [
   'chat', 'livestream', 'direct_messages', 'shadow_mute',
@@ -107,6 +107,11 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
             const prRows = pr.ok ? await pr.json().catch(() => []) : [];
             username = prRows[0]?.username || null;
           } catch (_) {}
+
+          const flags = profileFlags(scopes, expiresAt);
+          if (flags && !await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
+            method: 'PATCH', headers: svcHeaders, body: JSON.stringify(flags),
+          }).then((r) => r.ok, () => false)) return errorResponse('Die Sperre ließ sich nicht setzen. Bitte nochmal versuchen.', 502);
 
           const rowsToUpsert = scopes.map((scope) => ({
             user_id: userId, username, scope, reason,

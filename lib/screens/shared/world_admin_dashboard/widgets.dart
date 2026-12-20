@@ -534,8 +534,9 @@ class _UserTile extends StatelessWidget {
                   _MiniPill(
                     label: '🔇 Stumm',
                     color: Colors.blueGrey,
-                    tooltip:
-                        'Stumm bis ${user.mutedUntil?.toLocal().toString().substring(0, 16) ?? '?'}',
+                    tooltip: (user.mutedUntil?.year ?? 0) > 9000
+                        ? 'Dauerhaft stumm'
+                        : 'Stumm bis ${user.mutedUntil?.toLocal().toString().substring(0, 16) ?? '?'}',
                   ),
                 // v123: Bot-Verdacht Badge
                 if (user.isBotSuspect)
