@@ -410,6 +410,10 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           _DetailRow('Über sich', profile['bio'] as String, Icons.info_rounded),
         _DetailRow('Kennung', widget.user.userId, Icons.fingerprint_rounded),
 
+        RunningBlocks(
+            name: widget.user.displayName ?? widget.user.username,
+            profileId: _profileId),
+
         if (_needsLink(profile)) _buildLinkSection(),
 
         if (warnings.isNotEmpty) ...[

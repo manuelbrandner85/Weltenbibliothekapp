@@ -7,12 +7,13 @@ import 'admin_api_client.dart';
 
 /// An area closed for a person.
 class ActiveBlock {
-  const ActiveBlock(this.scope, {this.until});
+  const ActiveBlock(this.scope, {this.until, this.reason = ''});
 
   final String scope;
 
   /// Null = for good.
   final DateTime? until;
+  final String reason;
 
   static List<ActiveBlock> parse(Map<String, dynamic> data, DateTime now) {
     final rows = data['restrictions'];
@@ -26,7 +27,8 @@ class ActiveBlock {
           ? null
           : DateTime.tryParse(r['expires_at']?.toString() ?? '');
       if (until != null && !until.isAfter(now)) continue;
-      out.add(ActiveBlock(scope, until: until?.toLocal()));
+      out.add(ActiveBlock(scope,
+          until: until?.toLocal(), reason: r['reason']?.toString() ?? ''));
     }
     return out;
   }
@@ -38,6 +40,18 @@ const Map<String, String> moderationAreas = {
   'livestream': 'Livestream',
   'direct_messages': 'Private Räume und Anrufe',
   'all': 'Ganze App',
+};
+
+/// Every area a block can have, as it is named for people.
+const Map<String, String> blockAreaNames = {
+  ...moderationAreas,
+  'shadow_mute': 'Still stumm',
+  'create_articles': 'Beiträge schreiben',
+  'create_pins': 'Orte eintragen',
+  'comment': 'Kommentieren',
+  'earn_xp': 'Punkte sammeln',
+  'spirit_tools': 'Werkzeuge der Energie',
+  'research_tools': 'Recherche-Werkzeuge',
 };
 
 /// Hours per choice; 0 = for good.
@@ -63,9 +77,12 @@ String? moderationAccountId(String? identity) {
 class ModerationActions {
   const ModerationActions();
 
-  Future<List<ActiveBlock>> blocksOf(String accountId) async {
+  /// The chat knows the sign-in, the admin area the profile ([isProfileId]).
+  Future<List<ActiveBlock>> blocksOf(String accountId,
+      {bool isProfileId = false}) async {
     final data = await AdminApiClient.instance
-        .getJson('/api/admin/users/$accountId/restrictions?uid=1');
+        .getJson('/api/admin/users/$accountId/restrictions'
+            '${isProfileId ? '' : '?uid=1'}');
     return ActiveBlock.parse(data, DateTime.now());
   }
 
@@ -78,10 +95,32 @@ class ModerationActions {
         'reason': reason.trim().isEmpty ? 'Regelverstoß' : reason.trim(),
       });
 
-  Future<String?> unblock(String accountId, String scope) =>
-      _post('/api/admin/users/$accountId/unrestrict?uid=1', {
-        'scopes': [scope],
-      });
+  Future<String?> unblock(String accountId, String scope,
+          {bool isProfileId = false}) =>
+      _post(
+          '/api/admin/users/$accountId/unrestrict'
+          '${isProfileId ? '' : '?uid=1'}',
+          {
+            'scopes': [scope],
+          });
+
+  /// Another end or reason for a running block. [until] null = for good;
+  /// with [keepEnd] only the reason changes.
+  Future<String?> changeBlock(String accountId, String scope,
+          {DateTime? until,
+          bool keepEnd = false,
+          String reason = '',
+          bool isProfileId = false}) =>
+      _post(
+          '/api/admin/users/$accountId/block-change'
+          '${isProfileId ? '' : '?uid=1'}',
+          {
+            'scope': scope,
+            if (!keepEnd && until == null) 'permanent': true,
+            if (!keepEnd && until != null)
+              'expires_at': until.toUtc().toIso8601String(),
+            if (reason.trim().isNotEmpty) 'reason': reason.trim(),
+          });
 
   Future<String?> pin(String roomId, String messageId, String preview) => _post(
       '/api/moderation/pin',

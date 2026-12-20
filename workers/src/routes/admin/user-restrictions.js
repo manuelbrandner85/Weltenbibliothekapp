@@ -3,21 +3,44 @@ import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { linkProfile } from '../../lib/profile-link.js';
 import { warnPerson } from '../../lib/warnings.js';
-import { profileForUid } from '../../lib/actor.js';
+import { UUID_RE, profileForUid } from '../../lib/actor.js';
+import { loadBlocks } from './block-change.js';
+
+export const RESTRICTION_SCOPES = [
+  'chat', 'livestream', 'direct_messages', 'shadow_mute',
+  'create_articles', 'create_pins', 'comment', 'earn_xp',
+  'spirit_tools', 'research_tools', 'all',
+];
+export const SCOPE_LABELS = {
+  chat: 'Chat', livestream: 'Livestream', direct_messages: 'Private Räume und Anrufe',
+  shadow_mute: 'Shadow-Mute', create_articles: 'Beiträge schreiben',
+  create_pins: 'Orte eintragen', comment: 'Kommentieren',
+  earn_xp: 'Punkte sammeln',
+  spirit_tools: 'Spirit-Tools', research_tools: 'Recherche-Tools',
+  all: 'Vollsperrung',
+};
 
 /** Ends area blocks ([scopes] or all of them, then also the ban). True when everything worked. */
 async function liftBlocks(svcHeaders, ids, scopes) {
   const quoted = (values) => [...new Set(values)].map((v) => encodeURIComponent(JSON.stringify(String(v)))).join(',');
   const list = quoted(ids);
+  // Older device ids have no profile row under that id.
+  const people = quoted(ids.filter((v) => UUID_RE.test(String(v))));
   const call = (target, init) => fetch(`${SUPABASE_URL}/rest/v1/${target}`, { headers: svcHeaders, ...init })
     .then((r) => r.ok, () => false);
   if (scopes) {
-    return call(`user_restrictions?user_id=in.(${list})&scope=in.(${quoted(scopes)})`, { method: 'DELETE' });
+    const flags = {
+      ...(scopes.includes('chat') ? { muted_until: null } : {}),
+      ...(scopes.includes('shadow_mute') ? { shadow_banned: false } : {}),
+    };
+    const rows = await call(`user_restrictions?user_id=in.(${list})&scope=in.(${quoted(scopes)})`, { method: 'DELETE' });
+    if (!people || !Object.keys(flags).length) return rows;
+    return (await call(`profiles?id=in.(${people})`, { method: 'PATCH', body: JSON.stringify(flags) })) && rows;
   }
   const done = await Promise.all([
     call(`user_restrictions?user_id=in.(${list})`, { method: 'DELETE' }),
     call(`admin_bans?user_id=in.(${list})`, { method: 'DELETE' }),
-    call(`profiles?id=in.(${list})`, { method: 'PATCH', body: JSON.stringify({ is_banned: false }) }),
+    !people || call(`profiles?id=in.(${people})`, { method: 'PATCH', body: JSON.stringify({ is_banned: false, muted_until: null, shadow_banned: false }) }),
   ]);
   return done.every(Boolean);
 }
@@ -39,33 +62,15 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
       // ════════════════════════════════════════════════════════════════
       // v117 Feature: Granulare, kategorisierte Sperren (user_restrictions)
       // ════════════════════════════════════════════════════════════════
-      const RESTRICTION_SCOPES = [
-        'chat', 'livestream', 'direct_messages', 'shadow_mute',
-        'create_articles', 'create_pins', 'comment', 'earn_xp',
-        'spirit_tools', 'research_tools', 'all',
-      ];
-      const SCOPE_LABELS = {
-        chat: 'Chat', livestream: 'Livestream', direct_messages: 'Private Räume und Anrufe',
-        shadow_mute: 'Shadow-Mute', create_articles: 'Beiträge schreiben',
-        create_pins: 'Orte eintragen', comment: 'Kommentieren',
-        earn_xp: 'Punkte sammeln',
-        spirit_tools: 'Spirit-Tools', research_tools: 'Recherche-Tools',
-        all: 'Vollsperrung',
-      };
-
       // ── GET /api/admin/users/:userId/restrictions ───────────────────
       if (method === 'GET' && path.includes('/users/') && path.endsWith('/restrictions')) {
         try {
           const rawUserId = await personId(env, url, path.split('/')[4]);
           if (!rawUserId) return errorResponse('userId fehlt', 400);
           const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
-          const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(userId)}` +
-              `&select=id,scope,reason,is_permanent,expires_at,created_by,created_at&order=created_at.desc`,
-            { headers: svcHeaders },
-          );
-          const rows = res.ok ? await res.json().catch(() => []) : [];
-          return jsonResponse({ success: true, restrictions: rows });
+          const now = await loadBlocks(svcHeaders, userId);
+          if (!now) return errorResponse('Die Sperren ließen sich nicht laden.', 502);
+          return jsonResponse({ success: true, restrictions: now.rows });
         } catch (e) { return errorResponse(`Restrictions-Fehler: ${e.message}`); }
       }
 

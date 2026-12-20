@@ -1,7 +1,7 @@
-// GamificationExtendedService — Cluster K Services (K1-K3, K5, K6).
+// GamificationExtendedService — Cluster K Services (K1-K3, K6).
 //
 // Aggregiert die Logik für Achievement-Tiers, Daily-Challenges,
-// Weekly-Leaderboard, Guild-Quests und Destiny-Weekly-Draw in einem
+// Weekly-Leaderboard und Destiny-Weekly-Draw in einem
 // Service. K4 (Skill-Tree-Prerequisites) ist rein UI-seitig — Daten
 // liegen im skill_tree-Modul.
 
@@ -117,44 +117,6 @@ class GamificationExtendedService {
       return true;
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Weekly XP report: $e');
-      return false;
-    }
-  }
-
-  // K5: Guild-Quest dieser Woche ────────────────────────────────
-  Future<Map<String, dynamic>?> currentGuildQuest(String guildId) async {
-    try {
-      final week = _weekStart();
-      final res = await _s
-          .from('guild_quests')
-          .select()
-          .eq('guild_id', guildId)
-          .eq('week_start', week)
-          .maybeSingle();
-      return res == null ? null : Map<String, dynamic>.from(res as Map);
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ GuildQuest: $e');
-      return null;
-    }
-  }
-
-  Future<bool> contributeToGuildQuest({
-    required String guildId,
-    required int xpDelta,
-  }) async {
-    try {
-      final current = await currentGuildQuest(guildId);
-      if (current == null) return false;
-      final newXp = (current['current_xp'] as int? ?? 0) + xpDelta;
-      final target = current['target_xp'] as int? ?? 500;
-      final completed = newXp >= target && current['completed_at'] == null;
-      await _s.from('guild_quests').update({
-        'current_xp': newXp,
-        if (completed) 'completed_at': DateTime.now().toIso8601String(),
-      }).eq('id', current['id']);
-      return true;
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ Guild contribute: $e');
       return false;
     }
   }

@@ -49,6 +49,9 @@ const _auditTexts = <String, String>{
   'bulk_warn': '{a} hat {n} Personen verwarnt.',
   'restrict': '{a} hat Bereiche für {z} gesperrt.',
   'unrestrict': '{a} hat Bereiche für {z} wieder freigegeben.',
+  'restrict_change': '{a} hat eine Sperre von {zd} geändert.',
+  'ban_change': '{a} hat die Sperre von {zd} geändert.',
+  'guild_remove': '{a} hat die Gilde „{z}“ entfernt.',
   'role_promote': '{a} hat {zd} die Rolle „{r}“ gegeben.',
   'role_change': '{a} hat {zd} die Rolle „{r}“ gegeben.',
   'role_change_explicit': '{a} hat {zd} die Rolle „{r}“ gegeben.',
@@ -80,13 +83,13 @@ const _auditTexts = <String, String>{
   'push_topic': '{a} hat die Mitteilung „{t}“ verschickt.',
   'push_history_clear': '{a} hat den Verlauf der Mitteilungen geleert.',
   'direct_push': '{a} hat {zd} die Nachricht „{t}“ geschickt.',
-  'announcement_scheduled': '{a} hat die Mitteilung „{t}“ geplant.',
-  'announcement_edit': '{a} hat die geplante Mitteilung „{t}“ geändert.',
-  'announcement_delete': '{a} hat die geplante Mitteilung „{t}“ gelöscht.',
+  'announcement_scheduled': '{a} hat die Nachricht „{t}“ geplant.',
+  'announcement_edit': '{a} hat die geplante Nachricht „{t}“ geändert.',
+  'announcement_delete': '{a} hat die geplante Nachricht „{t}“ gelöscht.',
   'app_config_update': '{a} hat die Update-Angaben geändert.',
   'update_rollout': '{a} hat die Verteilung des Updates geändert.',
-  'feature_flag_enable': '{a} hat den Schalter „{t}“ eingeschaltet.',
-  'feature_flag_disable': '{a} hat den Schalter „{t}“ ausgeschaltet.',
+  'feature_flag_enable': '{a} hat „{t}“ eingeschaltet.',
+  'feature_flag_disable': '{a} hat „{t}“ ausgeschaltet.',
   'article_edit': '{a} hat den Artikel „{t}“ geändert.',
   'article_ai_create': '{a} hat den Artikel „{t}“ erstellt.',
   'article_ai_update': '{a} hat den Artikel „{t}“ geändert.',
@@ -130,6 +133,13 @@ const _auditTexts = <String, String>{
   'live_end': '{a} hat einen Livestream beendet.',
 };
 
+/// Name of a switch for the team: "Wartung" or "Infokarte in Materie".
+String adminSwitchName(String key) => key == 'maintenance'
+    ? 'Wartung'
+    : key.startsWith('banner_')
+        ? 'Infokarte in ${_adminWorldName(key.substring(7))}'
+        : 'Schalter $key';
+
 Map<String, dynamic> _auditValues(Map<String, dynamic> l) {
   for (final v in [l['values'], l['details']]) {
     if (v is Map) return Map<String, dynamic>.from(v);
@@ -157,9 +167,11 @@ String auditSentence(Map<String, dynamic> l) {
       _auditFirst(v, ['username']);
   // An id is no name: say "a person" instead of showing it.
   final target = raw == null || _auditId.hasMatch(raw) ? null : raw;
-  final title = _auditFirst(v, [
-    'title', 'topic', 'name', 'ort', 'module_code', 'key', //
-  ]);
+  final title = key.startsWith('feature_flag')
+      ? adminSwitchName('${v['key'] ?? ''}')
+      : _auditFirst(v, [
+          'title', 'topic', 'name', 'ort', 'module_code', 'key', //
+        ]);
   final count = _auditFirst(v, [
     'count', 'recipients', 'deleted', 'people', //
   ]);
@@ -203,6 +215,7 @@ String auditExtra(Map<String, dynamic> l) {
   return [
     if (amount != null) '$amount Punkte',
     if (until.isNotEmpty) 'bis $until',
+    if (until.isEmpty && v['permanent'] == true) 'dauerhaft',
     if (runAt.isNotEmpty) 'für $runAt',
     if (world != null) 'Welt: ${_adminWorldName(world)}',
     if (reason != null) 'Grund: $reason',
@@ -228,7 +241,7 @@ String auditGroup(String action) {
   if (has('warn')) return 'warnungen';
   if (has('role|xp_')) return 'rollen';
   if (has('ban|mute|restrict|blacklist|strike')) return 'sperren';
-  if (has('message|chat|report')) return 'chat';
+  if (has('message|chat|report|guild')) return 'chat';
   if (has('push|announcement')) return 'mitteilungen';
   if (has('module|article|video|podcast|karten|content|tool|suggestion')) {
     return 'inhalte';

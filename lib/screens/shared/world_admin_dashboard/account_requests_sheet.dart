@@ -3,18 +3,28 @@
 part of '../world_admin_dashboard.dart';
 
 // ═════════════════════════════════════════════════════════════════════════════
-// v117: ACCOUNT-REQUESTS-SHEET -- Antraege + Loesch-Blacklist verwalten
+// v117: ACCOUNT REQUESTS -- own area: open requests and locked names
 // ═════════════════════════════════════════════════════════════════════════════
-class _AccountRequestsSheet extends StatefulWidget {
+class _AccountRequestsSection extends StatefulWidget {
   final Color accent, accentBright;
-  const _AccountRequestsSheet(
-      {required this.accent, required this.accentBright});
+
+  /// After a decision: the number on the start page changes.
+  final VoidCallback? onChanged;
+
+  /// Screenshot tests only.
+  final List<Map<String, dynamic>>? sample;
+  const _AccountRequestsSection(
+      {required this.accent,
+      required this.accentBright,
+      this.onChanged,
+      this.sample});
 
   @override
-  State<_AccountRequestsSheet> createState() => _AccountRequestsSheetState();
+  State<_AccountRequestsSection> createState() =>
+      _AccountRequestsSectionState();
 }
 
-class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
+class _AccountRequestsSectionState extends State<_AccountRequestsSection> {
   List<Map<String, dynamic>> _requests = [];
   List<Map<String, dynamic>> _blacklist = [];
   bool _loading = true;
@@ -29,6 +39,11 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
   }
 
   Future<void> _load() async {
+    if (widget.sample != null) {
+      _requests = widget.sample!;
+      _loading = false;
+      return;
+    }
     setState(() {
       _loading = true;
       _error = null;
@@ -77,6 +92,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
     setState(() => _busy = false);
     if (ok) {
       _toast(approve ? 'Angenommen.' : 'Abgelehnt.');
+      widget.onChanged?.call();
       await _load();
     } else {
       _toast('Das hat nicht geklappt: ${_lastAdminError()}');
@@ -115,7 +131,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
         'reactivation' => 'Möchte wieder mitmachen',
         'appeal' => 'Einspruch gegen eine Sperre',
         'self_deletion' => 'Möchte das Konto löschen',
-        'profile_link' => '🔗 Konto verknüpfen',
+        'profile_link' => 'Möchte ein Konto verknüpfen',
         _ => 'Antrag',
       };
 
@@ -143,54 +159,47 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      initialChildSize: 0.85,
-      minChildSize: 0.5,
-      maxChildSize: 0.95,
-      expand: false,
-      builder: (ctx, scroll) => Container(
-        decoration: const WBBoxDecoration(
-          color: Color(0xFF0C0A09),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-        ),
-        child: Column(
-          children: [
-            const SizedBox(height: 10),
-            Container(
-              width: 40,
-              height: 4,
-              decoration: WBBoxDecoration(
-                color: Colors.white24,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _tabChip('Anträge (${_requests.length})', 0),
-                const SizedBox(width: 8),
-                _tabChip('Gesperrte Namen (${_blacklist.length})', 1),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Expanded(
-              child: _loading
-                  ? const WBListLoading()
-                  : _error != null
-                      ? _AdminLoadError(message: _error!, onRetry: _load)
-                      : _tab == 0
-                          ? _buildRequests(scroll)
-                          : _buildBlacklist(scroll),
-            ),
-          ],
-        ),
+    return Column(children: [
+      const SizedBox(height: 12),
+      Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        children: [
+          _tabChip('Anträge (${_requests.length})', 0),
+          _tabChip('Gesperrte Namen (${_blacklist.length})', 1),
+        ],
       ),
-    );
+      const SizedBox(height: 8),
+      Expanded(
+        child: _loading
+            ? const WBListLoading()
+            : _error != null
+                ? _AdminLoadError(message: _error!, onRetry: _load)
+                : RefreshIndicator(
+                    onRefresh: _load,
+                    color: widget.accent,
+                    child: _tab == 0 ? _buildRequests() : _buildBlacklist(),
+                  ),
+      ),
+    ]);
+  }
+
+  Widget _nothing(String text) => ListView(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 60, 24, 24),
+          child: Text(text,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white70, fontSize: 15)),
+        ),
+      ]);
+
+  static String _when(dynamic iso) {
+    final t = _adminWhen(iso);
+    return t.isEmpty ? '' : ', $t';
   }
 
   Widget _tabChip(String label, int idx) => ChoiceChip(
-        label: Text(label, style: const TextStyle(fontSize: 12)),
+        label: Text(label, style: const TextStyle(fontSize: 14)),
         selected: _tab == idx,
         onSelected: (_) => setState(() => _tab = idx),
         selectedColor: widget.accent.withValues(alpha: 0.4),
@@ -199,15 +208,12 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
             TextStyle(color: _tab == idx ? Colors.white : Colors.white54),
       );
 
-  Widget _buildRequests(ScrollController scroll) {
+  Widget _buildRequests() {
     if (_requests.isEmpty) {
-      return const Center(
-        child: Text('Keine offenen Anträge.',
-            style: TextStyle(color: Colors.white60)),
-      );
+      return _nothing('Keine offenen Anträge.');
     }
     return ListView.builder(
-      controller: scroll,
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(14, 4, 14, 28),
       itemCount: _requests.length,
       itemBuilder: (ctx, i) {
@@ -224,30 +230,27 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [
-                Expanded(
-                  child: Text(_typeLabel(r['type'] as String?),
-                      style: TextStyle(
-                          color: widget.accentBright,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15)),
-                ),
-                const SizedBox(width: 8),
-                Text('@${r['username'] ?? r['user_id'] ?? '?'}',
-                    style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
-              ]),
+              Text(_typeLabel(r['type'] as String?),
+                  style: TextStyle(
+                      color: widget.accentBright,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16)),
+              const SizedBox(height: 3),
+              Text(
+                  '${r['username'] ?? 'Ohne Namen'}'
+                  '${_when(r['created_at'])}',
+                  style: const TextStyle(color: Colors.white60, fontSize: 14)),
               if (r['restriction_scope'] != null) ...[
                 const SizedBox(height: 3),
                 Text('Gesperrt: ${_scopeName(r['restriction_scope'])}',
                     style:
-                        const TextStyle(color: Colors.white60, fontSize: 12)),
+                        const TextStyle(color: Colors.white60, fontSize: 14)),
               ],
               if (msg.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Text(msg,
-                    style:
-                        const TextStyle(color: Colors.white70, fontSize: 12)),
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 15, height: 1.4)),
               ],
               const SizedBox(height: 10),
               Row(children: [
@@ -259,7 +262,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.redAccent,
                       side: const BorderSide(color: Colors.redAccent),
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      minimumSize: const Size(0, 48),
                     ),
                   ),
                 ),
@@ -272,7 +275,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green.shade700,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      minimumSize: const Size(0, 48),
                     ),
                   ),
                 ),
@@ -284,15 +287,12 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
     );
   }
 
-  Widget _buildBlacklist(ScrollController scroll) {
+  Widget _buildBlacklist() {
     if (_blacklist.isEmpty) {
-      return const Center(
-        child: Text('Kein Name ist gesperrt.',
-            style: TextStyle(color: Colors.white60)),
-      );
+      return _nothing('Kein Name ist gesperrt.');
     }
     return ListView.builder(
-      controller: scroll,
+      physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(14, 4, 14, 28),
       itemCount: _blacklist.length,
       itemBuilder: (ctx, i) {
@@ -316,9 +316,9 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('@${b['username_lower'] ?? '?'}',
+                  Text('${b['username_lower'] ?? 'Ohne Namen'}',
                       style:
-                          const TextStyle(color: Colors.white, fontSize: 13)),
+                          const TextStyle(color: Colors.white, fontSize: 15)),
                   const SizedBox(height: 2),
                   Text(
                       '${const {
@@ -328,18 +328,18 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                             'blocked':
                                 'Gesperrt, weil das Konto gelöscht wurde',
                           }[status] ?? 'Gesperrt'}',
-                      style: TextStyle(color: statusColor, fontSize: 12)),
+                      style: TextStyle(color: statusColor, fontSize: 14)),
                   if (b['reason'] != null)
                     Text('Grund: ${b['reason']}',
                         style: const TextStyle(
-                            color: Colors.white60, fontSize: 12)),
+                            color: Colors.white60, fontSize: 14)),
                 ],
               ),
             ),
             TextButton(
               onPressed: _busy ? null : () => _freeBlacklist(b),
               child: const Text('Freigeben',
-                  style: TextStyle(color: Colors.tealAccent, fontSize: 12)),
+                  style: TextStyle(color: Colors.tealAccent, fontSize: 14)),
             ),
           ]),
         );

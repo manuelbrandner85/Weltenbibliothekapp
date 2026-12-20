@@ -29,7 +29,8 @@ class _Service extends ModerationActions {
   const _Service();
 
   @override
-  Future<List<ActiveBlock>> blocksOf(String accountId) async =>
+  Future<List<ActiveBlock>> blocksOf(String accountId,
+          {bool isProfileId = false}) async =>
       [ActiveBlock('livestream', until: DateTime(2026, 12, 27, 18, 30))];
 }
 

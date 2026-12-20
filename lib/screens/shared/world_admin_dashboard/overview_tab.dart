@@ -307,7 +307,7 @@ class _RoleGuideCardState extends State<_RoleGuideCard> {
         'Punkte geben und abziehen',
         'Rollen ändern bis Moderator und Redaktion',
         'Module für einzelne Personen freischalten',
-        'Ankündigungen planen und das Protokoll lesen',
+        'Nachrichten planen und das Protokoll lesen',
         'Fehlende Profile anlegen',
       ],
       'cannot': <String>[

@@ -18,7 +18,7 @@ class _ControlTab extends StatefulWidget {
 class _ControlTabState extends State<_ControlTab>
     with SingleTickerProviderStateMixin {
   late TabController _tabCtrl;
-  static const _tabs = ['Schalter', 'Ankündigungen', 'Inhalte'];
+  static const _tabs = ['Infokarten', 'Geplante Nachrichten', 'Inhalte'];
 
   @override
   void initState() {
@@ -218,7 +218,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
 
   static String _title(String key) {
     if (key == 'maintenance') return 'Wartung (ganze App)';
-    return 'Hinweis in ${_worldName(_worldOf(key) ?? '')}';
+    return 'Infokarte in ${_worldName(_worldOf(key) ?? '')}';
   }
 
   Map<String, dynamic> _row(String key) =>
@@ -312,7 +312,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
     setState(() => _processing = false);
     if (saved) {
       _snack(turnedOff
-          ? 'Text gelöscht. Der Hinweis ist jetzt aus.'
+          ? 'Text gelöscht. Die Infokarte ist jetzt aus.'
           : 'Text gespeichert');
       _load();
     } else {
@@ -342,7 +342,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
     if (!mounted) return;
     setState(() => _processing = false);
     if (failed.isEmpty) {
-      _snack('Hinweis ist jetzt in allen vier Welten an');
+      _snack('Die Infokarte ist jetzt in allen vier Welten an');
     } else {
       _snack('Nicht gespeichert für: ${failed.join(', ')}', error: true);
     }
@@ -596,9 +596,10 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                 Expanded(
                   child: Text(
                       'Schalter an und Text eingetragen: Alle Nutzer sehen '
-                      'den Hinweis innerhalb von etwa 5 Minuten oben in der '
-                      'App. Jeder kann ihn wegklicken, bei neuem Text '
-                      'erscheint er wieder.',
+                      'die Infokarte innerhalb von etwa 5 Minuten oben in '
+                      'der App. Jeder kann sie wegklicken, bei neuem Text '
+                      'erscheint sie wieder. Eine Nachricht in die Glocke '
+                      'schickst du unter „Geplante Nachrichten“.',
                       style: TextStyle(
                           color: Colors.white, fontSize: 14, height: 1.4)),
                 ),
@@ -612,9 +613,9 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                 textAlign: TextAlign.center),
           ),
         _sectionHeader('Ganze App',
-            'Wartungshinweis auf der Startseite und in allen Welten'),
+            'Wartungskarte auf der Startseite und in allen Welten'),
         _flagCard('maintenance', isRoot),
-        _sectionHeader('Je Welt', 'Ein Hinweis oben in einer Welt'),
+        _sectionHeader('Je Welt', 'Eine Infokarte oben in einer Welt'),
         if (isRoot)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -1121,7 +1122,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       if (mounted) {
         setState(() {
           _loading = false;
-          _error = _adminErr(e, what: 'Das Laden der Ankündigungen');
+          _error = _adminErr(e, what: 'Das Laden der geplanten Nachrichten');
         });
       }
     }
@@ -1147,7 +1148,8 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-          title: Text(item == null ? 'Neue Ankündigung' : 'Ankündigung ändern',
+          title: Text(
+              item == null ? 'Neue Nachricht planen' : 'Nachricht ändern',
               style: const TextStyle(color: Colors.white, fontSize: 18)),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -1280,11 +1282,11 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF161311),
-        title: const Text('Ankündigung löschen?',
+        title: const Text('Geplante Nachricht löschen?',
             style: TextStyle(color: Colors.white)),
         content: const Text(
-            'Die Ankündigung wird entfernt und nicht mehr gezeigt. Das lässt '
-            'sich nicht rückgängig machen.',
+            'Die Nachricht geht dann nicht raus. Das lässt sich nicht '
+            'rückgängig machen.',
             style: TextStyle(color: Colors.white70, fontSize: 15)),
         actions: [
           TextButton(
@@ -1305,7 +1307,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
     if (!mounted) return;
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Ankündigung gelöscht'),
+        content: Text('Geplante Nachricht gelöscht'),
       ));
       _load();
     } else {
@@ -1335,6 +1337,16 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       ListView(
         padding: const EdgeInsets.all(12),
         children: [
+          const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: Text(
+                'Eine geplante Nachricht kommt zur gewählten Zeit in die '
+                'Glocke der App, auf Wunsch auch aufs Handy. Eine Karte, die '
+                'oben in einer Welt stehen bleibt, findest du unter '
+                '„Infokarten und Wartung“.',
+                style: TextStyle(
+                    color: Colors.white70, fontSize: 14, height: 1.4)),
+          ),
           ..._items.map((item) {
             final id = item['id']?.toString() ?? '';
             final title = item['title']?.toString() ?? '';
@@ -1433,7 +1445,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
             const Center(
                 child: Padding(
               padding: EdgeInsets.all(24),
-              child: Text('Keine Ankündigungen geplant',
+              child: Text('Keine Nachricht geplant',
                   style: TextStyle(color: Colors.white60)),
             )),
           const SizedBox(height: 80),
@@ -1675,7 +1687,7 @@ Widget adminFlagEditorPreview(
     backgroundColor: _kAdminBg,
     body: Center(
       child: _NoticeEditorDialog(
-        title: maintenance ? 'Wartung (ganze App)' : 'Hinweis in Materie',
+        title: maintenance ? 'Wartung (ganze App)' : 'Infokarte in Materie',
         initial: maintenance
             ? NoticeValue(
                 text: 'Wir ziehen auf einen neuen Server um.',

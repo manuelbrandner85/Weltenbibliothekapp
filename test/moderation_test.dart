@@ -17,7 +17,9 @@ class _Fake extends ModerationActions {
   final List<String> calls = [];
 
   @override
-  Future<List<ActiveBlock>> blocksOf(String accountId) async => blocks;
+  Future<List<ActiveBlock>> blocksOf(String accountId,
+          {bool isProfileId = false}) async =>
+      blocks;
 
   @override
   Future<String?> block(String accountId, List<String> scopes,
@@ -27,7 +29,8 @@ class _Fake extends ModerationActions {
   }
 
   @override
-  Future<String?> unblock(String accountId, String scope) async {
+  Future<String?> unblock(String accountId, String scope,
+      {bool isProfileId = false}) async {
     calls.add('unblock $accountId $scope');
     blocks = const [];
     return problem;

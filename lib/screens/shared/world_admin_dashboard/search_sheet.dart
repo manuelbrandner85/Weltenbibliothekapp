@@ -1,6 +1,7 @@
 // GLOBAL ADMIN SEARCH: part of world_admin_dashboard library.
 //
 // Opens a bottom sheet with ONE search field that fans out to:
+//   - areas      (name, line and other words for it)
 //   - members    (name and username)
 //   - articles   (title and summary)
 //   - videos     (title and category)
@@ -12,7 +13,7 @@
 part of '../world_admin_dashboard.dart';
 
 class _GlobalSearchResult {
-  final String group; // 'users' | 'articles' | 'videos' | 'audit'
+  final String group; // 'areas' | 'users' | 'articles' | 'videos' | 'audit'
   final String title;
   final String? subtitle;
   final IconData icon;
@@ -125,7 +126,17 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
     // A newer search has its own answer.
     if (!mounted || q != _query) return;
     setState(() {
-      _results = [for (final g in groups) ...g];
+      _results = [
+        for (final s in _searchSections(q, widget.role))
+          _GlobalSearchResult(
+            group: 'areas',
+            title: s.title,
+            subtitle: s.subtitle,
+            icon: s.icon,
+            onTap: () => _jump(s.key, ''),
+          ),
+        for (final g in groups) ...g,
+      ];
       _failed = failed;
       _loading = false;
     });
@@ -217,6 +228,8 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
 
   String _groupLabel(String group) {
     switch (group) {
+      case 'areas':
+        return 'Bereiche';
       case 'users':
         return 'Nutzer';
       case 'articles':
@@ -253,7 +266,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
             style: const TextStyle(color: Colors.white, fontSize: 15),
             onChanged: _onChanged,
             decoration: InputDecoration(
-              hintText: 'Person, Artikel, Video oder Protokoll',
+              hintText: 'Bereich, Person, Artikel oder Video',
               hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
               prefixIcon:
                   Icon(Icons.search_rounded, color: widget.accentBright),

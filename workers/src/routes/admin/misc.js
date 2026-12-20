@@ -283,7 +283,7 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
       // ── DELETE /api/admin/announcements/:id ───────────────────────
       if (method === 'DELETE' && path.startsWith('/api/admin/announcements/')) {
         if (!caller.isHighPrivilege) {
-          return errorResponse('Nur Admins dürfen Ankündigungen löschen', 403, 'insufficient_privilege');
+          return errorResponse('Nur Admins dürfen geplante Nachrichten löschen', 403, 'insufficient_privilege');
         }
         try {
           const id = canonicalUserId(path.split('/').pop());

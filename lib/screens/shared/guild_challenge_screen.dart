@@ -1,764 +1,403 @@
-import 'package:weltenbibliothek/config/meldungsfarben.dart';
-import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+// One task of a guild: what to do, how far I am, how far the others are.
+// Reports are stored and paid by the database, once per person and task.
+
+import 'dart:async';
+
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import '../../utils/attach_profiles.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
-import '../../utils/wb_network_image.dart';
-import '../../utils/wb_error_text.dart';
-// ═══════════════════════════════════════════════════════════════════════════
-// 🏆 GUILD CHALLENGE SCREEN — Challenge-Detail mit Fortschritts-Tracking
-// Zeigt Typ, Beschreibung, eigenen Fortschritt und Gildenmitglieder-Progress.
-// ═══════════════════════════════════════════════════════════════════════════
-
-// Challenge-Typ-Enum und Hilfsfunktionen
-enum ChallengeType {
-  silence,
-  manifestation,
-  quiz,
-  shadow,
-  frequency,
-  remoteViewing,
-}
-
-ChallengeType parseChallengeType(String raw) {
-  switch (raw) {
-    case 'silence':
-      return ChallengeType.silence;
-    case 'manifestation':
-      return ChallengeType.manifestation;
-    case 'quiz':
-      return ChallengeType.quiz;
-    case 'shadow':
-      return ChallengeType.shadow;
-    case 'frequency':
-      return ChallengeType.frequency;
-    case 'remote_viewing':
-      return ChallengeType.remoteViewing;
-    default:
-      return ChallengeType.quiz;
-  }
-}
-
-String challengeLabel(ChallengeType type) {
-  switch (type) {
-    case ChallengeType.silence:
-      return 'Schweigen';
-    case ChallengeType.manifestation:
-      return 'Manifestation';
-    case ChallengeType.quiz:
-      return 'Wissenstest';
-    case ChallengeType.shadow:
-      return 'Schattenarbeit';
-    case ChallengeType.frequency:
-      return 'Frequenz';
-    case ChallengeType.remoteViewing:
-      return 'Remote Viewing';
-  }
-}
-
-IconData challengeIcon(ChallengeType type) {
-  switch (type) {
-    case ChallengeType.silence:
-      return Icons.volume_off;
-    case ChallengeType.manifestation:
-      return Icons.auto_awesome;
-    case ChallengeType.quiz:
-      return Icons.quiz;
-    case ChallengeType.shadow:
-      return Icons.psychology;
-    case ChallengeType.frequency:
-      return Icons.waves;
-    case ChallengeType.remoteViewing:
-      return Icons.visibility;
-  }
-}
-
-Color challengeColor(ChallengeType type) {
-  switch (type) {
-    case ChallengeType.silence:
-      return const Color(0xFF78909C);
-    case ChallengeType.manifestation:
-      return const Color(0xFF7C4DFF);
-    case ChallengeType.quiz:
-      return const Color(0xFF00E9BB);
-    case ChallengeType.shadow:
-      return const Color(0xFFEBBE3A);
-    case ChallengeType.frequency:
-      return const Color(0xFF00D3ED);
-    case ChallengeType.remoteViewing:
-      return const Color(0xFF4CAF50);
-  }
-}
+import '../../services/guild_service.dart';
+import '../../services/points_service.dart';
+import '../../utils/wb_toast.dart';
+import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/guild_parts.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_panel.dart';
+import '../../widgets/wb/wb_world_home.dart';
 
 class GuildChallengeScreen extends StatefulWidget {
-  final String challengeId;
-  final String guildId;
-
   const GuildChallengeScreen({
     super.key,
-    required this.challengeId,
-    required this.guildId,
+    required this.guild,
+    required this.task,
+    required this.world,
+    this.service = const GuildService(),
   });
+
+  final Guild guild;
+  final GuildTask task;
+  final WBWorld world;
+  final GuildService service;
 
   @override
   State<GuildChallengeScreen> createState() => _GuildChallengeScreenState();
 }
 
 class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
-  static const _bg = Color(0xFF100E0C);
-  static const _card = Color(0xFF201B18);
-  static const _accent = Color(0xFF7C4DFF);
+  late GuildTask _task = widget.task;
+  late int _value = widget.task.value;
+  bool _busy = false;
 
-  final _supabase = Supabase.instance.client;
+  Color get _accent => context.wb.palette(widget.world).primary;
 
-  Map<String, dynamic>? _challenge;
-  List<Map<String, dynamic>> _progress = [];
-  Map<String, dynamic>? _myProgress;
-  bool _loading = true;
-  String? _error;
-
-  String get _currentUserId => _supabase.auth.currentUser?.id ?? '';
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  /// Fresh numbers of everybody.
+  Future<void> _reload() async {
     try {
-      // Challenge laden
-      final challengeRes = await _supabase
-          .from('guild_challenges')
-          .select()
-          .eq('id', widget.challengeId)
-          .single();
-
-      // Fortschritt aller Mitglieder laden (inkl. Profil via join)
-      final progressRes = await _supabase
-          .from('guild_challenge_progress')
-          .select('challenge_id, user_id, current_value, completed')
-          .eq('challenge_id', widget.challengeId);
-
-      final progressList = await attachProfiles(
-          _supabase, List<Map<String, dynamic>>.from(progressRes as List));
-
-      // Eigenen Fortschritt herausfiltern
-      Map<String, dynamic>? myProgress;
-      for (final p in progressList) {
-        if (p['user_id'] == _currentUserId) {
-          myProgress = p;
-          break;
+      final page = await widget.service.page(widget.guild.id);
+      if (!mounted) return;
+      for (final t in page.tasks) {
+        if (t.id == _task.id) {
+          setState(() {
+            _task = t;
+            _value = t.value;
+          });
+          return;
         }
       }
-
-      if (mounted) {
-        setState(() {
-          _challenge = challengeRes;
-          _progress = progressList;
-          _myProgress = myProgress;
-          _loading = false;
-        });
-      }
+      WBToast.info(context, 'Diese Aufgabe gibt es nicht mehr.');
+      Navigator.pop(context);
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = 'Fehler beim Laden: ${wbErrorText(e)}';
-          _loading = false;
-        });
-      }
+      if (mounted) WBToast.error(context, guildErrorText(e));
     }
   }
 
-  Future<void> _reportProgress(int newValue) async {
+  Future<void> _report(int value) async {
+    setState(() => _busy = true);
     try {
-      await _supabase.from('guild_challenge_progress').upsert(
-        {
-          'challenge_id': widget.challengeId,
-          'user_id': _currentUserId,
-          'current_value': newValue,
-          'completed': _challenge != null &&
-              newValue >= ((_challenge!['goal_value'] as num?)?.toInt() ?? 1),
-        },
-        onConflict: 'challenge_id,user_id',
-      );
-      await _load();
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Fortschritt gespeichert!'),
-            backgroundColor: meldungErfolg,
-          ),
-        );
+      final r = await widget.service.report(_task.id, value);
+      if (!mounted) return;
+      if (r.points > 0) {
+        WBToast.success(context, 'Geschafft, ${r.points} Punkte für dich.');
+        // The total shown elsewhere comes from the server.
+        unawaited(PointsService.instance
+            .restore()
+            .then<void>((_) {}, onError: (_) {}));
+      } else {
+        WBToast.success(context, r.done ? 'Geschafft.' : 'Gespeichert.');
       }
+      await _reload();
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: meldungFehler,
-          ),
-        );
-      }
+      if (mounted) WBToast.error(context, guildErrorText(e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<void> _showProgressDialog() async {
-    final goalValue = (_challenge?['goal_value'] as num?)?.toInt() ?? 100;
-    final currentValue = (_myProgress?['current_value'] as num?)?.toInt() ?? 0;
-    final controller = TextEditingController(text: currentValue.toString());
-
-    await showDialog<void>(
-      context: context,
-      builder: (ctx) => WBAlertDialog(
-        backgroundColor: _card,
-        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-        title: const Text(
-          'Fortschritt melden',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Aktueller Wert (Ziel: $goalValue)',
-              style: const TextStyle(color: Colors.white70, fontSize: 14),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: controller,
-              keyboardType: TextInputType.number,
-              style: const TextStyle(color: Colors.white),
-              decoration: InputDecoration(
-                hintText: 'Neuen Wert eingeben...',
-                hintStyle: const TextStyle(color: Colors.white60),
-                filled: true,
-                fillColor: const Color(0x66000000),
-                border: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide(color: _accent.withAlpha(100)),
-                ),
-                enabledBorder: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide(color: _accent.withAlpha(80)),
-                ),
-                focusedBorder: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(color: _accent),
-                ),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Abbrechen',
-                style: TextStyle(color: Colors.white54)),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _accent,
-              foregroundColor: Colors.white,
-              shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
-            ),
-            onPressed: () {
-              final val = int.tryParse(controller.text.trim());
-              if (val == null || val < 0) {
-                ScaffoldMessenger.of(ctx).showSnackBar(
-                  const SnackBar(
-                      content: Text('Bitte eine gültige Zahl eingeben')),
-                );
-                return;
-              }
-              Navigator.of(ctx).pop();
-              _reportProgress(val);
-            },
-            child: const Text('Speichern'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _formatDate(String? iso) {
-    if (iso == null) return '—';
+  Future<void> _remove() async {
+    final sure = await askGuild(context,
+        title: 'Aufgabe entfernen?',
+        text: 'Die Aufgabe und alle Stände sind danach weg. Schon erhaltene '
+            'Punkte bleiben.',
+        action: 'Entfernen');
+    if (!sure || !mounted) return;
+    setState(() => _busy = true);
     try {
-      final dt = DateTime.parse(iso).toLocal();
-      return '${dt.day.toString().padLeft(2, '0')}.${dt.month.toString().padLeft(2, '0')}.${dt.year}';
-    } catch (_) {
-      return iso;
+      await widget.service.removeTask(_task.id);
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      WBToast.error(context, guildErrorText(e));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = _task;
     return WBScaffold(
-      backgroundColor: _bg,
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(),
-        backgroundColor: _card,
-        foregroundColor: Colors.white,
-        title: Text(
-          _challenge?['title'] ?? 'Challenge',
-          style: const TextStyle(fontWeight: FontWeight.bold),
-          overflow: TextOverflow.ellipsis,
-        ),
-        elevation: 0,
+      world: widget.world,
+      appBar: WBGlassAppBar(
+        world: widget.world,
+        title: 'Aufgabe',
+        actions: [
+          if (widget.guild.iManage)
+            IconButton(
+              tooltip: 'Aufgabe entfernen',
+              icon: const Icon(Icons.delete_outline, color: Colors.white70),
+              onPressed: _busy ? null : _remove,
+            ),
+        ],
       ),
-      body: _loading
-          ? const WBListLoading()
-          : _error != null
-              ? _buildError()
-              : _challenge == null
-                  ? const Center(
-                      child: Text('Keine Daten',
-                          style: TextStyle(color: Colors.white54)),
-                    )
-                  : _buildContent(),
-      bottomNavigationBar: (!_loading && _error == null && _challenge != null)
-          ? SafeArea(
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: _accent,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(double.infinity, 50),
-                    shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
-                  ),
-                  onPressed: _showProgressDialog,
-                  icon: const Icon(Icons.add_chart),
-                  label: const Text(
-                    'Fortschritt melden',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                ),
-              ),
-            )
-          : null,
-    );
-  }
-
-  Widget _buildError() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+      body: RefreshIndicator(
+        color: _accent,
+        onRefresh: _reload,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(kWBMargin, 12, kWBMargin, 40),
           children: [
-            const Icon(Icons.error_outline, color: Colors.red, size: 48),
-            const SizedBox(height: 12),
+            PlainText(t.title, style: guildHeading.copyWith(fontSize: 24)),
+            const SizedBox(height: 6),
             Text(
-              _error ?? '',
-              style: const TextStyle(color: Colors.white70),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: _accent),
-              onPressed: _load,
-              child: const Text('Erneut versuchen',
-                  style: TextStyle(color: Colors.white)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildContent() {
-    final ch = _challenge!;
-    final type = parseChallengeType(ch['challenge_type']?.toString() ?? 'quiz');
-    final typeColor = challengeColor(type);
-    final goalValue = (ch['goal_value'] as num?)?.toInt() ?? 1;
-    final rewardXp = (ch['reward_xp'] as num?)?.toInt() ?? 0;
-    final myCurrentValue =
-        (_myProgress?['current_value'] as num?)?.toInt() ?? 0;
-    final myCompleted = _myProgress?['completed'] == true;
-    final myProgressFraction =
-        (goalValue > 0) ? (myCurrentValue / goalValue).clamp(0.0, 1.0) : 0.0;
-
-    return RefreshIndicator(
-      onRefresh: _load,
-      color: _accent,
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ── Header-Card ────────────────────────────────────────────────
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: WBBoxDecoration(
-                color: _card,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: typeColor.withAlpha(80)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Typ-Chip + XP-Badge
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: WBBoxDecoration(
-                          color: typeColor.withAlpha(40),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: typeColor.withAlpha(120)),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(challengeIcon(type),
-                                color: typeColor, size: 14),
-                            const SizedBox(width: 5),
-                            Text(
-                              challengeLabel(type),
-                              style: TextStyle(
-                                color: typeColor,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        decoration: WBBoxDecoration(
-                          color: const Color(0xFFF9A825).withAlpha(30),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                              color: const Color(0xFFF9A825).withAlpha(100)),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.star,
-                                color: Color(0xFFF9A825), size: 14),
-                            const SizedBox(width: 4),
-                            Text(
-                              '+$rewardXp XP',
-                              style: const TextStyle(
-                                color: Color(0xFFF9A825),
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  // Titel
-                  Text(
-                    ch['title']?.toString() ?? '',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  // Datum-Bereich
-                  Row(
-                    children: [
-                      const Icon(Icons.calendar_today,
-                          color: Colors.white38, size: 13),
-                      const SizedBox(width: 5),
-                      Text(
-                        '${_formatDate(ch['start_date']?.toString())} – '
-                        '${_formatDate(ch['end_date']?.toString())}',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 14),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            // ── Beschreibung ───────────────────────────────────────────────
-            if (ch['description'] != null &&
-                (ch['description'] as String).isNotEmpty)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: WBBoxDecoration(
-                  color: _card,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Beschreibung',
-                      style: TextStyle(
-                        color: Colors.white54,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      ch['description'] as String,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        height: 1.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-            const SizedBox(height: 12),
-
-            // ── Eigener Fortschritt ────────────────────────────────────────
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(16),
-              decoration: WBBoxDecoration(
-                color: _card,
-                borderRadius: BorderRadius.circular(14),
-                border: myCompleted
-                    ? Border.all(color: const Color(0xFF4CAF50).withAlpha(150))
-                    : null,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Text(
-                        'Mein Fortschritt',
-                        style: TextStyle(
-                          color: Colors.white54,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                      const Spacer(),
-                      if (myCompleted)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 3),
-                          decoration: WBBoxDecoration(
-                            color: const Color(0xFF4CAF50).withAlpha(40),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                                color: const Color(0xFF4CAF50).withAlpha(120)),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.check_circle,
-                                  color: Color(0xFF4CAF50), size: 12),
-                              SizedBox(width: 4),
-                              Text(
-                                'Abgeschlossen',
-                                style: TextStyle(
-                                  color: Color(0xFF4CAF50),
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Text(
-                        '$myCurrentValue',
-                        style: TextStyle(
-                          color: typeColor,
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        ' / $goalValue',
-                        style: const TextStyle(
-                            color: Colors.white60, fontSize: 16),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(
-                      value: myProgressFraction,
-                      backgroundColor: Colors.white12,
-                      valueColor: AlwaysStoppedAnimation<Color>(typeColor),
-                      minHeight: 8,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '${(myProgressFraction * 100).toStringAsFixed(0)} % erreicht',
-                    style: const TextStyle(color: Colors.white60, fontSize: 14),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // ── Gildenmitglieder-Fortschritt ───────────────────────────────
-            if (_progress.isNotEmpty) ...[
-              const Text(
-                'Gilden-Fortschritt',
-                style: TextStyle(
-                  color: Colors.white54,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0,
-                ),
-              ),
-              const SizedBox(height: 8),
-              ..._progress.map(
-                (p) => _buildMemberProgressTile(p, goalValue, typeColor),
-              ),
+                [
+                  guildTaskTypes[t.type] ?? 'Aufgabe',
+                  t.endText(DateTime.now()),
+                  if (t.goal > 1) 'Ziel: ${t.goal} Mal',
+                ].join(', '),
+                style: guildSoft),
+            if (t.description.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              PlainText(t.description, style: guildText),
             ],
-
-            const SizedBox(height: 80), // Platz für Bottom-Button
+            const SizedBox(height: 18),
+            WBPanel(
+              world: widget.world,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: _mine(t),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Semantics(
+              header: true,
+              child: const Text('So weit sind alle', style: guildHeading),
+            ),
+            const SizedBox(height: 10),
+            if (t.progress.isEmpty)
+              Text(
+                  widget.guild.mine
+                      ? 'Noch niemand hat etwas eingetragen.'
+                      : 'Das sehen nur Mitglieder der Gilde.',
+                  style: guildSoft)
+            else
+              for (final p in t.progress) _row(t, p),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildMemberProgressTile(
-    Map<String, dynamic> p,
-    int goalValue,
-    Color typeColor,
-  ) {
-    final profile = p['profiles'] as Map<String, dynamic>?;
-    final username = profile?['username'] as String? ?? 'Unbekannt';
-    final avatarUrl = profile?['avatar_url'] as String?;
-    final currentValue = (p['current_value'] as num?)?.toInt() ?? 0;
-    final completed = p['completed'] == true;
-    final progressFraction =
-        goalValue > 0 ? (currentValue / goalValue).clamp(0.0, 1.0) : 0.0;
-    final isMe = p['user_id'] == _currentUserId;
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: WBBoxDecoration(
-        color: _card,
-        borderRadius: BorderRadius.circular(12),
-        border: isMe ? Border.all(color: _accent.withAlpha(100)) : null,
-      ),
-      child: Row(
-        children: [
-          // Avatar
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: _accent.withAlpha(40),
-              shape: BoxShape.circle,
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: avatarUrl != null && avatarUrl.isNotEmpty
-                ? Image(
-                    image: wbNetworkImage(avatarUrl),
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => _initialsWidget(username),
-                  )
-                : _initialsWidget(username),
-          ),
+  List<Widget> _mine(GuildTask t) {
+    if (!widget.guild.mine) {
+      return const [
+        Text('Tritt der Gilde bei, um mitzumachen.', style: guildText)
+      ];
+    }
+    if (t.done) {
+      return [
+        Row(children: [
+          Icon(Icons.check_rounded, color: _accent),
           const SizedBox(width: 10),
-          // Name + Fortschrittsbalken
+          const Expanded(
+              child: Text('Du hast das Ziel erreicht.', style: guildText)),
+        ])
+      ];
+    }
+    if (!t.running) {
+      return [
+        Text('Diese Aufgabe ist vorbei. Dein Stand: ${t.stepText(t.value)}.',
+            style: guildText)
+      ];
+    }
+    return [
+      if (t.goal == 1) ...[
+        const Text('Trag es ein, sobald du es getan hast.', style: guildText),
+        const SizedBox(height: 14),
+        GuildButton('Geschafft',
+            accent: _accent, onTap: _busy ? null : () => _report(1)),
+      ] else ...[
+        const Text('Wie oft hast du es schon getan?', style: guildText),
+        const SizedBox(height: 10),
+        Row(children: [
+          IconButton(
+            tooltip: 'Eins weniger',
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: const Icon(Icons.remove_rounded, color: Colors.white),
+            onPressed:
+                _busy || _value <= 0 ? null : () => setState(() => _value--),
+          ),
+          Expanded(
+            child: Text(t.stepText(_value),
+                textAlign: TextAlign.center,
+                style: guildHeading.copyWith(color: _accent)),
+          ),
+          IconButton(
+            tooltip: 'Eins mehr',
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: const Icon(Icons.add_rounded, color: Colors.white),
+            onPressed: _busy || _value >= t.goal
+                ? null
+                : () => setState(() => _value++),
+          ),
+        ]),
+        if (t.goal > 20)
+          Slider(
+            value: _value.clamp(0, t.goal).toDouble(),
+            max: t.goal.toDouble(),
+            divisions: t.goal,
+            activeColor: _accent,
+            semanticFormatterCallback: (v) => t.stepText(v.round()),
+            onChanged: _busy ? null : (v) => setState(() => _value = v.round()),
+          ),
+        const SizedBox(height: 12),
+        GuildButton('Stand speichern',
+            accent: _accent,
+            onTap: _busy || _value == t.value ? null : () => _report(_value)),
+      ],
+      const SizedBox(height: 12),
+      Text(
+          'Am Ziel gibt es einmal ${t.reward} Punkte, für höchstens zwei '
+          'Gilden-Aufgaben in sieben Tagen.',
+          style: guildSoft),
+    ];
+  }
+
+  Widget _row(GuildTask t, GuildProgress p) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Row(children: [
+          GuildAvatar(name: p.person.name, url: p.person.avatar),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        isMe ? '$username (ich)' : username,
-                        style: TextStyle(
-                          color: isMe ? _accent : Colors.white,
-                          fontSize: 14,
-                          fontWeight:
-                              isMe ? FontWeight.bold : FontWeight.normal,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    if (completed) ...[
-                      const SizedBox(width: 6),
-                      const Icon(Icons.check_circle,
-                          color: Color(0xFF4CAF50), size: 14),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 5),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(3),
-                  child: LinearProgressIndicator(
-                    value: progressFraction,
-                    backgroundColor: Colors.white12,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      completed ? const Color(0xFF4CAF50) : typeColor,
-                    ),
-                    minHeight: 5,
-                  ),
+                PlainText(p.person.me ? 'Du' : p.person.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: guildText),
+                const SizedBox(height: 4),
+                LinearProgressIndicator(
+                  value: (p.value / t.goal).clamp(0.0, 1.0),
+                  minHeight: 4,
+                  color: _accent,
+                  backgroundColor: Colors.white12,
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 10),
-          // Wert
-          Text(
-            '$currentValue/$goalValue',
-            style: const TextStyle(color: Colors.white60, fontSize: 14),
-          ),
-        ],
-      ),
-    );
+          const SizedBox(width: 12),
+          Text(p.done ? 'Geschafft' : t.stepText(p.value), style: guildSoft),
+        ]),
+      );
+}
+
+/// Writes a new task for a guild. Closes with true once it is stored.
+class GuildTaskForm extends StatefulWidget {
+  const GuildTaskForm({
+    super.key,
+    required this.guildId,
+    required this.accent,
+    required this.service,
+  });
+
+  final String guildId;
+  final Color accent;
+  final GuildService service;
+
+  @override
+  State<GuildTaskForm> createState() => _GuildTaskFormState();
+}
+
+class _GuildTaskFormState extends State<GuildTaskForm> {
+  final _title = TextEditingController();
+  final _about = TextEditingController();
+  final _goal = TextEditingController(text: '7');
+  String _type = guildTaskTypes.keys.first;
+  int _days = 7;
+  bool _busy = false;
+  String? _problem;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _about.dispose();
+    _goal.dispose();
+    super.dispose();
   }
 
-  Widget _initialsWidget(String username) {
-    final initial = username.isNotEmpty ? username[0].toUpperCase() : '?';
-    return Center(
-      child: Text(
-        initial,
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-          fontSize: 14,
-        ),
-      ),
-    );
+  Future<void> _save() async {
+    final goal = int.tryParse(_goal.text.trim()) ?? 0;
+    final problem = _title.text.trim().length < 3
+        ? 'Der Titel braucht mindestens drei Zeichen.'
+        : goal < 1 || goal > 1000
+            ? 'Das Ziel liegt zwischen 1 und 1000.'
+            : null;
+    if (problem != null) {
+      setState(() => _problem = problem);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _problem = null;
+    });
+    try {
+      await widget.service.createTask(widget.guildId,
+          title: _title.text,
+          description: _about.text,
+          type: _type,
+          days: _days,
+          goal: goal);
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _problem = guildErrorText(e);
+      });
+    }
   }
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text('Neue Aufgabe', style: guildHeading),
+          const SizedBox(height: 4),
+          const Text('Alle in der Gilde können mitmachen.', style: guildSoft),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _title,
+            maxLength: 60,
+            enabled: !_busy,
+            style: guildText,
+            decoration: guildField('Titel'),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _about,
+            maxLength: 300,
+            minLines: 2,
+            maxLines: 5,
+            enabled: !_busy,
+            style: guildText,
+            decoration: guildField('Was ist zu tun?'),
+          ),
+          const GuildLabel('Art'),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final e in guildTaskTypes.entries)
+              GuildChoice(
+                label: e.value,
+                selected: _type == e.key,
+                accent: widget.accent,
+                onTap: _busy ? null : () => setState(() => _type = e.key),
+              ),
+          ]),
+          GuildLabel('Läuft $_days Tage, heute ist der erste'),
+          Slider(
+            value: _days.toDouble(),
+            min: 3,
+            max: 30,
+            divisions: 27,
+            activeColor: widget.accent,
+            semanticFormatterCallback: (v) => '${v.round()} Tage',
+            onChanged: _busy ? null : (v) => setState(() => _days = v.round()),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _goal,
+            enabled: !_busy,
+            keyboardType: TextInputType.number,
+            style: guildText,
+            decoration: guildField('Wie oft soll jeder es tun?'),
+          ),
+          const SizedBox(height: 12),
+          Text('Am Ziel bekommt jeder einmal ${guildTaskPoints(_days)} Punkte.',
+              style: guildSoft),
+          if (_problem != null) GuildProblem(_problem!),
+          const SizedBox(height: 18),
+          GuildButton(
+            _busy ? 'Wird gespeichert' : 'Aufgabe anlegen',
+            accent: widget.accent,
+            onTap: _busy ? null : _save,
+          ),
+        ],
+      );
 }

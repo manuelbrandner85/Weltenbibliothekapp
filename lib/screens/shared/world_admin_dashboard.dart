@@ -35,6 +35,8 @@ import '../../utils/suche.dart';
 import '../../services/admin_api_client.dart';
 import '../../services/admin_auth_service.dart';
 import '../../services/admin_dashboard_api.dart';
+import '../../services/moderation_actions.dart';
+import '../../widgets/moderation/block_change_sheet.dart';
 import '../../services/activity_heatmap_service.dart'; // 🔥 M2
 import '../../services/admin_access.dart';
 import '../../services/admin_work_counter.dart';
@@ -165,6 +167,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
     var videos = _badges.pendingVideos;
     var maint = _badges.maintenanceFlag;
     var requests = _badges.accountRequests;
+    var requestsKnown = _badges.accountRequestsKnown;
     final role = ref.read(adminStateProvider(widget.world)).role;
     await Future.wait([
       () async {
@@ -203,6 +206,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
           requests = !AppRoles.canViewUserList(role)
               ? 0
               : (await AdminDashboardApi.accountRequests()).length;
+          requestsKnown = true;
         } catch (_) {/* stays as before */}
       }(),
       () async {
@@ -231,6 +235,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
           failedPushes: pushes,
           pendingVideos: videos,
           accountRequests: requests,
+          accountRequestsKnown: requestsKnown,
           maintenanceFlag: maint,
         ));
   }
