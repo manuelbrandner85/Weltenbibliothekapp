@@ -1,13 +1,20 @@
 // Everything the user has saved in the Spirit tools as one list with notes.
 
 import 'dart:convert';
+import 'dart:io' if (dart.library.html) '../stubs/dart_io_stub.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/iching_kingwen_64.dart';
+import '../utils/saved_entries.dart';
+import 'astral_tagebuch.dart';
+import 'raunacht_tagebuch.dart';
 import 'spirit_store.dart';
 import 'storage_service.dart';
+
+typedef _Add = void Function(String id, Object? when, String tool, String text,
+    Future<void> Function() delete);
 
 class SpiritDiaryEntry {
   const SpiritDiaryEntry({
@@ -138,6 +145,8 @@ class SpiritDiary {
       'natal_charts',
       'human_design_charts',
       'moon_journal',
+      'ancestors',
+      'ancestor_patterns',
     ];
     final data = Map.fromIterables(
       tables,
@@ -233,6 +242,20 @@ class SpiritDiary {
         (r) => '${r['label']}, ${_day(r['birth_date'])}, '
             'Profil ${r['profile'] ?? ''}');
     table('moon_journal', 'Mond-Tagebuch', (r) => '${r['content'] ?? ''}');
+    table(
+        'ancestors',
+        'Ahnen',
+        (r) => _join([
+              [r['name'], r['relation']]
+                  .where((x) => '${x ?? ''}'.trim().isNotEmpty)
+                  .join(', '),
+              r['story'],
+              r['gifts'],
+              r['healing_needed'],
+              r['intention'],
+            ]));
+    table('ancestor_patterns', 'Ahnenmuster',
+        (r) => _join([r['title'], r['description'], r['healing_intention']]));
 
     // Tools that keep their own list on the device.
     final storage = StorageService();
@@ -245,13 +268,184 @@ class SpiritDiary {
           () => storage.deleteTarotReading(t.id));
     }
     await _iching(add);
+    await _deviceLists(add);
+    await _astral(add);
     return out..sort((a, b) => b.when.compareTo(a.when));
   }
 
-  static Future<void> _iching(
-      void Function(String id, Object? when, String tool, String text,
-              Future<void> Function() delete)
-          add) async {
+  /// The journals of [_deviceLists] alone.
+  @visibleForTesting
+  static Future<List<SpiritDiaryEntry>> deviceEntries() async {
+    final out = <SpiritDiaryEntry>[];
+    await _deviceLists((id, when, tool, text, delete) {
+      final date = DateTime.tryParse('$when');
+      if (date == null) return;
+      out.add(SpiritDiaryEntry(
+          id: id, when: date, tool: tool, text: text, delete: delete));
+    });
+    return out;
+  }
+
+  /// Journals in the preferences of this phone. One that cannot be read does
+  /// not hide the others.
+  static Future<void> _deviceLists(_Add add) async {
+    final prefs = await SharedPreferences.getInstance();
+    for (final read in [_mantras, _photos, _chakraScans, _raunaechte]) {
+      try {
+        await read(prefs, add);
+      } catch (e) {
+        debugPrint('Tagebuch: $e');
+      }
+    }
+  }
+
+  static Future<void> _mantras(SharedPreferences prefs, _Add add) async {
+    const key = 'mantra_journal_v1';
+    for (final e in savedEntries(prefs, key, (m) => m)) {
+      add(
+        'mantra_${e['ts']}',
+        e['ts'],
+        'Mantra',
+        _join([
+          e['mantra'],
+          if (e['feeling'] != null) 'Stimmung: ${e['feeling']} von 10',
+          e['note'],
+        ]),
+        () => _remove(key, 'ts', {e['ts']}),
+      );
+    }
+  }
+
+  static Future<void> _photos(SharedPreferences prefs, _Add add) async {
+    const key = 'photo_progress_v1';
+    for (final e in savedEntries(prefs, key, (m) => m)) {
+      String line(String name, Object? value) =>
+          '${value ?? ''}'.trim().isEmpty ? '' : '$name: $value';
+      final text = _join([
+        line('Körper', e['body']),
+        line('Geist', e['mind']),
+        line('Seele', e['soul']),
+      ]);
+      add(
+        'foto_${e['date']}',
+        e['date'],
+        'Foto-Chronik',
+        text.isEmpty ? 'Neues Foto' : text,
+        () async {
+          // The entry is the only way to the photo, so the photo goes first.
+          final photo = File('${e['path']}');
+          if (await photo.exists()) await photo.delete();
+          await _remove(key, 'date', {e['date']});
+        },
+      );
+    }
+  }
+
+  static Future<void> _chakraScans(SharedPreferences prefs, _Add add) async {
+    const key = 'chakra_scans_v1';
+    final scans = savedEntries(prefs, key, (m) => m);
+    for (var i = 0; i < scans.length; i++) {
+      final scan = scans[i];
+      final at = DateTime.tryParse('${scan['ts']}');
+      final scores = scan['scores'];
+      if (at == null || scores is! Map || scores.isEmpty) continue;
+      // Older versions saved one scan several times in a row.
+      final same = {scan['ts']};
+      while (i + 1 < scans.length &&
+          mapEquals(scans[i + 1]['scores'] as Map?, scores) &&
+          (DateTime.tryParse('${scans[i + 1]['ts']}')?.difference(at).abs() ??
+                  const Duration(days: 1)) <
+              const Duration(hours: 1)) {
+        same.add(scans[++i]['ts']);
+      }
+      add(
+        'chakra_${scan['ts']}',
+        scan['ts'],
+        'Chakra-Scan',
+        [
+          for (final s in scores.entries)
+            '${s.key}: ${((s.value as num) * 100).round()} von 100',
+        ].join('\n'),
+        () => _remove(key, 'ts', same),
+      );
+    }
+  }
+
+  static Future<void> _raunaechte(SharedPreferences prefs, _Add add) async {
+    for (final year in await RaunachtTagebuch.jahre()) {
+      for (final pair in await RaunachtTagebuch.saison(year)) {
+        final night = pair.$1;
+        final entry = pair.$2;
+        String line(String name, String value) =>
+            value.trim().isEmpty ? '' : '$name: ${value.trim()}';
+        add(
+          'raunacht_${year}_${night.id}',
+          // The season begins in December and ends in January.
+          DateTime(night.monat == 12 ? year : year + 1, night.monat, night.tag),
+          'Raunacht',
+          _join([
+            night.name,
+            line('Traum', entry.traum),
+            line('Wichtig', entry.wichtig),
+          ]),
+          () => RaunachtTagebuch.schreibe(year, night, const RaunachtEintrag()),
+        );
+      }
+    }
+  }
+
+  /// Takes the entries out of the list [key] whose [field] is in [values].
+  static Future<void> _remove(
+      String key, String field, Set<Object?> values) async {
+    final prefs = await SharedPreferences.getInstance();
+    bool hit(Object? item) {
+      try {
+        final map = item is String ? jsonDecode(item) : item;
+        return map is Map && values.contains(map[field]);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    final stored = prefs.get(key);
+    if (stored is String) {
+      await prefs.setString(
+          key,
+          jsonEncode([
+            for (final x in jsonDecode(stored) as List)
+              if (!hit(x)) x,
+          ]));
+    } else if (stored is List) {
+      await prefs.setStringList(key, [
+        for (final x in prefs.getStringList(key) ?? const <String>[])
+          if (!hit(x)) x,
+      ]);
+    }
+  }
+
+  static Future<void> _astral(_Add add) async {
+    try {
+      final db = await oeffneAstralTagebuch();
+      for (final e in await db.query('astral_entries')) {
+        add(
+          'astral_${e['id']}',
+          e['date_iso'],
+          'Astralreise',
+          _join([
+            e['description'],
+            if ('${e['technique'] ?? ''}'.isNotEmpty) 'Weg: ${e['technique']}',
+            '${e['tags'] ?? ''}'.split(',').join(', '),
+          ]),
+          () => db
+              .delete('astral_entries', where: 'id = ?', whereArgs: [e['id']]),
+        );
+      }
+    } catch (e) {
+      debugPrint('Astralreise-Tagebuch: $e');
+    }
+  }
+
+  static Future<void> _iching(_Add add) async {
     const key = 'iching_journal_v1';
     final prefs = await SharedPreferences.getInstance();
     List<dynamic> read() {

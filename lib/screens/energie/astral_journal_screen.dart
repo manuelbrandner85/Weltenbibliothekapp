@@ -3,11 +3,11 @@
 
 import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
-import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart'
     if (dart.library.html) '../../stubs/sqflite_stub.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../services/astral_tagebuch.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
@@ -185,36 +185,9 @@ class _AstralJournalScreenState extends State<AstralJournalScreen> {
     _oeffnen();
   }
 
-  @override
-  void dispose() {
-    _db?.close();
-    super.dispose();
-  }
-
   Future<void> _oeffnen() async {
     try {
-      final db = await openDatabase(
-        p.join(await getDatabasesPath(), 'astral_journal.db'),
-        version: 1,
-        onCreate: (db, version) => db.execute('''
-          CREATE TABLE astral_entries (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            date_iso TEXT NOT NULL,
-            duration_min INTEGER,
-            quality INTEGER,
-            description TEXT,
-            technique TEXT,
-            vividness REAL,
-            control REAL,
-            tags TEXT
-          )
-        '''),
-      );
-      if (!mounted) {
-        await db.close();
-        return;
-      }
-      _db = db;
+      _db = await oeffneAstralTagebuch();
       await _laden();
     } catch (e) {
       debugPrint('Astralreise-Tagebuch: $e');
@@ -238,17 +211,31 @@ class _AstralJournalScreenState extends State<AstralJournalScreen> {
     }
   }
 
-  Future<void> _neu() async {
-    final row = await showModalBottomSheet<Map<String, dynamic>>(
-      context: context,
-      backgroundColor: const Color(0xFF16121C),
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (_) => const _Formular(),
-    );
-    if (row == null || _db == null) return;
-    await _db!.insert('astral_entries', row);
-    await _laden();
+  Future<void> _neu() => showModalBottomSheet<void>(
+        context: context,
+        backgroundColor: const Color(0xFF16121C),
+        showDragHandle: true,
+        isScrollControlled: true,
+        builder: (_) => _Formular(speichern: _speichern),
+      );
+
+  /// False if the entry could not be written.
+  Future<bool> _speichern(Map<String, dynamic> row) async {
+    final db = _db;
+    if (db == null) return false;
+    try {
+      await db.insert('astral_entries', row);
+    } catch (e) {
+      debugPrint('Astralreise-Tagebuch: $e');
+      return false;
+    }
+    try {
+      await _laden();
+    } catch (e) {
+      // The entry is safe, only the list is out of date.
+      debugPrint('Astralreise-Tagebuch: $e');
+    }
+    return true;
   }
 
   Future<void> _loeschen(Map<String, dynamic> e) async {
@@ -268,8 +255,17 @@ class _AstralJournalScreenState extends State<AstralJournalScreen> {
       ),
     );
     if (ja != true) return;
-    await _db?.delete('astral_entries', where: 'id = ?', whereArgs: [e['id']]);
-    await _laden();
+    try {
+      await _db
+          ?.delete('astral_entries', where: 'id = ?', whereArgs: [e['id']]);
+      await _laden();
+    } catch (error) {
+      debugPrint('Astralreise-Tagebuch: $error');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das Löschen hat nicht geklappt. Versuch es bitte '
+              'noch einmal.')));
+    }
   }
 
   @override
@@ -433,7 +429,9 @@ class _AstralJournalScreenState extends State<AstralJournalScreen> {
 }
 
 class _Formular extends StatefulWidget {
-  const _Formular();
+  const _Formular({required this.speichern});
+
+  final Future<bool> Function(Map<String, dynamic> row) speichern;
 
   @override
   State<_Formular> createState() => _FormularState();
@@ -447,6 +445,8 @@ class _FormularState extends State<_Formular> {
   double _klar = 0.5;
   double _gelenkt = 0.5;
   String _weg = '';
+  bool _laeuft = false;
+  bool _fehler = false;
 
   @override
   void initState() {
@@ -460,6 +460,34 @@ class _FormularState extends State<_Formular> {
   void dispose() {
     _was.dispose();
     super.dispose();
+  }
+
+  Future<void> _speichern() async {
+    setState(() {
+      _laeuft = true;
+      _fehler = false;
+    });
+    final ok = await widget.speichern({
+      'date_iso': DateTime.now().toIso8601String(),
+      'duration_min': _minuten.round(),
+      'quality': _eindruck.round(),
+      'description': _was.text.trim(),
+      'technique': _weg,
+      'vividness': _klar,
+      'control': _gelenkt,
+      'tags': _tags.join(','),
+    });
+    // Only now the kept text may go, otherwise it would come back next time.
+    if (ok) await _was.fertig();
+    if (!mounted) return;
+    if (ok) {
+      Navigator.pop(context);
+    } else {
+      setState(() {
+        _laeuft = false;
+        _fehler = true;
+      });
+    }
   }
 
   Widget _regler(String frage, String wert, double jetzt, double von,
@@ -553,21 +581,21 @@ class _FormularState extends State<_Formular> {
                 ],
               ),
               const SizedBox(height: 16),
+              if (_fehler)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    'Das Speichern hat nicht geklappt. Dein Text ist noch da. '
+                    'Versuch es bitte noch einmal.',
+                    style: _text,
+                  ),
+                ),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: _was.text.trim().isEmpty
+                  onPressed: _laeuft || _was.text.trim().isEmpty
                       ? null
-                      : () => Navigator.pop(context, {
-                            'date_iso': DateTime.now().toIso8601String(),
-                            'duration_min': _minuten.round(),
-                            'quality': _eindruck.round(),
-                            'description': _was.text.trim(),
-                            'technique': _weg,
-                            'vividness': _klar,
-                            'control': _gelenkt,
-                            'tags': _tags.join(','),
-                          }),
+                      : _speichern,
                   child: const Text('Speichern'),
                 ),
               ),

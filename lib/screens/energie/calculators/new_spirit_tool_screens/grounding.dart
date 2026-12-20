@@ -38,6 +38,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
       // Versuch GPS — wenn permission fehlt, Fallback nutzen
       double useLat = lat;
       double useLon = lon;
+      var located = false;
       try {
         final loc = await DeviceLocationService.instance
             .getCurrent()
@@ -45,7 +46,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         if (loc != null) {
           useLat = loc.lat;
           useLon = loc.lng;
-          _located = true;
+          located = true;
         }
       } catch (_) {}
 
@@ -61,6 +62,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
         final cur = data['current'] as Map<String, dynamic>?;
         if (cur != null && mounted) {
           setState(() {
+            _located = located;
             _weather = _WeatherSnapshot(
               tempC: (cur['temperature_2m'] as num?)?.toDouble() ?? 0,
               code: (cur['weather_code'] as num?)?.toInt() ?? 0,
@@ -197,7 +199,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
                   Icon(Icons.nature_people, size: 48, color: Colors.white),
                   SizedBox(height: 12),
                   Text(
-                    'Grounding-Praktiken',
+                    'Übungen zum Erden',
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -485,35 +487,56 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
     if (code <= 67) return '🌧️';
     if (code <= 77) return '❄️';
     if (code <= 82) return '🌦️';
+    if (code <= 86) return '❄️';
     if (code <= 99) return '⛈️';
     return '🌍';
   }
 
   _GroundingRating _groundingRating(_WeatherSnapshot w) {
-    var score = 100;
-    var msg = 'Optimal für Barfuß-Earthing draußen!';
-    if (w.precipMm > 0.5) {
-      score -= 30;
-      msg = 'Regen — perfekt für Wasser-Earthing oder Indoor-Atem-Erdung.';
-    } else if (w.tempC < 5) {
-      score -= 40;
-      msg = 'Sehr kalt — Wim-Hof-Atmung oder kurze Eis-Exposition empfohlen.';
-    } else if (w.tempC < 12) {
-      score -= 20;
-      msg = 'Kühl — kurz barfuß gehen (5 Min) oder warme Decken-Erdung.';
-    } else if (w.tempC > 30) {
-      score -= 15;
-      msg = 'Heiß — Schatten suchen, Erdung im Wasser/See ideal.';
+    // WMO codes: 51 to 67 and 80 to 82 rain, 71 to 77, 85 and 86 snow.
+    final snow = (w.code >= 71 && w.code <= 77) || w.code == 85 || w.code == 86;
+    final rain = w.precipMm > 0.5 ||
+        (w.code >= 51 && w.code <= 67) ||
+        (w.code >= 80 && w.code <= 82);
+    // What speaks most against going out comes first.
+    if (w.code >= 95) {
+      return const _GroundingRating(
+          score: 0,
+          recommendation:
+              'Es gewittert. Bleib drinnen und nimm eine Atemübung.');
     }
     if (w.windKmh > 40) {
-      score -= 15;
-      msg = 'Stürmisch — drinnen erden, Wind-Praxis (Tag 7) anders nutzen.';
+      return const _GroundingRating(
+          score: 20,
+          recommendation:
+              'Es ist stürmisch. Bleib drinnen und mach den Körper-Scan.');
     }
-    if (w.code >= 95) {
-      score = 0;
-      msg = 'Gewitter. Bleib drinnen und nimm eine Atemübung.';
+    if (snow || w.tempC < 5) {
+      return const _GroundingRating(
+          score: 30,
+          recommendation: 'Es ist zu kalt für nackte Füße. Mach drinnen eine '
+              'Übung oder geh warm angezogen spazieren.');
     }
-    return _GroundingRating(score: score.clamp(0, 100), recommendation: msg);
+    if (rain) {
+      return const _GroundingRating(
+          score: 50,
+          recommendation: 'Es regnet. Geh mit Regenjacke raus oder nimm '
+              'drinnen den Stein in die Hand.');
+    }
+    if (w.tempC < 12) {
+      return const _GroundingRating(
+          score: 60,
+          recommendation: 'Es ist kühl. Geh höchstens fünf Minuten barfuß und '
+              'wärm deine Füße danach auf.');
+    }
+    if (w.tempC > 30) {
+      return const _GroundingRating(
+          score: 60,
+          recommendation: 'Es ist heiß. Such dir einen Platz im Schatten und '
+              'trink genug.');
+    }
+    return const _GroundingRating(
+        score: 100, recommendation: 'Gutes Wetter, um barfuß zu gehen.');
   }
 }
 

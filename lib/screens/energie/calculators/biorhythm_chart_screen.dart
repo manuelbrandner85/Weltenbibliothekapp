@@ -180,15 +180,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
 
   String _phaseLabel(int dayOffset) {
     final t = DateTime.now().add(Duration(days: dayOffset));
-    final phase = calculateMoonSnapshot(t.toUtc()).phaseAngle / 360;
-    if (phase < 0.0625 || phase > 0.9375) return '🌑 Neumond';
-    if (phase < 0.1875) return '🌒 zunehmend';
-    if (phase < 0.3125) return '🌓 1. Viertel';
-    if (phase < 0.4375) return '🌔 zunehmend voll';
-    if (phase < 0.5625) return '🌕 Vollmond';
-    if (phase < 0.6875) return '🌖 abnehmend';
-    if (phase < 0.8125) return '🌗 letztes Viertel';
-    return '🌘 abnehmend';
+    final moon = calculateMoonSnapshot(t.toUtc());
+    return '${moon.phaseEmoji} ${moon.phaseLabel}';
   }
 
   Future<void> _save() async {

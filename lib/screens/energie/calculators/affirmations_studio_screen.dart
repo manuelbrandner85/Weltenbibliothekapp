@@ -165,6 +165,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
                   'nur die 6 Sätze nummeriert 1. bis 6., jeweils auf einer Zeile.',
               'world': 'energie',
               'conversationHistory': [],
+              'fresh': true,
             }),
           )
           .timeout(const Duration(seconds: 25));

@@ -744,7 +744,7 @@ class _MonthTabState extends State<_MonthTab> {
   @override
   Widget build(BuildContext context) {
     final snapshot = calculateMoonSnapshot(
-      DateTime.utc(_selected.year, _selected.month, _selected.day, 12),
+      DateTime(_selected.year, _selected.month, _selected.day, 12).toUtc(),
     );
 
     return ListView(
@@ -885,7 +885,7 @@ class _MonthGrid extends StatelessWidget {
         }
         final day = DateTime(month.year, month.month, dayNum);
         final snap = calculateMoonSnapshot(
-          DateTime.utc(day.year, day.month, day.day, 12),
+          DateTime(day.year, day.month, day.day, 12).toUtc(),
         );
         final isSelected = day == selected;
         final isToday = day == today;

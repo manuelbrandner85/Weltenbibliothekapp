@@ -24,8 +24,8 @@ String tageText(int tage) => switch (tage) {
     };
 
 /// One line for the start page: what comes next in the year.
-String jahreslaufHinweis(DateTime jetzt) {
-  if (raunachtJetzt(RaunachtZaehlung.heiligabend, jetzt) != null) {
+String jahreslaufHinweis(DateTime jetzt, RaunachtZaehlung zaehlung) {
+  if (raunachtJetzt(zaehlung, jetzt) != null) {
     return 'Die zwölf Nächte laufen gerade';
   }
   final t = kommendeFeste(jetzt).first;

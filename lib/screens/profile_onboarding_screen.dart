@@ -75,7 +75,10 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       _firstNameController.text = widget.existingEnergieProfile!.firstName;
       _lastNameController.text = widget.existingEnergieProfile!.lastName;
       _birthPlaceController.text = widget.existingEnergieProfile!.birthPlace;
-      _selectedBirthDate = widget.existingEnergieProfile!.birthDate;
+      // A missing date is stored as a placeholder; do not show that one.
+      if (widget.existingEnergieProfile!.birthDateKnown) {
+        _selectedBirthDate = widget.existingEnergieProfile!.birthDate;
+      }
 
       // Geburtszeit optional (birthTime ist String im Format HH:mm)
       if (widget.existingEnergieProfile!.birthTime != null) {

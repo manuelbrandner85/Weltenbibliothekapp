@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../services/spirit_reading_service.dart';
+import '../../../services/spirit_store.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -109,13 +110,24 @@ class _TransformationJourneyScreenState
       final username = UnifiedStorageService().getUsername('energie');
       final userId =
           await UnifiedStorageService().getCurrentUserId() ?? 'anonym';
-      await SpiritReadingService.instance.save(
-        userId: userId,
-        username: username,
-        tool: 'transformation',
-        summary: '🦋 ${_dimensionsSummary(snap.values)}',
-        result: {'snap': snap.toJson()},
-      );
+      final summary = '🦋 ${_dimensionsSummary(snap.values)}';
+      final result = {'snap': snap.toJson()};
+      // One entry per day: a second save today changes the first one.
+      final latest = await SpiritReadingService.instance
+          .getHistory(userId, 'transformation', limit: 1);
+      if (latest.isNotEmpty &&
+          dayKey(latest.first.createdAt.toLocal()) == today) {
+        await SpiritStore.of('spirit_readings').update(
+            latest.first.id, {'summary': summary, 'result': result});
+      } else {
+        await SpiritReadingService.instance.save(
+          userId: userId,
+          username: username,
+          tool: 'transformation',
+          summary: summary,
+          result: result,
+        );
+      }
     } catch (_) {}
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(

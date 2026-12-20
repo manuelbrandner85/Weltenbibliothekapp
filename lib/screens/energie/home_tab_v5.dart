@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../data/akten/akten_katalog.dart';
 import '../../data/moon_day_advice.dart';
+import '../../data/raunaechte.dart';
 import '../../services/moon_calculator.dart';
+import '../../services/raunacht_tagebuch.dart';
 import '../../services/tabbar_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
@@ -30,6 +32,24 @@ class EnergieHomeTabV5 extends StatefulWidget {
 }
 
 class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
+  RaunachtZaehlung _zaehlung = RaunachtZaehlung.heiligabend;
+
+  @override
+  void initState() {
+    super.initState();
+    _ladeZaehlung();
+  }
+
+  /// The way of counting the Raunächte that the user has chosen.
+  Future<void> _ladeZaehlung() async {
+    try {
+      final z = await RaunachtTagebuch.zaehlung();
+      if (mounted) setState(() => _zaehlung = z);
+    } catch (e) {
+      debugPrint('Raunächte: $e');
+    }
+  }
+
   void _go(Widget screen) =>
       Navigator.push<void>(context, MaterialPageRoute(builder: (_) => screen));
 
@@ -60,8 +80,12 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
         WBTodayLink(
           icon: Icons.nights_stay_rounded,
           label: 'Raunächte und Jahresfeste',
-          sub: jahreslaufHinweis(DateTime.now()),
-          onTap: () => _go(const JahreslaufScreen()),
+          sub: jahreslaufHinweis(DateTime.now(), _zaehlung),
+          onTap: () async {
+            await Navigator.push<void>(context,
+                MaterialPageRoute(builder: (_) => const JahreslaufScreen()));
+            await _ladeZaehlung();
+          },
         ),
         WBTodayLink(
           icon: Icons.article_outlined,

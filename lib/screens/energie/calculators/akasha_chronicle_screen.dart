@@ -21,6 +21,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
+import '../../../data/spirit_practice.dart' show daysText;
 import '../../../services/spirit_reading_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../utils/calendar_days.dart';
@@ -116,10 +117,13 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     final text = _textCtrl.text.trim();
     if (text.isEmpty) return;
     HapticFeedback.mediumImpact();
+    // The choice may change while the entry is being saved.
+    final category = _selectedCat;
+    final mood = _selectedMood;
     final entry = _JournalEntry(
       id: '${DateTime.now().millisecondsSinceEpoch}',
-      category: _selectedCat.code,
-      mood: _selectedMood,
+      category: category.code,
+      mood: mood,
       text: text,
       reflection: null,
       createdAt: DateTime.now().toIso8601String(),
@@ -140,10 +144,10 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         username: username,
         tool: 'akasha',
         summary:
-            '${_selectedCat.emoji} ${_selectedCat.label} · Stimmung $_selectedMood',
+            '${category.emoji} ${category.label} · Stimmung $mood',
         result: {
-          'category': _selectedCat.code,
-          'mood': _selectedMood,
+          'category': category.code,
+          'mood': mood,
           'text': text,
         },
       );
@@ -151,7 +155,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(
-          'Eintrag in Akasha-Chronik gespeichert · $_currentStreak Tage in Folge'),
+          'Eintrag in Akasha-Chronik gespeichert · ${daysText(_currentStreak)} in Folge'),
       backgroundColor: _primary,
     ));
   }
@@ -190,6 +194,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
               'message': prompt.toString(),
               'world': 'energie',
               'conversationHistory': [],
+              'fresh': true,
             }),
           )
           .timeout(const Duration(seconds: 30));
@@ -256,7 +261,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           ),
         ) ??
         false;
-    if (ok) {
+    if (ok && mounted) {
       setState(() {
         _entries.removeWhere((e) => e.id == entry.id);
         if (_latest?.id == entry.id) _latest = null;

@@ -9,13 +9,14 @@ import 'package:weltenbibliothek/services/spirit_calculations/letter_normalizer.
 import 'package:weltenbibliothek/services/spirit_calculations/numerology_engine.dart';
 
 EnergieProfile _profile(DateTime birth,
-        {String first = 'Anna', String place = 'Wien'}) =>
+        {String first = 'Anna', String place = 'Wien', String? time}) =>
     EnergieProfile(
       username: 'tester',
       firstName: first,
       lastName: 'Schmidt',
       birthDate: birth,
       birthPlace: place,
+      birthTime: time,
     );
 
 void main() {
@@ -58,6 +59,9 @@ void main() {
     expect(_profile(DateTime(1985, 3, 15)).forCalculation, isNotNull);
     expect(_profile(DateTime(1990)).forCalculation, isNotNull);
     expect(_profile(DateTime(1990), place: '').forCalculation, isNull);
+    // Wer eine Uhrzeit angibt, ist wirklich am 1.1.1990 geboren.
+    expect(_profile(DateTime(1990), place: '', time: '08:15').forCalculation,
+        isNotNull);
     expect(_profile(DateTime(2000), first: 'Gast', place: '').forCalculation,
         isNull);
     expect(EnergieProfile.fromJson({'username': 'x'}).forCalculation, isNull);

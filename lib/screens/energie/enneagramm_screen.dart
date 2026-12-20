@@ -1,5 +1,8 @@
 // Enneagram: 36 statements on four pages, then type, wing and growth.
 
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/enneagramm.dart';
@@ -25,6 +28,8 @@ class EnneagrammScreen extends StatefulWidget {
 }
 
 class _EnneagrammScreenState extends State<EnneagrammScreen> {
+  static const _kEntwurf = 'entwurf_enneagramm';
+
   final _antworten = <int, int>{};
   final _scroll = ScrollController();
   int _seite = 0;
@@ -33,12 +38,53 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
   @override
   void initState() {
     super.initState();
-    ladeEnneagramm().then((e) {
-      if (mounted && e != null && _antworten.isEmpty) {
-        setState(() => _ergebnis = e);
-      }
-    });
+    _laden();
   }
+
+  /// Answers of an unfinished test come first, then the last result.
+  Future<void> _laden() async {
+    final prefs = await SharedPreferences.getInstance();
+    final antworten = <int, int>{};
+    var seite = 0;
+    try {
+      final raw = prefs.getString(_kEntwurf);
+      if (raw != null) {
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        seite = (map['seite'] as int).clamp(0, 3);
+        (map['antworten'] as Map<String, dynamic>).forEach((i, wert) {
+          antworten[int.parse(i)] = wert as int;
+        });
+      }
+    } catch (e) {
+      debugPrint('Enneagramm: $e');
+      antworten.clear();
+    }
+    if (antworten.isNotEmpty) {
+      if (!mounted || _antworten.isNotEmpty) return;
+      setState(() {
+        _antworten.addAll(antworten);
+        _seite = seite;
+      });
+      return;
+    }
+    final e = await ladeEnneagramm();
+    if (mounted && e != null && _antworten.isEmpty) {
+      setState(() => _ergebnis = e);
+    }
+  }
+
+  /// Keeps the answers so far, so leaving the page does not lose them.
+  Future<void> _merken() async {
+    final stand = jsonEncode({
+      'seite': _seite,
+      'antworten': {for (final a in _antworten.entries) '${a.key}': a.value},
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kEntwurf, stand);
+  }
+
+  Future<void> _entwurfWeg() async =>
+      (await SharedPreferences.getInstance()).remove(_kEntwurf);
 
   @override
   void dispose() {
@@ -54,20 +100,38 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
   void _weiter() {
     if (_seite < 3) {
       setState(() => _seite++);
+      _merken();
     } else {
       final e = enneagrammAuswerten(_antworten, DateTime.now());
       setState(() => _ergebnis = e);
-      speichereEnneagramm(e);
-      SpiritDiary.saveNote(tool: 'Enneagramm', result: e.name, note: '');
+      _speichern(e);
     }
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  void _neu() => setState(() {
-        _antworten.clear();
-        _seite = 0;
-        _ergebnis = null;
-      });
+  Future<void> _speichern(EnneagrammErgebnis e) async {
+    final melden = ScaffoldMessenger.of(context);
+    try {
+      await speichereEnneagramm(e);
+      await SpiritDiary.saveNote(
+          tool: 'Enneagramm', result: e.name, note: '');
+      await _entwurfWeg();
+    } catch (error) {
+      debugPrint('Enneagramm: $error');
+      melden.showSnackBar(const SnackBar(
+          content: Text('Das Speichern hat nicht geklappt. Deine Antworten '
+              'sind noch da. Öffne das Enneagramm später noch einmal.')));
+    }
+  }
+
+  void _neu() {
+    setState(() {
+      _antworten.clear();
+      _seite = 0;
+      _ergebnis = null;
+    });
+    _entwurfWeg();
+  }
 
   @override
   Widget build(BuildContext context) => RestrictionGate(
@@ -120,8 +184,10 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
                         ChoiceChip(
                           label: Text(wort),
                           selected: _antworten[i] == wert,
-                          onSelected: (_) =>
-                              setState(() => _antworten[i] = wert),
+                          onSelected: (_) {
+                            setState(() => _antworten[i] = wert);
+                            _merken();
+                          },
                         ),
                     ],
                   ),
@@ -141,7 +207,10 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
           ),
         if (_seite > 0)
           TextButton(
-            onPressed: () => setState(() => _seite--),
+            onPressed: () {
+              setState(() => _seite--);
+              _merken();
+            },
             child: const Text('Zurück'),
           ),
       ];

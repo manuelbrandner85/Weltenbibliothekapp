@@ -263,7 +263,7 @@ class _NewHdTabState extends State<_NewHdTab> {
       context: context,
       initialDate: _birthDate ?? DateTime(1990),
       firstDate: DateTime(1900),
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
       builder: (_, c) => Theme(
         data: ThemeData.dark().copyWith(
           colorScheme: const ColorScheme.dark(primary: _kTeal),

@@ -469,7 +469,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                         );
                       },
                     );
-                    if (picked != null) {
+                    if (picked != null && mounted) {
                       setState(() {
                         _selectedDate = picked;
                       });

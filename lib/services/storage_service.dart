@@ -123,6 +123,7 @@ class StorageService {
           firstName: parts.isNotEmpty ? parts.first : '',
           lastName: parts.length > 1 ? parts.sublist(1).join(' ') : '',
           birthDate: DateTime(1990, 1, 1),
+          birthDateKnown: false,
           birthPlace: '',
           avatarUrl: materie.avatarUrl,
           avatarEmoji: materie.avatarEmoji,

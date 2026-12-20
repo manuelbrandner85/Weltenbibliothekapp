@@ -119,6 +119,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
     }
 
     final dir = await getApplicationDocumentsDirectory();
+    if (!mounted) return;
     _currentRecordingPath =
         '${dir.path}/affirmation_${DateTime.now().millisecondsSinceEpoch}.aac';
 
@@ -126,6 +127,8 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
       toFile: _currentRecordingPath,
       codec: Codec.aacADTS,
     );
+    // Leaving the page closes the recorder, nothing is left to show.
+    if (!mounted) return;
     setState(() {
       _recording = true;
       _recordDuration = Duration.zero;
@@ -146,6 +149,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
     _recordTimer?.cancel();
     if (!_recording) return;
     await _recorder.stopRecorder();
+    if (!mounted) return;
     setState(() => _recording = false);
     if (_currentRecordingPath == null) return;
     final title = await _askTitle();
@@ -158,18 +162,17 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
       _currentRecordingPath = null;
       return;
     }
-    setState(() {
-      _affirmations.insert(
-          0,
-          _Affirmation(
-            id: 'aff_${DateTime.now().millisecondsSinceEpoch}',
-            title: title,
-            path: _currentRecordingPath!,
-            durationSec: _recordDuration.inSeconds,
-            createdAt: DateTime.now(),
-          ));
-    });
+    _affirmations.insert(
+        0,
+        _Affirmation(
+          id: 'aff_${DateTime.now().millisecondsSinceEpoch}',
+          title: title,
+          path: _currentRecordingPath!,
+          durationSec: _recordDuration.inSeconds,
+          createdAt: DateTime.now(),
+        ));
     _currentRecordingPath = null;
+    if (mounted) setState(() {});
     await _save();
   }
 

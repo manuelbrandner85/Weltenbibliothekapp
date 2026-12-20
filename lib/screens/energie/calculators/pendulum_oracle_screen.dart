@@ -1,6 +1,9 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/spirit_diary.dart';
@@ -76,6 +79,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
 
   /// How the answer felt; null until the user has chosen.
   bool? _relieved;
+  static const _kLog = 'pendel_fragen_v1';
   final List<_PendulumEntry> _log = [];
 
   @override
@@ -85,6 +89,21 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1100),
     )..addListener(() => setState(() {}));
+    _loadLog();
+  }
+
+  Future<void> _loadLog() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = savedEntries(prefs, _kLog, _PendulumEntry.fromJson);
+    if (mounted && saved.isNotEmpty) {
+      setState(() => _log.addAll(saved.take(12 - _log.length)));
+    }
+  }
+
+  Future<void> _saveLog() async {
+    final text = jsonEncode([for (final e in _log) e.toJson()]);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kLog, text);
   }
 
   @override
@@ -133,6 +152,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
         if (_log.length > 12) _log.removeLast();
       }
     });
+    if (q.isNotEmpty) await _saveLog();
   }
 
   Future<void> _feel(bool relieved) async {
@@ -512,4 +532,9 @@ class _PendulumEntry {
   final String question;
   final String answer;
   const _PendulumEntry({required this.question, required this.answer});
+
+  factory _PendulumEntry.fromJson(Map<String, dynamic> j) => _PendulumEntry(
+      question: j['question'] as String, answer: j['answer'] as String);
+
+  Map<String, dynamic> toJson() => {'question': question, 'answer': answer};
 }

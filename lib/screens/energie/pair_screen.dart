@@ -9,6 +9,7 @@ import '../../services/storage_service.dart';
 import '../../widgets/profile_required_widget.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import 'calculators/biorhythm_compatibility_screen.dart';
@@ -38,6 +39,7 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
   SpiritPerson? _me;
   double? _offset;
   bool _loading = true;
+  bool _failed = false;
 
   @override
   void initState() {
@@ -46,13 +48,23 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
   }
 
   Future<void> _load() async {
-    final p = await StorageService().loadEnergieProfile();
-    if (!mounted) return;
-    setState(() {
-      _me = spiritMe(p);
-      _offset = p?.timezoneOffsetHours;
-      _loading = false;
-    });
+    try {
+      final p = await StorageService().loadEnergieProfile();
+      if (!mounted) return;
+      setState(() {
+        _me = spiritMe(p);
+        _offset = p?.timezoneOffsetHours;
+        _failed = false;
+        _loading = false;
+      });
+    } catch (e) {
+      debugPrint('Ihr zwei: $e');
+      if (!mounted) return;
+      setState(() {
+        _failed = true;
+        _loading = false;
+      });
+    }
   }
 
   Future<void> _pick() async {
@@ -60,7 +72,12 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
       context,
       MaterialPageRoute(builder: (_) => const SpiritPeopleScreen(pick: true)),
     );
-    if (p != null && mounted) setState(() => _other = p);
+    if (!mounted) return;
+    setState(() {
+      // Someone may have been changed or deleted on that page.
+      final id = _other?.id;
+      _other = p ?? SpiritPeople.all().where((x) => x.id == id).firstOrNull;
+    });
   }
 
   void _open(Widget screen) =>
@@ -81,7 +98,12 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
       title: 'Ihr zwei',
       children: [
         if (_loading)
-          const SizedBox.shrink()
+          const WBLoading(world: WBWorld.energie)
+        else if (_failed) ...[
+          const Text('Dein Profil ließ sich gerade nicht laden.',
+              style: _body),
+          _button(Icons.refresh, 'Noch einmal versuchen', _load),
+        ]
         else if (me == null)
           ProfileRequiredWidget(
             message: 'Dein Geburtsdatum fehlt noch',
@@ -148,16 +170,18 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
         ),
       ),
       _button(Icons.people_outline, 'Anderen Menschen wählen', _pick),
-      _section('Das läuft leicht', [
-        if (numbers != null) _line(numbers.$1, numberSource),
-        for (final x in aspects)
-          if (x.easy) _line(x.text, source(x)),
-      ]),
-      _section('Darüber solltet ihr reden', [
-        if (numbers != null) _line(numbers.$2, numberSource),
-        for (final x in aspects)
-          if (!x.easy) _line(x.text, source(x)),
-      ]),
+      if (numbers != null || aspects.any((x) => x.easy))
+        _section('Das läuft leicht', [
+          if (numbers != null) _line(numbers.$1, numberSource),
+          for (final x in aspects)
+            if (x.easy) _line(x.text, source(x)),
+        ]),
+      if (numbers != null || aspects.any((x) => !x.easy))
+        _section('Darüber solltet ihr reden', [
+          if (numbers != null) _line(numbers.$2, numberSource),
+          for (final x in aspects)
+            if (!x.easy) _line(x.text, source(x)),
+        ]),
       _section('Das passt diese Woche', [
         for (final d in week)
           Padding(

@@ -166,6 +166,7 @@ class _DreamPatternAnalysisScreenState
               'personality': 'heiler',
               'message': message,
               'conversationHistory': [],
+              'fresh': true,
               'world': 'energie',
               'userId': userId,
               'systemPrompt': 'Du bist ein erfahrener Traum-Deuter im Stil von C.G. Jung. '

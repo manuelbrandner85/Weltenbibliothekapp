@@ -1,5 +1,6 @@
 // Ikigai: four questions, written down and kept in the diary.
 
+import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/selbst_ergebnisse.dart';
@@ -53,18 +54,25 @@ class IkigaiScreen extends StatefulWidget {
 
 class _IkigaiScreenState extends State<IkigaiScreen> {
   final _felder = {
-    for (final f in ikigaiFragen) f[0]: TextEditingController(),
+    for (final f in ikigaiFragen) f[0]: EntwurfController('ikigai_${f[0]}'),
   };
   bool _laeuft = false;
 
   @override
   void initState() {
     super.initState();
-    ladeSelbst(ikigaiSchluessel).then((alt) {
-      if (!mounted || alt == null) return;
-      _felder.forEach((k, c) {
-        if (c.text.isEmpty) c.text = alt.werte[k] ?? '';
-      });
+    _laden();
+  }
+
+  /// What was typed last comes first, then the saved sheet.
+  Future<void> _laden() async {
+    for (final c in _felder.values) {
+      await c.laden();
+    }
+    final alt = await ladeSelbst(ikigaiSchluessel);
+    if (!mounted || alt == null) return;
+    _felder.forEach((k, c) {
+      if (c.text.isEmpty) c.text = alt.werte[k] ?? '';
     });
   }
 

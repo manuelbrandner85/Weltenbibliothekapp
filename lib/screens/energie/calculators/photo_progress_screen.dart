@@ -437,6 +437,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
               'message': prompt.toString(),
               'world': 'energie',
               'conversationHistory': [],
+              'fresh': true,
             }),
           )
           .timeout(const Duration(seconds: 35));

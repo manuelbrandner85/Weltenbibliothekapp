@@ -267,7 +267,7 @@ class _NewChartTabState extends State<_NewChartTab> {
       context: context,
       initialDate: _birthDate ?? DateTime(1990),
       firstDate: DateTime(1900),
-      lastDate: DateTime(2100),
+      lastDate: DateTime.now(),
       builder: (ctx, child) => Theme(
         data: ThemeData.dark().copyWith(
           colorScheme: const ColorScheme.dark(primary: _kIndigo),

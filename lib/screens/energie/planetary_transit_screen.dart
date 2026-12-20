@@ -84,16 +84,15 @@ class PlanetCalculator {
     return calculateMoonSnapshot(date.toUtc()).phaseAngle / 360;
   }
 
-  static String getMoonPhaseName(double phase) {
-    if (phase < 0.0625 || phase > 0.9375) return 'Neumond 🌑';
-    if (phase < 0.1875) return 'Zunehmend ☽';
-    if (phase < 0.3125) return 'Erstes Viertel 🌓';
-    if (phase < 0.4375) return 'Zunehmend ☽';
-    if (phase < 0.5625) return 'Vollmond 🌕';
-    if (phase < 0.6875) return 'Abnehmend ☾';
-    if (phase < 0.8125) return 'Letztes Viertel 🌗';
-    return 'Abnehmend ☾';
-  }
+  static String getMoonPhaseName(DateTime date) =>
+      switch (calculateMoonSnapshot(date.toUtc()).phaseKey) {
+        'new_moon' => 'Neumond 🌑',
+        'first_quarter' => 'Erstes Viertel 🌓',
+        'full_moon' => 'Vollmond 🌕',
+        'last_quarter' => 'Letztes Viertel 🌗',
+        'waxing_crescent' || 'waxing_gibbous' => 'Zunehmend ☽',
+        _ => 'Abnehmend ☾',
+      };
 
   /// Planetare Aspekte: Winkel zwischen zwei Planeten (nur intern verwendet)
   static List<_Aspect> _getAspects(DateTime date) {
@@ -1021,7 +1020,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   // ── TAB 1: Transit-Events ─────────────────────────────────────────────────
   Widget _buildTransitEvents() {
     final moonPhase = PlanetCalculator.getMoonPhase(_today);
-    final moonPhaseName = PlanetCalculator.getMoonPhaseName(moonPhase);
+    final moonPhaseName = PlanetCalculator.getMoonPhaseName(_today);
     final aspects = PlanetCalculator._getAspects(_today);
 
     // Retrograde Planeten
@@ -1334,13 +1333,16 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     String sunSign,
   ) {
     // Matrix: Mondphase × Mondzeichen → Botschaft
-    final phaseKey = phase < 0.25
-        ? 'new'
-        : phase < 0.5
-            ? 'waxing'
-            : phase < 0.75
-                ? 'full'
-                : 'waning';
+    final phaseKey =
+        switch (calculateMoonSnapshot(_today.toUtc()).phaseKey) {
+      'new_moon' => 'new',
+      'full_moon' => 'full',
+      _ => phase < 0.25
+          ? 'new'
+          : phase < 0.5
+              ? 'waxing'
+              : 'waning',
+    };
     final Map<String, Map<String, String>> matrix = {
       'new': {
         'default':
@@ -1388,7 +1390,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       'message': message,
       'moon_sign': moonSign,
       'sun_sign': sunSign,
-      'phase': PlanetCalculator.getMoonPhaseName(phase),
+      'phase': PlanetCalculator.getMoonPhaseName(_today),
     };
   }
 
@@ -1546,7 +1548,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     if (phase < 0.5) {
       return 'Dynamische Meditation — Energie in Bewegung bringen';
     }
-    if (phase < 0.75) return 'Dankbarkeitsmeditation im Vollmond-Licht';
+    if (phase < 0.75) return 'Dankbarkeitsmeditation bei abnehmendem Mond';
     return 'Loslassmeditation — was darf gehen?';
   }
 

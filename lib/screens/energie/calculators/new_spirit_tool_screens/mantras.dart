@@ -8,7 +8,38 @@ class MantraLibraryScreen extends StatefulWidget {
 }
 
 class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
+  static const _kCounters = 'mantra_zaehler_v1';
   final Map<String, int> _mantraCounters = {};
+  late final Future<void> _loaded;
+
+  @override
+  void initState() {
+    super.initState();
+    _loaded = _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_kCounters);
+      if (raw == null) return;
+      (jsonDecode(raw) as Map).forEach((text, n) {
+        // Taps from before loading count too.
+        _mantraCounters['$text'] =
+            (_mantraCounters['$text'] ?? 0) + (n as num).toInt();
+      });
+      if (mounted) setState(() {});
+    } catch (e) {
+      debugPrint('Mantra-Zähler: $e');
+    }
+  }
+
+  Future<void> _setCounter(String text, int Function(int old) change) async {
+    setState(() => _mantraCounters[text] = change(_mantraCounters[text] ?? 0));
+    await _loaded;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kCounters, jsonEncode(_mantraCounters));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -139,11 +170,7 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
               ),
               SizedBox(width: 20),
               ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    _mantraCounters[mantra['text']!] = counter + 1;
-                  });
-                },
+                onPressed: () => _setCounter(mantra['text']!, (n) => n + 1),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xFFE65100),
                   shape: CircleBorder(),
@@ -153,6 +180,12 @@ class _MantraLibraryScreenState extends State<MantraLibraryScreen> {
               ),
             ],
           ),
+          if (counter > 0)
+            TextButton(
+              onPressed: () => _setCounter(mantra['text']!, (_) => 0),
+              child: Text('Von vorn zählen',
+                  style: TextStyle(color: Colors.white70)),
+            ),
           SizedBox(height: 12),
           PractiseMantraButton(_entryOf(mantra)),
         ],
