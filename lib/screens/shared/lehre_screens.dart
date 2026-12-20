@@ -102,7 +102,8 @@ class _LehreBibliothekScreenState extends State<LehreBibliothekScreen> {
 
     return WBSubPage(
       world: widget.world,
-      title: 'Bibliothek',
+      // Ursprung calls its page what it shows.
+      title: widget.world == WBWorld.ursprung ? 'Lehren' : 'Bibliothek',
       children: [
         Text(
           'Altes und verborgenes Wissen, einfach erklärt. Jede Lektion hat '
@@ -119,7 +120,9 @@ class _LehreBibliothekScreenState extends State<LehreBibliothekScreen> {
           const SizedBox(height: 18),
         ],
         if (kurse.isNotEmpty) ...[
-          const WbSectionHeader(label: 'Lehren'),
+          WbSectionHeader(
+              label:
+                  widget.world == WBWorld.ursprung ? 'Alle Lehren' : 'Lehren'),
           for (final l in kurse) row(l),
         ],
         if (_englischeQuellen(widget.world).isNotEmpty) ...[

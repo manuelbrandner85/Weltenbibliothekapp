@@ -14,6 +14,13 @@ Map<String, dynamic> _lektion(String code, String titel,
       'is_unlocked': offen,
     };
 
+/// Lets a page or dialog finish opening or closing.
+Future<void> _ruhig(WidgetTester t) async {
+  for (var i = 0; i < 4; i++) {
+    await t.pump(const Duration(milliseconds: 300));
+  }
+}
+
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
@@ -51,8 +58,17 @@ void main() {
     expect(find.textContaining('Branche'), findsNothing);
 
     await t.tap(find.text('Was Macht ist'));
+    expect(find.textContaining('Freigabe vom Team fehlt'), findsOneWidget);
     await t.tap(find.text('Geschlossen'));
+    await _ruhig(t);
+    expect(find.text('Noch geschlossen'), findsOneWidget);
+    await t.tap(find.text('Schließen'));
+    await _ruhig(t);
     expect(geoeffnet, ['V-01']);
+
+    // The final test stands there before it is open and says what is missing.
+    expect(find.text('Abschlussprüfung'), findsOneWidget);
+    expect(find.textContaining('Dir fehlen noch 2 von 2'), findsOneWidget);
 
     await t.enterText(find.byType(TextField), 'schatten');
     await t.pump();

@@ -11,6 +11,7 @@ import '../../services/lektion_fragen.dart';
 import '../../services/xp_retry_queue.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/lektion/frage_karte.dart';
+import '../../widgets/lektion/lektion_sperre.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_material.dart';
 import '../../widgets/wb/wb_panel.dart';
@@ -54,7 +55,8 @@ Future<void> oeffneAbschluss(
   );
 }
 
-/// Opens the final test below a finished branch.
+/// The final test below the lessons of a branch. It opens when every lesson is
+/// done; before that it says which ones are missing, also on tap.
 class AbschlussKarte extends StatelessWidget {
   const AbschlussKarte({
     super.key,
@@ -62,20 +64,48 @@ class AbschlussKarte extends StatelessWidget {
     required this.branch,
     required this.titel,
     required this.lektionen,
+    this.fehlend = const [],
+    this.oeffnen,
   });
+
+  /// Card for all lessons [module] of a branch.
+  AbschlussKarte.fuer({
+    super.key,
+    required this.world,
+    required this.branch,
+    required this.titel,
+    required List<Map<String, dynamic>> module,
+    required this.oeffnen,
+  })  : lektionen = module.length,
+        fehlend = [
+          for (final m in module)
+            if (!lektionFertig(m)) m,
+        ];
 
   final WBWorld world;
   final String branch;
   final String titel;
   final int lektionen;
 
+  /// Lessons that are not done yet, and how to open one of them.
+  final List<Map<String, dynamic>> fehlend;
+  final ValueChanged<Map<String, dynamic>>? oeffnen;
+
   @override
   Widget build(BuildContext context) {
-    final farbe = context.wb.palette(world).primary;
+    final zu = fehlend.isNotEmpty;
+    final farbe = zu ? Colors.white70 : context.wb.palette(world).primary;
     return WBPanel(
       world: world,
-      onTap: () =>
-          oeffneAbschluss(context, world: world, branch: branch, titel: titel),
+      onTap: () => zu
+          ? zeigePruefungFehlt(
+              context,
+              titel: titel,
+              fehlend: fehlend,
+              oeffnen: (m) => oeffnen?.call(m),
+            )
+          : oeffneAbschluss(context,
+              world: world, branch: branch, titel: titel),
       child: Row(
         children: [
           Expanded(
@@ -83,7 +113,7 @@ class AbschlussKarte extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Abschluss',
+                  'Abschlussprüfung',
                   style: TextStyle(
                     color: farbe,
                     fontSize: 16,
@@ -92,8 +122,10 @@ class AbschlussKarte extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Du hast alle $lektionen Lektionen geschafft. Hier prüfst '
-                  'du, was hängen geblieben ist.',
+                  zu
+                      ? pruefungFehlt(fehlend, lektionen)
+                      : 'Du hast alle $lektionen Lektionen geschafft. Hier '
+                          'prüfst du, was hängen geblieben ist.',
                   style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
@@ -104,7 +136,10 @@ class AbschlussKarte extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Icon(Icons.arrow_forward_rounded, color: farbe),
+          Icon(
+            zu ? Icons.lock_outline_rounded : Icons.arrow_forward_rounded,
+            color: farbe,
+          ),
         ],
       ),
     );

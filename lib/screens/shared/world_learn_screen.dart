@@ -11,11 +11,13 @@ import '../../services/vorhang_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/lektion/lektion_sperre.dart';
 import '../../widgets/vorhang_lektionen.dart';
 import '../../widgets/wb_section_header.dart';
 import '../ursprung/ursprung_lesson_screen.dart';
 import '../ursprung/ursprung_modules_screen.dart';
 import '../vorhang/vorhang_lesson_screen.dart';
+import 'abschluss_pruefung_screen.dart';
 
 class _Branch {
   const _Branch(this.id, this.title, this.icon);
@@ -49,6 +51,18 @@ class WorldModules {
   final Map<String, List<WorldModule>> _byBranch;
   final int total;
   final int completed;
+
+  /// From prepared lessons per area, for previews and tests.
+  factory WorldModules.von(
+      WBWorld world, Map<String, List<WorldModule>> bereiche) {
+    final alle = bereiche.values.expand((l) => l);
+    return WorldModules._(
+      world,
+      bereiche,
+      alle.length,
+      alle.where((m) => m['is_completed'] == true).length,
+    );
+  }
 
   static Future<WorldModules> load(WBWorld world) async {
     LektionFortschritt.instance.nachsenden().ignore();
@@ -110,11 +124,15 @@ Widget worldLesson(WBWorld world, String code) => world == WBWorld.vorhang
     : UrsprungLessonScreen(moduleCode: code);
 
 class WorldLearnScreen extends StatefulWidget {
-  const WorldLearnScreen({super.key, required this.world, this.footer});
+  const WorldLearnScreen(
+      {super.key, required this.world, this.footer, this.laden});
 
   /// Vorhang or Ursprung.
   final WBWorld world;
   final Widget? footer;
+
+  /// Only set in tests.
+  final Future<WorldModules> Function(WBWorld)? laden;
 
   @override
   State<WorldLearnScreen> createState() => _WorldLearnScreenState();
@@ -132,7 +150,7 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
 
   Future<void> _load() async {
     try {
-      final modules = await WorldModules.load(widget.world);
+      final modules = await (widget.laden ?? WorldModules.load)(widget.world);
       if (mounted) {
         setState(() {
           _modules = modules;
@@ -282,20 +300,33 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
               link: WBTodayLink(
                 icon: m['is_completed'] == true
                     ? Icons.check_circle_outline_rounded
-                    : m['is_unlocked'] == false
+                    : lektionGesperrt(m)
                         ? Icons.lock_outline_rounded
                         : b.icon,
                 label: moduleTitle(m),
                 sub: m['is_completed'] == true
                     ? 'Geschafft, noch einmal ansehen'
-                    : '${m['subtitle'] ?? ''}'.isNotEmpty
-                        ? '${m['subtitle']}'
-                        : 'Öffnen',
-                onTap: () {
-                  if (m['is_unlocked'] != false) _openLesson(m);
-                },
+                    : lektionGesperrt(m)
+                        ? sperrZeile(m, modules._all)
+                        : '${m['subtitle'] ?? ''}'.isNotEmpty
+                            ? '${m['subtitle']}'
+                            : 'Öffnen',
+                onTap: () => lektionGesperrt(m)
+                    ? zeigeLektionSperre(context,
+                        m: m, alle: modules._all, oeffnen: _openLesson)
+                    : _openLesson(m),
               ),
             ),
+          if ((modules._byBranch[b.id] ?? const []).isNotEmpty) ...[
+            const SizedBox(height: 8),
+            AbschlussKarte.fuer(
+              world: WBWorld.ursprung,
+              branch: b.id,
+              titel: b.title,
+              module: modules._byBranch[b.id]!,
+              oeffnen: _openLesson,
+            ),
+          ],
           const SizedBox(height: 20),
         ]
       else
@@ -308,7 +339,7 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: _openAll,
-          child: const Text('Als Lernpfad ansehen'),
+          child: const Text('Alle Lektionen mit Fortschritt'),
         ),
       ],
       if (done.isNotEmpty) ...[

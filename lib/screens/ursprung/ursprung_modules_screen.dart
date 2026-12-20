@@ -13,6 +13,7 @@ import '../../services/unified_profile_service.dart';
 import '../../services/ursprung_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../shared/abschluss_pruefung_screen.dart';
+import '../../widgets/lektion/lektion_sperre.dart';
 import '../../widgets/responsive_web_container.dart';
 import 'ursprung_lesson_screen.dart';
 
@@ -77,7 +78,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
     'kosmologie_und_astrophysik': 'Das Weltall',
   };
 
-  // Reihenfolge im Lernpfad.
+  // Reihenfolge auf der Seite.
   static const List<String> _branchOrder = [
     'gateway_foundation',
     'focus_levels',
@@ -99,6 +100,10 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
     _searchDebounce?.cancel();
     super.dispose();
   }
+
+  /// All lessons in the order shown.
+  Iterable<Map<String, dynamic>> get _alle =>
+      _branchOrder.expand((b) => _branches[b] ?? const []);
 
   List<Map<String, dynamic>> _searchResults() {
     final q = _searchQuery.trim().toLowerCase();
@@ -230,7 +235,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       backgroundColor: _bgBlack,
       appBar: WBGlassAppBar(
         world: WBWorld.ursprung,
-        title: 'Ursprung Module',
+        title: 'Alle Lektionen',
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back, color: _gold),
@@ -362,7 +367,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '${(percent * 100).round()}% des Gateway-Pfads beschritten',
+                  '${(percent * 100).round()}% geschafft',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 14,
@@ -552,15 +557,16 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
             // Statt eigener BranchPath-Widget (gibt's für Ursprung noch nicht):
             // schlichte vertikale Liste der Modul-Tiles.
             for (final m in modules) _buildModuleTile(m),
-            // Final test once every lesson of the branch is done.
-            if (allDone)
+            // Final test: open once every lesson of the branch is done.
+            if (total > 0)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: AbschlussKarte(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+                child: AbschlussKarte.fuer(
                   world: WBWorld.ursprung,
                   branch: branchName,
                   titel: _branchTitles[branchName] ?? branchName,
-                  lektionen: total,
+                  module: modules,
+                  oeffnen: _openLesson,
                 ),
               ),
           ],
@@ -591,14 +597,16 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       statusLabel = 'Verfügbar';
     } else {
       statusIcon = Icons.lock;
-      statusColor = Colors.white.withValues(alpha: 0.3);
-      statusLabel = 'Gesperrt';
+      statusColor = Colors.white.withValues(alpha: 0.65);
+      statusLabel = sperrZeile(module, _alle);
     }
 
-    // WbTapScale: Scale-on-Press + Haptik; gesperrte Module sind deaktiviert.
+    // WbTapScale: Scale-on-Press + Haptik. A closed lesson says what is missing.
     return WbTapScale(
-      enabled: isUnlocked || isCompleted,
-      onTap: () => _openLesson(module),
+      onTap: () => isUnlocked || isCompleted
+          ? _openLesson(module)
+          : zeigeLektionSperre(context,
+              m: module, alle: _alle, oeffnen: _openLesson),
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         padding: const EdgeInsets.all(12),
@@ -687,7 +695,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
                     style: TextStyle(
                       color: isUnlocked || isCompleted
                           ? Colors.white
-                          : Colors.white.withValues(alpha: 0.4),
+                          : Colors.white.withValues(alpha: 0.6),
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),

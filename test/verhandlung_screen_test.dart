@@ -27,6 +27,13 @@ Future<void> _zeige(WidgetTester t, Widget seite) async {
   expect(t.takeException(), isNull);
 }
 
+/// Lets a page or dialog finish opening or closing.
+Future<void> _ruhig(WidgetTester t) async {
+  for (var i = 0; i < 4; i++) {
+    await t.pump(const Duration(milliseconds: 300));
+  }
+}
+
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -36,6 +43,22 @@ void main() {
     for (final v in verhandlungen) {
       expect(find.text(v.titel), findsOneWidget);
     }
+  });
+
+  testWidgets('Mit der KI geht es sofort los, ohne gespielte Runde', (t) async {
+    await _zeige(t, VerhandlungScreen(verhandlungen.first));
+    await t.tap(find.text('Frei mit der KI verhandeln'));
+    await _ruhig(t);
+    expect(find.byType(VerhandlungKiScreen), findsOneWidget);
+
+    await _zeige(t, const VerhandlungenScreen());
+    await t.tap(find.text('Gleich mit der KI verhandeln'));
+    await _ruhig(t);
+    expect(find.byType(VerhandlungKiWahl), findsOneWidget);
+    await t.tap(find.text(verhandlungen.last.titel));
+    await _ruhig(t);
+    expect(find.byType(VerhandlungKiScreen), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('Jede Lage passt auf ein kleines Handy', (t) async {

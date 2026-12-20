@@ -35,6 +35,7 @@ import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/notification_center_screen.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
 import '../../screens/shared/welt_live_chat_screen.dart';
+import '../../screens/shared/world_learn_screen.dart';
 import '../../screens/shared/world_news_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/shared/world_saved_screen.dart';
@@ -143,8 +144,26 @@ List<SuchTreffer> _seitenDerWelt(WBWorld w) {
   final welt = w.name;
   final name = weltName(welt);
   return [
-    _w(welt, 'Bibliothek $name', 'Alle Lehren der Welt',
-        () => LehreBibliothekScreen(world: w), 'Lehren'),
+    if (w == WBWorld.ursprung)
+      // Renamed; the id stays, it may be on a saved list.
+      SuchTreffer(
+        id: 'ursprung/Bibliothek Ursprung',
+        titel: 'Lehren Ursprung',
+        untertitel: mitWelt(welt, 'Alle Lehren der Welt'),
+        welt: welt,
+        worte: 'Bibliothek Ursprung',
+        oeffnen: suchSeite(() => LehreBibliothekScreen(world: w)),
+      )
+    else
+      _w(welt, 'Bibliothek $name', 'Alle Lehren der Welt',
+          () => LehreBibliothekScreen(world: w), 'Lehren'),
+    if (w == WBWorld.vorhang || w == WBWorld.ursprung)
+      _w(
+          welt,
+          'Lernen in $name',
+          'Alle Lektionen und die Abschlussprüfung',
+          () => WorldLearnScreen(world: w),
+          'Module Lektionen Lernpfad Lernwege Als Lernpfad ansehen Prüfung'),
     _w(welt, 'Karte $name', 'Orte auf der Weltkarte',
         () => UnifiedWorldMapScreen(world: welt), 'Landkarte'),
     _w(welt, 'Videos $name', 'Die Mediathek der Welt',
@@ -304,8 +323,12 @@ List<SuchTreffer> _vorhang() => [
           'Muster der Quellen',
           'Welche Druckmittel eine Quelle oft nutzt',
           () => const QuellenMusterScreen()),
-      _w('vorhang', 'Werkzeuge', 'Detektor, Körpersprache, Gespräche üben',
-          () => const VorhangToolsScreen(), 'Übungen'),
+      _w('vorhang', 'Übungen', 'Gespräche, Verhandeln, Versuche und Bilder',
+          () => const VorhangUebungenScreen(), 'Selbst ausprobieren'),
+      _w('vorhang', 'Mit der KI verhandeln', 'Gleich frei losschreiben',
+          () => const VerhandlungKiWahl(), 'Frei verhandeln Verhandlung üben'),
+      _w('vorhang', 'Werkzeuge', 'Texte, Quellen und Körpersprache prüfen',
+          () => const VorhangToolsScreen(), 'Detektor'),
       _w('vorhang', 'Neues in Vorhang', 'Artikel, Themen und Gespräche',
           () => const WorldNewsScreen(world: WBWorld.vorhang), 'Neuigkeiten'),
       _w('vorhang', 'Übernatürliches', 'Spukorte, Nahtod, Geister der Völker',
@@ -365,12 +388,20 @@ List<SuchTreffer> _ursprung() => [
           () => const GatewayRoomScreen(), 'Hemi-Sync Monroe'),
       _w('ursprung', 'Atemmeister', 'Vier Atemübungen mit Anleitung',
           () => const BreathmasterScreen(), 'Atmen'),
-      _w('ursprung', 'Atem anhalten', 'Training mit Bestzeit und Verlauf',
-          () => const BreathHoldTimerScreen()),
-      _w('ursprung', 'Realitäts-Architekt', 'Ein Ziel in sechs Schritten',
-          () => const RealityArchitectScreen()),
+      _w(
+          'ursprung',
+          'Atem anhalten',
+          'Training mit Bestzeit und Verlauf',
+          () => const BreathHoldTimerScreen(),
+          'CO2-Toleranz CO₂-Toleranz Atemhalte-Timer Luft anhalten'),
+      _w(
+          'ursprung',
+          'Realitäts-Architekt',
+          'Ein Ziel in sechs Schritten',
+          () => const RealityArchitectScreen(),
+          'Meine Ziele Ziel bearbeiten Manifestation'),
       _w('ursprung', 'Fernwahrnehmung', 'Verborgene Bilder erspüren',
-          () => const RvTrainerScreen(), 'Remote Viewing'),
+          () => const RvTrainerScreen(), 'Remote Viewing RV-Trainer'),
       _w('ursprung', 'Artenvielfalt', 'Wo welche Tiere und Pflanzen leben',
           () => const BiodiversityScreen(), 'Tiere Lebendiger Planet'),
       _w('ursprung', 'Sternenhimmel heute', 'Sichtbare Planeten, Kalender',

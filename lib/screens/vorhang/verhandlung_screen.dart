@@ -1,7 +1,8 @@
 // Negotiation simulator: choose a situation, negotiate round by round against
 // a side with its own tactic, see the result and the lessons that fit.
 // The rules live in lib/services/verhandlung_engine.dart. Nothing is stored.
-// An optional free mode lets an AI play the other side (only on tap).
+// An optional free mode lets an AI play the other side (only on tap). It can
+// be started at once, no round of the prepared game is needed first.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -36,7 +37,20 @@ class VerhandlungenScreen extends StatelessWidget {
             'jeden Preis.',
             style: _leise,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
+          _KiKnopfRahmen(
+            label: 'Gleich mit der KI verhandeln',
+            onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(builder: (_) => const VerhandlungKiWahl()),
+            ),
+          ),
+          const SizedBox(height: 18),
+          const Text(
+            'Oder Schritt für Schritt üben',
+            style: TextStyle(color: Colors.white, fontSize: 17),
+          ),
+          const SizedBox(height: 4),
           for (final v in verhandlungen)
             WBLinkRow(
               accent: _gold,
@@ -56,6 +70,81 @@ class VerhandlungenScreen extends StatelessWidget {
             label: 'Zur Lektion „Verhandeln wie Profis“',
           ),
         ],
+      );
+}
+
+/// Choose a situation and talk to the AI right away.
+class VerhandlungKiWahl extends StatelessWidget {
+  const VerhandlungKiWahl({super.key});
+
+  @override
+  Widget build(BuildContext context) => WBSubPage(
+        world: WBWorld.vorhang,
+        title: 'Mit der KI verhandeln',
+        children: [
+          const Text('Worüber willst du verhandeln? $_kiHinweis',
+              style: _leise),
+          const SizedBox(height: 10),
+          for (final v in verhandlungen)
+            WBLinkRow(
+              accent: _gold,
+              link: WBTodayLink(
+                icon: Icons.chat_bubble_outline,
+                label: v.titel,
+                sub: 'Die KI spielt: ${v.gegenueber}',
+                onTap: () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(builder: (_) => VerhandlungKiScreen(v)),
+                ),
+              ),
+            ),
+        ],
+      );
+}
+
+const _kiHinweis =
+    'Du schreibst eigene Sätze, die KI spielt das Gegenüber. Dein Text geht '
+    'dafür an unseren Server und wird nicht gespeichert.';
+
+/// Straight into the free mode with this situation.
+class _KiKnopf extends StatelessWidget {
+  const _KiKnopf(this.verhandlung);
+  final Verhandlung verhandlung;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _KiKnopfRahmen(
+            label: 'Frei mit der KI verhandeln',
+            onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                builder: (_) => VerhandlungKiScreen(verhandlung),
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          const Text(_kiHinweis, style: _klein),
+        ],
+      );
+}
+
+class _KiKnopfRahmen extends StatelessWidget {
+  const _KiKnopfRahmen({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: _gold,
+          side: const BorderSide(color: _gold),
+          minimumSize: const Size.fromHeight(52),
+        ),
+        onPressed: onTap,
+        icon: const Icon(Icons.chat_bubble_outline),
+        label: Text(label),
       );
 }
 
@@ -166,6 +255,11 @@ class _VerhandlungScreenState extends State<VerhandlungScreen> {
         ),
       ),
       const SizedBox(height: 14),
+      // Before the first move: no need to play a round to talk freely.
+      if (e.verlauf.isEmpty) ...[
+        _KiKnopf(_v),
+        const SizedBox(height: 16),
+      ],
       AngebotsLeiste(engine: e),
       const SizedBox(height: 16),
       _Sprechblase(wer: _v.gegenueber, text: _v.eroeffnung),
@@ -251,26 +345,7 @@ class _VerhandlungScreenState extends State<VerhandlungScreen> {
         label: const Text('Noch einmal'),
       ),
       const SizedBox(height: 10),
-      OutlinedButton.icon(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: _gold,
-          side: const BorderSide(color: _gold),
-          minimumSize: const Size.fromHeight(52),
-        ),
-        onPressed: () => Navigator.push<void>(
-          context,
-          MaterialPageRoute(builder: (_) => VerhandlungKiScreen(_v)),
-        ),
-        icon: const Icon(Icons.chat_bubble_outline),
-        label: const Text('Frei mit der KI verhandeln'),
-      ),
-      const SizedBox(height: 4),
-      const Text(
-        'Dort schreibst du eigene Sätze. Die KI spielt das Gegenüber. '
-        'Dafür wird dein Text an unseren Server geschickt und nicht '
-        'gespeichert.',
-        style: _klein,
-      ),
+      _KiKnopf(_v),
       const SizedBox(height: 20),
       const Text(
         'Herkunft',

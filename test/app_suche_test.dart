@@ -115,6 +115,25 @@ void main() {
     }
   });
 
+  test('umbenannte Seiten findet man auch unter dem alten Namen', () async {
+    const namen = {
+      'RV-Trainer': 'Fernwahrnehmung',
+      'CO2-Toleranz': 'Atem anhalten',
+      'Als Lernpfad ansehen': 'Lernen in Ursprung',
+      'Bibliothek Ursprung': 'Lehren Ursprung',
+      'Abschlussprüfung': 'Lernen in Vorhang',
+      'Übungen': 'Übungen',
+    };
+    for (final e in namen.entries) {
+      final titel =
+          (await _quelle('werkzeug').suche(e.key)).map((t) => t.titel);
+      expect(titel, contains(e.value), reason: e.key);
+    }
+    // The id stays, it may be on a saved list.
+    expect(
+        _quelle('werkzeug').nachId('ursprung/Bibliothek Ursprung'), isNotNull);
+  });
+
   test('Versuche, Körpersprache und Mudras werden gefunden', () async {
     for (final (quelle, wort) in const [
       ('vorhang_mehr', 'Milgram'),

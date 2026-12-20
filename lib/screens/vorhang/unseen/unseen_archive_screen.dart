@@ -1,4 +1,5 @@
 // Real pictures, films, sounds, files and books of the area "Übernatürliches".
+// The ways to them stand in unseen_groups.dart.
 
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
@@ -84,100 +85,6 @@ Widget _cover(ArchiveItem i, double width, double height) => ClipRRect(
         ),
       ),
     );
-
-/// Entrance to everything that is original.
-class UnseenArchiveScreen extends StatelessWidget {
-  const UnseenArchiveScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    Widget way(IconData icon, String label, String sub, Widget screen) =>
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: Icon(icon, color: const Color(0xFFE8D6A0)),
-          title: Text(label, style: _text),
-          subtitle: Text(sub, style: _quiet),
-          trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-          onTap: () => _go(context, screen),
-        );
-    final photos = archivePictures.where((p) => !p.kirlian).toList();
-    return WBSubPage(
-      world: WBWorld.vorhang,
-      title: 'Originale',
-      children: [
-        const Text(
-          'Hier ist nichts nachgestellt. Bei jedem Stück steht, woher es '
-          'kommt und was man darüber weiß.',
-          style: _text,
-        ),
-        const SizedBox(height: 8),
-        way(
-          Icons.photo_library,
-          'Alte Aufnahmen',
-          '${photos.length} echte Fotos und Bilder seit 1852',
-          ArchivePicturesScreen(title: 'Alte Aufnahmen', pictures: photos),
-        ),
-        way(
-          Icons.fact_check,
-          'Echt oder gefälscht?',
-          'Schau hin und entscheide, dann kommt die Lösung',
-          const ArchiveQuizScreen(),
-        ),
-        way(
-          Icons.sensors,
-          'Aura und Kirlian',
-          'Fotos mit Hochspannung',
-          ArchivePicturesScreen(
-            title: 'Aura und Kirlian',
-            pictures: archivePictures.where((p) => p.kirlian).toList(),
-          ),
-        ),
-        way(
-          Icons.movie,
-          'Filme',
-          'Zeugen, Vorträge und frühe Gruselfilme',
-          const ArchiveItemsScreen(title: 'Filme', items: archiveFilms),
-        ),
-        way(
-          Icons.graphic_eq,
-          'Rätselhafte Töne',
-          'Klänge, die Menschen erschreckt haben',
-          const ArchiveSoundsScreen(),
-        ),
-        way(
-          Icons.headphones,
-          'Gruselgeschichten hören',
-          'Auf Deutsch, von Menschen vorgelesen',
-          const ArchiveItemsScreen(
-            title: 'Gruselgeschichten hören',
-            items: archiveAudiobooks,
-          ),
-        ),
-        way(
-          Icons.folder_open,
-          'Geheimakten',
-          '${archiveFiles.length} freigegebene US-Akten, Seite für Seite',
-          const ArchiveItemsScreen(title: 'Geheimakten', items: archiveFiles),
-        ),
-        way(
-          Icons.menu_book,
-          'Bücher alter Forscher',
-          'Im Original, mit kurzer Erklärung',
-          const ArchiveItemsScreen(
-            title: 'Bücher alter Forscher',
-            items: archiveBooks,
-          ),
-        ),
-        way(
-          Icons.article,
-          'Neue Nahtod-Studien',
-          'Frisch aus der Datenbank der Forscher',
-          const NearDeathStudiesScreen(),
-        ),
-      ],
-    );
-  }
-}
 
 class ArchivePicturesScreen extends StatelessWidget {
   const ArchivePicturesScreen({

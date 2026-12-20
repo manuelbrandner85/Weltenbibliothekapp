@@ -1,7 +1,12 @@
 // ManifestationService — Reality-Architect Manifestations-Tracker (J4).
 
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:flutter/foundation.dart'
+    show kDebugMode, debugPrint, visibleForTesting;
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../config/api_config.dart';
+import 'upload_auth.dart' show identityHeaders;
 
 class ManifestationGoal {
   final String id;
@@ -82,6 +87,11 @@ class ManifestationGoal {
 
 class ManifestationService {
   ManifestationService._();
+
+  /// For a stand-in without a server.
+  @visibleForTesting
+  ManifestationService.fuerTest();
+
   static final instance = ManifestationService._();
 
   SupabaseClient get _s => Supabase.instance.client;
@@ -129,23 +139,80 @@ class ManifestationService {
     }
   }
 
-  /// Goals saved in the six steps, only for signed-in people.
-  Future<List<ManifestationGoal>> muster() async {
+  /// All own goals, newest first: short ones and those from the six steps.
+  /// Throws when they cannot be read, so the page does not claim "none".
+  Future<List<ManifestationGoal>> alle() async {
+    final uid = _s.auth.currentUser?.id;
+    if (uid == null) return const [];
+    final teile = await Future.wait<List<dynamic>>([
+      _s.from('ursprung_patterns').select().eq('user_id', uid),
+      _s.from('manifestation_goals').select().eq('user_id', uid),
+    ]);
+    return [
+      for (final r in teile[0])
+        ManifestationGoal.ausMuster(Map<String, dynamic>.from(r as Map)),
+      for (final r in teile[1])
+        ManifestationGoal.fromJson(Map<String, dynamic>.from(r as Map)),
+    ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
+
+  /// Changes text and date of an own goal, where it is stored.
+  Future<bool> aendern(
+    ManifestationGoal g, {
+    required String title,
+    String? description,
+    DateTime? targetDate,
+  }) async {
+    final datum = targetDate?.toIso8601String().substring(0, 10);
     try {
-      final uid = _s.auth.currentUser?.id;
-      if (uid == null) return const [];
-      final res = await _s
-          .from('ursprung_patterns')
-          .select()
-          .eq('user_id', uid)
-          .order('created_at', ascending: false);
-      return (res as List)
-          .map((r) =>
-              ManifestationGoal.ausMuster(Map<String, dynamic>.from(r as Map)))
-          .toList();
+      final rows = g.ausSchritten
+          ? await _s
+              .from('ursprung_patterns')
+              .update({
+                'goal_text': title,
+                // This column is never empty.
+                'present_tense': description ?? '',
+                'target_date': datum,
+              })
+              .eq('id', g.id)
+              .select('id')
+          : await _s
+              .from('manifestation_goals')
+              .update({
+                'title': title,
+                'description': description,
+                'target_date': datum,
+              })
+              .eq('id', g.id)
+              .select('id');
+      return rows.isNotEmpty;
     } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ Muster list: $e');
-      return const [];
+      if (kDebugMode) debugPrint('⚠️ Ziel aendern: $e');
+      return false;
+    }
+  }
+
+  /// Deletes an own goal for good. Goals from the six steps go through our
+  /// server, the table itself allows the app no deleting.
+  Future<bool> loesche(ManifestationGoal g) async {
+    try {
+      if (!g.ausSchritten) {
+        final rows = await _s
+            .from('manifestation_goals')
+            .delete()
+            .eq('id', g.id)
+            .select('id');
+        return rows.isNotEmpty;
+      }
+      final res = await http
+          .delete(
+              Uri.parse('${ApiConfig.workerUrl}/api/ursprung/ziele/${g.id}'),
+              headers: await identityHeaders())
+          .timeout(const Duration(seconds: 12));
+      return res.statusCode == 200;
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ Ziel loeschen: $e');
+      return false;
     }
   }
 

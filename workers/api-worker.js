@@ -89,6 +89,7 @@ import { handleStatisticsRoutes } from './src/routes/statistics.js';
 import { handleSymboleRoutes } from './src/routes/symbole.js';
 import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
 import { handleVorhangVerhandlungRoutes } from './src/routes/vorhang_verhandlung.js';
+import { handleUrsprungZieleRoutes } from './src/routes/ursprung_ziele.js';
 import { handleSpurensucheRoutes } from './src/routes/spurensuche.js';
 import { handleWissenRoutes } from './src/routes/wissen.js';
 import { handleWeltblickRoutes } from './src/routes/weltblick.js';
@@ -302,6 +303,12 @@ async function routeRequest(request, env, ctx) {
 
     {
       const _r = await handleIntelRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // Own goals in Ursprung: delete one.
+    {
+      const _r = await handleUrsprungZieleRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 

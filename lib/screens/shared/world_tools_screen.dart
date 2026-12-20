@@ -35,6 +35,9 @@ class WorldToolsScreen extends StatelessWidget {
     required this.world,
     required this.intro,
     required this.tiles,
+    this.title = 'Werkzeuge',
+    this.einheit = 'Werkzeuge',
+    this.footer,
   });
 
   final WBWorld world;
@@ -42,13 +45,20 @@ class WorldToolsScreen extends StatelessWidget {
   /// One or two sentences above the groups.
   final String intro;
   final List<MaterieToolTile> tiles;
+  final String title;
+
+  /// What the tools of a group are called, as in "3 Werkzeuge".
+  final String einheit;
+
+  /// Below the groups, for example the way to a related page.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
       world: world,
       backgroundColor: const Color(0xFF070808),
-      appBar: WBGlassAppBar(world: world, title: 'Werkzeuge'),
+      appBar: WBGlassAppBar(world: world, title: title),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
@@ -62,8 +72,7 @@ class WorldToolsScreen extends StatelessWidget {
             ),
           ),
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(
-                20, 12, 20, 32 + MediaQuery.paddingOf(context).bottom),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
             sliver: SliverList.builder(
               itemCount: tiles.length,
               itemBuilder: (context, i) {
@@ -74,12 +83,17 @@ class WorldToolsScreen extends StatelessWidget {
                   label: t.label,
                   sub: t.tools.length < 2
                       ? t.sub
-                      : '${t.sub} · ${t.tools.length} Werkzeuge',
+                      : '${t.sub} · ${t.tools.length} $einheit',
                   onTap: () =>
                       openWorldTool(context, world, tiles, t.tools.first.id),
                 );
               },
             ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+                20, 8, 20, 32 + MediaQuery.paddingOf(context).bottom),
+            sliver: SliverToBoxAdapter(child: footer),
           ),
         ],
       ),
