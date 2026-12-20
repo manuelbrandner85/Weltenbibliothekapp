@@ -22,12 +22,9 @@ object DoorRules {
         return allowed(uri.host?.lowercase() ?: return false, hosts)
     }
 
-    /** Pictures and styles: checked onion hosts, or the open web over TLS. */
+    /** Everything a page pulls in: the same checked hosts, nothing of the open web. */
     fun mayLoad(uri: Uri, hosts: List<String>): Boolean {
         val scheme = uri.scheme?.lowercase()
-        if (scheme == "data" || scheme == "blob") return true
-        val host = uri.host?.lowercase() ?: return false
-        if (host.endsWith(".onion")) return mayOpen(uri, hosts)
-        return scheme == "https"
+        return scheme == "data" || scheme == "blob" || mayOpen(uri, hosts)
     }
 }

@@ -120,6 +120,8 @@ class DoorActivity : Activity() {
     }
 
     private fun useProxy(port: Int) {
+        // "socks" is SOCKS5 in Chromium: names are resolved inside Tor. There is
+        // no direct rule, so nothing can slip past the proxy.
         val config = ProxyConfig.Builder().addProxyRule("socks://127.0.0.1:$port").build()
         ProxyController.getInstance().setProxyOverride(config, { main.post(it) }) {
             proxied = true
