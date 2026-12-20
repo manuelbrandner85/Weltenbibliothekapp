@@ -105,7 +105,8 @@ const visionsPflanzen = <Visionspflanze>[
         url: 'https://commons.wikimedia.org/wiki/File:Caapi.jpg'),
     quellen: [
       AktenQuelle('PsychonautWiki: Ayahuasca (englisch)', '${_pw}Ayahuasca'),
-      AktenQuelle('Erowid: Ayahuasca (englisch)', '${_ero}chemicals/ayahuasca/'),
+      AktenQuelle(
+          'Erowid: Ayahuasca (englisch)', '${_ero}chemicals/ayahuasca/'),
       AktenQuelle('Wikipedia: Ayahuasca', '${_wiki}Ayahuasca'),
     ],
   ),
@@ -149,8 +150,8 @@ const visionsPflanzen = <Visionspflanze>[
     quellen: [
       AktenQuelle('PsychonautWiki: Psilocybin mushrooms (englisch)',
           '${_pw}Psilocybin_mushrooms'),
-      AktenQuelle(
-          'Erowid: Psilocybin Mushrooms (englisch)', '${_ero}plants/mushrooms/'),
+      AktenQuelle('Erowid: Psilocybin Mushrooms (englisch)',
+          '${_ero}plants/mushrooms/'),
       AktenQuelle('Wikipedia: María Sabina', '${_wiki}María_Sabina'),
     ],
   ),
@@ -219,12 +220,13 @@ const visionsPflanzen = <Visionspflanze>[
         hoehe: 1280,
         text: 'Hohe, säulenförmige San-Pedro-Kakteen in einem Garten',
         herkunft: 'Forest und Kim Starr, CC BY 3.0, Wikimedia Commons',
-        url: 'https://commons.wikimedia.org/wiki/File:Starr_070320-5799_Echinopsis_pachanoi.jpg'),
+        url:
+            'https://commons.wikimedia.org/wiki/File:Starr_070320-5799_Echinopsis_pachanoi.jpg'),
     quellen: [
       AktenQuelle('PsychonautWiki: Mescaline (englisch)', '${_pw}Mescaline'),
       AktenQuelle('Erowid: Kakteen (englisch)', '${_ero}plants/cacti/'),
-      AktenQuelle('Wikipedia: Echinopsis pachanoi',
-          '${_wiki}Echinopsis_pachanoi'),
+      AktenQuelle(
+          'Wikipedia: Echinopsis pachanoi', '${_wiki}Echinopsis_pachanoi'),
     ],
   ),
   Visionspflanze(
@@ -258,7 +260,8 @@ const visionsPflanzen = <Visionspflanze>[
         text: 'Mehrere rote Fliegenpilze mit weißen Flocken auf dem '
             'Waldboden',
         herkunft: 'Kieran Roy Powell, CC BY 4.0, Wikimedia Commons',
-        url: 'https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg'),
+        url:
+            'https://commons.wikimedia.org/wiki/File:Amanita_muscaria_Aberystwyth_2023.jpg'),
     quellen: [
       AktenQuelle('PsychonautWiki: Amanita muscaria (englisch)',
           '${_pw}Amanita_muscaria'),
@@ -295,7 +298,8 @@ const visionsPflanzen = <Visionspflanze>[
         hoehe: 1200,
         text: 'Ein Iboga-Strauch mit länglichen orangefarbenen Früchten',
         herkunft: 'Marco Schmidt, CC BY-SA 2.5, Wikimedia Commons',
-        url: 'https://commons.wikimedia.org/wiki/File:Tabernanthe_iboga_MS_4098.jpg'),
+        url:
+            'https://commons.wikimedia.org/wiki/File:Tabernanthe_iboga_MS_4098.jpg'),
     quellen: [
       AktenQuelle('PsychonautWiki: Ibogaine (englisch)', '${_pw}Ibogaine'),
       AktenQuelle('Erowid: Iboga (englisch)', '${_ero}plants/iboga/'),
@@ -306,7 +310,8 @@ const visionsPflanzen = <Visionspflanze>[
     id: 'hexenkraeuter',
     name: 'Hexenkräuter',
     lat: 'Hyoscyamus niger und Verwandte',
-    kurz: 'Bilsenkraut, Stechapfel und Tollkirsche, die Zutaten der Hexensalben',
+    kurz:
+        'Bilsenkraut, Stechapfel und Tollkirsche, die Zutaten der Hexensalben',
     herkunft: 'Europa, als Unkraut an Wegen und auf Schutt',
     geschichte: [
       'Bilsenkraut, Stechapfel, Tollkirsche und Alraune gehören zu den '
@@ -333,9 +338,11 @@ const visionsPflanzen = <Visionspflanze>[
         text: 'Alte Zeichnung des Schwarzen Bilsenkrauts mit Blüten und '
             'Samenkapseln',
         herkunft: 'Franz Eugen Köhler, gemeinfrei, Wikimedia Commons',
-        url: 'https://commons.wikimedia.org/wiki/File:Hyoscyamus_niger_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-073.jpg'),
+        url:
+            'https://commons.wikimedia.org/wiki/File:Hyoscyamus_niger_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-073.jpg'),
     quellen: [
-      AktenQuelle('PsychonautWiki: Scopolamine (englisch)', '${_pw}Scopolamine'),
+      AktenQuelle(
+          'PsychonautWiki: Scopolamine (englisch)', '${_pw}Scopolamine'),
       AktenQuelle('Erowid: Henbane (englisch)', '${_ero}plants/henbane/'),
       AktenQuelle('Wikipedia: Hexensalbe', '${_wiki}Hexensalbe'),
     ],
@@ -368,7 +375,8 @@ const visionsPflanzen = <Visionspflanze>[
         hoehe: 720,
         text: 'Große herzförmige Blätter der Kava-Pflanze',
         herkunft: 'Forest und Kim Starr, CC BY 3.0, Wikimedia Commons',
-        url: 'https://commons.wikimedia.org/wiki/File:Starr_070515-7054_Piper_methysticum.jpg'),
+        url:
+            'https://commons.wikimedia.org/wiki/File:Starr_070515-7054_Piper_methysticum.jpg'),
     quellen: [
       AktenQuelle('PsychonautWiki: Kava (englisch)', '${_pw}Kava'),
       AktenQuelle('Erowid: Kava (englisch)', '${_ero}plants/kava/'),
@@ -408,8 +416,8 @@ const visionsPflanzen = <Visionspflanze>[
     quellen: [
       AktenQuelle('PsychonautWiki: Cannabis (englisch)', '${_pw}Cannabis'),
       AktenQuelle('Erowid: Cannabis (englisch)', '${_ero}plants/cannabis/'),
-      AktenQuelle('Wikipedia: Konsumcannabisgesetz',
-          '${_wiki}Konsumcannabisgesetz'),
+      AktenQuelle(
+          'Wikipedia: Konsumcannabisgesetz', '${_wiki}Konsumcannabisgesetz'),
     ],
   ),
 ];

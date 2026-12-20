@@ -329,7 +329,8 @@ const gepruefteTueren = <VerborgenTuer>[
   VerborgenTuer(
     id: 'archivetoday',
     name: 'Archive Today',
-    satz: 'Speichert Webseiten so, wie sie in einem Moment aussahen, auch wenn sie später gelöscht werden.',
+    satz:
+        'Speichert Webseiten so, wie sie in einem Moment aussahen, auch wenn sie später gelöscht werden.',
     onion:
         'http://archiveiya74codqgiixo33q62qlrqtkgmcitqx5u2oeqnmn5bpcbiyd.onion/',
     normal: 'https://archive.ph/',
@@ -356,11 +357,13 @@ const gepruefteTueren = <VerborgenTuer>[
   VerborgenTuer(
     id: 'sd_spiegel',
     name: 'Der Spiegel',
-    satz: 'Briefkasten des Nachrichtenmagazins aus Hamburg für vertrauliche Hinweise.',
+    satz:
+        'Briefkasten des Nachrichtenmagazins aus Hamburg für vertrauliche Hinweise.',
     onion:
         'http://q6vdlj2ukulrqk37piqgxucpcwtxzdjhvjzqrfbevuhrzimsgjltmpqd.onion/',
     normal: 'https://www.spiegel.de/',
-    beleg: 'https://www.spiegel.de/extra/so-nehmen-informanten-sicheren-kontakt-zum-spiegel-auf-a-1030502.html',
+    beleg:
+        'https://www.spiegel.de/extra/so-nehmen-informanten-sicheren-kontakt-zum-spiegel-auf-a-1030502.html',
     belegText: _secureDrop,
     briefkasten: true,
   ),
@@ -378,7 +381,8 @@ const gepruefteTueren = <VerborgenTuer>[
   VerborgenTuer(
     id: 'sd_guardian',
     name: 'The Guardian',
-    satz: 'Briefkasten der britischen Zeitung, die die Snowden-Akten veröffentlichte.',
+    satz:
+        'Briefkasten der britischen Zeitung, die die Snowden-Akten veröffentlichte.',
     onion:
         'http://xp44cagis447k3lpb4wwhcqukix6cgqokbuys24vmxmbzmaq2gjvc2yd.onion/',
     normal: 'https://www.theguardian.com/',
@@ -444,7 +448,8 @@ const gepruefteTueren = <VerborgenTuer>[
   VerborgenTuer(
     id: 'sd_forbidden',
     name: 'Forbidden Stories',
-    satz: 'Netzwerk, das die Recherchen bedrohter und ermordeter Journalisten weiterführt.',
+    satz:
+        'Netzwerk, das die Recherchen bedrohter und ermordeter Journalisten weiterführt.',
     onion:
         'http://fg25fqpu2dnxp24xs3jlcley4hp2inshpzek44q3czkhq3zffoqk26id.onion/',
     normal: 'https://forbiddenstories.org/',
@@ -455,7 +460,8 @@ const gepruefteTueren = <VerborgenTuer>[
   VerborgenTuer(
     id: 'sd_whistleblower_aid',
     name: 'Whistleblower Aid',
-    satz: 'Anwälte, die Hinweisgeber vertreten, etwa die Facebook-Hinweisgeberin Frances Haugen.',
+    satz:
+        'Anwälte, die Hinweisgeber vertreten, etwa die Facebook-Hinweisgeberin Frances Haugen.',
     onion:
         'http://kogbxf4ysay2qzozmg7ar45ijqmj2vxrwqa4upzqq2i7sqj7wv7wcdqd.onion/',
     normal: 'https://whistlebloweraid.org/',

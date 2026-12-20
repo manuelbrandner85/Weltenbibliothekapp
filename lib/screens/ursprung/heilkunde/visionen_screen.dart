@@ -82,8 +82,8 @@ class VisionsPflanzeScreen extends StatelessWidget {
         children: [
           AktenBildKarte(WBWorld.ursprung, pflanze.bild),
           Text(pflanze.lat,
-              style: jlText.copyWith(
-                  color: jlGold, fontStyle: FontStyle.italic)),
+              style:
+                  jlText.copyWith(color: jlGold, fontStyle: FontStyle.italic)),
           Text(pflanze.herkunft, style: jlSub),
           MerkKnopf(quelle: 'heilkunde', id: 'vision/${pflanze.id}'),
           for (final a in pflanze.geschichte)

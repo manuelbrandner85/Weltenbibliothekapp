@@ -124,8 +124,7 @@ void main() {
       expect(rezept.hasMatch(alles), isFalse, reason: v.id);
       expect(v.risiken.length, greaterThan(60), reason: v.id);
       expect(v.recht, isNotEmpty, reason: v.id);
-      expect(v.quellen.any((q) => q.url.contains('psychonautwiki.org')),
-          isTrue,
+      expect(v.quellen.any((q) => q.url.contains('psychonautwiki.org')), isTrue,
           reason: v.id);
       expect(v.quellen.any((q) => q.url.contains('erowid.org')), isTrue,
           reason: v.id);
