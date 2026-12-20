@@ -1333,8 +1333,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     String sunSign,
   ) {
     // Matrix: Mondphase × Mondzeichen → Botschaft
-    final phaseKey =
-        switch (calculateMoonSnapshot(_today.toUtc()).phaseKey) {
+    final phaseKey = switch (calculateMoonSnapshot(_today.toUtc()).phaseKey) {
       'new_moon' => 'new',
       'full_moon' => 'full',
       _ => phase < 0.25

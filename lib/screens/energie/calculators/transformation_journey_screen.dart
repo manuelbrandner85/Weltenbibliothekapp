@@ -117,8 +117,8 @@ class _TransformationJourneyScreenState
           .getHistory(userId, 'transformation', limit: 1);
       if (latest.isNotEmpty &&
           dayKey(latest.first.createdAt.toLocal()) == today) {
-        await SpiritStore.of('spirit_readings').update(
-            latest.first.id, {'summary': summary, 'result': result});
+        await SpiritStore.of('spirit_readings')
+            .update(latest.first.id, {'summary': summary, 'result': result});
       } else {
         await SpiritReadingService.instance.save(
           userId: userId,

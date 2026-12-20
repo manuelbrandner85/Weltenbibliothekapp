@@ -593,9 +593,8 @@ class _FormularState extends State<_Formular> {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: _laeuft || _was.text.trim().isEmpty
-                      ? null
-                      : _speichern,
+                  onPressed:
+                      _laeuft || _was.text.trim().isEmpty ? null : _speichern,
                   child: const Text('Speichern'),
                 ),
               ),

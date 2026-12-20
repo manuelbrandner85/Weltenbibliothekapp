@@ -143,8 +143,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         userId: userId,
         username: username,
         tool: 'akasha',
-        summary:
-            '${category.emoji} ${category.label} · Stimmung $mood',
+        summary: '${category.emoji} ${category.label} · Stimmung $mood',
         result: {
           'category': category.code,
           'mood': mood,

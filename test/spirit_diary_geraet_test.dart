@@ -55,7 +55,8 @@ void main() {
     // One scan that was stored twice appears once.
     final scans = await of('Chakra-Scan');
     expect(scans, hasLength(2));
-    expect(scans.first.text, 'Wurzelchakra: 80 von 100\nHerzchakra: 50 von 100');
+    expect(
+        scans.first.text, 'Wurzelchakra: 80 von 100\nHerzchakra: 50 von 100');
 
     final nights = await of('Raunacht');
     expect([for (final n in nights) n.when],
@@ -73,8 +74,7 @@ void main() {
     await (await of('Chakra-Scan')).first.delete();
     expect((await of('Chakra-Scan')).single.when, DateTime(2026, 12, 4, 10));
 
-    final january =
-        (await of('Raunacht')).firstWhere((n) => n.when.month == 1);
+    final january = (await of('Raunacht')).firstWhere((n) => n.when.month == 1);
     await january.delete();
     expect((await of('Raunacht')).single.when.month, 12);
     expect(await RaunachtTagebuch.jahre(), [2025]);

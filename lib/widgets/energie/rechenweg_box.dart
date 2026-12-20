@@ -96,59 +96,59 @@ class _RechenwegBoxState extends State<RechenwegBox> {
         child: Material(
           type: MaterialType.transparency,
           child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-          childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-          iconColor: accent,
-          collapsedIconColor: Colors.white54,
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          title: Row(children: [
-            Icon(Icons.calculate_outlined, size: 18, color: accent),
-            const SizedBox(width: 8),
-            const Expanded(
-              child: Text('Rechenweg und Überlieferung',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600)),
-            ),
-          ]),
-          children: [
-            for (final s in widget.schritte)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('${s.label}: ${s.wert}',
-                        style: head.copyWith(color: accent)),
-                    if (s.rechnung.isNotEmpty) Text(s.rechnung, style: body),
-                  ],
-                ),
+            tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+            childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+            iconColor: accent,
+            collapsedIconColor: Colors.white54,
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            title: Row(children: [
+              Icon(Icons.calculate_outlined, size: 18, color: accent),
+              const SizedBox(width: 8),
+              const Expanded(
+                child: Text('Rechenweg und Überlieferung',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600)),
               ),
-            if (u != null) ...[
+            ]),
+            children: [
+              for (final s in widget.schritte)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${s.label}: ${s.wert}',
+                          style: head.copyWith(color: accent)),
+                      if (s.rechnung.isNotEmpty) Text(s.rechnung, style: body),
+                    ],
+                  ),
+                ),
+              if (u != null) ...[
+                const SizedBox(height: 4),
+                const Text('Was die Überlieferung sagt', style: head),
+                const SizedBox(height: 4),
+                Text(u.tradition, style: body),
+                const SizedBox(height: 12),
+                const Text('Woher das kommt', style: head),
+                const SizedBox(height: 4),
+                Text(u.herkunft, style: body),
+                const SizedBox(height: 12),
+                const Text('Was man sicher weiß', style: head),
+                const SizedBox(height: 4),
+                Text(u.wirkung, style: body),
+                QuelleLink(u.quelle, u.url),
+              ],
               const SizedBox(height: 4),
-              const Text('Was die Überlieferung sagt', style: head),
-              const SizedBox(height: 4),
-              Text(u.tradition, style: body),
-              const SizedBox(height: 12),
-              const Text('Woher das kommt', style: head),
-              const SizedBox(height: 4),
-              Text(u.herkunft, style: body),
-              const SizedBox(height: 12),
-              const Text('Was man sicher weiß', style: head),
-              const SizedBox(height: 4),
-              Text(u.wirkung, style: body),
-              QuelleLink(u.quelle, u.url),
+              const Text(
+                'Dieses Ergebnis steht jetzt auch in „Deine Muster“, gespeichert '
+                'nur auf diesem Handy. In den Götter-Dialog geht es nur, wenn '
+                'du das dort erlaubst.',
+                style: TextStyle(color: Colors.white60, fontSize: 13),
+              ),
             ],
-            const SizedBox(height: 4),
-            const Text(
-              'Dieses Ergebnis steht jetzt auch in „Deine Muster“, gespeichert '
-              'nur auf diesem Handy. In den Götter-Dialog geht es nur, wenn '
-              'du das dort erlaubst.',
-              style: TextStyle(color: Colors.white60, fontSize: 13),
-            ),
-          ],
-        ),
+          ),
         ),
       ),
     );

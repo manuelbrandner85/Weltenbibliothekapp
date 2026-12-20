@@ -100,11 +100,9 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
         if (_loading)
           const WBLoading(world: WBWorld.energie)
         else if (_failed) ...[
-          const Text('Dein Profil ließ sich gerade nicht laden.',
-              style: _body),
+          const Text('Dein Profil ließ sich gerade nicht laden.', style: _body),
           _button(Icons.refresh, 'Noch einmal versuchen', _load),
-        ]
-        else if (me == null)
+        ] else if (me == null)
           ProfileRequiredWidget(
             message: 'Dein Geburtsdatum fehlt noch',
             onProfileCreated: _load,

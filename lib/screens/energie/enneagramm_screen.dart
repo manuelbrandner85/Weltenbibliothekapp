@@ -113,8 +113,7 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
     final melden = ScaffoldMessenger.of(context);
     try {
       await speichereEnneagramm(e);
-      await SpiritDiary.saveNote(
-          tool: 'Enneagramm', result: e.name, note: '');
+      await SpiritDiary.saveNote(tool: 'Enneagramm', result: e.name, note: '');
       await _entwurfWeg();
     } catch (error) {
       debugPrint('Enneagramm: $error');
