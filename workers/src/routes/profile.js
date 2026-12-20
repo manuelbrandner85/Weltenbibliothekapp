@@ -131,8 +131,11 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             }
             if (!body.password || body.password !== ADMIN_PASSWORD) {
               return jsonResponse({ success: false, code: 'admin_password',
-                error: 'Das Passwort stimmt nicht mit dem auf dem Server überein. ' +
-                       'Dein Profil wurde nicht gespeichert.' }, 403);
+                error: body.password
+                  ? 'Das Passwort stimmt nicht mit dem auf dem Server überein. ' +
+                    'Dein Profil wurde nicht gespeichert.'
+                  : 'Öffne dein Profil und gib das Passwort noch einmal ein. Es wird auf dem Handy nicht ' +
+                    'aufgehoben.' }, 403);
             }
           }
           // Passwort nicht in die DB schreiben
@@ -211,7 +214,10 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           const isMain = !!body.username && body.username.toLowerCase() === ADMIN_USERNAME;
           if (isMain && (!existing || !existing.username || isAutoName(existing.username))) {
             const svcH = { 'Content-Type': 'application/json', 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` };
-            const unavailable = () => jsonResponse({ success: false, error: 'Speichern ist gerade nicht möglich. Bitte gleich noch einmal.' }, 503);
+            // With a code, so the app does not take it for a missing connection.
+            const unavailable = () => jsonResponse({ success: false, code: 'admin_not_ready',
+              error: 'Das Passwort stimmt, aber der Server konnte dein Konto gerade nicht mit diesem Handy ' +
+                     'verbinden. Bitte versuch es gleich noch einmal.' }, 409);
             const lookup = await fetch(
               `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id,auth_uid&username=ilike.${ADMIN_USERNAME}&limit=10`,
               { headers: svcH }

@@ -389,9 +389,10 @@ test('the main account is bound to the device after its password', async () => {
   const device = { ...MY_PROFILE, username: auto, legacy_user_id: null };
   const main = { id: OTHER, username: 'Weltenbibliothek', role: 'root_admin', auth_uid: null };
   const env = { ...ENV, ROOT_ADMIN_PASSWORD: 'test-only' };
-  const run = async (password, rows = [main]) => {
+  const run = async (password, rows = [main], bindFails = false) => {
     const f = stubFetch((url, init) => {
       if (url.includes('username=ilike.')) return new Response(JSON.stringify(rows), { status: 200 });
+      if (bindFails && String(init.body).includes('auth_uid')) return new Response('{}', { status: 400 });
       if (url.includes('/rest/v1/profiles') && init.method === 'PATCH') return new Response(JSON.stringify([main]), { status: 200 });
       return new Response('[]', { status: 200 });
     }, device);
@@ -418,6 +419,11 @@ test('the main account is bound to the device after its password', async () => {
   assert.ok(!ok.writes.some((s) => String(s.init.body).includes('test-only')), 'password is never stored');
   const other = await run('test-only', [{ ...main, role: 'user' }]);
   assert.ok(!other.writes.some((s) => String(s.init.body).includes('auth_uid')), 'only the team row is bound');
+  // Without a code the app would say "waiting for the internet".
+  const broken = await run('test-only', undefined, true);
+  assert.equal(broken.res.status, 409);
+  assert.equal(broken.data.code, 'admin_not_ready');
+  assert.match(broken.data.error, /Das Passwort stimmt, aber/);
 });
 
 test('a bound profile wins over the nameless device row', async () => {
