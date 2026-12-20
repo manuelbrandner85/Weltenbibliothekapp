@@ -1,6 +1,5 @@
 import '../config/api_config.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:convert';
 import '../models/materie_profile.dart';
@@ -8,6 +7,7 @@ import '../models/energie_profile.dart';
 import '../core/network/http_helper.dart';
 import '../core/storage/unified_storage_service.dart';
 import 'invisible_auth_service.dart';
+import 'supabase_service.dart' show ensureAnonymousSession;
 import 'upload_auth.dart';
 
 /// Cloudflare Profile Service
@@ -45,8 +45,22 @@ class ProfileSyncService {
   /// Notice from the last save, for the screen to show (null when none).
   static String? lastSyncNotice;
 
+  /// Why the server refused the last save (`name_taken`, `name_not_allowed`,
+  /// `identity_blocked`), or null.
+  static String? lastSaveCode;
+
+  /// The server's German text for [lastSaveCode].
+  static String? lastSaveText;
+
+  /// The name the account really has after the last save.
+  String? _savedName;
+
   static void _noteSaveError(Object e) {
     final text = e.toString();
+    if (e is HttpFailure) {
+      lastSaveCode = e.code;
+      lastSaveText = e.message;
+    }
     lastSyncNotice =
         text.contains('einmalig verknüpft') || text.contains('link_required')
             ? linkRequiredText
@@ -63,6 +77,46 @@ class ProfileSyncService {
     }
   }
 
+  /// "That is my account": asks the team to connect the older account
+  /// [username] with this device. Nothing changes before the team agrees.
+  Future<ClaimAnswer> claimAccount({
+    required String username,
+    String? fullName,
+    String? birthDate,
+    String? birthPlace,
+  }) async {
+    try {
+      final text = await HttpHelper.post<String>(
+        uri: Uri.parse('$_baseUrl/api/profile/claim'),
+        headers: {
+          'Content-Type': 'application/json',
+          ...await identityHeaders(),
+        },
+        enableRetry: false,
+        body: {
+          'username': username,
+          'full_name': fullName,
+          'birth_date': birthDate,
+          'birth_place': birthPlace,
+          if (_legacyId() != null) 'legacy_user_id': _legacyId(),
+        },
+        parseResponse: (body) =>
+            (jsonDecode(body) as Map<String, dynamic>)['message']?.toString() ??
+            'Deine Anfrage ist beim Team.',
+      );
+      return ClaimAnswer(true, text);
+    } on HttpFailure catch (e) {
+      return ClaimAnswer(
+          false,
+          e.code != null
+              ? e.message
+              : 'Keine Verbindung. Bitte gleich noch einmal versuchen.');
+    } catch (_) {
+      return const ClaimAnswer(
+          false, 'Keine Verbindung. Bitte gleich noch einmal versuchen.');
+    }
+  }
+
   /// Save Materie Profile to Cloud
   ///
   /// ✅ FAIL-SAFE: Optional password parameter for Root Admin validation
@@ -73,6 +127,9 @@ class ProfileSyncService {
       ) async {
     try {
       lastSyncNotice = null;
+      lastSaveCode = null;
+      lastSaveText = null;
+      _savedName = null;
       final url = Uri.parse('$_baseUrl/api/profile/materie');
 
       // v5.44.3: legacy_user_id mitschicken damit Worker InvisibleAuth-IDs
@@ -113,6 +170,8 @@ class ProfileSyncService {
         body: body,
         parseResponse: (responseBody) {
           final data = jsonDecode(responseBody) as Map<String, dynamic>;
+          final row = data['profile'];
+          if (row is Map) _savedName = row['username'] as String?;
 
           if (kDebugMode) {
             debugPrint('✅ Materie-Profil gespeichert: ${profile.username}');
@@ -156,7 +215,7 @@ class ProfileSyncService {
     }
 
     // 2. Aktualisiertes Profil vom Backend holen
-    final updatedProfile = await getMaterieProfile(profile.username);
+    final updatedProfile = await getMaterieProfile(_savedName ?? profile.username);
 
     return updatedProfile;
   }
@@ -255,6 +314,9 @@ class ProfileSyncService {
       ) async {
     try {
       lastSyncNotice = null;
+      lastSaveCode = null;
+      lastSaveText = null;
+      _savedName = null;
       final url = Uri.parse('$_baseUrl/api/profile/energie');
 
       // v5.44.3: legacy_user_id mitschicken (siehe Materie)
@@ -312,6 +374,8 @@ class ProfileSyncService {
         body: body,
         parseResponse: (responseBody) {
           final data = jsonDecode(responseBody) as Map<String, dynamic>;
+          final row = data['profile'];
+          if (row is Map) _savedName = row['username'] as String?;
 
           if (kDebugMode) {
             debugPrint('✅ Energie-Profil gespeichert: ${profile.username}');
@@ -355,7 +419,7 @@ class ProfileSyncService {
     }
 
     // 2. Aktualisiertes Profil vom Backend holen
-    final updatedProfile = await getEnergieProfile(profile.username);
+    final updatedProfile = await getEnergieProfile(_savedName ?? profile.username);
 
     return updatedProfile;
   }
@@ -471,12 +535,18 @@ class ProfileSyncService {
 // ═══════════════════════════════════════════════════════════════════════
 // SUPABASE-DIRECT PROFILE SYNC (v99)
 // ═══════════════════════════════════════════════════════════════════════
-// Direkter Push lokaler Profile in die Supabase profiles-Tabelle via
-// RPC ensure_legacy_profile (InvisibleAuth) bzw. Auth-Upsert.
+// Direkter Push lokaler Profile in die eigene Zeile der profiles-Tabelle.
 //
 // Wird vom StorageService nach jedem saveMaterie/EnergieProfile als
 // unawaited Best-Effort aufgerufen. Fehler werden geloggt, nicht
 // propagiert -- der lokale Save bleibt die Source of Truth.
+
+/// Answer to "that is my account", ready to show.
+class ClaimAnswer {
+  final bool ok;
+  final String text;
+  const ClaimAnswer(this.ok, this.text);
+}
 
 class SupabaseProfileSync {
   SupabaseProfileSync._();
@@ -484,7 +554,6 @@ class SupabaseProfileSync {
 
   Future<bool> syncMaterieProfile(MaterieProfile p) async {
     return _sync(
-      legacyId: p.userId,
       username: p.username,
       displayName: p.displayName,
       avatarEmoji: p.avatarEmoji,
@@ -494,7 +563,6 @@ class SupabaseProfileSync {
 
   Future<bool> syncEnergieProfile(EnergieProfile p) async {
     return _sync(
-      legacyId: p.userId,
       username: p.username,
       displayName: p.displayName,
       avatarEmoji: null,
@@ -503,7 +571,6 @@ class SupabaseProfileSync {
   }
 
   Future<bool> _sync({
-    required String? legacyId,
     required String username,
     required String displayName,
     required String? avatarEmoji,
@@ -512,57 +579,32 @@ class SupabaseProfileSync {
     if (username.trim().isEmpty) return false;
     try {
       final supa = Supabase.instance.client;
+      // Without a sign-in nothing is written: such a row belonged to nobody
+      // and blocked the name for its own person later on.
+      if (!await ensureAnonymousSession(maxAttempts: 1)) return false;
       final auth = supa.auth.currentUser;
-      if (auth != null) {
-        final row = <String, dynamic>{
-          'id': auth.id,
-          'username': username,
-          'display_name':
-              displayName.trim().isEmpty ? username : displayName.trim(),
-          if (avatarEmoji != null && avatarEmoji.isNotEmpty)
-            'avatar_emoji': avatarEmoji,
-          if (avatarUrl != null && avatarUrl.isNotEmpty)
-            'avatar_url': avatarUrl,
-          'last_seen_at': DateTime.now().toUtc().toIso8601String(),
-        };
-        try {
-          await supa.from('profiles').upsert(row, onConflict: 'id');
-        } on PostgrestException {
-          // Name taken or fixed: save the rest, so the person stays visible.
-          row
-            ..remove('username')
-            ..remove('id');
-          await supa.from('profiles').update(row).eq('id', auth.id);
-        }
-        return true;
+      if (auth == null) return false;
+      final row = <String, dynamic>{
+        'id': auth.id,
+        'username': username,
+        'display_name':
+            displayName.trim().isEmpty ? username : displayName.trim(),
+        if (avatarEmoji != null && avatarEmoji.isNotEmpty)
+          'avatar_emoji': avatarEmoji,
+        if (avatarUrl != null && avatarUrl.isNotEmpty) 'avatar_url': avatarUrl,
+        'last_seen_at': DateTime.now().toUtc().toIso8601String(),
+      };
+      try {
+        await supa.from('profiles').upsert(row, onConflict: 'id');
+      } on PostgrestException catch (e) {
+        row
+          ..remove('username')
+          ..remove('id');
+        // The name belongs to another account: showing it here as well would
+        // list the person twice.
+        if (e.code == '23505') row.remove('display_name');
+        await supa.from('profiles').update(row).eq('id', auth.id);
       }
-      // v103 Ghost-User-Fix: Wenn legacyId aus dem Profil-Objekt null ist
-      // (Altnutzer ohne userId-Feld), holen wir die InvisibleAuth-ID aus
-      // SharedPreferences als Fallback. Damit kommen ALLE Altnutzer in die
-      // profiles-Tabelle, sobald sie irgendwas im Profil-Editor speichern
-      // oder die einmalige Migration laeuft.
-      String? effectiveLegacyId = legacyId;
-      if (effectiveLegacyId == null || effectiveLegacyId.isEmpty) {
-        try {
-          final prefs = await SharedPreferences.getInstance();
-          effectiveLegacyId = prefs.getString('auth_user_id');
-          if (kDebugMode && effectiveLegacyId != null) {
-            debugPrint(
-                '🔄 SupabaseProfileSync: Fallback auf InvisibleAuth-ID: $effectiveLegacyId');
-          }
-        } catch (e) {
-          if (kDebugMode)
-            debugPrint('profile_sync_service: silent catch -> $e');
-        }
-      }
-      if (effectiveLegacyId == null || effectiveLegacyId.isEmpty) return false;
-      await supa.rpc('ensure_legacy_profile', params: {
-        'p_legacy_id': effectiveLegacyId,
-        'p_username': username,
-        'p_display_name': displayName,
-        'p_avatar_emoji': avatarEmoji,
-        'p_avatar_url': avatarUrl,
-      });
       return true;
     } catch (e) {
       if (kDebugMode) debugPrint('SupabaseProfileSync: $e');

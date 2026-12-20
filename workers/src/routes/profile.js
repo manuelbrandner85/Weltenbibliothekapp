@@ -2,7 +2,7 @@ import { findBlacklistedIdentity } from '../lib/admin-helpers.js';
 import { UUID_RE, pgValue, resolveActor } from '../lib/actor.js';
 import { freeNameAllowed, newUsernameProblem } from '../lib/names.js';
 import { isAutoName } from '../lib/person-name.js';
-import { fileLinkRequest } from '../lib/profile-link.js';
+import { claimProfile, fileLinkRequest } from '../lib/profile-link.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -18,6 +18,10 @@ export const PRIVATE_PROFILE_FIELDS = [
   'birth_middle_names', 'birth_last_name', 'gender', 'timezone_offset_hours',
   'email', 'phone', 'legacy_user_id', 'auth_uid',
 ];
+
+// The app recognises this answer by its code.
+const nameTaken = () => jsonResponse({ success: false, code: 'name_taken',
+  error: 'Dieser Name gehört schon zu einem anderen Konto.' }, 409);
 
 /** A profile row as others may see it. */
 export function publicProfile(row) {
@@ -81,6 +85,20 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
 
     if (path.startsWith('/api/profile/')) {
       const parts = path.split('/'); // /api/profile/{world}/{username}
+
+      // POST: "that is my account" (new phone, app installed again).
+      if (method === 'POST' && parts[3] === 'claim' && parts.length === 4) {
+        const body = await request.json().catch(() => null);
+        const actor = await resolveActor(request, env);
+        if (!actor) {
+          return jsonResponse({ success: false, code: 'auth_required',
+            error: 'Bitte öffne die App noch einmal, dann klappt es.' }, 401);
+        }
+        const key = env.SUPABASE_SERVICE_ROLE_KEY || '';
+        const done = await claimProfile({ 'apikey': key, 'Authorization': `Bearer ${key}` }, actor, body);
+        return jsonResponse({ success: done.status === 200, code: done.code,
+          ...(done.status === 200 ? { message: done.text } : { error: done.text }) }, done.status);
+      }
 
       // POST: Profil speichern (username-based auth, kein Supabase Auth nötig)
       if (method === 'POST' && (parts[3] === 'materie' || parts[3] === 'energie') && parts.length === 4) {
@@ -256,7 +274,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
               return jsonResponse({
                 success: false,
                 code: 'identity_blocked',
-                error: 'Dieser Account wurde geloescht. Eine Neuanmeldung mit ' +
+                error: 'Dieses Konto wurde gelöscht. Eine Neuanmeldung mit ' +
                        'diesen Daten ist gesperrt. Du kannst eine Freischaltung ' +
                        'beantragen.',
                 reactivation_status: hit.reactivation_status || 'blocked',
@@ -292,10 +310,12 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             });
             res = await patch();
             if (res.status === 409 && patchBody.username) {
-              // Name taken: keep the rest, show it as the display name.
-              patchBody.display_name = patchBody.display_name || patchBody.username;
+              // Name taken: keep the rest, but never show the name of
+              // another account. The person is told and can choose.
               delete patchBody.username;
-              res = await patch();
+              delete patchBody.display_name;
+              if (Object.keys(patchBody).length > 0) await patch();
+              return nameTaken();
             }
           } else {
             // INSERT: neuer User, alles inkl. username erlaubt.
@@ -314,6 +334,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             });
           }
           const data = await res.json().catch(() => ({}));
+          if (res.status === 409 && /username/i.test(`${data?.message || ''} ${data?.details || ''}`)) return nameTaken();
           const profile = Array.isArray(data) ? data[0] : data;
           if (profile && profile.id) {
             const isRootAdmin = (profile.role || '').toLowerCase().replace('-', '_') === 'root_admin';

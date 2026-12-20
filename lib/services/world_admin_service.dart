@@ -932,11 +932,12 @@ extension WorldAdminServiceV162 on WorldAdminService {
     required String userId,
     String? adminUsername,
     String? reason,
+    // True also keeps the person from signing up again with this name.
+    bool keepOut = false,
   }) async {
     try {
-      final qp = reason != null && reason.isNotEmpty
-          ? '?reason=${Uri.encodeQueryComponent(reason)}'
-          : '';
+      final qp = '?block=${keepOut ? 1 : 0}'
+          '${reason != null && reason.isNotEmpty ? '&reason=${Uri.encodeQueryComponent(reason)}' : ''}';
       final data = await AdminApiClient.instance.deleteJson(
         '/api/admin/users/$userId$qp',
       );

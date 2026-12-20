@@ -18,13 +18,27 @@ class HttpResult<T> {
   final String? error;
   final int? statusCode;
 
+  /// Machine-readable reason from the server, e.g. `name_taken`.
+  final String? code;
+
   const HttpResult.success(this.data, {this.statusCode})
       : success = true,
+        code = null,
         error = null;
 
-  const HttpResult.error(this.error, {this.statusCode})
+  const HttpResult.error(this.error, {this.statusCode, this.code})
       : success = false,
         data = null;
+}
+
+/// A refused request with the server's text and its [code].
+class HttpFailure implements Exception {
+  final String message;
+  final String? code;
+  const HttpFailure(this.message, {this.code});
+
+  @override
+  String toString() => 'Exception: $message';
 }
 
 /// Centralized HTTP Helper with retry logic
@@ -80,7 +94,8 @@ class HttpHelper {
     if (result.success) {
       return parseResponse(jsonEncode(result.data));
     } else {
-      throw Exception(result.error ?? 'POST request failed');
+      throw HttpFailure(result.error ?? 'POST request failed',
+          code: result.code);
     }
   }
 
@@ -332,15 +347,18 @@ class HttpHelper {
 
     // Error status codes
     String errorMessage;
+    String? code;
     try {
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       errorMessage = data['error']?.toString() ??
           data['message']?.toString() ??
           'HTTP ${response.statusCode}';
+      code = data['code']?.toString();
     } catch (e) {
       errorMessage = 'HTTP ${response.statusCode}: ${response.body}';
     }
 
-    return HttpResult.error(errorMessage, statusCode: response.statusCode);
+    return HttpResult.error(errorMessage,
+        statusCode: response.statusCode, code: code);
   }
 }

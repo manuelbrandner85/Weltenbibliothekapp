@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async' show Timer, unawaited;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../services/account_service.dart';
 import '../../services/activity_log_service.dart';
 import '../../services/upload_auth.dart';
 import '../../services/spirit_profile_service.dart';
@@ -34,6 +35,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/profile/birth_place_autocomplete.dart'; // ✨ v93 Geocoding
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
+import 'konto_wiederfinden_dialog.dart';
 import 'profile_editor_input.dart';
 
 /// Vollständiger Profil-Editor für Materie & Energie Welten
@@ -67,14 +69,133 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
   MaterieProfile? _materieProfile;
   EnergieProfile? _energieProfile;
 
+  /// The stored name belongs to another account: it can be chosen anew.
+  bool _nameLost = false;
+
+  /// The stored name of this person, or null when there is none (any more).
+  String? get _ownStoredName => _nameLost
+      ? null
+      : _materieProfile?.username ?? _energieProfile?.username;
+
+  /// A name that was taken in the meantime (older versions kept it on the
+  /// phone without saying so) is unlocked, so the person can act.
+  Future<void> _checkStoredName(String name) async {
+    if (name.trim().isEmpty || _isTeamAccount(name)) return;
+    final service = UsernameAvailabilityService.instance;
+    if (!await service.belongsToSomebodyElse(name)) return;
+    final result = await service.check(name);
+    if (!mounted || result.status != UsernameStatus.taken) return;
+    setState(() {
+      _nameLost = true;
+      _originalUsername = null;
+      _usernameCheck = result;
+    });
+  }
+
+  Future<void> _claimAccount() async {
+    final energie = widget.world != 'materie';
+    await showDialog<void>(
+      context: context,
+      builder: (_) => KontoWiederfindenDialog(
+        username: _usernameController.text.trim(),
+        fullName: energie
+            ? '${_firstNameController.text.trim()} '
+                    '${_lastNameController.text.trim()}'
+                .trim()
+            : _nameController.text.trim(),
+        birthDate: energie ? _birthDateController.text.trim() : '',
+        birthPlace: energie ? _birthPlaceController.text.trim() : '',
+      ),
+    );
+  }
+
+  Future<void> _showNameTaken(String name) async {
+    final claim = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        title: const Text('Diesen Namen gibt es schon'),
+        content: Text('„$name“ gehört schon zu einem Konto.\n\n'
+            'War das früher dein Konto, zum Beispiel auf einem anderen Handy '
+            'oder vor einer neuen Installation? Dann hol es dir zurück. '
+            'Sonst nimm bitte einen anderen Namen.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Anderen Namen nehmen'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Das ist mein Konto'),
+          ),
+        ],
+      ),
+    );
+    if (claim == true && mounted) await _claimAccount();
+  }
+
+  /// The server refused this person (not just a missing connection): say why
+  /// and keep nothing on the phone that does not exist. True when handled.
+  Future<bool> _showRefusal(String name) async {
+    final code = ProfileSyncService.lastSaveCode;
+    final text = ProfileSyncService.lastSaveText ?? '';
+    if (!mounted) return false;
+    if (code == 'name_taken') {
+      UsernameAvailabilityService.instance.invalidate(name);
+      await _showNameTaken(name);
+      return true;
+    }
+    if (code != 'name_not_allowed' && code != 'identity_blocked') return false;
+    final blocked = code == 'identity_blocked';
+    final ask = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        title: Text(
+            blocked ? 'Anmeldung gesperrt' : 'Dieser Name geht leider nicht'),
+        content: Text(text),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Schließen'),
+          ),
+          if (blocked)
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Freischaltung beantragen'),
+            ),
+        ],
+      ),
+    );
+    if (ask == true && mounted) {
+      final birth = _selectedBirthDate;
+      final sent = await AccountService.instance.requestReactivation(
+        username: name,
+        fullName: widget.world == 'materie'
+            ? _nameController.text.trim()
+            : '${_firstNameController.text.trim()} '
+                    '${_lastNameController.text.trim()}'
+                .trim(),
+        birthDate:
+            birth == null ? null : DateFormat('yyyy-MM-dd').format(birth),
+        birthPlace: _birthPlaceController.text.trim(),
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(sent
+              ? 'Deine Anfrage ist beim Team.'
+              : 'Die Anfrage kam nicht an. Bitte gleich noch einmal.'),
+        ));
+      }
+    }
+    return true;
+  }
+
   /// Triggert nach 250ms Tipppause einen Server-Check.
   /// Bricht laufende Debounce-Timer ab.
   void _scheduleUsernameCheck(String value) {
     _usernameDebounce?.cancel();
     final trimmed = value.trim();
     // Wenn Eingabe = bereits gespeicherter Username → kein Check nötig
-    if (trimmed == _materieProfile?.username ||
-        trimmed == _energieProfile?.username) {
+    if (trimmed == _ownStoredName) {
       setState(() {
         _usernameCheck = const UsernameCheckResult(
           status: UsernameStatus.available,
@@ -97,7 +218,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       // currentUsername mitschicken: eigener Name kollidiert nie mit sich selbst.
       final result = await UsernameAvailabilityService.instance.check(
         trimmed,
-        currentUsername: _materieProfile?.username ?? _energieProfile?.username,
+        currentUsername: _ownStoredName,
       );
       if (!mounted || _usernameController.text.trim() != trimmed) return;
       setState(() {
@@ -535,6 +656,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           _bioController.text = profile.bio ?? '';
           _selectedEmoji = profile.avatarEmoji;
           _avatarUrl = profile.avatarUrl;
+          unawaited(_checkStoredName(profile.username));
         }
       } else {
         // energie, vorhang, ursprung all use the unified EnergieProfile (birth data)
@@ -572,6 +694,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           if (_originalUsername != null && profile.userId != null) {
             _loadPendingUsernameRequest(profile.userId!);
           }
+          unawaited(_checkStoredName(profile.username));
         }
       }
     } catch (e) {
@@ -785,14 +908,12 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     // Pre-Save: finaler Username-Verfügbarkeits-Check (auch wenn User
     // schnell auf Speichern klickt während Live-Check noch lief).
     final desiredUsername = _usernameController.text.trim();
-    final wasUsernameChanged =
-        desiredUsername != (_materieProfile?.username ?? '') &&
-            desiredUsername != (_energieProfile?.username ?? '');
+    final wasUsernameChanged = desiredUsername != (_ownStoredName ?? '');
     if (wasUsernameChanged) {
       setState(() => _isSaving = true);
       final result = await UsernameAvailabilityService.instance.check(
         desiredUsername,
-        currentUsername: _materieProfile?.username ?? _energieProfile?.username,
+        currentUsername: _ownStoredName,
       );
       if (!mounted) return;
       if (result.status == UsernameStatus.taken) {
@@ -800,13 +921,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           _isSaving = false;
           _usernameCheck = result;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${result.message}'),
-            backgroundColor: Colors.red,
-            duration: const Duration(seconds: 3),
-          ),
-        );
+        await _showNameTaken(desiredUsername);
         return;
       }
       if (result.status == UsernameStatus.invalidFormat) {
@@ -858,6 +973,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           profile,
           password: password,
         );
+        if (updatedProfile == null && await _showRefusal(desiredUsername)) {
+          return;
+        }
 
         if (updatedProfile != null) {
           // 💾 Vollständiges Profil lokal speichern (mit userId & role)
@@ -982,6 +1100,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           profile,
           password: password,
         );
+        if (updatedProfile == null && await _showRefusal(desiredUsername)) {
+          return;
+        }
 
         if (updatedProfile != null) {
           // 💾 Vollständiges Profil lokal speichern (mit userId & role)
@@ -1152,7 +1273,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         );
       }
     } finally {
-      setState(() => _isSaving = false);
+      if (mounted) setState(() => _isSaving = false);
     }
   }
 
@@ -1502,6 +1623,18 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                       },
                                     ))
                                 .toList(),
+                          ),
+                        ],
+                        if (_usernameCheck?.status == UsernameStatus.taken) ...[
+                          const SizedBox(height: 8),
+                          const Text(
+                              'Gehört dieser Name dir? Zum Beispiel von einem '
+                              'anderen Handy oder vor einer neuen Installation?'),
+                          const SizedBox(height: 4),
+                          OutlinedButton.icon(
+                            onPressed: _claimAccount,
+                            icon: const Icon(Icons.person_search_rounded),
+                            label: const Text('Das ist mein Konto'),
                           ),
                         ],
 
