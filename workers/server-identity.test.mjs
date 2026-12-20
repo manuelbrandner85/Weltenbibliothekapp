@@ -455,7 +455,7 @@ test('an optional field the database does not know never stops the save', async 
   });
   assert.equal(ok.res.status, 200);
   assert.equal(ok.data.success, true);
-  assert.deepEqual(JSON.parse(ok.writes.at(-1).init.body), { bio: 'neu', birth_place: 'Wien' });
+  assert.deepEqual(JSON.parse(ok.writes.at(-1).init.body), { bio: 'neu', birth_place: 'Wien', world: 'energie' });
   // Any other fault stays a fault, told in plain words.
   const bad = await run(() => new Response(JSON.stringify({ code: '23514', message: 'violates check constraint' }), { status: 400 }));
   assert.equal(bad.res.status, 400);
