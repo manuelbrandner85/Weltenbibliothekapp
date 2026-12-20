@@ -1577,7 +1577,8 @@ class _QuickReviewScreenState extends State<_QuickReviewScreen> {
         backgroundColor: _bg,
         elevation: 0,
         iconTheme: IconThemeData(color: accent),
- title: Text('Karte ${_index + 1} von ${widget.questions.length}', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text('Karte ${_index + 1} von ${widget.questions.length}',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: SafeArea(
         child: Padding(

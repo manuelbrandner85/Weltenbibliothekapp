@@ -174,7 +174,8 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
- title: const Text('CO2-Toleranz · Atemhalte', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('CO2-Toleranz · Atemhalte',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           if (_records.isNotEmpty)
             IconButton(

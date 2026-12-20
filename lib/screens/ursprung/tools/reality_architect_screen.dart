@@ -132,7 +132,8 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
- title: Text('Realitäts-Architekt (${_step + 1}/6)', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text('Realitäts-Architekt (${_step + 1}/6)',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           // 🌀 J4: Eigene Manifestationen tracken (Liste + Add)
           IconButton(
@@ -653,7 +654,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
- title: const Text('Meine Ziele', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('Meine Ziele',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addGoal,

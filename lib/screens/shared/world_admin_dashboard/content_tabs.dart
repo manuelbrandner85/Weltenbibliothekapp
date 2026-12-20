@@ -1338,8 +1338,8 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     );
     if (confirmed != true) return;
     setState(() => _batchBusy = true);
-    final count = await AdminInhalteApi.batchVideos(
-        action: action, allPending: true);
+    final count =
+        await AdminInhalteApi.batchVideos(action: action, allPending: true);
     if (!mounted) return;
     setState(() => _batchBusy = false);
     _snack(
@@ -1376,8 +1376,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       world = picked;
     }
     setState(() => _suggestBusy = true);
-    final candidates =
-        await AdminInhalteApi.aiSuggestVideos(world: world);
+    final candidates = await AdminInhalteApi.aiSuggestVideos(world: world);
     if (!mounted) return;
     setState(() => _suggestBusy = false);
     if (candidates.isEmpty) {

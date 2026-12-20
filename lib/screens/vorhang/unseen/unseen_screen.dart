@@ -456,9 +456,9 @@ class UnseenMap extends StatelessWidget {
         children: [
           ...wbSatelliteLayers(context),
           MapClusteringHelper.createClusterLayer(
- clusterColor: const Color(0xFF5A4316),
- maxClusterRadius: 60,
- showPopup: false,
+            clusterColor: const Color(0xFF5A4316),
+            maxClusterRadius: 60,
+            showPopup: false,
             markers: [
               for (final e in entries)
                 Marker(

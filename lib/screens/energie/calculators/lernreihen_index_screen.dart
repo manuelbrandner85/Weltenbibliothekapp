@@ -81,7 +81,8 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: const Color(0xFF1B171F),
- title: const Text('Lernreihen', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('Lernreihen',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.energie)

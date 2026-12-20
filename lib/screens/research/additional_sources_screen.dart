@@ -777,7 +777,8 @@ class _SourceWebViewScreenState extends State<_SourceWebViewScreen> {
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
- title: Text(widget.source.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text(widget.source.title,
+            maxLines: 1, overflow: TextOverflow.ellipsis),
         iconTheme: const IconThemeData(color: _accent),
         actions: [
           IconButton(

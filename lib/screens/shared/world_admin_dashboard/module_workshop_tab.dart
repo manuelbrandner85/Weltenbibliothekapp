@@ -114,8 +114,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       _existingError = null;
     });
     try {
-      final list =
-          await AdminWerkstattApi.listWorkshopModules(world: _world);
+      final list = await AdminWerkstattApi.listWorkshopModules(world: _world);
       if (!mounted) return;
       setState(() {
         _existingModules = list;
@@ -136,8 +135,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       _suggestionsError = null;
     });
     try {
-      final list =
-          await AdminWerkstattApi.getModuleSuggestions(world: _world);
+      final list = await AdminWerkstattApi.getModuleSuggestions(world: _world);
       if (!mounted) return;
       setState(() {
         _kiSuggestions = list;

@@ -108,7 +108,8 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
- title: Text(_isMaterie ? 'Materie-Profil' : 'Energie-Profil', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text(_isMaterie ? 'Materie-Profil' : 'Energie-Profil',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       extendBodyBehindAppBar: true,
       body: Container(

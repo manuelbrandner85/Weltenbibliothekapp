@@ -108,7 +108,8 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
- title: const Text('Artefakt-Sammlung', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('Artefakt-Sammlung',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),
