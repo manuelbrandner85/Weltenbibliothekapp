@@ -105,8 +105,7 @@ const darknetAkten = <VerborgenFall>[
       OriginalWerk(
         titel: 'Die Klage auf Einziehung',
         herkunft: 'US-Bundesgericht Kalifornien, 19.7.2017, amtliches Werk',
-        url:
-            'https://www.justice.gov/opa/press-release/file/982821/download',
+        url: 'https://www.justice.gov/opa/press-release/file/982821/download',
         satz: 'Drei Seiten, auf denen die Ermittler ihre Spur beschreiben.',
         seiten: [
           OriginalSeite('$_b/alphabay_13.webp', label: 'Seite 13'),
@@ -307,7 +306,8 @@ const darknetLegenden = <VerborgenFall>[
       AktenStation('4.1.2013', 'Die zweite Runde beginnt.'),
       AktenStation('4.1.2014', 'Die dritte Runde beginnt, bis heute ungelöst.'),
       AktenStation('5.1.2016', 'Ein letzter Hinweis zum Runenbuch.'),
-      AktenStation('April 2017', 'Die letzte Nachricht mit echter Unterschrift.'),
+      AktenStation(
+          'April 2017', 'Die letzte Nachricht mit echter Unterschrift.'),
     ],
     quellen: [
       AktenQuelle('Wikipedia, Cicada 3301 (englisch)',

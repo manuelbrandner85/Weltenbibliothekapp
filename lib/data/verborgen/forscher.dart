@@ -114,9 +114,11 @@ const verschwundene = <VerborgenFall>[
     id: 'leprince',
     titel: 'Louis Le Prince',
     zeit: '16. September 1890',
-    kurz: 'Er drehte wohl den ersten Film der Welt. Bevor er ihn vorführen konnte, '
+    kurz:
+        'Er drehte wohl den ersten Film der Welt. Bevor er ihn vorführen konnte, '
         'war er fort.',
-    erzaehlt: 'Edison habe einen Konkurrenten aus dem Weg räumen lassen. Andere verdächtigen den Bruder oder glauben, die '
+    erzaehlt:
+        'Edison habe einen Konkurrenten aus dem Weg räumen lassen. Andere verdächtigen den Bruder oder glauben, die '
         'Familie habe ihn fortgeschickt.',
     belegt: 'Le Prince filmte 1888 einen Garten in Leeds, Jahre vor den '
         'Brüdern Lumière. Zuletzt sah ihn sein Bruder in Dijon. In Paris kam '
@@ -187,8 +189,10 @@ const verschwundene = <VerborgenFall>[
         url: 'https://foia.state.gov/documents/StateChile3/00006AFB.pdf',
         satz: 'Ein Telegramm von 1985 und eine Notiz von 1986.',
         seiten: [
-          OriginalSeite('$_b/weisfeiler_1.webp', label: 'Telegramm, Januar 1985'),
-          OriginalSeite('$_b/weisfeiler_memo_1.webp', label: 'Notiz, April 1986'),
+          OriginalSeite('$_b/weisfeiler_1.webp',
+              label: 'Telegramm, Januar 1985'),
+          OriginalSeite('$_b/weisfeiler_memo_1.webp',
+              label: 'Notiz, April 1986'),
         ],
         erklaerungen: {
           0: 'Die Polizei meldet den Fund eines grünen Rucksacks mit Papieren '

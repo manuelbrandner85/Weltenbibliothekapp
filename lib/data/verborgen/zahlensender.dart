@@ -191,7 +191,8 @@ const zahlensender = <VerborgenFall>[
             '7842_kHz%2C_March_2026.ogg/V32_Farsi_numbers_station_recording'
             '%2C_7842_kHz%2C_March_2026.ogg.mp3',
         herkunft: 'آه, Wikimedia Commons',
-        url: '${_c}V32_Farsi_numbers_station_recording,_7842_kHz,_March_2026.ogg',
+        url:
+            '${_c}V32_Farsi_numbers_station_recording,_7842_kHz,_March_2026.ogg',
         lizenz: 'CC BY 4.0',
       ),
     ],

@@ -43,7 +43,9 @@ DateTime _tag(DateTime d) => DateTime(d.year, d.month, d.day);
 DateTime _jaehrlich(DateTime jetzt, int monat, int tag) {
   final heute = _tag(jetzt);
   final diesmal = DateTime(heute.year, monat, tag);
-  return diesmal.isBefore(heute) ? DateTime(heute.year + 1, monat, tag) : diesmal;
+  return diesmal.isBefore(heute)
+      ? DateTime(heute.year + 1, monat, tag)
+      : diesmal;
 }
 
 DateTime? _einmal(DateTime jetzt, DateTime t) =>
@@ -55,8 +57,7 @@ DateTime? _king(DateTime j) => _einmal(j, DateTime(2027, 1, 31));
 DateTime? _biden(DateTime j) => _einmal(j, DateTime(2030, 1, 20));
 DateTime? _zensus(DateTime j) => _einmal(j, DateTime(2032, 4));
 DateTime? _trump(DateTime j) => _einmal(j, DateTime(2033, 1, 20));
-DateTime? _p26(DateTime j) =>
-    j.year > 2041 ? null : DateTime(2041);
+DateTime? _p26(DateTime j) => j.year > 2041 ? null : DateTime(2041);
 DateTime? _krypta(DateTime j) => _einmal(j, DateTime(8113, 5, 28));
 
 const sperrfristen = <Sperrfrist>[
@@ -154,8 +155,8 @@ const sperrfristen = <Sperrfrist>[
         'nach mehr als 6.000 Jahren geöffnet werden.',
     termin: _krypta,
     erinnerbar: false,
-    quelle: AktenQuelle('Oglethorpe University (englisch)',
-        'https://crypt.oglethorpe.edu/'),
+    quelle: AktenQuelle(
+        'Oglethorpe University (englisch)', 'https://crypt.oglethorpe.edu/'),
   ),
 ];
 

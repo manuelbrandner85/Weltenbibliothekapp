@@ -72,8 +72,7 @@ class _SchieberVergleichState extends State<SchieberVergleich> {
                   excludeFromSemantics: true,
                   behavior: HitTestBehavior.opaque,
                   onTapDown: (d) => _setze(d.localPosition.dx / w),
-                  onHorizontalDragUpdate: (d) =>
-                      _setze(d.localPosition.dx / w),
+                  onHorizontalDragUpdate: (d) => _setze(d.localPosition.dx / w),
                   child: flaeche,
                 );
               }),
@@ -90,8 +89,8 @@ class _SchieberVergleichState extends State<SchieberVergleich> {
           Expanded(child: Text(widget.links, style: _name)),
           const SizedBox(width: 12),
           Expanded(
-              child: Text(widget.rechts,
-                  textAlign: TextAlign.end, style: _name)),
+              child:
+                  Text(widget.rechts, textAlign: TextAlign.end, style: _name)),
         ]),
       ]);
 }

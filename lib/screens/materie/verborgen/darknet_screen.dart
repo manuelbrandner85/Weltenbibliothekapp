@@ -124,8 +124,7 @@ class _OberflaecheScreenState extends State<OberflaecheScreen> {
                       ? Duration.zero
                       : const Duration(milliseconds: 280),
                   width: double.infinity,
-                  constraints:
-                      BoxConstraints(minHeight: i == _ebene ? 96 : 62),
+                  constraints: BoxConstraints(minHeight: i == _ebene ? 96 : 62),
                   padding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   alignment: Alignment.centerLeft,
@@ -195,8 +194,7 @@ class _TuerenScreenState extends State<TuerenScreen> {
   }
 
   Future<void> _oeffne(VerborgenTuer t) async {
-    final ok =
-        await DoorService.open(t.onion, t.name, moreHosts: t.moreHosts);
+    final ok = await DoorService.open(t.onion, t.name, moreHosts: t.moreHosts);
     if (ok || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('${t.name} ließ sich im Tor-Netz nicht öffnen. Versuch '

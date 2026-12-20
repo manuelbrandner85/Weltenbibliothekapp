@@ -115,15 +115,14 @@ class _OrtObenScreenState extends State<OrtObenScreen> {
           VerborgenZeile(
             titel: 'Die Akte dazu',
             satz: akte.titel,
-            onTap: () => verborgenGeh(context,
-                AktenThemaScreen(world: WBWorld.materie, thema: akte)),
+            onTap: () => verborgenGeh(
+                context, AktenThemaScreen(world: WBWorld.materie, thema: akte)),
           ),
         if (fall != null)
           VerborgenZeile(
             titel: 'Die Akte dazu',
             satz: fall.titel,
-            onTap: () =>
-                verborgenGeh(context, VerborgenFallScreen(fall: fall)),
+            onTap: () => verborgenGeh(context, VerborgenFallScreen(fall: fall)),
           ),
         const SizedBox(height: 8),
         QuelleLink(o.quelle.name, o.quelle.url),

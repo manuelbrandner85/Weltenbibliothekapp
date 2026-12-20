@@ -141,8 +141,8 @@ void main() {
     });
 
     test('three levels; the deep web leads to databases', () {
-      expect(netzEbenen.map((e) => e.id),
-          ['oberflaeche', 'deepweb', 'darknet']);
+      expect(
+          netzEbenen.map((e) => e.id), ['oberflaeche', 'deepweb', 'darknet']);
       expect(netzEbenen[1].ziele.length, greaterThan(15));
       for (final z in [
         for (final e in netzEbenen) ...e.ziele,
@@ -159,8 +159,7 @@ void main() {
           hasLength(gepruefteTueren.length));
       for (final t in gepruefteTueren) {
         final teile = Uri.parse(t.onion).host.split('.');
-        expect(
-            DoorService.isOnion(teile.sublist(teile.length - 2).join('.')),
+        expect(DoorService.isOnion(teile.sublist(teile.length - 2).join('.')),
             isTrue,
             reason: t.name);
         expect(t.moreHosts.every(DoorService.isOnion), isTrue, reason: t.name);
@@ -222,8 +221,7 @@ void main() {
       expect(von('nobel', jetzt).frist.titelFuer(von('nobel', jetzt).am),
           contains('1976'));
       expect(von('king', jetzt).am, DateTime(2027, 1, 31));
-      expect(
-          kommendeFristen(DateTime(2027, 2, 1)).map((f) => f.frist.id),
+      expect(kommendeFristen(DateTime(2027, 2, 1)).map((f) => f.frist.id),
           isNot(contains('king')));
       final tage = [for (final f in kommendeFristen(jetzt)) f.am];
       expect(tage, [...tage]..sort());
@@ -269,8 +267,7 @@ void main() {
     });
 
     test('bodies with a broken address are left out', () async {
-      final dienst = FragDenStaat(
-          client: MockClient((r) async {
+      final dienst = FragDenStaat(client: MockClient((r) async {
         expect(r.url.queryParameters['q'], 'Innen');
         return http.Response.bytes(
             utf8.encode(jsonEncode({
@@ -292,7 +289,8 @@ void main() {
     });
 
     test('archives: hits, missing ones by name, silence as an error', () async {
-      VerborgeneRecherche mit(Object body, [int code = 200]) =>
+      VerborgeneRecherche mit(Object body,
+              [int code = 200]) =>
           VerborgeneRecherche(
               client: MockClient((_) async =>
                   http.Response.bytes(utf8.encode(jsonEncode(body)), code)));
@@ -391,12 +389,13 @@ void main() {
     final args = rufe.last.arguments as Map;
     expect(rufe.last.method, 'open');
     expect(args['url'], gepruefteTueren.first.onion);
-    expect(args['hosts'], hasLength(1 + gepruefteTueren.first.moreHosts.length));
+    expect(
+        args['hosts'], hasLength(1 + gepruefteTueren.first.moreHosts.length));
   });
 
   testWidgets('the puzzle opens only at the right place', (tester) async {
-    await _zeige(
-        tester, const Scaffold(body: SingleChildScrollView(child: CicadaRaetsel())));
+    await _zeige(tester,
+        const Scaffold(body: SingleChildScrollView(child: CicadaRaetsel())));
     expect(find.text('Das Bild im Archiv öffnen'), findsNothing);
     tester.widget<Slider>(find.byType(Slider)).onChanged!(4);
     await tester.pump();

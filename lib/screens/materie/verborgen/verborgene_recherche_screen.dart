@@ -167,8 +167,7 @@ class _VerborgeneRechercheScreenState extends State<VerborgeneRechercheScreen> {
             if (_ausgefallen.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: Text(
-                    'Diesmal ohne Antwort: ${_ausgefallen.join(', ')}.',
+                child: Text('Diesmal ohne Antwort: ${_ausgefallen.join(', ')}.',
                     style: verborgenSub),
               ),
             if (_mehr)

@@ -98,8 +98,7 @@ class VerborgenSeite extends StatelessWidget {
             width: double.infinity,
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(titel,
-                  style: verborgenName.copyWith(color: verborgenGold)),
+              Text(titel, style: verborgenName.copyWith(color: verborgenGold)),
               const SizedBox(height: 8),
               Text(text, style: verborgenText),
             ]),

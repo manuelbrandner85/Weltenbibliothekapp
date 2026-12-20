@@ -28,7 +28,8 @@ const tonbaender = <VerborgenFall>[
             'Nixon_Oval_Office_meeting_with_H.R._Haldeman_%22Smoking_Gun%22_'
             'Conversation_June_23%2C_1972.wav.mp3',
         herkunft: 'Nixon Library, über Wikimedia Commons',
-        url: 'https://www.nixonlibrary.gov/white-house-tapes/741/conversation-741-002',
+        url:
+            'https://www.nixonlibrary.gov/white-house-tapes/741/conversation-741-002',
         lizenz: 'gemeinfrei',
       ),
     ],
@@ -128,7 +129,8 @@ const tonbaender = <VerborgenFall>[
         titel: 'Kennedy ruft Eisenhower an',
         ton: 'https://nsarchive.gwu.edu/sites/default/files/2022-10/6.mp3',
         herkunft: 'John F. Kennedy Library, über das National Security Archive',
-        url: 'https://nsarchive.gwu.edu/document/29367-document-6-white-house-tape-recording-kennedy-telephone-conversation-dwight-d',
+        url:
+            'https://nsarchive.gwu.edu/document/29367-document-6-white-house-tape-recording-kennedy-telephone-conversation-dwight-d',
         lizenz: 'Aufnahme der US-Regierung',
         text: 'Das Gespräch dauert viereinhalb Minuten, auf Englisch.',
       ),
@@ -152,7 +154,8 @@ const tonbaender = <VerborgenFall>[
     toene: [
       VerborgenTon(
         titel: 'Johnson und Haggar am Telefon',
-        ton: 'https://lbj-discoverlbj-live.s3.amazonaws.com/2025-11/187903-aud-tel-wh-04851.mp3',
+        ton:
+            'https://lbj-discoverlbj-live.s3.amazonaws.com/2025-11/187903-aud-tel-wh-04851.mp3',
         herkunft: 'LBJ Presidential Library',
         url: 'https://discoverlbj.org/item/tel-04851',
         lizenz: 'Aufnahme der US-Regierung',

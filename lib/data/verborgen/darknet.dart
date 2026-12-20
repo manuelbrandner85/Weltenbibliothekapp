@@ -45,7 +45,8 @@ const netzEbenen = <NetzEbene>[
     id: 'deepweb',
     titel: 'Das Deep Web',
     kurz: 'Was in Datenbanken liegt',
-    text: 'Den Begriff prägte der Informatiker Michael K. Bergman im Jahr 2001. '
+    text:
+        'Den Begriff prägte der Informatiker Michael K. Bergman im Jahr 2001. '
         'Gemeint sind Inhalte, die erst entstehen, wenn jemand ein Suchfeld '
         'ausfüllt oder sich anmeldet. Dein Postfach gehört dazu, und ebenso '
         'Register und Archive, die jeder kostenlos abfragen darf. Eine '
@@ -80,18 +81,24 @@ const netzEbenen = <NetzEbene>[
           'Stasi-Mediathek',
           'Akten, Fotos, Filme und Tonbänder der Stasi.',
           'https://www.stasi-mediathek.de/'),
-      VerborgenZiel('Deutsches Zeitungsportal', 'Historische Zeitungen im Volltext.',
+      VerborgenZiel(
+          'Deutsches Zeitungsportal',
+          'Historische Zeitungen im Volltext.',
           'https://www.deutsche-digitale-bibliothek.de/newspaper'),
       VerborgenZiel(
           'ANNO',
           'Alte Zeitungen der Österreichischen Nationalbibliothek.',
           'https://anno.onb.ac.at/'),
-      VerborgenZiel('DEPATISnet', 'Patentschriften aus aller Welt mit Zeichnungen.',
+      VerborgenZiel(
+          'DEPATISnet',
+          'Patentschriften aus aller Welt mit Zeichnungen.',
           'https://depatisnet.dpma.de/'),
-      VerborgenZiel('Lesesaal der CIA', 'Freigegebene Papiere des Geheimdienstes.',
+      VerborgenZiel(
+          'Lesesaal der CIA',
+          'Freigegebene Papiere des Geheimdienstes.',
           'https://www.cia.gov/readingroom/'),
-      VerborgenZiel('The Vault', 'Freigegebene Akten des FBI.',
-          'https://vault.fbi.gov/'),
+      VerborgenZiel(
+          'The Vault', 'Freigegebene Akten des FBI.', 'https://vault.fbi.gov/'),
       VerborgenZiel(
           'US-Außenministerium',
           'Freigegebene Telegramme und Berichte der Botschaften.',
@@ -102,7 +109,9 @@ const netzEbenen = <NetzEbene>[
           'Britisches Nationalarchiv',
           'Akten aus vielen Jahrhunderten, auch die der Geheimdienste.',
           'https://discovery.nationalarchives.gov.uk/'),
-      VerborgenZiel('HUDOC', 'Urteile des Europäischen Gerichtshofs für Menschenrechte.',
+      VerborgenZiel(
+          'HUDOC',
+          'Urteile des Europäischen Gerichtshofs für Menschenrechte.',
           'https://hudoc.echr.coe.int/eng'),
       VerborgenZiel(
           'Offshore Leaks',
@@ -251,8 +260,7 @@ const gepruefteTueren = <VerborgenTuer>[
     onion:
         'http://ciadotgov4sjwlzihbbgxnqg3xiyrg7so2r2o3lt5wz5ypk4sxyjstad.onion/',
     normal: 'https://www.cia.gov/',
-    beleg:
-        'https://www.cia.gov/stories/story/cias-latest-layer-an-onion-site/',
+    beleg: 'https://www.cia.gov/stories/story/cias-latest-layer-an-onion-site/',
     belegText: _eigeneSeite,
   ),
   VerborgenTuer(

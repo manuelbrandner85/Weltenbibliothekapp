@@ -65,8 +65,10 @@ class OrtVonOben {
   /// Id of a darknet file, if there is one.
   final String fall;
 
-  List<WaybackStand> get staende =>
-      [for (final s in waybackStaende) if (s.jahr >= ab) s];
+  List<WaybackStand> get staende => [
+        for (final s in waybackStaende)
+          if (s.jahr >= ab) s
+      ];
 }
 
 const _w = 'https://en.wikipedia.org/wiki';
@@ -218,7 +220,8 @@ const orteVonOben = <OrtVonOben>[
     breite: 78.2358,
     laenge: 15.4913,
     ab: 2018,
-    text: 'In einem Stollen im Berg liegen über eine Million Samenproben aus aller '
+    text:
+        'In einem Stollen im Berg liegen über eine Million Samenproben aus aller '
         'Welt. Wegen des Krieges in '
         'Syrien wurden 2015 und 2017 zum ersten Mal welche herausgeholt.',
     sehen: 'Nur ein schmaler Eingang ragt aus dem Hang.',
