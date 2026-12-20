@@ -99,7 +99,8 @@ void main() {
     await _zeig(tester, SymbolDetailScreen(symbol: symbolNachId('extrem_ss')!));
     expect(find.textContaining('§ 86a StGB'), findsWidgets);
     expect(find.textContaining('dient allein der Aufklärung'), findsOneWidget);
-    expect(find.textContaining('Schreibmaschine im Kriegsmuseum'), findsWidgets);
+    expect(
+        find.textContaining('Schreibmaschine im Kriegsmuseum'), findsWidgets);
     expect(find.text('Ursprung ansehen'), findsNothing);
     expect(tester.takeException(), isNull);
   });

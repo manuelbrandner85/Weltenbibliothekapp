@@ -421,23 +421,21 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       // 🎵 B10.1: Soundscape-Atmosphäre
       soundscapeEnabled: _soundscapeEnabled,
       onToggleSoundscape: () async {
-        final nowOn = await SoundscapeService.instance
-            .toggleSoundscape(widget.world);
+        final nowOn =
+            await SoundscapeService.instance.toggleSoundscape(widget.world);
         if (mounted) setState(() => _soundscapeEnabled = nowOn);
       },
       // 🎵 B10.2: Heilfrequenz (nur Energie)
       heilEnabled: _heilEnabled,
       heilHz: _heilHz,
       onToggleHeil: () async {
-        final nowOn =
-            await SoundscapeService.instance.toggleHeilfrequenz();
+        final nowOn = await SoundscapeService.instance.toggleHeilfrequenz();
         if (mounted) setState(() => _heilEnabled = nowOn);
       },
       onPeople: () => _openTool('people'),
-      onModeration:
-          _isModerator || LiveToolsService.instance.canLead
-              ? _openModeration
-              : null,
+      onModeration: _isModerator || LiveToolsService.instance.canLead
+          ? _openModeration
+          : null,
       onTool: _openTool,
       onQuanten: () => Navigator.of(context).push<void>(
         MaterialPageRoute(

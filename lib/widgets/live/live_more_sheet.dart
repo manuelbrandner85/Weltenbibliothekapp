@@ -219,8 +219,10 @@ class _LiveMoreSheetState extends State<LiveMoreSheet> {
     a.onTap();
   }
 
-  List<LiveAction> _of(LiveActionGroup g) =>
-      [for (final a in widget.actions) if (a.group == g) a];
+  List<LiveAction> _of(LiveActionGroup g) => [
+        for (final a in widget.actions)
+          if (a.group == g) a
+      ];
 
   /// What is running comes first, so it is easy to stop, then what was used
   /// last.
@@ -246,8 +248,8 @@ class _LiveMoreSheetState extends State<LiveMoreSheet> {
         if (!done) setState(() => _group = null);
       },
       child: Container(
-        constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.85),
+        constraints:
+            BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
         decoration: WBBoxDecoration(
           color: WbDesign.surface(widget.world),
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
@@ -256,40 +258,43 @@ class _LiveMoreSheetState extends State<LiveMoreSheet> {
         child: Material(
           type: MaterialType.transparency,
           child: SafeArea(
-          top: false,
-          child: AnimatedSize(
-            duration: const Duration(milliseconds: 200),
-            alignment: Alignment.bottomCenter,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Colors.white24,
-                        borderRadius: BorderRadius.circular(2),
+            top: false,
+            child: AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              alignment: Alignment.bottomCenter,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.white24,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  if (group == null) ..._first() else ..._groupPage(group),
-                ],
+                    const SizedBox(height: 8),
+                    if (group == null) ..._first() else ..._groupPage(group),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
         ),
       ),
     );
   }
 
   List<Widget> _first() {
-    final quick = [for (final a in widget.actions) if (a.quick) a];
+    final quick = [
+      for (final a in widget.actions)
+        if (a.quick) a
+    ];
     final handy = _handy;
     return [
       SizedBox(
@@ -488,8 +493,8 @@ class _GroupRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-        leading: Icon(group.icon,
-            size: 19, color: active ? accent : Colors.white70),
+        leading:
+            Icon(group.icon, size: 19, color: active ? accent : Colors.white70),
         title: Text(group.label,
             style: const TextStyle(color: Colors.white, fontSize: 16)),
         trailing: const Icon(Icons.chevron_right_rounded,

@@ -62,13 +62,10 @@ class _ControlBar extends StatelessWidget {
                         : Icons.mic_off_rounded,
                     label: service.pttActive
                         ? 'Sprechtaste'
-                        : (service.micEnabled
-                            ? 'Mikrofon an'
-                            : 'Mikrofon aus'),
+                        : (service.micEnabled ? 'Mikrofon an' : 'Mikrofon aus'),
                     active: service.micEnabled || service.pttActive,
-                    activeColor: service.pttActive
-                        ? const Color(0xFF00E676)
-                        : accent,
+                    activeColor:
+                        service.pttActive ? const Color(0xFF00E676) : accent,
                     enabled: isConnected,
                     onTap: () => service.toggleMicrophone(),
                     onLongPressStart: () => service.pttPress(),
@@ -79,8 +76,7 @@ class _ControlBar extends StatelessWidget {
                     icon: service.cameraEnabled
                         ? Icons.videocam_rounded
                         : Icons.videocam_off_rounded,
-                    label:
-                        service.cameraEnabled ? 'Kamera an' : 'Kamera aus',
+                    label: service.cameraEnabled ? 'Kamera an' : 'Kamera aus',
                     semanticHint: 'Lang drücken: drehen',
                     active: service.cameraEnabled,
                     activeColor: accent,
@@ -105,8 +101,7 @@ class _ControlBar extends StatelessWidget {
                   ),
                   // ── Chat (mit Unread-Badge) ──
                   ValueListenableBuilder<int>(
-                    valueListenable:
-                        InCallChatService.instance.unreadNotifier,
+                    valueListenable: InCallChatService.instance.unreadNotifier,
                     builder: (_, unread, __) => Stack(
                       clipBehavior: Clip.none,
                       children: [

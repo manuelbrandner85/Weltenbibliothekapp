@@ -312,9 +312,8 @@ class _TopBar extends StatelessWidget {
         icon: service.screenShareEnabled
             ? Icons.stop_screen_share_rounded
             : Icons.present_to_all_rounded,
-        title: service.screenShareEnabled
-            ? 'Teilen stoppen'
-            : 'Bildschirm teilen',
+        title:
+            service.screenShareEnabled ? 'Teilen stoppen' : 'Bildschirm teilen',
         subtitle: service.screenShareEnabled
             ? 'Bildschirmübertragung beenden'
             : 'Deinen Bildschirm für alle sichtbar machen',

@@ -33,7 +33,8 @@ const symboleExtrem = <Symbolzeichen>[
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/U-505_Reichskriegsflagge_handover.jpg/500px-U-505_Reichskriegsflagge_handover.jpg',
       urheber: 'U.S. Navy',
       lizenz: 'Public domain',
-      zeigt: 'Die erbeutete Kriegsfahne des U-Boots U 505 wird im Mai 1945 in den USA übergeben',
+      zeigt:
+          'Die erbeutete Kriegsfahne des U-Boots U 505 wird im Mai 1945 in den USA übergeben',
       foto: true,
       gross: true,
     ),
@@ -63,7 +64,8 @@ const symboleExtrem = <Symbolzeichen>[
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Torpedo_Schreibmaschine_German_typewriter_with_Nazi_Germany_doppelte_Siegrunen_SS_bolts_sign_symbol_key_Ikke_r%C3%B8r_pga_koronavirus_Lofoten_Krigsminnemuseum_WWII_Museum_Norway_2022IMG_8114.jpg/500px-thumbnail.jpg',
       urheber: 'Wolfmann',
       lizenz: 'CC BY-SA 4.0',
-      zeigt: 'Schreibmaschine im Kriegsmuseum der Lofoten in Norwegen. Die SS ließ sich eine eigene Taste mit ihrem Abzeichen einbauen',
+      zeigt:
+          'Schreibmaschine im Kriegsmuseum der Lofoten in Norwegen. Die SS ließ sich eine eigene Taste mit ihrem Abzeichen einbauen',
       foto: true,
       gross: true,
     ),
@@ -94,7 +96,8 @@ const symboleExtrem = <Symbolzeichen>[
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Schwarze_Sonne_Obergruppenf%C3%BChrersaal_%28SS_Generals%27_Hall%29.jpg/500px-Schwarze_Sonne_Obergruppenf%C3%BChrersaal_%28SS_Generals%27_Hall%29.jpg',
       urheber: 'Sunnydog',
       lizenz: 'Public domain',
-      zeigt: 'Das Bodenornament im Nordturm der Wewelsburg, heute Teil der Gedenkstätte',
+      zeigt:
+          'Das Bodenornament im Nordturm der Wewelsburg, heute Teil der Gedenkstätte',
       foto: true,
       gross: true,
     ),
@@ -125,7 +128,8 @@ const symboleExtrem = <Symbolzeichen>[
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Book_cover_with_the_Odal_rune.jpg/500px-Book_cover_with_the_Odal_rune.jpg',
       urheber: 'Schaij',
       lizenz: 'CC BY-SA 4.0',
-      zeigt: 'Buch aus der NS-Zeit von 1938, herausgegeben vom Amt des Reichsbauernführers',
+      zeigt:
+          'Buch aus der NS-Zeit von 1938, herausgegeben vom Amt des Reichsbauernführers',
       foto: true,
       gross: true,
     ),
@@ -157,7 +161,8 @@ const symboleExtrem = <Symbolzeichen>[
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Aryan_Guard_2009-03-21.jpg/500px-Aryan_Guard_2009-03-21.jpg',
       urheber: 'Robert Thivierge',
       lizenz: 'CC BY-SA 3.0',
-      zeigt: 'Neonazis marschieren 2009 mit schwarzen Fahnen durch Calgary in Kanada',
+      zeigt:
+          'Neonazis marschieren 2009 mit schwarzen Fahnen durch Calgary in Kanada',
       foto: true,
       gross: true,
     ),
@@ -280,7 +285,8 @@ const symboleExtrem = <Symbolzeichen>[
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Reichskriegsflagge_%28Imperial_War_Flag%29%2C_Germany%2C_c._1917_-_Braunschweigisches_Landesmuseum_-_DSC04749.JPG/500px-Reichskriegsflagge_%28Imperial_War_Flag%29%2C_Germany%2C_c._1917_-_Braunschweigisches_Landesmuseum_-_DSC04749.JPG',
       urheber: 'Daderot',
       lizenz: 'Public domain',
-      zeigt: 'Fahne aus dem Kaiserreich, um 1917, im Braunschweigischen Landesmuseum',
+      zeigt:
+          'Fahne aus dem Kaiserreich, um 1917, im Braunschweigischen Landesmuseum',
       foto: true,
       gross: true,
     ),
@@ -312,7 +318,8 @@ const symboleExtrem = <Symbolzeichen>[
           'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fort_McAllister_battle_flag%2C_GA%2C_US.jpg/500px-Fort_McAllister_battle_flag%2C_GA%2C_US.jpg',
       urheber: 'Jud McCranie',
       lizenz: 'CC BY-SA 4.0',
-      zeigt: 'Fahne einer Einheit aus Georgia von 1863, ausgestellt in Fort McAllister',
+      zeigt:
+          'Fahne einer Einheit aus Georgia von 1863, ausgestellt in Fort McAllister',
       foto: true,
       gross: true,
     ),
