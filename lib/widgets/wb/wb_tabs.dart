@@ -45,8 +45,9 @@ class _WBTabsState extends State<WBTabs> {
   /// Brings the chosen name fully into view when the row is too wide.
   void _showSelected(Duration time) =>
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
         final i = widget.selected;
-        final c = mounted && i >= 0 && i < _keys.length
+        final c = i >= 0 && i < _keys.length
             ? _keys[i].currentContext
             : null;
         if (c == null) return;
@@ -69,7 +70,7 @@ class _WBTabsState extends State<WBTabs> {
             Semantics(
               key: _keys[i],
               button: true,
-              selected: i == selected,
+              selected: i == widget.selected,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
