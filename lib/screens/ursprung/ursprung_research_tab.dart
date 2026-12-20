@@ -17,7 +17,6 @@ import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/erklaert/verweis_zeile.dart';
 import '../wissen/wissen_screen.dart';
 import 'grosse_fragen_screen.dart';
-import 'ursprung_modules_screen.dart';
 
 class UrsprungResearchTab extends StatefulWidget {
   const UrsprungResearchTab({super.key, this.zusatz});
@@ -169,13 +168,6 @@ class _UrsprungResearchTabState extends State<UrsprungResearchTab> {
               const WissenTitel('Diese Fragen haben schon eine eigene Seite'),
               for (final v in anderswo) VerweisZeile(v),
             ],
-            const WissenTitel('Lernen und üben'),
-            WegZeile(
-              titel: 'Alle Lektionen von Ursprung',
-              unter: 'Lektionen mit Übungen',
-              icon: Icons.school_outlined,
-              onTap: () => _auf(const UrsprungModulesScreen()),
-            ),
           ],
         ),
       ),

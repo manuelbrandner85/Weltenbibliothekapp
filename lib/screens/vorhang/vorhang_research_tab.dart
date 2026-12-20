@@ -1,5 +1,5 @@
 // Research tab of Vorhang: search through the whole app and free sources,
-// folders with examples, the way to the exercises and terms.
+// folders with examples, connections and terms.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -13,7 +13,6 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb_section_header.dart';
 import '../materie/tools/osint_tools_hub.dart';
 import '../shared/akten/akten_screen.dart';
-import 'tools/vorhang_tools.dart';
 import 'vorhang_lesson_screen.dart';
 
 const _gold = Color(0xFFEBBE3A);
@@ -92,20 +91,13 @@ class _VorhangResearchTabState extends State<VorhangResearchTab> {
             for (final t in vorhangMappen.themen)
               AktenThemaZeile(WBWorld.vorhang, t),
             const SizedBox(height: 26),
-            const WbSectionHeader(label: 'Selbst ausprobieren'),
+            const WbSectionHeader(label: 'Verbindungen'),
             const SizedBox(height: 6),
-            WBPhotoRow(
-              photo: 'assets/live/scene_schuld.webp',
-              icon: Icons.forum_outlined,
-              label: 'Übungen',
-              sub: 'Gespräche, Verhandeln, Versuche, Tricks und Bilder',
-              onTap: () => _geh(const VorhangUebungenScreen()),
-            ),
             WBPhotoRow(
               photo: wbToolPhoto('vorhang_netzwerke'),
               icon: Icons.hub_rounded,
-              label: 'Macht-Netz',
-              sub: 'Wer hängt mit wem zusammen? Mit Quelle je Verbindung',
+              label: 'Wer gehört zu wem?',
+              sub: 'Personen und Firmen, mit Quelle je Verbindung',
               onTap: () => openMaterieTool(context, 'netz'),
             ),
             const SizedBox(height: 26),

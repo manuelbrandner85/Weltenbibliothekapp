@@ -13,8 +13,6 @@ import '../shared/akten/akten_screen.dart';
 import '../shared/welt_live_chat_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
-import 'calculators/audio_meditation_screen.dart';
-import 'chakra_hub_screen.dart';
 import 'energie_day_screen.dart';
 import 'jahreslauf/jahreslauf_screen.dart';
 import 'spirit_tab_modern.dart';
@@ -118,22 +116,8 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           photo: 'assets/images/spirit/tarot.webp',
           icon: Icons.auto_awesome_rounded,
           label: 'Spirit',
-          sub: 'Orakel und Berechnungen',
+          sub: 'Orakel, Chakren, Meditation, Berechnungen',
           onTap: _openSpirit,
-        ),
-        WBWay(
-          photo: 'assets/images/spirit/chakren.webp',
-          icon: Icons.spa_rounded,
-          label: 'Chakren',
-          sub: 'Die sieben Zentren',
-          onTap: () => _go(const ChakraHubScreen()),
-        ),
-        WBWay(
-          photo: 'assets/images/spirit/meditation.webp',
-          icon: Icons.self_improvement_rounded,
-          label: 'Meditation',
-          sub: 'Geführt zur Ruhe kommen',
-          onTap: () => _go(const AudioMeditationScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_realitaet'),
