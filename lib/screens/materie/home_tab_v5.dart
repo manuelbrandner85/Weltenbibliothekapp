@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../data/akten/akten_katalog.dart';
 import '../../data/erklaert/netzwerke.dart';
+import '../../data/tresor/tresor_modell.dart';
 import '../../services/ambient_service.dart';
+import '../../services/tresor_service.dart';
 import '../../widgets/daily_path_widget.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
@@ -22,6 +24,7 @@ import 'claim_check_screen.dart';
 import 'spurensuche_screen.dart';
 import 'verborgen/darknet_screen.dart';
 import 'verborgen/verborgene_akten_screen.dart';
+import 'tresor/tresor_screen.dart';
 import 'verstehen_screen.dart';
 import 'world_today_screen.dart';
 import '../shared/lehre_screens.dart';
@@ -40,16 +43,26 @@ class MaterieHomeTabV5 extends StatefulWidget {
 class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
   String _insight = '';
 
+  /// Only the root admin and the people he unlocked see the Tresor.
+  TresorStatus? _tresor;
+
   @override
   void initState() {
     super.initState();
     _load();
+    _ladeTresor();
+  }
+
+  Future<void> _ladeTresor() async {
+    final s = await TresorService.instance.status();
+    if (mounted) setState(() => _tresor = s);
   }
 
   Future<void> _load({bool force = false}) async {
     final path =
         await AmbientService.instance.loadDailyPath(forceRefresh: force);
     if (mounted) setState(() => _insight = path.dailyInsight);
+    if (force) await _ladeTresor();
   }
 
   void _go(Widget screen) =>
@@ -227,6 +240,14 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           sub: 'Geschwärztes, geheime Patente, Tonbänder, Anträge',
           onTap: () => _go(const VerborgeneAktenScreen()),
         ),
+        if (zeigeTresorTuer(_tresor))
+          WBWay(
+            photo: wbToolPhoto('vorhang_leaks'),
+            icon: Icons.lock_outline_rounded,
+            label: 'Tresor',
+            sub: 'Epstein-Akten, Machenschaften, Leaks, verbotene Bücher',
+            onTap: () => _go(const TresorScreen()),
+          ),
         WBWay(
           photo: wbToolPhoto('materie_seekabel'),
           icon: Icons.layers_outlined,
