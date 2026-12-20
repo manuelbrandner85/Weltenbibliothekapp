@@ -518,12 +518,8 @@ const kModulIntros = <ModulIntro>[
       'Quantenphysik',
       'Doppelspalt, Tunneln und Unschärfe ausprobieren.',
       'ursprung/tool_ursprung_quanten.webp'),
-  ModulIntro(
-      'materie',
-      'materie:verborgene_akten',
-      'Verborgene Akten',
-      'Was lange geheim war, im Original.',
-      'materie/verborgene_akten.webp'),
+  ModulIntro('materie', 'materie:verborgene_akten', 'Verborgene Akten',
+      'Was lange geheim war, im Original.', 'materie/verborgene_akten.webp'),
   ModulIntro(
       'materie',
       'materie:darknet_und_deep_web',
