@@ -156,8 +156,7 @@ class _ResearchModuleState extends State<ResearchModule> {
     }
     if (_query.trim().isNotEmpty) {
       final q = _query.trim().toLowerCase();
-      items = items.where((it) =>
-          sucheTrifft(q, [it.title, it.summary]));
+      items = items.where((it) => sucheTrifft(q, [it.title, it.summary]));
     }
     return items.toList();
   }

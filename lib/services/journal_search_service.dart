@@ -69,8 +69,7 @@ class JournalSearchService {
       entries.addAll(await _read(k));
     }
     return entries
-        .where((e) =>
-            sucheTrifft(q, [e.title, e.body, ...e.tags]))
+        .where((e) => sucheTrifft(q, [e.title, e.body, ...e.tags]))
         .toList()
       ..sort((a, b) => b.date.compareTo(a.date));
   }

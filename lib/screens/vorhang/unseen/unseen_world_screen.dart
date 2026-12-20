@@ -511,8 +511,7 @@ class _EarthTodayScreenState extends State<EarthTodayScreen> {
                 zeigeRueckgaengig(
                     ScaffoldMessenger.of(context), 'Eintrag gelöscht.', () {
                   if (!mounted) return;
-                  setState(() =>
-                      _diary.insert(n.clamp(0, _diary.length), weg));
+                  setState(() => _diary.insert(n.clamp(0, _diary.length), weg));
                   _save();
                 });
               },

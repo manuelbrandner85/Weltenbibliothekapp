@@ -160,8 +160,7 @@ class _UsersTabState extends State<_UsersTab> {
     if (_search.isNotEmpty) {
       final q = _search.toLowerCase();
       list = list
-          .where((u) =>
-              sucheTrifft(q, [u.username, u.displayName]))
+          .where((u) => sucheTrifft(q, [u.username, u.displayName]))
           .toList();
     }
     // Sortier-Mode anwenden (nicht-mutativ, Kopie).

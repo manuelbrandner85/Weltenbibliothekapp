@@ -19,8 +19,8 @@ Future<bool> fragLoeschen(BuildContext context,
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFFE88B7D)),
+            style:
+                TextButton.styleFrom(foregroundColor: const Color(0xFFE88B7D)),
             child: Text(ja),
           ),
         ],
@@ -29,8 +29,8 @@ Future<bool> fragLoeschen(BuildContext context,
     false;
 
 /// Says that something is gone and offers to bring it back.
-void zeigeRueckgaengig(ScaffoldMessengerState messenger, String text,
-    VoidCallback zurueck) {
+void zeigeRueckgaengig(
+    ScaffoldMessengerState messenger, String text, VoidCallback zurueck) {
   messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(

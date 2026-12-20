@@ -53,8 +53,7 @@ List<UnseenEntry> findUnseen(String words, [Iterable<UnseenEntry>? entries]) {
       };
   return [
     for (final e in all)
-      if (sucheTrifft(w, [e.title, e.sub, e.told, e.known]))
-        e,
+      if (sucheTrifft(w, [e.title, e.sub, e.told, e.known])) e,
   ];
 }
 

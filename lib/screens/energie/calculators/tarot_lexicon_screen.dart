@@ -59,8 +59,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
       final q = _search.toLowerCase();
       list = list
           .where((c) =>
-              sucheTrifft(
-                  q, [c.name, c.nameEn, c.deutung.bild, ...c.keywords]))
+              sucheTrifft(q, [c.name, c.nameEn, c.deutung.bild, ...c.keywords]))
           .toList();
     }
     return list;

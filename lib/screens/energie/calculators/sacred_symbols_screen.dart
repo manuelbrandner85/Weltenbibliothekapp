@@ -167,8 +167,8 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
     }
     if (_searchQuery.isNotEmpty) {
       final q = _searchQuery.toLowerCase();
-      list = list.where((s) =>
-          sucheTrifft(q, [s.name, s.shortDesc, s.tradition]));
+      list =
+          list.where((s) => sucheTrifft(q, [s.name, s.shortDesc, s.tradition]));
     }
     return list.toList();
   }

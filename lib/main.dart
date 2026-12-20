@@ -656,4 +656,3 @@ class _EntryGateState extends State<_EntryGate> {
     };
   }
 }
-

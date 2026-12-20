@@ -284,8 +284,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
     if (_searchQuery.isEmpty) return nodes;
     final q = _searchQuery.toLowerCase();
     return nodes
-        .where((n) =>
-            sucheTrifft(q, [n.label, n.description]))
+        .where((n) => sucheTrifft(q, [n.label, n.description]))
         .toList();
   }
 
