@@ -162,7 +162,8 @@ class AccountService {
     if (qp.isEmpty) return null;
     try {
       final res = await http
-          .get(_u('/api/account/restrictions?${Uri(queryParameters: qp).query}'),
+          .get(
+              _u('/api/account/restrictions?${Uri(queryParameters: qp).query}'),
               headers: await identityHeaders())
           .timeout(_timeout);
       if (res.statusCode != 200) return null;
