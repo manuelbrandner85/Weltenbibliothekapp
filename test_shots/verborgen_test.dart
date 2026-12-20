@@ -20,12 +20,14 @@ import 'package:weltenbibliothek/screens/materie/verborgen/verborgene_recherche_
 import 'package:weltenbibliothek/services/frag_den_staat.dart';
 
 import 'seiten_bilder.dart';
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    await interAlsAsset();
   });
 
   final seiten = <String, (Widget, double)>{
