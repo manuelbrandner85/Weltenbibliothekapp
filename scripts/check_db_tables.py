@@ -31,6 +31,8 @@ SELECT 'table' AS kind, c.relname AS name FROM pg_class c
   JOIN pg_namespace n ON n.oid = c.relnamespace
   WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v', 'm', 'p')
 UNION SELECT 'table', id FROM storage.buckets
+UNION SELECT 'column', 'profiles.' || column_name FROM information_schema.columns
+  WHERE table_schema = 'public' AND table_name = 'profiles'
 UNION SELECT 'function', p.proname FROM pg_proc p
   JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public'
 """
@@ -46,6 +48,11 @@ def used(root=ROOT):
         for kind, pattern in PATTERNS:
             for name in re.findall(pattern, text):
                 found.setdefault((kind, name), path.relative_to(root).as_posix())
+    # The columns the profile form saves.
+    route = root / "workers/src/routes/profile.js"
+    block = re.search(r"PROFILE_COLS = new Set\(\[(.*?)\]", route.read_text(encoding="utf-8"), re.S)
+    for name in re.findall(r"'([a-z_]+)'", block.group(1)):
+        found.setdefault(("column", "profiles." + name), "profile.js")
     return found
 
 

@@ -23,6 +23,22 @@ export const PRIVATE_PROFILE_FIELDS = [
 const nameTaken = () => jsonResponse({ success: false, code: 'name_taken',
   error: 'Dieser Name gehört schon zu einem anderen Konto.' }, 409);
 
+/**
+ * Sends a profile row and leaves out fields the database does not know, so
+ * one missing optional column never stops the whole save.
+ */
+export async function saveRow(row, send) {
+  for (let i = 0; ; i++) {
+    const res = await send(row);
+    if (res.ok || res.status !== 400 || i >= 8) return res;
+    const said = await res.clone().json().catch(() => null);
+    const col = said?.code === 'PGRST204' && /'([a-z_]+)' column/.exec(said.message || '')?.[1];
+    if (!col || !(col in row)) return res;
+    console.error('profiles has no column', col);
+    delete row[col];
+  }
+}
+
 /** A profile row as others may see it. */
 export function publicProfile(row) {
   if (!row || typeof row !== 'object') return row;
@@ -317,7 +333,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             const patchBody = { ...body };
             if (!unnamed || !patchBody.username) delete patchBody.username;
             delete patchBody.legacy_user_id; // legacy_user_id ist auch immutable
-            const patch = () => fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(existing.id)}`, {
+            const patch = () => saveRow(patchBody, (row) => fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(existing.id)}`, {
               method: 'PATCH',
               headers: {
                 'Content-Type': 'application/json',
@@ -325,8 +341,8 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
                 'Authorization': `Bearer ${serviceKey}`,
                 'Prefer': 'return=representation',
               },
-              body: JSON.stringify(patchBody),
-            });
+              body: JSON.stringify(row),
+            }));
             res = await patch();
             if (res.status === 409 && patchBody.username) {
               // Name taken: keep the rest, but never show the name of
@@ -341,7 +357,7 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             const insertBody = { ...body, id: actor.uid };
             // Neue Profile bekommen explizit role='user'.
             insertBody.role = 'user';
-            res = await fetch(`${SUPABASE_URL}/rest/v1/profiles`, {
+            res = await saveRow(insertBody, (row) => fetch(`${SUPABASE_URL}/rest/v1/profiles`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -349,8 +365,8 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
                 'Authorization': `Bearer ${serviceKey}`,
                 'Prefer': 'return=representation',
               },
-              body: JSON.stringify(insertBody),
-            });
+              body: JSON.stringify(row),
+            }));
           }
           const data = await res.json().catch(() => ({}));
           if (res.status === 409 && /username/i.test(`${data?.message || ''} ${data?.details || ''}`)) return nameTaken();
@@ -367,7 +383,12 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
               profile,
             }, 200);
           }
-          return jsonResponse(data, res.status < 300 ? 200 : res.status);
+          if (!res.ok) {
+            // The text of the database is for the log, not for people.
+            console.error('profile not saved', res.status, data?.code, data?.message);
+            return errorResponse('Das Profil konnte nicht gespeichert werden. Bitte versuch es gleich noch einmal.', res.status);
+          }
+          return jsonResponse(data, 200);
         } catch (e) {
           console.error('profile save error', e?.message);
           return errorResponse('Das Profil konnte nicht gespeichert werden. Bitte gleich noch einmal.', 500);
