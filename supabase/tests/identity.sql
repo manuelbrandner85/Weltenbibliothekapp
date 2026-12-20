@@ -70,6 +70,8 @@ CREATE POLICY profiles_own ON public.profiles FOR UPDATE USING (id = auth.uid())
 \ir ../migrations/20261219_v205_server_identity.sql
 \ir ../migrations/20261219_v208_profile_link_requests.sql
 \ir ../migrations/20261219_v208_profile_link_requests.sql
+\ir ../migrations/20261220_v212_own_profile_order.sql
+\ir ../migrations/20261220_v212_own_profile_order.sql
 
 INSERT INTO public.profiles (id, username, role, full_name, birth_date, legacy_user_id) VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'Anna', 'user', 'Anna Beispiel', '1990-01-02', NULL),
@@ -401,4 +403,22 @@ BEGIN
   EXCEPTION WHEN check_violation THEN NULL;
   END;
   RAISE NOTICE 'profile link ok';
+END $$;
+
+-- v212: a bound, named row wins over the nameless row of the device sign-in;
+-- a named own row stays first.
+INSERT INTO auth.users (id) VALUES
+  ('00000000-0000-0000-0000-000000000d01'), ('00000000-0000-0000-0000-000000000d02');
+INSERT INTO public.profiles (id, username, role, auth_uid) VALUES
+  ('00000000-0000-0000-0000-000000000d01', 'user_00000000000000000000000000000d01', 'user', NULL),
+  ('00000000-0000-0000-0000-000000000d11', 'Haupt', 'user', '00000000-0000-0000-0000-000000000d01'),
+  ('00000000-0000-0000-0000-000000000d02', 'Eigen', 'user', NULL),
+  ('00000000-0000-0000-0000-000000000d12', 'Zweit', 'user', '00000000-0000-0000-0000-000000000d02');
+DO $$
+BEGIN
+  PERFORM set_config('test.uid', '00000000-0000-0000-0000-000000000d01', true);
+  ASSERT public.my_profile() ->> 'username' = 'Haupt', 'bound row wins over the nameless one';
+  PERFORM set_config('test.uid', '00000000-0000-0000-0000-000000000d02', true);
+  ASSERT public.my_profile() ->> 'username' = 'Eigen', 'a named own row stays first';
+  RAISE NOTICE 'own profile order ok';
 END $$;

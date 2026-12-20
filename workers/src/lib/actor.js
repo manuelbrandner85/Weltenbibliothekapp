@@ -2,6 +2,7 @@
 // never from userId/username in the body or query.
 import { verifyAnonJwt } from './auth.js';
 import { SUPABASE_URL, errorResponse } from './http.js';
+import { isAutoName } from './person-name.js';
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -15,6 +16,7 @@ function svcHeaders(env) {
 /**
  * Profile of a token subject: the row whose id is the subject, otherwise the
  * row bound to it (profiles.auth_uid, migration v205). Null when none.
+ * A bound row wins over the nameless row the device sign-in created.
  */
 export async function profileForUid(env, uid) {
   if (!env.SUPABASE_SERVICE_ROLE_KEY || !UUID_RE.test(String(uid || ''))) return null;
@@ -30,7 +32,10 @@ export async function profileForUid(env, uid) {
     // Before migration v205 the column auth_uid does not exist yet.
     if (rows === null) rows = await get(`id=eq.${uid}`, PROFILE_COLS);
     if (!rows || rows.length === 0) return null;
-    return rows.find((p) => String(p.id) === uid) || rows[0];
+    const own = rows.find((p) => String(p.id) === uid);
+    const bound = rows.find((p) => String(p.id) !== uid && String(p.auth_uid || '') === uid);
+    if (own && bound && (!own.username || isAutoName(own.username))) return bound;
+    return own || rows[0];
   } catch (_) {
     return null;
   }

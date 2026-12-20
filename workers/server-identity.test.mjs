@@ -14,7 +14,7 @@ import { handleGifRoutes, slimKlipyResults } from './src/routes/gif.js';
 import { handleLivekitRoutes } from './src/routes/livekit.js';
 import { handleGamificationRoutes } from './src/routes/gamification.js';
 import { handleProfileRoutes, publicProfile, ownsProfile } from './src/routes/profile.js';
-import { clampInt, berlinDate, berlinHour, pgValue } from './src/lib/actor.js';
+import { clampInt, berlinDate, berlinHour, pgValue, profileForUid } from './src/lib/actor.js';
 import { unhandledErrorResponse } from './api-worker.js';
 import { senderName } from './src/routes/chat.js';
 import { nameSkeleton, newUsernameProblem, freeNameAllowed, FOLD_FROM, FOLD_TO } from './src/lib/names.js';
@@ -382,6 +382,54 @@ test('an old profile is not taken over by its device id', async () => {
     assert.ok(!f.seen.some((s) => s.init.method === 'PATCH'), 'no change to the old row');
     assert.ok(!f.seen.some((s) => s.init.method === 'POST' && s.url.includes('/rest/v1/profiles')), 'no copy made');
   } finally { f.restore(); }
+});
+
+test('the main account is bound to the device after its password', async () => {
+  const auto = `user_${'0a1b2c3d'.repeat(4)}`;
+  const device = { ...MY_PROFILE, username: auto, legacy_user_id: null };
+  const main = { id: OTHER, username: 'Weltenbibliothek', role: 'root_admin', auth_uid: null };
+  const env = { ...ENV, ROOT_ADMIN_PASSWORD: 'test-only' };
+  const run = async (password, rows = [main]) => {
+    const f = stubFetch((url, init) => {
+      if (url.includes('username=ilike.')) return new Response(JSON.stringify(rows), { status: 200 });
+      if (url.includes('/rest/v1/profiles') && init.method === 'PATCH') return new Response(JSON.stringify([main]), { status: 200 });
+      return new Response('[]', { status: 200 });
+    }, device);
+    try {
+      const res = await call(handleProfileRoutes, '/api/profile/materie', 'POST', { env, body: { username: 'Weltenbibliothek', password, bio: 'x' } });
+      return { res, data: await res.json(), writes: f.seen.filter((s) => s.init.method === 'PATCH') };
+    } finally { f.restore(); }
+  };
+  for (const wrong of ['falsch', undefined]) {
+    const no = await run(wrong);
+    assert.equal(no.res.status, 403);
+    assert.equal(no.writes.length, 0, 'nothing changes without the password');
+  }
+  const ok = await run('test-only');
+  assert.equal(ok.res.status, 200);
+  assert.equal(ok.data.isRootAdmin, true);
+  assert.equal(ok.data.userId, OTHER);
+  const bind = ok.writes.find((s) => String(s.init.body).includes('auth_uid'));
+  assert.ok(bind.url.includes(`id=eq.${OTHER}`));
+  assert.deepEqual(JSON.parse(bind.init.body), { auth_uid: ME });
+  const chat = ok.writes.find((s) => s.url.includes('chat_messages'));
+  assert.ok(chat.url.includes(`user_id=eq.${ME}`) && chat.url.includes(`username=eq.${auto}`), 'only own nameless messages');
+  assert.ok(!ok.writes.some((s) => String(s.init.body).includes('test-only')), 'password is never stored');
+  const other = await run('test-only', [{ ...main, role: 'user' }]);
+  assert.ok(!other.writes.some((s) => String(s.init.body).includes('auth_uid')), 'only the team row is bound');
+});
+
+test('a bound profile wins over the nameless device row', async () => {
+  const real = globalThis.fetch;
+  const auto = `user_${'0a1b2c3d'.repeat(4)}`;
+  const look = async (rows) => {
+    globalThis.fetch = async () => new Response(JSON.stringify(rows), { status: 200 });
+    try { return (await profileForUid(ENV, ME)).id; } finally { globalThis.fetch = real; }
+  };
+  const bound = { id: OTHER, username: 'Anna', auth_uid: ME };
+  assert.equal(await look([{ id: ME, username: auto }, bound]), OTHER);
+  assert.equal(await look([{ id: ME, username: 'Mira' }, bound]), ME);
+  assert.equal(await look([bound]), OTHER);
 });
 
 test('a new profile cannot take a team name', async () => {
