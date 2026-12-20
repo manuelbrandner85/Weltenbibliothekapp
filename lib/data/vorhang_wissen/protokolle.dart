@@ -8,6 +8,8 @@ import 'original_eintrag.dart';
 
 const _wikiEn = 'https://en.wikipedia.org/wiki/';
 const _kalt = '1922PriceColdLightOnSpiritualisticPhenomena';
+const _lithobolia = 'per_witchcraft-in-europe-and-america_lithobolia-or-the-'
+    'stone_chamberlayne-richard-f_1698_210';
 const _borley = 'TheMostHauntedHouseInEnglandByHarryPrice';
 
 final protokolle = <OriginalEintrag>[
@@ -205,7 +207,7 @@ final protokolle = <OriginalEintrag>[
     kurz: 'Ein Augenzeuge berichtet 1698 von einem Spuk in Neuengland',
     bild: 'wissen_vorhang/lithobolia.webp',
     bildText: 'Titelblatt der Schrift Lithobolia',
-    erzaehlt: 'Wochenlang flogen Steine auf ein Haus, von einer unsichtbaren '
+    erzaehlt: 'Ein Vierteljahr lang flogen Steine auf ein Haus, von einer unsichtbaren '
         'Hand geworfen.',
     belegt: 'Richard Chamberlain wohnte selbst in dem Haus in New Hampshire '
         'und schrieb auf, was er sah. Die Schrift erschien 1698 in London. '
@@ -215,13 +217,22 @@ final protokolle = <OriginalEintrag>[
       OriginalWerk(
         titel: 'Lithobolia, 1698',
         herkunft: 'Internet Archive, London 1698, gemeinfrei',
-        url: archivSeite('lithobolia00dean'),
-        manifest: archivManifest('lithobolia00dean'),
+        url: archivSeite(_lithobolia),
+        manifest: archivManifest(_lithobolia),
         satz: 'Ein dünnes Heft in englischer Sprache.',
+        erklaerungen: const {
+          0: 'Das Titelblatt: Steine, Ziegel, Hämmer und Eisenstangen, '
+              'geworfen von einer unsichtbaren Hand. Der Verfasser nennt sich '
+              'nur R. C. und Augenzeuge.',
+          6: 'Der Bericht beginnt. Verdächtigt wird eine alte Nachbarin. Sie '
+              'stritt mit dem Hausherrn um ein Stück Land.',
+          13: 'Die Namen der Zeugen. Darunter sind der Gouverneur von West '
+              'Jersey und der Vize-Gouverneur von Rhode Island.',
+        },
       ),
     ],
     quellen: [
-      ('Internet Archive, Scan', archivSeite('lithobolia00dean')),
+      ('Internet Archive, Scan', archivSeite(_lithobolia)),
     ],
   ),
 ];

@@ -419,7 +419,11 @@ class _ZahlenRaetselState extends State<ZahlenRaetsel> {
           const SizedBox(width: 10),
           FilledButton(
             onPressed: _pruefen,
-            style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(48, 52),
+              backgroundColor: wissenGold,
+              foregroundColor: const Color(0xFF15161A),
+            ),
             child: const Text('Prüfen'),
           ),
         ]),

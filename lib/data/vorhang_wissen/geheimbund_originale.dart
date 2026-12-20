@@ -152,7 +152,7 @@ final geheimbundOriginale = <OriginalEintrag>[
     titel: 'Die Carbonari',
     kurz: 'Gute Vettern, Wald und Hütte: der Bund der Köhler',
     bild: 'wissen_vorhang/carbonari.webp',
-    bildText: 'Seite aus dem Buch über die Carbonari von 1821',
+    bildText: 'Die Satzung der Carbonari, gedruckt 1821',
     belegt: 'Die Carbonari waren der bedeutendste Geheimbund im Italien des '
         'frühen 19. Jahrhunderts. Sie wollten eine Verfassung und Freiheit von '
         'fremder Herrschaft. Ihre Namen und Bräuche nahmen sie von den '

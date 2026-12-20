@@ -1,8 +1,11 @@
 // Geheime Schriften, Selbst durchschauen, protocols and secret societies.
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/data/vorhang_wissen/app_tricks.dart';
 import 'package:weltenbibliothek/data/vorhang_wissen/gemaelde.dart';
 import 'package:weltenbibliothek/data/vorhang_wissen/geheimschriften.dart';
@@ -18,10 +21,22 @@ import 'package:weltenbibliothek/screens/vorhang/wissen/schwellen_screen.dart';
 import 'package:weltenbibliothek/screens/vorhang/wissen/wissen_seiten.dart';
 
 import 'seiten_bilder.dart';
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await werkstattSetUp();
+    await interAlsAsset();
+    // The puzzles use the fixed-width font of the phone.
+    final roboto = File('${Platform.environment['FLUTTER_ROOT']}'
+            '/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf')
+        .readAsBytesSync();
+    await (FontLoader('monospace')
+          ..addFont(Future.value(ByteData.sublistView(roboto))))
+        .load();
+  });
 
   Future<void> bild(WidgetTester t, String name, Widget seite,
       {double hoehe = 2340, Future<void> Function()? open}) async {

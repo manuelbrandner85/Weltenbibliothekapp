@@ -163,7 +163,7 @@ class Uebungsrahmen extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: DefaultTextStyle(
+            child: DefaultTextStyle.merge(
               style: const TextStyle(
                   color: Color(0xFF22211F), fontSize: 16, height: 1.4),
               child: child,

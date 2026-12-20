@@ -269,7 +269,7 @@ class _SchwellenTestScreenState extends State<SchwellenTestScreen> {
       else
         Text(
             'Bei ${e.unbemerkt.length} Bildern hast du „Nein, nichts“ gesagt. '
-            'Davon waren trotzdem ${e.trefferUnbemerkt} richtig. '
+            'Richtig geraten hast du trotzdem ${e.trefferUnbemerkt}. '
             '${e.zufallUnbemerkt < .05 ? 'Das ist mehr als Zufall. Etwas kam offenbar an, ohne dass du es bemerkt hast.' : 'Das liegt im Bereich des Zufalls.'}',
             style: wissenText),
       if (dauer != null) ...[
