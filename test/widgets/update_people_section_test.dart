@@ -11,8 +11,8 @@ Map<String, dynamic> _p(String name, String state) => {
       'seenAt': '2026-12-20T10:00:00Z',
     };
 
-Future<void> _show(WidgetTester tester,
-    Future<Map<String, dynamic>> Function() loader) async {
+Future<void> _show(
+    WidgetTester tester, Future<Map<String, dynamic>> Function() loader) async {
   tester.view.physicalSize = const Size(1080, 4000);
   tester.view.devicePixelRatio = 2.75;
   addTearDown(tester.view.reset);
