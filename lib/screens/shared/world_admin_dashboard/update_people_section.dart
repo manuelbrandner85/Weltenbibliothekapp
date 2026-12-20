@@ -289,7 +289,7 @@ class _UpdatePeopleSectionState extends State<_UpdatePeopleSection> {
         ),
         const SizedBox(width: 8),
         Icon(_icons[state],
-            size: 20,
+            size: 18,
             color: _colors[state],
             semanticLabel: _labels[state] ?? state),
       ]),
