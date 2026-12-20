@@ -26,6 +26,7 @@ import '../../../widgets/wb/wb_panel.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../utils/wb_error_text.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // Result-Klasse statt Named-Record (dart2js stolpert über Named Records).
 class _BodyMindSoulTags {
@@ -465,7 +466,13 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,

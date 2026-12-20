@@ -17,10 +17,10 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
         'spirit_tools', 'research_tools', 'all',
       ];
       const SCOPE_LABELS = {
-        chat: 'Chat', livestream: 'Livestream', direct_messages: 'Direktnachrichten',
-        shadow_mute: 'Shadow-Mute', create_articles: 'Artikel erstellen',
-        create_pins: 'Pins erstellen', comment: 'Kommentieren',
-        earn_xp: 'XP verdienen',
+        chat: 'Chat', livestream: 'Livestream', direct_messages: 'Private Räume und Anrufe',
+        shadow_mute: 'Shadow-Mute', create_articles: 'Beiträge schreiben',
+        create_pins: 'Orte eintragen', comment: 'Kommentieren',
+        earn_xp: 'Punkte sammeln',
         spirit_tools: 'Spirit-Tools', research_tools: 'Recherche-Tools',
         all: 'Vollsperrung',
       };
@@ -95,11 +95,11 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           // 'all' spiegelt sich zusaetzlich in profiles.is_banned + admin_bans
           // (Backwards-Compat mit bestehendem Ban-System / Admin-Gate).
           if (scopes.includes('all')) {
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
               method: 'PATCH', headers: svcHeaders,
               body: JSON.stringify({ is_banned: true }),
             }).catch(() => {});
-            fetch(`${SUPABASE_URL}/rest/v1/admin_bans?on_conflict=user_id`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans?on_conflict=user_id`, {
               method: 'POST',
               headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
               body: JSON.stringify({
@@ -143,10 +143,10 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
             await fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(userId)}`,
               { method: 'DELETE', headers: svcHeaders }).catch(() => {});
             // Vollsperre aufheben -> is_banned zuruecksetzen + admin_bans loeschen.
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
               method: 'PATCH', headers: svcHeaders, body: JSON.stringify({ is_banned: false }),
             }).catch(() => {});
-            fetch(`${SUPABASE_URL}/rest/v1/admin_bans?user_id=eq.${encodeURIComponent(userId)}`,
+            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans?user_id=eq.${encodeURIComponent(userId)}`,
               { method: 'DELETE', headers: svcHeaders }).catch(() => {});
           } else {
             const inList = scopes.map((s) => encodeURIComponent(s)).join(',');
@@ -397,7 +397,7 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
                 body: JSON.stringify({ is_banned: true }),
               },
             ).catch(() => {});
-            fetch(`${SUPABASE_URL}/rest/v1/admin_bans`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans`, {
               method: 'POST',
               headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
               body: JSON.stringify({

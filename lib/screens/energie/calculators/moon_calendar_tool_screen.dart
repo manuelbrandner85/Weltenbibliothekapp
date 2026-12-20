@@ -28,6 +28,7 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
+import '../../../widgets/restriction_gate.dart';
 
 const _kPrimary = Color(0xFF9E38FF); // Mondblau
 const _kSecondary = Color(0xFFBB85FF); // Lila
@@ -80,7 +81,13 @@ class _MoonCalendarToolScreenState extends State<MoonCalendarToolScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

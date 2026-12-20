@@ -25,6 +25,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/akten/akten_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class _BindRune {
   final String glyph;
@@ -191,7 +192,13 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final selected = _selected.map((i) => _runes[i]).toList();
     return WBScaffold(
       world: WBWorld.energie,

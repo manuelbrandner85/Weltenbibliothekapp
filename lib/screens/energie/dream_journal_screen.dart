@@ -10,6 +10,7 @@ import '../../services/user_service.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../widgets/restriction_gate.dart';
 
 /// 🌙 Traum-Tagebuch — Mit Jungianischer Symbolanalyse
 class DreamJournalScreen extends StatefulWidget {
@@ -153,7 +154,13 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
   List<String> _detectSymbols(String text) => _words.match(text);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     const accent = Color(0xFF7C4DFF);
     const bg = Color(0xFF0C0A0D);
 

@@ -53,6 +53,7 @@ import 'study_analyst_screen.dart';
 import 'travel_advisories_screen.dart';
 import 'version_watcher_screen.dart';
 import 'world_event_radar_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 const _ink = Colors.white;
 const _inkSoft = Color(0xFFC4BCBC);
@@ -745,7 +746,13 @@ class OsintToolsHub extends StatelessWidget {
   const OsintToolsHub({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),

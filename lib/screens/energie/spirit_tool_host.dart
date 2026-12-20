@@ -9,6 +9,7 @@ import '../../services/spirit_share.dart';
 import '../../widgets/energie/herkunft_karte.dart';
 import 'spirit_diary_screen.dart';
 import 'spirit_tool_info.dart';
+import '../../widgets/restriction_gate.dart';
 
 const _ink = Color(0xFFF3ECE0);
 
@@ -114,7 +115,13 @@ class _SpiritToolHostState extends State<SpiritToolHost> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     // With the keyboard open the tool needs the whole height.
     final bar = MediaQuery.viewInsetsOf(context).bottom == 0;
     return Material(

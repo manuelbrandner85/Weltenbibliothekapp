@@ -8,12 +8,19 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 import '../shared/akten/akten_screen.dart';
 import 'jahreslauf/jahreslauf_teile.dart';
+import '../../widgets/restriction_gate.dart';
 
 class MudrasScreen extends StatelessWidget {
   const MudrasScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => WBSubPage(
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) => WBSubPage(
         world: WBWorld.energie,
         title: 'Mudras',
         children: [

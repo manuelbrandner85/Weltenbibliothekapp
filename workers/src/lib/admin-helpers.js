@@ -91,10 +91,11 @@ export async function getActiveRestrictionScopes(svcHeaders, { userId, username,
         `&select=scope`,
       { headers: svcHeaders },
     );
-    if (!res.ok) return [];
+    if (!res.ok) return fromProfile;
     const rows = await res.json().catch(() => []);
-    if (!Array.isArray(rows)) return [];
-    return [...new Set([...rows.map((r) => r.scope).filter(Boolean), ...fromProfile])];
+    if (!Array.isArray(rows)) return fromProfile;
+    const fromRows = rows.map((r) => r.scope).filter((sc) => sc && !(hideShadowFlag && sc === 'shadow_mute'));
+    return [...new Set([...fromRows, ...fromProfile])];
   } catch (_) {
     return fromProfile;
   }
@@ -102,11 +103,12 @@ export async function getActiveRestrictionScopes(svcHeaders, { userId, username,
 
 /**
  * Scopes implied by a profile row: muted_until in the future -> 'chat',
- * shadow_banned -> 'shadow_mute'. Pure, exported for tests.
+ * shadow_banned -> 'shadow_mute', is_banned -> 'all'. Pure, exported for tests.
  */
 export function scopesFromProfileFlags(row, now = Date.now()) {
   if (!row || typeof row !== 'object') return [];
   const out = [];
+  if (row.is_banned === true) out.push('all');
   const until = Date.parse(row.muted_until || '');
   if (!Number.isNaN(until) && until > now) out.push('chat');
   if (row.shadow_banned === true) out.push('shadow_mute');
@@ -125,7 +127,7 @@ async function profileFlagScopes(svcHeaders, { userId, username } = {}) {
   if (ors.length === 0) return [];
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/profiles?or=(${ors.join(',')})&select=muted_until,shadow_banned&limit=3`,
+      `${SUPABASE_URL}/rest/v1/profiles?or=(${ors.join(',')})&select=is_banned,muted_until,shadow_banned&limit=3`,
       { headers: svcHeaders },
     );
     if (!res.ok) return [];

@@ -47,6 +47,7 @@ import 'live_show_service.dart';
 import 'live_tools_service.dart';
 import 'live_stage.dart';
 import 'live_stage_service.dart';
+import 'restriction_guard.dart';
 
 /// Verbindungs-Phasen — granular damit die UI passende Indicator zeigen kann.
 enum LiveKitConnectionState {
@@ -510,6 +511,9 @@ class LiveKitCallService extends ChangeNotifier {
     bool initialMicEnabled = true,
     bool speaker = true,
   }) async {
+    if (RestrictionGuard.instance.isRestricted(liveArea(roomName))) {
+      throw Exception('Dieser Bereich ist gerade für dich gesperrt.');
+    }
     _speakerOn = speaker;
     // Avatar-URL + Display-Name für später (Mini-Bar & Re-Open)
     _localAvatarUrl = avatarUrl;

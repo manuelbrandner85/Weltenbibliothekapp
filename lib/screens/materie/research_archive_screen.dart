@@ -6,6 +6,7 @@ import '../../services/free_api_service.dart';
 import '../../widgets/wb_empty_text.dart';
 import 'kaninchenbau/services/kb_result.dart';
 import 'kaninchenbau/widgets/kb_result_list.dart';
+import '../../widgets/restriction_gate.dart';
 
 /// 📚 Forschungs-Archiv — OpenAlex (250M+ Papers, kein API-Key)
 class ResearchArchiveScreen extends StatefulWidget {
@@ -80,7 +81,13 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     const accent = Color(0xFF1970FF);
     const bg = Color(0xFF070708);
 

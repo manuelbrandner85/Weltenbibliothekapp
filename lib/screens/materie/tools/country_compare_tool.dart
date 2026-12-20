@@ -5,6 +5,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // M-X7 — Länder-Vergleich (Bevölkerung, Fläche, Gini, Sprachen, Währung)
@@ -330,7 +331,13 @@ class _CountryCompareToolState extends State<CountryCompareTool> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final ready = _a != null && _b != null;
     return WBScaffold(
       world: WBWorld.materie,

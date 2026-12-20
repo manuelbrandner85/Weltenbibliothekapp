@@ -138,11 +138,18 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
         const uname = url.searchParams.get('username');
         if (!uid && !uname) return jsonResponse({ success: true, restrictions: [] });
         const resolved = uid ? (await resolveProfileUuid(uid, pubHeaders) ?? uid) : null;
-        const scopes = await getActiveRestrictionScopes(pubHeaders, { userId: resolved, username: uname, hideShadowFlag: true });
+        const scopeSet = new Set(await getActiveRestrictionScopes(pubHeaders, { userId: resolved, username: uname, hideShadowFlag: true }));
+        // The signed-in profile counts as well (an older profile may be bound to it).
+        const me = await resolveActor(request, env);
+        if (me) {
+          for (const s of await getActiveRestrictionScopes(pubHeaders, { userId: me.profileId || me.uid, username: me.username, hideShadowFlag: true })) scopeSet.add(s);
+        }
+        const scopes = [...scopeSet];
         // Detail-Zeilen (Grund + Ablauf) fuer die Anzeige.
         const ors = [];
-        if (resolved) ors.push(`user_id.eq.${encodeURIComponent(resolved)}`);
-        if (uname) ors.push(`username.eq.${encodeURIComponent(uname)}`);
+        const quoted = (v) => encodeURIComponent(JSON.stringify(String(v)));
+        for (const id of new Set([resolved, me?.profileId].filter(Boolean))) ors.push(`user_id.eq.${quoted(id)}`);
+        for (const n of new Set([uname, me?.username].filter(Boolean))) ors.push(`username.eq.${quoted(n)}`);
         let rows = [];
         if (ors.length) {
           const nowIso = new Date().toISOString();
@@ -152,6 +159,7 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
               `&select=scope,reason,is_permanent,expires_at,created_at`,
             { headers: pubHeaders });
           rows = r.ok ? await r.json().catch(() => []) : [];
+          rows = (Array.isArray(rows) ? rows : []).filter((row) => row.scope !== 'shadow_mute');
         }
         return jsonResponse({ success: true, scopes, restrictions: rows });
       }

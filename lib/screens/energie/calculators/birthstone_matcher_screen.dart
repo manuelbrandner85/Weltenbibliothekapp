@@ -21,6 +21,7 @@ import 'crystal_ritual_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class BirthstoneMatcherScreen extends StatefulWidget {
   const BirthstoneMatcherScreen({super.key});
@@ -101,7 +102,13 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

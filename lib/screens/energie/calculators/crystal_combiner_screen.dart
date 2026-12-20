@@ -11,6 +11,7 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'crystal_ritual_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class CrystalCombinerScreen extends StatefulWidget {
   const CrystalCombinerScreen({super.key});
@@ -46,7 +47,13 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final goal = _goal;
     final stone = _stone;
     const head = TextStyle(

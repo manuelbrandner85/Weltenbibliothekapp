@@ -41,6 +41,7 @@ import '../../shared/akten/akten_screen.dart';
 import '../jahreslauf/sternnamen_screen.dart';
 import 'haeuser_screen.dart';
 import 'natal_chart_tool_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class BirthChart360Screen extends StatefulWidget {
   const BirthChart360Screen({super.key});
@@ -243,7 +244,13 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
       (_houses?['planetHouses'] as Map?)?.cast<String, int>() ?? const {};
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg(context),

@@ -17,6 +17,7 @@ import '../../../widgets/crystal_widgets.dart';
 import '../../../widgets/local_file_image.dart';
 import '../../../widgets/spirit_for_you.dart';
 import 'crystal_ritual_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class CrystalPhotoIdScreen extends StatefulWidget {
   const CrystalPhotoIdScreen({super.key});
@@ -122,7 +123,13 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,

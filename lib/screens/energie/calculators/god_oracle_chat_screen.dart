@@ -21,6 +21,7 @@ import '../../../widgets/god_aura_avatar.dart';
 import '../../../widgets/goetter/lebendiger_gott.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// Element-/Themen-Akzentfarbe pro Gottheit (fuer Aura + Rim).
 Color godAccentColor(String name) {
@@ -339,7 +340,13 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     if (_selected != null) {
       return _GodChatView(
         god: _selected!,

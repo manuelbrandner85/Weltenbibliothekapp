@@ -18,6 +18,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class _GaldrRune {
   final String glyph;
@@ -160,7 +161,13 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF080609),

@@ -55,6 +55,7 @@
 
 import { MEDIA_ROUTE, detectType, handleUpload, publicMediaUrl, serveMedia } from './media.mjs';
 import { runScheduled } from './src/cron/scheduled.js';
+import { areaGate } from './src/lib/area-gate.js';
 import { NO_MATCH } from './src/lib/dispatch.js';
 import { CORS_HEADERS, errorResponse } from './src/lib/http.js';
 import { handleAdminRoutes } from './src/routes/admin/index.js';
@@ -130,6 +131,10 @@ async function routeRequest(request, env, ctx) {
     if (method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
+
+    // Areas closed by the admin for this person (src/lib/area-gate.js).
+    const closed = await areaGate(request, env, path, method);
+    if (closed) return closed;
 
     {
       const _r = await handleCoreRoutes(request, env, ctx, url, path, method);

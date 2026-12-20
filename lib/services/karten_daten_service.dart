@@ -197,6 +197,7 @@ class KartenDatenService {
         return 'Heute sind schon fünf Vorschläge von dir eingegangen. '
             'Morgen geht es weiter.';
       }
+      if (e.message.contains('für dich gesperrt')) return e.message;
       return 'Der Vorschlag konnte nicht gespeichert werden. '
           'Bitte versuche es später noch einmal.';
     } catch (_) {

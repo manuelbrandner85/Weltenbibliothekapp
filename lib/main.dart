@@ -90,6 +90,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'widgets/wb_offline_banner.dart';
 import 'services/server_status.dart';
 import 'widgets/wb/wb_box_decoration.dart';
+import 'widgets/restriction_gate.dart';
 import 'widgets/update_gate.dart'; // 🔔 In-App Update-Meldungen (Release + OTA-Patch)
 import 'widgets/realtime_notification_host.dart'; // 🔔 v95 In-App Activity Banner
 // 🔔 v95
@@ -557,7 +558,9 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             );
             // Clamp oversized OS font settings app-wide so huge accessibility
             // text sizes can't break layouts.
-            return clampTextScale(context, WBOfflineBanner(child: content));
+            // Closed accounts and areas (RestrictionGuard) cover everything.
+            return clampTextScale(context,
+                AccountBlockHost(child: WBOfflineBanner(child: content)));
           },
           // Film, dann Web: Anmeldung, Handy: UpdateGate fuer OTA-Patches
           home: const _EntryGate(),

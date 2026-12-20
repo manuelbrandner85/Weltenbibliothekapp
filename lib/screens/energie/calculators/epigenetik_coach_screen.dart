@@ -19,6 +19,7 @@ import '../../../widgets/wb/wb_panel.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class EpigenetikCoachScreen extends StatefulWidget {
   const EpigenetikCoachScreen({super.key});
@@ -226,7 +227,13 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final progress =
         _practices.isEmpty ? 0.0 : _doneToday.length / _practices.length;
     return WBScaffold(

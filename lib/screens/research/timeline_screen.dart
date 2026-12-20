@@ -14,6 +14,7 @@ import '../vorhang/tools/power_tools.dart' show LeaksSearchScreen;
 import '../shared/akten/akten_screen.dart';
 import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/erklaert/verweis_zeile.dart';
+import '../../widgets/restriction_gate.dart';
 
 /// Entries of the first version; the list above tells the same cases.
 const zeitleisteAlt = {
@@ -67,7 +68,13 @@ class _ResearchTimelineScreenState extends State<ResearchTimelineScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => WBSubPage(
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) => WBSubPage(
         world: WBWorld.materie,
         title: 'Zeitleiste der Enthüllungen',
         children: [

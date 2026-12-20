@@ -14,6 +14,7 @@ import '../../../widgets/wb/wb_panel.dart';
 import '../chakra_scan_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// 🌈 CHAKRA-RECHNER SCREEN
 class ChakraCalculatorScreen extends StatefulWidget {
@@ -124,7 +125,13 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

@@ -17,6 +17,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class MantraPracticeScreen extends StatefulWidget {
   const MantraPracticeScreen({super.key});
@@ -255,7 +256,13 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg(context),

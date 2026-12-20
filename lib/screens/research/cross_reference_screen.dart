@@ -15,6 +15,7 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/restriction_gate.dart';
 
 class CrossReferenceScreen extends StatefulWidget {
   const CrossReferenceScreen({super.key});
@@ -91,7 +92,13 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       backgroundColor: const Color(0xFF080706),
       extendBodyBehindAppBar: true,

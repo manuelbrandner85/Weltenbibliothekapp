@@ -10,6 +10,7 @@ import '../../services/calls/call_reminders.dart';
 import 'call_people_sheet.dart';
 import 'call_screen.dart';
 import 'call_sheets.dart';
+import '../../widgets/restriction_gate.dart';
 
 /// "Heute, 14:05" / "Gestern, 09:12" / "12.12., 18:40".
 String callWhen(DateTime t, DateTime now) {
@@ -311,7 +312,13 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'direct_messages',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final list = _list;
     final open = list == null ? 0 : openMissedCount(list);
     return Scaffold(

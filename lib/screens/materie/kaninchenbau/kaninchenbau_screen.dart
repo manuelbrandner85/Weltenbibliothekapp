@@ -92,6 +92,7 @@ import 'widgets/rote_faden_line.dart';
 import 'widgets/virgil_orb.dart';
 import 'widgets/virgil_panel.dart';
 import 'widgets/youtube_card.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class KaninchenbauScreen extends StatefulWidget {
   final String? initialTopic;
@@ -955,7 +956,13 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return PopScope(
       // Behind another tab the back button belongs to that tab.
       canPop: _stack.isEmpty || !TickerMode.of(context),

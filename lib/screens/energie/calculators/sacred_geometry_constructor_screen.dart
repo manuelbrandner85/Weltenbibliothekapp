@@ -16,6 +16,7 @@ import '../../../services/spirit_reading_service.dart';
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../geometry_gaze.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class SacredGeometryConstructorScreen extends StatefulWidget {
   const SacredGeometryConstructorScreen({super.key});
@@ -360,7 +361,13 @@ class _SacredGeometryConstructorScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final info = _stages[_stage];
 
     return WBScaffold(

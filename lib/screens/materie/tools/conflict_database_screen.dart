@@ -8,6 +8,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/restriction_gate.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X10 — Konflikt-Datenbank
 // Bewaffnete Konflikte, Proteste und Unruhen aus der ACLED-Datenbank.
@@ -110,7 +111,13 @@ class _ConflictDatabaseScreenState extends State<ConflictDatabaseScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),

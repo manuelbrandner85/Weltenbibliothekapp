@@ -18,6 +18,7 @@ import '../../../utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb_empty_text.dart';
 import '../krafttiere_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // ShamanicJourneyToolScreen – 3 Tabs
 //   Tab 0: Neu        (Reise starten: Guide wählen, Intention, Timer, Journal)
@@ -66,7 +67,13 @@ class _ShamanicJourneyToolScreenState extends State<ShamanicJourneyToolScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kDarkBg,

@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io' if (dart.library.html) '../../../stubs/dart_io_stub.dart';
 import 'package:crypto/crypto.dart';
 import '../../../utils/wb_error_text.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // =============================================================================
 // MANIPULATIONSANALYSE SCREEN
@@ -617,7 +618,13 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
   // ── Build ───────────────────────────────────────────────────────────────────
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return DefaultTextStyle.merge(
       style: const TextStyle(decoration: TextDecoration.none),
       child: WBScaffold(

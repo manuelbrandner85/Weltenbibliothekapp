@@ -25,6 +25,8 @@ import '../../widgets/chat/chat_reply_quote.dart';
 import '../../widgets/chat/chat_world_style.dart';
 import '../../widgets/chat/voice_send_status_bar.dart';
 import '../calls/call_people_sheet.dart';
+import '../../widgets/restriction_gate.dart';
+import '../../services/restriction_guard.dart';
 
 String? _myId() {
   try {
@@ -286,7 +288,13 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'direct_messages',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final s = _style;
     return Scaffold(
       backgroundColor: s.pageTone,
@@ -858,6 +866,10 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
     final s = _style;
     final theme = ChatThemeService.instance.of(_room.world);
     final me = _myId() ?? '';
+    if (RestrictionGuard.instance.isRestricted('direct_messages')) {
+      return const RestrictionGate(
+          scope: 'direct_messages', page: true, child: SizedBox.shrink());
+    }
     return Scaffold(
       backgroundColor: s.pageTone,
       resizeToAvoidBottomInset: true,

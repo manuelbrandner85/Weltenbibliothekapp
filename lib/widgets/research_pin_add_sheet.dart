@@ -9,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../services/research_pin_service.dart';
 import '../services/storage_service.dart';
 import '../utils/wb_toast.dart';
+import '../services/restriction_guard.dart';
 
 class ResearchPinAddSheet {
   static Future<bool> show(
@@ -81,6 +82,11 @@ class _PinFormState extends State<_PinForm> {
         userId = p.userId ?? 'anonymous';
         username = p.username;
       }
+    }
+    if (RestrictionGuard.instance.isRestricted('create_pins')) {
+      setState(() => _saving = false);
+      WBToast.error(context, 'Orte eintragen ist gerade für dich gesperrt.');
+      return;
     }
     final pin = await ResearchPinService.instance.add(
       world: widget.world,

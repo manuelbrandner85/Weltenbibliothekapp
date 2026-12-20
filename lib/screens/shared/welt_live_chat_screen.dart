@@ -114,6 +114,7 @@ import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/restriction_gate.dart';
 
 part 'welt_live_chat_screen/widgets_1.dart';
 part 'welt_live_chat_screen/widgets_2.dart';
@@ -801,7 +802,13 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   bool _isSending = false;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'chat',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: widget.world,
       resizeToAvoidBottomInset: true, // 📱 Mobile: Keyboard doesn't cover input

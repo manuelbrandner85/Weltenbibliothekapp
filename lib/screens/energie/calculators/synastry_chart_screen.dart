@@ -17,6 +17,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/profile/birth_place_autocomplete.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class SynastryChartScreen extends StatefulWidget {
   const SynastryChartScreen({super.key, this.other});
@@ -123,7 +124,13 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

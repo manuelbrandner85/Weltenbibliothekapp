@@ -13,6 +13,7 @@ import '../../services/storage_service.dart';
 import '../../widgets/personal_transits_panel.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/restriction_gate.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // PLANET CALCULATOR — vereinfachte astronomische Berechnungen (lokal, kein API)
@@ -327,7 +328,13 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
 
   // ── Build ────────────────────────────────────────────────────────────────
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
