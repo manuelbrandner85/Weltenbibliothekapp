@@ -54,6 +54,7 @@ import 'app_suche.dart';
 import 'app_suche_heilkunde.dart';
 import 'app_suche_netz.dart';
 import 'app_suche_ursprung.dart';
+import 'app_suche_verborgen.dart';
 import 'app_suche_vorhang.dart';
 import 'app_suche_werkzeuge.dart';
 import '../wissensraum/wissensraum_suche.dart';
@@ -132,6 +133,12 @@ List<SuchQuelle> _baueQuellen() => [
         name: 'Versuche, Gespräche und Zeichen',
         icon: Icons.psychology_alt_rounded,
         eintraege: vorhangTreffer,
+      ),
+      LokaleQuelle(
+        id: 'verborgen',
+        name: 'Verborgenes Wissen',
+        icon: Icons.lock_open_rounded,
+        eintraege: verborgenTreffer,
       ),
       LokaleQuelle(
         id: 'unseen',
