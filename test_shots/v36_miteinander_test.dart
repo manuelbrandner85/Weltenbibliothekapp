@@ -163,10 +163,9 @@ void main() {
     await werkstattShot(
         tester,
         'v36_kurzprofil',
-        ProviderScope(
-          child: _After((c) => UserQuickProfileSheet.show(c,
-              username: 'Ben', privateWorld: 'materie', onMention: (_) {})),
-        ),
+        _After((c) => UserQuickProfileSheet.show(c,
+            username: 'Ben', privateWorld: 'materie', onMention: (_) {})),
+        around: (app) => ProviderScope(child: app),
         folder: 'v36', check: () {
       expect(find.text('Anrufen'), findsOneWidget);
       expect(find.text('Blockieren'), findsOneWidget);

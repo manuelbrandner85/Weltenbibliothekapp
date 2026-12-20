@@ -33,11 +33,13 @@ Future<void> werkstattSetUp({Map<String, Object> prefs = const {}}) async {
 
 /// Renders [screen] on a phone-sized view and writes
 /// build/shots/[folder]/[name].png (folder '' = build/shots/[name].png).
-/// [check] runs while the screen is still there.
+/// [check] runs while the screen is still there; [around] puts something
+/// around the whole app, such as a ProviderScope.
 Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
     {double height = 2340,
     String folder = 'werkstatt',
     Future<void> Function()? open,
+    Widget Function(Widget app)? around,
     void Function()? check}) async {
   final safe = name.replaceAll(RegExp(r'[^a-z0-9_]'), '_');
   tester.view.physicalSize = Size(1080, height);
@@ -46,14 +48,13 @@ Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
   addTearDown(tester.view.reset);
 
   final key = GlobalKey();
-  await tester.pumpWidget(RepaintBoundary(
-    key: key,
-    child: MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark(),
-      home: screen,
-    ),
-  ));
+  final app = MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData.dark(),
+    home: screen,
+  );
+  await tester.pumpWidget(
+      RepaintBoundary(key: key, child: around?.call(app) ?? app));
   for (var i = 0; i < 10; i++) {
     await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 250)));
