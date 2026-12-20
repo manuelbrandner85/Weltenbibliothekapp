@@ -126,27 +126,30 @@ Future<void> _zeige(
                   style: const TextStyle(
                       color: Colors.white70, fontSize: 15, height: 1.45)),
               for (final l in liste)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    lektionGesperrt(l)
-                        ? Icons.lock_outline_rounded
-                        : Icons.play_circle_outline_rounded,
-                    color: Colors.white70,
+                Material(
+                  type: MaterialType.transparency,
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      lektionGesperrt(l)
+                          ? Icons.lock_outline_rounded
+                          : Icons.play_circle_outline_rounded,
+                      color: Colors.white70,
+                    ),
+                    title: Text(_titel(l),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 16)),
+                    subtitle: lektionGesperrt(l)
+                        ? const Text('Vom Team geschlossen',
+                            style: TextStyle(color: Colors.white60, fontSize: 14))
+                        : null,
+                    onTap: lektionGesperrt(l)
+                        ? null
+                        : () {
+                            Navigator.pop(ctx);
+                            oeffnen(l);
+                          },
                   ),
-                  title: Text(_titel(l),
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 16)),
-                  subtitle: lektionGesperrt(l)
-                      ? const Text('Vom Team geschlossen',
-                          style: TextStyle(color: Colors.white60, fontSize: 14))
-                      : null,
-                  onTap: lektionGesperrt(l)
-                      ? null
-                      : () {
-                          Navigator.pop(ctx);
-                          oeffnen(l);
-                        },
                 ),
             ],
           ),

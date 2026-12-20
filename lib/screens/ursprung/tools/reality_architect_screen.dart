@@ -836,11 +836,13 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
                     color: Colors.white.withValues(alpha: 0.65), fontSize: 14)),
           ],
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            spacing: 4,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Icon(Icons.event_outlined,
                   color: _cyan.withValues(alpha: 0.7), size: 14),
-              const SizedBox(width: 4),
               Text(
                 days == 0
                     ? 'heute'
@@ -851,9 +853,8 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
                     color: Colors.white.withValues(alpha: 0.55), fontSize: 14),
               ),
               if (g.targetDate != null) ...[
-                const SizedBox(width: 12),
-                const Icon(Icons.flag_outlined, color: _cyan, size: 14),
                 const SizedBox(width: 4),
+                const Icon(Icons.flag_outlined, color: _cyan, size: 14),
                 Text(
                   '${g.targetDate!.day}.${g.targetDate!.month}.${g.targetDate!.year}',
                   style: TextStyle(
