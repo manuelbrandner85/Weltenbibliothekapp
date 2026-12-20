@@ -145,28 +145,30 @@ class _KartenMenueState extends State<KartenMenue> {
             child: SingleChildScrollView(
           padding: const EdgeInsets.only(top: 6),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-          _Eintrag(
-            icon: gewaehlt?.id == null ? Icons.layers_outlined : gewaehlt!.icon,
-            label: gewaehlt?.id == null ? widget.themenTitel : gewaehlt!.label,
-            hilfe: '${widget.themenTitel} auswählen',
-            farbe: gewaehlt?.id == null ? widget.farbe : gewaehlt!.farbe,
-            an: gewaehlt?.id != null,
-            onTap: () => setState(() => _themen = true),
-          ),
-          Divider(
-              height: 9,
-              indent: 14,
-              endIndent: 14,
-              color: widget.farbe.withValues(alpha: 0.25)),
-          for (final w in widget.werkzeuge)
             _Eintrag(
-              icon: w.icon,
-              label: w.label,
-              hilfe: w.hilfe,
-              farbe: widget.farbe,
-              an: w.an,
-              onTap: w.onTap,
+              icon:
+                  gewaehlt?.id == null ? Icons.layers_outlined : gewaehlt!.icon,
+              label:
+                  gewaehlt?.id == null ? widget.themenTitel : gewaehlt!.label,
+              hilfe: '${widget.themenTitel} auswählen',
+              farbe: gewaehlt?.id == null ? widget.farbe : gewaehlt!.farbe,
+              an: gewaehlt?.id != null,
+              onTap: () => setState(() => _themen = true),
             ),
+            Divider(
+                height: 9,
+                indent: 14,
+                endIndent: 14,
+                color: widget.farbe.withValues(alpha: 0.25)),
+            for (final w in widget.werkzeuge)
+              _Eintrag(
+                icon: w.icon,
+                label: w.label,
+                hilfe: w.hilfe,
+                farbe: widget.farbe,
+                an: w.an,
+                onTap: w.onTap,
+              ),
           ]),
         )),
         // Outside the scrolling part, so it can always be reached.
