@@ -63,7 +63,7 @@ void main() {
     'doggerland': VersunkeneOrteScreen.seite(
         versunkeneOrte.firstWhere((f) => f.id == 'doggerland')),
     'himmel_stonehenge': const UrhimmelScreen(),
-    'himmel_nabta': const UrhimmelScreen(ort: 'nabta'),
+    'himmel_nabta': const UrhimmelScreen(ort: 'nabta_playa'),
     'himmel_gizeh': const UrhimmelScreen(ort: 'gizeh', kuppel: true),
   };
   for (final e in seiten.entries) {
