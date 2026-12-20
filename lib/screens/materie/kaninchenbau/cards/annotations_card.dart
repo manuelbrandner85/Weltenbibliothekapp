@@ -42,19 +42,59 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
   }
 
   Future<void> _addDialog() async {
+    if (!_service.signedIn) {
+      _say('Melde dich an, um einen Hinweis zu schreiben.');
+      return;
+    }
     final result = await showDialog<_AddResult>(
       context: context,
       builder: (_) => _AddAnnotationDialog(topic: widget.topic),
     );
-    if (result == null) return;
+    if (result != null) await _send(result);
+  }
+
+  Future<void> _send(_AddResult result) async {
     final added = await _service.addAnnotation(
       topic: widget.topic,
       body: result.body,
       sourceUrl: result.sourceUrl,
       isAnonymous: result.anonymous,
     );
-    if (added != null) await _load();
+    if (!mounted) return;
+    if (added != null) {
+      await _load();
+      return;
+    }
+    // The text is kept for another try.
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 12),
+        content: const Text('Dein Hinweis wurde nicht gesendet.'),
+        action: SnackBarAction(
+          label: 'Noch einmal',
+          onPressed: () {
+            if (mounted) _send(result);
+          },
+        ),
+      ),
+    );
   }
+
+  Future<void> _vote(ThreadAnnotation a, int vote) async {
+    HapticFeedback.lightImpact();
+    final ok = await _service.voteAnnotation(a.id, vote);
+    if (!mounted) return;
+    if (ok) {
+      await _load();
+    } else {
+      _say(_service.signedIn
+          ? 'Deine Stimme wurde nicht gezählt. Bitte versuche es noch einmal.'
+          : 'Melde dich an, um abzustimmen.');
+    }
+  }
+
+  void _say(String text) => ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(text)));
 
   @override
   Widget build(BuildContext context) {
@@ -68,16 +108,17 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
             children: [
               const Icon(Icons.forum, color: Color(0xFFE091EE), size: 18),
               const SizedBox(width: 8),
-              const Text(
-                'Community-Hinweise',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                  letterSpacing: 0,
-                  fontWeight: FontWeight.bold,
+              const Expanded(
+                child: Text(
+                  'Öffentliche Hinweise',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                    letterSpacing: 0,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-              const Spacer(),
               IconButton(
                 icon: const Icon(Icons.add_circle,
                     color: Color(0xFFE091EE), size: 22),
@@ -88,7 +129,7 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Anonyme Whistleblower-Beiträge möglich',
+            'Alle können lesen, was hier steht. Anonym geht auch.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
@@ -222,20 +263,12 @@ class _AnnotationsCardState extends State<AnnotationsCard> {
             children: [
               _voteButton(
                 icon: Icons.arrow_upward,
-                onTap: () async {
-                  HapticFeedback.lightImpact();
-                  await _service.voteAnnotation(a.id, 1);
-                  await _load();
-                },
+                onTap: () => _vote(a, 1),
               ),
               const SizedBox(width: 8),
               _voteButton(
                 icon: Icons.arrow_downward,
-                onTap: () async {
-                  HapticFeedback.lightImpact();
-                  await _service.voteAnnotation(a.id, -1);
-                  await _load();
-                },
+                onTap: () => _vote(a, -1),
               ),
             ],
           ),
@@ -352,7 +385,7 @@ class _AddAnnotationDialogState extends State<_AddAnnotationDialog> {
               maxLines: 4,
               style: const TextStyle(color: Colors.white),
               decoration: const InputDecoration(
-                hintText: 'Was möchtest du dazu sagen?',
+                hintText: 'Was möchtest du allen dazu sagen?',
                 hintStyle: TextStyle(color: Colors.white60),
                 border: WBInsetBorder(),
               ),

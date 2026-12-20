@@ -167,6 +167,8 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      // Pulling down would close it without asking about unsaved text.
+      enableDrag: false,
       backgroundColor: const Color(0xFF161311),
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
@@ -466,12 +468,33 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
 
   bool get _busy => _generating || _expanding || _saving;
 
+  // Text the server already has, to notice work that would get lost.
+  late String _stored = _typed;
+  String get _typed =>
+      [_titleCtrl.text, _excerptCtrl.text, _contentCtrl.text].join('\n');
+  bool get _unsaved => _savedId == null && _typed != _stored;
+
+  Future<void> _leave() async {
+    if (_busy) return;
+    if (_unsaved &&
+        !await _askAdmin(context,
+            title: 'Artikel verwerfen?',
+            text: 'Dein Text ist noch nicht gespeichert und ginge verloren.',
+            action: 'Verwerfen')) {
+      return;
+    }
+    if (!mounted) return;
+    _stored = _typed;
+    Navigator.of(context).pop();
+  }
+
   @override
   void initState() {
     super.initState();
     final a = widget.article;
     if (a != null) {
       _apply(a);
+      _stored = _typed;
       _hasDraft = true;
       _editId = '${a['id'] ?? ''}';
       _wasPublished = a['is_published'] == true;
@@ -1002,7 +1025,10 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: !_busy,
+      canPop: false,
+      onPopInvokedWithResult: (did, _) {
+        if (!did) _leave();
+      },
       child: Padding(
         padding:
             EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
@@ -1027,7 +1053,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
                 IconButton(
                   tooltip: 'Schließen',
                   icon: const Icon(Icons.close, color: Colors.white70),
-                  onPressed: _busy ? null : () => Navigator.of(context).pop(),
+                  onPressed: _busy ? null : _leave,
                 ),
               ]),
               if (_savedId != null)

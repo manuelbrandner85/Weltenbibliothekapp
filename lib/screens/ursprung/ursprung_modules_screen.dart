@@ -181,7 +181,8 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       }
     }
     final fresh = <String>{};
-    for (final code in unlockedCodes) {
+    final bekannt = await NewUnlockTracker.instance.hatStand('ursprung');
+    for (final code in bekannt ? unlockedCodes : const <String>[]) {
       if (await NewUnlockTracker.instance.isNew('ursprung', code)) {
         fresh.add(code);
       }

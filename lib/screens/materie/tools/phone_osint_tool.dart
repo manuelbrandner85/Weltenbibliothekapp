@@ -23,6 +23,18 @@ const _kText = Colors.white;
 const _kMuted = Color(0xFFB0A0A0);
 const _kBorder = Color(0x331970FF);
 
+/// Puts the German country code before a number written the local way:
+/// 0171 ... is a German mobile number. 00 stands for a plus.
+String phoneWithCountry(String number) {
+  // The (0) in +49 (0) 171 is not dialled after a country code.
+  final n = number
+      .replaceFirst(RegExp(r'(?<=^\s*(\+|00).*)\(0\)'), '')
+      .replaceAll(RegExp(r'[^0-9+]'), '');
+  if (n.startsWith('00')) return '+${n.substring(2)}';
+  if (n.startsWith('0')) return '+49${n.substring(1)}';
+  return n;
+}
+
 class PhoneOsintTool extends StatefulWidget {
   const PhoneOsintTool({super.key, this.query});
 
@@ -67,7 +79,7 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
     });
     try {
       final uri = Uri.parse(
-        '${ApiConfig.workerUrl}/api/tools/phone?number=${Uri.encodeComponent(number)}',
+        '${ApiConfig.workerUrl}/api/tools/phone?number=${Uri.encodeComponent(phoneWithCountry(number))}',
       );
       final resp = await http.get(uri).timeout(const Duration(seconds: 20));
       final data = jsonDecode(resp.body) as Map<String, dynamic>;
@@ -185,7 +197,9 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
               onSubmitted: (_) => _lookup(),
             ),
             const SizedBox(height: 4),
-            const Text('Mit Ländervorwahl eingeben, z.B. +49 für Deutschland',
+            const Text(
+                'Beginnt die Nummer mit 0, gilt sie als deutsche Nummer. '
+                'Für andere Länder die Vorwahl mit eingeben, zum Beispiel +43.',
                 style: TextStyle(color: _kMuted, fontSize: 12)),
             const SizedBox(height: 12),
             SizedBox(

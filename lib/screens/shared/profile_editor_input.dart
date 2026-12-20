@@ -20,6 +20,20 @@ DateTime? parseGermanDate(String value) {
   return date;
 }
 
+/// Parses a time of birth such as `14:30`, `9:05`, `14.30` or `14:30:00`.
+///
+/// Returns it as `HH:mm`, or `null` when it is no time of day.
+String? parseBirthTime(String value) {
+  final match = RegExp(r'^(\d{1,2})[:.](\d{2})(?:[:.]\d{2}(?:\.\d+)?)?$')
+      .firstMatch(value.trim());
+  if (match == null) return null;
+  final hour = int.parse(match.group(1)!);
+  final minute = int.parse(match.group(2)!);
+  if (hour > 23 || minute > 59) return null;
+  return '${hour.toString().padLeft(2, '0')}:'
+      '${minute.toString().padLeft(2, '0')}';
+}
+
 /// Returns [url] only when it is a remote http(s) URL.
 ///
 /// Local file paths (e.g. a picked image whose upload failed) must never be

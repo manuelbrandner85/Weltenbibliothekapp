@@ -1,10 +1,14 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:flutter/foundation.dart'
+    show kDebugMode, debugPrint, listEquals;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// 🔔 Push Preferences Service — User-toggleable Notification Filters
 ///
-/// Lokal in SharedPreferences gespeichert. Filter werden im
+/// Lokal in SharedPreferences gespeichert und in die Tabelle
+/// `user_push_preferences` geschrieben, damit der Server Ausgeschaltetes gar
+/// nicht erst schickt. Filter werden im
 /// `PushNotificationManager._showLocal` angewandt — wenn der User einen
 /// Typ deaktiviert, wird die eingehende Notification nicht angezeigt
 /// (Item bleibt in `notification_queue`/`notifications`-Tabelle für
@@ -30,6 +34,43 @@ class PushPreferencesService {
   /// New things in the library, see neues_im_bestand.dart.
   static const neuesArten = ['neu_buch', 'neu_akte', 'neu_ort', 'neu_video'];
   static const _kGesammelt = 'push_pref_neu_gesammelt';
+
+  /// True once the server has the current switches.
+  static const _kOnServer = 'push_pref_on_server';
+
+  /// Types the server sends as a push. Calls and messages about the own
+  /// account (warnings, blocks, answers to requests) are not in the list:
+  /// they always arrive.
+  static const serverTypes = [
+    'chat_message',
+    'mention',
+    'chat_mention',
+    'reply',
+    'like',
+    'comment',
+    'message',
+    'follow',
+    'article',
+    'new_article',
+    'achievement',
+    'level_up',
+    'weekly_summary',
+    'system',
+    'admin_broadcast',
+    'daily_wisdom',
+    'energie_astral',
+    'energie_meditation',
+    'live_reminder',
+    'livekit_invite',
+    'materie_breaking',
+    'materie_research',
+    'numerology_daily',
+    'private_live',
+    'research_watch',
+    'ursprung',
+    'voice_started',
+    'vorhang',
+  ];
 
   // In-Memory-Cache für synchrone Reads aus PushNotificationManager
   bool _master = true;
@@ -73,6 +114,10 @@ class PushPreferencesService {
       if (kDebugMode) {
         debugPrint('🔔 PushPreferences hydriert (master=$_master)');
       }
+      // Switches set by an older version or without internet.
+      if (prefs.getBool(_kOnServer) != true && serverDisabledTypes.isNotEmpty) {
+        unawaited(_sendToServer());
+      }
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ PushPreferences init failed: $e');
     }
@@ -90,6 +135,7 @@ class PushPreferencesService {
       case 'chat_message':
         return _chat;
       case 'mention':
+      case 'chat_mention':
         return _mention;
       case 'reply':
         return _reply;
@@ -100,9 +146,12 @@ class PushPreferencesService {
         return _comment;
       case 'follow':
         return _follow;
+      case 'article':
       case 'new_article':
         return _article;
       case 'achievement':
+      case 'level_up':
+      case 'weekly_summary':
       case 'system':
         return _system;
       case 'neu_buch':
@@ -115,6 +164,13 @@ class PushPreferencesService {
         return true;
     }
   }
+
+  /// What the server must not send, in the form of its column
+  /// `disabled_types`.
+  List<String> get serverDisabledTypes => [
+        for (final t in serverTypes)
+          if (!isTypeEnabled(t)) t,
+      ];
 
   // ── UI-Reads (Bool-Getter pro Toggle) ─────────────────────────────────
 
@@ -198,9 +254,47 @@ class PushPreferencesService {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(key, value);
+      await prefs.setBool(_kOnServer, false);
       _changeController.add(null);
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ PushPreferences persist failed: $e');
+    }
+    unawaited(_sendToServer());
+  }
+
+  Future<void> _sending = Future<void>.value();
+
+  /// One after the other, so quick taps cannot overtake each other.
+  Future<void> _sendToServer() => _sending = _sending.then((_) => _send());
+
+  Future<void> _send() async {
+    try {
+      final db = Supabase.instance.client;
+      final uid = db.auth.currentUser?.id;
+      if (uid == null) return;
+      final types = serverDisabledTypes;
+      final row = <String, dynamic>{
+        'disabled_types': types,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      };
+      // dnd_until of an existing row stays as it is.
+      final changed = await db
+          .from('user_push_preferences')
+          .update(row)
+          .eq('user_id', uid)
+          .select('user_id');
+      if (changed.isEmpty) {
+        await db
+            .from('user_push_preferences')
+            .insert(<String, dynamic>{'user_id': uid, ...row});
+      }
+      if (listEquals(types, serverDisabledTypes)) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool(_kOnServer, true);
+      }
+    } catch (e) {
+      // Tried again at the next change or start; the phone filters meanwhile.
+      if (kDebugMode) debugPrint('⚠️ PushPreferences server: $e');
     }
   }
 

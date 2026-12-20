@@ -13,7 +13,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'invisible_auth_service.dart';
+import 'modul_sperre.dart';
 
 class VorhangService {
   static const List<String> _branchOrder = [
@@ -86,65 +86,7 @@ class VorhangService {
           .add(enriched);
     }
 
-    // Admin-Overrides laden.
-    // 2026-06-07 BUGFIX: Worker schreibt admin_module_access.user_id mit
-    // widget.user.userId aus dem Admin-Sheet. Das ist entweder die
-    // profiles.id (UUID) ODER die legacy_user_id ('user_<ts>_<rand>'),
-    // je nachdem was die Worker-User-Liste fuer diesen User auspackte.
-    // Der Client kennt aber nur EINEN davon (Supabase-UUID wenn
-    // eingeloggt, sonst legacy). Wer mit der "falschen" ID liest,
-    // findet den Override nicht und das Modul bleibt gesperrt.
-    // Fix: gegen ALLE bekannten Identifier des aktuellen Users prueffen.
-    final candidateIds = <String>{};
-    if (userId != null && userId.isNotEmpty) candidateIds.add(userId);
-    final legacy = InvisibleAuthService().legacyUserId;
-    if (legacy != null && legacy.isNotEmpty) candidateIds.add(legacy);
-    final supaId = supa.auth.currentUser?.id;
-    if (supaId != null && supaId.isNotEmpty) candidateIds.add(supaId);
-
-    // Admin overrides may be stored under the id of the saved profile,
-    // which differs from the device session.
-    // The own profile row (also an older one linked to this sign-in);
-    // the old device id itself is not readable by the app.
-    if (supaId != null && supaId.isNotEmpty) {
-      try {
-        final row = await supa.rpc('my_profile');
-        final profileId = row is Map ? row['id'] as String? : null;
-        if (profileId != null && profileId.isNotEmpty) {
-          candidateIds.add(profileId);
-        }
-      } catch (e) {
-        if (kDebugMode) {
-          debugPrint('[VorhangService] UUID-Lookup fehlgeschlagen: $e');
-        }
-      }
-    }
-
-    final adminOverrides = <String, bool>{};
-    if (candidateIds.isNotEmpty) {
-      try {
-        final overrideRaw = await supa
-            .from('admin_module_access')
-            .select('module_code,is_granted')
-            .inFilter('user_id', candidateIds.toList())
-            .eq('module_type', 'vorhang');
-        for (final o in (overrideRaw as List).cast<Map<String, dynamic>>()) {
-          final code = o['module_code'] as String?;
-          final granted = o['is_granted'] as bool?;
-          if (code != null && granted != null) adminOverrides[code] = granted;
-        }
-        if (kDebugMode) {
-          debugPrint(
-              '[VorhangService] module-overrides loaded for ids=$candidateIds -> ${adminOverrides.length} entries');
-        }
-      } catch (e) {
-        // 2026-06-07: vorher silent catch -- macht Schema/RLS-Probleme
-        // unsichtbar. Jetzt im Debug-Build laut.
-        if (kDebugMode) {
-          debugPrint('[VorhangService] module-override load failed: $e');
-        }
-      }
-    }
+    final adminOverrides = await ladeModulSperren('vorhang', userId: userId);
 
     var completedCount = 0;
     for (final list in branches.values) {
@@ -175,6 +117,8 @@ class VorhangService {
     String? userId,
   }) async {
     final supa = Supabase.instance.client;
+    final sperren =
+        ladeModulSperren('vorhang', userId: userId, code: moduleCode);
 
     final moduleData = await supa
         .from('vorhang_modules')
@@ -205,6 +149,9 @@ class VorhangService {
       'success': true,
       'module': moduleData,
       'progress': progress,
+      // Like in the list: a finished lesson stays open.
+      'is_unlocked': (await sperren)[moduleCode] != false ||
+          progress?['completed_at'] != null,
     };
   }
 }

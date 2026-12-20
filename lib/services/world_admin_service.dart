@@ -2096,7 +2096,9 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   // ── v123: Bulk-Warn ───────────────────────────────────────────────────────
 
-  static Future<bool> bulkChangeRole({
+  /// How many roles were really changed (people of the same or a higher rank
+  /// are left out), or null when it failed.
+  static Future<int?> bulkChangeRole({
     required List<String> userIds,
     required String newRole,
     String? adminUsername,
@@ -2106,14 +2108,15 @@ extension WorldAdminServiceV162 on WorldAdminService {
         '/api/admin/users/bulk-role',
         body: {'user_ids': userIds, 'role': newRole},
       );
-      return data['success'] as bool? ?? false;
+      if (data['success'] != true) return null;
+      return (data['changed'] as num?)?.toInt() ?? 0;
     } on AdminApiException catch (e) {
       if (kDebugMode)
         debugPrint('❌ bulkChangeRole: ${e.statusCode} ${e.bodySnippet}');
-      return false;
+      return null;
     } catch (e) {
       if (kDebugMode) debugPrint('❌ bulkChangeRole: $e');
-      return false;
+      return null;
     }
   }
 

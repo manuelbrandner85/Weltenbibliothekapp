@@ -57,6 +57,7 @@ import 'screens/shared/world_admin_dashboard.dart';
 // import 'screens/energie/notification_settings_screen.dart'; // FIREBASE - deaktiviert
 // import 'screens/notification_settings_screen.dart' as new_notif; // FIREBASE - deaktiviert
 import 'services/service_manager.dart'; // ✅ NEW: Centralized service initialization
+import 'services/lektion_fortschritt.dart';
 import 'services/xp_retry_queue.dart'; // 2026-06-07: flush pending XP on app start
 import 'services/user_presence_service.dart'; // 🟢 Online-Status
 import 'services/privacy_analytics_service.dart'; // 📊 PRIVACY ANALYTICS
@@ -283,6 +284,7 @@ Future<void> _startApp() async {
   // XpRetryQueue. Fire-and-forget Flush beim Start -- erfolgreiche Eintraege
   // werden entfernt, der Rest bleibt fuer den naechsten Versuch.
   unawaited(XpRetryQueue.flush());
+  unawaited(LektionFortschritt.instance.nachsenden());
 
   // ═══════════════════════════════════════════════════════════
   // APP STARTEN (NICHT BLOCKIEREND)
@@ -421,10 +423,13 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
     // Listen for achievement unlocks
     achievementService.addUnlockListener((achievement, progress) {
       Future.delayed(Duration.zero, () {
-        if (mounted) {
+        // This widget sits above MaterialApp: only the navigator's context
+        // can show dialogs and messages.
+        final ctx = appNavigatorKey.currentContext;
+        if (ctx != null && ctx.mounted) {
           // Show animated unlock dialog
           AchievementUnlockDialog.show(
-            context,
+            ctx,
             achievement,
             progress,
           );
@@ -435,8 +440,9 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
     // Listen for level ups
     achievementService.addLevelUpListener((userLevel) {
       Future.delayed(Duration.zero, () {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
+        final ctx = appNavigatorKey.currentContext;
+        if (ctx != null && ctx.mounted) {
+          ScaffoldMessenger.maybeOf(ctx)?.showSnackBar(
             SnackBar(
               content: Row(
                 children: [

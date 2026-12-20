@@ -13,7 +13,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'invisible_auth_service.dart';
+import 'modul_sperre.dart';
 
 class UrsprungService {
   // Branch-Codes wie in der ursprung_modules-Tabelle (snake_case),
@@ -40,33 +40,7 @@ class UrsprungService {
     final supa = Supabase.instance.client;
     final hasUser = userId != null && userId.isNotEmpty;
 
-    // 2026-06-07 BUGFIX: identisch zu VorhangService -- Worker speichert mit
-    // profiles.id ODER legacy_user_id, Client muss gegen beide pruefen damit
-    // der Admin-Override greift.
-    final candidateIds = <String>{};
-    if (hasUser) candidateIds.add(userId!);
-    final legacy = InvisibleAuthService().legacyUserId;
-    if (legacy != null && legacy.isNotEmpty) candidateIds.add(legacy);
-    final supaId = supa.auth.currentUser?.id;
-    if (supaId != null && supaId.isNotEmpty) candidateIds.add(supaId);
-
-    // Admin overrides may be stored under the id of the saved profile,
-    // which differs from the device session.
-    // The own profile row (also an older one linked to this sign-in);
-    // the old device id itself is not readable by the app.
-    if (supaId != null && supaId.isNotEmpty) {
-      try {
-        final row = await supa.rpc('my_profile');
-        final profileId = row is Map ? row['id'] as String? : null;
-        if (profileId != null && profileId.isNotEmpty) {
-          candidateIds.add(profileId);
-        }
-      } catch (e) {
-        if (kDebugMode) {
-          debugPrint('[UrsprungService] UUID-Lookup fehlgeschlagen: $e');
-        }
-      }
-    }
+    final sperren = ladeModulSperren('ursprung', userId: userId);
 
     // U2: nur Metadaten laden (kein theory_content/case_study/
     // exercise_description/test_questions). Voller Inhalt wird bei Tap auf
@@ -99,44 +73,19 @@ class UrsprungService {
         }),
       );
     }
-    if (candidateIds.isNotEmpty) {
-      futs.add(
-        supa
-            .from('admin_module_access')
-            .select('module_code,is_granted')
-            .inFilter('user_id', candidateIds.toList())
-            .eq('module_type', 'ursprung')
-            .then<List<dynamic>>((r) => r as List)
-            .catchError((Object e) {
-          if (kDebugMode) {
-            debugPrint('[UrsprungService] module-override load failed: $e');
-          }
-          return <dynamic>[];
-        }),
-      );
-    }
 
     final results = await Future.wait(futs);
     final modules = results[0].cast<Map<String, dynamic>>();
 
     final progressMap = <String, Map<String, dynamic>>{};
-    final adminOverrides = <String, bool>{};
 
-    var idx = 1;
     if (hasUser) {
-      for (final entry in results[idx].cast<Map<String, dynamic>>()) {
+      for (final entry in results[1].cast<Map<String, dynamic>>()) {
         final code = entry['module_code'] as String?;
         if (code != null) progressMap[code] = entry;
       }
-      idx++;
     }
-    if (candidateIds.isNotEmpty) {
-      for (final o in results[idx].cast<Map<String, dynamic>>()) {
-        final code = o['module_code'] as String?;
-        final granted = o['is_granted'] as bool?;
-        if (code != null && granted != null) adminOverrides[code] = granted;
-      }
-    }
+    final adminOverrides = await sperren;
 
     final branches = <String, List<Map<String, dynamic>>>{};
     for (final b in _branchOrder) {
@@ -193,6 +142,8 @@ class UrsprungService {
     String? userId,
   }) async {
     final supa = Supabase.instance.client;
+    final sperren =
+        ladeModulSperren('ursprung', userId: userId, code: moduleCode);
 
     final moduleData = await supa
         .from('ursprung_modules')
@@ -223,6 +174,9 @@ class UrsprungService {
       'success': true,
       'module': moduleData,
       'progress': progress,
+      // Like in the list: a finished lesson stays open.
+      'is_unlocked': (await sperren)[moduleCode] != false ||
+          progress?['completed_at'] != null,
     };
   }
 }

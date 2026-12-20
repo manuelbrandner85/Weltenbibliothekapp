@@ -85,7 +85,8 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
         const lines = Array.isArray(data.lines) ? data.lines : [];
         return jsonResponse({
           count: data.count || lines.length,
-          samples: lines.slice(0, 10),
+          // Only the addresses, never what stands behind the colon.
+          samples: lines.slice(0, 10).map((l) => String(l).split(/[:;]/)[0]),
         });
       } catch (e) {
         return errorResponse(`Datenleck-Fehler: ${e.message}`);

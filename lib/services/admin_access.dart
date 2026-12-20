@@ -13,15 +13,19 @@ const String kAdminLongPressHintKey = 'admin_longpress_hint_shown';
 /// Text of the one-time hint about the long press.
 const String kAdminLongPressHint = 'Lange drücken: zuletzt genutzter Bereich';
 
-/// Open work an admin should look at: open reports, waiting name requests and
-/// videos waiting for approval. Negative inputs count as 0.
+/// Open work an admin should look at: open reports, waiting name requests,
+/// videos waiting for approval and unanswered account requests. Negative inputs count as 0.
 int adminOpenWork({
   int openReports = 0,
   int pendingUsernameRequests = 0,
   int pendingVideos = 0,
+  int accountRequests = 0,
 }) {
   int pos(int v) => v < 0 ? 0 : v;
-  return pos(openReports) + pos(pendingUsernameRequests) + pos(pendingVideos);
+  return pos(openReports) +
+      pos(pendingUsernameRequests) +
+      pos(pendingVideos) +
+      pos(accountRequests);
 }
 
 /// Badge text for a count: null hides the badge (0 or less), above 99 the

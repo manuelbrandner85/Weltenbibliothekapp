@@ -1,6 +1,7 @@
 // Final test of a branch (Vorhang and Ursprung), one row per branch.
 
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'lektion_fragen.dart';
@@ -93,6 +94,29 @@ class BranchBossTestService {
       correctCount: correct,
       totalCount: test.questions.length,
     );
+  }
+
+  static String _merker(String userId, String branch) =>
+      'abschluss_bestanden_${userId}_$branch';
+
+  /// The person passed this test before, so there are no points again.
+  /// Asks the phone first, then the server; throws when that fails.
+  Future<bool> schonBestanden(String userId, String branch) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(_merker(userId, branch)) ?? false) return true;
+    final rows = await _s
+        .from('vorhang_branch_boss_attempts')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('branch', branch)
+        .eq('passed', true)
+        .limit(1);
+    return rows.isNotEmpty;
+  }
+
+  Future<void> merkeBestanden(String userId, String branch) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_merker(userId, branch), true);
   }
 
   Future<bool> recordAttempt({

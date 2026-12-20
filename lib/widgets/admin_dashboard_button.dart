@@ -209,7 +209,7 @@ mixin _AdminEntryAccess<T extends StatefulWidget> on State<T> {
         _local.isStaff;
     if (ok && !_countRequested) {
       _countRequested = true;
-      AdminWorkCounter.instance.refresh();
+      AdminWorkCounter.instance.refresh(role: entryRole);
     }
     return ok;
   }

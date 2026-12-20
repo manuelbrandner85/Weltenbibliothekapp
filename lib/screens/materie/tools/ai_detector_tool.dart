@@ -226,6 +226,18 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
                           color: Color(0xFFEB6965), fontSize: 14))),
             ])),
           if (_result != null) ...[
+            if (_result!['model'] == 'heuristik-fallback')
+              _card(const Row(children: [
+                Icon(Icons.info_outline, color: Color(0xFFFFB300), size: 18),
+                SizedBox(width: 8),
+                Expanded(
+                    child: Text(
+                        'Die KI war gerade nicht erreichbar. Deshalb wurden nur '
+                        'typische Redewendungen gezählt. Dieses Ergebnis ist '
+                        'sehr ungenau, versuche es später noch einmal.',
+                        style: TextStyle(
+                            color: _kText, fontSize: 14, height: 1.4))),
+              ])),
             // Score Gauge
             _card(Column(children: [
               const Text('KI-Wahrscheinlichkeit',

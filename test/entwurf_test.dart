@@ -24,6 +24,22 @@ void main() {
     c.dispose();
   });
 
+  test('after saving elsewhere only newer text is kept', () async {
+    final a = EntwurfController('n')..text = 'Auf dem Server';
+    await a.gesichert();
+    final b = EntwurfController('n');
+    expect(await b.laden(), isFalse);
+    b.dispose();
+    a
+      ..text = 'Weiter getippt'
+      ..dispose();
+    await Future<void>.delayed(Duration.zero);
+    final c = EntwurfController('n');
+    expect(await c.laden(), isTrue);
+    expect(c.text, 'Weiter getippt');
+    c.dispose();
+  });
+
   test('a saved text is not brought back, a filled field stays', () async {
     final a = EntwurfController('b')..text = 'Gespeichert';
     await a.fertig();

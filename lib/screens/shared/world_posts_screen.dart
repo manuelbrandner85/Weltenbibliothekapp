@@ -45,6 +45,17 @@ enum _View {
   final String label;
 }
 
+/// Flips the bookmark of a post and returns all bookmarks of the world.
+/// The stored list counts, not what a page has in memory.
+Future<Set<String>> togglePostBookmark(String world, String postId) async {
+  final prefs = await SharedPreferences.getInstance();
+  final key = '${world}_bookmarks';
+  final ids = {...?prefs.getStringList(key)};
+  if (!ids.remove(postId)) ids.add(postId);
+  await prefs.setStringList(key, ids.toList());
+  return ids;
+}
+
 class WorldPostsScreen extends StatefulWidget {
   const WorldPostsScreen(
       {super.key, required this.world, this.postId, this.ownPage = false});
@@ -86,6 +97,13 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
   }
 
   Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    // Before any post shows, also without a connection.
+    setState(() {
+      _saved = (prefs.getStringList(_savedKey) ?? const []).toSet();
+      _blocked = (prefs.getStringList(_blockedKey) ?? const []).toSet();
+    });
     if (_loading && _posts.isEmpty) {
       final alt = await LetzterStand.sofort(
           () => _service.fetchPosts(worldType: _type));
@@ -98,14 +116,11 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
       }
     }
     try {
-      final prefs = await SharedPreferences.getInstance();
       final posts = await _service.fetchPosts(worldType: _type);
       final liked = await _service.likedPosts(
           [for (final p in posts) p.id]).catchError((_) => <String>{});
       if (!mounted) return;
       setState(() {
-        _saved = (prefs.getStringList(_savedKey) ?? const []).toSet();
-        _blocked = (prefs.getStringList(_blockedKey) ?? const []).toSet();
         _posts = posts;
         _liked = liked;
         _loading = false;
@@ -148,11 +163,8 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
       p.authorId != null && p.authorId == _service.userId;
 
   Future<void> _toggleSaved(CommunityPost post) async {
-    setState(() {
-      if (!_saved.remove(post.id)) _saved.add(post.id);
-    });
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_savedKey, _saved.toList());
+    final ids = await togglePostBookmark(widget.world.name, post.id);
+    if (mounted) setState(() => _saved = ids);
   }
 
   Future<void> _setBlocked(Set<String> names) async {

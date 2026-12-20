@@ -18,6 +18,7 @@ import '../../services/karten_daten_service.dart';
 import '../../services/spirit_sound.dart';
 import '../../services/wikimedia_service.dart';
 import '../live_pins_layer.dart';
+import '../wb/wb_back_home.dart';
 import '../welten/wissen_bausteine.dart';
 import 'karten_bausteine.dart';
 import 'karten_foto.dart';
@@ -115,6 +116,9 @@ class _KartenTabState extends State<KartenTab>
   late final AnimationController _blatt;
 
   KartenOrt? _ort;
+
+  /// The place the page was opened for; back leaves the page from there.
+  KartenOrt? _startOrt;
   String? _kategorie;
   String? _land;
   bool _kopfZu = false;
@@ -196,7 +200,9 @@ class _KartenTabState extends State<KartenTab>
     final start = widget.start;
     if (start != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _oeffnen(start);
+        if (!mounted) return;
+        _oeffnen(start);
+        setState(() => _startOrt = _ort);
       });
     }
   }
@@ -451,7 +457,17 @@ class _KartenTabState extends State<KartenTab>
         for (final l in kartenLinien(_alle))
           if (_linienAn || l.a == o || l.b == o) l,
     ];
-    return Stack(children: [
+    // Back closes the open place, then the tour, before it leaves the map.
+    final ortOffen = o != null && o != _startOrt;
+    final schliessbar = ortOffen || _tour != null;
+    return PopScope(
+      canPop: !schliessbar,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop || !schliessbar) return;
+        WBBackHome.taken(context);
+        ortOffen ? _zu() : _tourEnde();
+      },
+      child: Stack(children: [
       ValueListenableBuilder<Set<String>>(
         valueListenable: KartenBesucheService.instance.besucht,
         builder: (context, besucht, _) => FlutterMap(
@@ -550,7 +566,8 @@ class _KartenTabState extends State<KartenTab>
             child: _detail(o),
           ),
         ),
-    ]);
+      ]),
+    );
   }
 
   KartenPunkt _punkt(KartenOrt p,

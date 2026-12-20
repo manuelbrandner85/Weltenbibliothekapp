@@ -481,13 +481,11 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
   }
 
   Future<void> _load() async {
-    final storage = StorageService();
-    final userId = storage.getMaterieProfile()?.userId ??
-        storage.getEnergieProfile()?.userId ??
-        'anon';
+    final userId = Supabase.instance.client.auth.currentUser?.id;
     final list = [
       ...await ManifestationService.instance.muster(),
-      ...await ManifestationService.instance.listFor(userId),
+      if (userId != null)
+        ...await ManifestationService.instance.listFor(userId),
     ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     if (!mounted) return;
     setState(() {
@@ -500,6 +498,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
     final titleCtrl = TextEditingController();
     final descCtrl = TextEditingController();
     DateTime? targetDate;
+    var speichert = false;
+    var fehler = false;
 
     final saved = await showModalBottomSheet<bool>(
       context: context,
@@ -594,24 +594,40 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 ),
               ),
               const SizedBox(height: 14),
+              if (fehler)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    'Das ließ sich nicht speichern. Prüfe dein Internet und '
+                    'versuch es nochmal.',
+                    style: TextStyle(color: Colors.white, fontSize: 14),
+                  ),
+                ),
               ElevatedButton(
                 onPressed: () async {
-                  if (titleCtrl.text.trim().isEmpty) return;
+                  if (speichert || titleCtrl.text.trim().isEmpty) return;
+                  speichert = true;
                   final storage = StorageService();
-                  final userId = storage.getMaterieProfile()?.userId ??
-                      storage.getEnergieProfile()?.userId ??
-                      'anon';
-                  await ManifestationService.instance.create(
-                    userId: userId,
-                    username: storage.getMaterieProfile()?.username ??
-                        storage.getEnergieProfile()?.username,
-                    title: titleCtrl.text.trim(),
-                    description: descCtrl.text.trim().isEmpty
-                        ? null
-                        : descCtrl.text.trim(),
-                    targetDate: targetDate,
-                  );
-                  if (ctx.mounted) Navigator.pop(ctx, true);
+                  final userId = Supabase.instance.client.auth.currentUser?.id;
+                  final ziel = userId == null
+                      ? null
+                      : await ManifestationService.instance.create(
+                          userId: userId,
+                          username: storage.getMaterieProfile()?.username ??
+                              storage.getEnergieProfile()?.username,
+                          title: titleCtrl.text.trim(),
+                          description: descCtrl.text.trim().isEmpty
+                              ? null
+                              : descCtrl.text.trim(),
+                          targetDate: targetDate,
+                        );
+                  speichert = false;
+                  if (!ctx.mounted) return;
+                  if (ziel == null) {
+                    setSheet(() => fehler = true);
+                  } else {
+                    Navigator.pop(ctx, true);
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _cyan,

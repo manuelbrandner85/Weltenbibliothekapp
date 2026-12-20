@@ -615,7 +615,14 @@ class _VerhandlungKiScreenState extends State<VerhandlungKiScreen> {
         if (a.angebot != null) _angebot = a.angebot!;
       });
     } on VerhandlungNetError catch (e) {
-      if (mounted) setState(() => _fehler = e.message);
+      if (mounted) {
+        setState(() {
+          _fehler = e.message;
+          // Back into the field, else the text stands there twice.
+          _zeilen.removeLast();
+          _input.text = text;
+        });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

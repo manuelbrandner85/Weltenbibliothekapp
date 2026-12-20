@@ -366,6 +366,9 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
         _skySource = (data['source'] ?? '').toString();
         _skySourceUrl = (data['sourceUrl'] ?? '').toString();
         _skyFetchedAt = DateTime.now();
+        // The server answers 200 and names the source that failed.
+        final fehler = '${data['error'] ?? ''}';
+        if (fehler.isNotEmpty) _skyError = fehler;
       });
     } catch (_) {
       if (mounted && request == _skyRequest) {

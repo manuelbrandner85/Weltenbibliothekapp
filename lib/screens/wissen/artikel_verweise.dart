@@ -13,6 +13,7 @@ import '../energie/astral_journal_screen.dart';
 import '../energie/calculators/akasha_chronicle_screen.dart';
 import '../energie/calculators/audio_body_scan_screen.dart';
 import '../energie/calculators/aura_quiz_screen.dart';
+import '../energie/calculators/dream_interpretation_tool_screen.dart';
 import '../energie/calculators/hermetic_calculator_screen.dart';
 import '../energie/calculators/kabbalah_calculator_screen.dart';
 import '../energie/calculators/mantra_guide_screen.dart';
@@ -22,7 +23,6 @@ import '../energie/calculators/sacred_geometry_constructor_screen.dart';
 import '../energie/calculators/shamanic_journey_tool_screen.dart';
 import '../energie/calculators/synastry_chart_screen.dart';
 import '../energie/chakra_hub_screen.dart';
-import '../energie/dream_journal_screen.dart';
 import '../energie/frequency_generator_screen.dart';
 import '../energie/meditation_timer_screen.dart';
 import '../energie/planetary_transit_screen.dart';
@@ -79,7 +79,7 @@ final Map<String, WidgetBuilder> artikelSeiten = {
   'schamanenreise': (_) => const ShamanicJourneyToolScreen(),
   'toene': (_) => const FrequencyGeneratorScreen(),
   'transite': (_) => const PlanetaryTransitScreen(),
-  'traumtagebuch': (_) => const DreamJournalScreen(),
+  'traumtagebuch': (_) => const DreamInterpretationToolScreen(),
   'uebernatuerliches': (_) => const UnseenScreen(),
   'wortlinie': (_) => const WortlinieScreen(),
   'zeitleiste': (_) => const UrsprungTimelineScreen(),

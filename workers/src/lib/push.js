@@ -192,13 +192,14 @@ export async function dispatchPushQueue(env, pushAuth) {
     let dndActive = false;
     let dndUntil = null;
     try {
-      const prefRes = await fetch(
-        `${SUPABASE_URL}/rest/v1/user_push_preferences?${lookupColumn === 'profile_id' ? 'user_id' : 'legacy_user_id'}=eq.${encodeURIComponent(lookupValue)}&select=disabled_types,dnd_until&limit=1`,
-        { headers: pushAuth }
-      );
+      // Finds the choice by profile, by sign-in and by the old device id.
+      const prefRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/push_choice`, {
+        method: 'POST',
+        headers: { ...pushAuth, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_person: String(lookupValue) }),
+      });
       if (prefRes.ok) {
-        const prefRows = await prefRes.json().catch(() => []);
-        const pref = Array.isArray(prefRows) ? prefRows[0] : null;
+        const pref = await prefRes.json().catch(() => null);
         if (pref) {
           const disabled = Array.isArray(pref.disabled_types) ? pref.disabled_types : [];
           if (disabled.includes(pushType)) prefAllow = false;

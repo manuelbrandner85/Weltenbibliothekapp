@@ -13,7 +13,8 @@ import {
   changeStage, cleanMomentLabel, egressReady, highlightsFrom, maySpeakOnStage, recordingRowFromEgress,
   shownPictureId, stageOf, streamTarget, withPictureSize, withStage, withTurn,
 } from '../lib/live_stage.js';
-import { isCallRoom, mayJoinCall } from './calls.js';
+import { callPerson, isCallRoom, mayJoinCall } from './calls.js';
+import { senderName } from './chat.js';
 import { hasOwnName, personLabel } from '../lib/person-name.js';
 import { announcePrivateLive, enterPrivateLive, isPrivateLive, privateRank, rankOf } from '../lib/private_live.js';
 
@@ -30,19 +31,10 @@ function svcHeadersOf(env) {
 /// Role of a signed-in identity from profiles, or '' (guests, unknown).
 async function profileRole(env, liveIdentity) {
   const identity = accountIdOf(liveIdentity);
-  const headers = svcHeadersOf(env);
-  if (!headers || !UUID_RE.test(identity)) return '';
-  try {
-    const r = await fetch(
-      `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(identity)}&select=role&limit=1`,
-      { headers },
-    );
-    if (!r.ok) return '';
-    const rows = await r.json().catch(() => []);
-    return Array.isArray(rows) && rows[0] && typeof rows[0].role === 'string' ? rows[0].role : '';
-  } catch (_) {
-    return '';
-  }
+  if (!UUID_RE.test(identity)) return '';
+  // Also finds a profile that is bound to this sign-in.
+  const profile = await profileForUid(env, identity);
+  return typeof profile?.role === 'string' ? profile.role : '';
 }
 
 /// Who muted a person in a room, as stored by the worker, or null.
@@ -519,10 +511,12 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         // A private call is only for the people in it (signed in, with
         // their own profile).
         if (isCallRoom(roomName)) {
-          const member = !isGuest && await mayJoinCall(env, accountIdOf(identity), roomName);
-          if (!member) {
+          // Everybody in the call is known by the profile id.
+          const caller = isGuest ? null : (await callPerson(env, accountIdOf(identity))).me;
+          if (!caller || !await mayJoinCall(env, caller, roomName)) {
             return jsonResponse({ error: 'Dieser Anruf ist schon beendet.' }, 403);
           }
+          if (caller !== accountIdOf(identity)) identity = caller;
         }
         // The livestream of a private room: members and the main admin. The
         // database decides again on every renewal.
@@ -548,7 +542,14 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         }
         const ipHash = await ipHashOf(env, request);
 
-        if (!displayName) displayName = 'Mitglied';
+        // The name others see: the one of the account, never just any name
+        // the device sends (same rule as in the chat).
+        const self = isGuest ? null : await profileForUid(env, accountIdOf(identity));
+        const shown = await senderName(env, {
+          uid: accountIdOf(identity), profileId: self?.id ? String(self.id) : null,
+          username: self?.username || null, profile: self,
+        }, displayName, svcHeadersOf(env) || {});
+        displayName = shown.name || 'Mitglied';
 
         // One decision for bans, mutes and "listen first" (same as the
         // join webhook). Guests and anonymous accounts are also matched by
@@ -1161,6 +1162,14 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         if (!inPrivate && !isLeader && !isAdmin) {
           return jsonResponse({ error: 'Das darf nur, wer das Live leitet.' }, 403);
         }
+        // The stage belongs to the leader; a picture to who shows it.
+        const owner = pictureAction ? target : action === 'stage' ? pickLeader(participants) : null;
+        if (mod && !isLeader && owner) {
+          const person = await profileForUid(env, accountIdOf(owner));
+          if (outOfReach(mod, person?.role, person?.id)) {
+            return jsonResponse({ error: 'Das geht bei dieser Person nicht: gleicher oder höherer Rang.' }, 403);
+          }
+        }
 
         const targetP = participants.find((p) => p.identity === target);
         // A picture somebody shows: small for everybody, or big again.
@@ -1554,6 +1563,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const now = Date.now();
         const seen = new Set();
         const users = safe
+          .filter((p) => !String(p.id).startsWith('00000000-')) // accounts of the app itself
           .filter((p) => hasOwnName(p.username, p.display_name))
           .filter((p) => !seen.has(p.id) && seen.add(p.id))
           .slice(0, lim)

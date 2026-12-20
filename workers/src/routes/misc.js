@@ -3,7 +3,7 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
 import { requireAdmin, verifyAnonJwt } from '../lib/auth.js';
 import { UUID_RE, allowed, clampInt, pgValue, resolveActor } from '../lib/actor.js';
-import { canonicalUserId, logAudit, resolveProfileUuid } from '../lib/admin-helpers.js';
+import { canonicalUserId, checkOutranks, logAudit } from '../lib/admin-helpers.js';
 import { rateLimitKey } from '../../media.mjs';
 import { chatFlagId, fileChatReport, listChatFlags, updateReportStatus } from '../lib/reports.js';
 
@@ -207,8 +207,9 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
           const body = await request.json().catch(() => ({}));
           const target = canonicalUserId(body.user_id || body.userId);
           if (!target) return errorResponse('Ungültige userId', 400);
-          const profileId = await resolveProfileUuid(target, svcHeaders);
-          if (!profileId) return errorResponse('Profil nicht gefunden', 404);
+          const checked = await checkOutranks(auth.caller, target, svcHeaders);
+          if (checked.error) return errorResponse(checked.error.message, checked.error.status);
+          const { profileId } = checked;
           const minutes = clampInt(body.duration_minutes ?? body.durationMinutes, 60, 1, 60 * 24 * 30);
           const until = new Date(Date.now() + minutes * 60000).toISOString();
           const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${pgValue(profileId)}`, {
@@ -227,8 +228,9 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
           const body = await request.json().catch(() => ({}));
           const target = canonicalUserId(body.user_id || body.userId);
           if (!target) return errorResponse('Ungültige userId', 400);
-          const profileId = await resolveProfileUuid(target, svcHeaders);
-          if (!profileId) return errorResponse('Profil nicht gefunden', 404);
+          const checked = await checkOutranks(auth.caller, target, svcHeaders);
+          if (checked.error) return errorResponse(checked.error.message, checked.error.status);
+          const { profileId } = checked;
           const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${pgValue(profileId)}`, {
             method: 'PATCH', headers: svcHeaders,
             body: JSON.stringify({ muted_until: null }),

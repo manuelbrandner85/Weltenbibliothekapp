@@ -453,3 +453,65 @@ BEGIN
   ASSERT (SELECT auth_uid FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000f12') IS NULL, 'nothing changed';
   RAISE NOTICE 'link after reinstall ok';
 END $$;
+
+-- v224: rank of the team in the chat, points of a bound account.
+\ir ../migrations/20261220_v224_rank_and_person.sql
+\ir ../migrations/20261220_v224_rank_and_person.sql
+INSERT INTO auth.users (id) VALUES ('00000000-0000-0000-0000-000000000b09') ON CONFLICT DO NOTHING;
+INSERT INTO public.profiles (id, username, role, auth_uid) VALUES
+  ('00000000-0000-0000-0000-000000000b01', 'RangRoot', 'root_admin', NULL),
+  ('00000000-0000-0000-0000-000000000b02', 'RangAdmin', 'admin', NULL),
+  ('00000000-0000-0000-0000-000000000b03', 'RangMod', 'moderator', NULL),
+  ('00000000-0000-0000-0000-000000000b04', 'RangNutzer', 'user', '00000000-0000-0000-0000-000000000b09');
+INSERT INTO public.chat_messages (id, room_id, user_id, username, content, message) VALUES
+  ('00000000-0000-0000-0000-00000000ef01', 'r', '00000000-0000-0000-0000-000000000b02', 'RangAdmin', 'a', 'a'),
+  ('00000000-0000-0000-0000-00000000ef02', 'r', '00000000-0000-0000-0000-000000000b09', 'RangNutzer', 'b', 'b');
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-000000000b03';
+SELECT public.delete_chat_message('00000000-0000-0000-0000-00000000ef01', NULL);
+SELECT public.delete_chat_message('00000000-0000-0000-0000-00000000ef02', NULL);
+DO $$ BEGIN
+  ASSERT NOT (SELECT is_deleted FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000ef01'), 'moderator below admin';
+  ASSERT (SELECT is_deleted FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000ef02'), 'moderator above member';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-000000000b01';
+SELECT public.delete_chat_message('00000000-0000-0000-0000-00000000ef01', NULL);
+SET test.uid = '00000000-0000-0000-0000-000000000b09';
+DO $$ BEGIN
+  ASSERT (SELECT is_deleted FROM public.chat_messages WHERE id = '00000000-0000-0000-0000-00000000ef01'), 'root acts on everybody';
+  ASSERT public.my_profile_id() = '00000000-0000-0000-0000-000000000b04', 'the bound profile';
+  ASSERT (public.add_points('activity', 'challenge_1', 50) ->> 'added') = '50', 'a daily task is worth what it promises';
+  ASSERT (public.add_points('activity', 'other', 50) ->> 'added') = '20', 'everything else as before';
+  ASSERT (public.my_points() ->> 'total') = '70', 'points arrive in the bound profile';
+END $$;
+SET test.uid = '';
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT xp FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000b04') = 70, 'stored there';
+  RAISE NOTICE 'rank and person ok';
+END $$;
+
+-- v224: switched-off notifications.
+CREATE TABLE public.user_push_preferences (
+  user_id uuid UNIQUE, legacy_user_id text UNIQUE, disabled_types text[] NOT NULL DEFAULT '{}',
+  dnd_until timestamptz, updated_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE public.user_push_preferences ENABLE ROW LEVEL SECURITY;
+\ir ../migrations/20261220_v224_rank_and_person.sql
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-000000000b09';
+INSERT INTO public.user_push_preferences (user_id, disabled_types) VALUES
+  ('00000000-0000-0000-0000-000000000b09', '{like,comment}');
+DO $$ BEGIN
+  BEGIN
+    INSERT INTO public.user_push_preferences (user_id, disabled_types) VALUES
+      ('00000000-0000-0000-0000-000000000b02', '{system}');
+    ASSERT false, 'a foreign row was written';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT public.push_choice('00000000-0000-0000-0000-000000000b04') -> 'disabled_types' = '["comment", "like"]'::jsonb, 'found by profile';
+  ASSERT public.push_choice('00000000-0000-0000-0000-000000000b09') -> 'disabled_types' = '["comment", "like"]'::jsonb, 'found by sign-in';
+  ASSERT public.push_choice('00000000-0000-0000-0000-000000000b02') -> 'disabled_types' = '[]'::jsonb, 'others get everything';
+  RAISE NOTICE 'push choice ok';
+END $$;

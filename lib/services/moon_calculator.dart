@@ -355,28 +355,35 @@ MoonSnapshot calculateMoonSnapshot(DateTime utc) {
     moonLongitude: moonLon,
     phaseAngle: phase,
     illumination: illum,
-    phaseKey: _phaseKeyFromAngle(phase),
+    phaseKey: _phaseKeyOfDay(utc, phase),
     moonSignIndex: signIdx,
     isWaxing: waxing,
   );
 }
 
-/// Phase 0..7 (0 = new moon, 2 = first quarter, 4 = full moon), the same eighths
-/// as the phase keys.
+/// Phase 0..7 (0 = new moon, 2 = first quarter, 4 = full moon), the place in
+/// [moonPhaseKeys].
 int moonPhaseIndex(DateTime date) =>
-    (calculateMoonSnapshot(date.toUtc()).phaseAngle + 22.5) % 360 ~/ 45;
+    moonPhaseKeys.indexOf(calculateMoonSnapshot(date.toUtc()).phaseKey);
 
-String _phaseKeyFromAngle(double angleDeg) {
-  // 8 Phasen mit je ±22.5° um die Hauptwinkel 0, 90, 180, 270.
-  // Die dazwischenliegenden Bereiche sind die "Sichel/Gibbous"-Phasen.
-  if (angleDeg < 22.5 || angleDeg >= 337.5) return 'new_moon';
-  if (angleDeg < 67.5) return 'waxing_crescent';
-  if (angleDeg < 112.5) return 'first_quarter';
-  if (angleDeg < 157.5) return 'waxing_gibbous';
-  if (angleDeg < 202.5) return 'full_moon';
-  if (angleDeg < 247.5) return 'waning_gibbous';
-  if (angleDeg < 292.5) return 'last_quarter';
-  return 'waning_crescent';
+double _phaseAngleAt(DateTime time) {
+  final jd = julianDayFromUtc(time);
+  return _norm360(moonEclipticLongitude(jd) - sunEclipticLongitude(jd));
+}
+
+/// A main phase only counts on the local calendar day that holds its exact
+/// moment. All other days belong to the stretch between two main phases.
+String _phaseKeyOfDay(DateTime time, double angleDeg) {
+  final day = time.toLocal();
+  final start = _phaseAngleAt(DateTime(day.year, day.month, day.day));
+  final end = _phaseAngleAt(DateTime(day.year, day.month, day.day + 1));
+  final way = _norm360(end - start);
+  for (var quarter = 0; quarter < 4; quarter++) {
+    if (_norm360(quarter * 90.0 - start) < way) {
+      return moonPhaseKeys[quarter * 2];
+    }
+  }
+  return moonPhaseKeys[(angleDeg ~/ 90) % 4 * 2 + 1];
 }
 
 // ═══════════════════════════════════════════════════════════

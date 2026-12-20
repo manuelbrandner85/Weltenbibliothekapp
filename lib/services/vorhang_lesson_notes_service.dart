@@ -36,20 +36,17 @@ class VorhangLessonNotesService {
 
   SupabaseClient get _s => Supabase.instance.client;
 
+  /// Null when there is no note yet. Throws when it cannot be loaded, so an
+  /// empty field never replaces a note that only failed to load.
   Future<LessonNote?> getFor(String userId, String moduleCode) async {
-    try {
-      final res = await _s
-          .from('vorhang_lesson_notes')
-          .select()
-          .eq('user_id', userId)
-          .eq('module_code', moduleCode)
-          .maybeSingle();
-      if (res == null) return null;
-      return LessonNote.fromJson(Map<String, dynamic>.from(res as Map));
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ LessonNote get: $e');
-      return null;
-    }
+    final res = await _s
+        .from('vorhang_lesson_notes')
+        .select()
+        .eq('user_id', userId)
+        .eq('module_code', moduleCode)
+        .maybeSingle();
+    if (res == null) return null;
+    return LessonNote.fromJson(Map<String, dynamic>.from(res as Map));
   }
 
   Future<LessonNote?> save({
@@ -66,7 +63,7 @@ class VorhangLessonNotesService {
             'module_code': moduleCode,
             'body': body,
             'tags': tags,
-            'updated_at': DateTime.now().toIso8601String(),
+            'updated_at': DateTime.now().toUtc().toIso8601String(),
           }, onConflict: 'user_id,module_code')
           .select()
           .single();

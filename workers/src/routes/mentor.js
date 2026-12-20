@@ -66,12 +66,13 @@ export async function handleMentorRoutes(request, env, ctx, url, path, method) {
           : null;
         // The user's path (item 32): answers that use it are never cached.
         const weg = wegAusBody(body.weg);
-        const cacheable = !kontext && !weg.length && (!conversationHistory ||
+        // fresh: a personal text, or a new answer is wanted every time.
+        const cacheable = body.fresh !== true && !kontext && !weg.length && (!conversationHistory ||
             (Array.isArray(conversationHistory) && conversationHistory.length === 0));
         let cacheKey = null;
         if (cacheable && env.MENTOR_CACHE) {
           try {
-            const keyMaterial = `${personality}|${world || ''}|${message}`;
+            const keyMaterial = `${personality}|${world || ''}|${message}|${body.systemPrompt || ''}`;
             const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(keyMaterial));
             const hash = [...new Uint8Array(buf)]
               .map(b => b.toString(16).padStart(2, '0'))

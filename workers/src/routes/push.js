@@ -596,6 +596,11 @@ export async function handlePushRoutes(request, env, ctx, url, path, method) {
         if (!userId) {
           return jsonResponse({ fcm_configured: fcmConfigured, fcm_works: await fcmWorks(env) });
         }
+        // Devices of a person: only for that person or an admin.
+        if (!actorIds(await resolveActor(request, env)).includes(userId)) {
+          const { response } = await requireAdmin(request, env);
+          if (response) return response;
+        }
         try {
           const subsRes = await fetch(`${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${encodeURIComponent(userId)}&select=is_active,fcm_token,platform,updated_at`, { headers: pushAuth });
           const subs = await subsRes.json().catch(() => []);

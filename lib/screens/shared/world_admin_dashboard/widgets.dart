@@ -419,12 +419,11 @@ class _UserTile extends StatelessWidget {
       };
 
   // Erlaubte Rollen-Ziele abhaengig von Berechtigung. Root-Admin darf zu
-  // 'admin' und 'root_admin' setzen; Standard-Admin nur user/moderator/
-  // content_editor.
+  // 'admin' setzen; Standard-Admin nur user/moderator/content_editor.
   List<String> get _availableRoles {
     final base = ['user', 'moderator', 'content_editor'];
     if (isRootAdmin) {
-      base.addAll(['admin', 'root_admin']);
+      base.add('admin');
     }
     return base;
   }
@@ -779,8 +778,8 @@ class _BulkActionBar extends StatelessWidget {
   final int count;
   final Color accent;
   final Color accentBright;
-  final VoidCallback onPromote;
-  final VoidCallback onDemote;
+  final VoidCallback? onPromote;
+  final VoidCallback? onDemote;
   final VoidCallback onBan;
   final VoidCallback onUnban;
   final VoidCallback onClear;
@@ -852,12 +851,16 @@ class _BulkActionBar extends StatelessWidget {
               ),
               const SizedBox(width: 4),
             ],
-            _ActionBtn(
-                Icons.arrow_upward, 'Befördern', Colors.green, onPromote),
-            const SizedBox(width: 6),
-            _ActionBtn(
-                Icons.arrow_downward, 'Zurückstufen', Colors.orange, onDemote),
-            const SizedBox(width: 6),
+            if (onPromote != null) ...[
+              _ActionBtn(
+                  Icons.arrow_upward, 'Befördern', Colors.green, onPromote!),
+              const SizedBox(width: 6),
+            ],
+            if (onDemote != null) ...[
+              _ActionBtn(Icons.arrow_downward, 'Zurückstufen', Colors.orange,
+                  onDemote!),
+              const SizedBox(width: 6),
+            ],
             _ActionBtn(Icons.block, 'Bannen', Colors.red, onBan),
             const SizedBox(width: 6),
             _ActionBtn(Icons.lock_open, 'Entsperren', Colors.teal, onUnban),

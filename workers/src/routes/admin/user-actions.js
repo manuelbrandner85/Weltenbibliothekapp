@@ -189,6 +189,8 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           if (String(userId) === String(caller.userId)) {
             return errorResponse('Selbst-Promotion ist nicht erlaubt', 403);
           }
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
 
           const res = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`, {
             method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=representation' },
@@ -547,11 +549,6 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
             );
           }
 
-          // AUDIT-FIX B4: Idempotenz -- wenn schon gebannt, nichts tun
-          if (tgtRows[0]?.is_banned === true) {
-            return jsonResponse({ success: true, action: 'already_banned', user_id: userId });
-          }
-
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`,
             {
@@ -578,7 +575,8 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           // v115: kein expires_at -> permanenter Ban. Der Cron-Expiry-Scan
           // hebt nur befristete Bans (is_permanent=false) nach Ablauf auf.
           const isPermanent = !expiresAt;
-          fetch(`${SUPABASE_URL}/rest/v1/admin_bans`, {
+          // For somebody already banned this sets the new reason and end.
+          const dated = await fetch(`${SUPABASE_URL}/rest/v1/admin_bans?on_conflict=user_id`, {
             method: 'POST',
             headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
             body: JSON.stringify({
@@ -590,7 +588,10 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
               expires_at: expiresAt,
               created_at: new Date().toISOString(),
             }),
-          }).catch(() => {});
+          }).then((r) => r.ok, () => false);
+          if (!dated) {
+            return errorResponse('Die Person ist gesperrt, aber Grund und Dauer ließen sich nicht speichern. Bitte nochmal sperren.', 502);
+          }
 
           await pushNotif(userId, 'system', '🚫 Konto gesperrt',
             `Dein Konto wurde gesperrt. Grund: ${reason}`,

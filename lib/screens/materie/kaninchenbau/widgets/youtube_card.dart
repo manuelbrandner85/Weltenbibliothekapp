@@ -159,7 +159,7 @@ class _YoutubeCardState extends State<YoutubeCard> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
               child: Text(
-                'Keine deutschen Videos gefunden. YouTube API Key nötig.',
+                'Gerade sind keine deutschen Videos zu diesem Thema da.',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
               ),

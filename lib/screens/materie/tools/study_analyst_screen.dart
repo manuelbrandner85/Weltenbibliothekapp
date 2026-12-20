@@ -65,6 +65,10 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   String _filterType = 'all';
   // AI-TLDR cache per paper-id
   final Map<String, String> _aiTldrCache = {};
+  final Set<String> _aiTldrFailed = {};
+
+  /// Counts the changes above, so that the open detail sheet follows them.
+  final _aiTldrChanged = ValueNotifier<int>(0);
 
   late final AnimationController _glowCtrl;
 
@@ -86,6 +90,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
   @override
   void dispose() {
     _searchCtrl.dispose();
+    _aiTldrChanged.dispose();
     _glowCtrl.dispose();
     super.dispose();
   }
@@ -166,13 +171,27 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
     return _results.where((p) => p.studyType == _filterType).toList();
   }
 
+  /// A failed answer is not kept, so the button can try again.
+  void _setAiTldr(String id, String? answer) {
+    if (!mounted) return;
+    if (answer == null || answer.isEmpty) {
+      _aiTldrCache.remove(id);
+      _aiTldrFailed.add(id);
+    } else {
+      _aiTldrCache[id] = answer;
+    }
+    _aiTldrChanged.value++;
+  }
+
   Future<void> _requestAiTldr(StudyPaper p) async {
     if (_aiTldrCache[p.id] != null ||
         (p.abstractText == null && p.tldr == null)) {
       return;
     }
     HapticFeedback.lightImpact();
-    setState(() => _aiTldrCache[p.id] = '__loading__');
+    _aiTldrFailed.remove(p.id);
+    _aiTldrCache[p.id] = '__loading__';
+    _aiTldrChanged.value++;
     try {
       final prompt = StringBuffer()
         ..writeln(
@@ -212,14 +231,13 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                 data['message'] ??
                 '') as String)
             .trim();
-        if (mounted) setState(() => _aiTldrCache[p.id] = answer);
+        _setAiTldr(p.id, answer);
       } else {
-        if (mounted) {
-          setState(() => _aiTldrCache[p.id] = '⚠️ HTTP ${res.statusCode}');
-        }
+        _setAiTldr(p.id, null);
       }
     } catch (e) {
-      if (mounted) setState(() => _aiTldrCache[p.id] = '⚠️ $e');
+      debugPrint('Studien-Analyst: $e');
+      _setAiTldr(p.id, null);
     }
   }
 
@@ -248,7 +266,9 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
         minChildSize: 0.4,
         maxChildSize: 0.95,
         expand: false,
-        builder: (_, scroll) => StatefulBuilder(
+        builder: (_, scroll) => ListenableBuilder(
+          listenable: _aiTldrChanged,
+          builder: (_, __) => StatefulBuilder(
           builder: (ctx, setSheet) {
             final tldr = _aiTldrCache[p.id];
             final isLoading = tldr == '__loading__';
@@ -363,15 +383,20 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                           color: Colors.white70, fontSize: 14, height: 1.5)),
                   const SizedBox(height: 14),
                 ],
+                if (tldr == null && _aiTldrFailed.contains(p.id))
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 8),
+                    child: Text(
+                        'Die Zusammenfassung hat nicht geklappt. Bitte '
+                        'versuche es noch einmal.',
+                        style: TextStyle(color: Colors.white70, fontSize: 14)),
+                  ),
                 if (tldr == null)
                   ElevatedButton.icon(
                     onPressed: (p.abstractText != null &&
                                 p.abstractText!.isNotEmpty) ||
                             p.tldr != null
-                        ? () {
-                            _requestAiTldr(p);
-                            setSheet(() {});
-                          }
+                        ? () => _requestAiTldr(p)
                         : null,
                     icon: const Icon(Icons.auto_awesome_rounded, size: 16),
                     label: const Text('KI-3-Satz-Zusammenfassung'),
@@ -464,7 +489,7 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
               ],
             );
           },
-        ),
+        )),
       ),
     );
   }

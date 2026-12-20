@@ -198,7 +198,8 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       // Optional query: ?user_id=<uuid> → includes user progress per module.
       if (path === '/api/vorhang/modules' && method === 'GET') {
         try {
-          const userId = url.searchParams.get('user_id');
+          // Progress only for the person who is signed in.
+          const userId = url.searchParams.has('user_id') ? (await resolveActor(request, env))?.uid : null;
           // U2: nur Metadaten laden (kein theory_content/case_study/
           // exercise_description/test_questions) -> Payload 264 KB -> ~35 KB.
           // Voller Inhalt wird lazy via /api/vorhang/module/:id nachgeladen.
@@ -358,7 +359,7 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
 
           const nowIso = new Date().toISOString();
           const testScore = body.test_score !== undefined ? Number(body.test_score) : (existing?.test_score ?? null);
-          const testPassed = body.test_passed !== undefined ? !!body.test_passed : (existing?.test_passed ?? false);
+          const testPassed = !!body.test_passed || existing?.test_passed === true; // once passed stays passed
           const shouldComplete = body.completed === true || (testPassed && !alreadyCompleted);
 
           const payload = {
@@ -511,7 +512,8 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       // Optional ?user_id=<uuid> includes user progress per module.
       if (path === '/api/ursprung/modules' && method === 'GET') {
         try {
-          const userId = url.searchParams.get('user_id');
+          // Progress only for the person who is signed in.
+          const userId = url.searchParams.has('user_id') ? (await resolveActor(request, env))?.uid : null;
           // U2: nur Metadaten laden (kein theory_content/case_study/
           // exercise_description/test_questions) -> kleinere Payload.
           // Voller Inhalt wird lazy via /api/ursprung/module/:id nachgeladen.
@@ -636,7 +638,7 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
             exercise_completed: exerciseCompleted ?? existing?.exercise_completed ?? false,
             exercise_notes: exerciseNotes ?? existing?.exercise_notes ?? null,
             test_score: testScore ?? existing?.test_score ?? null,
-            test_passed: testPassed ?? existing?.test_passed ?? false,
+            test_passed: !!testPassed || existing?.test_passed === true, // once passed stays passed
           };
           const shouldComplete = row.test_passed && !alreadyCompleted;
           if (shouldComplete) row.completed_at = new Date().toISOString();
@@ -714,8 +716,11 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       if (path === '/api/ursprung/gateway-session' && method === 'POST') {
         try {
           const body = await request.json().catch(() => ({}));
-          const { userId, focusLevel, durationMinutes, notes, biometricBefore, biometricAfter } = body || {};
-          if (!userId || !focusLevel) return errorResponse('userId und focusLevel erforderlich', 400);
+          const actor = await resolveActor(request, env);
+          if (!actor) return errorResponse('Bitte melde dich neu an, dann klappt es wieder.', 401, 'auth_required');
+          const userId = actor.uid;
+          const { focusLevel, durationMinutes, notes, biometricBefore, biometricAfter } = body || {};
+          if (!focusLevel) return errorResponse('focusLevel erforderlich', 400);
           const row = {
             user_id: userId,
             focus_level_reached: focusLevel,
@@ -745,8 +750,11 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       if (path === '/api/ursprung/pattern' && method === 'POST') {
         try {
           const body = await request.json().catch(() => ({}));
-          const { userId, category, goalText, presentTense, senses, emotion, emotionIntensity, targetDate, status, notes } = body || {};
-          if (!userId || !goalText) return errorResponse('userId und goalText erforderlich', 400);
+          const actor = await resolveActor(request, env);
+          if (!actor) return errorResponse('Bitte melde dich neu an, dann klappt es wieder.', 401, 'auth_required');
+          const userId = actor.uid;
+          const { category, goalText, presentTense, senses, emotion, emotionIntensity, targetDate, status, notes } = body || {};
+          if (!goalText) return errorResponse('goalText erforderlich', 400);
           const row = {
             user_id: userId,
             category: category || 'general',
@@ -778,8 +786,9 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       // ── GET /api/ursprung/patterns?userId=<uuid> ────────────────
       if (path === '/api/ursprung/patterns' && method === 'GET') {
         try {
-          const userId = url.searchParams.get('userId') || url.searchParams.get('user_id');
-          if (!userId) return errorResponse('userId erforderlich', 400);
+          const actor = await resolveActor(request, env);
+          if (!actor) return errorResponse('Bitte melde dich neu an, dann klappt es wieder.', 401, 'auth_required');
+          const userId = actor.uid;
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/ursprung_patterns?user_id=eq.${encodeURIComponent(userId)}&select=*&order=created_at.desc`,
             { headers: sbHeaders }
@@ -846,8 +855,11 @@ export async function handleGamificationRoutes(request, env, ctx, url, path, met
       if (path === '/api/ursprung/rv-session' && method === 'POST') {
         try {
           const body = await request.json().catch(() => ({}));
-          const { userId, targetId, stage1Response, stage2Response, stage3SketchUrl, scorePercent, sessionMode, durationSeconds } = body || {};
-          if (!userId || !targetId) return errorResponse('userId und targetId erforderlich', 400);
+          const actor = await resolveActor(request, env);
+          if (!actor) return errorResponse('Bitte melde dich neu an, dann klappt es wieder.', 401, 'auth_required');
+          const userId = actor.uid;
+          const { targetId, stage1Response, stage2Response, stage3SketchUrl, scorePercent, sessionMode, durationSeconds } = body || {};
+          if (!targetId) return errorResponse('targetId erforderlich', 400);
           const row = {
             user_id: userId,
             target_id: targetId,

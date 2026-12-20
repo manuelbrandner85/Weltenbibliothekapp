@@ -11,6 +11,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { sendDataToProfiles } from '../lib/push.js';
 import { extractAiText } from '../lib/ai.js';
+import { callPerson } from './calls.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -92,8 +93,8 @@ export async function handleCallExtraRoutes(request, env, ctx, url, path, method
   if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse(BUSY, 503);
 
   const user = await verifyAnonJwt(request, env);
-  const me = user?.sub;
-  if (!me || !UUID_RE.test(me)) return errorResponse('Bitte melde dich neu an.', 401);
+  if (!UUID_RE.test(String(user?.sub || ''))) return errorResponse('Bitte melde dich neu an.', 401);
+  const { me } = await callPerson(env, user.sub);
 
   const len = parseInt(request.headers.get('Content-Length') || '0', 10) || 0;
   if (len > AUDIO_MAX_B64 + 4096) return errorResponse('Das Stück ist zu groß.', 413);

@@ -149,6 +149,24 @@ class SavedThreadsService {
     try {
       final uid = _client.auth.currentUser?.id;
       if (uid == null) return null;
+      // Saving the same topic again refreshes the case instead of adding a
+      // second one.
+      final known = await _client
+          .from('saved_threads')
+          .select('id')
+          .eq('user_id', uid)
+          .eq('topic', topic)
+          .order('created_at', ascending: false)
+          .limit(1);
+      if (known.isNotEmpty && !isPublic) {
+        final updated = await _client
+            .from('saved_threads')
+            .update({'path': path, if (notes != null) 'notes': notes})
+            .eq('id', known.first['id'] as Object)
+            .select()
+            .single();
+        return SavedThread.fromJson(updated);
+      }
       final shareToken = isPublic ? _genToken() : null;
       final inserted = await _client
           .from('saved_threads')

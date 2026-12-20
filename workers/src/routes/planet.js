@@ -799,19 +799,15 @@ export async function handlePlanetRoutes(request, env, ctx, url, path, method) {
     const cacheKey = 'https://planet.cache.weltenbibliothek/apod-de-2';
     const hit = cache ? await cache.match(cacheKey).catch(() => null) : null;
     if (hit) return ok(await hit.json(), 3600);
-    let apod = null;
-    try {
-      const key = env.NASA_API_KEY || 'DEMO_KEY';
-      apod = mapApod(await fetchSource(
-        `https://api.nasa.gov/planetary/apod?api_key=${encodeURIComponent(key)}&thumbs=true`,
-        { ttl: 21600, timeout: 10000 },
-      ));
-    } catch (_) { /* fall back to the RSS feed */ }
-    if (!apod) {
-      try {
-        apod = parseApodRss(await fetchSource('https://science.nasa.gov/feed/apod-basic/', { as: 'text', ttl: 21600 }));
-      } catch (_) { /* reported below */ }
-    }
+    // Both at once: the API is often slow, the feed is the same picture.
+    const key = env.NASA_API_KEY || 'DEMO_KEY';
+    const feed = fetchSource('https://science.nasa.gov/feed/apod-basic/', { as: 'text', ttl: 21600 })
+      .then(parseApodRss).catch(() => null);
+    let apod = await fetchSource(
+      `https://api.nasa.gov/planetary/apod?api_key=${encodeURIComponent(key)}&thumbs=true`,
+      { ttl: 21600, timeout: 4000 },
+    ).then(mapApod).catch(() => null);
+    if (!apod) apod = await feed;
     if (!apod) return ok({ error: 'Das Astronomiebild des Tages ist gerade nicht erreichbar.' });
     const original = cleanApod(apod.explanation);
     const [title, explanation] = await Promise.all([apodDeutsch(apod.title, env), apodDeutsch(original, env)]);
@@ -830,9 +826,9 @@ export async function handlePlanetRoutes(request, env, ctx, url, path, method) {
       source: 'NASA APOD',
       sourceUrl: 'https://apod.nasa.gov',
     };
-    // Only translated answers are kept, so a failed translation is retried.
-    if (cache && body.translated) {
-      const put = cache.put(cacheKey, new Response(JSON.stringify(body), { headers: { 'Cache-Control': 'max-age=21600' } }))
+    // A failed translation is kept only briefly, so it is tried again soon.
+    if (cache) {
+      const put = cache.put(cacheKey, new Response(JSON.stringify(body), { headers: { 'Cache-Control': `max-age=${body.translated ? 21600 : 600}` } }))
         .catch(() => {});
       if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(put); else await put;
     }

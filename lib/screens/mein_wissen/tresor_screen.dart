@@ -298,6 +298,10 @@ class _TresorScreenState extends State<TresorScreen> {
                 unter: s.untertitel,
                 oeffnen: () => MeinWissen.oeffne(context, q, s.id),
                 loeschen: () async {
+                  final ok = await mwFrageLoeschen(
+                      context, '„${s.titel}“ nicht mehr merken?',
+                      ja: 'Entfernen');
+                  if (!ok) return;
                   await Merkliste.entferne(q, s);
                   await _laden();
                 },
@@ -314,6 +318,9 @@ class _TresorScreenState extends State<TresorScreen> {
                 oeffnen: () => Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => Leser(m.buch, start: m.marke.stelle))),
                 loeschen: () async {
+                  final ok = await mwFrageLoeschen(
+                      context, 'Dieses Lesezeichen löschen?');
+                  if (!ok) return;
                   final rest =
                       (await BuecherService.instance.lesezeichen(m.buch.id))
                           .where((x) =>
@@ -406,6 +413,12 @@ class _TresorScreenState extends State<TresorScreen> {
                 IconButton(
                   tooltip: 'Löschen',
                   onPressed: () async {
+                    final ok = await mwFrageLoeschen(
+                        context,
+                        e.art == 'notiz'
+                            ? 'Diese Notiz löschen? Das lässt sich nicht rückgängig machen.'
+                            : 'Diese Stelle mit deiner Notiz löschen? Das lässt sich nicht rückgängig machen.');
+                    if (!ok) return;
                     await Tresor.entferne(e.id);
                     await _laden();
                   },

@@ -558,7 +558,12 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
               child: Semantics(
                 button: true,
                 child: InkWell(
-                  onTap: () => _push(MediathekScreen(world: widget.world)),
+                  onTap: () => _push(
+                    ArchivVideoScreen(
+                      video: v,
+                      primary: context.wb.palette(_world).primary,
+                    ),
+                  ),
                   borderRadius: BorderRadius.circular(16),
                   child: SizedBox(
                     width: 200,

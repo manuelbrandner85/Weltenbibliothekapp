@@ -704,6 +704,18 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
   late String? _aiError = widget.initialAiError;
   bool _thinking = false;
 
+  Future<void> _leave() async {
+    final changed = _text.text != widget.initial.text;
+    if (changed &&
+        !await _askAdmin(context,
+            title: 'Text verwerfen?',
+            text: 'Dein Text ist noch nicht gespeichert und ginge verloren.',
+            action: 'Verwerfen')) {
+      return;
+    }
+    if (mounted) Navigator.pop(context);
+  }
+
   String get _aiKind => widget.maintenance ? NoticeKind.maintenance : _kind;
 
   Future<void> _askAi() async {
@@ -837,7 +849,12 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
   Widget build(BuildContext context) {
     final preview = RemoteNotice.fromValue(
         widget.maintenance ? 'maintenance' : 'banner_preview', _value.encode());
-    return WBAlertDialog(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (did, _) {
+        if (!did) _leave();
+      },
+      child: WBAlertDialog(
       backgroundColor: const Color(0xFF161311),
       shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
       title: Text(widget.title, style: const TextStyle(color: Colors.white)),
@@ -909,7 +926,7 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: _leave,
             child: const Text('Abbrechen',
                 style: TextStyle(color: Colors.white70))),
         ElevatedButton(
@@ -919,7 +936,7 @@ class _NoticeEditorDialogState extends State<_NoticeEditorDialog> {
           child: Text(widget.saveLabel),
         ),
       ],
-    );
+    ));
   }
 }
 

@@ -31,6 +31,7 @@ import '../wissensraum/rat_der_vier_screen.dart';
 import '../../services/mentor_service.dart';
 import '../../services/wissen_service.dart';
 import '../../widgets/wissen/lese_begleiter.dart' show WissenTrefferZeile;
+import '../../utils/wb_error_text.dart';
 import '../../widgets/mentor_avatar_3d.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -274,6 +275,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
     _setAvatarState(MentorAvatarState.thinking);
     _scrollToBottom();
 
+    var beantwortet = false;
     try {
       final response = await _mentorService.sendMessage(
         personality: widget.personality,
@@ -301,6 +303,7 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
         _lastResponse = response.reply;
         _isLoading = false;
       });
+      beantwortet = true;
       await _mentorService.saveHistory(widget.world, _messages);
       _scrollToBottom();
 
@@ -313,16 +316,20 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
       }
     } catch (e) {
       if (!mounted) return;
-      setState(() {
-        _messages.add(
-          MentorChatMessage(
-            role: 'assistant',
-            content: 'Fehler: ${e.toString().replaceFirst("Exception: ", "")}',
-          ),
-        );
-        _isLoading = false;
-      });
       _setAvatarState(MentorAvatarState.idle);
+      // Only reading aloud failed; the answer is there.
+      if (beantwortet) return;
+      // Not an answer of the mentor: say it and give the question back.
+      setState(() {
+        _messages.remove(userMsg);
+        _isLoading = false;
+        if (_textCtrl.text.isEmpty) _textCtrl.text = text;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Der Mentor kann gerade nicht antworten. '
+            '${wbErrorText(e)}'),
+        duration: const Duration(seconds: 6),
+      ));
       _scrollToBottom();
     }
   }

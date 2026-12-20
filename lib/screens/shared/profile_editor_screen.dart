@@ -109,6 +109,39 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     );
   }
 
+  /// With an open request for the old account a new profile gets in the way:
+  /// the team can connect the old one only to a sign-in without a profile.
+  /// True when [name] may be created.
+  Future<bool> _confirmDespiteClaim(String name) async {
+    final claimed = await ProfileSyncService.openClaim();
+    if (claimed == null || claimed.toLowerCase() == name.toLowerCase()) {
+      return true;
+    }
+    if (!mounted) return false;
+    final create = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        title: const Text('Du wartest noch auf dein Konto'),
+        content: Text('Du hast das Team gebeten, dir dein Konto „$claimed“ '
+            'zurückzugeben. Wenn du jetzt ein neues Profil anlegst, kann das '
+            'Team das alte Konto nicht mehr mit diesem Handy verbinden.\n\n'
+            'Ohne neues Profil kommt dein altes Konto nach der Freigabe beim '
+            'nächsten Start von selbst zurück.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Trotzdem neu anlegen'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Warten'),
+          ),
+        ],
+      ),
+    );
+    return create == true;
+  }
+
   Future<void> _showNameTaken(String name) async {
     final claim = await showDialog<bool>(
       context: context,
@@ -537,6 +570,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       if (!mounted) return;
       setState(() {
         _avatarUrl = imageUrl; // CDN URL setzen
+        _hasUnsavedChanges = true;
       });
 
       if (kDebugMode) {
@@ -622,6 +656,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                       _avatarUrl = null;
                       _selectedImageFile = null;
                       _selectedEmoji = null;
+                      _hasUnsavedChanges = true;
                     });
                   },
                 ),
@@ -670,11 +705,14 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           _birthMiddleNamesController.text = profile.birthMiddleNames ?? '';
           _birthLastNameController.text = profile.birthLastName ?? '';
           _birthPlaceController.text = profile.birthPlace;
-          _birthTimeController.text = profile.birthTime ?? '';
-          _selectedBirthDate = profile.birthDate;
-          // ✅ NEU: Initialisiere Birth Date Controller
-          _birthDateController.text =
-              DateFormat('dd.MM.yyyy').format(profile.birthDate);
+          final birthTime = profile.birthTime ?? '';
+          _birthTimeController.text = parseBirthTime(birthTime) ?? birthTime;
+          // Without a stored date the field stays empty, not "today".
+          if (profile.birthDateKnown) {
+            _selectedBirthDate = profile.birthDate;
+            _birthDateController.text =
+                DateFormat('dd.MM.yyyy').format(profile.birthDate);
+          }
           _bioController.text = profile.bio ?? '';
           _selectedEmoji = profile.avatarEmoji;
           _avatarUrl = profile.avatarUrl;
@@ -903,7 +941,13 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
   }
 
   Future<void> _saveProfile() async {
-    if (!_formKey.currentState!.validate()) return;
+    // The place field hands over typed text (and drops the coordinates of the
+    // old place) only when it loses the focus.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Future<void>.delayed(Duration.zero);
+    if (!mounted || !_formKey.currentState!.validate()) return;
+    final birthTime = parseBirthTime(_birthTimeController.text);
+    if (birthTime != null) _birthTimeController.text = birthTime;
 
     // Pre-Save: finaler Username-Verfügbarkeits-Check (auch wenn User
     // schnell auf Speichern klickt während Live-Check noch lief).
@@ -938,6 +982,12 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         return;
       }
       // Bei checkFailed lassen wir durch — Insert-Conflict fängt es ggf. ab
+      if (_ownStoredName == null &&
+          !await _confirmDespiteClaim(desiredUsername)) {
+        if (mounted) setState(() => _isSaving = false);
+        return;
+      }
+      if (!mounted) return;
     }
 
     setState(() => _isSaving = true);
@@ -979,7 +1029,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
 
         if (updatedProfile != null) {
           // 💾 Vollständiges Profil lokal speichern (mit userId & role)
-          await storage.saveMaterieProfile(updatedProfile);
+          await storage.saveMaterieProfile(updatedProfile, clearEmpty: true);
           // ✅ Sync in user_data Box (für AdminStateNotifier + Chat)
           await UnifiedStorageService().saveProfile('materie', {
             'username': updatedProfile.username,
@@ -1011,7 +1061,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         } else {
           // ✅ SECURITY FIX: Keine lokalen Admin-Rechte ohne Backend-Validierung
           // Speichere Profil NUR als normalen User
-          await storage.saveMaterieProfile(profile);
+          await storage.saveMaterieProfile(profile, clearEmpty: true);
           // ✅ Sync in user_data Box auch für Offline-Fallback
           await UnifiedStorageService().saveProfile('materie', {
             'username': profile.username,
@@ -1029,8 +1079,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             debugPrint('⚠️ Admin-Status erfordert Backend-Verbindung');
           }
 
-          // Kein Warning-Banner für normale User – nur stiller Fallback,
-          // außer das alte Profil muss erst vom Team verknüpft werden.
+          // Das alte Profil muss erst vom Team verknüpft werden. Sonst sagt
+          // die Meldung unten, dass nur auf dem Handy gespeichert wurde.
           final notice = ProfileSyncService.lastSyncNotice;
           if (notice != null && mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -1099,6 +1149,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             await syncService.saveEnergieProfileAndGetUpdated(
           profile,
           password: password,
+          clearEmpty: true,
         );
         if (updatedProfile == null && await _showRefusal(desiredUsername)) {
           return;
@@ -1185,8 +1236,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             debugPrint('⚠️ Admin-Status erfordert Backend-Verbindung');
           }
 
-          // Kein Warning-Banner für normale User – nur stiller Fallback,
-          // außer das alte Profil muss erst vom Team verknüpft werden.
+          // Das alte Profil muss erst vom Team verknüpft werden. Sonst sagt
+          // die Meldung unten, dass nur auf dem Handy gespeichert wurde.
           final notice = ProfileSyncService.lastSyncNotice;
           if (notice != null && mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -1199,12 +1250,19 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         }
       }
 
+      final reached = ProfileSyncService.lastSaveReached;
+      if (reached) await ProfileSyncService.clearClaim();
+
       if (mounted) {
         // 🔥 FIX: Rolle-basierter Toast
         String message;
         Color backgroundColor;
 
-        if (isRootAdmin) {
+        if (!reached) {
+          message = 'Auf diesem Handy gespeichert. In dein Konto kommt es, '
+              'sobald du die App mit Internet öffnest.';
+          backgroundColor = meldungHinweis;
+        } else if (isRootAdmin) {
           message = '👑 Root-Admin aktiviert!';
           backgroundColor = const Color(0xFFFF6B00); // Orange
         } else if (isAdmin) {
@@ -1215,12 +1273,14 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           backgroundColor = Colors.green;
         }
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(message),
-            backgroundColor: backgroundColor,
-          ),
-        );
+        if (reached || ProfileSyncService.lastSyncNotice == null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(message),
+              backgroundColor: backgroundColor,
+            ),
+          );
+        }
 
         // 🌍 Spirit-Daten weltübergreifend in Supabase profiles speichern
         if (_selectedBirthDate != null ||
@@ -2038,6 +2098,15 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   ? Colors.white.withValues(alpha: 0.05)
                                   : Colors.white,
                             ),
+                            validator: (value) {
+                              final text = value?.trim() ?? '';
+                              if (_birthTimeUnknown || text.isEmpty) {
+                                return null;
+                              }
+                              return parseBirthTime(text) == null
+                                  ? 'Bitte so schreiben: 14:30'
+                                  : null;
+                            },
                           ),
                           // ✨ v93: birth_time_unknown Checkbox
                           CheckboxListTile(
@@ -2240,7 +2309,10 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
 
                     return GestureDetector(
                       onTap: () {
-                        setState(() => _selectedEmoji = emoji);
+                        setState(() {
+                          _selectedEmoji = emoji;
+                          _hasUnsavedChanges = true;
+                        });
                         Navigator.pop(context);
                       },
                       child: Container(

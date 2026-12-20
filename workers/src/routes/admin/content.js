@@ -1,4 +1,5 @@
 import { WELT_THEMEN, schlageThemenVor, titelListe } from '../../lib/artikel-themen.js';
+import { berlinDate } from '../../lib/actor.js';
 import { containsFilter, logAudit } from '../../lib/admin-helpers.js';
 import { articleImage } from '../../lib/article-images.js';
 import { insertAll, readAll } from '../../lib/rest-pages.js';
@@ -290,14 +291,14 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           const recentRows = recentRes.ok ? await recentRes.json().catch(() => []) : [];
           const byDay = {};
           for (const r of (Array.isArray(recentRows) ? recentRows : [])) {
-            const d = (r.created_at || '').substring(0, 10);
-            if (!d) continue;
+            if (!r.created_at) continue;
+            const d = berlinDate(new Date(r.created_at));
             byDay[d] = byDay[d] || { sent: 0, failed: 0, pending: 0 };
             byDay[d][r.status] = (byDay[d][r.status] || 0) + 1;
           }
           const daily = [];
           for (let i = 6; i >= 0; i--) {
-            const d = new Date(Date.now() - i * 86400000).toISOString().substring(0, 10);
+            const d = berlinDate(new Date(Date.now() - i * 86400000));
             daily.push({ date: d, ...(byDay[d] || { sent: 0, failed: 0, pending: 0 }) });
           }
           // 2026-06-07: FCM-Konfigurationsstatus mitliefern, damit das

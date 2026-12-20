@@ -3,10 +3,9 @@ import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import '../../services/wissen_service.dart' show WissenOrt;
 import '../../widgets/wissen/lese_begleiter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
-
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
@@ -20,9 +19,8 @@ import '../../widgets/lektion/lektion_bild.dart';
 import '../../widgets/lektion/lektion_quellen.dart';
 import '../../services/archive_video_service.dart'; // C3: kuratierte Modul-Videos
 import '../../services/gamification_service.dart';
-import '../../services/xp_retry_queue.dart';
+import '../../services/lektion_fortschritt.dart';
 import '../../services/module_rating_service.dart'; // ⭐ V-X5
-import '../../services/storage_service.dart'; // 📝 I1
 import '../../services/vorhang_lesson_notes_service.dart'; // 📝 I1
 import '../../services/vorhang_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -32,6 +30,7 @@ import 'vorhang_page_route.dart';
 import '../../widgets/wb/wb_world_home.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../utils/entwurf.dart';
 import '../../widgets/wb_empty_text.dart';
 import '../../services/upload_auth.dart';
 
@@ -60,6 +59,8 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
   static const _surface = Color(0xFF0F0809);
 
   bool _loading = true;
+  // An admin closed this lesson for the person.
+  bool _gesperrt = false;
   String? _error;
   Map<String, dynamic>? _module;
   Map<String, dynamic>? _progress;
@@ -103,6 +104,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
       setState(() {
         _module = (data['module'] as Map?)?.cast<String, dynamic>();
         _progress = (data['progress'] as Map?)?.cast<String, dynamic>();
+        _gesperrt = data['is_unlocked'] == false;
         _mischen();
         _loading = false;
         // pre-fill if already passed
@@ -205,66 +207,30 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
     required int scorePercent,
     required bool passed,
   }) async {
-    final user = Supabase.instance.client.auth.currentUser;
-    if (user == null) return;
     setState(() => _submittingProgress = true);
-    try {
-      final uri = Uri.parse('${ApiConfig.workerUrl}/api/vorhang/progress');
-      final res = await http
-          .post(
-            uri,
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              ...await identityHeaders(),
-            },
-            body: jsonEncode({
-              'user_id': user.id,
-              'module_code': widget.moduleCode,
-              'test_score': scorePercent,
-              'test_passed': passed,
-              'completed': passed,
-            }),
-          )
-          .timeout(const Duration(seconds: 12));
-
-      if (res.statusCode == 200 && passed) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final xpAwarded = (data['xp_awarded'] as num?)?.toInt() ?? 0;
-        final alreadyCompleted = data['already_completed'] == true;
-        if (xpAwarded > 0 && !alreadyCompleted) {
-          // Mirror in local gamification service. Failure -> Retry-Queue.
-          try {
-            await GamificationService().addXp(
-              'vorhang',
-              xpAwarded,
-              reason: 'vorhang_module:${widget.moduleCode}',
-              syncServer: false,
-            );
-          } catch (e) {
-            if (kDebugMode) {
-              debugPrint('vorhang_lesson_screen: XP-Sync fehlgeschlagen -> $e');
-            }
-            await XpRetryQueue.enqueue(
-              world: 'vorhang',
-              xp: xpAwarded,
-              reason: 'vorhang_module:${widget.moduleCode}',
-            );
-          }
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Geschafft. $xpAwarded Punkte für dich.'),
-                backgroundColor: _gold,
-              ),
-            );
-          }
-        }
-      }
-    } catch (_) {
-      // silent – user already sees quiz result
-    } finally {
-      if (mounted) setState(() => _submittingProgress = false);
+    final sendung = await LektionFortschritt.instance.sende(
+      welt: 'vorhang',
+      code: widget.moduleCode,
+      punktzahl: scorePercent,
+      bestanden: passed,
+    );
+    if (!mounted) return;
+    setState(() => _submittingProgress = false);
+    if (sendung.punkte > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Geschafft. ${sendung.punkte} Punkte für dich.'),
+          backgroundColor: _gold,
+        ),
+      );
+    } else if (passed && !sendung.gespeichert) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(LektionFortschritt.hinweisOffen),
+          backgroundColor: meldungFehler,
+          duration: Duration(seconds: 8),
+        ),
+      );
     }
   }
 
@@ -332,16 +298,53 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                   ? _buildError()
                   : _module == null
                       ? const SizedBox.shrink()
-                      : TabBarView(
-                          children: [
-                            _buildTheoryTab(),
-                            _buildCaseStudyTab(),
-                            _buildExerciseTab(),
-                            _buildTestTab(),
-                            _buildVideosTab(),
-                            _LessonNotesTab(moduleCode: widget.moduleCode),
-                          ],
-                        ),
+                      : _gesperrt
+                          ? _buildGesperrt()
+                          : TabBarView(
+                              children: [
+                                _buildTheoryTab(),
+                                _buildCaseStudyTab(),
+                                _buildExerciseTab(),
+                                _buildTestTab(),
+                                _buildVideosTab(),
+                                _LessonNotesTab(moduleCode: widget.moduleCode),
+                              ],
+                            ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGesperrt() {
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.lock_outline_rounded, color: _gold, size: 48),
+            SizedBox(height: 16),
+            Text(
+              'Diese Lektion ist gerade gesperrt',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: _gold,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Das Team hat sie für dich geschlossen. Andere Lektionen '
+              'findest du unter „Lernen“.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 14,
+                height: 1.4,
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -1335,17 +1338,19 @@ class _LessonNotesTab extends StatefulWidget {
 
 class _LessonNotesTabState extends State<_LessonNotesTab> {
   static const _gold = Color(0xFFFFDE66);
-  final _ctrl = TextEditingController();
+  late final _ctrl = EntwurfController('vorhang_notiz_${widget.moduleCode}');
   bool _loading = true;
+  bool _ladefehler = false;
   bool _saving = false;
   DateTime? _lastSavedAt;
 
-  String _userId() {
-    final s = StorageService();
-    return s.getMaterieProfile()?.userId ??
-        s.getEnergieProfile()?.userId ??
-        'anon';
-  }
+  /// Text the server has.
+  String _gesichert = '';
+  bool _nichtGesichert = false;
+  Timer? _timer;
+  Future<bool>? _lauf;
+
+  String? get _userId => Supabase.instance.client.auth.currentUser?.id;
 
   @override
   void initState() {
@@ -1353,43 +1358,115 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
     _load();
   }
 
+  @override
+  void dispose() {
+    _timer?.cancel();
+    if (!_loading && !_ladefehler) _sichere().ignore();
+    _ctrl.dispose();
+    super.dispose();
+  }
+
   Future<void> _load() async {
-    final n = await VorhangLessonNotesService.instance.getFor(
-      _userId(),
-      widget.moduleCode,
-    );
-    if (mounted) {
+    setState(() {
+      _loading = true;
+      _ladefehler = false;
+    });
+    try {
+      // Signs in first when there was no internet at the start.
+      if (_userId == null) await identityHeaders();
+      final n = await VorhangLessonNotesService.instance.getFor(
+        _userId!,
+        widget.moduleCode,
+      );
+      if (!mounted) return;
+      _gesichert = n?.body ?? '';
+      // Typed on this phone but not stored yet: newer than the server.
+      final offen = await _ctrl.laden();
+      if (!mounted) return;
+      if (!offen && _ctrl.text.isEmpty) {
+        _ctrl.text = _gesichert;
+        await _ctrl.gesichert();
+        if (!mounted) return;
+      }
       setState(() {
-        _ctrl.text = n?.body ?? '';
-        _lastSavedAt = n?.updatedAt;
+        _lastSavedAt = n?.updatedAt.toLocal();
+        _loading = false;
+      });
+      _sichere().ignore();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _ladefehler = true;
         _loading = false;
       });
     }
   }
 
+  void _getippt(String _) {
+    _timer?.cancel();
+    _timer = Timer(const Duration(seconds: 2), _sichere);
+  }
+
+  /// Stores the text on the server, one request after the other. The phone
+  /// keeps it until that worked. False when it did not.
+  Future<bool> _sichere() async {
+    _timer?.cancel();
+    while (_lauf != null) {
+      await _lauf;
+    }
+    final text = _ctrl.text;
+    if (text == _gesichert) return true;
+    final lauf = _schicke(text);
+    _lauf = lauf;
+    try {
+      return await lauf;
+    } finally {
+      _lauf = null;
+    }
+  }
+
+  Future<bool> _schicke(String text) async {
+    final userId = _userId;
+    final saved = userId == null
+        ? null
+        : await VorhangLessonNotesService.instance.save(
+            userId: userId,
+            moduleCode: widget.moduleCode,
+            body: text,
+          );
+    if (saved != null) {
+      _gesichert = text;
+      if (_ctrl.text == text) await _ctrl.gesichert();
+    }
+    if (mounted) {
+      setState(() {
+        _nichtGesichert = saved == null;
+        if (saved != null) _lastSavedAt = saved.updatedAt.toLocal();
+      });
+    }
+    return saved != null;
+  }
+
   Future<void> _save() async {
     setState(() => _saving = true);
-    final saved = await VorhangLessonNotesService.instance.save(
-      userId: _userId(),
-      moduleCode: widget.moduleCode,
-      body: _ctrl.text,
-    );
+    final ok = await _sichere();
     if (!mounted) return;
-    setState(() {
-      _saving = false;
-      _lastSavedAt = saved?.updatedAt ?? DateTime.now();
-    });
+    setState(() => _saving = false);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(saved != null ? '📝 Gespeichert' : '❌ Fehler'),
-        duration: const Duration(seconds: 2),
+        content: Text(ok
+            ? 'Gespeichert'
+            : 'Noch nicht gespeichert. Dein Text bleibt auf diesem Handy und '
+                'wird gesendet, wenn du die Notizen wieder öffnest.'),
+        duration: Duration(seconds: ok ? 2 : 6),
       ),
     );
   }
 
   Future<void> _exportAll() async {
+    await _sichere();
     final md = await VorhangLessonNotesService.instance.exportMarkdown(
-      _userId(),
+      _userId ?? '',
     );
     if (!mounted) return;
     showDialog(
@@ -1425,6 +1502,32 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
     if (_loading) {
       return const WBLoading(world: WBWorld.vorhang);
     }
+    if (_ladefehler) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text(
+                'Deine Notizen laden gerade nicht. Bitte prüfe dein Internet.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.white70, fontSize: 14),
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: _load,
+                icon: const Icon(Icons.refresh, color: _gold),
+                label: const Text(
+                  'Erneut versuchen',
+                  style: TextStyle(color: _gold),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 110, 16, 16),
       child: Column(
@@ -1434,14 +1537,21 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
             children: [
               const Icon(Icons.note_alt_outlined, color: _gold, size: 18),
               const SizedBox(width: 8),
-              const Text(
-                'Deine Notizen zu dieser Lektion',
-                style: TextStyle(color: _gold, fontWeight: FontWeight.w700),
+              const Expanded(
+                child: Text(
+                  'Deine Notizen zu dieser Lektion',
+                  style: TextStyle(color: _gold, fontWeight: FontWeight.w700),
+                ),
               ),
-              const Spacer(),
-              if (_lastSavedAt != null)
+              const SizedBox(width: 8),
+              if (_nichtGesichert)
+                const Text(
+                  'Noch nicht gespeichert',
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                )
+              else if (_lastSavedAt != null)
                 Text(
-                  'Zuletzt: ${_lastSavedAt!.hour.toString().padLeft(2, '0')}:${_lastSavedAt!.minute.toString().padLeft(2, '0')}',
+                  'Gespeichert: ${_lastSavedAt!.hour.toString().padLeft(2, '0')}:${_lastSavedAt!.minute.toString().padLeft(2, '0')}',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 12,
@@ -1453,6 +1563,7 @@ class _LessonNotesTabState extends State<_LessonNotesTab> {
           Expanded(
             child: TextField(
               controller: _ctrl,
+              onChanged: _getippt,
               maxLines: null,
               expands: true,
               textAlignVertical: TextAlignVertical.top,

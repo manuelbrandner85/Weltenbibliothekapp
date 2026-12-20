@@ -20,7 +20,6 @@ const symbolVorschlaege = [
   'Hexagramm',
   'Fleur-de-lis',
   'Doppeladler',
-  'Triskele',
   'Hamsa',
 ];
 

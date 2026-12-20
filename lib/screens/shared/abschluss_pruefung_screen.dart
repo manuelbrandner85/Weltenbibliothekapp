@@ -3,11 +3,11 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 import '../../services/branch_boss_test_service.dart';
 import '../../services/gamification_service.dart';
 import '../../services/lektion_fragen.dart';
-import '../../services/storage_service.dart';
 import '../../services/xp_retry_queue.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/lektion/frage_karte.dart';
@@ -141,6 +141,31 @@ class _AbschlussPruefungScreenState extends State<AbschlussPruefungScreen> {
   late BossTest _test = _neu();
   BossAttemptResult? _ergebnis;
 
+  /// Passed on an earlier visit: no points this time.
+  bool _schonBestanden = false;
+  Future<void>? _frueher;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.speichern == null) _frueher = _pruefeFrueher();
+  }
+
+  String? get _userId => Supabase.instance.client.auth.currentUser?.id;
+
+  Future<void> _pruefeFrueher() async {
+    try {
+      final userId = _userId;
+      if (userId == null) return;
+      _schonBestanden = await BranchBossTestService.instance
+          .schonBestanden(userId, widget.test.branch)
+          .timeout(const Duration(seconds: 10));
+      if (mounted) setState(() {});
+    } catch (e) {
+      if (kDebugMode) debugPrint('abschluss: earlier result unknown: $e');
+    }
+  }
+
   BossTest _neu() => widget.test.mitFragen(
       mischeFragen(widget.test.questions, _zufall)..shuffle(_zufall));
 
@@ -172,21 +197,26 @@ class _AbschlussPruefungScreenState extends State<AbschlussPruefungScreen> {
   }
 
   Future<void> _speichern(BossAttemptResult ergebnis) async {
-    final storage = StorageService();
-    final userId = storage.getMaterieProfile()?.userId ??
-        storage.getEnergieProfile()?.userId ??
-        'anon';
-    final gemerkt = await BranchBossTestService.instance.recordAttempt(
-      userId: userId,
-      branch: _test.branch,
-      result: ergebnis,
-    );
+    // Before the new result is stored, else every pass looks like a repeat.
+    await _frueher;
+    final userId = _userId;
+    final gemerkt = userId != null &&
+        await BranchBossTestService.instance.recordAttempt(
+          userId: userId,
+          branch: _test.branch,
+          result: ergebnis,
+        );
     if (!gemerkt) {
       _melde('Dein Ergebnis konnte nicht gespeichert werden.');
     }
     if (!ergebnis.passed) return;
     final welt = widget.world.name;
     GamificationService().checkAndUpdateStreak(welt).ignore();
+    if (_schonBestanden) return;
+    if (userId != null) {
+      await BranchBossTestService.instance
+          .merkeBestanden(userId, _test.branch);
+    }
     final grund = 'boss_test_${_test.branch}';
     try {
       await GamificationService().addXp(welt, _test.xpReward, reason: grund);
@@ -258,7 +288,7 @@ class _AbschlussPruefungScreenState extends State<AbschlussPruefungScreen> {
                 Text(
                   '${ergebnis.correctCount} von ${ergebnis.totalCount} '
                   'Antworten sind richtig.'
-                  '${ergebnis.passed ? ' Dafür gibt es ${_test.xpReward} Punkte.' : ' Du brauchst $noetig.'}'
+                  '${!ergebnis.passed ? ' Du brauchst $noetig.' : _schonBestanden ? ' Die Punkte dafür hast du schon bekommen.' : ' Dafür gibt es ${_test.xpReward} Punkte.'}'
                   ' Unter jeder Frage steht, warum die Antwort stimmt.',
                   style: const TextStyle(
                     color: Colors.white70,

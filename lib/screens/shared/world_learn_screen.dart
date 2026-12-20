@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../services/lektion_fortschritt.dart';
 import '../../services/unified_profile_service.dart';
 import '../../services/ursprung_service.dart';
 import '../../services/vorhang_service.dart';
@@ -50,6 +51,7 @@ class WorldModules {
   final int completed;
 
   static Future<WorldModules> load(WBWorld world) async {
+    LektionFortschritt.instance.nachsenden().ignore();
     final userId = Supabase.instance.client.auth.currentUser?.id ??
         UnifiedProfileService.instance.userId;
     final data = world == WBWorld.vorhang
@@ -91,9 +93,14 @@ class WorldModules {
     return null;
   }
 
+  static String _fertigAm(WorldModule m) {
+    final p = m['progress'];
+    return p is Map ? '${p['completed_at'] ?? ''}' : '';
+  }
+
   List<WorldModule> get lastCompleted {
     final done = _all.where((m) => m['is_completed'] == true).toList()
-      ..sort((a, b) => moduleCode(b).compareTo(moduleCode(a)));
+      ..sort((a, b) => _fertigAm(b).compareTo(_fertigAm(a)));
     return done.take(3).toList();
   }
 }

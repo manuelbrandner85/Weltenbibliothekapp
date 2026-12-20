@@ -35,12 +35,16 @@ class _AdminBadges {
   final int pendingUsernameRequests;
   final int failedPushes;
   final int pendingVideos;
+
+  /// Objections, deletions, returns and account links nobody answered yet.
+  final int accountRequests;
   final bool maintenanceFlag;
   const _AdminBadges({
     this.openReports = 0,
     this.pendingUsernameRequests = 0,
     this.failedPushes = 0,
     this.pendingVideos = 0,
+    this.accountRequests = 0,
     this.maintenanceFlag = false,
   });
 }
@@ -199,7 +203,8 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     icon: Icons.auto_awesome,
     title: 'Werkstatt',
     subtitle: 'Module und Werkzeuge mit KI bauen',
-    visible: (r) => AppRoles.canEditContent(r) || AppRoles.isRootAdmin(r),
+    // The server lets only admins build modules.
+    visible: AppRoles.canCreateAnnouncements,
     build: (c) => c.admin.isRootAdmin
         ? _WerkstattTab(accent: c.accent, accentBright: c.accentBright)
         : _ModuleWorkshopTab(
@@ -239,8 +244,9 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     group: 'mitglieder',
     icon: Icons.manage_accounts_rounded,
     title: 'Nutzer',
-    subtitle: 'Suchen, sperren, Rollen und Notizen',
+    subtitle: 'Suchen, sperren, Rollen, Anträge und Notizen',
     visible: AppRoles.canViewUserList,
+    badge: (b) => b.accountRequests,
     build: (c) => _UsersTab(
         key: ValueKey('users-${c.userQuery.isEmpty ? '_' : c.userQuery}'),
         world: 'all',
@@ -301,7 +307,7 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
       accent: c.accent,
       accentBright: c.accentBright,
       isRootAdmin: c.admin.isRootAdmin,
-      canDelete: AppRoles.isAdmin(c.admin.role),
+      canDelete: AppRoles.canViewAuditLog(c.admin.role),
       adminName: c.admin.username ?? '',
       onOpenUser: AppRoles.canViewUserList(c.admin.role)
           ? (name) => c.open('users', query: name)

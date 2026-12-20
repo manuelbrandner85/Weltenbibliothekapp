@@ -155,8 +155,8 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
     final weather = _result?['weather'] as Map<String, dynamic>?;
     final wikipedia =
         (_result?['wikipedia'] as List?)?.cast<Map<String, dynamic>>() ?? [];
-    final lat = geo?['lat'] as double?;
-    final lon = geo?['lon'] as double?;
+    final lat = (geo?['lat'] as num?)?.toDouble();
+    final lon = (geo?['lon'] as num?)?.toDouble();
 
     return WBScaffold(
       world: WBWorld.materie,

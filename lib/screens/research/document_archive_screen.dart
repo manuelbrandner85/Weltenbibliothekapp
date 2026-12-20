@@ -106,6 +106,10 @@ class _ArchiveTabState extends State<_ArchiveTab> {
 
   List<Map<String, dynamic>> _docs = [];
   bool _loading = true;
+  bool _failed = false;
+
+  /// The newest search; answers of earlier ones are dropped.
+  int _run = 0;
 
   @override
   void initState() {
@@ -121,6 +125,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
   }
 
   Future<void> _load() async {
+    final run = ++_run;
     setState(() => _loading = true);
     try {
       final client = supabase;
@@ -131,18 +136,20 @@ class _ArchiveTabState extends State<_ArchiveTab> {
             'title.ilike.%$search%,extracted_text.ilike.%$search%,translated_text.ilike.%$search%');
       }
       final res = await q.order('downloaded_at', ascending: false).limit(100);
-      if (!mounted) return;
+      if (!mounted || run != _run) return;
       setState(() {
         _docs = (res as List)
             .map((e) => Map<String, dynamic>.from(e as Map))
             .toList();
+        _failed = false;
         _loading = false;
       });
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Archive load: $e');
-      if (!mounted) return;
+      if (!mounted || run != _run) return;
       setState(() {
         _docs = [];
+        _failed = true;
         _loading = false;
       });
     }
@@ -187,12 +194,21 @@ class _ArchiveTabState extends State<_ArchiveTab> {
         Expanded(
           child: _loading
               ? const WBListLoading()
+              : _failed
+              ? SingleChildScrollView(
+                  child: WBErrorState(
+                    title: 'Die Dokumente laden gerade nicht',
+                    onRetry: _load,
+                  ),
+                )
               : _docs.isEmpty
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
                         child: WBEmptyText(
-                          'Noch keine Dokumente.\nUnter „Hinzufügen“ kannst du ein PDF laden.',
+                          _searchCtrl.text.trim().isEmpty
+                              ? 'Noch keine Dokumente.\nUnter „Hinzufügen“ kannst du ein PDF laden.'
+                              : 'Kein Dokument enthält dieses Wort.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.5),

@@ -62,7 +62,7 @@ test('the second warning closes the chat for a day, the third the account for a 
   const push = async () => ({ inApp: true });
   const now = Date.parse('2026-12-20T12:00:00Z');
   const two = await withFetch(people({ warnings: 2 }), () => warnPerson({}, mod, ID, 'Spam', push, now));
-  assert.equal(two.calls.find((c) => c.url.includes('/user_restrictions')).body.expires_at, '2026-12-21T12:00:00.000Z');
+  assert.equal(two.calls.find((c) => c.method === 'POST' && c.url.includes('/user_restrictions')).body.expires_at, '2026-12-21T12:00:00.000Z');
   const three = await withFetch(people({ warnings: 3 }), () => warnPerson({}, mod, ID, 'Spam', push, now));
   assert.equal(three.result.auto_banned, true);
   assert.equal(three.calls.find((c) => c.url.includes('/admin_bans')).body.expires_at, '2026-12-27T12:00:00.000Z');

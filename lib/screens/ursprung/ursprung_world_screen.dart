@@ -16,6 +16,7 @@ import '../../services/haptic_service.dart';
 import '../../features/admin/state/admin_state.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_floating_nav.dart';
+import '../../widgets/wb/wb_back_home.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../profile_settings_screen.dart';
@@ -94,87 +95,91 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
       const MediathekScreen(world: 'ursprung', embedded: true),
     ];
 
-    return Theme(
-      data: WbDesign.themeFor(context, 'ursprung'),
-      child: WBScaffold(
-        world: WBWorld.ursprung,
-        fullWidth: true,
-        extendBody: true,
-        appBar: WBGlassAppBar(
+    return WBBackHome(
+      atHome: _currentIndex == 0,
+      onHome: () => setState(() => _currentIndex = 0),
+      child: Theme(
+        data: WbDesign.themeFor(context, 'ursprung'),
+        child: WBScaffold(
           world: WBWorld.ursprung,
-          showWorldSwitcher: true,
-          // On the start page the mentor has his own area at the top.
-          showMentor: _currentIndex != 0,
-          titleWidget: Text(
-            'Ursprung',
-            style: GoogleFonts.inter(
-              fontWeight: FontWeight.w300,
-              fontSize: 20,
-              letterSpacing: 0,
-              color: Colors.white,
+          fullWidth: true,
+          extendBody: true,
+          appBar: WBGlassAppBar(
+            world: WBWorld.ursprung,
+            showWorldSwitcher: true,
+            // On the start page the mentor has his own area at the top.
+            showMentor: _currentIndex != 0,
+            titleWidget: Text(
+              'Ursprung',
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.w300,
+                fontSize: 20,
+                letterSpacing: 0,
+                color: Colors.white,
+              ),
             ),
+            actions: _buildAppBarActions(context, adminState),
           ),
-          actions: _buildAppBarActions(context, adminState),
-        ),
-        body: Stack(
-          children: [
-            // Ambient particles
-            const Positioned.fill(
-              child: WBAmbientParticles(world: WBWorld.ursprung, count: 35),
-            ),
+          body: Stack(
+            children: [
+              // Ambient particles
+              const Positioned.fill(
+                child: WBAmbientParticles(world: WBWorld.ursprung, count: 35),
+              ),
 
-            // Tab content (admin crown sits in the title bar)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 80),
-              child: Column(
-                children: [
-                  // Responsive: keep tab content centered + width-bounded on
-                  // tablet/desktop; phones (<= 600 px) render unchanged.
-                  Expanded(
-                    child: WBTabSwitcher(
-                      index: _currentIndex,
-                      child: WbColumn(
-                        // Start page and map use the whole window.
-                        fullWidth: _currentIndex == 0 || _currentIndex == 3,
-                        child: tabs[_currentIndex],
+              // Tab content (admin crown sits in the title bar)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 80),
+                child: Column(
+                  children: [
+                    // Responsive: keep tab content centered + width-bounded on
+                    // tablet/desktop; phones (<= 600 px) render unchanged.
+                    Expanded(
+                      child: WBTabSwitcher(
+                        index: _currentIndex,
+                        child: WbColumn(
+                          // Start page and map use the whole window.
+                          fullWidth: _currentIndex == 0 || _currentIndex == 3,
+                          child: tabs[_currentIndex],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
 
-            // Vignette als oberster atmosphärischer Layer
-            const Positioned.fill(
-              child: IgnorePointer(child: WBVignette()),
-            ),
-
-            // Day-phase atmospheric scrim
-            const Positioned.fill(
-              child: IgnorePointer(
-                child: TimeOfDayOverlay(world: 'ursprung'),
+              // Vignette als oberster atmosphärischer Layer
+              const Positioned.fill(
+                child: IgnorePointer(child: WBVignette()),
               ),
-            ),
 
-            // Floating Bottom-Nav
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: WBFloatingNav(
-                world: WBWorld.ursprung,
-                activeIndex: _currentIndex,
-                items: const [
-                  WBFloatingNavItem(icon: Icons.home, label: 'Home'),
-                  WBFloatingNavItem(icon: Icons.search, label: 'Recherche'),
-                  WBFloatingNavItem(icon: Icons.people, label: 'Community'),
-                  WBFloatingNavItem(icon: Icons.map, label: 'Karte'),
-                  WBFloatingNavItem(icon: Icons.menu_book, label: 'Wissen'),
-                  WBFloatingNavItem(
-                      icon: Icons.play_circle_outline, label: 'Videos'),
-                ],
-                onChanged: (i) => setState(() => _currentIndex = i),
+              // Day-phase atmospheric scrim
+              const Positioned.fill(
+                child: IgnorePointer(
+                  child: TimeOfDayOverlay(world: 'ursprung'),
+                ),
               ),
-            ),
-          ],
+
+              // Floating Bottom-Nav
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: WBFloatingNav(
+                  world: WBWorld.ursprung,
+                  activeIndex: _currentIndex,
+                  items: const [
+                    WBFloatingNavItem(icon: Icons.home, label: 'Home'),
+                    WBFloatingNavItem(icon: Icons.search, label: 'Recherche'),
+                    WBFloatingNavItem(icon: Icons.people, label: 'Community'),
+                    WBFloatingNavItem(icon: Icons.map, label: 'Karte'),
+                    WBFloatingNavItem(icon: Icons.menu_book, label: 'Wissen'),
+                    WBFloatingNavItem(
+                        icon: Icons.play_circle_outline, label: 'Videos'),
+                  ],
+                  onChanged: (i) => setState(() => _currentIndex = i),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

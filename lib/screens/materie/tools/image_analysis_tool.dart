@@ -214,8 +214,10 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
           ])),
 
           OsintSourceBanner(
-            source: 'Bild-Metadaten und KI-/Manipulations-Hinweise über den '
-                'Weltenbibliothek-Worker. Reverse-Suche extern verlinkt. ',
+            source: 'Dateiangaben und, wenn vorhanden, Kameradaten (EXIF) über '
+                'den Weltenbibliothek-Worker. Ob ein Bild von einer KI stammt '
+                'oder bearbeitet wurde, prüft dieses Werkzeug nicht. Die '
+                'Bildsuche öffnet andere Webseiten. ',
             accent: _kAccent,
             sources: [
               OsintSource('TinEye', 'https://tineye.com/search'),

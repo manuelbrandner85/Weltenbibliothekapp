@@ -105,6 +105,11 @@ class ProfileRestoreService {
         }
       }
 
+      // The account the person asked for is back.
+      if (materieRestored || energieRestored) {
+        await ProfileSyncService.clearClaim();
+      }
+
       if (kDebugMode && (materieRestored || energieRestored)) {
         debugPrint(
             '✅ ProfileRestore: Wiederhergestellt – Materie=$materieRestored, Energie=$energieRestored');

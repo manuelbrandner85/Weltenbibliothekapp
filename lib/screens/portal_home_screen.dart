@@ -255,12 +255,10 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       _gyroscopeSubscription = gyroscopeEventStream(
         samplingPeriod: SensorInterval.gameInterval,
       ).listen((GyroscopeEvent event) {
-        if (mounted) {
-          setState(() {
-            _gyroX = (event.y * 8).clamp(-15.0, 15.0);
-            _gyroY = (event.x * 8).clamp(-15.0, 15.0);
-          });
-        }
+        // No setState: nothing on the page reads these values at the moment,
+        // and the sensor rebuilt the whole portal many times a second.
+        _gyroX = (event.y * 8).clamp(-15.0, 15.0);
+        _gyroY = (event.x * 8).clamp(-15.0, 15.0);
       });
     } catch (_) {
       // Gyroscope not available on this device/emulator - silent fail.

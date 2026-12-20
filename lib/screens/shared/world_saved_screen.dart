@@ -21,6 +21,7 @@ import '../materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../materie/kaninchenbau/screens/my_investigations_screen.dart';
 import '../wissen/buecher/buchseite.dart';
 import '../wissen/cinematic_book_reader_screen.dart';
+import '../wissen/wissen_ort.dart' show WissenArtikelScreen;
 import 'knowledge_reader_mode.dart';
 
 class WorldSavedScreen extends StatelessWidget {
@@ -65,6 +66,17 @@ class WorldSavedScreen extends StatelessWidget {
     );
   }
 
+  static final _uuid = RegExp(r'^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-');
+
+  /// The article behind a favourite. Older ones carry it only as their id.
+  static String? _articleId(Favorite f) {
+    final id = f.metadata?['article_id'];
+    if (id != null) return '$id';
+    return f.type == FavoriteType.research && _uuid.hasMatch(f.id)
+        ? f.id
+        : null;
+  }
+
   Future<List<_Saved>> _favorites() async {
     await FavoritesService.init();
     final list = [...FavoritesService.getAllFavorites()]
@@ -80,10 +92,17 @@ class WorldSavedScreen extends StatelessWidget {
               await launchUrl(uri, mode: LaunchMode.externalApplication);
               return;
             }
+            final article = _articleId(f);
             await Navigator.push<void>(
               context,
               MaterialPageRoute(
-                builder: (_) => KaninchenbauScreen(initialTopic: f.title),
+                builder: (_) => article == null
+                    ? KaninchenbauScreen(initialTopic: f.title)
+                    : WissenArtikelScreen(
+                        id: article,
+                        titel: f.title,
+                        welt: '${f.metadata?['world'] ?? world.name}',
+                      ),
               ),
             );
           },
@@ -97,27 +116,27 @@ class WorldSavedScreen extends StatelessWidget {
     final key = '${world.name}_bookmarks';
     final ids = prefs.getStringList(key) ?? const [];
     if (ids.isEmpty) return const [];
-    final posts = await CommunityService().fetchPosts(
+    final posts = await CommunityService().fetchPostsByIds(
+      ids,
       worldType: WorldType.values.byName(world.name),
     );
     return [
       for (final p in posts)
-        if (ids.contains(p.id))
-          _Saved(
-            title: p.content,
-            sub: p.authorUsername,
-            open: (context) => _showText(context, p.authorUsername, p.content),
-            remove: () async {
-              final now = prefs.getStringList(key) ?? const [];
-              await prefs.setStringList(
-                key,
-                [
-                  for (final id in now)
-                    if (id != p.id) id,
-                ],
-              );
-            },
-          ),
+        _Saved(
+          title: p.content,
+          sub: p.authorUsername,
+          open: (context) => _showText(context, p.authorUsername, p.content),
+          remove: () async {
+            final now = prefs.getStringList(key) ?? const [];
+            await prefs.setStringList(
+              key,
+              [
+                for (final id in now)
+                  if (id != p.id) id,
+              ],
+            );
+          },
+        ),
     ];
   }
 

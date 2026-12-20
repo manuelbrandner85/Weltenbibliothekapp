@@ -151,6 +151,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
   Future<void> _stop() async {
     _timer?.cancel();
     if (_audioOn) await _player.stop();
+    if (!mounted) return;
     setState(() {
       _isRunning = false;
       _audioOn = false;
@@ -161,11 +162,12 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
     _timer?.cancel();
     final level = _levels[_selectedLevelIdx];
     final actualMinutes = (_elapsedSeconds / 60).round();
+    final tonAn = _audioOn;
     setState(() {
       _isRunning = false;
       _audioOn = false;
     });
-    if (_audioOn) await _player.stop();
+    if (tonAn) await _player.stop();
 
     try {
       final user = Supabase.instance.client.auth.currentUser;

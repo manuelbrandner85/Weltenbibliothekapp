@@ -20,7 +20,7 @@ class OfflineActionResolved {
   /// The id returned by [OfflineSyncService.queueAction].
   final String actionId;
 
-  /// true = delivered, false = given up (dropped after retries).
+  /// true = delivered, false = given up (refused by the server or too old).
   final bool sent;
 }
 
@@ -125,7 +125,8 @@ class OfflineSyncService extends ChangeNotifier {
   DateTime? get lastSyncTime => _lastSyncTime;
   int get pendingActionsCount => _pendingActions;
 
-  static const int _maxRetryAttempts = 3;
+  /// A queued action is kept this long when it just does not get through.
+  static const Duration maxAge = Duration(days: 7);
   static const Duration _syncInterval = Duration(seconds: 30);
   Timer? _syncTimer;
 
@@ -281,26 +282,25 @@ class OfflineSyncService extends ChangeNotifier {
             ok++;
             _resolvedController.add(OfflineActionResolved(action.id,
                 sent: result == _ExecResult.done));
-          } else if (result == _ExecResult.defer) {
-            // Nobody signed in yet: keep it without burning a retry.
-          } else {
-            final retries = action.retryCount + 1;
-            if (retries >= _maxRetryAttempts) {
-              await db.delete('offline_actions',
-                  where: 'id = ?', whereArgs: [action.id]);
-              fail++;
-              _resolvedController
-                  .add(OfflineActionResolved(action.id, sent: false));
-              ErrorReportingService().reportError(
-                error: 'Offline action max retries exceeded',
-                context: 'Offline Sync - Max Retries',
-                additionalData: {'action_type': action.type.name},
-              );
-            } else {
-              await db.update('offline_actions', {'retry_count': retries},
-                  where: 'id = ?', whereArgs: [action.id]);
-            }
+          } else if (isExpired(action.timestamp, DateTime.now())) {
+            await db.delete('offline_actions',
+                where: 'id = ?', whereArgs: [action.id]);
+            fail++;
+            _resolvedController
+                .add(OfflineActionResolved(action.id, sent: false));
+            ErrorReportingService().reportError(
+              error: 'Offline action expired',
+              context: 'Offline Sync - Expired',
+              additionalData: {'action_type': action.type.name},
+            );
+          } else if (result == _ExecResult.retry) {
+            // Weak connection or server trouble: it stays until it gets
+            // through, the number of attempts is only counted.
+            await db.update(
+                'offline_actions', {'retry_count': action.retryCount + 1},
+                where: 'id = ?', whereArgs: [action.id]);
           }
+          // defer: nobody or somebody else is signed in, try again later.
         } catch (e) {
           if (kDebugMode) debugPrint('❌ OfflineSync: action error - $e');
           fail++;
@@ -356,6 +356,44 @@ class OfflineSyncService extends ChangeNotifier {
     return appUserId != null && appUserId.isNotEmpty && owner == appUserId;
   }
 
+  /// Whether a waiting action is too old to be sent any more.
+  @visibleForTesting
+  static bool isExpired(DateTime queued, DateTime now) =>
+      now.difference(queued) > maxAge;
+
+  /// True when the server said no and asking again changes nothing. A weak
+  /// connection, server trouble, an expired sign-in (401) or "too fast" (429)
+  /// are not final.
+  @visibleForTesting
+  static bool isFinalRefusal(Object error) {
+    final status = error is ChatSendRefused
+        ? error.statusCode
+        // Edit and delete report "… fehlgeschlagen (403)".
+        : int.tryParse(
+            RegExp(r'\((\d{3})\)$').firstMatch('$error')?.group(1) ?? '');
+    if (status == null || status < 400 || status >= 500) return false;
+    return !const {401, 408, 425, 429}.contains(status);
+  }
+
+  /// Whether [messages] of the room already hold the queued [text] of this
+  /// person. Two minutes of tolerance for a phone clock that runs ahead.
+  @visibleForTesting
+  static bool alreadyDelivered(
+    List<Map<String, dynamic>> messages, {
+    required String userId,
+    required String text,
+    required DateTime queued,
+  }) {
+    final since = queued.subtract(const Duration(minutes: 2));
+    return messages.any((m) {
+      final at = DateTime.tryParse('${m['created_at'] ?? ''}');
+      return m['user_id'] == userId &&
+          '${m['message'] ?? ''}'.trim() == text.trim() &&
+          at != null &&
+          at.isAfter(since);
+    });
+  }
+
   Future<_ExecResult> _executeAction(OfflineAction action) async {
     final api = CloudflareApiService();
     // User-Revalidation: queued actions belong to the user who was logged in when
@@ -385,27 +423,29 @@ class OfflineSyncService extends ChangeNotifier {
     }
     if (!ownerMatches(
         owner: queuedUserId, authUid: currentUserId, appUserId: appUserId)) {
-      // Bundle 4.4: Vorher hart-droppen — riskant wenn User kurz in
-      // anonymer Session ist (z.B. zwischen Logout-Trigger und Re-Login).
-      // Jetzt: erst nach 5 Versuchen mit fremdem User droppen, sonst
-      // deferred (return false → Action bleibt in Queue, nächster Tick
-      // versucht erneut sobald der echte User wieder eingeloggt ist).
-      if (action.retryCount >= 5) {
-        if (kDebugMode) {
-          debugPrint('⚠️  OfflineSync: $queuedUserId ≠ $currentUserId nach '
-              '5 Versuchen → drop');
-        }
-        return _ExecResult.dropped;
-      }
+      // Kann nur kurz so sein (z.B. zwischen Logout-Trigger und Re-Login):
+      // aufschieben, bis der echte User wieder da ist, höchstens [maxAge].
       if (kDebugMode) {
-        debugPrint('⏸  OfflineSync: $queuedUserId ≠ $currentUserId '
-            '(${action.retryCount}/5) → defer');
+        debugPrint('⏸  OfflineSync: $queuedUserId ≠ $currentUserId → defer');
       }
-      return _ExecResult.retry;
+      return _ExecResult.defer;
     }
     try {
       switch (action.type) {
         case OfflineActionType.sendMessage:
+          // An earlier attempt may have arrived although its answer was lost.
+          if (action.retryCount > 0 &&
+              alreadyDelivered(
+                await api.getChatMessages(
+                  action.data['roomId'] ?? '',
+                  realm: action.data['realm'] ?? 'energie',
+                ),
+                userId: currentUserId,
+                text: '${action.data['message'] ?? ''}',
+                queued: action.timestamp,
+              )) {
+            return _ExecResult.done;
+          }
           await api.sendChatMessage(
             roomId: action.data['roomId'] ?? '',
             realm: action.data['realm'] ?? 'energie',
@@ -463,7 +503,7 @@ class OfflineSyncService extends ChangeNotifier {
       }
     } catch (e) {
       if (kDebugMode) debugPrint('❌ OfflineSync: execute failed - $e');
-      return _ExecResult.retry;
+      return isFinalRefusal(e) ? _ExecResult.dropped : _ExecResult.retry;
     }
   }
 

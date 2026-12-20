@@ -216,6 +216,7 @@ Future<bool> _isPushTypeAllowedFromPrefs(String type) async {
       key = 'push_pref_chat';
       break;
     case 'mention':
+    case 'chat_mention':
       key = 'push_pref_mention';
       break;
     case 'reply':
@@ -236,6 +237,8 @@ Future<bool> _isPushTypeAllowedFromPrefs(String type) async {
       key = 'push_pref_article';
       break;
     case 'achievement':
+    case 'level_up':
+    case 'weekly_summary':
     case 'system':
       key = 'push_pref_system';
       break;
@@ -578,6 +581,7 @@ class PushNotificationManager with WidgetsBindingObserver {
       final res = await http
           .get(
             Uri.parse('${ApiConfig.workerUrl}/api/push/debug?user_id=$uid'),
+            headers: await identityHeaders(),
           )
           .timeout(const Duration(seconds: 8));
       if (res.statusCode != 200) return;

@@ -7,6 +7,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { sendDataToProfiles } from '../lib/push.js';
 import { roomAdminJwt } from '../lib/live_lead.js';
+import { profileForUid } from '../lib/actor.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const RING_SECONDS = 45;
@@ -130,6 +131,15 @@ export function isCallRoom(roomName) {
   return /^call_[0-9a-f]{32}$/.test(String(roomName || ''));
 }
 
+/// Who is calling: members of a call are profiles, the app signs in with an
+/// id of its own when the profile is bound to it. [out] turns the profile id
+/// in an answer back into the id the app knows itself by.
+export async function callPerson(env, uid) {
+  const me = String((await profileForUid(env, uid))?.id || uid);
+  const out = (data) => (me === uid ? data : JSON.parse(JSON.stringify(data).replaceAll(me, uid)));
+  return { me, out };
+}
+
 export async function mayJoinCall(env, identity, roomName) {
   if (!UUID_RE.test(String(identity || ''))) return false;
   try {
@@ -147,14 +157,14 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
   if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse(BUSY, 503);
 
   const user = await verifyAnonJwt(request, env);
-  const me = user?.sub;
-  if (!me || !UUID_RE.test(me)) return errorResponse('Bitte melde dich neu an, dann klappt der Anruf.', 401);
+  if (!UUID_RE.test(String(user?.sub || ''))) return errorResponse('Bitte melde dich neu an, dann klappt der Anruf.', 401);
+  const { me, out } = await callPerson(env, user.sub);
 
   try {
     if (path === '/api/call/history') {
       const lim = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 1), 200);
       const calls = await rpc(env, 'call_history', { p_me: me, p_limit: lim });
-      return jsonResponse({ calls: Array.isArray(calls) ? calls : [] });
+      return jsonResponse({ calls: Array.isArray(calls) ? out(calls) : [] });
     }
     if (path === '/api/call/reach') {
       // Before ringing: "Nicht stören" or in a live room. Only the state
@@ -183,7 +193,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       if (!UUID_RE.test(id)) return errorResponse('Kein Anruf.', 400);
       const call = await rpc(env, 'call_state', { p_me: me, p_call: id });
       if (!call) return errorResponse('Kein Anruf.', 404);
-      return jsonResponse({ call });
+      return jsonResponse({ call: out(call) });
     }
 
     // Needs no call id: empties my whole log.
@@ -239,7 +249,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       const reached = ring.length
         ? await sendDataToProfiles(env, pushAuthOf(env), ring, data, RING_SECONDS)
         : 0;
-      return jsonResponse({ call, rang: ring.length, reached });
+      return jsonResponse({ call: out(call), rang: ring.length, reached });
     }
 
     if (!UUID_RE.test(callId)) return errorResponse('Kein Anruf.', 400);
@@ -252,7 +262,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       ctx?.waitUntil?.(sendDataToProfiles(env, pushAuthOf(env), [me],
         { type: 'call_cancel', call_id: callId, reason: 'answered',
           title: 'Anruf angenommen', body: 'Der Anruf läuft auf einem anderen Gerät.' }, 30));
-      return jsonResponse({ call });
+      return jsonResponse({ call: out(call) });
     }
 
     if (path === '/api/call/leave') {
@@ -295,7 +305,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
         const send = Promise.all(sends);
         if (ctx?.waitUntil) ctx.waitUntil(send); else await send;
       }
-      return jsonResponse({ call });
+      return jsonResponse({ call: out(call) });
     }
 
     if (path === '/api/call/forget') {

@@ -75,6 +75,7 @@ import 'cards/oc_network_card.dart';
 import 'cards/corpwatch_card.dart';
 import 'services/kb_history_service.dart';
 import 'services/osint_apis.dart';
+import '../../../widgets/wb/wb_back_home.dart';
 import 'services/saved_threads_service.dart';
 import 'models/kb_sources.dart';
 import 'models/thread.dart';
@@ -820,6 +821,10 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
   }
 
   void _close() {
+    if (_virgilOpen) {
+      setState(() => _virgilOpen = false);
+      return;
+    }
     if (_stack.isEmpty) {
       Navigator.of(context).maybePop();
     } else {
@@ -964,11 +969,14 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
       );
 
   Widget _openPage(BuildContext context) {
+    // Behind another tab the back button belongs to that tab.
+    final mine = _stack.isNotEmpty && TickerMode.of(context);
     return PopScope(
-      // Behind another tab the back button belongs to that tab.
-      canPop: _stack.isEmpty || !TickerMode.of(context),
+      canPop: !mine,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _stack.isNotEmpty) _close();
+        if (didPop || !mine) return;
+        WBBackHome.taken(context);
+        _close();
       },
       child: WBScaffold(
         world: WBWorld.materie,
@@ -1742,7 +1750,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   items: s.relatedTopics,
                   loading: s.relatedLoading),
               KbSource('Benutzernamen', SherlockCard(topic: s.topic)),
-              KbSource('Notizen', AnnotationsCard(topic: s.topic)),
+              KbSource('Öffentliche Hinweise', AnnotationsCard(topic: s.topic)),
             ]),
       ];
 

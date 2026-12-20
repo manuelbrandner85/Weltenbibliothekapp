@@ -24,30 +24,49 @@ class CommunityService {
         .order('created_at', ascending: false)
         .limit(100)
         .timeout(_timeout);
-    return [
-      for (final r in rows)
-        CommunityPost(
-          id: r['id'].toString(),
-          authorId: r['user_id']?.toString(),
-          authorUsername: (r['author'] ?? r['username'] ?? 'Anonym').toString(),
-          authorAvatar: r['author_avatar']?.toString(),
-          content: r['content']?.toString() ?? '',
-          createdAt:
-              DateTime.tryParse(r['created_at']?.toString() ?? '')?.toLocal() ??
-                  DateTime.now(),
-          likes: (r['likes_count'] as num?)?.toInt() ?? 0,
-          comments: (r['comments_count'] as num?)?.toInt() ?? 0,
-          shares: (r['shares_count'] as num?)?.toInt() ?? 0,
-          tags: [
-            if (r['tags'] is List)
-              for (final t in r['tags'] as List) t.toString(),
-          ],
-          mediaUrl: r['media_url']?.toString(),
-          mediaType: r['media_type']?.toString(),
-          worldType: worldType,
-        ),
-    ];
+    return [for (final r in rows) _post(r, worldType)];
   }
+
+  /// The posts with these [ids], however old, newest first.
+  Future<List<CommunityPost>> fetchPostsByIds(
+    List<String> ids, {
+    required WorldType worldType,
+  }) async {
+    final posts = <CommunityPost>[];
+    // In portions, so the address does not get too long.
+    for (var i = 0; i < ids.length; i += 50) {
+      final rows = await _db
+          .from('community_posts')
+          .select()
+          .eq('world', worldType.name)
+          .inFilter('id', ids.skip(i).take(50).toList())
+          .timeout(_timeout);
+      posts.addAll([for (final r in rows) _post(r, worldType)]);
+    }
+    return posts..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
+
+  CommunityPost _post(Map<String, dynamic> r, WorldType worldType) =>
+      CommunityPost(
+        id: r['id'].toString(),
+        authorId: r['user_id']?.toString(),
+        authorUsername: (r['author'] ?? r['username'] ?? 'Anonym').toString(),
+        authorAvatar: r['author_avatar']?.toString(),
+        content: r['content']?.toString() ?? '',
+        createdAt:
+            DateTime.tryParse(r['created_at']?.toString() ?? '')?.toLocal() ??
+                DateTime.now(),
+        likes: (r['likes_count'] as num?)?.toInt() ?? 0,
+        comments: (r['comments_count'] as num?)?.toInt() ?? 0,
+        shares: (r['shares_count'] as num?)?.toInt() ?? 0,
+        tags: [
+          if (r['tags'] is List)
+            for (final t in r['tags'] as List) t.toString(),
+        ],
+        mediaUrl: r['media_url']?.toString(),
+        mediaType: r['media_type']?.toString(),
+        worldType: worldType,
+      );
 
   /// Which of [ids] the signed-in person likes.
   Future<Set<String>> likedPosts(List<String> ids) async {

@@ -518,15 +518,13 @@ class _ManipulationAnalysisScreenState extends State<ManipulationAnalysisScreen>
   Future<void> _pick(ImageSource source) async {
     if (kIsWeb) return;
     try {
-      final xf = await _picker.pickImage(
-        source: source,
-        maxWidth: 2048,
-        maxHeight: 2048,
-        imageQuality: 95,
-      );
+      // The original file: a smaller copy would be compressed again and lose
+      // the traces this check looks for.
+      final xf = await _picker.pickImage(source: source);
       if (xf == null || !mounted) return;
       final nativeFile = File(xf.path);
       final bytes = await nativeFile.readAsBytes();
+      if (!mounted) return;
       setState(() {
         _file = nativeFile;
         _bytes = bytes;

@@ -5,6 +5,22 @@ import { linkProfile } from '../../lib/profile-link.js';
 import { warnPerson } from '../../lib/warnings.js';
 import { profileForUid } from '../../lib/actor.js';
 
+/** Ends area blocks ([scopes] or all of them, then also the ban). True when everything worked. */
+async function liftBlocks(svcHeaders, ids, scopes) {
+  const list = [...new Set(ids)].map((id) => encodeURIComponent(JSON.stringify(String(id)))).join(',');
+  const call = (target, init) => fetch(`${SUPABASE_URL}/rest/v1/${target}`, { headers: svcHeaders, ...init })
+    .then((r) => r.ok, () => false);
+  if (scopes) {
+    return call(`user_restrictions?user_id=in.(${list})&scope=in.(${scopes.map(encodeURIComponent).join(',')})`, { method: 'DELETE' });
+  }
+  const done = await Promise.all([
+    call(`user_restrictions?user_id=in.(${list})`, { method: 'DELETE' }),
+    call(`admin_bans?user_id=in.(${list})`, { method: 'DELETE' }),
+    call(`profiles?id=in.(${list})`, { method: 'PATCH', body: JSON.stringify({ is_banned: false }) }),
+  ]);
+  return done.every(Boolean);
+}
+
 /**
  * The person an action is about. With ?uid=1 the id comes from a chat message
  * or a live room (the sign-in id) and leads to the profile bound to it.
@@ -148,28 +164,22 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           try { body = await request.clone().json(); } catch (_) {}
           let scopes = Array.isArray(body?.scopes) ? body.scopes : [];
           scopes = [...new Set(scopes.filter((s) => RESTRICTION_SCOPES.includes(s)))];
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
 
           const liftAll = scopes.length === 0 || scopes.includes('all');
-          if (liftAll) {
-            await fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(userId)}`,
-              { method: 'DELETE', headers: svcHeaders }).catch(() => {});
-            // Vollsperre aufheben -> is_banned zuruecksetzen + admin_bans loeschen.
-            await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
-              method: 'PATCH', headers: svcHeaders, body: JSON.stringify({ is_banned: false }),
-            }).catch(() => {});
-            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans?user_id=eq.${encodeURIComponent(userId)}`,
-              { method: 'DELETE', headers: svcHeaders }).catch(() => {});
-          } else {
-            const inList = scopes.map((s) => encodeURIComponent(s)).join(',');
-            await fetch(
-              `${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(userId)}&scope=in.(${inList})`,
-              { method: 'DELETE', headers: svcHeaders }).catch(() => {});
+          if (!await liftBlocks(svcHeaders, [userId], liftAll ? null : scopes)) {
+            return errorResponse('Die Sperre ließ sich nicht aufheben. Bitte nochmal versuchen.', 502);
           }
 
-          await pushNotif(userId, 'system', '✅ Sperre aufgehoben',
-            liftAll ? 'Alle Bereichs-Sperren wurden aufgehoben.'
-                    : `Sperre aufgehoben fuer: ${scopes.map((s) => SCOPE_LABELS[s] || s).join(', ')}`,
-            { type: 'unrestricted', scopes });
+          // Nobody is told about a hidden mute.
+          const open = scopes.filter((s) => s !== 'shadow_mute');
+          if (liftAll || open.length) {
+            await pushNotif(userId, 'system', '✅ Sperre aufgehoben',
+              liftAll ? 'Alle Bereichs-Sperren wurden aufgehoben.'
+                      : `Sperre aufgehoben für: ${open.map((s) => SCOPE_LABELS[s] || s).join(', ')}`,
+              { type: 'unrestricted', scopes: open });
+          }
           logAudit(svcHeaders, {
             admin_username: caller.username, action: 'unrestrict', target_id: userId,
             details: { scopes: liftAll ? ['all'] : scopes },
@@ -210,6 +220,20 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           const reqRows = getRes.ok ? await getRes.json().catch(() => []) : [];
           if (reqRows.length === 0) return errorResponse('Antrag nicht gefunden', 404);
           const req = reqRows[0];
+          if (req.status && req.status !== 'pending') {
+            return errorResponse('Über diesen Antrag ist schon entschieden.', 409, 'already_handled');
+          }
+          const failed = () => errorResponse('Das hat nicht geklappt. Der Antrag bleibt offen, bitte nochmal versuchen.', 502);
+          // The person behind the request; nobody decides about equals or themselves.
+          let person = null;
+          if (req.user_id && (req.type === 'appeal' || req.type === 'self_deletion')) {
+            const bound = await profileForUid(env, String(req.user_id));
+            person = await checkOutranks(caller, bound?.id || req.user_id, svcHeaders);
+            if (person.error) return errorResponse(person.error.message, person.error.status, 'insufficient_privilege');
+          }
+          if (action === 'approve' && req.type === 'self_deletion' && !caller.isHighPrivilege) {
+            return errorResponse('Admin oder Root-Admin erforderlich', 403, 'high_privilege_required');
+          }
 
           if (action === 'approve' && req.type === 'profile_link') {
             // Same checks as POST /api/admin/profiles/:id/link.
@@ -234,34 +258,30 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
               const unameLower = String(req.username || '').trim().toLowerCase();
               const ors = [`identity_hash.eq.${encodeURIComponent(ih)}`];
               if (unameLower) ors.push(`username_lower.eq.${encodeURIComponent(unameLower)}`);
-              fetch(`${SUPABASE_URL}/rest/v1/deleted_identities?or=(${ors.join(',')})`, {
+              const ok = await fetch(`${SUPABASE_URL}/rest/v1/deleted_identities?or=(${ors.join(',')})`, {
                 method: 'PATCH', headers: svcHeaders,
                 body: JSON.stringify({ reactivation_status: 'approved' }),
-              }).catch(() => {});
+              }).then((r) => r.ok, () => false);
+              if (!ok) return failed();
+              if (req.user_id) {
+                await pushNotif(req.user_id, 'system', 'Dein Antrag wurde angenommen',
+                  `Du kannst den Namen „${req.username}“ wieder benutzen.`, { type: 'reactivation_approved' });
+              }
             } else if (req.type === 'appeal' && req.user_id) {
               // Sperre aufheben (gezielter Scope oder alle).
-              if (req.restriction_scope && req.restriction_scope !== 'all') {
-                fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(req.user_id)}&scope=eq.${encodeURIComponent(req.restriction_scope)}`,
-                  { method: 'DELETE', headers: svcHeaders }).catch(() => {});
-              } else {
-                fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(req.user_id)}`,
-                  { method: 'DELETE', headers: svcHeaders }).catch(() => {});
-                fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(req.user_id)}`,
-                  { method: 'PATCH', headers: svcHeaders, body: JSON.stringify({ is_banned: false }) }).catch(() => {});
-                fetch(`${SUPABASE_URL}/rest/v1/admin_bans?user_id=eq.${encodeURIComponent(req.user_id)}`,
-                  { method: 'DELETE', headers: svcHeaders }).catch(() => {});
-              }
+              const scope = req.restriction_scope && req.restriction_scope !== 'all' ? [req.restriction_scope] : null;
+              if (!await liftBlocks(svcHeaders, [person.profileId, String(req.user_id)], scope)) return failed();
               await pushNotif(req.user_id, 'system', '✅ Einspruch angenommen',
                 'Dein Einspruch wurde angenommen, die Sperre wurde aufgehoben.',
                 { type: 'appeal_approved' });
             } else if (req.type === 'self_deletion' && req.user_id) {
               // Eigenes Konto auf Wunsch loeschen (inkl. Blacklist-Eintrag).
-              const uid = await resolveProfileUuid(req.user_id, svcHeaders) ?? req.user_id;
+              const uid = person.profileId;
               const ih = await identityHash({
                 username: req.username, fullName: req.full_name,
                 birthDate: req.birth_date, birthPlace: req.birth_place });
               const norm = (s) => String(s || '').trim().toLowerCase() || null;
-              fetch(`${SUPABASE_URL}/rest/v1/deleted_identities`, {
+              const noted = await fetch(`${SUPABASE_URL}/rest/v1/deleted_identities`, {
                 method: 'POST', headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
                 body: JSON.stringify({
                   username_lower: norm(req.username), full_name_lower: norm(req.full_name),
@@ -270,19 +290,28 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
                   deleted_by: caller.username, reason: 'Selbst-Loeschung',
                   reactivation_status: 'blocked',
                 }),
-              }).catch(() => {});
-              fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(uid)}`,
-                { method: 'DELETE', headers: svcHeaders }).catch(() => {});
+              }).then((r) => r.ok, () => false);
+              const gone = noted && await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(uid)}`,
+                { method: 'DELETE', headers: svcHeaders }).then((r) => r.ok, () => false);
+              if (!gone) return failed();
             }
           }
 
-          await fetch(`${SUPABASE_URL}/rest/v1/account_requests?id=eq.${encodeURIComponent(reqId)}`, {
+          const closed = await fetch(`${SUPABASE_URL}/rest/v1/account_requests?id=eq.${encodeURIComponent(reqId)}`, {
             method: 'PATCH', headers: svcHeaders,
             body: JSON.stringify({
               status: action === 'approve' ? 'approved' : 'rejected',
               handled_by: caller.username, handled_at: new Date().toISOString(),
             }),
-          }).catch(() => {});
+          }).then((r) => r.ok, () => false);
+          if (!closed) return failed();
+          if (action === 'reject' && req.user_id) {
+            const note = String(body?.note || '').trim().slice(0, 300);
+            const what = { appeal: 'Dein Einspruch', self_deletion: 'Dein Antrag, das Konto zu löschen,',
+              profile_link: 'Dein Antrag, dein früheres Konto wiederzubekommen,' }[req.type] || 'Dein Antrag';
+            await pushNotif(person?.profileId || req.user_id, 'system', 'Dein Antrag wurde abgelehnt',
+              `${what} wurde vom Team abgelehnt.${note ? ` Grund: ${note}` : ''}`, { type: 'request_rejected' });
+          }
 
           logAudit(svcHeaders, {
             admin_username: caller.username, action: `account_request_${action}`,
@@ -431,6 +460,7 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
       // Schreibt admin_audit_log und sendet In-App + Push-Benachrichtigung.
       if (method === 'POST' && path.includes('/users/') && path.endsWith('/xp')) {
         try {
+          if (!caller.isHighPrivilege) return errorResponse('Admin oder Root-Admin erforderlich', 403, 'high_privilege_required');
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
           const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
@@ -624,6 +654,13 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
             }
           }
 
+          if (reqRow.profile_id) {
+            await pushNotif(reqRow.profile_id, 'system',
+              decision === 'approved' ? 'Dein neuer Name ist da' : 'Dein Namenswunsch wurde abgelehnt',
+              decision === 'approved' ? `Du heißt jetzt „${reqRow.requested_username}“.`
+                : `Der Name „${reqRow.requested_username}“ geht leider nicht.${note ? ` Grund: ${note}` : ''}`,
+              { type: 'username_request', decision });
+          }
           return jsonResponse({
             success: true,
             decision,
@@ -671,12 +708,9 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
               403, 'insufficient_privilege'
             );
           }
-          const adminUsername = caller.username;
-
-          const before = await fetch(
-            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=role&limit=1`,
-            { headers: svcHeaders });
-          const oldRole = before.ok ? (await before.json().catch(() => []))[0]?.role || 'user' : null;
+          const target = await checkOutranks(caller, rawUserId, svcHeaders);
+          if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
+          const oldRole = target.role;
 
           // PATCH profiles via Service-Role
           const patchRes = await fetch(

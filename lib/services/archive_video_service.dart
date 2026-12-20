@@ -77,6 +77,51 @@ class ArchiveVideoService {
     }
   }
 
+  /// Every confirmed video of [world], newest first, page by page.
+  Future<List<ArchiveVideo>> fetchAll({required String world}) async {
+    try {
+      return await allPages((from, to) async {
+        final res = await _db
+            .from('archive_videos')
+            .select()
+            .eq('status', 'confirmed')
+            .contains('worlds', [world])
+            .order('created_at', ascending: false)
+            // Same time for a whole import: the id keeps the pages apart.
+            .order('id')
+            .range(from, to);
+        return (res as List)
+            .map((e) =>
+                ArchiveVideo.fromJson(Map<String, dynamic>.from(e as Map)))
+            .toList();
+      });
+    } catch (e) {
+      if (kDebugMode) debugPrint('ArchiveVideoService.fetchAll: $e');
+      return [];
+    }
+  }
+
+  /// Loads pages of [size] until one is not full. A later page that fails
+  /// keeps what is already there.
+  @visibleForTesting
+  static Future<List<T>> allPages<T>(
+    Future<List<T>> Function(int from, int to) page, {
+    int size = 500,
+  }) async {
+    final all = <T>[];
+    while (true) {
+      final List<T> part;
+      try {
+        part = await page(all.length, all.length + size - 1);
+      } catch (_) {
+        if (all.isEmpty) rethrow;
+        return all;
+      }
+      all.addAll(part);
+      if (part.length < size) return all;
+    }
+  }
+
   /// C3: Videos, die einem konkreten Lern-Modul zugeordnet sind.
   Future<List<ArchiveVideo>> fetchByModule({
     required String world,
@@ -165,7 +210,7 @@ class ArchiveVideoService {
     required String world,
     required String query,
   }) async {
-    if (query.trim().isEmpty) return fetchLatest(world: world, limit: 50);
+    if (query.trim().isEmpty) return fetchAll(world: world);
     try {
       final q = query.trim().toLowerCase();
       final res = await _db

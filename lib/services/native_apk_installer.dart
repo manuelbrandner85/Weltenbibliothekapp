@@ -225,7 +225,9 @@ class NativeApkInstaller {
         return 'Das Update passt nicht zur installierten App '
             '(anderer Signatur-Schlüssel).\n\n'
             'Lösung: App deinstallieren und die neue Version installieren. '
-            'Dein Profil wird danach wiederhergestellt.';
+            'Merke dir vorher deinen Benutzernamen: Gib ihn danach wieder ein '
+            'und tippe auf „Das ist mein Konto“, dann verbindet das Team dein '
+            'Konto wieder. Was nur auf dem Handy liegt, geht verloren.';
       case InstallStatus.storage:
         return 'Zu wenig freier Speicher für die Installation.\n'
             'Bitte etwas Platz schaffen und erneut versuchen.';

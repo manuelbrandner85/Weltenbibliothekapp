@@ -1,3 +1,4 @@
+import { berlinDate } from '../../lib/actor.js';
 import { logAudit } from '../../lib/admin-helpers.js';
 import { appConfigProblem } from '../../lib/app-config.js';
 import { quizProblem, normTestQuestions } from '../../lib/workshop.js';
@@ -129,13 +130,13 @@ export async function handleAdminConfig(request, env, ctx, url, path, method, ca
           // Pro Tag (für Sparkline der letzten N Tage)
           const perDay = {};
           for (const r of recentReadings) {
-            const d = (r.created_at || '').substring(0, 10);
-            if (!d) continue;
+            if (!r.created_at) continue;
+            const d = berlinDate(new Date(r.created_at));
             perDay[d] = (perDay[d] || 0) + 1;
           }
           const dailyOut = [];
           for (let i = days - 1; i >= 0; i--) {
-            const d = new Date(Date.now() - i * 86400000).toISOString().substring(0, 10);
+            const d = berlinDate(new Date(Date.now() - i * 86400000));
             dailyOut.push({ date: d, count: perDay[d] || 0 });
           }
 

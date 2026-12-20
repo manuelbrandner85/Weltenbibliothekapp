@@ -52,6 +52,11 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   Timer? _debounce;
 
   bool _loading = false;
+
+  /// The newest search; answers of earlier ones are dropped.
+  int _run = 0;
+  String _query = '';
+  bool _failed = false;
   _ViewMode _viewMode = _ViewMode.graph;
   String _activeChip = 'Illuminati';
 
@@ -180,14 +185,19 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
 
   Future<void> _load(String query) async {
     if (!mounted) return;
-    setState(() => _loading = true);
-    try {
+    final run = ++_run;
+    setState(() {
+      _loading = true;
+      _failed = false;
+      _query = query;
       _allEntries.clear();
       _allRelations.clear();
       _typeMap.clear();
       _typeFilter.clear();
       _propertyFilter.clear();
-
+      _applyFilters();
+    });
+    try {
       final curatedQid = _chipQIds[query];
       final List<WikidataEntry> seeds;
       if (curatedQid != null) {
@@ -197,6 +207,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
                 .catchError((_) => <WikidataEntry>[]))
             .where((e) => e.id == curatedQid)
             .toList();
+        if (!mounted || run != _run) return;
         seeds = [
           WikidataEntry(
             id: curatedQid,
@@ -207,8 +218,8 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
         ];
       } else {
         final results = await _api.fetchWikidataEntries(query, limit: 1);
+        if (!mounted || run != _run) return;
         if (results.isEmpty) {
-          if (!mounted) return;
           setState(() => _loading = false);
           return;
         }
@@ -224,6 +235,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
             .fetchWikidataRelations(e.id)
             .catchError((_) => <WikidataRelation>[])),
       );
+      if (!mounted || run != _run) return;
       final hop1TargetIds = <String>{};
       for (final rels in hop1Rels) {
         for (final r in rels) {
@@ -240,6 +252,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
               .fetchWikidataRelations(id)
               .catchError((_) => <WikidataRelation>[])),
         );
+        if (!mounted || run != _run) return;
         for (final rels in hop2Rels) {
           for (final r in rels) {
             if (_allEntries.containsKey(r.targetId) ||
@@ -254,6 +267,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       try {
         final cls =
             await _api.fetchWikidataClassification(_allEntries.keys.toList());
+        if (!mounted || run != _run) return;
         _typeMap.addAll(cls);
       } catch (e) {
         if (kDebugMode) debugPrint('classification: $e');
@@ -269,17 +283,22 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
             .fetchDbpediaRelations(seedLabel, limit: 20)
             .catchError((_) => <DbpediaRelation>[]),
       ]);
+      if (!mounted || run != _run) return;
       final lsRels = enrichResults[0] as List<LittleSisRelation>;
       final dbRels = enrichResults[1] as List<DbpediaRelation>;
       _ingestEnrichmentRelations(seeds.first.id, lsRels, dbRels);
 
-      _applyFilters();
-      if (!mounted) return;
-      setState(() => _loading = false);
+      setState(() {
+        _applyFilters();
+        _loading = false;
+      });
     } catch (e) {
       if (kDebugMode) debugPrint('conspiracy_network_screen _load: $e');
-      if (!mounted) return;
-      setState(() => _loading = false);
+      if (!mounted || run != _run) return;
+      setState(() {
+        _failed = true;
+        _loading = false;
+      });
     }
   }
 
@@ -362,9 +381,11 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   }
 
   Future<void> _expandNode(WikidataEntry entry) async {
+    final run = _run;
     setState(() => _loading = true);
     try {
       final rels = await _api.fetchWikidataRelations(entry.id);
+      if (!mounted || run != _run) return;
       final newIds = <String>{};
       for (final r in rels) {
         final isNew = !_allEntries.containsKey(r.targetId);
@@ -375,20 +396,23 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
       }
       if (newIds.isNotEmpty) {
         final cls = await _api.fetchWikidataClassification(newIds.toList());
+        if (!mounted || run != _run) return;
         _typeMap.addAll(cls);
       }
       _applyFilters();
     } catch (e) {
       if (kDebugMode) debugPrint('conspiracy_network_screen expand: $e');
     }
-    if (!mounted) return;
+    if (!mounted || run != _run) return;
     setState(() => _loading = false);
   }
 
   void _onSearch(String value) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 500), () {
-      if (value.trim().isNotEmpty) _load(value.trim());
+      if (value.trim().isEmpty) return;
+      _activeChip = '';
+      _load(value.trim());
     });
   }
 
@@ -661,6 +685,7 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           final active = seed == _activeChip;
           return GestureDetector(
             onTap: () {
+              _debounce?.cancel();
               setState(() => _activeChip = seed);
               _searchCtrl.clear();
               _load(seed);
@@ -908,7 +933,11 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
   Widget _buildEmpty(bool hasFilter) {
     final msg = hasFilter
         ? 'Filter zu restriktiv - keine Treffer.'
-        : 'Wähle ein Thema oder suche manuell.';
+        : _failed
+            ? 'Bitte prüfe deine Verbindung und versuche es noch einmal.'
+            : _query.isEmpty
+                ? 'Wähle ein Thema oder suche manuell.'
+                : 'Zu „$_query“ wurde nichts gefunden.';
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -920,12 +949,20 @@ class _ConspiracyNetworkScreenState extends State<ConspiracyNetworkScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            hasFilter ? 'Keine Ergebnisse' : 'Kein Netzwerk geladen',
+            hasFilter || !_failed && _query.isNotEmpty
+                ? 'Keine Ergebnisse'
+                : 'Kein Netzwerk geladen',
             style: const TextStyle(color: Colors.white60, fontSize: 16),
           ),
           const SizedBox(height: 6),
           Text(msg,
+              textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white60, fontSize: 14)),
+          if (!hasFilter && _failed)
+            TextButton(
+              onPressed: () => _load(_query),
+              child: const Text('Noch einmal versuchen'),
+            ),
           if (hasFilter) ...[
             const SizedBox(height: 12),
             TextButton(

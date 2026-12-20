@@ -261,7 +261,8 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           const logs = [...audit, ...edited, ...deleted].sort((a, b) =>
             new Date(b.timestamp) - new Date(a.timestamp)
           ).slice(0, limit);
-          const hasMore = [auditData, editedData, deletedData].some((x) => Array.isArray(x) && x.length >= limit);
+          const hasMore = audit.length + edited.length + deleted.length > limit
+            || [auditData, editedData, deletedData].some((x) => Array.isArray(x) && x.length >= limit);
           return jsonResponse({ success: true, logs, has_more: hasMore });
         } catch (e) { return errorResponse(`Audit-Fehler: ${e.message}`); }
       }

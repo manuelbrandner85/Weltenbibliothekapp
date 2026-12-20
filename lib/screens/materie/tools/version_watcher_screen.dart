@@ -52,6 +52,10 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
   static const Color _removed = Color(0xFFE53935);
   static const Color _added = Color(0xFF66BB6A);
   static const String _kWatchKey = 'version_watch_v1';
+  static const String _watchNote =
+      'Die App prüft gemerkte Seiten nicht von allein und schickt keine '
+      'Nachricht. Öffne deine Liste und tippe auf „Prüfen“, um die Fassungen '
+      'neu zu laden.';
 
   final _urlCtrl = TextEditingController();
   final _service = VersionWatcherService();
@@ -117,6 +121,11 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
       }
     });
     await _persistWatchlist();
+    if (!mounted || !_watchlist.containsKey(_currentUrl)) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      content: Text(_watchNote),
+      backgroundColor: meldungHinweis,
+    ));
   }
 
   Future<void> _search() async {
@@ -249,17 +258,17 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
             IconButton(
               icon: Icon(
                   isWatched
-                      ? Icons.notifications_active_rounded
-                      : Icons.notifications_none_rounded,
+                      ? Icons.bookmark
+                      : Icons.bookmark_outline,
                   color: isWatched ? _accent : Colors.white70),
-              tooltip: isWatched ? 'Beobachtung aus' : 'URL beobachten',
+              tooltip: isWatched ? 'Nicht mehr merken' : 'Seite merken',
               onPressed: _toggleWatch,
             ),
           if (_watchlist.isNotEmpty)
             Stack(clipBehavior: Clip.none, children: [
               IconButton(
                 icon: const Icon(Icons.list_alt_rounded, color: _accent),
-                tooltip: 'Watchlist',
+                tooltip: 'Gemerkte Seiten',
                 onPressed: _showWatchlist,
               ),
               Positioned(
@@ -743,13 +752,17 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                   borderRadius: BorderRadius.circular(2)),
             )),
             const SizedBox(height: 16),
-            Text('Watchlist · ${_watchlist.length}',
+            Text('Gemerkte Seiten · ${_watchlist.length}',
                 style: const TextStyle(
                     color: _accent,
                     fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700),
                 textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+            const Text(_watchNote,
+                style: TextStyle(
+                    color: Colors.white70, fontSize: 14, height: 1.4)),
             const SizedBox(height: 14),
             ..._watchlist.entries.map((e) => Container(
                   margin: const EdgeInsets.only(bottom: 6),
@@ -801,7 +814,9 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                           ),
                         ]),
                         Text(
-                            'Letzter Stand: ${e.value.substring(0, math.min(12, e.value.length))}',
+                            e.value.isEmpty
+                                ? 'Beim Merken lag keine Fassung im Archiv.'
+                                : 'Kennung der Fassung beim Merken: ${e.value.substring(0, math.min(12, e.value.length))}',
                             style: const TextStyle(
                                 color: Colors.white60, fontSize: 12)),
                       ]),

@@ -105,8 +105,20 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
   }
 
   Future<void> _toggleSubscription() async {
-    final on = await _subscriptions.toggle(_realm);
+    final on = !_subscribed;
+    final ok = on
+        ? await _subscriptions.subscribe(_realm)
+        : await _subscriptions.unsubscribe(_realm);
     if (!mounted) return;
+    if (!ok) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Das hat nicht geklappt. Prüfe bitte, ob du angemeldet '
+              'und mit dem Internet verbunden bist.'),
+        ),
+      );
+      return;
+    }
     setState(() => _subscribed = on);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -262,7 +274,10 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
         else
           for (final a in _articles)
             _ArticleRow(
-                article: a, accent: accent, onTap: () => _openArticle(a)),
+                article: a,
+                world: _realm,
+                accent: accent,
+                onTap: () => _openArticle(a)),
         const SizedBox(height: 28),
         const WbSectionHeader(label: 'Themen zum Nachforschen'),
         const SizedBox(height: 12),
@@ -279,11 +294,13 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
 class _ArticleRow extends StatelessWidget {
   const _ArticleRow({
     required this.article,
+    required this.world,
     required this.accent,
     required this.onTap,
   });
 
   final Map<String, dynamic> article;
+  final String world;
   final Color accent;
   final VoidCallback onTap;
 
@@ -344,6 +361,11 @@ class _ArticleRow extends StatelessWidget {
               itemTitle: title,
               itemDescription: source,
               itemUrl: article['url']?.toString(),
+              // The saved list opens the article itself with these.
+              metadata: {
+                if (article['id'] != null) 'article_id': '${article['id']}',
+                'world': world,
+              },
               size: 20,
               activeColor: accent,
             ),

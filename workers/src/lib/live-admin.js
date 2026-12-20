@@ -1,5 +1,7 @@
 // Running livestreams for the admin area: list and end them.
 import { isCallRoom } from '../routes/calls.js';
+import { profileForUid } from './actor.js';
+import { outOfReach } from './admin-helpers.js';
 import { SUPABASE_URL } from './http.js';
 import { accountIdOf, isGuestIdentity, pickLeader, roomAdminJwt } from './live_lead.js';
 import { stageOf } from './live_stage.js';
@@ -85,6 +87,10 @@ export async function endLive(env, caller, roomName) {
   if (!rpc) return { error: 'Der Live-Server ist nicht eingerichtet.', status: 503 };
   const here = await people(rpc, roomName);
   if (here.length === 0) return { error: 'Dieser Livestream läuft nicht mehr.', status: 404 };
+  const leader = await profileForUid(env, accountIdOf(pickLeader(here)));
+  if (outOfReach(caller, leader?.role, leader?.id)) {
+    return { error: 'Diesen Livestream leitet jemand mit gleichem oder höherem Rang.', status: 403 };
+  }
   const r = await rpc('DeleteRoom', { room: roomName }, { roomCreate: true });
   if (!r.ok) return { error: 'Der Livestream ließ sich nicht beenden. Bitte nochmal versuchen.', status: 502 };
   return { ok: true, count: here.length, ids: here.map((p) => p.identity).filter((i) => !isGuestIdentity(i)).map(accountIdOf) };

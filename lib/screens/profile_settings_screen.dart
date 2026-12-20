@@ -10,6 +10,7 @@ import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_vignette.dart';
 import '../widgets/responsive_web_container.dart';
 import '../data/datenschutz.dart';
+import '../services/profile_sync_service.dart';
 import '../services/storage_service.dart';
 import 'achievements_screen.dart';
 import 'easter_egg/cosmic_reset_ritual_screen.dart';
@@ -24,6 +25,8 @@ import '../services/haptic_feedback_service.dart'; // 📳 NEW: Haptic Feedback
 import '../services/privacy_mode_service.dart'; // 🛡️ D3
 import '../services/account_service.dart'; // ⚠️ v117 Konto-Verwaltung
 import '../services/unified_profile_service.dart'; // v117 Identitaet
+import '../utils/wb_network_image.dart';
+import 'shared/profile_editor_input.dart';
 import 'shared/profile_editor_screen.dart'; // 🆕 NEW EDITOR
 import 'onboarding/whats_new_screen.dart';
 import 'shared/update_history_screen.dart';
@@ -97,6 +100,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       setState(() {
         _materieProfile = materieProfile;
         _energieProfile = energieProfile;
+        _avatarUrl = energieProfile?.avatarUrl;
         _isLoading = false;
       });
     } catch (e) {
@@ -122,6 +126,35 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     }
   }
 
+  /// Keeps a new picture on the phone too. Without it the sync at the next
+  /// start would send the old one again.
+  Future<void> _keepAvatar(String url) async {
+    final profile = _storageService.getEnergieProfile();
+    if (profile != null) {
+      await UnifiedProfileService.instance
+          .save(profile.copyWith(avatarUrl: url));
+    }
+    if (mounted) await _loadProfiles();
+    if (mounted) setState(() => _avatarUrl = url);
+  }
+
+  /// The own picture, or the chosen symbol without one.
+  Widget _profilePicture(String emoji) {
+    final symbol = WBEmojiIcon(emoji, size: 28);
+    final url = remoteAvatarUrlOrNull(_avatarUrl);
+    if (url == null) return symbol;
+    return ClipOval(
+      child: Image(
+        image: wbNetworkImage(url),
+        width: 56,
+        height: 56,
+        fit: BoxFit.cover,
+        semanticLabel: 'Dein Profilbild',
+        errorBuilder: (_, __, ___) => symbol,
+      ),
+    );
+  }
+
   /// Materie-Profil bearbeiten
   Future<void> _editMaterieProfile() async {
     HapticService.selectionClick();
@@ -139,7 +172,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (result == true) {
       await _loadProfiles();
 
-      if (mounted) {
+      // Without internet the editor has already said where it was saved.
+      if (mounted && ProfileSyncService.lastSaveReached) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Materie-Profil aktualisiert'),
@@ -167,7 +201,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (result == true) {
       await _loadProfiles();
 
-      if (mounted) {
+      // Without internet the editor has already said where it was saved.
+      if (mounted && ProfileSyncService.lastSaveReached) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Profil aktualisiert'),
@@ -188,8 +223,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       builder: (context) => WBAlertDialog(
         title: const Text('Materie-Profil löschen?'),
         content: const Text(
-          'Diese Aktion kann nicht rückgängig gemacht werden.\n\n'
-          'Alle Materie-bezogenen Daten (Recherche-Verlauf, Bookmarks) gehen verloren.',
+          'Das Profil wird nur von diesem Handy entfernt. Dein Konto bleibt '
+          'auf dem Server und kann beim nächsten Start wieder hier sein.',
         ),
         actions: [
           TextButton(
@@ -230,8 +265,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       builder: (context) => WBAlertDialog(
         title: const Text('Energie-Profil löschen?'),
         content: const Text(
-          'Diese Aktion kann nicht rückgängig gemacht werden.\n\n'
-          'Alle Spirit-Tool-Berechnungen müssen neu erstellt werden.',
+          'Das Profil wird nur von diesem Handy entfernt. Dein Konto bleibt '
+          'auf dem Server und kann beim nächsten Start wieder hier sein.',
         ),
         actions: [
           TextButton(
@@ -744,8 +779,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                               'anonymous';
                           final url =
                               await avatarService.uploadAvatar(file, userId);
+                          if (url != null) await _keepAvatar(url);
                           if (!mounted) return;
-                          if (url != null) setState(() => _avatarUrl = url);
                           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                             content: Text(url != null
                                 ? '✅ Profilbild gespeichert'
@@ -788,7 +823,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                                     valueColor:
                                         AlwaysStoppedAnimation(Colors.white)),
                               )
-                            : WBEmojiIcon(avatarEmoji, size: 28),
+                            : _profilePicture(avatarEmoji),
                       ),
                     ),
                     Positioned(
@@ -863,7 +898,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 children: [
                   _buildInfoRow(
                     'Geburtsdatum',
-                    dateFormat.format(_energieProfile!.birthDate),
+                    _energieProfile!.birthDateKnown
+                        ? dateFormat.format(_energieProfile!.birthDate)
+                        : 'Nicht angegeben',
                   ),
                   if (_energieProfile!.birthTime != null) ...[
                     const SizedBox(height: 8),
@@ -897,7 +934,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                 child: OutlinedButton.icon(
                   onPressed: _deleteUnifiedProfile,
                   icon: const Icon(Icons.delete_outline, size: 18),
-                  label: const Text('Löschen'),
+                  label: const Text('Entfernen'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.red,
                     side: const BorderSide(color: Colors.red),
@@ -911,32 +948,42 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     );
   }
 
-  /// Unified Profil löschen (beide Profile)
+  /// Unified Profil (beide Profile) von diesem Handy entfernen. Gelöscht
+  /// wird das Konto nur über den Antrag (_showSelfDeleteDialog).
   Future<void> _deleteUnifiedProfile() async {
     HapticService.selectionClick();
     if (!mounted) return;
-    final confirmed = await showDialog<bool>(
+    final choice = await showDialog<String>(
       context: context,
       builder: (context) => WBAlertDialog(
-        title: const Text('Profil löschen?'),
+        title: const Text('Profil von diesem Handy entfernen?'),
         content: const Text(
-          'Alle Profildaten werden gelöscht.\n\n'
-          'Spirit-Tool-Berechnungen müssen neu erstellt werden.',
+          'Dein Profil wird nur hier entfernt. Dein Konto mit allen Angaben '
+          'bleibt auf dem Server und kann beim nächsten Start wieder hier '
+          'sein.\n\n'
+          'Soll dein Konto ganz weg? Dann beantrage die Löschung.',
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () => Navigator.pop(context),
             child: const Text('Abbrechen'),
           ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, 'account'),
+            child: const Text('Konto löschen lassen'),
+          ),
           FilledButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.pop(context, 'phone'),
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Löschen'),
+            child: const Text('Nur hier entfernen'),
           ),
         ],
       ),
     );
-    if (confirmed == true) {
+    if (!mounted) return;
+    if (choice == 'account') {
+      await _showSelfDeleteDialog();
+    } else if (choice == 'phone') {
       await _storageService.deleteEnergieProfile();
       await _storageService.deleteMaterieProfile();
       await WbGenderStore.clear();
@@ -944,7 +991,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Profil gelöscht'),
+            content: Text('Profil von diesem Handy entfernt'),
             backgroundColor: meldungFehler,
           ),
         );
@@ -998,8 +1045,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                               'anonymous';
                           final url =
                               await avatarService.uploadAvatar(file, userId);
+                          if (url != null) await _keepAvatar(url);
                           if (!mounted) return;
-                          if (url != null) setState(() => _avatarUrl = url);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(url != null
@@ -1181,8 +1228,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                           'anonymous';
                       final avatarSvc = AvatarUploadService();
                       final url = await avatarSvc.uploadAvatar(file, userId);
+                      if (url != null) await _keepAvatar(url);
                       if (mounted) {
-                        if (url != null) setState(() => _avatarUrl = url);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                               content: Text(url != null
@@ -1273,7 +1320,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               children: [
                 _buildInfoRow(
                   'Geburtsdatum',
-                  dateFormat.format(_energieProfile!.birthDate),
+                  _energieProfile!.birthDateKnown
+                      ? dateFormat.format(_energieProfile!.birthDate)
+                      : 'Nicht angegeben',
                 ),
                 if (_energieProfile!.birthTime != null) ...[
                   const SizedBox(height: 8),

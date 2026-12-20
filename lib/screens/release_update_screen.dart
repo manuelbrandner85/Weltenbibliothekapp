@@ -466,8 +466,10 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
               'Wahrscheinlich wurde deine aktuelle Version mit einem '
               'anderen Signatur-Schlüssel gebaut.\n\n'
               'Lösung: App deinstallieren → neue APK installieren.\n'
-              '(Hinweis: Lokale Daten gehen dabei verloren, '
-              'aber dein Profil wird automatisch wiederhergestellt.)';
+              'Merke dir vorher deinen Benutzernamen: Gib ihn danach wieder '
+              'ein und tippe auf „Das ist mein Konto“, dann verbindet das '
+              'Team dein Konto wieder. Was nur auf dem Handy liegt, geht '
+              'verloren.';
         } else {
           _errorMsg = 'Installer konnte nicht geöffnet werden. '
               'Bitte in Einstellungen "Aus unbekannten Quellen installieren" '

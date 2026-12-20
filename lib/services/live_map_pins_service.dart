@@ -162,7 +162,8 @@ class LiveMapPinsService {
 
   /// Sendet einen Live-Pin an alle Geräte in der gleichen Welt.
   /// Selbst-Echo: der eigene Pin wird auch lokal angezeigt (ohne Round-Trip).
-  Future<void> sendPin({
+  /// Gibt false zurück, wenn der Pin nicht rausging; dann erscheint er nirgends.
+  Future<bool> sendPin({
     required String world,
     required double lat,
     required double lon,
@@ -183,15 +184,18 @@ class LiveMapPinsService {
       createdAt: DateTime.now(),
     );
     final ch = _channels[world];
-    if (ch != null) {
-      try {
-        await ch.sendBroadcastMessage(event: 'pin', payload: pin.toJson());
-      } catch (e) {
-        if (kDebugMode) debugPrint('⚠️ sendPin broadcast failed: $e');
-      }
+    if (ch == null) return false;
+    try {
+      final answer =
+          await ch.sendBroadcastMessage(event: 'pin', payload: pin.toJson());
+      if (answer.name != 'ok') return false;
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ sendPin broadcast failed: $e');
+      return false;
     }
     // Selbst-Echo damit Sender den Pin sofort sieht (broadcast schickt
     // typischerweise NICHT an den Sender selbst zurück)
     _addOrReplacePin(world, pin);
+    return true;
   }
 }

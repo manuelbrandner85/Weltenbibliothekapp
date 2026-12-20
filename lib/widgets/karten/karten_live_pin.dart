@@ -1,4 +1,5 @@
-// Long press on a map sends a live pin that everybody sees for five minutes.
+// Long press on a map sends a live pin. Whoever has the map open sees it for
+// five minutes.
 // Shared by the Materie and Energie maps.
 
 import 'dart:ui' show FontFeature;
@@ -144,7 +145,7 @@ Future<void> kartenLivePinSenden(BuildContext context, LatLng latlng,
 
   if (result == null || !context.mounted) return;
 
-  await LiveMapPinsService.instance.sendPin(
+  final gesendet = await LiveMapPinsService.instance.sendPin(
     world: world.name,
     lat: latlng.latitude,
     lon: latlng.longitude,
@@ -155,9 +156,12 @@ Future<void> kartenLivePinSenden(BuildContext context, LatLng latlng,
   if (context.mounted) {
     messenger.showSnackBar(
       SnackBar(
-        content: const Text('Live-Pin gesendet — alle sehen ihn live'),
-        backgroundColor: accent,
-        duration: const Duration(seconds: 2),
+        content: Text(gesendet
+            ? 'Live-Pin gesendet. Wer die Karte gerade offen hat, sieht ihn.'
+            : 'Der Live-Pin wurde nicht gesendet. Bitte versuche es noch '
+                'einmal.'),
+        backgroundColor: gesendet ? accent : null,
+        duration: const Duration(seconds: 3),
       ),
     );
   }

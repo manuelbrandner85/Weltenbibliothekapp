@@ -106,9 +106,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
       if (mounted) setState(() => _watchKnown = true);
       return;
     }
+    final topic = _topic;
     try {
       final all = await _store.watches();
-      if (!mounted) return;
+      if (!_current(topic)) return;
       setState(() {
         _watch = all
             .where((w) => w.topic.toLowerCase() == _topic.toLowerCase())
@@ -117,11 +118,16 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
         _watchKnown = true;
       });
     } catch (_) {
-      if (mounted) setState(() => _watchKnown = true);
+      if (_current(topic)) setState(() => _watchKnown = true);
     }
   }
 
+  /// Answers of an earlier topic are dropped once a new one is searched.
+  bool _current(String topic) =>
+      mounted && topic.toLowerCase() == _topic.toLowerCase();
+
   Future<void> _run(String part, Future<void> Function() job) async {
+    final topic = _topic;
     setState(() {
       _busy.add(part);
       _errors.remove(part);
@@ -129,14 +135,14 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     try {
       await job();
     } on RtNetError catch (e) {
-      if (mounted) setState(() => _errors[part] = e.message);
+      if (_current(topic)) setState(() => _errors[part] = e.message);
     } catch (_) {
-      if (mounted) {
+      if (_current(topic)) {
         setState(() => _errors[part] =
             'Das ging gerade nicht. Bitte versuch es noch einmal.');
       }
     } finally {
-      if (mounted) setState(() => _busy.remove(part));
+      if (_current(topic)) setState(() => _busy.remove(part));
     }
   }
 
@@ -152,6 +158,10 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     setState(() {
       _topic = q;
       if (changed) {
+        _evidence = null;
+        _showAllReports = false;
+        _busy.clear();
+        _errors.clear();
         _conflicts = null;
         _counter = null;
         _leads = null;
@@ -163,7 +173,7 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     if (changed) _loadWatch();
     await _run('belege', () async {
       final ev = await _service.belege(q);
-      if (mounted) setState(() => _evidence = ev);
+      if (_current(q)) setState(() => _evidence = ev);
     });
   }
 
@@ -173,14 +183,15 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
           () => _errors['watch'] = 'Zum Beobachten musst du angemeldet sein.');
       return;
     }
+    final topic = _topic;
     await _run('watch', () async {
       if (on) {
-        await _store.addWatch(_topic, person: _person);
+        await _store.addWatch(topic, person: _person);
       } else if (_watch != null) {
         await _store.removeWatch(_watch!.id);
       }
       final all = await _store.watches();
-      if (!mounted) return;
+      if (!_current(topic)) return;
       setState(() => _watch = all
           .where((w) => w.topic.toLowerCase() == _topic.toLowerCase())
           .firstOrNull);
@@ -367,8 +378,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             label: 'Widersprüche suchen',
             busy: _busy.contains('widersprueche'),
             onPressed: () => _run('widersprueche', () async {
-              final c = await _service.widersprueche(_topic);
-              if (mounted) setState(() => _conflicts = c);
+              final topic = _topic;
+              final c = await _service.widersprueche(topic);
+              if (_current(topic)) setState(() => _conflicts = c);
             }),
           )
         else if (_conflicts!.isEmpty)
@@ -386,8 +398,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             label: 'Gegenseite zeigen',
             busy: _busy.contains('gegenseite'),
             onPressed: () => _run('gegenseite', () async {
-              final c = await _service.gegenseite(_topic);
-              if (mounted) setState(() => _counter = c);
+              final topic = _topic;
+              final c = await _service.gegenseite(topic);
+              if (_current(topic)) setState(() => _counter = c);
             }),
           )
         else
@@ -402,8 +415,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             label: 'Nächste Spuren zeigen',
             busy: _busy.contains('naechste'),
             onPressed: () => _run('naechste', () async {
-              final l = await _service.naechste(_topic);
-              if (mounted) setState(() => _leads = l);
+              final topic = _topic;
+              final l = await _service.naechste(topic);
+              if (_current(topic)) setState(() => _leads = l);
             }),
           )
         else if (_leads!.isEmpty)
@@ -421,8 +435,9 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
             label: 'Kette verfolgen',
             busy: _busy.contains('geldgeber'),
             onPressed: () => _run('geldgeber', () async {
-              final c = await _service.geldgeber(_topic);
-              if (mounted) setState(() => _chain = c);
+              final topic = _topic;
+              final c = await _service.geldgeber(topic);
+              if (_current(topic)) setState(() => _chain = c);
             }),
           )
         else

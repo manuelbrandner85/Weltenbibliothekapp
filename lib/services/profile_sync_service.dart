@@ -1,5 +1,7 @@
 import '../config/api_config.dart';
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:flutter/foundation.dart'
+    show kDebugMode, debugPrint, visibleForTesting;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:convert';
 import '../models/materie_profile.dart';
@@ -51,6 +53,54 @@ class ProfileSyncService {
 
   /// The server's German text for [lastSaveCode].
   static String? lastSaveText;
+
+  /// Whether the last save arrived at the server (also when reading the
+  /// profile back failed afterwards).
+  static bool lastSaveReached = false;
+
+  /// The name of the account this phone asked the team for ("that is my
+  /// account"), as long as no profile came of it.
+  static const _claimKey = 'wb_open_account_claim';
+
+  static Future<String?> openClaim() async {
+    try {
+      return (await SharedPreferences.getInstance()).getString(_claimKey);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> clearClaim() async {
+    try {
+      await (await SharedPreferences.getInstance()).remove(_claimKey);
+    } catch (_) {/* only a reminder */}
+  }
+
+  static Future<void> _rememberClaim(String username) async {
+    try {
+      await (await SharedPreferences.getInstance())
+          .setString(_claimKey, username);
+    } catch (_) {/* only a reminder */}
+  }
+
+  /// Set while fields emptied in the editor have not reached the server: the
+  /// sync at the next start empties them there as well.
+  static const _clearKey = 'wb_profile_clear_pending';
+
+  static Future<bool> _clearPending() async {
+    try {
+      return (await SharedPreferences.getInstance()).getBool(_clearKey) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> _setClearPending(bool value) async {
+    try {
+      await (await SharedPreferences.getInstance()).setBool(_clearKey, value);
+    } catch (_) {/* the save itself is not affected */}
+  }
 
   /// The name the account really has after the last save.
   String? _savedName;
@@ -104,6 +154,7 @@ class ProfileSyncService {
             (jsonDecode(body) as Map<String, dynamic>)['message']?.toString() ??
             'Deine Anfrage ist beim Team.',
       );
+      await _rememberClaim(username);
       return ClaimAnswer(true, text);
     } on HttpFailure catch (e) {
       return ClaimAnswer(
@@ -126,6 +177,7 @@ class ProfileSyncService {
       {String? password} // ✅ NEU: Optional Root-Admin Passwort
       ) async {
     try {
+      lastSaveReached = false;
       lastSyncNotice = null;
       lastSaveCode = null;
       lastSaveText = null;
@@ -172,6 +224,7 @@ class ProfileSyncService {
           final data = jsonDecode(responseBody) as Map<String, dynamic>;
           final row = data['profile'];
           if (row is Map) _savedName = row['username'] as String?;
+          lastSaveReached = true;
 
           if (kDebugMode) {
             debugPrint('✅ Materie-Profil gespeichert: ${profile.username}');
@@ -310,10 +363,14 @@ class ProfileSyncService {
   /// ✅ FAIL-SAFE: Optional password parameter for Root Admin validation
   /// - password: Optional, only required for username "Weltenbibliothek"
   /// - Rückwärtskompatibel: Bestehende Aufrufe funktionieren weiter
+  /// - clearEmpty: the person saved the form, so an emptied field is emptied
+  ///   on the server too. Without it empty fields are left alone there.
   Future<bool> saveEnergieProfile(EnergieProfile profile,
-      {String? password} // ✅ NEU: Optional Root-Admin Passwort
-      ) async {
+      {String? password, // ✅ NEU: Optional Root-Admin Passwort
+      bool clearEmpty = false}) async {
     try {
+      final clear = clearEmpty || await _clearPending();
+      lastSaveReached = false;
       lastSyncNotice = null;
       lastSaveCode = null;
       lastSaveText = null;
@@ -324,33 +381,8 @@ class ProfileSyncService {
       final invisibleId = await UnifiedStorageService().getCurrentUserId();
 
       // ✅ Build request body - SNAKE_CASE matching profiles-Spalten
-      // (vorher camelCase: firstName/birthDate/birthPlace wurden silent
-      // gedropt von Supabase REST weil Spalten anders heissen!)
-      final birthDateOnly = '${profile.birthDate.year}-'
-          '${profile.birthDate.month.toString().padLeft(2, '0')}-'
-          '${profile.birthDate.day.toString().padLeft(2, '0')}';
-      final fullName = '${profile.firstName} ${profile.lastName}'.trim();
       final body = <String, dynamic>{
-        'username': profile.username,
-        'full_name': fullName.isEmpty ? null : fullName,
-        'birth_date': birthDateOnly,
-        'birth_place': profile.birthPlace.isEmpty ? null : profile.birthPlace,
-        if (profile.birthTime != null && profile.birthTime!.isNotEmpty)
-          'birth_time': profile.birthTime!.length == 5
-              ? '${profile.birthTime}:00' // HH:mm -> HH:mm:ss
-              : profile.birthTime,
-        'avatar_url': profile.avatarUrl,
-        'avatar_emoji': profile.avatarEmoji,
-        'bio': profile.bio,
-        // ✨ v93 Spirit-Tools-Extras
-        if (profile.birthLatitude != null)
-          'birth_latitude': profile.birthLatitude,
-        if (profile.birthLongitude != null)
-          'birth_longitude': profile.birthLongitude,
-        if (profile.timezoneOffsetHours != null)
-          'timezone_offset_hours': profile.timezoneOffsetHours,
-        'birth_time_unknown': profile.birthTimeUnknown,
-        if (profile.gender != null) 'gender': profile.gender,
+        ...energieFields(profile, clearEmpty: clear),
         if (invisibleId != null && invisibleId.isNotEmpty)
           'userId': invisibleId,
         // The old device id names an older profile row; the server binds
@@ -366,7 +398,7 @@ class ProfileSyncService {
         }
       }
 
-      return await HttpHelper.post<bool>(
+      final saved = await HttpHelper.post<bool>(
         uri: url,
         headers: {
           'Content-Type': 'application/json',
@@ -377,6 +409,7 @@ class ProfileSyncService {
           final data = jsonDecode(responseBody) as Map<String, dynamic>;
           final row = data['profile'];
           if (row is Map) _savedName = row['username'] as String?;
+          lastSaveReached = true;
 
           if (kDebugMode) {
             debugPrint('✅ Energie-Profil gespeichert: ${profile.username}');
@@ -396,13 +429,89 @@ class ProfileSyncService {
           return true;
         },
       );
+      if (clear) await _setClearPending(false);
+      return saved;
     } catch (e) {
       _noteSaveError(e);
+      // Not refused, only not arrived: the phone keeps the new data.
+      if (clearEmpty && (lastSaveCode == null || lastSyncNotice != null)) {
+        await _setClearPending(true);
+      }
       if (kDebugMode) {
         debugPrint('❌ Netzwerk-Fehler beim Speichern: $e');
       }
       return false;
     }
+  }
+
+  /// The columns of the server's profile row for [profile]. A missing birth
+  /// date is never sent, its value is only a placeholder then.
+  @visibleForTesting
+  static Map<String, dynamic> energieFields(EnergieProfile profile,
+      {bool clearEmpty = false}) {
+    String? text(String? v) => v == null || v.trim().isEmpty ? null : v.trim();
+    final time = text(profile.birthTime);
+    final optional = <String, dynamic>{
+      'full_name': text(profile.fullName),
+      'birth_place': text(profile.birthPlace),
+      // HH:mm -> HH:mm:ss
+      'birth_time': time != null && time.length == 5 ? '$time:00' : time,
+      'birth_latitude': profile.birthLatitude,
+      'birth_longitude': profile.birthLongitude,
+      'timezone_offset_hours': profile.timezoneOffsetHours,
+      'gender': profile.gender,
+      'birth_first_name': text(profile.birthFirstName),
+      'birth_middle_names': text(profile.birthMiddleNames),
+      'birth_last_name': text(profile.birthLastName),
+    };
+    final date = profile.birthDate;
+    return {
+      'username': profile.username,
+      'avatar_url': profile.avatarUrl,
+      'avatar_emoji': profile.avatarEmoji,
+      'bio': profile.bio,
+      'birth_time_unknown': profile.birthTimeUnknown,
+      if (profile.birthDateKnown)
+        'birth_date': '${date.year.toString().padLeft(4, '0')}-'
+            '${date.month.toString().padLeft(2, '0')}-'
+            '${date.day.toString().padLeft(2, '0')}',
+      for (final e in optional.entries)
+        if (clearEmpty || e.value != null) e.key: e.value,
+    };
+  }
+
+  /// The profile from a row of the server.
+  @visibleForTesting
+  static EnergieProfile energieFromRow(Map<String, dynamic> p) {
+    // v93: full_name aufsplitten in first/last (Convention: erstes Wort = first)
+    final fullName = (p['full_name'] as String?) ?? '';
+    final nameParts = fullName.split(' ');
+    final birthDate = DateTime.tryParse(p['birth_date'] as String? ?? '');
+    return EnergieProfile(
+      username: p['username'] as String,
+      userId: (p['user_id'] ?? p['id']) as String?,
+      role: p['role'] as String?,
+      firstName: (p['first_name'] as String?) ??
+          (nameParts.isNotEmpty ? nameParts.first : ''),
+      lastName: (p['last_name'] as String?) ??
+          (nameParts.length > 1 ? nameParts.skip(1).join(' ') : ''),
+      birthDate: birthDate ?? DateTime.now(),
+      birthDateKnown: birthDate != null,
+      birthPlace: (p['birth_place'] as String?) ?? '',
+      birthTime: p['birth_time'] as String?,
+      avatarUrl: p['avatar_url'] as String?,
+      avatarEmoji: p['avatar_emoji'] as String?,
+      bio: p['bio'] as String?,
+      // ✨ v93 Spirit-Tools-Extras
+      birthLatitude: (p['birth_latitude'] as num?)?.toDouble(),
+      birthLongitude: (p['birth_longitude'] as num?)?.toDouble(),
+      timezoneOffsetHours: (p['timezone_offset_hours'] as num?)?.toDouble(),
+      birthTimeUnknown: p['birth_time_unknown'] == true,
+      gender: p['gender'] as String?,
+      birthFirstName: p['birth_first_name'] as String?,
+      birthMiddleNames: p['birth_middle_names'] as String?,
+      birthLastName: p['birth_last_name'] as String?,
+    );
   }
 
   /// Save Energie Profile to Cloud und return aktualisiertes Profil mit Backend-Daten
@@ -411,9 +520,11 @@ class ProfileSyncService {
   /// Returns: Updated EnergieProfile mit userId und role vom Backend
   Future<EnergieProfile?> saveEnergieProfileAndGetUpdated(
       EnergieProfile profile,
-      {String? password}) async {
+      {String? password,
+      bool clearEmpty = false}) async {
     // 1. Speichern
-    final success = await saveEnergieProfile(profile, password: password);
+    final success = await saveEnergieProfile(profile,
+        password: password, clearEmpty: clearEmpty);
 
     if (!success) {
       return null;
@@ -446,38 +557,7 @@ class ProfileSyncService {
           } else if (decoded is Map && decoded['username'] != null) {
             p = decoded.cast<String, dynamic>();
           }
-          if (p != null) {
-            // v93: full_name aufsplitten in first/last (Convention: erstes Wort = first)
-            final fullName = (p['full_name'] as String?) ?? '';
-            final nameParts = fullName.split(' ');
-            final firstName = (p['first_name'] as String?) ??
-                (nameParts.isNotEmpty ? nameParts.first : '');
-            final lastName = (p['last_name'] as String?) ??
-                (nameParts.length > 1 ? nameParts.skip(1).join(' ') : '');
-            return EnergieProfile(
-              username: p['username'] as String,
-              userId: (p['user_id'] ?? p['id']) as String?,
-              role: p['role'] as String?,
-              firstName: firstName,
-              lastName: lastName,
-              birthDate: p['birth_date'] != null
-                  ? DateTime.parse(p['birth_date'] as String)
-                  : DateTime.now(),
-              birthPlace: (p['birth_place'] as String?) ?? '',
-              birthTime: p['birth_time'] as String?,
-              avatarUrl: p['avatar_url'] as String?,
-              avatarEmoji: p['avatar_emoji'] as String?,
-              bio: p['bio'] as String?,
-              // ✨ v93 Spirit-Tools-Extras
-              birthLatitude: (p['birth_latitude'] as num?)?.toDouble(),
-              birthLongitude: (p['birth_longitude'] as num?)?.toDouble(),
-              timezoneOffsetHours:
-                  (p['timezone_offset_hours'] as num?)?.toDouble(),
-              birthTimeUnknown: p['birth_time_unknown'] == true,
-              gender: p['gender'] as String?,
-            );
-          }
-          return null;
+          return p == null ? null : energieFromRow(p);
         },
       );
     } catch (e) {
@@ -502,25 +582,9 @@ class ProfileSyncService {
           if (data['success'] == true && data['profiles'] != null) {
             final profilesList = data['profiles'] as List<dynamic>;
 
-            return profilesList.map((p) {
-              final fullName = (p['full_name'] as String?) ?? '';
-              final nameParts = fullName.split(' ');
-              return EnergieProfile(
-                username: p['username'] as String,
-                firstName: (p['first_name'] as String?) ??
-                    (nameParts.isNotEmpty ? nameParts.first : ''),
-                lastName: (p['last_name'] as String?) ??
-                    (nameParts.length > 1 ? nameParts.skip(1).join(' ') : ''),
-                birthDate: p['birth_date'] != null
-                    ? DateTime.parse(p['birth_date'] as String)
-                    : DateTime.now(),
-                birthPlace: (p['birth_place'] as String?) ?? '',
-                birthTime: p['birth_time'] as String?,
-                avatarUrl: p['avatar_url'] as String?,
-                avatarEmoji: p['avatar_emoji'] as String?,
-                bio: p['bio'] as String?,
-              );
-            }).toList();
+            return profilesList
+                .map((p) => energieFromRow(Map<String, dynamic>.from(p as Map)))
+                .toList();
           }
           return [];
         },

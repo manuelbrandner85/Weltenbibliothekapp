@@ -245,7 +245,10 @@ class StorageService {
     );
   }
 
-  Future<void> saveMaterieProfile(MaterieProfile profile) async {
+  /// [clearEmpty]: an emptied picture, symbol or text is emptied here too
+  /// (the person saved the form), otherwise the stored one stays.
+  Future<void> saveMaterieProfile(MaterieProfile profile,
+      {bool clearEmpty = false}) async {
     // Merge the identity fields into the single unified store. Spirit data
     // (birthDate, chart, ...) on the existing master stays untouched.
     final existing = getProfile() ?? EnergieProfile.empty();
@@ -263,8 +266,14 @@ class StorageService {
       userId: profile.userId,
       role: profile.role,
     );
+    final json = merged.toJson();
+    if (clearEmpty) {
+      json['avatar_url'] = profile.avatarUrl;
+      json['avatar_emoji'] = profile.avatarEmoji;
+      json['bio'] = profile.bio;
+    }
     final prefs = await _ensurePrefs();
-    await prefs.setString(_kEnergieProfile, jsonEncode(merged.toJson()));
+    await prefs.setString(_kEnergieProfile, jsonEncode(json));
     // v99: push to Supabase so the admin dashboard shows real data.
     // Best-effort -- stays locally stored even on network error.
     unawaited(SupabaseProfileSync.instance.syncMaterieProfile(profile));

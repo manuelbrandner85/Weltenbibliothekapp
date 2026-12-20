@@ -6,8 +6,6 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
-
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -19,7 +17,7 @@ import '../../widgets/lektion/frage_karte.dart';
 import '../../widgets/lektion/lektion_bild.dart';
 import '../../widgets/lektion/lektion_quellen.dart';
 import '../../services/gamification_service.dart';
-import '../../services/xp_retry_queue.dart';
+import '../../services/lektion_fortschritt.dart';
 import '../../services/ursprung_service.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/wb_cached_image.dart';
@@ -33,7 +31,6 @@ import '../../widgets/wb_empty_text.dart';
 import '../../data/ursprung/lektion_videos.dart';
 import '../../data/ursprung/originalakten.dart';
 import '../../widgets/ursprung/original_seiten.dart';
-import '../../services/upload_auth.dart';
 
 /// 🌀 URSPRUNG Lesson Screen
 ///
@@ -60,6 +57,8 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
   static const _surface = Color(0xFF16110D);
 
   bool _loading = true;
+  // An admin closed this lesson for the person.
+  bool _gesperrt = false;
   String? _error;
   Map<String, dynamic>? _module;
   Map<String, dynamic>? _progress;
@@ -100,6 +99,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
       setState(() {
         _module = (data['module'] as Map?)?.cast<String, dynamic>();
         _progress = (data['progress'] as Map?)?.cast<String, dynamic>();
+        _gesperrt = data['is_unlocked'] == false;
         _mischen();
         _loading = false;
         // pre-fill if already passed
@@ -177,67 +177,30 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
 
   Future<void> _submitProgress(
       {required int scorePercent, required bool passed}) async {
-    final user = Supabase.instance.client.auth.currentUser;
-    if (user == null) return;
     setState(() => _submittingProgress = true);
-    try {
-      final uri = Uri.parse('${ApiConfig.workerUrl}/api/ursprung/progress');
-      final res = await http
-          .post(
-            uri,
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              ...await identityHeaders(),
-            },
-            body: jsonEncode({
-              'user_id': user.id,
-              'module_code': widget.moduleCode,
-              'test_score': scorePercent,
-              'test_passed': passed,
-              'completed': passed,
-            }),
-          )
-          .timeout(const Duration(seconds: 12));
-
-      if (res.statusCode == 200 && passed) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final xpAwarded = (data['xp_awarded'] as num?)?.toInt() ?? 0;
-        final alreadyCompleted = data['already_completed'] == true;
-        if (xpAwarded > 0 && !alreadyCompleted) {
-          // Mirror in local gamification service. Failure -> Retry-Queue.
-          try {
-            await GamificationService().addXp(
-              'ursprung',
-              xpAwarded,
-              reason: 'ursprung_module:${widget.moduleCode}',
-              syncServer: false,
-            );
-          } catch (e) {
-            if (kDebugMode) {
-              debugPrint(
-                  'ursprung_lesson_screen: XP-Sync fehlgeschlagen -> $e');
-            }
-            await XpRetryQueue.enqueue(
-              world: 'ursprung',
-              xp: xpAwarded,
-              reason: 'ursprung_module:${widget.moduleCode}',
-            );
-          }
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Geschafft. $xpAwarded Punkte für dich.'),
-                backgroundColor: _gold,
-              ),
-            );
-          }
-        }
-      }
-    } catch (_) {
-      // silent – user already sees quiz result
-    } finally {
-      if (mounted) setState(() => _submittingProgress = false);
+    final sendung = await LektionFortschritt.instance.sende(
+      welt: 'ursprung',
+      code: widget.moduleCode,
+      punktzahl: scorePercent,
+      bestanden: passed,
+    );
+    if (!mounted) return;
+    setState(() => _submittingProgress = false);
+    if (sendung.punkte > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Geschafft. ${sendung.punkte} Punkte für dich.'),
+          backgroundColor: _gold,
+        ),
+      );
+    } else if (passed && !sendung.gespeichert) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(LektionFortschritt.hinweisOffen),
+          backgroundColor: meldungFehler,
+          duration: Duration(seconds: 8),
+        ),
+      );
     }
   }
 
@@ -299,15 +262,52 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
                   ? _buildError()
                   : _module == null
                       ? const SizedBox.shrink()
-                      : TabBarView(
-                          children: [
-                            _buildTheoryTab(),
-                            _buildCaseStudyTab(),
-                            _buildExerciseTab(),
-                            _buildTestTab(),
-                            _buildVideosTab(),
-                          ],
-                        ),
+                      : _gesperrt
+                          ? _buildGesperrt()
+                          : TabBarView(
+                              children: [
+                                _buildTheoryTab(),
+                                _buildCaseStudyTab(),
+                                _buildExerciseTab(),
+                                _buildTestTab(),
+                                _buildVideosTab(),
+                              ],
+                            ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGesperrt() {
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.lock_outline_rounded, color: _gold, size: 48),
+            SizedBox(height: 16),
+            Text(
+              'Diese Lektion ist gerade gesperrt',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: _gold,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Das Team hat sie für dich geschlossen. Andere Lektionen '
+              'findest du unter „Lernen“.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Colors.white70,
+                fontSize: 14,
+                height: 1.4,
+              ),
+            ),
+          ],
         ),
       ),
     );

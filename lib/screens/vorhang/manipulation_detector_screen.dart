@@ -188,7 +188,8 @@ class _ManipulationDetectorScreenState
     });
     try {
       final raw = await _ai.secondLook(r.text);
-      if (!mounted) return;
+      // Meanwhile another text was checked: this answer is not about it.
+      if (!mounted || !identical(_result, r)) return;
       final ai = aiFindings(r.text, raw);
       setState(() {
         _result = r.withAi(ai);
@@ -198,7 +199,9 @@ class _ManipulationDetectorScreenState
         }
       });
     } on DetectorNetError catch (e) {
-      if (mounted) setState(() => _message = e.message);
+      if (mounted && identical(_result, r)) {
+        setState(() => _message = e.message);
+      }
     } finally {
       if (mounted) setState(() => _aiBusy = false);
     }

@@ -4,8 +4,10 @@
 // minutes; a failing or offline call keeps the last known number.
 import 'package:flutter/foundation.dart';
 
+import '../core/constants/roles.dart';
 import 'admin_access.dart';
 import 'admin_api_client.dart';
+import 'admin_dashboard_api.dart';
 import 'world_admin_service.dart';
 
 class AdminWorkCounter extends ChangeNotifier {
@@ -16,6 +18,7 @@ class AdminWorkCounter extends ChangeNotifier {
   int _reports = 0;
   int _names = 0;
   int _videos = 0;
+  int _requests = 0;
   DateTime? _lastLoaded;
   Future<void>? _running;
 
@@ -28,6 +31,7 @@ class AdminWorkCounter extends ChangeNotifier {
         openReports: _reports,
         pendingUsernameRequests: _names,
         pendingVideos: _videos,
+        accountRequests: _requests,
       );
 
   /// Numbers loaded elsewhere (admin start page). Counts as a fresh load.
@@ -35,32 +39,37 @@ class AdminWorkCounter extends ChangeNotifier {
     required int openReports,
     required int pendingUsernameRequests,
     required int pendingVideos,
+    required int accountRequests,
   }) {
     _lastLoaded = DateTime.now();
     if (openReports == _reports &&
         pendingUsernameRequests == _names &&
-        pendingVideos == _videos) {
+        pendingVideos == _videos &&
+        accountRequests == _requests) {
       return;
     }
     _reports = openReports;
     _names = pendingUsernameRequests;
     _videos = pendingVideos;
+    _requests = accountRequests;
     notifyListeners();
   }
 
   /// Load again when the last load is older than two minutes (or [force]).
   /// Only call this for admins: the endpoints refuse everyone else.
-  Future<void> refresh({bool force = false}) {
+  /// [role] decides which numbers count for this person.
+  Future<void> refresh({required String? role, bool force = false}) {
     if (!force && !adminCountsStale(_lastLoaded, DateTime.now())) {
       return Future<void>.value();
     }
-    return _running ??= _load().whenComplete(() => _running = null);
+    return _running ??= _load(role).whenComplete(() => _running = null);
   }
 
-  Future<void> _load() async {
+  Future<void> _load(String? role) async {
     var reports = _reports;
     var names = _names;
     var videos = _videos;
+    var requests = _requests;
     var anyOk = false;
     await Future.wait([
       () async {
@@ -85,9 +94,20 @@ class AdminWorkCounter extends ChangeNotifier {
       }(),
       () async {
         try {
-          videos =
-              (await WorldAdminServiceV162.getPendingVideos(throwOnError: true))
+          // Only admins decide about videos; nobody else gets the number.
+          videos = !AppRoles.canCreateAnnouncements(role)
+              ? 0
+              : (await WorldAdminServiceV162.getPendingVideos(
+                      throwOnError: true))
                   .length;
+          anyOk = true;
+        } catch (_) {/* offline: keep the last number */}
+      }(),
+      () async {
+        try {
+          requests = !AppRoles.canViewUserList(role)
+              ? 0
+              : (await AdminDashboardApi.accountRequests()).length;
           anyOk = true;
         } catch (_) {/* offline: keep the last number */}
       }(),
@@ -98,6 +118,7 @@ class AdminWorkCounter extends ChangeNotifier {
       openReports: reports,
       pendingUsernameRequests: names,
       pendingVideos: videos,
+      accountRequests: requests,
     );
   }
 }

@@ -57,11 +57,19 @@ class EnergieProfile {
 
   /// Das Profil für Berechnungen, oder null ohne echtes Geburtsdatum. Frühere
   /// Versionen haben den 1.1.1990 (ohne Ort) und den 1.1.2000 (Name "Gast")
-  /// als Platzhalter gespeichert.
+  /// als Platzhalter gespeichert. Bei einem Platzhalter hat nie jemand weitere
+  /// Geburtsangaben gemacht. Gibt es welche, ist das Datum echt.
   EnergieProfile? get forCalculation {
     final newYear = birthDate.month == 1 && birthDate.day == 1;
+    final noDetails = birthPlace.trim().isEmpty &&
+        (birthTime ?? '').isEmpty &&
+        !birthTimeUnknown &&
+        birthLatitude == null &&
+        gender == null &&
+        birthFirstName == null &&
+        birthLastName == null;
     final placeholder = newYear &&
-        birthPlace.trim().isEmpty &&
+        noDetails &&
         (birthDate.year == 1990 ||
             (birthDate.year == 2000 && firstName == 'Gast'));
     return birthDateKnown && !placeholder ? this : null;

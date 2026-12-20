@@ -97,8 +97,9 @@ export async function allowed(limiter, key) {
 }
 
 /** Calendar date in Europe/Berlin as YYYY-MM-DD. */
+const BERLIN_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' });
 export function berlinDate(d = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  return BERLIN_DAY.format(d);
 }
 
 /** Hour of day (0-23) in Europe/Berlin. */

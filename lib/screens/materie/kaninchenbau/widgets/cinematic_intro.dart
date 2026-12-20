@@ -106,10 +106,13 @@ class _CinematicIntroState extends State<CinematicIntro>
 
   void _skip() {
     if (_intro.isAnimating) {
+      // Stopping the animation cancels its future, so the prompt that waits
+      // for it has to be shown here.
       _intro.value = 1.0;
     }
-    if (!_typewriterDone) {
+    if (!_ready || !_typewriterDone) {
       setState(() {
+        _ready = true;
         _typed = _virgilLine;
         _typewriterDone = true;
       });

@@ -36,6 +36,11 @@ class NewUnlockTracker {
     return !seen.contains(id);
   }
 
+  /// True once something was marked as seen. Before that nothing counts as
+  /// new: it is the first visit.
+  Future<bool> hatStand(String namespace) async =>
+      (await _seen(namespace)).isNotEmpty;
+
   /// Markiert die uebergebenen IDs als gesehen (persistiert).
   Future<void> markSeen(String namespace, Iterable<String> ids) async {
     final seen = await _seen(namespace);

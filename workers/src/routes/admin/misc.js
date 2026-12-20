@@ -253,6 +253,9 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           const checked = parseFlagValue(body.value);
           if (!checked.ok) return errorResponse(checked.error, 400);
           const value = checked.value;
+          const before = await fetch(
+            `${SUPABASE_URL}/rest/v1/feature_flags?key=eq.${encodeURIComponent(key)}&select=enabled,world,value&limit=1`,
+            { headers: svcHeaders }).then((r) => (r.ok ? r.json() : null), () => null);
           const upsertRes = await fetch(`${SUPABASE_URL}/rest/v1/feature_flags`, {
             method: 'POST',
             headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
@@ -270,7 +273,8 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             admin_username: caller.username,
             action: enabled ? 'feature_flag_enable' : 'feature_flag_disable',
             details: { key, world, value },
-            undo_payload: JSON.stringify({ action: enabled ? 'feature_flag_disable' : 'feature_flag_enable', key, world }),
+            // The whole former state, so undoing also brings the old text back.
+            ...(Array.isArray(before) ? { undo_payload: { action: 'feature_flag_restore', key, before: before[0] || null } } : {}),
           });
           return jsonResponse({ success: true, key, enabled });
         } catch (e) { return errorResponse(`Feature-flag Fehler: ${e.message}`); }
@@ -334,7 +338,16 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
           };
           const patch = (target, body) => write(target, { method: 'PATCH', body: JSON.stringify(body) });
-          if (undoAction.startsWith('feature_flag_')) {
+          if (undoAction === 'feature_flag_restore' && !payload.before) {
+            await write(`feature_flags?key=eq.${encodeURIComponent(payload.key)}`, { method: 'DELETE' });
+          } else if (undoAction === 'feature_flag_restore') {
+            await write('feature_flags', {
+              method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+              body: JSON.stringify({ key: payload.key, enabled: payload.before.enabled === true,
+                world: payload.before.world ?? null, value: payload.before.value ?? null,
+                updated_by: caller.username, updated_at: new Date().toISOString() }),
+            });
+          } else if (undoAction.startsWith('feature_flag_')) {
             await write('feature_flags', {
               method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
               body: JSON.stringify({ key: payload.key, enabled: undoAction === 'feature_flag_enable', world: payload.world, updated_by: caller.username, updated_at: new Date().toISOString() }),

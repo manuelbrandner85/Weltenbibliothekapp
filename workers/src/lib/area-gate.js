@@ -27,7 +27,8 @@ export function areaOf(method, path, room = '') {
   if (method === 'GET' || method === 'HEAD') {
     return path.startsWith('/api/private/') ? 'direct_messages' : null;
   }
-  if (path === '/api/chat/messages' || path === '/api/chat/voice-upload') return 'chat';
+  if (path === '/api/chat/messages' || path === '/api/chat/voice-upload'
+    || (method === 'PUT' && path.startsWith('/api/chat/messages/'))) return 'chat';
   if (CALL_WRITE.includes(path) || PRIVATE_WRITE.includes(path)) return 'direct_messages';
   if (path.startsWith('/api/call/')) return null; // running calls: hang up, notes, log
   if (path === '/posts/create' || path === '/api/articles') return 'create_articles';

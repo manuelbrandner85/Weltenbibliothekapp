@@ -10,6 +10,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../config/api_config.dart';
 import '../../../data/unseen.dart';
 import '../../../services/free_api_service.dart';
+import '../../../services/live_room.dart' show openLive;
 import '../../../services/live_schedule_service.dart';
 import '../../../services/shared_answers.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
@@ -357,7 +358,11 @@ class _GhostHourScreenState extends State<GhostHourScreen> {
         await _people!.takeBack();
       } else {
         if (!await _find()) {
-          await LiveScheduleService.instance.add('vorhang', _topic, _when);
+          try {
+            await LiveScheduleService.instance.add('vorhang', _topic, _when);
+          } catch (_) {
+            // Someone else may have entered the date first; look again.
+          }
           await _find();
         }
         ok = await _people?.give('ja') ?? false;
@@ -411,6 +416,12 @@ class _GhostHourScreenState extends State<GhostHourScreen> {
                 ],
               );
             },
+          ),
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: () => openLive(context, 'vorhang'),
+            icon: const Icon(Icons.live_tv_rounded),
+            label: const Text('Zum Livestream'),
           ),
         ],
       );

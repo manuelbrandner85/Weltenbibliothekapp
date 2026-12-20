@@ -65,6 +65,14 @@ class EntwurfController extends TextEditingController {
     await _schreibe(_key, '');
   }
 
+  /// The text is stored elsewhere now. Unlike after [fertig] the page stays
+  /// open: what is typed next is kept again.
+  Future<void> gesichert() async {
+    _timer?.cancel();
+    _gemerkt = text;
+    await _schreibe(_key, '');
+  }
+
   @override
   void dispose() {
     _zu = true;

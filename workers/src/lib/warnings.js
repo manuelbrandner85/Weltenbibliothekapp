@@ -72,7 +72,12 @@ export async function warnPerson(svcHeaders, caller, rawUserId, reason, pushNoti
       return { warning_count: count, auto_banned: true, told: sent?.inApp !== false };
     }
   }
-  const blocked = count === 2 && await write('user_restrictions?on_conflict=user_id,scope', 'POST', {
+  // A longer chat block that already runs is not shortened either.
+  const until = now + CHAT_BLOCK_HOURS * 3600000;
+  const longer = count === 2 && await fetch(`${rest}/user_restrictions?user_id=eq.${q}&scope=eq.chat&select=is_permanent,expires_at&limit=1`, { headers: svcHeaders })
+    .then((r) => (r.ok ? r.json() : []), () => [])
+    .then((rows) => Array.isArray(rows) && rows.some((b) => b.is_permanent || !b.expires_at || Date.parse(b.expires_at) > until), () => false);
+  const blocked = count === 2 && !longer && await write('user_restrictions?on_conflict=user_id,scope', 'POST', {
     user_id: userId, username, scope: 'chat', reason: `Automatisch nach ${count} Verwarnungen`,
     created_by: 'system', is_permanent: false, expires_at: iso(CHAT_BLOCK_HOURS * 3600000), created_at: iso(0),
   });

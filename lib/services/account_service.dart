@@ -228,7 +228,10 @@ class AccountService {
     try {
       final res = await http
           .post(_u(path),
-              headers: const {'Content-Type': 'application/json'},
+              headers: {
+                'Content-Type': 'application/json',
+                ...await identityHeaders(),
+              },
               body: jsonEncode(body))
           .timeout(_timeout);
       return res.statusCode >= 200 && res.statusCode < 300;

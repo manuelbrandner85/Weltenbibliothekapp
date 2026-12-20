@@ -162,6 +162,8 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
     var pushes = _badges.failedPushes;
     var videos = _badges.pendingVideos;
     var maint = _badges.maintenanceFlag;
+    var requests = _badges.accountRequests;
+    final role = ref.read(adminStateProvider(widget.world)).role;
     await Future.wait([
       () async {
         try {
@@ -189,7 +191,16 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
       }(),
       () async {
         try {
-          videos = (await WorldAdminServiceV162.getPendingVideos()).length;
+          videos = !AppRoles.canCreateAnnouncements(role)
+              ? 0
+              : (await WorldAdminServiceV162.getPendingVideos()).length;
+        } catch (_) {/* stays as before */}
+      }(),
+      () async {
+        try {
+          requests = !AppRoles.canViewUserList(role)
+              ? 0
+              : (await AdminDashboardApi.accountRequests()).length;
         } catch (_) {/* stays as before */}
       }(),
       () async {
@@ -197,7 +208,10 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
           final flags = await WorldAdminServiceV162.getFeatureFlags();
           maint = flags.any((f) =>
               (f['key'] as String?) == 'maintenance' &&
-              (f['enabled'] as bool? ?? false));
+              (f['enabled'] as bool? ?? false) &&
+              // Over by its end time: nobody sees it any more.
+              !NoticeValue.parse(f['value'] as String?)
+                  .expiredAt(DateTime.now()));
         } catch (_) {/* stays as before */}
       }(),
     ]);
@@ -206,6 +220,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
       openReports: reports,
       pendingUsernameRequests: names,
       pendingVideos: videos,
+      accountRequests: requests,
     );
     if (!mounted) return;
     setState(() => _badges = _AdminBadges(
@@ -213,6 +228,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
           pendingUsernameRequests: names,
           failedPushes: pushes,
           pendingVideos: videos,
+          accountRequests: requests,
           maintenanceFlag: maint,
         ));
   }

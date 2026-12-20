@@ -1,5 +1,5 @@
 import { findBlacklistedIdentity, getActiveRestrictionScopes, notifyAdmins, resolveProfileUuid } from '../lib/admin-helpers.js';
-import { actorIds, allowed, clampInt, resolveActor } from '../lib/actor.js';
+import { actorIds, allowed, clampInt, requireActor, resolveActor } from '../lib/actor.js';
 import { rateLimitKey } from '../../media.mjs';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
@@ -171,15 +171,18 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
         try { body = await request.json(); } catch (_) {}
         const username = String(body?.username || '').trim();
         if (!username) return errorResponse('username fehlt', 400);
-        await fetch(`${SUPABASE_URL}/rest/v1/account_requests`, {
+        // Signed in or not: with a sign-in the answer can reach the person.
+        const asker = await resolveActor(request, env);
+        const saved = await fetch(`${SUPABASE_URL}/rest/v1/account_requests`, {
           method: 'POST', headers: { ...pubHeaders, 'Prefer': 'return=minimal' },
           body: JSON.stringify({
-            type: 'reactivation', username,
+            type: 'reactivation', username, user_id: asker ? asker.profileId || asker.uid : null,
             full_name: body?.full_name || null, birth_date: body?.birth_date || null,
             birth_place: body?.birth_place || null,
             message: String(body?.message || '').slice(0, 1000), status: 'pending',
           }),
-        }).catch(() => {});
+        }).then((r) => r.ok, () => false);
+        if (!saved) return errorResponse('Der Antrag ließ sich nicht speichern. Bitte nochmal versuchen.', 502);
         // Blacklist-Eintrag(e) auf 'requested' setzen (sichtbar fuer Admin).
         const unameLower = username.toLowerCase();
         fetch(`${SUPABASE_URL}/rest/v1/deleted_identities?username_lower=eq.${encodeURIComponent(unameLower)}&reactivation_status=eq.blocked`, {
@@ -197,18 +200,20 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
       if (method === 'POST' && path === '/api/account/appeal') {
         let body = {};
         try { body = await request.json(); } catch (_) {}
-        const userId = String(body?.userId || '').trim();
-        if (!userId) return errorResponse('userId fehlt', 400);
-        await fetch(`${SUPABASE_URL}/rest/v1/account_requests`, {
+        const { actor, response } = await requireActor(request, env);
+        if (!actor) return response;
+        const userId = actor.profileId || actor.uid;
+        const saved = await fetch(`${SUPABASE_URL}/rest/v1/account_requests`, {
           method: 'POST', headers: { ...pubHeaders, 'Prefer': 'return=minimal' },
           body: JSON.stringify({
-            type: 'appeal', user_id: userId, username: body?.username || null,
+            type: 'appeal', user_id: userId, username: actor.username,
             restriction_scope: body?.scope || null,
             message: String(body?.message || '').slice(0, 1000), status: 'pending',
           }),
-        }).catch(() => {});
+        }).then((r) => r.ok, () => false);
+        if (!saved) return errorResponse('Der Einspruch ließ sich nicht speichern. Bitte nochmal versuchen.', 502);
         await notifyAdmins(pubHeaders, '⚖️ Einspruch eingegangen',
-          `${body?.username || userId} legt Einspruch gegen eine Sperre ein.`,
+          `${actor.username || userId} legt Einspruch gegen eine Sperre ein.`,
           { type: 'appeal_request', user_id: userId });
         return jsonResponse({ success: true });
       }
@@ -218,19 +223,21 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
       if (method === 'POST' && path === '/api/account/self-delete-request') {
         let body = {};
         try { body = await request.json(); } catch (_) {}
-        const userId = String(body?.userId || '').trim();
-        if (!userId) return errorResponse('userId fehlt', 400);
-        await fetch(`${SUPABASE_URL}/rest/v1/account_requests`, {
+        const { actor, response } = await requireActor(request, env);
+        if (!actor) return response;
+        const userId = actor.profileId || actor.uid;
+        const saved = await fetch(`${SUPABASE_URL}/rest/v1/account_requests`, {
           method: 'POST', headers: { ...pubHeaders, 'Prefer': 'return=minimal' },
           body: JSON.stringify({
-            type: 'self_deletion', user_id: userId, username: body?.username || null,
+            type: 'self_deletion', user_id: userId, username: actor.username,
             full_name: body?.full_name || null, birth_date: body?.birth_date || null,
             birth_place: body?.birth_place || null,
             message: String(body?.message || '').slice(0, 1000), status: 'pending',
           }),
-        }).catch(() => {});
+        }).then((r) => r.ok, () => false);
+        if (!saved) return errorResponse('Der Antrag ließ sich nicht speichern. Bitte nochmal versuchen.', 502);
         await notifyAdmins(pubHeaders, '🗑️ Loeschungs-Antrag',
-          `${body?.username || userId} beantragt die Loeschung des eigenen Kontos.`,
+          `${actor.username || userId} beantragt die Loeschung des eigenen Kontos.`,
           { type: 'self_deletion_request', user_id: userId });
         return jsonResponse({ success: true });
       }

@@ -2017,8 +2017,12 @@ class _UsersTabState extends State<_UsersTab> {
                       .map((u) => u.userId)
                       .where((id) => id.isNotEmpty));
               }),
-              onPromote: _bulkPromote,
-              onDemote: _bulkDemote,
+              // Only what this role may really do: admins are made by the
+              // owner, roles are taken away by admins.
+              onPromote: widget.admin.isRootAdmin ? _bulkPromote : null,
+              onDemote: AppRoles.canPromoteDemote(widget.admin.role)
+                  ? _bulkDemote
+                  : null,
               onBan: _bulkBan,
               onUnban: _bulkUnban,
               onDelete: widget.admin.isRootAdmin ? _bulkDelete : null,
@@ -2243,7 +2247,7 @@ class _UsersTabState extends State<_UsersTab> {
     );
     if (newRole == null) return;
     setState(() => _processing = true);
-    final ok = await WorldAdminServiceV162.bulkChangeRole(
+    final changed = await WorldAdminServiceV162.bulkChangeRole(
       userIds: targets.map((u) => u.userId).toList(),
       newRole: newRole,
       adminUsername: widget.admin.username,
@@ -2253,12 +2257,20 @@ class _UsersTabState extends State<_UsersTab> {
       _processing = false;
       _selectedIds.clear();
     });
+    final left = targets.length - (changed ?? 0);
     _snack(
-        ok
-            ? 'Rolle geändert: ${_prettyRole(newRole)}'
-            : 'Ändern hat nicht geklappt: ${_lastAdminError()}',
-        color: ok ? Colors.green : Colors.red);
-    if (ok) _load();
+        changed == null
+            ? 'Ändern hat nicht geklappt: ${_lastAdminError()}'
+            : left > 0
+                ? '${_prettyRole(newRole)}: bei $changed geändert, bei $left '
+                    'nicht (gleicher oder höherer Rang).'
+                : 'Rolle geändert: ${_prettyRole(newRole)}',
+        color: changed == null
+            ? Colors.red
+            : left > 0
+                ? Colors.orange
+                : Colors.green);
+    if (changed != null) _load();
   }
 
   // Endgültig löschen der aktuell ausgewaehlten Nutzer (root_admin only).

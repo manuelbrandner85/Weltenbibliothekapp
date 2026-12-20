@@ -116,8 +116,9 @@ class AppRoles {
 
   /// Liste der Rollen die ein bestimmter Actor vergeben darf (fuer Bulk-Role-Dialog).
   static List<String> rolesForPromotion(String? actorRole) {
+    // Nobody hands out the owner role; the server refuses it as well.
     if (_isRoot(actorRole)) {
-      return [user, moderator, contentEditor, admin, rootAdmin];
+      return [user, moderator, contentEditor, admin];
     }
     if (actorRole == admin) {
       return [user, moderator, contentEditor];

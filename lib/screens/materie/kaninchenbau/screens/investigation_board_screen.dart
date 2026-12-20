@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_photo_tile.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_remote_picture.dart';
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -191,6 +192,11 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   String? _connectingFrom; // start of a new connection
   bool _saving = false;
   bool _loading = true;
+  bool _loadFailed = false;
+
+  /// Visible part of the board on the screen; empty until the first layout.
+  Size _viewport = Size.zero;
+  Timer? _keepTimer;
 
   int _nextItemSeq = 0;
 
@@ -203,11 +209,79 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
 
   @override
   void dispose() {
+    if (_keepTimer?.isActive ?? false) {
+      _keepTimer!.cancel();
+      unawaited(_keepLocal());
+    }
     _transform.dispose();
     super.dispose();
   }
 
   static const _localKey = 'materie_board';
+
+  Map<String, dynamic> _payload() => {
+        'title': _title,
+        'description': _description,
+        'items': _items.map((e) => e.toJson()).toList(),
+        'connections': _connections.map((e) => e.toJson()).toList(),
+        'updated_at': DateTime.now().toIso8601String(),
+      };
+
+  Future<void> _writeLocal() async {
+    final board = jsonEncode({..._payload(), 'id': _boardId});
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_localKey, board);
+  }
+
+  /// Keeps unsaved changes on the device, so that leaving loses nothing.
+  Future<void> _keepLocal() async {
+    try {
+      await _writeLocal();
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ Board keep: $e');
+    }
+  }
+
+  void _changed() {
+    if (_loading || _loadFailed) return;
+    _keepTimer?.cancel();
+    _keepTimer = Timer(const Duration(milliseconds: 600), _keepLocal);
+  }
+
+  /// Moves the view to the notes, or to the middle of an empty board.
+  void _centerView() {
+    if (_viewport.isEmpty) return;
+    var area = Rect.fromCenter(
+        center: const Offset(_canvasSize / 2, _canvasSize / 2),
+        width: 0,
+        height: 0);
+    if (_items.isNotEmpty) {
+      area = Rect.fromPoints(_items.first.position, _items.first.position);
+      for (final i in _items) {
+        area = area
+            .expandToInclude(Rect.fromPoints(i.position, i.position));
+      }
+    }
+    area = area.inflate(120);
+    final scale = math
+        .min(_viewport.width / area.width, _viewport.height / area.height)
+        .clamp(0.25, 1.0)
+        .toDouble();
+    _transform.value = Matrix4.diagonal3Values(scale, scale, 1)
+      ..setTranslationRaw(
+        _viewport.width / 2 - area.center.dx * scale,
+        _viewport.height / 2 - area.center.dy * scale,
+        0,
+      );
+  }
+
+  void _retryLoad() {
+    setState(() {
+      _loading = true;
+      _loadFailed = false;
+    });
+    _load();
+  }
 
   Future<void> _load() async {
     try {
@@ -253,27 +327,23 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Board load: $e');
       if (!mounted) return;
-      setState(() => _loading = false);
+      // Not shown as an empty board: saving that would replace the real one.
+      setState(() {
+        _loading = false;
+        _loadFailed = true;
+      });
     }
   }
 
   Future<void> _save() async {
     setState(() => _saving = true);
+    var uploaded = false;
     try {
-      final payload = <String, dynamic>{
-        'title': _title,
-        'description': _description,
-        'items': _items.map((e) => e.toJson()).toList(),
-        'connections': _connections.map((e) => e.toJson()).toList(),
-        'updated_at': DateTime.now().toIso8601String(),
-      };
-      final prefs = await SharedPreferences.getInstance();
-      Future<void> keep() =>
-          prefs.setString(_localKey, jsonEncode({...payload, 'id': _boardId}));
-      await keep();
+      await _writeLocal();
       try {
-        await _upload(payload);
-        await keep();
+        await _upload(_payload());
+        uploaded = true;
+        await _writeLocal();
       } catch (e) {
         // The board is safe on the device; the next save tries again.
         if (kDebugMode) debugPrint('⚠️ Board upload: $e');
@@ -281,7 +351,13 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gespeichert'), backgroundColor: _accent),
+        uploaded
+            ? const SnackBar(
+                content: Text('Gespeichert'), backgroundColor: _accent)
+            : const SnackBar(
+                content: Text('Nur auf diesem Gerät gespeichert. Die Sicherung '
+                    'im Internet hat nicht geklappt. Tippe später noch einmal '
+                    'auf Speichern.')),
       );
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Board save: $e');
@@ -297,11 +373,13 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   Future<void> _upload(Map<String, dynamic> board) async {
     final client = supabase;
     if (_boardId != null) {
-      await client.from('investigation_boards').update(board).eq(
-            'id',
-            _boardId!,
-          );
-      return;
+      final rows = await client
+          .from('investigation_boards')
+          .update(board)
+          .eq('id', _boardId!)
+          .select('id');
+      if (rows.isNotEmpty) return;
+      // Deleted or from another account: nothing was written, so add it anew.
     }
     final uid = client.auth.currentUser?.id;
     final inserted = await client
@@ -318,13 +396,19 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
   }
 
   void _addItem(_ItemKind kind) {
-    // Spawn near canvas center; light scatter so multiple items don't overlap.
-    final base = Offset(_canvasSize / 2, _canvasSize / 2);
+    // Spawn where the user looks; light scatter so multiple items don't overlap.
+    final base = _viewport.isEmpty
+        ? const Offset(_canvasSize / 2, _canvasSize / 2)
+        : _transform.toScene(_viewport.center(Offset.zero));
     final scatter = Offset(
       (_nextItemSeq % 4) * 40.0 - 60,
       ((_nextItemSeq ~/ 4) % 4) * 40.0 - 60,
     );
-    final spawn = base + scatter;
+    final raw = base + scatter;
+    final spawn = Offset(
+      raw.dx.clamp(100, _canvasSize - 100).toDouble(),
+      raw.dy.clamp(100, _canvasSize - 100).toDouble(),
+    );
     setState(() {
       final id =
           'item_${DateTime.now().millisecondsSinceEpoch}_${_nextItemSeq++}';
@@ -336,6 +420,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       ));
       _selectedId = id;
     });
+    _changed();
   }
 
   void _moveItem(String id, Offset delta) {
@@ -345,6 +430,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
       final item = _items[idx];
       item.position = item.position + delta;
     });
+    _changed();
   }
 
   void _onItemTap(String id) {
@@ -357,6 +443,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
         _connectingFrom = null;
         _selectedId = id;
       });
+      _changed();
     } else {
       setState(() => _selectedId = id);
     }
@@ -472,6 +559,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
         ),
       ),
     );
+    if (!mounted) return;
     if (ok == true) {
       setState(() {
         item.title = titleCtrl.text.trim().isEmpty
@@ -489,6 +577,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
         if (_connectingFrom == item.id) _connectingFrom = null;
       });
     }
+    if (ok != null) _changed();
   }
 
   InputDecoration _inputDecoration(String hint) => InputDecoration(
@@ -587,12 +676,13 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
         ],
       ),
     );
-    if (ok == true) {
+    if (ok == true && mounted) {
       setState(() {
         _title = ctrl.text.trim().isEmpty ? 'Meine Pinnwand' : ctrl.text.trim();
         _description =
             descCtrl.text.trim().isEmpty ? null : descCtrl.text.trim();
       });
+      _changed();
     }
   }
 
@@ -605,7 +695,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: _surface,
         title: GestureDetector(
-          onTap: _editTitle,
+          onTap: _loading || _loadFailed ? null : _editTitle,
           child: Row(
             children: [
               Flexible(
@@ -643,7 +733,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
           IconButton(
             icon: const Icon(Icons.center_focus_strong, color: Colors.white70),
             tooltip: 'Ansicht zurücksetzen',
-            onPressed: () => _transform.value = Matrix4.identity(),
+            onPressed: _centerView,
           ),
           IconButton(
             icon: const Icon(Icons.image_outlined, color: Colors.white70),
@@ -659,13 +749,19 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                         color: _accent, strokeWidth: 2))
                 : const Icon(Icons.save, color: Color(0xFF1970FF)),
             tooltip: 'Speichern',
-            onPressed: _saving ? null : _save,
+            onPressed: _saving || _loading || _loadFailed ? null : _save,
           ),
         ],
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.materie)
-          : Stack(
+          : _loadFailed
+              ? WBErrorState(
+                  title: 'Deine Pinnwand lädt gerade nicht',
+                  world: WBWorld.materie,
+                  onRetry: _retryLoad,
+                )
+              : Stack(
               children: [
                 _buildCanvas(),
                 if (_connectingFrom != null)
@@ -690,7 +786,8 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                   ),
               ],
             ),
-      floatingActionButton: _loading ? null : _buildAddMenu(),
+      floatingActionButton:
+          _loading || _loadFailed ? null : _buildAddMenu(),
     );
   }
 
@@ -723,7 +820,15 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
     );
   }
 
-  Widget _buildCanvas() {
+  Widget _buildCanvas() => LayoutBuilder(builder: (context, box) {
+        final first = _viewport.isEmpty;
+        _viewport = box.biggest;
+        // Before the board is built, so nobody sees its empty corner.
+        if (first) _centerView();
+        return _board();
+      });
+
+  Widget _board() {
     return InteractiveViewer(
       transformationController: _transform,
       constrained: false,

@@ -102,6 +102,13 @@ class _AdminHubState extends State<_AdminHub> {
           'reports',
           warning: true));
     }
+    if (_has('users') && b.accountRequests > 0) {
+      out.add(_AdminTodo(
+          Icons.inbox_rounded,
+          '${b.accountRequests} ${_plural(b.accountRequests, 'Antrag wartet', 'Anträge warten')}',
+          'users',
+          warning: true));
+    }
     if (_has('username_requests') && b.pendingUsernameRequests > 0) {
       out.add(_AdminTodo(
           Icons.badge_rounded,
@@ -134,7 +141,7 @@ class _AdminHubState extends State<_AdminHub> {
     }
     if (_has('flags') && b.maintenanceFlag) {
       out.add(const _AdminTodo(Icons.toggle_on_rounded,
-          'Der Schalter "maintenance" ist an', 'flags'));
+          'Der Wartungs-Hinweis ist an', 'flags'));
     }
     return out;
   }

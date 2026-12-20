@@ -83,6 +83,10 @@ class _DraussenScreenState extends State<DraussenScreen> {
   List<(String, double, double)> _treffer = const [];
   String? _suchHinweis;
 
+  /// Number of the last request; answers to older ones are dropped.
+  int _anfrage = 0;
+  int _suchAnfrage = 0;
+
   @override
   void dispose() {
     _suche.dispose();
@@ -96,6 +100,7 @@ class _DraussenScreenState extends State<DraussenScreen> {
       return;
     }
     FocusScope.of(context).unfocus();
+    final nr = ++_suchAnfrage;
     setState(() {
       _treffer = const [];
       _suchHinweis = 'Ich suche …';
@@ -107,7 +112,7 @@ class _DraussenScreenState extends State<DraussenScreen> {
           .timeout(const Duration(seconds: 15));
       if (resp.statusCode != 200) throw Exception('HTTP ${resp.statusCode}');
       final orte = orteAus(jsonDecode(utf8.decode(resp.bodyBytes)));
-      if (!mounted) return;
+      if (!mounted || nr != _suchAnfrage) return;
       setState(() {
         _treffer = orte;
         _suchHinweis = orte.isEmpty
@@ -115,7 +120,7 @@ class _DraussenScreenState extends State<DraussenScreen> {
             : null;
       });
     } catch (_) {
-      if (mounted) {
+      if (mounted && nr == _suchAnfrage) {
         setState(() => _suchHinweis =
             'Die Suche antwortet gerade nicht. Bitte prüfe dein Internet.');
       }
@@ -130,6 +135,7 @@ class _DraussenScreenState extends State<DraussenScreen> {
   }
 
   Future<void> _hier() async {
+    final nr = ++_anfrage;
     setState(() {
       _busy = true;
       _error = null;
@@ -140,7 +146,7 @@ class _DraussenScreenState extends State<DraussenScreen> {
     } catch (_) {
       p = null;
     }
-    if (!mounted) return;
+    if (!mounted || nr != _anfrage) return;
     if (p == null) {
       setState(() {
         _busy = false;
@@ -153,6 +159,7 @@ class _DraussenScreenState extends State<DraussenScreen> {
   }
 
   Future<void> _laden((String, double, double) ort) async {
+    final nr = ++_anfrage;
     setState(() {
       _ort = ort;
       _busy = true;
@@ -161,11 +168,11 @@ class _DraussenScreenState extends State<DraussenScreen> {
     });
     try {
       final n = await _svc.natur(ort.$2, ort.$3);
-      if (mounted) setState(() => _natur = n);
+      if (mounted && nr == _anfrage) setState(() => _natur = n);
     } on WissenNetError catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted && nr == _anfrage) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted && nr == _anfrage) setState(() => _busy = false);
     }
   }
 

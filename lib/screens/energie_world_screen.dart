@@ -18,6 +18,7 @@ import '../features/admin/state/admin_state.dart';
 import '../theme/wb_cinematic_tokens.dart';
 import '../widgets/cinematic/wb_glass_app_bar.dart';
 import '../widgets/cinematic/wb_floating_nav.dart';
+import '../widgets/wb/wb_back_home.dart';
 import '../widgets/cinematic/wb_vignette.dart';
 import '../widgets/cinematic/wb_ambient_particles.dart';
 import '../widgets/global_search_sheet.dart';
@@ -118,76 +119,80 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
       TabBarService.energieTabs,
     );
 
-    return Theme(
-      data: WbDesign.themeFor(context, 'energie'),
-      child: WBScaffold(
-        world: WBWorld.energie,
-        fullWidth: true,
-        extendBody: true,
-        appBar: WBGlassAppBar(
+    return WBBackHome(
+      atHome: activeIndex == 0,
+      onHome: () => _switchTab(0),
+      child: Theme(
+        data: WbDesign.themeFor(context, 'energie'),
+        child: WBScaffold(
           world: WBWorld.energie,
-          showWorldSwitcher: true,
-          // On the start page the mentor has his own area at the top.
-          showMentor: _currentIndex != 0,
-          titleWidget: Text(
-            'Energie',
-            style: GoogleFonts.inter(
-              fontWeight: FontWeight.w300,
-              fontSize: 20,
-              letterSpacing: 0,
-              color: Colors.white,
+          fullWidth: true,
+          extendBody: true,
+          appBar: WBGlassAppBar(
+            world: WBWorld.energie,
+            showWorldSwitcher: true,
+            // On the start page the mentor has his own area at the top.
+            showMentor: _currentIndex != 0,
+            titleWidget: Text(
+              'Energie',
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.w300,
+                fontSize: 20,
+                letterSpacing: 0,
+                color: Colors.white,
+              ),
             ),
+            actions: _buildAppBarActions(context, adminState),
           ),
-          actions: _buildAppBarActions(context, adminState),
-        ),
-        body: Stack(
-          children: [
-            // Ambient particles (Phase 6)
-            const Positioned.fill(
-              child: WBAmbientParticles(world: WBWorld.energie, count: 35),
-            ),
+          body: Stack(
+            children: [
+              // Ambient particles (Phase 6)
+              const Positioned.fill(
+                child: WBAmbientParticles(world: WBWorld.energie, count: 35),
+              ),
 
-            // Tab content (admin crown sits in the title bar)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 80),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: WBTabSwitcher(
-                      index: activeIndex,
-                      child: WbColumn(
-                        // Start page and map use the whole window.
-                        fullWidth: activeIndex == 0 || activeIndex == 3,
-                        child: tabs[activeIndex],
+              // Tab content (admin crown sits in the title bar)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 80),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: WBTabSwitcher(
+                        index: activeIndex,
+                        child: WbColumn(
+                          // Start page and map use the whole window.
+                          fullWidth: activeIndex == 0 || activeIndex == 3,
+                          child: tabs[activeIndex],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
 
-            // Vignette als oberster atmosphärischer Layer
-            const Positioned.fill(child: IgnorePointer(child: WBVignette())),
+              // Vignette als oberster atmosphärischer Layer
+              const Positioned.fill(child: IgnorePointer(child: WBVignette())),
 
-            // Day-phase atmospheric scrim
-            const Positioned.fill(
-              child: IgnorePointer(child: TimeOfDayOverlay(world: 'energie')),
-            ),
-
-            // Floating Bottom-Nav
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: WBFloatingNav(
-                world: WBWorld.energie,
-                activeIndex: activeIndex,
-                items: [
-                  for (final t in TabBarService.energieTabs)
-                    WBFloatingNavItem(icon: t.icon, label: t.label),
-                ],
-                onChanged: _switchTab,
+              // Day-phase atmospheric scrim
+              const Positioned.fill(
+                child: IgnorePointer(child: TimeOfDayOverlay(world: 'energie')),
               ),
-            ),
-          ],
+
+              // Floating Bottom-Nav
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: WBFloatingNav(
+                  world: WBWorld.energie,
+                  activeIndex: activeIndex,
+                  items: [
+                    for (final t in TabBarService.energieTabs)
+                      WBFloatingNavItem(icon: t.icon, label: t.label),
+                  ],
+                  onChanged: _switchTab,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
