@@ -3,6 +3,7 @@
 // is added without saying yes; only members and the main admin see a room;
 // messages disappear after 6 hours like in the live chat.
 
+import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
 
@@ -520,7 +521,7 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
   late PrivateRoom _room = widget.room;
   ChatWorldStyle get _style => ChatWorldStyle.byName(_room.world);
 
-  final _input = TextEditingController();
+  late final _input = EntwurfController('raum_${widget.room.id}');
   final _scroll = ScrollController();
   final _api = CloudflareApiService();
   List<Map<String, dynamic>> _messages = [];
@@ -556,7 +557,10 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
   void initState() {
     super.initState();
     ChatThemeService.instance.load(_room.world);
-    _input.addListener(() => setState(() {}));
+    _input.addListener(() {
+      if (mounted) setState(() {});
+    });
+    _input.laden();
     _load();
     _subscribe();
     // Safety net for missed live events and deleted messages.

@@ -21,6 +21,7 @@ import '../../widgets/restriction_gate.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../utils/suche.dart';
 
 /// One research entry, normalized across worlds. Plain Dart class (no records).
 class ResearchItem {
@@ -156,8 +157,7 @@ class _ResearchModuleState extends State<ResearchModule> {
     if (_query.trim().isNotEmpty) {
       final q = _query.trim().toLowerCase();
       items = items.where((it) =>
-          it.title.toLowerCase().contains(q) ||
-          it.summary.toLowerCase().contains(q));
+          sucheTrifft(q, [it.title, it.summary]));
     }
     return items.toList();
   }

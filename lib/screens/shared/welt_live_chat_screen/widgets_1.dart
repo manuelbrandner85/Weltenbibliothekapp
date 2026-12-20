@@ -386,7 +386,7 @@ extension _Widgets1 on _WeltLiveChatScreenState {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(msg),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
             duration: const Duration(seconds: 4),
           ),
         );
@@ -554,7 +554,7 @@ extension _Widgets1 on _WeltLiveChatScreenState {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Bild hochgeladen!'),
-              backgroundColor: Colors.green,
+              backgroundColor: meldungErfolg,
               duration: Duration(seconds: 2),
             ),
           );
@@ -567,7 +567,7 @@ extension _Widgets1 on _WeltLiveChatScreenState {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('❌ Upload fehlgeschlagen. ${wbErrorText(e)}'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
             duration: const Duration(seconds: 3),
           ),
         );

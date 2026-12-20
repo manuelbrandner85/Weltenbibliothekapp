@@ -4,6 +4,7 @@
 // Basiert auf Farbpsychologie + Chakra-Korrespondenz. Ehrlich als
 // "psychologisches Profil" deklariert, nicht als esoterischer Scan.
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../services/spirit_diary.dart';
@@ -258,7 +259,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Bitte alle 12 Fragen beantworten'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ),
       );
       return;

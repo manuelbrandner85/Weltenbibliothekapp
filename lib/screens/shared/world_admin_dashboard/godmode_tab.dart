@@ -263,6 +263,12 @@ class _GodModeTabState extends State<_GodModeTab>
   }
 
   Future<void> _clearChat() async {
+    if (!await fragLoeschen(context,
+        titel: 'Gespräch löschen?',
+        text: 'Der ganze Verlauf mit der KI wird gelöscht.')) {
+      return;
+    }
+    if (!mounted) return;
     setState(() {
       _chat.clear();
       _pendingOrder = null;

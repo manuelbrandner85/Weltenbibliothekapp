@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -44,7 +45,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Nachricht darf nicht leer sein'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
       return;
@@ -60,7 +61,7 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

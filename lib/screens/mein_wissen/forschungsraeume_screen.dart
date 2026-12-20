@@ -4,6 +4,7 @@
 // sources, each with its author; everyone deletes their own, the owner can
 // remove people and delete the room.
 
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -469,6 +470,11 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
   }
 
   Future<void> _weg(RaumEintrag e) async {
+    if (!await fragLoeschen(context,
+        titel: 'Eintrag löschen?',
+        text: 'Der Eintrag verschwindet für alle im Raum.')) {
+      return;
+    }
     try {
       await _s.entferneEintrag(e.id);
       await _laden();

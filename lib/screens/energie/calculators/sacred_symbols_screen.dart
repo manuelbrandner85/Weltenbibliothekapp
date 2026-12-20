@@ -15,6 +15,7 @@ import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_tabs.dart';
 import '../practice_screen.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../utils/suche.dart';
 
 class SacredSymbolsScreen extends StatefulWidget {
   const SacredSymbolsScreen({super.key});
@@ -167,9 +168,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
     if (_searchQuery.isNotEmpty) {
       final q = _searchQuery.toLowerCase();
       list = list.where((s) =>
-          s.name.toLowerCase().contains(q) ||
-          s.shortDesc.toLowerCase().contains(q) ||
-          s.tradition.toLowerCase().contains(q));
+          sucheTrifft(q, [s.name, s.shortDesc, s.tradition]));
     }
     return list.toList();
   }

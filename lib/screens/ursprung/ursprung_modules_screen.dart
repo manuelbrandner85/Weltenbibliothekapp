@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -201,7 +202,7 @@ class _UrsprungModulesScreenState extends State<UrsprungModulesScreen> {
       if (titles.isNotEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Neu freigeschaltet: ${titles.join(', ')}'),
-          backgroundColor: const Color(0xFF4CAF50),
+          backgroundColor: meldungErfolg,
           duration: const Duration(seconds: 4),
         ));
       }

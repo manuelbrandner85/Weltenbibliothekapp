@@ -1,6 +1,7 @@
 /// Recherche zu einem Thema: Startseite, Ladeansicht und Ergebnis.
 library;
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
@@ -1323,7 +1324,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
     if (dossier == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Dossier konnte nicht erstellt werden'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_world_home.dart';
 import 'package:weltenbibliothek/screens/shared/stats_dashboard_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -108,7 +109,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           SnackBar(
             content: const Text(
                 'Profil konnte nicht geladen werden. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red.shade700,
+            backgroundColor: meldungFehler,
             duration: const Duration(seconds: 6),
             action: SnackBarAction(
               label: 'Erneut versuchen',
@@ -142,7 +143,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Materie-Profil aktualisiert'),
-            backgroundColor: Colors.green,
+            backgroundColor: meldungErfolg,
           ),
         );
       }
@@ -212,7 +213,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Materie-Profil gelöscht'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -254,7 +255,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Energie-Profil gelöscht'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -756,7 +757,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                           if (!mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                             content: Text(_avatarErrorMessage(e)),
-                            backgroundColor: Colors.red,
+                            backgroundColor: meldungFehler,
                           ));
                         } finally {
                           if (mounted) {
@@ -944,7 +945,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Profil gelöscht'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -1014,7 +1015,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(_avatarErrorMessage(e)),
-                              backgroundColor: Colors.red,
+                              backgroundColor: meldungFehler,
                               duration: const Duration(seconds: 4),
                             ),
                           );

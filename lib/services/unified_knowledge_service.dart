@@ -11,6 +11,7 @@ import '../data/ursprung_knowledge_data.dart';
 import '../data/materie_knowledge_complete.dart';
 import '../data/energie_knowledge_complete.dart';
 import 'activity_log_service.dart';
+import '../utils/suche.dart';
 
 /// ============================================
 /// UNIFIED KNOWLEDGE SERVICE
@@ -275,10 +276,12 @@ class UnifiedKnowledgeService {
     final lowerQuery = query.toLowerCase();
 
     return entries.where((entry) {
-      return entry.title.toLowerCase().contains(lowerQuery) ||
-          entry.description.toLowerCase().contains(lowerQuery) ||
-          entry.fullContent.toLowerCase().contains(lowerQuery) ||
-          entry.tags.any((tag) => tag.toLowerCase().contains(lowerQuery));
+      return sucheTrifft(lowerQuery, [
+        entry.title,
+        entry.description,
+        entry.fullContent,
+        ...entry.tags,
+      ]);
     }).toList();
   }
 

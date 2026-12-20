@@ -36,3 +36,9 @@ Widget adminQuizPreview(List<Map<String, dynamic>> questions) =>
           accent: _kAdminGold,
           accentBright: _kAdminGoldBright),
     ));
+
+Widget adminAppErrorsPreview(Map<String, dynamic> data) =>
+    _adminPreview(SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: _AppErrorsSection(accent: _kAdminGold, loader: (_) async => data),
+    ));

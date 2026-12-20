@@ -141,8 +141,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
     return [
       for (final u in users
           .where((u) =>
-              u.username.toLowerCase().contains(lower) ||
-              (u.displayName ?? '').toLowerCase().contains(lower))
+              sucheTrifft(lower, [u.username, u.displayName]))
           .take(5))
         _GlobalSearchResult(
           group: 'users',

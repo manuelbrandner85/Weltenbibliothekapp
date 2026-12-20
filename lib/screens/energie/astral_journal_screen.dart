@@ -1,6 +1,7 @@
 // Journal for out-of-body experiences: own entries, ways that people describe,
 // and what many of them report. Entries stay in a database on the device.
 
+import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart'
@@ -439,13 +440,21 @@ class _Formular extends StatefulWidget {
 }
 
 class _FormularState extends State<_Formular> {
-  final _was = TextEditingController();
+  final _was = EntwurfController('astral_erlebnis');
   final _tags = <String>{};
   double _minuten = 20;
   double _eindruck = 3;
   double _klar = 0.5;
   double _gelenkt = 0.5;
   String _weg = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _was.laden().then((da) {
+      if (da && mounted) setState(() {});
+    });
+  }
 
   @override
   void dispose() {

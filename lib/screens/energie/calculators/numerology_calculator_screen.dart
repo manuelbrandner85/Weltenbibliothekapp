@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
@@ -502,7 +503,7 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Fehler beim Laden. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

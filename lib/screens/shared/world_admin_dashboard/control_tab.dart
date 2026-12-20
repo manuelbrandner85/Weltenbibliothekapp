@@ -1242,13 +1242,13 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Geplant für ${_adminWhen(runAt.toIso8601String())}.'),
-        backgroundColor: Colors.green.shade800,
+        backgroundColor: meldungErfolg,
       ));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(_adminErr(e, what: 'Das Speichern')),
-        backgroundColor: Colors.orange.shade800,
+        backgroundColor: meldungHinweis,
       ));
     }
     setState(() => _processing = false);
@@ -1292,7 +1292,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Löschen hat nicht geklappt: ${_lastAdminError()}'),
-        backgroundColor: Colors.orange.shade800,
+        backgroundColor: meldungHinweis,
       ));
     }
   }
@@ -1497,13 +1497,13 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: const Text('Video freigeschaltet'),
-        backgroundColor: Colors.green.shade800,
+        backgroundColor: meldungErfolg,
       ));
       _load();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Freischalten hat nicht geklappt: ${_lastAdminError()}'),
-        backgroundColor: Colors.orange.shade800,
+        backgroundColor: meldungHinweis,
       ));
     }
   }
@@ -1516,13 +1516,13 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
     if (ok) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: const Text('Video abgelehnt'),
-        backgroundColor: Colors.red.shade800,
+        backgroundColor: meldungFehler,
       ));
       _load();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Ablehnen hat nicht geklappt: ${_lastAdminError()}'),
-        backgroundColor: Colors.orange.shade800,
+        backgroundColor: meldungHinweis,
       ));
     }
   }

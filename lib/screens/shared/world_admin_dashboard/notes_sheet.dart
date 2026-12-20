@@ -59,10 +59,21 @@ class _NotesSheetState extends State<_NotesSheet> {
   }
 
   Future<void> _delete(String noteId) async {
+    if (!await fragLoeschen(context,
+        titel: 'Notiz löschen?',
+        text: 'Die Notiz verschwindet für alle im Team.')) {
+      return;
+    }
     final ok = await WorldAdminServiceV162.deleteNote(
         userId: widget.user.userId, noteId: noteId);
     if (!mounted) return;
-    if (ok) _load();
+    if (ok) {
+      _load();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das Löschen hat nicht geklappt. Versuch es '
+              'gleich noch einmal.')));
+    }
   }
 
   String _fmt(String ts) {

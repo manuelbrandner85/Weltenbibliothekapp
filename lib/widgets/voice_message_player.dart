@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -174,7 +175,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
           SnackBar(
             content: Text(
                 'Sprachnachricht lässt sich nicht abspielen. Prüfe deine Verbindung.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

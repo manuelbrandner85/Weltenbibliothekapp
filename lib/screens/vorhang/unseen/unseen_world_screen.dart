@@ -1,6 +1,7 @@
 // Legends nearby, the same beings among distant peoples, haunted places of the
 // world and the state of the earth today.
 
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
@@ -500,8 +501,16 @@ class _EarthTodayScreenState extends State<EarthTodayScreen> {
               tooltip: 'Löschen',
               icon: const Icon(Icons.delete, color: Colors.white54),
               onPressed: () {
+                final weg = _diary[n];
                 setState(() => _diary.removeAt(n));
                 _save();
+                zeigeRueckgaengig(
+                    ScaffoldMessenger.of(context), 'Eintrag gelöscht.', () {
+                  if (!mounted) return;
+                  setState(() =>
+                      _diary.insert(n.clamp(0, _diary.length), weg));
+                  _save();
+                });
               },
             ),
           ),

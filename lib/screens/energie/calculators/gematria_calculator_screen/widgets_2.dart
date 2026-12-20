@@ -797,7 +797,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Tagebuch-Eintrag gespeichert!'),
-          backgroundColor: Color(0xFF4CAF50),
+          backgroundColor: meldungErfolg,
           duration: Duration(seconds: 2),
         ),
       );
@@ -806,17 +806,16 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
 
   Future<void> _deleteJournalEntry(String id) async {
     final box = await StorageService().getBox('gematria_journal');
+    final weg = box.get(id);
     await box.delete(id);
     _loadJournalEntries();
 
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Eintrag gelöscht'),
-          backgroundColor: Color(0xFFF44336),
-          duration: Duration(seconds: 2),
-        ),
-      );
+      zeigeRueckgaengig(ScaffoldMessenger.of(context), 'Eintrag gelöscht.',
+          () async {
+        await box.put(id, weg);
+        if (mounted) _loadJournalEntries();
+      });
     }
   }
 

@@ -24,7 +24,7 @@ Future<void> showImpersonationSheet(
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Vorgang nicht erlaubt (nur Root-Admin).'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ),
     );
     return;

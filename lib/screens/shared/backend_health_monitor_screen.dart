@@ -8,6 +8,7 @@
 /// - Detail-Infos (Version, Message)
 library;
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -62,7 +63,7 @@ class _BackendHealthMonitorScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Fehler beim Health-Check. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

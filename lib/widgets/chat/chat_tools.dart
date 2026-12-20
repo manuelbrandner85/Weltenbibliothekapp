@@ -22,6 +22,7 @@ import '../../services/storage_service.dart';
 import '../../services/vorhang_symbols_service.dart';
 import '../../services/world_today.dart';
 import 'chat_tool_cards.dart';
+import '../../utils/suche.dart';
 
 class _Tool {
   const _Tool(this.icon, this.name, this.sub, this.use);
@@ -419,7 +420,7 @@ class _FindListState extends State<_FindList> {
   Widget build(BuildContext context) {
     final found = [
       for (final (i, (name, sub)) in widget.items.indexed)
-        if ('$name $sub'.toLowerCase().contains(_q)) i,
+        if (sucheTrifft(_q, [name, sub])) i,
     ];
     return Padding(
       padding: EdgeInsets.fromLTRB(

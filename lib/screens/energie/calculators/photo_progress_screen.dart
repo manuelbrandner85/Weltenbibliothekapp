@@ -1,5 +1,7 @@
 // Dated photos with notes, an own goal, the date of the next photo and a
 // comparison of two photos. Photos stay on the device.
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -101,7 +103,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:
             Text('Fotos gehen nur in der App auf dem Handy, nicht im Browser.'),
-        backgroundColor: Colors.orange,
+        backgroundColor: meldungHinweis,
       ));
       return;
     }
@@ -340,6 +342,13 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 
   Future<void> _delete(int idx) async {
     final s = _snaps[idx];
+    if (!await fragLoeschen(context,
+        titel: 'Foto löschen?',
+        text: 'Das Foto wird von deinem Handy gelöscht und lässt sich '
+            'nicht zurückholen.')) {
+      return;
+    }
+    if (!mounted) return;
     try {
       final f = File(s.path);
       if (await f.exists()) await f.delete();

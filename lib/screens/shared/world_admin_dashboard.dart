@@ -1,3 +1,6 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
+import 'package:weltenbibliothek/utils/start_dauer.dart';
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -28,6 +31,7 @@ import '../../core/constants/roles.dart';
 import '../../widgets/chat/chat_markdown_text.dart'; // W6: Modul-Vorschau
 import '../../features/admin/state/admin_state.dart';
 import '../../core/auth/admin_resolver.dart';
+import '../../utils/suche.dart';
 import '../../services/admin_api_client.dart';
 import '../../services/admin_auth_service.dart';
 import '../../services/admin_dashboard_api.dart';
@@ -83,6 +87,7 @@ part 'world_admin_dashboard/account_requests_sheet.dart';
 part 'world_admin_dashboard/admin_hub.dart';
 part 'world_admin_dashboard/admin_sections.dart';
 part 'world_admin_dashboard/insights_tab.dart';
+part 'world_admin_dashboard/app_errors_section.dart';
 part 'world_admin_dashboard/control_tab.dart';
 part 'world_admin_dashboard/search_sheet.dart';
 part 'world_admin_dashboard/sensitive_sheets.dart';

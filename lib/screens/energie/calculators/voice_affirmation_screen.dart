@@ -4,6 +4,8 @@
 // dauerhaft lokal und kann sie loopable abspielen. Selbstsuggestion-Praxis
 // nach Emile Coué. Nutzt flutter_sound (bereits installiert), nicht record.
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -102,7 +104,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:
             Text('Aufnahme auf Web nicht verfügbar — bitte Mobile-App nutzen.'),
-        backgroundColor: Colors.orange,
+        backgroundColor: meldungHinweis,
       ));
       return;
     }
@@ -111,7 +113,7 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Mikrofon-Berechtigung nötig.'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
       return;
     }
@@ -238,6 +240,13 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
   }
 
   Future<void> _delete(_Affirmation a) async {
+    if (!await fragLoeschen(context,
+        titel: 'Aufnahme löschen?',
+        text: 'Die Aufnahme wird von deinem Handy gelöscht und lässt '
+            'sich nicht zurückholen.')) {
+      return;
+    }
+    if (!mounted) return;
     // Stop playback first so the file is not deleted while it is playing.
     if (_playingId == a.id) {
       try {

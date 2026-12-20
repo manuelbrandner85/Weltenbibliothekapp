@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/cinematic/wb_turntable.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -1221,7 +1222,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Eintrag gespeichert'),
-        backgroundColor: Colors.green,
+        backgroundColor: meldungErfolg,
       ),
     );
   }
@@ -1288,7 +1289,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Fehler beim Laden. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -1316,7 +1317,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Werte gespeichert'),
-          backgroundColor: Colors.green,
+          backgroundColor: meldungErfolg,
           duration: Duration(seconds: 2),
         ),
       );

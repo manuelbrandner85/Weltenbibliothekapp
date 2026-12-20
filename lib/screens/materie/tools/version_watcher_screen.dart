@@ -5,6 +5,8 @@
 // Watchlist mit URL + letztem-bekannten-digest, manueller Refresh zeigt
 // ob neue Version vorliegt.
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -142,7 +144,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
         if (snaps.isEmpty && mounted) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('Keine Snapshots für diese URL gefunden.'),
-            backgroundColor: Colors.orange,
+            backgroundColor: meldungHinweis,
           ));
         }
       }
@@ -220,7 +222,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Konnte $url nicht öffnen'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }
@@ -783,16 +785,25 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                             icon: const Icon(Icons.delete_outline_rounded,
                                 color: Colors.redAccent, size: 16),
                             onPressed: () async {
+                              final messenger =
+                                  ScaffoldMessenger.of(context);
                               setState(() => _watchlist.remove(e.key));
                               await _persistWatchlist();
                               if (!ctx.mounted) return;
                               Navigator.pop(ctx);
                               _showWatchlist();
+                              zeigeRueckgaengig(
+                                  messenger, 'Aus der Liste entfernt.', () {
+                                if (!mounted) return;
+                                setState(
+                                    () => _watchlist[e.key] = e.value);
+                                _persistWatchlist();
+                              });
                             },
                           ),
                         ]),
                         Text(
-                            'Last digest: ${e.value.substring(0, math.min(12, e.value.length))}',
+                            'Letzter Stand: ${e.value.substring(0, math.min(12, e.value.length))}',
                             style: const TextStyle(
                                 color: Colors.white60, fontSize: 12)),
                       ]),

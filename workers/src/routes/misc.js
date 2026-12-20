@@ -424,15 +424,6 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
       return jsonResponse({ online: true, timestamp: new Date().toISOString() });
     }
 
-    // ── Error Reporting ───────────────────────────────────────
-    if (path === '/errors/report' && method === 'POST') {
-      try {
-        const body = await request.json();
-        console.error('[ERROR_REPORT]', JSON.stringify(body));
-      } catch (_) {}
-      return jsonResponse({ received: true });
-    }
-
     // ── Voice/WebRTC ──────────────────────────────────────────
     if (path.startsWith('/voice/') && path !== '/voice/rooms') {
       const voicePath = path.replace('/voice/', '');

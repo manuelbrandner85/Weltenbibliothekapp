@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -299,7 +300,7 @@ class _InAppVideoPlayerState extends State<InAppVideoPlayer> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Konnte URL nicht öffnen: $url'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

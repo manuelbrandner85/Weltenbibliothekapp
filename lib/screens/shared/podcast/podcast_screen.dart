@@ -2,6 +2,7 @@
 // player with resume, speed, download, share, shownotes and transcript.
 // Every episode is a "Podcast der Weltenbibliothek" (also spoken in it).
 
+import 'package:weltenbibliothek/services/letzter_stand.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
 
@@ -65,6 +66,17 @@ class _PodcastListeState extends State<PodcastListe> {
       _loading = true;
       _error = null;
     });
+    if (_all.isEmpty) {
+      final alt = await LetzterStand.sofort(
+          () => _svc.fetchReleased(widget.world));
+      if (!mounted) return;
+      if (alt != null && alt.isNotEmpty) {
+        setState(() {
+          _all = alt;
+          _loading = false;
+        });
+      }
+    }
     try {
       final list = await _svc.fetchReleased(widget.world);
       final offline = <String>{};

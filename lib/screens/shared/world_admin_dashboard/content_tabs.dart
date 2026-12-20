@@ -192,7 +192,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Das Modul ließ sich nicht laden: '
               '${_adminHttpErr(res.statusCode, res.body)}'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ));
         return;
       }
@@ -205,7 +205,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Netzwerk. Bitte erneut versuchen.'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }
@@ -973,7 +973,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                 if (selectedWorlds.isEmpty) {
                   ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(
                     content: Text('Mindestens eine Welt wählen'),
-                    backgroundColor: Colors.orange,
+                    backgroundColor: meldungHinweis,
                   ));
                   return;
                 }

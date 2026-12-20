@@ -1,6 +1,7 @@
 import { logIdentityTelemetry } from '../lib/auth.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { jsonResponse } from '../lib/http.js';
+import { storeClientError } from '../lib/client-errors.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -55,36 +56,10 @@ export async function handleCoreRoutes(request, env, ctx, url, path, method) {
     // oeffentliche JWKS -- kein Secret noetig), ohne irgendetwas zu erzwingen.
     try { ctx.waitUntil(logIdentityTelemetry(request, env)); } catch (_) { /* best-effort */ }
 
-    // ── Error Report (Client-Side) ────────────────────────────
-    // Akzeptiert FlutterErrorDetails-aehnliche Payloads vom Client
-    // und schreibt sie in Supabase Tabelle 'client_errors'. Best-effort.
-    if (path === '/api/error-report' && method === 'POST') {
-      try {
-        const body = await request.json().catch(() => ({}));
-        const payload = {
-          error: String(body.error || '').slice(0, 4000),
-          library: String(body.library || '').slice(0, 200),
-          stack: String(body.stack || '').slice(0, 8000),
-          context: String(body.context || '').slice(0, 1000),
-          platform: String(body.platform || '').slice(0, 50),
-          client_timestamp: body.timestamp || null,
-          received_at: new Date().toISOString(),
-        };
-        // Fire-and-forget Insert -- bei fehlender Tabelle ignorieren
-        await fetch(`${env.SUPABASE_URL}/rest/v1/client_errors`, {
-          method: 'POST',
-          headers: {
-            apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-            Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal',
-          },
-          body: JSON.stringify(payload),
-        }).catch(() => {});
-        return jsonResponse({ ok: true });
-      } catch (e) {
-        return jsonResponse({ ok: false, error: String(e) }, 200);
-      }
+    // ── Errors of the app on the phones (anonymous) ───────────
+    if ((path === '/api/error-report' || path === '/errors/report') && method === 'POST') {
+      ctx?.waitUntil?.(storeClientError(request.clone(), env));
+      return jsonResponse({ ok: true, received: true });
     }
 
     // ── Health Check ──────────────────────────────────────────

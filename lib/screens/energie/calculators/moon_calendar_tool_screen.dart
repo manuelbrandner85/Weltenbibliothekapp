@@ -10,6 +10,7 @@
 /// moon_recommendations.dart (Zeichen × Phase Matrix).
 library;
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -1429,7 +1430,7 @@ class _JournalTabState extends State<_JournalTab> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ),
       );
     }
@@ -1712,7 +1713,7 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Speichern fehlgeschlagen. Bitte erneut versuchen.'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ),
       );
     }

@@ -26,6 +26,7 @@ import 'unseen_archive_screen.dart';
 import 'unseen_checker_screen.dart';
 import 'unseen_people_screen.dart';
 import 'unseen_world_screen.dart';
+import '../../../utils/suche.dart';
 
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
 const _quiet = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);
@@ -51,7 +52,7 @@ List<UnseenEntry> findUnseen(String words, [Iterable<UnseenEntry>? entries]) {
       };
   return [
     for (final e in all)
-      if ('${e.title} ${e.sub} ${e.told} ${e.known}'.toLowerCase().contains(w))
+      if (sucheTrifft(w, [e.title, e.sub, e.told, e.known]))
         e,
   ];
 }

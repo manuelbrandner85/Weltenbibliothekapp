@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../../models/knowledge_extended_models.dart';
 import '../../services/annotation_service.dart'; // 🖍️ L3 Highlight + Notiz
 import '../../data/wissen/artikel_beilage.dart';
+import '../../services/lesestelle.dart';
 import '../../services/storage_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart' show WissenOrt;
@@ -70,6 +71,7 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
 
   @override
   void dispose() {
+    Lesestelle.merke(widget.entry.id, _readProgress);
     _scrollController.dispose();
     _noteController.dispose();
     super.dispose();
@@ -78,19 +80,38 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   Future<void> _loadData() async {
     final isFav = await _knowledgeService.isFavorite(widget.entry.id);
     final note = await _knowledgeService.getNote(widget.entry.id);
+    final groesse = await Lesestelle.schriftgroesse();
+    final art = await Lesestelle.schriftart();
+    final stelle = await Lesestelle.von(widget.entry.id);
 
     if (!mounted) return;
     setState(() {
+      _fontSize = groesse;
+      _fontFamily = art;
       _isFavorite = isFav;
       _userNote = note?.content ?? '';
       _noteController.text = _userNote;
     });
     // A text that fits on the screen is read without scrolling.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted &&
-          _scrollController.hasClients &&
-          _scrollController.position.maxScrollExtent <= 0) {
+      if (!mounted || !_scrollController.hasClients) return;
+      final max = _scrollController.position.maxScrollExtent;
+      if (max <= 0) {
         _markRead();
+      } else if (stelle != null && _scrollController.offset < 10) {
+        _scrollController.jumpTo(max * stelle);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('Du liest dort weiter, wo du aufgehört hast.'),
+          duration: const Duration(seconds: 4),
+          action: SnackBarAction(
+            label: 'Zum Anfang',
+            onPressed: () {
+              if (mounted && _scrollController.hasClients) {
+                _scrollController.jumpTo(0);
+              }
+            },
+          ),
+        ));
       }
     });
   }
@@ -120,10 +141,12 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
     setState(() {
       _fontSize = (_fontSize + delta).clamp(12.0, 28.0);
     });
+    Lesestelle.schrift(_fontSize, _fontFamily);
   }
 
   void _changeFontFamily(String family) {
     setState(() => _fontFamily = family);
+    Lesestelle.schrift(_fontSize, family);
   }
 
   Future<void> _toggleFavorite() async {

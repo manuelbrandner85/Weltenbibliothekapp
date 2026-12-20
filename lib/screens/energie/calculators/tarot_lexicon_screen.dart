@@ -20,6 +20,7 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../utils/suche.dart';
 
 class TarotLexiconScreen extends StatefulWidget {
   const TarotLexiconScreen({super.key});
@@ -58,10 +59,8 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
       final q = _search.toLowerCase();
       list = list
           .where((c) =>
-              c.name.toLowerCase().contains(q) ||
-              c.nameEn.toLowerCase().contains(q) ||
-              c.deutung.bild.toLowerCase().contains(q) ||
-              c.keywords.any((k) => k.toLowerCase().contains(q)))
+              sucheTrifft(
+                  q, [c.name, c.nameEn, c.deutung.bild, ...c.keywords]))
           .toList();
     }
     return list;

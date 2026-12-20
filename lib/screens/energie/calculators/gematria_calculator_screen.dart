@@ -1,3 +1,5 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/soul_reading_card.dart';

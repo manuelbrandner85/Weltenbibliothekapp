@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import '../../services/wissen_service.dart' show WissenOrt;
 import '../../widgets/wissen/lese_begleiter.dart';
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
@@ -151,7 +152,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Bitte alle Fragen beantworten'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ),
       );
       return;

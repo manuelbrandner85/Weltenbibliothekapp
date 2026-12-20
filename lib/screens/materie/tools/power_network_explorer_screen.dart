@@ -3,6 +3,8 @@
 // Eine Suche über UN-Sanktionsliste, ICIJ Offshore Leaks und LittleSis, mit
 // Detailansicht und lokaler Merkliste.
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:ui';
@@ -136,7 +138,7 @@ class _PowerNetworkExplorerScreenState
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Konnte $url nicht öffnen'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }
@@ -699,11 +701,18 @@ class _PowerNetworkExplorerScreenState
                     icon: const Icon(Icons.delete_outline_rounded,
                         color: Colors.redAccent, size: 18),
                     onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
                       setState(() => _watchlist.remove(key));
                       await _persistWatchlist();
                       if (!ctx.mounted) return;
                       Navigator.pop(ctx);
                       _showWatchlist();
+                      zeigeRueckgaengig(messenger, 'Aus der Liste entfernt.',
+                          () {
+                        if (!mounted) return;
+                        setState(() => _watchlist.add(key));
+                        _persistWatchlist();
+                      });
                     },
                   ),
                 ]),

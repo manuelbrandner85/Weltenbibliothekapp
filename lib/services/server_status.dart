@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:http/http.dart' as http;
 
+import 'letzter_stand.dart';
+
 /// Remembers whether our own servers (Supabase, Cloudflare Workers) answer.
 /// Many services turn a failed request into an empty list; with this an empty
 /// list can tell "nothing there" from "server not reachable".
@@ -43,16 +45,36 @@ class ServerStatusClient extends http.BaseClient {
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     if (!_watched(request)) return _inner.send(request);
+    final merken = LetzterStand.passt(request);
+    if (LetzterStand.nurGespeichert) {
+      final alt = merken ? await LetzterStand.lies(request) : null;
+      if (alt != null) return alt;
+      throw http.ClientException('not kept on the phone', request.url);
+    }
     // Callers give up after a few seconds without telling the client.
     final slow =
         Timer(const Duration(seconds: 5), () => ServerStatus.report(ok: false));
     try {
       final response = await _inner.send(request);
       final code = response.statusCode;
-      ServerStatus.report(ok: code < 500 && code != 429);
-      return response;
+      final ok = code < 500 && code != 429;
+      ServerStatus.report(ok: ok);
+      if (!merken) return response;
+      if (!ok) return await LetzterStand.lies(request) ?? response;
+      if (code != 200) return response;
+      final bytes = await response.stream.toBytes();
+      unawaited(LetzterStand.merke(request, bytes));
+      return http.StreamedResponse(Stream.value(bytes), code,
+          contentLength: bytes.length,
+          request: response.request,
+          headers: response.headers,
+          isRedirect: response.isRedirect,
+          persistentConnection: response.persistentConnection,
+          reasonPhrase: response.reasonPhrase);
     } catch (_) {
       ServerStatus.report(ok: false);
+      final alt = merken ? await LetzterStand.lies(request) : null;
+      if (alt != null) return alt;
       rethrow;
     } finally {
       slow.cancel();

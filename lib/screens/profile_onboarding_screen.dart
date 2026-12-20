@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -523,7 +524,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('Mindestalter: 13 Jahre'),
-                  backgroundColor: Colors.red,
+                  backgroundColor: meldungFehler,
                 ),
               );
             }
@@ -535,7 +536,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('Maximales Alter: 120 Jahre'),
-                  backgroundColor: Colors.red,
+                  backgroundColor: meldungFehler,
                 ),
               );
             }
@@ -721,7 +722,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Bitte Geburtsdatum auswählen'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
       return;
@@ -742,7 +743,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Mindestalter: 13 Jahre'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
         return;
@@ -752,7 +753,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Maximales Alter: 120 Jahre'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
         return;
@@ -928,7 +929,7 @@ class _ProfileOnboardingScreenState extends State<ProfileOnboardingScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Fehler beim Speichern. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

@@ -60,16 +60,16 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
   Future<void> _deleteCalculation(String id) async {
     try {
       final box = await StorageService().getBox('gematria_calculations');
+      final weg = box.get(id);
       await box.delete(id);
       await _loadCalculationHistory();
 
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Berechnung gelöscht'),
-            duration: Duration(seconds: 2),
-          ),
-        );
+        zeigeRueckgaengig(
+            ScaffoldMessenger.of(context), 'Berechnung gelöscht.', () async {
+          await box.put(id, weg);
+          if (mounted) await _loadCalculationHistory();
+        });
       }
     } catch (e) {
       if (kDebugMode) debugPrint('❌ Error deleting calculation: $e');
@@ -126,7 +126,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Vergleich gespeichert'),
-            backgroundColor: Color(0xFF4CAF50),
+            backgroundColor: meldungErfolg,
             duration: Duration(seconds: 2),
           ),
         );

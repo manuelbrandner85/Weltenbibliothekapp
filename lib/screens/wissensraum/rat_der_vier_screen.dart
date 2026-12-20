@@ -11,6 +11,7 @@
 // Uses the existing mentor route of the worker (/api/mentor/chat); no new
 // AI service. The answers are not stored.
 
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'dart:async';
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -282,7 +283,14 @@ Future<void> zeigeMentorGedaechtnis(BuildContext context) async {
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
-                  onPressed: () => MentorWeg.loeschen(),
+                  onPressed: () async {
+                    if (await fragLoeschen(context,
+                        titel: 'Deinen Weg löschen?',
+                        text: 'Alles, was du gefragt und gelesen hast, '
+                            'verschwindet aus dieser Liste.')) {
+                      await MentorWeg.loeschen();
+                    }
+                  },
                   icon: const Icon(Icons.delete_sweep_rounded),
                   label: const Text('Alles löschen'),
                 ),

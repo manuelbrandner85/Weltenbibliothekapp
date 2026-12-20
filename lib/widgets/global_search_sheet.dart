@@ -12,6 +12,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
 import '../screens/wissen/wissen_screen.dart';
+import '../utils/suche.dart';
 import '../services/app_suche/app_suche.dart';
 import '../services/app_suche/app_suche_quellen.dart';
 
@@ -361,6 +362,7 @@ class _GlobalSearchViewState extends State<GlobalSearchView> {
         _zeile(
           icon: g.quelle.icon,
           titel: t.titel,
+          markieren: true,
           unter: t.untertitel,
           tipp: () => _oeffne(t),
         ),
@@ -408,16 +410,21 @@ class _GlobalSearchViewState extends State<GlobalSearchView> {
     required String titel,
     required String unter,
     required VoidCallback tipp,
+    bool markieren = false,
   }) =>
       ListTile(
         contentPadding: EdgeInsets.zero,
         horizontalTitleGap: 12,
         leading: Icon(icon, color: _gold, size: 22),
-        title: Text(
-          titel,
+        title: Text.rich(
+          sucheMarkiert(
+            titel,
+            markieren ? _frage : '',
+            stil: const TextStyle(color: Colors.white, fontSize: 15),
+            farbe: _gold,
+          ),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: Colors.white, fontSize: 15),
         ),
         subtitle: unter.isEmpty
             ? null

@@ -25,6 +25,12 @@ class AdminDashboardApi {
 
   static String _query(Map<String, String> q) => Uri(queryParameters: q).query;
 
+  /// Errors of the phones, the most frequent first: {total, groups}.
+  static Future<Map<String, dynamic>> appErrors(int days) async {
+    final res = await _c.getJson('/api/admin/app-errors?days=$days');
+    return {'total': _int(res['total']), 'groups': _rows(res['groups'])};
+  }
+
   // ── Chat supervision ─────────────────────────────────────────────────────
 
   /// Messages of one room, newest first. [before] = time of the oldest shown.

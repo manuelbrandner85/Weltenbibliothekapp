@@ -1,11 +1,8 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:convert';
-
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart' as http;
 
-import '../config/api_config.dart';
+import '../services/error_reporting_service.dart';
 
 /// Global Error Boundary - Verhindert App-Crashes
 ///
@@ -36,7 +33,13 @@ class ErrorBoundary {
       }
 
       // Optional: Error an Backend senden (Cloudflare Worker)
-      _reportErrorToBackend(details);
+      ErrorReportingService().reportError(
+        error: details.exception,
+        stackTrace: details.stack,
+        context: details.context?.toDescription(),
+        library: details.library,
+        fatal: true,
+      );
     };
 
     // 🛡️ Async Errors abfangen (außerhalb Flutter Framework)
@@ -49,36 +52,13 @@ class ErrorBoundary {
         debugPrint('❌ Async Error: $error');
       }
 
+      ErrorReportingService()
+          .reportError(error: error, stackTrace: stack, fatal: true);
       return true; // Error wurde behandelt
     };
 
     if (kDebugMode) {
       debugPrint('✅ Error Boundary initialized');
-    }
-  }
-
-  /// Sende Error-Report an Cloudflare Worker fuer Monitoring.
-  /// Fire-and-forget, 5s Timeout, niemals werfen.
-  static Future<void> _reportErrorToBackend(FlutterErrorDetails details) async {
-    if (kDebugMode) return; // Im Debug nicht reporten
-    try {
-      await http
-          .post(
-            Uri.parse('${ApiConfig.workerUrl}/api/error-report'),
-            headers: const {'Content-Type': 'application/json'},
-            body: jsonEncode({
-              'error': details.exception.toString(),
-              'library': details.library ?? 'unknown',
-              'stack': details.stack?.toString() ?? '',
-              'context': details.context?.toDescription() ?? '',
-              'timestamp': DateTime.now().toIso8601String(),
-              'platform': defaultTargetPlatform.name,
-            }),
-          )
-          .timeout(const Duration(seconds: 5));
-    } catch (e) {
-      // Stilles Fehlschlagen -- keine zusaetzlichen Errors werfen
-      if (kDebugMode) debugPrint('Failed to report error: $e');
     }
   }
 }

@@ -9,6 +9,7 @@ import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../utils/suche.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X7 — Reisewarnungen & Sicherheits-Advisories
 // Offizielle Länder-Sicherheitseinstufungen (Level 1-4) des US-Außen-
@@ -142,7 +143,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
     final q = _filterCtrl.text.trim().toLowerCase();
     return _all.where((a) {
       if (_minLevel > 0 && a.level < _minLevel) return false;
-      if (q.isNotEmpty && !a.country.toLowerCase().contains(q)) return false;
+      if (q.isNotEmpty && !sucheTrifft(q, [a.country])) return false;
       return true;
     }).toList();
   }

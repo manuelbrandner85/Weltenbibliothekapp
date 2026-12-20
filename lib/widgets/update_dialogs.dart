@@ -7,6 +7,7 @@
 // wurde ab v5.36.0 entfernt. Patch-Benachrichtigungen laufen jetzt über
 // den prominenten [PatchReadyDialog] in patch_ready_dialog.dart.
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -188,7 +189,7 @@ class ReleaseUpdateDialog extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Download-Link konnte nicht geöffnet werden.'),
-          backgroundColor: Color(0xFFE53935),
+          backgroundColor: meldungFehler,
         ),
       );
     }

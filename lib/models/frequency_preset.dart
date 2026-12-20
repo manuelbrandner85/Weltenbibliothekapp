@@ -1,3 +1,5 @@
+import '../utils/suche.dart';
+
 /// Frequency Preset Model for Healing Frequencies
 class FrequencyPreset {
   final String id;
@@ -346,8 +348,7 @@ class FrequencyPreset {
   static List<FrequencyPreset> searchByKeyword(String query) {
     final lowerQuery = query.toLowerCase();
     return getAllPresets().where((p) {
-      return p.name.toLowerCase().contains(lowerQuery) ||
-          p.description.toLowerCase().contains(lowerQuery) ||
+      return sucheTrifft(lowerQuery, [p.name, p.description]) ||
           p.keywords.any((k) => k.contains(lowerQuery));
     }).toList();
   }

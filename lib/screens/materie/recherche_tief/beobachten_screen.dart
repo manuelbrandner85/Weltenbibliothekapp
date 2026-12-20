@@ -2,6 +2,7 @@
 // is new right now, and a delete button for each. Opened from "Tiefer graben"
 // and from a research_watch push.
 
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/recherche_abo_service.dart';
@@ -99,6 +100,12 @@ class _BeobachtenScreenState extends State<BeobachtenScreen> {
   }
 
   Future<void> _remove(RtWatch w) async {
+    if (!await fragLoeschen(context,
+        titel: 'Nicht mehr beobachten?',
+        text: 'Du bekommst dann keine neuen Funde mehr zu diesem Thema.',
+        ja: 'Beenden')) {
+      return;
+    }
     try {
       await _store.removeWatch(w.id);
       if (mounted)

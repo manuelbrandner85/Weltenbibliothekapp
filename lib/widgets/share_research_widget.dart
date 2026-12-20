@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -278,7 +279,7 @@ class ShareResearchWidget extends StatelessWidget {
                 Text('PDF erfolgreich erstellt!'),
               ],
             ),
-            backgroundColor: Colors.green,
+            backgroundColor: meldungErfolg,
             duration: Duration(seconds: 2),
           ),
         );
@@ -289,7 +290,7 @@ class ShareResearchWidget extends StatelessWidget {
           SnackBar(
             content:
                 Text('Fehler beim Erstellen des PDFs. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -310,7 +311,7 @@ class ShareResearchWidget extends StatelessWidget {
               Text('Link in Zwischenablage kopiert!'),
             ],
           ),
-          backgroundColor: Colors.green,
+          backgroundColor: meldungErfolg,
           duration: Duration(seconds: 2),
         ),
       );
@@ -323,7 +324,7 @@ class ShareResearchWidget extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Keine Quellen verfügbar'),
-            backgroundColor: Colors.orange,
+            backgroundColor: meldungHinweis,
           ),
         );
       }
@@ -352,7 +353,7 @@ class ShareResearchWidget extends StatelessWidget {
               Text('${sources!.length} Quellen kopiert!'),
             ],
           ),
-          backgroundColor: Colors.green,
+          backgroundColor: meldungErfolg,
           duration: const Duration(seconds: 2),
         ),
       );

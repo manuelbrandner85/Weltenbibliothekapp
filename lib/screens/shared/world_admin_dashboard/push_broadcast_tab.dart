@@ -201,7 +201,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text('Leeren hat nicht geklappt: '
                 '${_adminHttpErr(res.statusCode, res.body)}'),
-            backgroundColor: Colors.redAccent,
+            backgroundColor: meldungFehler,
           ));
         }
       }
@@ -209,7 +209,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('Keine Verbindung. Bitte nochmal versuchen.'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ));
       }
     }
@@ -249,7 +249,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     if (title.isEmpty || body.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Bitte Titel und Text ausfüllen.'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
       return;
     }
@@ -303,7 +303,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(_adminErr(e, what: 'Das Senden')),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -317,7 +317,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     if (recipient.isEmpty || title.isEmpty || body.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Empfänger, Titel und Nachricht sind Pflichtfelder'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
       return;
     }

@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async' show Timer, unawaited;
 
@@ -511,7 +512,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           SnackBar(
             content:
                 Text('Fehler beim Laden des Bildes. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -546,7 +547,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Profilbild hochgeladen!'),
-            backgroundColor: Colors.green,
+            backgroundColor: meldungErfolg,
           ),
         );
       }
@@ -561,7 +562,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           SnackBar(
             content: Text(
                 'Profilbild konnte nicht hochgeladen werden: ${wbErrorText(e)}\nDein bisheriges Bild bleibt erhalten.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
             duration: const Duration(seconds: 4),
           ),
         );
@@ -868,14 +869,14 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(data['error']?.toString() ?? 'Antrag fehlgeschlagen'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ));
       }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Netzwerk-Fehler. Bitte erneut versuchen.'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }
@@ -931,7 +932,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${result.message}'),
-            backgroundColor: Colors.orange,
+            backgroundColor: meldungHinweis,
           ),
         );
         return;
@@ -1047,7 +1048,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('Bitte wähle ein Geburtsdatum'),
-                backgroundColor: Colors.orange,
+                backgroundColor: meldungHinweis,
               ),
             );
           }
@@ -1267,7 +1268,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

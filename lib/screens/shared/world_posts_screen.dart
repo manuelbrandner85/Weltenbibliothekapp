@@ -1,5 +1,6 @@
 // Posts of a world: read, write, like, comment, save, report.
 
+import 'package:weltenbibliothek/services/letzter_stand.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
@@ -85,6 +86,17 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
   }
 
   Future<void> _load() async {
+    if (_loading && _posts.isEmpty) {
+      final alt = await LetzterStand.sofort(
+          () => _service.fetchPosts(worldType: _type));
+      if (!mounted) return;
+      if (alt != null && alt.isNotEmpty) {
+        setState(() {
+          _posts = alt;
+          _loading = false;
+        });
+      }
+    }
     try {
       final prefs = await SharedPreferences.getInstance();
       final posts = await _service.fetchPosts(worldType: _type);

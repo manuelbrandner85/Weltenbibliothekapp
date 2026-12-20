@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
@@ -390,7 +391,7 @@ class _NewChartTabState extends State<_NewChartTab> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
     } finally {
@@ -787,7 +788,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
     }

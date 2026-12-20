@@ -34,6 +34,7 @@ import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/live/compact_icon_button.dart';
 import '../../widgets/wb_cached_image.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../utils/suche.dart';
 
 // =========================================================================
 // MODELS
@@ -473,8 +474,7 @@ class _LiveReplayLibraryScreenState extends State<LiveReplayLibraryScreen> {
           break;
       }
       if (query.isEmpty) return true;
-      return rec.title.toLowerCase().contains(query) ||
-          rec.hostName.toLowerCase().contains(query);
+      return sucheTrifft(query, [rec.title, rec.hostName]);
     }).toList(growable: false);
   }
 

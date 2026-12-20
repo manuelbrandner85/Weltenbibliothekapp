@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart' show kIsWeb, kDebugMode, debugPrint;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
@@ -71,8 +72,6 @@ import 'utils/error_boundary.dart'; // 🛡️ Error Boundary
 import 'services/supabase_service.dart'; // 🟢 SUPABASE: Auth + Chat + Community
 import 'services/profile_migration_service.dart'; // 👻 GHOST-USER-MIGRATION (v103)
 import 'services/profile_restore_service.dart'; // 🔄 PROFIL-WIEDERHERSTELLUNG
-import 'services/cloudflare_push_service.dart'; // 🧪 v103 Push-Test-Suite
-import 'services/admin_auth_service.dart';
 import 'screens/calls/anrufe_screen.dart';
 import 'screens/calls/call_screen.dart';
 import 'providers/livekit_call_provider.dart';
@@ -81,14 +80,12 @@ import 'services/calls/in_app_ringing.dart';
 import 'screens/calls/incoming_call_screen.dart';
 import 'services/calls/livekit_call_media.dart' show callWorld;
 import 'services/push_notification_manager.dart'; // 🔔 PUSH NOTIFICATIONS (FCM + in-app)
-import 'config/api_config.dart'; // 🌐 Worker URL fuer Push-Test
-import 'package:shared_preferences/shared_preferences.dart'; // 🧪 v103 Test-Flag
 import 'package:http/http.dart' as http; // 🧪 v103 Push-Test
-import 'dart:convert' show jsonEncode; // 🧪 v103 Push-Test
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'widgets/wb_offline_banner.dart';
 import 'services/server_status.dart';
+import 'utils/start_dauer.dart';
 import 'widgets/wb/wb_box_decoration.dart';
 import 'widgets/restriction_gate.dart';
 import 'widgets/update_gate.dart'; // 🔔 In-App Update-Meldungen (Release + OTA-Patch)
@@ -104,59 +101,42 @@ void main() => http.runWithClient(
 
 Future<void> _startApp() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await loadWBSymbols();
+  final uhr = Stopwatch()..start();
 
-  // 🚩 v5.44.2: Feature-Flags fruehzeitig laden (vor allem UI-Code)
-  // damit getSync() ueberall funktioniert.
-  await FeatureFlags.instance.init();
-
-  // 🔔 FIREBASE — nur auf Mobile initialisieren (nicht auf Web)
-  // Fail-safe: Wenn keine google-services.json vorhanden ist oder Play Services
-  // fehlen, läuft die App auf den In-App-Polling-Kanal zurück (kein Crash).
-  if (!kIsWeb) {
-    try {
-      await Firebase.initializeApp();
-      FirebaseMessaging.onBackgroundMessage(fcmBackgroundHandler);
-    } catch (e) {
-      debugPrint('⚠️ Firebase init skipped (no config / no Play Services): $e');
-    }
-  }
-
-  // 🟢 SUPABASE - Muss als ERSTES initialisiert werden (vor allen anderen Services)
-  await initSupabase();
-
-  // 🗄️ SQLITE LOCAL STORAGE - Initialize SQLite database (nur auf Mobile)
-  if (!kIsWeb) {
-    await SqliteStorageService.instance.init();
-  } else {
-    // Web: SharedPreferences-basierter Storage
-    // Wird lazy initialisiert wenn benötigt (kein sqflite auf Web)
-  }
-
-  // 🛡️ ERROR BOUNDARY - Verhindert App-Crashes
+  // 🛡️ ERROR BOUNDARY - first, so that errors of the start are seen too.
   ErrorBoundary.initialize();
 
+  // Everything the first page needs, side by side instead of one by one.
+  await Future.wait([
+    loadWBSymbols(),
+    // 🚩 Feature flags early, so that getSync() works everywhere.
+    FeatureFlags.instance.init(),
+    // 🔔 FIREBASE (mobile only). Fail-safe: without google-services.json or
+    // Play Services the app uses the in-app polling channel.
+    if (!kIsWeb) _startFirebase(),
+    // 🟢 SUPABASE - every other service builds on it.
+    initSupabase(),
+    // 🗄️ SQLITE - local storage (mobile only; the web uses preferences).
+    if (!kIsWeb) SqliteStorageService.instance.init(),
+    // 📳 HAPTIC FEEDBACK
+    if (!kIsWeb) HapticFeedbackService().initialize(),
+  ]);
+
   if (!kIsWeb) {
-    // 📊 ANALYTICS - Track app start (Mobile only)
-    final analytics = PrivacyAnalyticsService();
-    await analytics.trackEvent(PrivacyAnalyticsService.eventAppOpen);
-
-    // 📊 CLOUDFLARE ANALYTICS - Initialize (Mobile only)
-    final cloudflareAnalytics = CloudflareAnalyticsService();
-    cloudflareAnalytics.initialize();
-
-    // 🚨 ERROR REPORTING - Initialize (Mobile only)
+    // 🚨 ERROR REPORTING
     await ErrorReportingService().initialize();
 
-    // 🖼️ IMAGE CACHE - Initialize (Mobile only)
+    // 🖼️ IMAGE CACHE
     ImageCacheService().initialize();
-    await ImageCacheService().cleanupOnStart();
 
-    // 📳 HAPTIC FEEDBACK - Initialize (Mobile only)
-    await HapticFeedbackService().initialize();
+    CloudflareAnalyticsService().initialize();
 
-    // 📡 OFFLINE SYNC - Initialize (Mobile only — sqflite nicht auf Web)
-    await OfflineSyncService().initialize();
+    // Nothing on the first page waits for these.
+    unawaited(PrivacyAnalyticsService()
+        .trackEvent(PrivacyAnalyticsService.eventAppOpen));
+    unawaited(OfflineSyncService().initialize());
+    Timer(const Duration(seconds: 8),
+        () => unawaited(ImageCacheService().cleanupOnStart()));
   }
 
   // 📺 PiP-SERVICE - MethodChannel-Handler registrieren (nur auf Mobile)
@@ -228,12 +208,12 @@ Future<void> _startApp() async {
       ),
     );
 
-    await SystemChrome.setPreferredOrientations([
+    unawaited(SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
-    ]);
+    ]));
 
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
@@ -245,7 +225,8 @@ Future<void> _startApp() async {
     try {
       await KbCinemaSettings.instance.load();
       if (WbQuality.level != WbQualityLevel.minimal) {
-        await FlutterDisplayMode.setHighRefreshRate();
+        unawaited(FlutterDisplayMode.setHighRefreshRate().catchError(
+            (Object e) => debugPrint('High-refresh not applied: $e')));
       }
     } catch (e) {
       if (kDebugMode) debugPrint('ℹ️ High-refresh not applied: $e');
@@ -297,15 +278,6 @@ Future<void> _startApp() async {
   // einmalig nachsynchronisieren. Idempotent, mit Flag in Prefs.
   unawaited(ProfileMigrationService.migrateIfNeeded());
 
-  // 🧪 EINMALIGE PUSH-TEST-SUITE (v103, nach Verifikation entfernbar)
-  // Triggert serverseitig 18 Test-Pushes ueber den Worker. App kann nach
-  // dem Trigger geschlossen werden -- der Worker drained alle Pushes
-  // selbst via FCM. Flag 'push_test_suite_v1_done' verhindert
-  // Wiederholung.
-  if (!kIsWeb) {
-    unawaited(_triggerPushTestSuiteOnce());
-  }
-
   // 2026-06-07: Hat der letzte Lauf XP-Inkremente nicht durchgekriegt
   // (offline, Backend kurz weg), liegen sie in SharedPreferences in der
   // XpRetryQueue. Fire-and-forget Flush beim Start -- erfolgreiche Eintraege
@@ -323,6 +295,8 @@ Future<void> _startApp() async {
     ),
   );
 
+  WidgetsBinding.instance.addPostFrameCallback((_) => StartDauer.merke(uhr));
+
   if (startDegraded) _showDegradedStartHint();
 
   // ═══════════════════════════════════════════════════════════
@@ -332,6 +306,15 @@ Future<void> _startApp() async {
 
   if (!kIsWeb) {
     ServiceManager().initializeBackgroundServices();
+  }
+}
+
+Future<void> _startFirebase() async {
+  try {
+    await Firebase.initializeApp();
+    FirebaseMessaging.onBackgroundMessage(fcmBackgroundHandler);
+  } catch (e) {
+    debugPrint('Firebase init skipped (no config / no Play Services): $e');
   }
 }
 
@@ -470,7 +453,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                   ),
                 ],
               ),
-              backgroundColor: Colors.amber,
+              backgroundColor: meldungHinweis,
               duration: const Duration(seconds: 4),
               behavior: SnackBarBehavior.floating,
               shape: WBSlabShape(
@@ -674,74 +657,3 @@ class _EntryGateState extends State<_EntryGate> {
   }
 }
 
-/// Einmaliger Trigger der serverseitigen Push-Test-Suite (v103).
-///
-/// Schickt einen POST-Request an den Worker -- der sendet daraufhin alle
-/// 18 Test-Pushes nacheinander via FCM. Die App kann waehrend dessen
-/// geschlossen werden, der Worker arbeitet selbststaendig durch.
-///
-/// Nur fuer Admins (ohne Admin-Header wird nichts gesendet).
-/// Flag 'push_test_suite_v1_done' in SharedPreferences verhindert dass
-/// der Trigger jemals wieder feuert. Bei 4xx wird das Flag ebenfalls
-/// gesetzt; nur bei Serverfehlern (5xx) / Netzfehlern wird erneut versucht.
-Future<void> _triggerPushTestSuiteOnce() async {
-  try {
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getBool('push_test_suite_v1_done') == true) return;
-
-    // 5 Sekunden warten damit Push-Service sicher initialisiert ist.
-    await Future.delayed(const Duration(seconds: 5));
-
-    final pushService = CloudflarePushService();
-    if (pushService.getUserId() == null) await pushService.initialize();
-    final userId = pushService.getUserId();
-    if (userId == null) {
-      debugPrint('❌ Push-Test-Suite: Keine user_id vorhanden');
-      return;
-    }
-
-    // Admin-only endpoint: regular users have no admin headers, so the
-    // request would always be rejected. Skip it entirely for them.
-    final adminHeaders = await AdminAuthService.instance.headers();
-    if (adminHeaders.isEmpty) return;
-
-    debugPrint(
-        '🧪 Push-Test-Suite: Triggere 18 serverseitige Tests für $userId...');
-    debugPrint(
-        '🧪 App kann jetzt geschlossen werden — Worker sendet eigenständig!');
-
-    final response = await http
-        .post(
-          Uri.parse('${ApiConfig.workerUrl}/api/push/test-suite'),
-          headers: {
-            'Content-Type': 'application/json',
-            ...adminHeaders,
-          },
-          body: jsonEncode({'user_id': userId}),
-        )
-        .timeout(const Duration(seconds: 60));
-
-    if (response.statusCode == 200) {
-      try {
-        final body = response.body;
-        // Light parse to log -- not strict.
-        debugPrint('✅ Push-Test-Suite Response: $body');
-      } catch (e) {
-        if (kDebugMode) debugPrint('main: silent catch -> $e');
-      }
-      // Flag setzen → passiert nie wieder
-      await prefs.setBool('push_test_suite_v1_done', true);
-    } else {
-      debugPrint(
-          '❌ Push-Test-Suite: HTTP ${response.statusCode} — ${response.body}');
-      // 4xx (rejected / not allowed / unknown route) will never succeed on
-      // retry -> mark as done. Only server errors are retried next start.
-      if (response.statusCode >= 400 && response.statusCode < 500) {
-        await prefs.setBool('push_test_suite_v1_done', true);
-      }
-    }
-  } catch (e) {
-    debugPrint('❌ Push-Test-Suite Fehler: $e');
-    // Kein Flag-Set → nächster App-Start versucht erneut
-  }
-}

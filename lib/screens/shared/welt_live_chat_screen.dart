@@ -1,3 +1,5 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
+import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -178,7 +180,8 @@ class WeltLiveChatScreen extends StatefulWidget {
 
 class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     with TickerProviderStateMixin {
-  final TextEditingController _messageController = TextEditingController();
+  late final _messageController =
+      EntwurfController('chat_${widget.world.name}');
   final CloudflareApiService _api = CloudflareApiService();
   // 🎤 Shared send flow for voice messages (progress, time limit, retry).
   late final VoiceMessageSender _voiceSender = VoiceMessageSender(
@@ -414,6 +417,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
 
     // 📝 Listen to input changes for @ mentions
     _messageController.addListener(_onInputChanged);
+    _messageController.laden();
 
     // 🔧 FIX 10: Listen for input focus changes with explicit state
     _inputFocusNode.addListener(() {
@@ -1389,7 +1393,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Avatar geändert: $selected'),
-          backgroundColor: Colors.green,
+          backgroundColor: meldungErfolg,
           duration: const Duration(seconds: 1),
         ),
       );
@@ -1571,7 +1575,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Nachricht aktualisiert'),
-          backgroundColor: Colors.green,
+          backgroundColor: meldungErfolg,
           duration: Duration(seconds: 2),
         ),
       );
@@ -1586,7 +1590,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Bearbeitung konnte nicht gespeichert werden'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
           duration: Duration(seconds: 4),
         ),
       );
@@ -2090,7 +2094,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Nachricht bearbeitet'),
-              backgroundColor: Colors.green,
+              backgroundColor: meldungErfolg,
               duration: Duration(seconds: 2),
             ),
           );
@@ -2106,7 +2110,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Bearbeitung konnte nicht gespeichert werden'),
-              backgroundColor: Colors.red,
+              backgroundColor: meldungFehler,
               duration: Duration(seconds: 4),
             ),
           );
@@ -2168,7 +2172,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('Ausstehende Nachricht verworfen'),
-                backgroundColor: Colors.green,
+                backgroundColor: meldungErfolg,
                 duration: Duration(seconds: 2),
               ),
             );
@@ -2194,7 +2198,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Nachricht gelöscht'),
-              backgroundColor: Colors.green,
+              backgroundColor: meldungErfolg,
               duration: Duration(seconds: 2),
             ),
           );
@@ -2212,7 +2216,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Löschen fehlgeschlagen. Bitte erneut versuchen.'),
-              backgroundColor: Colors.red,
+              backgroundColor: meldungFehler,
               duration: Duration(seconds: 3),
             ),
           );

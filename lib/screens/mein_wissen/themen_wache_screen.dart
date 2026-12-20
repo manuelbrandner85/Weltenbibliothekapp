@@ -5,6 +5,7 @@
 // Persons and outside sources (votes, rulings, documents) stay in
 // "Tiefer graben > Meine Beobachtungen"; this screen links there.
 
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/mein_wissen/themen_wache.dart';
@@ -100,6 +101,11 @@ class _ThemenWacheScreenState extends State<ThemenWacheScreen> {
   }
 
   Future<void> _weg(ThemenWache w) async {
+    if (!await fragLoeschen(context,
+        titel: 'Thema löschen?',
+        text: 'Du bekommst dann nichts Neues mehr zu diesem Thema.')) {
+      return;
+    }
     try {
       await _s.entferne(w.id);
       if (mounted)

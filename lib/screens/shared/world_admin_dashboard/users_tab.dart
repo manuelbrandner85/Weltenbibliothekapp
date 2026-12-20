@@ -161,8 +161,7 @@ class _UsersTabState extends State<_UsersTab> {
       final q = _search.toLowerCase();
       list = list
           .where((u) =>
-              u.username.toLowerCase().contains(q) ||
-              (u.displayName ?? '').toLowerCase().contains(q))
+              sucheTrifft(q, [u.username, u.displayName]))
           .toList();
     }
     // Sortier-Mode anwenden (nicht-mutativ, Kopie).
@@ -1542,7 +1541,7 @@ class _UsersTabState extends State<_UsersTab> {
                 if (a == null || a == 0) {
                   ScaffoldMessenger.of(dialogCtx).showSnackBar(const SnackBar(
                     content: Text('Bitte gültigen Betrag eingeben'),
-                    backgroundColor: Colors.redAccent,
+                    backgroundColor: meldungFehler,
                   ));
                   return;
                 }

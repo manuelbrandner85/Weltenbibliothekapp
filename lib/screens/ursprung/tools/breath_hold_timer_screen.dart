@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -129,6 +130,12 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
   }
 
   Future<void> _clear() async {
+    if (!await fragLoeschen(context,
+        titel: 'Alle Zeiten löschen?',
+        text: 'Deine gemessenen Zeiten lassen sich nicht zurückholen.')) {
+      return;
+    }
+    if (!mounted) return;
     setState(() => _records = const []);
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_prefsKey);

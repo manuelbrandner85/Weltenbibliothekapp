@@ -199,7 +199,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     if (res == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Die KI konnte das gerade nicht einschätzen.'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }
@@ -344,14 +344,14 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Das hat nicht geklappt: '
               '${_adminHttpErr(res.statusCode, res.body)}'),
-          backgroundColor: Colors.redAccent,
+          backgroundColor: meldungFehler,
         ));
       }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Netzwerk. Bitte erneut versuchen.'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }
@@ -371,11 +371,11 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       setState(() => _reports.removeWhere((e) => e['id'] == id));
       widget.onChanged();
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Meldung gelöscht'), backgroundColor: Colors.green));
+          content: Text('Meldung gelöscht'), backgroundColor: meldungErfolg));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('Löschen hat nicht geklappt.'),
-          backgroundColor: Colors.redAccent));
+          backgroundColor: meldungFehler));
     }
   }
 

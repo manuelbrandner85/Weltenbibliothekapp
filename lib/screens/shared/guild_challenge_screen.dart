@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -193,7 +194,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Fortschritt gespeichert!'),
-            backgroundColor: Color(0xFF4CAF50),
+            backgroundColor: meldungErfolg,
           ),
         );
       }
@@ -202,7 +203,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

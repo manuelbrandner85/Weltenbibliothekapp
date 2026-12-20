@@ -1,5 +1,6 @@
 // Spirit-Tagebuch: all saved results with date and own note.
 
+import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/spirit_diary.dart';
@@ -61,9 +62,20 @@ class _NoteSheet extends StatefulWidget {
 }
 
 class _NoteSheetState extends State<_NoteSheet> {
-  late final _note = TextEditingController(text: widget.note);
+  // Only a new note is kept when the sheet is closed by accident.
+  late final _note = EntwurfController(
+      widget.noteId == null && widget.refId == null
+          ? 'spirit_notiz'
+          : 'spirit_notiz_${widget.noteId ?? widget.refId}',
+      text: widget.note);
   late final _result = TextEditingController(text: widget.result);
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _note.laden();
+  }
 
   @override
   void dispose() {
@@ -89,6 +101,7 @@ class _NoteSheetState extends State<_NoteSheet> {
           note: note,
         );
       }
+      await _note.fertig();
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       debugPrint('Spirit-Tagebuch: $e');

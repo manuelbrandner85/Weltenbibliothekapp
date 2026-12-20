@@ -14,6 +14,7 @@ import '../../shared/akten/akten_screen.dart';
 import 'hausmittel_screen.dart';
 import 'heilkunde_teile.dart';
 import 'studien_screen.dart';
+import '../../../utils/suche.dart';
 
 /// Plants whose name, Latin name or folk name contains [suche] and that are
 /// used for [thema] (empty for all).
@@ -22,7 +23,7 @@ List<HeilPflanze> findePflanzen(String suche, [String thema = '']) {
   return [
     for (final p in heilPflanzen)
       if ((thema.isEmpty || p.hilft.contains(thema)) &&
-          [p.name, p.lat, ...p.weitere].any((n) => n.toLowerCase().contains(s)))
+          sucheTrifft(s, [p.name, p.lat, ...p.weitere]))
         p,
   ];
 }

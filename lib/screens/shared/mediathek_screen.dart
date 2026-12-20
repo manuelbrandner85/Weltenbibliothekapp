@@ -2,6 +2,7 @@
 // Inline YouTube playback via youtube_player_flutter.
 // Category chips for filtering, search field over youtube_title + raw_title.
 
+import 'package:weltenbibliothek/services/letzter_stand.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +14,7 @@ import 'podcast/podcast_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../utils/suche.dart';
 // ── Category chip definition (no Record types) ──────────────────────────────
 
 class _CategoryChip {
@@ -94,7 +96,19 @@ class _MediathekScreenState extends State<MediathekScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _isLoading = true);
+    setState(() => _isLoading = _videos.isEmpty);
+    if (_videos.isEmpty) {
+      final alt = await LetzterStand.sofort(
+          () => _svc.search(world: widget.world, query: ''));
+      if (!mounted) return;
+      if (alt != null && alt.isNotEmpty) {
+        setState(() {
+          _videos = alt;
+          _isLoading = false;
+          _applyFilter();
+        });
+      }
+    }
     // 2026-06-07: search + fetchCategories parallelisieren -- vorher
     // seriell, ~200-400ms Mehrlatenz beim ersten Aufruf.
     final results = await Future.wait([
@@ -121,8 +135,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
         final matchCat =
             _activeCategory == null || v.category == _activeCategory;
         final matchSearch = q.isEmpty ||
-            v.title.toLowerCase().contains(q) ||
-            v.rawTitle.toLowerCase().contains(q);
+            sucheTrifft(q, [v.title, v.rawTitle]);
         return matchCat && matchSearch;
       }).toList();
     });

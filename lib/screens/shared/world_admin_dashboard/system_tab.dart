@@ -22,6 +22,7 @@ class _SystemTabState extends State<_SystemTab> {
   // App-Config state
   List<Map<String, dynamic>>? _appConfigRows;
   bool _appConfigLoading = false;
+  final _starts = StartDauer.alle();
 
   @override
   void initState() {
@@ -236,7 +237,7 @@ class _SystemTabState extends State<_SystemTab> {
     if (result == null) {
       messenger.showSnackBar(SnackBar(
         content: Text('Abgleich hat nicht geklappt: ${_lastAdminError()}'),
-        backgroundColor: Colors.orange.shade800,
+        backgroundColor: meldungHinweis,
         duration: const Duration(seconds: 4),
       ));
       return;
@@ -659,6 +660,23 @@ class _SystemTabState extends State<_SystemTab> {
             style: TextStyle(color: Colors.white60, fontSize: 12),
           ),
 
+          const SizedBox(height: 24),
+
+          _AppErrorsSection(accent: widget.accent),
+          FutureBuilder<List<int>>(
+            future: _starts,
+            builder: (_, s) {
+              final satz = StartDauer.satz(s.data ?? const []);
+              return satz.isEmpty
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: Text(satz,
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 13)),
+                    );
+            },
+          ),
           const SizedBox(height: 24),
 
           // ── App-Releases-Konfiguration (nur root_admin) ───────────

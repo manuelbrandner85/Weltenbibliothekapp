@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -251,7 +252,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Beitritt fehlgeschlagen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -313,7 +314,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Du hast die Gilde verlassen.'),
-            backgroundColor: Colors.orange,
+            backgroundColor: meldungHinweis,
           ),
         );
         await _loadMembers();
@@ -324,7 +325,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -479,7 +480,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Challenge erstellt!'),
-            backgroundColor: Color(0xFF4CAF50),
+            backgroundColor: meldungErfolg,
           ),
         );
         await _loadChallenges();
@@ -490,7 +491,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Fehler beim Erstellen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

@@ -4,6 +4,7 @@
 library;
 
 import '../config/api_config.dart';
+import 'update_service.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -30,33 +31,7 @@ class ErrorReportingService {
   Future<void> initialize() async {
     if (_isInitialized) return;
 
-    // Setup Flutter error handlers
-    FlutterError.onError = (FlutterErrorDetails details) {
-      // Log to console in debug mode
-      if (kDebugMode) {
-        FlutterError.presentError(details);
-      }
-
-      // Report to backend
-      reportError(
-        error: details.exception,
-        stackTrace: details.stack,
-        context: details.context?.toString() ?? 'Flutter Framework',
-        fatal: true,
-      );
-    };
-
-    // Setup Dart error handlers
-    PlatformDispatcher.instance.onError = (error, stack) {
-      reportError(
-        error: error,
-        stackTrace: stack,
-        context: 'Dart Runtime',
-        fatal: true,
-      );
-      return true;
-    };
-
+    // The handlers live in ErrorBoundary and end in [reportError].
     _isInitialized = true;
 
     if (kDebugMode) {
@@ -69,12 +44,14 @@ class ErrorReportingService {
     required Object error,
     StackTrace? stackTrace,
     String? context,
+    String? library,
     Map<String, dynamic>? additionalData,
     bool fatal = false,
   }) async {
     try {
       final errorReport = ErrorReport(
         error: error.toString(),
+        library: library,
         stackTrace: stackTrace?.toString(),
         context: context,
         additionalData: additionalData,
@@ -96,14 +73,31 @@ class ErrorReportingService {
         }
       }
 
-      // Send to backend (non-blocking)
-      _sendErrorToBackend(errorReport);
+      // Once per error and start of the app, and never a flood.
+      if (kDebugMode || !worthSending(errorReport.error)) return;
+      unawaited(_sendErrorToBackend(errorReport));
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ ErrorReporting: Failed to report error - $e');
       }
     }
   }
+
+  final _sent = <String>{};
+
+  /// False for a phone without internet and for an error that this start
+  /// of the app has already sent.
+  @visibleForTesting
+  bool worthSending(String error) {
+    if (error.trim().isEmpty || _offline.hasMatch(error)) return false;
+    if (_sent.length >= 20) return false;
+    final key = error.replaceAll(RegExp(r'\d+'), '#');
+    return _sent.add(key.length > 120 ? key.substring(0, 120) : key);
+  }
+
+  static final _offline = RegExp(
+      r'SocketException|Failed host lookup|Connection (closed|reset|refused)|'
+      r'Network is unreachable|HandshakeException|TimeoutException');
 
   /// Send error to backend
   Future<void> _sendErrorToBackend(ErrorReport report) async {
@@ -225,6 +219,7 @@ class ErrorReport {
   final String error;
   final String? stackTrace;
   final String? context;
+  final String? library;
   final Map<String, dynamic>? additionalData;
   final bool fatal;
   final DateTime timestamp;
@@ -233,6 +228,7 @@ class ErrorReport {
     required this.error,
     this.stackTrace,
     this.context,
+    this.library,
     this.additionalData,
     required this.fatal,
     required this.timestamp,
@@ -243,11 +239,13 @@ class ErrorReport {
       'error': error,
       'stack_trace': stackTrace,
       'context': context,
+      'library': library,
       'additional_data': additionalData,
       'fatal': fatal,
       'timestamp': timestamp.toIso8601String(),
-      'platform': kIsWeb ? 'web' : 'mobile',
-      'app_version': '45.0.0',
+      'platform': defaultTargetPlatform.name,
+      'app_version': UpdateService.currentAppVersion,
+      'build_stamp': UpdateService.buildStamp,
     };
   }
 

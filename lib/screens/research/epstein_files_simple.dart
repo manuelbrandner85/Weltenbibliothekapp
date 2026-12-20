@@ -6,6 +6,7 @@
 /// - Vollständiger Zugriff auf die Epstein Document Library
 library;
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
@@ -105,7 +106,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
         const SnackBar(
           content: Text('Übersetzung aktiviert - Seite wird übersetzt'),
           duration: Duration(seconds: 2),
-          backgroundColor: Color(0xFF4CAF50),
+          backgroundColor: meldungErfolg,
         ),
       );
     } else {
@@ -194,7 +195,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
               ],
             ),
             duration: Duration(seconds: 3),
-            backgroundColor: Color(0xFFD32F2F),
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -265,7 +266,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Fehler beim PDF-Laden. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
             duration: const Duration(seconds: 5),
             action: SnackBarAction(
               label: 'Retry',
@@ -283,7 +284,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Kein Text zum Übersetzen gefunden'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
       return;
@@ -338,7 +339,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Übersetzung abgeschlossen!'),
-            backgroundColor: Color(0xFF4CAF50),
+            backgroundColor: meldungErfolg,
             duration: Duration(seconds: 2),
           ),
         );
@@ -352,7 +353,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Übersetzungsfehler. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
             action: SnackBarAction(
               label: 'Retry',
               textColor: Colors.white,
@@ -408,7 +409,7 @@ class _EpsteinFilesSimpleScreenState extends State<EpsteinFilesSimpleScreen>
                   const SnackBar(
                     content: Text('Seite wird neu geladen...'),
                     duration: Duration(seconds: 1),
-                    backgroundColor: Color(0xFF4CAF50),
+                    backgroundColor: meldungErfolg,
                   ),
                 );
               },

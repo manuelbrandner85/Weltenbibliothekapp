@@ -15,6 +15,7 @@ import { handleAdminUserActions } from './user-actions.js';
 import { handleAdminUserRestrictions } from './user-restrictions.js';
 import { handleAdminUsers } from './users.js';
 import { handleAdminUpdates } from './updates.js';
+import { handleAdminAppErrors } from './app_errors.js';
 import { handleAdminVideos } from './videos.js';
 
 /**
@@ -58,6 +59,11 @@ export async function handleAdminRoutes(request, env, ctx, url, path, method) {
 
       {
         const _r = await handleAdminUpdates(request, env, ctx, url, path, method, caller, svcKey, svcHeaders);
+        if (_r !== NO_MATCH) return _r;
+      }
+
+      {
+        const _r = await handleAdminAppErrors(request, env, ctx, url, path, method, caller, svcKey, svcHeaders);
         if (_r !== NO_MATCH) return _r;
       }
 

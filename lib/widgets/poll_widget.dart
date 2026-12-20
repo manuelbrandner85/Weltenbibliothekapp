@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/foundation.dart';
@@ -71,7 +72,7 @@ class _PollWidgetState extends State<PollWidget> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Stimme abgegeben!'),
-            backgroundColor: Colors.green,
+            backgroundColor: meldungErfolg,
             duration: Duration(seconds: 1),
           ),
         );
@@ -83,7 +84,7 @@ class _PollWidgetState extends State<PollWidget> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }
@@ -309,7 +310,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Bitte Frage eingeben'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
       return;
@@ -324,7 +325,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Mindestens 2 Optionen erforderlich'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
       return;
@@ -347,7 +348,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Umfrage erstellt!'),
-            backgroundColor: Colors.green,
+            backgroundColor: meldungErfolg,
           ),
         );
       }
@@ -358,7 +359,7 @@ class _CreatePollDialogState extends State<CreatePollDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

@@ -11,6 +11,7 @@ import 'wb/wb_box_decoration.dart';
 import 'wb/wb_emoji_icon.dart';
 import 'wb/wb_panel.dart';
 import 'welten/wissen_bausteine.dart';
+import '../utils/suche.dart';
 
 /// Photo of the stone, or its render while the photo is missing.
 class CrystalPicture extends StatelessWidget {
@@ -158,7 +159,7 @@ class _PickerState extends State<_Picker> {
     final other = q.isEmpty ? null : findCrystal(q);
     final hits = [
       for (final c in crystals)
-        if (c == other || '${c.name} ${c.nameEn}'.toLowerCase().contains(q)) c,
+        if (c == other || sucheTrifft(q, [c.name, c.nameEn])) c,
     ]..sort((a, b) => a.name.compareTo(b.name));
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),

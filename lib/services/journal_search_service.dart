@@ -7,6 +7,7 @@
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 
 import 'sqlite_storage_service.dart';
+import '../utils/suche.dart';
 
 enum JournalKind { dream, astral, moon }
 
@@ -69,9 +70,7 @@ class JournalSearchService {
     }
     return entries
         .where((e) =>
-            e.title.toLowerCase().contains(q) ||
-            e.body.toLowerCase().contains(q) ||
-            e.tags.any((t) => t.toLowerCase().contains(q)))
+            sucheTrifft(q, [e.title, e.body, ...e.tags]))
         .toList()
       ..sort((a, b) => b.date.compareTo(a.date));
   }

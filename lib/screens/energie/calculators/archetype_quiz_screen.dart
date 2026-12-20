@@ -3,6 +3,7 @@
 // 12 Multiple-Choice-Szenario-Fragen. Antworten mappen auf einen der
 // 12 Pearson-Archetypen. Dominanter Archetyp = höchster Score.
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../services/spirit_self.dart';
@@ -233,7 +234,7 @@ class _ArchetypeQuizScreenState extends State<ArchetypeQuizScreen> {
     if (_answers.length < _questions.length) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Bitte alle 12 Fragen beantworten'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
       return;
     }

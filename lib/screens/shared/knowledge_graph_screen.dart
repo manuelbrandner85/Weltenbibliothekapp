@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -10,6 +11,7 @@ import '../../widgets/cinematic/wb_vignette.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../utils/suche.dart';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 🕸️ KNOWLEDGE GRAPH SCREEN — Interaktiver Wissensgraph
@@ -172,7 +174,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Fehler beim Laden. Bitte erneut versuchen.'),
-          backgroundColor: Colors.red,
+          backgroundColor: meldungFehler,
         ),
       );
     }
@@ -283,8 +285,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
     final q = _searchQuery.toLowerCase();
     return nodes
         .where((n) =>
-            n.label.toLowerCase().contains(q) ||
-            (n.description?.toLowerCase().contains(q) ?? false))
+            sucheTrifft(q, [n.label, n.description]))
         .toList();
   }
 
@@ -571,7 +572,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Bitte einloggen um Knoten hinzuzufügen'),
-          backgroundColor: Colors.orange,
+          backgroundColor: meldungHinweis,
         ),
       );
       return;
@@ -682,7 +683,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Knoten erstellt'),
-            backgroundColor: Colors.green,
+            backgroundColor: meldungErfolg,
           ),
         );
       }
@@ -691,7 +692,7 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
       }

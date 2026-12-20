@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_emoji_icon.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -428,8 +429,8 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
 
   void _showAddDream() {
     const accent = Color(0xFF7C4DFF);
-    final titleCtrl = TextEditingController();
-    final descCtrl = TextEditingController();
+    final titleCtrl = EntwurfController('traum_titel')..laden();
+    final descCtrl = EntwurfController('traum_text')..laden();
     bool isLucid = false;
 
     showModalBottomSheet<void>(
@@ -536,6 +537,8 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
                                     'gespeichert werden. Bist du online?')));
                         return;
                       }
+                      await titleCtrl.fertig();
+                      await descCtrl.fertig();
                       _loadDreams();
                     },
                     style: ElevatedButton.styleFrom(

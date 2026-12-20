@@ -5,6 +5,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'supabase_service.dart';
+import '../utils/suche.dart';
 
 /// One decoded symbol: possible meanings, origin and cross-world references.
 /// Plain Dart class (NO Dart 3 record types -- those break dart2js).
@@ -120,9 +121,7 @@ class VorhangSymbolsService {
     if (searchQuery != null && searchQuery.trim().isNotEmpty) {
       final s = searchQuery.trim().toLowerCase();
       items = items.where((sym) =>
-          sym.name.toLowerCase().contains(s) ||
-          (sym.shortMeaning ?? '').toLowerCase().contains(s) ||
-          sym.keywords.any((k) => k.toLowerCase().contains(s)));
+          sucheTrifft(s, [sym.name, sym.shortMeaning, ...sym.keywords]));
     }
     return items.toList();
   }

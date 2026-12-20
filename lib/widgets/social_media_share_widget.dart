@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
@@ -258,7 +259,7 @@ class EmbedCodeWidget extends StatelessWidget {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: const Text('Embed-Code kopiert'),
-                    backgroundColor: Colors.green,
+                    backgroundColor: meldungErfolg,
                     behavior: SnackBarBehavior.floating,
                   ),
                 );

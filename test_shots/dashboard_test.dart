@@ -156,4 +156,29 @@ void main() {
   testWidgets('before sending', (tester) async {
     await werkstattShot(tester, 'vor_dem_senden', adminSendPreview());
   });
+
+  testWidgets('errors of the phones', (tester) async {
+    await werkstattShot(
+        tester,
+        'handy_fehler',
+        adminAppErrorsPreview({
+          'total': 9,
+          'groups': [
+            {
+              'error': 'RangeError (index): Invalid value: 3',
+              'place': 'screens/shared/mediathek_screen.dart:124',
+              'count': 7,
+              'last': '2026-12-20T10:15:00Z',
+              'versions': ['5.81.0'],
+            },
+            {
+              'error': 'Null check operator used on a null value',
+              'place': 'widgets/chat/chat_tools.dart:88',
+              'count': 2,
+              'last': '2026-12-19T21:02:00Z',
+              'versions': ['5.81.0', '5.80.0'],
+            },
+          ],
+        }));
+  });
 }

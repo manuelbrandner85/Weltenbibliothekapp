@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -11,6 +12,7 @@ import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
 import '../../widgets/restriction_gate.dart';
+import '../../utils/suche.dart';
 
 /// 💠 Kristall-Bibliothek Screen
 /// Gemeinsame Kristall-Sammlung & Erfahrungen
@@ -84,10 +86,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
           ? List.from(_kMinerals)
           : _kMinerals
               .where((m) =>
-                  m.name.toLowerCase().contains(q) ||
-                  m.nameEn.toLowerCase().contains(q) ||
-                  m.formula.toLowerCase().contains(q) ||
-                  m.colors.any((c) => c.toLowerCase().contains(q)))
+                  sucheTrifft(q, [m.name, m.nameEn, m.formula, ...m.colors]))
               .toList();
     });
   }
@@ -149,7 +148,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         const SnackBar(
           content: Text(
               'Bitte erstelle erst ein Profil im Energie- oder Materie-Tab'),
-          backgroundColor: Colors.orange,
+          backgroundColor: meldungHinweis,
         ),
       );
       return;
@@ -170,7 +169,7 @@ class _CrystalLibraryScreenState extends State<CrystalLibraryScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${result['crystal_name']} hinzugefügt!'),
-            backgroundColor: Colors.green,
+            backgroundColor: meldungErfolg,
           ),
         );
       }
@@ -1285,7 +1284,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Fehler beim Hinzufügen'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
         setState(() => _isSubmitting = false);
@@ -1295,7 +1294,7 @@ class _AddCrystalDialogState extends State<_AddCrystalDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-            backgroundColor: Colors.red,
+            backgroundColor: meldungFehler,
           ),
         );
         setState(() => _isSubmitting = false);

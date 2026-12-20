@@ -4,6 +4,7 @@
 // letzten Plenar-Votes mit Result + Stimmen-Verteilung, MEP-Liste mit Country/
 // Group-Filter, und eigene 👍/👎-Markierungen, die auf dem Gerät bleiben.
 
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -218,7 +219,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text('Konnte $url nicht öffnen'),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: meldungFehler,
       ));
     }
   }

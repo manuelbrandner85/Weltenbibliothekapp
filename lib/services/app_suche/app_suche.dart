@@ -12,6 +12,7 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/widgets.dart';
 
 import '../../data/symbole/symbol_lexikon.dart' show symbolNorm;
+import '../../utils/suche.dart';
 
 typedef SuchOeffner = FutureOr<void> Function(BuildContext context);
 
@@ -88,6 +89,13 @@ List<SuchTreffer> ordneTreffer(Iterable<SuchTreffer> alle, String eingabe) {
   for (final t in alle) {
     final r = t.rang(q, teile);
     if (r != null) (nachRang[r] ??= []).add(t);
+  }
+  if (nachRang.isEmpty) {
+    // Nothing fits exactly: forgive a typing error in the title.
+    return [
+      for (final t in alle)
+        if (sucheAehnlich(q, t.titel)) t,
+    ];
   }
   return [for (var r = 0; r <= 5; r++) ...?nachRang[r]];
 }
@@ -215,6 +223,9 @@ class AppSuche {
         for (final s in quellen)
           if (treffer[s]?.isNotEmpty ?? false) s,
       ];
+      // Guesses for a typing error only help while nothing fits exactly.
+      bool geraten(SuchQuelle s) => s is! NetzQuelle && rang(s) > 5;
+      if (reihe.any((s) => !geraten(s))) reihe.removeWhere(geraten);
       final platz = {for (var i = 0; i < quellen.length; i++) quellen[i]: i};
       reihe.sort((a, b) {
         final r = rang(a).compareTo(rang(b));

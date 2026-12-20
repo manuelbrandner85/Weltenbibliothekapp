@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
@@ -374,7 +375,7 @@ class ShareDialog extends StatelessWidget {
         const SnackBar(
           content: Text('Link kopiert!'),
           duration: Duration(seconds: 2),
-          backgroundColor: Colors.green,
+          backgroundColor: meldungErfolg,
         ),
       );
     }
@@ -518,7 +519,7 @@ class ShareDialog extends StatelessWidget {
       SnackBar(
         content: Text('$message'),
         duration: const Duration(seconds: 2),
-        backgroundColor: Colors.red,
+        backgroundColor: meldungFehler,
       ),
     );
   }
