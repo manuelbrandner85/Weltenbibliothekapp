@@ -139,10 +139,12 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
   Future<void> _shareMyGematria() async {
     if (_profile == null) return;
 
-    final text = 'Meine Gematria: Namenswert $_latinFullName (lateinisch), '
+    final title =
+        _person == null ? 'Meine Gematria' : 'Gematria, ${_person!.fullName}';
+    final text = '$title: Namenswert $_latinFullName (lateinisch), '
         '$_hebrewFullName (hebräische Umschrift), Seelenzahl $_soulNumber.';
     try {
-      await Share.share(text, subject: 'Meine Gematria');
+      await Share.share(text, subject: title);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -278,7 +280,9 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
               child: ElevatedButton.icon(
                 onPressed: _shareMyGematria,
                 icon: const Icon(Icons.share, size: 18),
-                label: const Text('Meine Zahlen teilen'),
+                label: Text(_person == null
+                    ? 'Meine Zahlen teilen'
+                    : 'Diese Zahlen teilen'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF9E38FF),
                   padding: const EdgeInsets.symmetric(vertical: 16),

@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart'
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'neumond_wuensche.dart';
+
 /// 🔔 Push Preferences Service — User-toggleable Notification Filters
 ///
 /// Lokal in SharedPreferences gespeichert und in die Tabelle
@@ -193,6 +195,11 @@ class PushPreferencesService {
   Future<void> setMaster(bool v) async {
     _master = v;
     await _persist(_kEnabledMaster, v);
+    try {
+      await NeumondErinnerung.plane();
+    } catch (e) {
+      if (kDebugMode) debugPrint('new moon reminder failed: $e');
+    }
   }
 
   Future<void> setChat(bool v) async {

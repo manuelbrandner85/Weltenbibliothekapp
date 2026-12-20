@@ -11,12 +11,14 @@ import '../../../data/crystal_library.dart';
 import '../../../models/energie_profile.dart';
 import '../../../services/crystal_match.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/crystal_widgets.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import 'crystal_ritual_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -33,6 +35,10 @@ class BirthstoneMatcherScreen extends StatefulWidget {
 
 class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
   EnergieProfile? _profile;
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
+
   bool _loading = true;
   static const _accent = Color(0xFF9E38FF);
 
@@ -43,9 +49,16 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
     _load();
   }
 
+  void _choose(SpiritPerson? p) {
+    setState(() => _person = p);
+    _load();
+  }
+
   Future<void> _load() async {
-    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (!mounted) return;
+    final person = _person;
+    final p = person?.alsProfil ??
+        (await StorageService().loadEnergieProfile())?.forCalculation;
+    if (!mounted || person != _person) return;
     setState(() {
       _profile = p;
       _loading = false;
@@ -138,7 +151,7 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
   }
 
   Widget _noProfile() {
-    return Center(
+    return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(40),
         child: Column(
@@ -180,6 +193,8 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               ),
             ),
+            const SizedBox(height: 12),
+            FuerWen(person: _person, onGewaehlt: _choose),
           ],
         ),
       ),
@@ -194,6 +209,8 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
     final first = best.first;
     return ListView(
       children: [
+        FuerWen(person: _person, onGewaehlt: _choose),
+        const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.all(14),
           decoration: WBBoxDecoration(

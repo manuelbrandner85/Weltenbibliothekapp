@@ -20,6 +20,7 @@ import '../../../data/spirit_tables.dart';
 import '../../../services/birth_chart_texts.dart';
 import '../../../services/human_design_service.dart';
 import '../../../services/personal_transits.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
@@ -27,6 +28,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/personal_transits_panel.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
@@ -60,6 +62,10 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
 
   /// Local time at the birth place, noon without a birth time.
   DateTime? _birthDate;
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
+
   bool _loaded = false;
   bool _hasTime = true;
   double? _lat;
@@ -78,11 +84,26 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     _prefillFromProfile();
   }
 
+  void _choose(SpiritPerson? p) {
+    setState(() => _person = p);
+    _prefillFromProfile();
+  }
+
   Future<void> _prefillFromProfile() async {
-    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (!mounted) return;
+    final person = _person;
+    final p = person?.alsProfil ??
+        (await StorageService().loadEnergieProfile())?.forCalculation;
+    // Somebody else may have been chosen meanwhile.
+    if (!mounted || person != _person) return;
     setState(() => _loaded = true);
-    if (p == null) return;
+    if (p == null) {
+      // Back to a user without a birth date: nothing to show.
+      setState(() {
+        _birthDate = null;
+        _hd = null;
+      });
+      return;
+    }
     _birthDate = birthLocal(p);
     _hasTime = birthTimeKnown(p);
     _lat = p.birthLatitude;
@@ -221,6 +242,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
         'defined_centers': _hd!.definedCenters.toList(),
         'defined_gates': _hd!.definedGates.toList(),
       },
+      onlyHere: _person != null,
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -303,6 +325,11 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
             child: Column(children: [
+              SizedBox(
+                width: double.infinity,
+                child: FuerWen(person: _person, onGewaehlt: _choose),
+              ),
+              const SizedBox(height: 4),
               if (_loaded && _hd == null) ...[
                 BirthDateHint(
                   text: 'Trag es in dein Profil ein, dann ist deine Karte '

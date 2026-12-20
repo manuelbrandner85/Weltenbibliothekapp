@@ -185,6 +185,60 @@ const ueberlieferungen = <String, Ueberlieferung>{
     quelle: 'Wikipedia: Astrologie',
     url: 'https://de.wikipedia.org/wiki/Astrologie',
   ),
+  'profektion': Ueberlieferung(
+    tradition: 'Jedes Lebensjahr gehört zu einem der zwölf Häuser. Mit dem '
+        'ersten Jahr beginnt das erste Haus, mit jedem Geburtstag folgt das '
+        'nächste. Der Planet, dem das Zeichen dieses Hauses gehört, führt '
+        'durch das Jahr. Gerechnet wird mit den sieben Himmelskörpern, die man '
+        'mit bloßem Auge sieht.',
+    herkunft: 'Das Verfahren heißt Profektion und stammt aus der griechischen '
+        'Astrologie der Antike. Ausführlich beschreibt es Vettius Valens im '
+        '2. Jahrhundert. Arabische und persische Astrologen gaben es ins '
+        'Mittelalter weiter.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Vettius Valens',
+    url: 'https://de.wikipedia.org/wiki/Vettius_Valens',
+  ),
+  'geburtskarte': Ueberlieferung(
+    tradition: 'Tag, Monat und Jahr der Geburt werden zusammengezählt, dann '
+        'die Ziffern der Summe. Die Zahl führt zu einer der 22 großen '
+        'Tarotkarten. Viele sehen in der höheren Zahl deine Art, nach außen zu '
+        'leben, und in der kleineren dein Inneres.',
+    herkunft: 'Tarotkarten sind seit dem 15. Jahrhundert ein Kartenspiel, erst '
+        'Ende des 18. Jahrhunderts wurden sie zum Wahrsagen genutzt. Die '
+        'Geburtskarten sind noch viel jünger. Bekannt wurden sie im späten 20. '
+        'Jahrhundert durch Bücher aus den USA. Die Nummern folgen dem Deck von '
+        'Waite und Smith, dort ist die 8 die Kraft und die 11 die '
+        'Gerechtigkeit. In manchen Decks ist es umgekehrt.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Tarot',
+    url: 'https://de.wikipedia.org/wiki/Tarot',
+  ),
+  'buchorakel': Ueberlieferung(
+    tradition: 'Man denkt an eine Frage, schlägt ein Buch an einer zufälligen '
+        'Stelle auf und liest den Satz als Antwort.',
+    herkunft: 'Schon in der Antike nahm man dafür Homer und Vergil, später die '
+        'Bibel. Eine Kirchenversammlung in Vannes verbot das im Jahr 465. Im '
+        'Iran fragen bis heute viele den Dichter Hafis.',
+    wirkung: 'Welche Stelle kommt, ist reiner Zufall. Was sie auslöst, sind '
+        'deine eigenen Gedanken. $_keineWirkung',
+    quelle: 'Wikipedia: Stichomantie',
+    url: 'https://de.wikipedia.org/wiki/Stichomantie',
+    beleg: Beleg.belegt,
+  ),
+  'neumond': Ueberlieferung(
+    tradition: 'Der Neumond gilt als Anfang, der Vollmond als Höhepunkt. Wer '
+        'am Neumond etwas aufschreibt, soll am Vollmond sehen, was gewachsen '
+        'ist.',
+    herkunft: 'Den neuen Mond feiern Menschen schon sehr lange. Im Judentum '
+        'heißt der Tag Rosch Chodesch. Wunschlisten zum Neumond sind dagegen '
+        'ein junger Brauch aus der heutigen Esoterik.',
+    wirkung: 'Neumond und Vollmond sind astronomisch berechnet. Dass der Mond '
+        'Wünsche erfüllt, ist nicht nachgewiesen. Aufschreiben kann dir aber '
+        'helfen, dir über ein Ziel klar zu werden.',
+    quelle: 'Wikipedia: Rosch Chodesch',
+    url: 'https://de.wikipedia.org/wiki/Rosch_Chodesch',
+  ),
   'chinesisch': Ueberlieferung(
     tradition: 'Zehn Himmelsstämme und zwölf Erdzweige bilden eine Runde von '
         '60. Mit ihr zählt man Jahre, Monate, Tage und Stunden. Die zwölf '

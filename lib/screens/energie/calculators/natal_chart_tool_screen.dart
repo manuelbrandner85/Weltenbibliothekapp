@@ -243,6 +243,19 @@ class _NewChartTabState extends State<_NewChartTab> {
   }
 
   void _usePerson(SpiritPerson p) {
+    if (p.istIch) {
+      setState(() {
+        _birthTime = null;
+        _timeUnknown = false;
+        _latCtrl.clear();
+        _lngCtrl.clear();
+        _tzCtrl.clear();
+        _fromPeople = false;
+        _result = null;
+      });
+      _prefillFromProfile();
+      return;
+    }
     setState(() {
       _labelCtrl.text = p.fullName;
       _birthDate = p.birthDate;
@@ -521,6 +534,7 @@ class _NewChartTabState extends State<_NewChartTab> {
             tool: 'Geburtshoroskop',
             ueberlieferung: 'horoskop',
             accent: const Color(0xFFBB85FF),
+            merken: !_fromPeople,
             schritte: [
               RechenSchritt('Sonnenzeichen',
                   tierkreisName(_result!.planets['sun']!.longitude),

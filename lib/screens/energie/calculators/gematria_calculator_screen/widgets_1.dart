@@ -255,9 +255,11 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          FuerWen(person: _person, onGewaehlt: _choose),
+          const SizedBox(height: 8),
           _buildSoulDestinyCard(),
           const SizedBox(height: 24),
-          const SoulReadingCard(),
+          SoulReadingCard(person: _person),
           _forYou(
             _destinyNumber,
             meaning: _latinFullName == 0
@@ -947,6 +949,14 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
     );
   }
 
+  void _calculateWord(String value) => setState(() {
+        _calcName = value;
+        _calcHebrew = GematriaEngine.calculateHebrewGematria(value);
+        _calcLatin = GematriaEngine.calculateLatinGematria(value);
+        _calcEnglish = GematriaEngine.calculateEnglishGematria(value);
+        _calcPythagorean = GematriaEngine.calculatePythagorean(value);
+      });
+
   Widget _buildInteractiveCalculatorTab() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -957,6 +967,12 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
               'Berechne Gematria für beliebige Namen'),
           const SizedBox(height: 20),
 
+          SpiritPersonButton(
+            onPicked: (p) {
+              _calculatorController.text = p.fullName;
+              _calculateWord(p.fullName);
+            },
+          ),
           // Input Field
           TextField(
             controller: _calculatorController,
@@ -980,15 +996,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
                     const BorderSide(color: Color(0xFF9E38FF), width: 2),
               ),
             ),
-            onChanged: (value) {
-              setState(() {
-                _calcName = value;
-                _calcHebrew = GematriaEngine.calculateHebrewGematria(value);
-                _calcLatin = GematriaEngine.calculateLatinGematria(value);
-                _calcEnglish = GematriaEngine.calculateEnglishGematria(value);
-                _calcPythagorean = GematriaEngine.calculatePythagorean(value);
-              });
-            },
+            onChanged: _calculateWord,
           ),
 
           if (_calcName.isNotEmpty) ...[

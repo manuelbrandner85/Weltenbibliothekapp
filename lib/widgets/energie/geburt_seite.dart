@@ -365,8 +365,8 @@ class _GeburtSeiteState extends State<GeburtSeite> {
         const SizedBox(height: 8),
         if (_geladen)
           SpiritPersonButton(
-            onPicked: (p) =>
-                setState(() => _andere = GeburtDaten(person: p, istIch: false)),
+            onPicked: (p) => setState(() => _andere =
+                p.istIch ? null : GeburtDaten(person: p, istIch: false)),
           ),
         if (_andere != null && _ich != null)
           Align(

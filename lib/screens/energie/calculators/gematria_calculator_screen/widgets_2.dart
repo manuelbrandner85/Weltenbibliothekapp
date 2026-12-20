@@ -178,6 +178,9 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           _buildSectionTitle('Zwei Namen vergleichen',
               'Was zwei Namen verbindet und was sie unterscheidet'),
           const SizedBox(height: 20),
+          SpiritPersonButton(
+              onPicked: (p) =>
+                  setState(() => _name1Controller.text = p.fullName)),
           TextField(
             controller: _name1Controller,
             style: const TextStyle(color: Colors.white, fontSize: 16),
@@ -193,6 +196,9 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
             ),
           ),
           const SizedBox(height: 16),
+          SpiritPersonButton(
+              onPicked: (p) =>
+                  setState(() => _name2Controller.text = p.fullName)),
           TextField(
             controller: _name2Controller,
             style: const TextStyle(color: Colors.white, fontSize: 16),

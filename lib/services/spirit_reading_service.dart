@@ -56,12 +56,14 @@ class SpiritReadingService {
 
   SpiritStore get _store => SpiritStore.of('spirit_readings');
 
+  /// With [onlyHere] the reading stays on the device, for data of others.
   Future<SpiritReading?> save({
     required String userId,
     String? username,
     required String tool,
     String? summary,
     required Map<String, dynamic> result,
+    bool onlyHere = false,
   }) async {
     try {
       final res = await _store.insert({
@@ -69,7 +71,7 @@ class SpiritReadingService {
         'tool': tool,
         'summary': summary,
         'result': result,
-      });
+      }, onlyHere: onlyHere);
       PointsService.instance
           .add('activity', 'reading_$tool', 10, world: 'energie')
           .ignore();

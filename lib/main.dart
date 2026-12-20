@@ -34,6 +34,8 @@ import 'screens/leaderboard_screen.dart'; // 🏆 Leaderboard
 import 'screens/shared/global_profile_dashboard.dart'; // 🏅 P5
 import 'screens/shared/global_bookmarks_screen.dart'; // 📚 Welten-Lesezeichen
 import 'screens/energie/jahreslauf/raunaechte_screen.dart';
+import 'screens/energie/neumond_wuensche_screen.dart';
+import 'services/neumond_wuensche.dart';
 import 'screens/energie/calculators/new_spirit_tool_screens.dart'
     show TarotDailyDrawScreen;
 import 'screens/settings/push_preferences_screen.dart';
@@ -578,6 +580,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                 const NotificationCenterScreen(),
             'tarot_daily': (context) => const TarotDailyDrawScreen(),
             'raunaechte': (context) => const RaunaechteScreen(),
+            NeumondErinnerung.route: (context) => const NeumondWuenscheScreen(),
             '/health': (context) =>
                 const BackendHealthMonitorScreen(), // 🏥 HEALTH MONITOR
             UpdateHistoryScreen.routeName: (context) =>

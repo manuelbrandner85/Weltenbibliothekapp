@@ -21,12 +21,14 @@ import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../services/spirit_pair.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
@@ -70,6 +72,10 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   static const Color _gold = Color(0xFFBB85FF);
 
   DateTime? _birthDate;
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
+
   int _windowDays = 90;
   int _focusOffset = 0; // 0 = heute, +i = i Tage in der Zukunft
   late final AnimationController _drawCtrl;
@@ -126,6 +132,15 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     setState(() {
       _birthDate = p.birthDate;
     });
+  }
+
+  void _choose(SpiritPerson? p) {
+    setState(() {
+      _person = p;
+      _birthDate = p?.birthDate;
+    });
+    _drawCtrl.forward(from: 0);
+    if (p == null) _prefillFromProfile();
   }
 
   @override
@@ -203,6 +218,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
         'today': today,
         'moon': _moonPhase(0),
       },
+      onlyHere: _person != null,
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -250,6 +266,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
       RechenwegBox(
         tool: 'Biorhythmus',
         ueberlieferung: 'biorhythmus',
+        merken: _person == null,
         schritte: [
           step('Körper', 23),
           step('Gefühl', 28),
@@ -320,6 +337,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
             child: ListView(
               padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
               children: [
+                FuerWen(person: _person, onGewaehlt: _choose),
+                const SizedBox(height: 4),
                 if (_birthDate != null) ...[
                   _todayCard(),
                   const SizedBox(height: 12),

@@ -7,7 +7,9 @@ import '../../../widgets/soul_reading_card.dart';
 import '../../../data/sephira_texts.dart';
 import '../../../services/spirit_calculations/kabbalah_engine.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/storage_service.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
@@ -32,6 +34,9 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
   /// Life path 1 to 9, null without a birth date.
   int? _lifePath;
 
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
+
   @override
   void initState() {
     super.initState();
@@ -40,9 +45,16 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
     _load();
   }
 
+  void _choose(SpiritPerson? p) {
+    setState(() => _person = p);
+    _load();
+  }
+
   Future<void> _load() async {
-    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (!mounted) return;
+    final person = _person;
+    final p = person?.alsProfil ??
+        (await StorageService().loadEnergieProfile())?.forCalculation;
+    if (!mounted || person != _person) return;
     setState(() => _lifePath = p == null
         ? null
         : NumerologyEngine.reduceMaster(
@@ -150,6 +162,8 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
             icon: const Icon(Icons.edit),
             label: const Text('Geburtsdatum eintragen'),
           ),
+          const SizedBox(height: 8),
+          FuerWen(person: _person, onGewaehlt: _choose),
         ],
       );
     }
@@ -159,6 +173,8 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
       children: [
+        FuerWen(person: _person, onGewaehlt: _choose),
+        const SizedBox(height: 8),
         WBPanel(
           world: WBWorld.energie,
           child: Column(
@@ -188,6 +204,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
           tool: 'Kabbala',
           ueberlieferung: 'kabbala',
           accent: const Color(0xFFBB85FF),
+          merken: _person == null,
           schritte: [
             RechenSchritt('Lebenszahl', '$lifePath',
                 rechnung: 'Aus deinem Geburtsdatum, wie in der Numerologie.',
@@ -199,7 +216,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                     'begonnen.'),
           ],
         ),
-        const SoulReadingCard(),
+        SoulReadingCard(person: _person),
         SpiritForYou(
           meaning: own.meaning,
           today: own.step,

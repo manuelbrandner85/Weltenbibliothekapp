@@ -5,9 +5,11 @@ import '../../../data/long_texts.dart';
 import '../../../widgets/soul_reading_card.dart';
 import '../../../data/archetype_texts.dart';
 import '../../../models/energie_profile.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/spirit_self.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/archetype_engine.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -38,6 +40,10 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     with TickerProviderStateMixin {
   late TabController _tabController;
   EnergieProfile? _profile;
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
+
   ArchetypeResult? _quiz;
   bool _isLoading = true;
 
@@ -76,12 +82,18 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     super.dispose();
   }
 
+  void _choose(SpiritPerson? p) {
+    setState(() => _person = p);
+    _loadProfile();
+  }
+
   Future<void> _loadProfile() async {
+    final person = _person;
     try {
-      final profile =
+      final profile = person?.alsProfil ??
           (await StorageService().loadEnergieProfile())?.forCalculation;
       final quiz = await loadArchetypeResult();
-      if (!mounted) return;
+      if (!mounted || person != _person) return;
 
       setState(() {
         _profile = profile;
@@ -258,6 +270,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             message: 'Energie-Profil erforderlich',
             onProfileCreated: _loadProfile,
           ),
+          FuerWen(person: _person, onGewaehlt: _choose),
         ],
       );
 
@@ -412,7 +425,10 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildQuizResult(),
+          FuerWen(person: _person, onGewaehlt: _choose),
+          const SizedBox(height: 12),
+          // The quiz was answered by the user.
+          if (_person == null) _buildQuizResult(),
           _buildArchetypeCard(_primaryArchetype!, 'Nach deiner Lebenszahl',
               isPrimary: true),
           const SizedBox(height: 20),
@@ -420,7 +436,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
               _activationArchetype!, 'Dein Thema ${DateTime.now().year}',
               isActivation: true),
           const SizedBox(height: 20),
-          const SoulReadingCard(),
+          SoulReadingCard(person: _person),
         ],
       ),
     );

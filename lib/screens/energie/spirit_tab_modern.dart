@@ -87,8 +87,12 @@ import 'merkaba_screen.dart';
 import 'mudras_screen.dart';
 // 🆕 V115 MEGA UPDATE TOOLS
 import 'planetary_transit_screen.dart'; // 🪐 Planeten & Transite
+import 'buchorakel_screen.dart';
+import 'jahresherrscher_screen.dart';
 import 'jahreshoroskop_screen.dart';
+import 'neumond_wuensche_screen.dart';
 import 'stunden_tage_screens.dart';
+import 'tarot_geburtskarte_screen.dart';
 import 'weltzeichen_screens.dart';
 import 'zahlen_screens.dart';
 import 'energie_recherche_screen.dart'; // 🔮 Spirituelle Recherche
@@ -266,6 +270,13 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF37474F),
     'category': 'astro',
     'screen': const GuterTagScreen(),
+  },
+  {
+    'icon': Icons.edit_note_rounded,
+    'title': 'Neumond-Wünsche',
+    'color': const Color(0xFF37474F),
+    'category': 'astro',
+    'screen': const NeumondWuenscheScreen(),
   },
 
   // 🔮 Tarot-Tagesziehung
@@ -568,6 +579,20 @@ final List<Map<String, dynamic>> _spiritTools = [
     'category': 'orakel',
     'screen': const TarotLexiconScreen(),
   },
+  {
+    'icon': Icons.cake,
+    'title': 'Tarot-Geburtskarte',
+    'color': const Color(0xFFE091EE),
+    'category': 'orakel',
+    'screen': const TarotGeburtskarteScreen(),
+  },
+  {
+    'icon': Icons.menu_book_rounded,
+    'title': 'Buchorakel',
+    'color': const Color(0xFF7C4DFF),
+    'category': 'orakel',
+    'screen': const BuchorakelScreen(),
+  },
 
   // 🕯️ Ahnenarbeit (v23 – Ahnen, Muster, Rituale)
   {
@@ -613,6 +638,13 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF895AD9),
     'category': 'astro',
     'screen': const JahreshoroskopScreen(),
+  },
+  {
+    'icon': Icons.calendar_today,
+    'title': 'Jahresherrscher',
+    'color': const Color(0xFF895AD9),
+    'category': 'astro',
+    'screen': const JahresherrscherScreen(),
   },
   {
     'icon': Icons.pets,

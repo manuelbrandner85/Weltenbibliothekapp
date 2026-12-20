@@ -72,6 +72,10 @@ const werkzeugHerkunft = <String, String>{
   'Namen vergleichen': 'numerologie',
   'Planetenstunden': 'planetenstunden',
   'Guter Tag': 'guter_tag',
+  'Jahresherrscher': 'profektion',
+  'Tarot-Geburtskarte': 'geburtskarte',
+  'Buchorakel': 'buchorakel',
+  'Neumond-Wünsche': 'neumond',
 };
 
 /// Old pictures by key.

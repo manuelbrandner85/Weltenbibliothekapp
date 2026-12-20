@@ -15,12 +15,14 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../../models/energie_profile.dart';
 import '../../../services/spirit_day.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/spirit_self.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/gematria_engine.dart';
 import '../../../services/spirit_calculations/gematria_meaning.dart';
 import '../../../services/spirit_calculations/letter_normalizer.dart';
 import '../../../utils/wb_error_text.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -31,6 +33,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../spirit_people_screen.dart';
 
 part 'gematria_calculator_screen/widgets_1.dart';
 part 'gematria_calculator_screen/widgets_2.dart';
@@ -55,6 +58,10 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     with TickerProviderStateMixin {
   late TabController _tabController;
   EnergieProfile? _profile;
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
+
   bool _isLoading = true;
 
   // Cinema background
@@ -104,15 +111,21 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
     super.dispose();
   }
 
+  void _choose(SpiritPerson? p) {
+    setState(() => _person = p);
+    _loadProfile();
+  }
+
   Future<void> _loadProfile() async {
+    final person = _person;
     try {
       // Spirit-Audit-Fix: loadEnergieProfile() liest VOLLSTAENDIG aus
       // SharedPreferences/Hive (async). getEnergieProfile() ist nur ein
       // synchroner Cache-Lookup und kann null geben wenn die App gerade
       // gestartet ist und Hive noch nicht warmgelaufen ist.
-      final profile =
+      final profile = person?.alsProfil ??
           (await StorageService().loadEnergieProfile())?.forCalculation;
-      if (!mounted) return;
+      if (!mounted || person != _person) return;
       setState(() {
         _profile = profile;
         _calculateGematria();
@@ -228,10 +241,16 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           child: _isLoading
               ? const WBLoading(world: WBWorld.energie)
               : _profile == null
-                  ? ProfileRequiredWidget(
-                      worldType: 'energie',
-                      message: 'Energie-Profil erforderlich',
-                      onProfileCreated: _loadProfile,
+                  ? ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        ProfileRequiredWidget(
+                          worldType: 'energie',
+                          message: 'Energie-Profil erforderlich',
+                          onProfileCreated: _loadProfile,
+                        ),
+                        FuerWen(person: _person, onGewaehlt: _choose),
+                      ],
                     )
                   : Column(
                       children: [

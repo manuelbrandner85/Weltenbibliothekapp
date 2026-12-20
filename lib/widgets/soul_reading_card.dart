@@ -4,13 +4,17 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../data/soul_reading.dart';
 import '../models/energie_profile.dart';
+import '../services/spirit_people.dart';
 import '../services/storage_service.dart';
 import 'text_sections.dart';
 import 'wb/wb_box_decoration.dart';
 import 'wb/wb_panel.dart';
 
 class SoulReadingCard extends StatefulWidget {
-  const SoulReadingCard({super.key});
+  const SoulReadingCard({super.key, this.person});
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  final SpiritPerson? person;
 
   @override
   State<SoulReadingCard> createState() => _SoulReadingCardState();
@@ -33,7 +37,7 @@ class _SoulReadingCardState extends State<SoulReadingCard> {
 
   @override
   Widget build(BuildContext context) {
-    final p = _profile;
+    final p = widget.person?.alsProfil ?? _profile;
     if (p == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

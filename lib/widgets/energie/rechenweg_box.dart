@@ -33,6 +33,7 @@ class RechenwegBox extends StatefulWidget {
     required this.ueberlieferung,
     required this.schritte,
     this.accent = const Color(0xFFEBBE3A),
+    this.merken = true,
   });
 
   /// Name of the tool as shown in "Deine Muster".
@@ -42,6 +43,9 @@ class RechenwegBox extends StatefulWidget {
   final String ueberlieferung;
   final List<RechenSchritt> schritte;
   final Color accent;
+
+  /// False for the results of somebody else: "Deine Muster" is about the user.
+  final bool merken;
 
   @override
   State<RechenwegBox> createState() => _RechenwegBoxState();
@@ -65,6 +69,7 @@ class _RechenwegBoxState extends State<RechenwegBox> {
   /// Notes the results for "Deine Muster". Failing to note never blocks the
   /// tool.
   Future<void> _note() async {
+    if (!widget.merken) return;
     try {
       for (final s in widget.schritte) {
         if (s.merken) {
