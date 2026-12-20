@@ -1,5 +1,5 @@
 import { WELT_THEMEN, schlageThemenVor, titelListe } from '../../lib/artikel-themen.js';
-import { logAudit } from '../../lib/admin-helpers.js';
+import { containsFilter, logAudit } from '../../lib/admin-helpers.js';
 import { articleImage } from '../../lib/article-images.js';
 import { insertAll, readAll } from '../../lib/rest-pages.js';
 import { AI_BUSY_MSG, aiJson } from '../../lib/ai.js';
@@ -47,6 +47,8 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           }
           if (status === 'published') filter += '&is_published=eq.true';
           else if (status === 'unpublished') filter += '&is_published=eq.false';
+          const search = containsFilter(url.searchParams.get('q'), ['title', 'excerpt']);
+          if (search) filter += `&${search}`;
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/articles?select=id,title,excerpt,content,world,category,tags,username,is_published,is_featured,published_at,publish_at,image_url,image_credit,view_count,created_at,updated_at${filter}&order=created_at.desc&limit=${limit}`,
             { headers: svcHeaders }

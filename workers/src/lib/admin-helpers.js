@@ -278,3 +278,14 @@ export async function checkOutranks(caller, rawTargetId, svcHeaders) {
   }
   return { profileId, role };
 }
+
+/**
+ * PostgREST filter "one of these columns contains the text", or ''. Commas,
+ * brackets and quotes would change the filter, * and % are wildcards.
+ */
+export function containsFilter(text, columns) {
+  const q = String(text || '').replace(/[,()"\\*%]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (!q) return '';
+  const v = encodeURIComponent(`"*${q}*"`);
+  return `or=(${columns.map((c) => `${c}.ilike.${v}`).join(',')})`;
+}

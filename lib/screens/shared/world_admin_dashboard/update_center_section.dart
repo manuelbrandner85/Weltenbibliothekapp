@@ -93,7 +93,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     } on AdminApiException catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = 'Update-Daten nicht ladbar (Fehler ${e.statusCode}).';
+        _error = 'Die Zahlen ließen sich nicht laden. ${e.grund}';
         _loading = false;
       });
     } catch (_) {
@@ -120,7 +120,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     } on AdminApiException catch (e) {
       _snack(e.statusCode == 403
           ? 'Dafür fehlen die Rechte (Admin oder Root-Admin).'
-          : 'Speichern fehlgeschlagen (Fehler ${e.statusCode}).');
+          : 'Speichern hat nicht geklappt. ${e.grund}');
     } catch (_) {
       _snack('Speichern fehlgeschlagen. Bitte Verbindung prüfen.');
     } finally {
@@ -300,7 +300,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
             'Unterschrift',
             cfg['signed'] == true
                 ? 'vorhanden'
-                : 'noch keine (kommt mit dem nächsten Release)',
+                : 'noch keine (kommt mit der nächsten Version)',
             color: cfg['signed'] == true ? null : Colors.white54),
         _line('Veröffentlicht', _date(cfg['releasedAt'])),
       ]),
@@ -335,19 +335,19 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         Text(
           paused
               ? (cfg['rolloutPausedReason'] as String? ??
-                  'Neue Releases werden gerade niemandem angeboten. '
+                  'Neue Versionen werden gerade niemandem angeboten. '
                       'Pflicht-Updates gehen trotzdem an alle.')
               : 'Stufen: 5 % in den ersten 6 Stunden, 25 % bis 24 Stunden, '
                   '50 % bis 48 Stunden, danach alle. Höchstanteil: $cap %.',
-          style: const TextStyle(color: Colors.white54, fontSize: 11),
+          style: const TextStyle(color: Colors.white54, fontSize: 13),
         ),
         if (pausedAuto) ...[
           const SizedBox(height: 4),
           const Text(
-            'Prüfe die Gründe unten. „Fortsetzen“ gibt das Release wieder '
-            'frei; danach zählen nur neue Meldungen. Mindestversion und '
-            'Release bleiben unverändert.',
-            style: TextStyle(color: Colors.white54, fontSize: 11),
+            'Prüfe die Gründe unten. „Fortsetzen“ gibt die Version wieder '
+            'frei; danach zählen nur neue Meldungen. Die Nummern der '
+            'Versionen bleiben, wie sie sind.',
+            style: TextStyle(color: Colors.white54, fontSize: 13),
           ),
         ],
         if (verified != null) ...[
@@ -365,7 +365,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
             'bestätigte Konten, älter als ${verified['minAccountDays'] ?? 7} '
             'Tage, nicht gesperrt, mit Angebot in ihrer Rollout-Stufe, je '
             'Konto eine Meldung.',
-            style: const TextStyle(color: Colors.white38, fontSize: 11),
+            style: const TextStyle(color: Colors.white38, fontSize: 13),
           ),
         ],
         const SizedBox(height: 10),
@@ -414,7 +414,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         _EmptyHint('Rückmeldungen gerade nicht lesbar.')
       else if (versions.isEmpty)
         _EmptyHint('Noch keine Rückmeldungen. Sie entstehen, sobald Geräte '
-            'ein Release-Update laden.')
+            'eine neue Version laden.')
       else
         ...versions.map(_versionCard),
       const Padding(
@@ -423,11 +423,11 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
           'Anonym: nur Version und Ergebnis, ohne Nutzer- oder Gerätekennung. '
           'Diese Zahlen ändern die Verteilung nicht von selbst; anhalten '
           'können nur Meldungen angemeldeter Konten (siehe oben).',
-          style: TextStyle(color: Colors.white38, fontSize: 11),
+          style: TextStyle(color: Colors.white38, fontSize: 13),
         ),
       ),
       if (history.isNotEmpty) ...[
-        _SectionLabel('Letzte Releases und Patches',
+        _SectionLabel('Letzte Versionen und kleine Updates',
             Icons.rocket_launch_rounded, widget.accent),
         const SizedBox(height: 8),
         _card([
@@ -456,7 +456,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     final running = (counts['running'] as num?)?.toInt() ?? 0;
     if (runs.isEmpty) {
       return [
-        _EmptyHint('In den letzten 6 Stunden hat kein Gerät ein Release-Update '
+        _EmptyHint('In den letzten 6 Stunden hat kein Gerät eine neue Version '
             'geladen.'),
       ];
     }
@@ -476,14 +476,14 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
               if (((counts[k] as num?)?.toInt() ?? 0) > 0)
                 '${counts[k]} ${_liveStates[k]}',
           ].join(' · '),
-          style: const TextStyle(color: Colors.white54, fontSize: 11),
+          style: const TextStyle(color: Colors.white54, fontSize: 13),
         ),
         const SizedBox(height: 10),
         for (final r in runs.take(12)) _liveRow(r),
         const Text(
           'Anonym: ohne Nutzer- oder Gerätekennung, letzte 6 Stunden, '
           'alle 15 Sekunden neu.',
-          style: TextStyle(color: Colors.white38, fontSize: 11),
+          style: TextStyle(color: Colors.white38, fontSize: 13),
         ),
       ]),
     ];
@@ -506,7 +506,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
           Text(
               '${_liveStates[state] ?? state} · ${p.round()} % · '
               '${_date(r['lastAt'])}',
-              style: TextStyle(color: color, fontSize: 11)),
+              style: TextStyle(color: color, fontSize: 13)),
         ]),
         const SizedBox(height: 4),
         ClipRRect(
@@ -540,7 +540,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         Text('${v['installed'] ?? 0} ok · ${v['failed'] ?? 0} Fehler',
             style: TextStyle(
                 color: rate >= 20 ? Colors.orangeAccent : Colors.white54,
-                fontSize: 11)),
+                fontSize: 13)),
       ]),
       const SizedBox(height: 6),
       if (((v['started'] as num?)?.toInt() ?? 0) > 0)
@@ -550,10 +550,10 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
       if (reasons.isNotEmpty) ...[
         const SizedBox(height: 4),
         const Text('Häufigste Gründe',
-            style: TextStyle(color: Colors.white54, fontSize: 11)),
+            style: TextStyle(color: Colors.white54, fontSize: 13)),
         for (final r in reasons)
           Text('• ${_reasonText('${r['reason']}')} (${r['count']})',
-              style: const TextStyle(color: Colors.white70, fontSize: 11)),
+              style: const TextStyle(color: Colors.white70, fontSize: 13)),
       ],
       _line('Zuletzt', _date(v['last'])),
     ]);

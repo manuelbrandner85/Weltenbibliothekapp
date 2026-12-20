@@ -182,6 +182,8 @@ class UpdateService {
 
       final forced = minV != null &&
           minV.isNotEmpty &&
+          // A minimum above the newest version would lock everybody out.
+          _compareSemver(minV, latest) <= 0 &&
           _compareSemver(currentAppVersion, minV) < 0;
 
       // Signed manifest: in builds with a pinned key nothing is offered

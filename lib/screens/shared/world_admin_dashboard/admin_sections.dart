@@ -47,19 +47,22 @@ class _AdminBadges {
 
 /// Everything a section builder may need.
 class _AdminSectionCtx {
+  /// The key that was asked for; may be the twin of the section shown.
+  final String sectionKey;
   final AdminState admin;
   final Color accent;
   final Color accentBright;
 
-  /// Pre-filled user search (from the start page search field).
+  /// Pre-filled search text (start page field, jumps from other areas).
   final String userQuery;
 
   /// Call after an action that changes a badge number (report solved ...).
   final VoidCallback onBadgesChanged;
 
   /// Open another section by key.
-  final void Function(String key) open;
+  final void Function(String key, {String? query}) open;
   const _AdminSectionCtx({
+    required this.sectionKey,
     required this.admin,
     required this.accent,
     required this.accentBright,
@@ -153,8 +156,16 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     title: 'Module, Artikel, Videos',
     subtitle: 'Lernmodule bearbeiten, Artikel und Videos pflegen',
     visible: AppRoles.canEditContent,
-    build: (c) =>
-        _ContentInsightsTab(accent: c.accent, accentBright: c.accentBright),
+    build: (c) => _ContentInsightsTab(
+        accent: c.accent,
+        accentBright: c.accentBright,
+        canDelete: AppRoles.canViewAuditLog(c.admin.role),
+        initialQuery: c.userQuery,
+        initialTab: c.sectionKey == 'videos'
+            ? 2
+            : c.userQuery.isEmpty
+                ? 0
+                : 1),
   ),
   _AdminSectionDef(
     key: 'videos',
@@ -166,7 +177,10 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     visible: (r) =>
         AppRoles.canAccessAdminDashboard(r) && !AppRoles.canEditContent(r),
     build: (c) => _ContentInsightsTab(
-        accent: c.accent, accentBright: c.accentBright, videosOnly: true),
+        accent: c.accent,
+        accentBright: c.accentBright,
+        initialQuery: c.userQuery,
+        videosOnly: true),
   ),
   _AdminSectionDef(
     key: 'video_queue',
@@ -288,11 +302,24 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
       accentBright: c.accentBright,
       isRootAdmin: c.admin.isRootAdmin,
       canDelete: AppRoles.isAdmin(c.admin.role),
+      adminName: c.admin.username ?? '',
+      onOpenUser: AppRoles.canViewUserList(c.admin.role)
+          ? (name) => c.open('users', query: name)
+          : null,
       onChanged: c.onBadgesChanged,
     ),
   ),
 
   // ── Live & Chat ────────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'livestreams',
+    group: 'live',
+    icon: Icons.live_tv_rounded,
+    title: 'Laufende Livestreams',
+    subtitle: 'Wer gerade live ist, und einen Livestream beenden',
+    visible: _canModerate,
+    build: (c) => _LivesTab(accent: c.accent, accentBright: c.accentBright),
+  ),
   _AdminSectionDef(
     key: 'chat',
     group: 'live',
@@ -361,6 +388,7 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     visible: _canSeeAudit,
     build: (c) => _AuditLogTab(
         world: 'all',
+        initialQuery: c.userQuery,
         accent: c.accent,
         accentBright: c.accentBright,
         isRootAdmin: c.admin.isRootAdmin),
@@ -396,17 +424,19 @@ _AdminGroupDef? _findAdminGroup(String key) {
   return null;
 }
 
-/// True when [role] may open section [key] (or its twin: 'videos' and
-/// 'content' show the same list for moderators and editors).
-bool adminSectionAllowed(String key, String? role) {
+/// Section [key] for this [role], or its twin: 'videos' and 'content' show
+/// the same list for moderators and editors. null = not allowed.
+_AdminSectionDef? _sectionFor(String key, String? role) {
   final def = _findAdminSection(key);
-  if (def == null) return false;
-  if (def.visible(role)) return true;
+  if (def == null || def.visible(role)) return def;
   const twin = {'videos': 'content', 'content': 'videos'};
   final other =
       twin[def.key] == null ? null : _findAdminSection(twin[def.key]!);
-  return other != null && other.visible(role);
+  return other != null && other.visible(role) ? other : null;
 }
+
+bool adminSectionAllowed(String key, String? role) =>
+    _sectionFor(key, role) != null;
 
 /// True when [role] sees at least one section of group [key].
 bool adminGroupAllowed(String key, String? role) =>

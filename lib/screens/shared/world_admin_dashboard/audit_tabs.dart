@@ -79,7 +79,7 @@ class _AuditReportsWrapperState extends State<_AuditReportsWrapper>
               const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
           tabs: [
             const Tab(
-                icon: Icon(Icons.history_rounded, size: 16), text: 'Audit-Log'),
+                icon: Icon(Icons.history_rounded, size: 16), text: 'Protokoll'),
             Tab(
               icon: Stack(clipBehavior: Clip.none, children: [
                 const Icon(Icons.edit_note_rounded, size: 16),
@@ -102,7 +102,7 @@ class _AuditReportsWrapperState extends State<_AuditReportsWrapper>
                     ),
                   ),
               ]),
-              text: 'Usernamen',
+              text: 'Namen',
             ),
           ],
         ),
@@ -139,12 +139,24 @@ class _ReportsInboxTab extends StatefulWidget {
   final bool isRootAdmin;
   // Wer darf Meldungen loeschen/leeren? Admin + Root (Worker erzwingt es).
   final bool canDelete;
+
+  /// Name written to the chat server when a message is deleted from here.
+  final String adminName;
+
+  /// Opens a person in the member list; null = not allowed.
+  final void Function(String name)? onOpenUser;
+
+  /// Sample rows for preview pictures; nothing is loaded then.
+  final List<Map<String, dynamic>>? sample;
   const _ReportsInboxTab({
     required this.accent,
     required this.accentBright,
     required this.onChanged,
     this.isRootAdmin = false,
     this.canDelete = false,
+    this.adminName = '',
+    this.onOpenUser,
+    this.sample,
   });
 
   @override
@@ -186,7 +198,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     });
     if (res == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('KI-Analyse fehlgeschlagen'),
+        content: Text('Die KI konnte das gerade nicht einschätzen.'),
         backgroundColor: Colors.redAccent,
       ));
     }
@@ -246,6 +258,11 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
   }
 
   Future<void> _load() async {
+    if (widget.sample != null) {
+      _reports = widget.sample!;
+      _loading = false;
+      return;
+    }
     setState(() {
       _loading = true;
       _error = null;
@@ -343,6 +360,11 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
   Future<void> _deleteReport(Map<String, dynamic> report) async {
     final id = report['id'] as String?;
     if (id == null) return;
+    final sure = await _askAdmin(context,
+        title: 'Meldung löschen?',
+        text: '„${report['title'] ?? ''}“ verschwindet für immer. Willst du '
+            'sie nur abschließen, wähle „Erledigt“ oder „Verwerfen“.');
+    if (!sure || !mounted) return;
     final ok = await WorldAdminServiceV162.deleteReport(id);
     if (!mounted) return;
     if (ok) {
@@ -352,48 +374,179 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
           content: Text('Meldung gelöscht'), backgroundColor: Colors.green));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Löschen fehlgeschlagen'),
+          content: Text('Löschen hat nicht geklappt.'),
           backgroundColor: Colors.redAccent));
     }
   }
 
-  Future<void> _clearReports() async {
-    final confirmed = await showDialog<bool>(
-          context: context,
-          builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF161311),
-            title: const Text('Meldungen leeren',
-                style: TextStyle(color: Colors.white)),
-            content: Text(
-                _filterStatus == 'all'
-                    ? 'Wirklich ALLE Meldungen unwiderruflich löschen?'
-                    : 'Wirklich alle Meldungen mit Status "$_filterStatus" löschen?',
-                style: const TextStyle(color: Colors.white70)),
-            actions: [
-              TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Abbrechen')),
-              TextButton(
-                  onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Löschen',
-                      style: TextStyle(color: Colors.redAccent))),
-            ],
-          ),
-        ) ??
-        false;
-    if (!confirmed) return;
-    final ok = await WorldAdminServiceV162.clearReports(status: _filterStatus);
+  static const _statusNames = {
+    'open': 'Offen',
+    'reviewing': 'In Arbeit',
+    'resolved': 'Erledigt',
+    'dismissed': 'Verworfen',
+  };
+  static const _typeNames = {
+    'bug': 'Fehler',
+    'content': 'Inhalt',
+    'feedback': 'Rückmeldung',
+    'voice': 'Sprache',
+  };
+
+  /// "Status „Offen“, Art „Fehler“", empty when nothing is filtered.
+  String get _filterText => [
+        if (_filterStatus != 'all') 'Status „${_statusNames[_filterStatus]}“',
+        if (_filterType != 'all') 'Art „${_typeNames[_filterType]}“',
+      ].join(', ');
+
+  void _say(String text, {bool ok = true}) {
     if (!mounted) return;
-    if (ok) {
-      widget.onChanged();
-      _load();
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Meldungen geleert'), backgroundColor: Colors.green));
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Leeren fehlgeschlagen'),
-          backgroundColor: Colors.redAccent));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(text),
+        backgroundColor:
+            ok ? const Color(0xFF2E6B33) : const Color(0xFF8A3B22)));
+  }
+
+  Future<void> _clearReports() async {
+    final filter = _filterText;
+    final sure = await _askAdmin(context,
+        title: filter.isEmpty ? 'Alle Meldungen löschen?' : 'Meldungen löschen?',
+        text: filter.isEmpty
+            ? 'Wirklich alle Meldungen löschen, auch die offenen? Das lässt '
+                'sich nicht rückgängig machen.'
+            : 'Gelöscht werden nur Meldungen mit $filter. Alle anderen '
+                'bleiben. Das lässt sich nicht rückgängig machen.');
+    if (!sure || !mounted) return;
+    try {
+      final n = await AdminDashboardApi.clearReports(
+          status: _filterStatus, type: _filterType);
+      _say(n == 1 ? 'Eine Meldung gelöscht.' : '$n Meldungen gelöscht.');
+    } catch (e) {
+      _say(_adminErr(e, what: 'Das Löschen'), ok: false);
     }
+    if (!mounted) return;
+    widget.onChanged();
+    _load();
+  }
+
+  // ── Acting on what was reported ─────────────────────────────────────────
+
+  Map<String, dynamic> _contextOf(Map<String, dynamic> r) => r['context'] is Map
+      ? Map<String, dynamic>.from(r['context'] as Map)
+      : const {};
+
+  Future<void> _deleteReported(Map<String, dynamic> r) async {
+    final c = _contextOf(r);
+    final sure = await _askAdmin(context,
+        title: 'Nachricht löschen?',
+        text: 'Die gemeldete Nachricht verschwindet für alle aus dem Chat. '
+            'Das lässt sich nicht rückgängig machen.');
+    if (!sure || !mounted) return;
+    try {
+      await CloudflareApiService().deleteChatMessage(
+        messageId: '${r['target_id']}',
+        roomId: '${c['room_id'] ?? ''}',
+        userId: '${c['author_id'] ?? ''}',
+        username: widget.adminName.isEmpty ? 'Team' : widget.adminName,
+        isAdmin: true,
+      );
+      _say('Nachricht gelöscht. Die Meldung kannst du jetzt abschließen.');
+    } catch (_) {
+      _say('Löschen hat nicht geklappt. Vielleicht ist die Nachricht schon weg.',
+          ok: false);
+    }
+  }
+
+  Future<void> _muteReported(Map<String, dynamic> r) async {
+    final c = _contextOf(r);
+    final name = '${c['author'] ?? 'Diese Person'}';
+    final reason = await _askReason(
+      context,
+      title: '24 Stunden stummschalten?',
+      text: '$name kann 24 Stunden lang in keinem Chat schreiben. Danach geht '
+          'es von selbst wieder. Der Grund wird der Person gezeigt.',
+      action: 'Stummschalten',
+    );
+    if (reason == null || !mounted) return;
+    try {
+      await AdminDashboardApi.mute('${c['author_id']}',
+          reason: reason, signInId: c['kind'] == 'chat_message');
+      _say('$name ist für 24 Stunden stumm.');
+    } catch (e) {
+      _say(_adminErr(e, what: 'Das Stummschalten'), ok: false);
+    }
+  }
+
+  /// What the report is about, in words instead of raw data.
+  List<String> _contextLines(Map<String, dynamic> r) {
+    final c = _contextOf(r);
+    const names = {
+      'world': 'Welt',
+      'room_id': 'Raum',
+      'room': 'Raum',
+      'author': 'Geschrieben von',
+      'reason': 'Grund',
+      'screen': 'Seite',
+      'app_version': 'App-Version',
+      'version': 'App-Version',
+      'device': 'Gerät',
+    };
+    const reasons = {
+      'spam': 'Werbung',
+      'hate': 'Hass',
+      'abuse': 'Beleidigung',
+      'misinfo': 'Falsche Angaben',
+    };
+    return [
+      for (final e in c.entries)
+        if (names[e.key] != null &&
+            '${e.value ?? ''}'.isNotEmpty &&
+            e.value != 'other')
+          '${names[e.key]}: ${switch (e.key) {
+            'world' => _adminWorldName(e.value),
+            'room_id' ||
+            'room' =>
+              _adminWorldName('${e.value}'.replaceFirst('-allgemein', '')),
+            'reason' => reasons['${e.value}'] ?? '${e.value}',
+            _ => '${e.value}',
+          }}',
+    ];
+  }
+
+  Widget _actBtn(IconData icon, String text, VoidCallback onTap) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: OutlinedButton.icon(
+          onPressed: onTap,
+          icon: Icon(icon, size: 20),
+          label: Text(text),
+          style: OutlinedButton.styleFrom(
+              alignment: Alignment.centerLeft,
+              foregroundColor: Colors.white,
+              side: const BorderSide(color: Colors.white24),
+              minimumSize: const Size.fromHeight(48)),
+        ),
+      );
+
+  List<Widget> _reportActions(BuildContext sheet, Map<String, dynamic> r) {
+    final c = _contextOf(r);
+    final author = '${c['author'] ?? ''}';
+    final hasId = '${c['author_id'] ?? ''}'.isNotEmpty;
+    void run(void Function() f) {
+      Navigator.pop(sheet);
+      f();
+    }
+
+    final list = [
+      if (c['kind'] == 'chat_message' && '${r['target_id'] ?? ''}'.isNotEmpty)
+        _actBtn(Icons.delete_rounded, 'Nachricht löschen',
+            () => run(() => _deleteReported(r))),
+      if (hasId)
+        _actBtn(Icons.volume_off_rounded, '24 Stunden stummschalten',
+            () => run(() => _muteReported(r))),
+      if (author.isNotEmpty && widget.onOpenUser != null)
+        _actBtn(Icons.person_rounded, '@$author ansehen',
+            () => run(() => widget.onOpenUser!(author))),
+    ];
+    return [if (list.isNotEmpty) const SizedBox(height: 16), ...list];
   }
 
   Future<void> _showDetail(Map<String, dynamic> r) async {
@@ -453,20 +606,17 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                         color: Colors.white70, fontSize: 13, height: 1.5)),
               ),
             ],
-            if ((r['target_id'] as String?)?.isNotEmpty == true) ...[
-              const SizedBox(height: 10),
-              _InfoRow(Icons.gps_fixed_rounded, 'Target: ${r['target_id']}'),
-            ],
-            if ((r['context'] != null) &&
-                (r['context'] is Map) &&
-                (r['context'] as Map).isNotEmpty) ...[
-              const SizedBox(height: 10),
-              _InfoRow(Icons.info_outline_rounded,
-                  'Context: ${jsonEncode(r['context'])}'),
-            ],
+            for (final line in _contextLines(r))
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(line,
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 14)),
+              ),
+            ..._reportActions(ctx, r),
             if ((r['resolution_note'] as String?)?.isNotEmpty == true) ...[
               const SizedBox(height: 14),
-              const Text('AUFLÖSUNG',
+              const Text('So wurde entschieden',
                   style: TextStyle(
                       color: Colors.white60, fontSize: 12, letterSpacing: 2)),
               const SizedBox(height: 4),
@@ -512,7 +662,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                           : noteCtrl.text.trim());
                 },
                 icon: const Icon(Icons.remove_red_eye_rounded, size: 16),
-                label: const Text('In Bearbeitung'),
+                label: const Text('In Arbeit'),
                 style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFFC107),
                     foregroundColor: Colors.black),
@@ -580,19 +730,19 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     final Color color;
     switch (type) {
       case 'bug':
-        label = '🐛 Bug';
+        label = 'Fehler';
         color = Colors.red;
         break;
       case 'content':
-        label = '🚩 Inhalt';
+        label = 'Inhalt';
         color = Colors.orange;
         break;
       case 'feedback':
-        label = '💬 Feedback';
+        label = 'Rückmeldung';
         color = Colors.blue;
         break;
       case 'voice':
-        label = '🎙️ Voice';
+        label = 'Sprache';
         color = Colors.purple;
         break;
       default:
@@ -628,12 +778,12 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
         color = Colors.orange;
         break;
       case 'critical':
-        label = 'KRITISCH';
+        label = 'Dringend';
         color = Colors.red;
         break;
       case 'medium':
       default:
-        label = 'Medium';
+        label = 'Mittel';
         color = Colors.blue;
     }
     return Container(
@@ -656,20 +806,20 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     final Color color;
     switch (status) {
       case 'reviewing':
-        label = 'IN BEARB.';
+        label = 'In Arbeit';
         color = const Color(0xFFFFC107);
         break;
       case 'resolved':
-        label = 'ERLEDIGT';
+        label = 'Erledigt';
         color = Colors.green;
         break;
       case 'dismissed':
-        label = 'VERWORFEN';
+        label = 'Verworfen';
         color = Colors.grey;
         break;
       case 'open':
       default:
-        label = 'OFFEN';
+        label = 'Offen';
         color = Colors.redAccent;
     }
     return Container(
@@ -748,7 +898,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('STATUS',
+            const Text('Status',
                 style: TextStyle(
                     color: Colors.white60, fontSize: 12, letterSpacing: 1.5)),
             const SizedBox(height: 4),
@@ -762,7 +912,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                       setState(() => _filterStatus = v);
                       _load();
                     }),
-                    _filterPill('In Bearb.', 'reviewing', _filterStatus,
+                    _filterPill('In Arbeit', 'reviewing', _filterStatus,
                         _counts['reviewing'], (v) {
                       setState(() => _filterStatus = v);
                       _load();
@@ -784,7 +934,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                   ],
                 )),
             const SizedBox(height: 8),
-            const Text('TYP',
+            const Text('Art',
                 style: TextStyle(
                     color: Colors.white60, fontSize: 12, letterSpacing: 1.5)),
             const SizedBox(height: 4),
@@ -797,24 +947,24 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                       setState(() => _filterType = v);
                       _load();
                     }),
-                    _filterPill('🐛 Bug', 'bug', _filterType, _byType['bug'],
+                    _filterPill('Fehler', 'bug', _filterType, _byType['bug'],
                         (v) {
                       setState(() => _filterType = v);
                       _load();
                     }),
                     _filterPill(
-                        '🚩 Inhalt', 'content', _filterType, _byType['content'],
+                        'Inhalt', 'content', _filterType, _byType['content'],
                         (v) {
                       setState(() => _filterType = v);
                       _load();
                     }),
-                    _filterPill('💬 Feedback', 'feedback', _filterType,
+                    _filterPill('Rückmeldung', 'feedback', _filterType,
                         _byType['feedback'], (v) {
                       setState(() => _filterType = v);
                       _load();
                     }),
                     _filterPill(
-                        '🎙️ Voice', 'voice', _filterType, _byType['voice'],
+                        'Sprache', 'voice', _filterType, _byType['voice'],
                         (v) {
                       setState(() => _filterType = v);
                       _load();
@@ -831,9 +981,9 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                   icon: const Icon(Icons.delete_sweep_rounded,
                       size: 16, color: Colors.redAccent),
                   label: Text(
-                      _filterStatus == 'all'
+                      _filterText.isEmpty
                           ? 'Alle Meldungen löschen'
-                          : 'Gefilterte löschen',
+                          : 'Nur diese Auswahl löschen',
                       style: const TextStyle(
                           color: Colors.redAccent, fontSize: 12)),
                 ),
@@ -877,7 +1027,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                                 Icon(Icons.inbox_rounded,
                                     color: Colors.white24, size: 60),
                                 SizedBox(height: 12),
-                                Text('Keine Reports in diesem Filter.',
+                                Text('Hier ist keine Meldung.',
                                     style: TextStyle(
                                         color: Colors.white54, fontSize: 13)),
                               ]),
@@ -1023,26 +1173,32 @@ class _AuditLogTab extends StatefulWidget {
   final Color accent;
   final Color accentBright;
   final bool isRootAdmin;
+  final String initialQuery;
+
+  /// Sample rows for preview pictures; nothing is loaded then.
+  final List<Map<String, dynamic>>? sample;
   const _AuditLogTab(
       {required this.world,
       required this.accent,
       required this.accentBright,
-      this.isRootAdmin = false});
+      this.isRootAdmin = false,
+      this.initialQuery = '',
+      this.sample});
 
   @override
   State<_AuditLogTab> createState() => _AuditLogTabState();
 }
 
 class _AuditLogTabState extends State<_AuditLogTab> {
+  late final _search = TextEditingController(text: widget.initialQuery);
   List<Map<String, dynamic>> _logs = [];
   bool _loading = true;
-  String _filterAction = 'all';
-  // v103 Phase 4f: zusaetzlicher Zeitraum-Filter.
-  String _filterRange = 'all'; // 'today' | '7d' | '30d' | 'all'
-  String? _logError;
-  // v123: Actor filter + undo
-  String _filterActor = ''; // empty = all actors
-  Map<String, dynamic>? _lastUndoableEntry; // latest reversible action
+  bool _loadingMore = false;
+  bool _hasMore = false;
+  bool _undoing = false;
+  String _group = 'all';
+  String _range = 'all'; // 'today' | '7d' | '30d' | 'all'
+  String? _error;
 
   @override
   void initState() {
@@ -1050,594 +1206,327 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     _load();
   }
 
-  bool _matchesRange(DateTime? created) {
-    if (_filterRange == 'all' || created == null) return true;
-    final now = DateTime.now();
-    switch (_filterRange) {
-      case 'today':
-        return created.year == now.year &&
-            created.month == now.month &&
-            created.day == now.day;
-      case '7d':
-        return now.difference(created).inDays <= 7;
-      case '30d':
-        return now.difference(created).inDays <= 30;
-      default:
-        return true;
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  DateTime? _time(Map<String, dynamic> l) =>
+      DateTime.tryParse('${l['timestamp'] ?? l['created_at'] ?? ''}')
+          ?.toLocal();
+
+  Future<void> _load({bool more = false}) async {
+    if (widget.sample != null) {
+      _logs = widget.sample!;
+      _loading = false;
+      _hasMore = true;
+      return;
     }
-  }
-
-  DateTime? _parseLogTs(Map<String, dynamic> l) {
-    final ts = l['created_at'] ?? l['timestamp'];
-    if (ts is String) return DateTime.tryParse(ts);
-    return null;
-  }
-
-  List<int> _last7DaysCounts() {
-    final counts = List<int>.filled(7, 0);
-    final now = DateTime.now();
-    for (final l in _logs) {
-      final ts = _parseLogTs(l);
-      if (ts == null) continue;
-      final delta = now.difference(ts).inDays;
-      if (delta >= 0 && delta < 7) {
-        counts[6 - delta]++;
-      }
-    }
-    return counts;
-  }
-
-  Future<void> _load() async {
-    setState(() => _loading = true);
+    setState(() {
+      _loading = !more;
+      _loadingMore = more;
+      _error = null;
+    });
     try {
-      final headers = await AdminAuthService.instance.headers();
-      final res = await http
-          .get(
-            Uri.parse(
-                '${ApiConfig.workerUrl}/api/admin/audit/${widget.world}?limit=200'),
-            headers: headers,
-          )
-          .timeout(const Duration(seconds: 12));
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final list = (data['logs'] as List?) ?? const [];
-        if (mounted) {
-          // Last entry the worker can undo: only those with undo_payload
-          // (role/ban entries have none and would be rejected with 422).
-          Map<String, dynamic>? undoable;
-          for (final item in list.cast<Map<String, dynamic>>()) {
-            if (item['undo_payload'] != null && item['id'] != null) {
-              undoable = item;
-              break;
-            }
-          }
-          setState(() {
-            _logs = list.cast<Map<String, dynamic>>();
-            _loading = false;
-            _logError = null;
-            _lastUndoableEntry = undoable;
-          });
-        }
-      } else {
-        if (mounted) {
-          setState(() {
-            _loading = false;
-            _logError = _adminHttpErr(res.statusCode, res.body);
-          });
-        }
-      }
+      final page = await AdminDashboardApi.log(
+          before: more && _logs.isNotEmpty
+              ? '${_logs.last['timestamp'] ?? ''}'
+              : null);
+      if (!mounted) return;
+      setState(() {
+        _logs = [if (more) ..._logs, ...page.rows];
+        _hasMore = page.hasMore;
+      });
     } catch (e) {
+      if (!mounted) return;
+      final text = _adminErr(e, what: 'Das Laden des Protokolls');
+      if (more) {
+        _toast(text, ok: false);
+      } else {
+        setState(() => _error = text);
+      }
+    } finally {
       if (mounted) {
         setState(() {
           _loading = false;
-          _logError = _adminErr(e, what: 'Das Laden des Protokolls');
+          _loadingMore = false;
         });
       }
     }
   }
 
-  List<Map<String, dynamic>> get _filtered {
+  bool _inRange(DateTime? t) {
+    if (_range == 'all' || t == null) return true;
+    final now = DateTime.now();
+    if (_range == 'today') {
+      return t.year == now.year && t.month == now.month && t.day == now.day;
+    }
+    return now.difference(t).inDays < (_range == '7d' ? 7 : 30);
+  }
+
+  List<Map<String, dynamic>> get _shown {
+    final q = _search.text.trim().toLowerCase();
     return _logs.where((l) {
-      if (_filterAction != 'all' &&
-          !(l['action'] as String? ?? '').contains(_filterAction)) {
+      if (_group != 'all' && auditGroup('${l['action'] ?? ''}') != _group) {
         return false;
       }
-      if (!_matchesRange(_parseLogTs(l))) return false;
-      if (_filterActor.isNotEmpty) {
-        final actor = (l['admin_username'] ?? l['actor_id'] ?? l['actor'] ?? '')
-            .toString()
-            .toLowerCase();
-        if (!actor.contains(_filterActor.toLowerCase())) return false;
-      }
-      return true;
+      if (!_inRange(_time(l))) return false;
+      return q.isEmpty ||
+          '${auditSentence(l)} ${auditExtra(l)}'.toLowerCase().contains(q);
     }).toList();
   }
 
-  // v123: CSV-Export des gefilterten Audit-Logs (clipboard, kein File-IO).
-  Future<void> _exportCsv() async {
-    final rows = _filtered;
-    if (rows.isEmpty) return;
-    final buf = StringBuffer();
-    buf.writeln('timestamp,action,actor,target,details');
-    for (final l in rows) {
-      final ts = (l['created_at'] ?? l['timestamp'] ?? '').toString();
-      final action = (l['action'] ?? '').toString().replaceAll(',', ';');
-      final actor = (l['admin_username'] ?? l['actor_id'] ?? l['actor'] ?? '')
-          .toString()
-          .replaceAll(',', ';');
-      final target =
-          (l['target_username'] ?? l['target_identity'] ?? l['target_id'] ?? '')
-              .toString()
-              .replaceAll(',', ';');
-      final details = (l['details'] ?? l['reason'] ?? '')
-          .toString()
-          .replaceAll(',', ';')
-          .replaceAll('\n', ' ');
-      buf.writeln('"$ts","$action","$actor","$target","$details"');
-    }
-    await Clipboard.setData(ClipboardData(text: buf.toString()));
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('📋 ${rows.length} Einträge als CSV kopiert'),
-        backgroundColor: const Color(0xFF201B18),
-      ));
-    }
-  }
-
-  // v123: Undo last reversible action (root_admin only).
-  Future<void> _undo() async {
-    final entry = _lastUndoableEntry;
-    if (entry == null) return;
-    // The worker expects the raw row id, not the 'audit_' list key.
-    final entryId = (entry['id'] ?? '').toString();
-    if (entryId.isEmpty) return;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => WBAlertDialog(
-        backgroundColor: const Color(0xFF161311),
-        shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Aktion rückgängig?',
-            style: TextStyle(color: Colors.white)),
-        content: Text(
-          'Letzte Aktion: ${entry['action'] ?? '?'}\nZiel: ${entry['target_identity'] ?? entry['target_id'] ?? '?'}',
-          style: const TextStyle(color: Colors.white70, fontSize: 13),
-        ),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Abbrechen',
-                  style: TextStyle(color: Colors.white54))),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
-            child: const Text('Rückgängig'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
-    final ok = await WorldAdminServiceV162.undoAuditEntry(entryId);
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content:
-            Text(ok ? '↩️ Aktion rückgängig gemacht' : '❌ Undo fehlgeschlagen'),
-        backgroundColor: ok ? Colors.green : Colors.red,
-      ));
-      if (ok) _load();
-    }
-  }
-
-  void _toast(String m, {Color? color}) {
+  void _toast(String m, {bool ok = true}) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(m), backgroundColor: color));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(m),
+        backgroundColor:
+            ok ? const Color(0xFF2E6B33) : const Color(0xFF8A3B22)));
   }
 
-  // Einzelnen Audit-Eintrag loeschen (nur root_admin). edit_/del_-Eintraege
-  // stammen aus chat_messages und sind hier nicht loeschbar.
-  Future<void> _deleteEntry(Map<String, dynamic> l) async {
-    final logId = (l['log_id'] as String?) ?? '';
-    if (!logId.startsWith('audit_')) {
-      _toast('Dieser Eintrag (Chat-Historie) ist nicht löschbar.',
-          color: Colors.orange);
-      return;
+  Future<void> _copyTable(List<Map<String, dynamic>> rows) async {
+    String cell(String s) =>
+        '"${s.replaceAll('"', '""').replaceAll('\n', ' ')}"';
+    final text = [
+      'Zeit;Was;Mehr',
+      for (final l in rows)
+        [
+          cell(_adminWhen(l['timestamp'])),
+          cell(auditSentence(l)),
+          cell(auditExtra(l)),
+        ].join(';'),
+    ].join('\n');
+    await Clipboard.setData(ClipboardData(text: text));
+    _toast('${rows.length} Einträge als Tabelle kopiert.');
+  }
+
+  Future<void> _undo(Map<String, dynamic> l) async {
+    final sure = await _askAdmin(
+      context,
+      title: 'Rückgängig machen?',
+      text: auditSentence(l),
+      action: 'Rückgängig machen',
+      danger: false,
+    );
+    if (!sure || !mounted) return;
+    setState(() => _undoing = true);
+    try {
+      await AdminDashboardApi.undo('${l['id']}');
+      _toast('Das ist rückgängig gemacht.');
+      await _load();
+    } catch (e) {
+      _toast(_adminErr(e, what: 'Das Zurücknehmen'), ok: false);
+    } finally {
+      if (mounted) setState(() => _undoing = false);
     }
+  }
+
+  Future<void> _deleteEntry(Map<String, dynamic> l) async {
+    final logId = '${l['log_id'] ?? ''}';
+    final sure = await _askAdmin(context,
+        title: 'Eintrag löschen?',
+        text: '${auditSentence(l)}\n\nDanach ist nicht mehr zu sehen, dass '
+            'das passiert ist. Das lässt sich nicht rückgängig machen.');
+    if (!sure) return;
     final ok = await WorldAdminServiceV162.deleteAuditEntry(
         world: widget.world, logId: logId);
     if (!mounted) return;
-    if (ok) {
-      setState(() => _logs.removeWhere((e) => e['log_id'] == logId));
-      _toast('Eintrag gelöscht', color: Colors.green);
-    } else {
-      _toast('Löschen fehlgeschlagen', color: Colors.red);
-    }
+    if (ok) setState(() => _logs.removeWhere((e) => e['log_id'] == logId));
+    _toast(ok ? 'Eintrag gelöscht.' : 'Löschen hat nicht geklappt: ${_lastAdminError()}',
+        ok: ok);
   }
 
   Future<void> _clearAll() async {
-    final confirmed = await showDialog<bool>(
-          context: context,
-          builder: (ctx) => WBAlertDialog(
-            backgroundColor: const Color(0xFF161311),
-            title: const Text('Audit-Log leeren',
-                style: TextStyle(color: Colors.white)),
-            content: const Text(
-                'Wirklich ALLE Audit-/Log-Einträge unwiderruflich löschen?',
-                style: TextStyle(color: Colors.white70)),
-            actions: [
-              TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Abbrechen')),
-              TextButton(
-                  onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Alles löschen',
-                      style: TextStyle(color: Colors.redAccent))),
-            ],
-          ),
-        ) ??
-        false;
-    if (!confirmed) return;
+    final sure = await _askAdmin(context,
+        title: 'Ganzes Protokoll löschen?',
+        text: 'Alle Einträge verschwinden für immer, auch die älteren, die '
+            'hier noch nicht zu sehen sind.',
+        action: 'Alles löschen');
+    if (!sure) return;
     final ok = await WorldAdminServiceV162.clearAuditLog(world: widget.world);
     if (!mounted) return;
-    if (ok) {
-      setState(() => _logs.clear());
-      _toast('Audit-Log geleert', color: Colors.green);
-    } else {
-      _toast('Leeren fehlgeschlagen', color: Colors.red);
-    }
+    _toast(ok ? 'Protokoll geleert.' : 'Leeren hat nicht geklappt: ${_lastAdminError()}',
+        ok: ok);
+    if (ok) _load();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final actions = {
-      'all',
-      ..._logs.map((l) => (l['action'] as String? ?? 'unknown')).toSet()
-    };
-    final dayCounts = _last7DaysCounts();
-    final maxCount = dayCounts.isEmpty
-        ? 1
-        : (dayCounts.reduce((a, b) => a > b ? a : b).clamp(1, 9999));
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-          child: Row(children: [
-            Text('${_filtered.length}/${_logs.length} EINTRÄGE',
-                style: TextStyle(
-                    color: widget.accentBright,
-                    fontSize: 12,
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.bold)),
-            const Spacer(),
-            // v123: CSV Export
-            if (_filtered.isNotEmpty)
-              IconButton(
-                tooltip: 'Als CSV kopieren',
-                icon: const Icon(Icons.download_rounded,
-                    color: Colors.greenAccent),
-                onPressed: _exportCsv,
-                iconSize: 20,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-              ),
-            // v123: Undo last action (root_admin only)
-            if (widget.isRootAdmin && _lastUndoableEntry != null)
-              IconButton(
-                tooltip: 'Letzte Aktion rückgängig',
-                icon:
-                    const Icon(Icons.undo_rounded, color: Colors.orangeAccent),
-                onPressed: _undo,
-                iconSize: 20,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-              ),
-            if (widget.isRootAdmin && _logs.isNotEmpty)
-              IconButton(
-                  tooltip: 'Audit-Log leeren',
-                  icon: const Icon(Icons.delete_sweep_rounded,
-                      color: Colors.redAccent),
-                  onPressed: _clearAll,
-                  iconSize: 20,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 36, minHeight: 36)),
-            IconButton(
-                tooltip: 'Aktualisieren',
-                icon: Icon(Icons.refresh, color: widget.accent),
-                onPressed: _load,
-                iconSize: 20,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36)),
-          ]),
-        ),
-        // v123: Actor filter field
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-          child: TextField(
-            style: const TextStyle(color: Colors.white, fontSize: 12),
-            onChanged: (v) => setState(() => _filterActor = v.trim()),
-            decoration: InputDecoration(
-              hintText: 'Nach Admin-ID filtern...',
-              hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
-              prefixIcon: const Icon(Icons.person_search_rounded,
-                  color: Colors.white38, size: 16),
-              isDense: true,
-              filled: true,
-              fillColor: Colors.white.withValues(alpha: 0.05),
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              border: WBInsetBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide.none),
-            ),
-          ),
-        ),
-        // v103 Phase 4f: Mini-Balkendiagramm letzte 7 Tage.
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          padding: const EdgeInsets.all(10),
-          decoration: WBBoxDecoration(
-            color: widget.accent.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: widget.accent.withValues(alpha: 0.15)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Aktionen pro Tag (letzte 7 Tage)',
-                style: TextStyle(
-                    color: widget.accentBright,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1),
-              ),
-              const SizedBox(height: 6),
-              SizedBox(
-                height: 36,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    for (int i = 0; i < dayCounts.length; i++)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 2),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Container(
-                                height: (dayCounts[i] / maxCount) * 28,
-                                decoration: WBBoxDecoration(
-                                  color: dayCounts[i] > 0
-                                      ? widget.accent
-                                      : widget.accent.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(3),
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '${dayCounts[i]}',
-                                style: const TextStyle(
-                                    color: Colors.white60, fontSize: 12),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
+  Widget _chips(Map<String, String> items, String value,
+          ValueChanged<String> onChanged) =>
+      SizedBox(
+        height: 44,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          children: [
+            for (final e in items.entries)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ChoiceChip(
+                  label: Text(e.value,
+                      style: TextStyle(
+                          fontSize: 13,
+                          color: value == e.key ? _kAdminInk : Colors.white)),
+                  selected: value == e.key,
+                  showCheckmark: false,
+                  backgroundColor: const Color(0xFF1F1B17),
+                  selectedColor: widget.accentBright,
+                  onSelected: (_) => setState(() => onChanged(e.key)),
                 ),
               ),
-            ],
-          ),
+          ],
         ),
-        // Zeitraum-Filter (Phase 4f).
-        SizedBox(
-          height: 32,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            children: [
-              for (final r in [
-                ('all', 'Alle'),
-                ('today', 'Heute'),
-                ('7d', '7 Tage'),
-                ('30d', '30 Tage'),
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    label: Text(r.$2, style: const TextStyle(fontSize: 12)),
-                    selected: _filterRange == r.$1,
-                    onSelected: (_) => setState(() => _filterRange = r.$1),
-                    selectedColor: widget.accentBright,
-                  ),
-                ),
-            ],
-          ),
-        ),
-        // v115 (Feature F): Kategorie-Schnellfilter. Setzt _filterAction auf
-        // einen Substring, der via .contains() mehrere Aktionstypen matcht
-        // (z.B. 'role' -> role_promote + role_change_explicit).
-        SizedBox(
-          height: 32,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            children: [
-              for (final c in const [
-                ('all', '📋 Alle'),
-                ('role', '🛡️ Rollen'),
-                ('ban', '🚫 Bans'),
-                ('warning', '⚠️ Verwarnungen'),
-                ('message', '💬 Nachrichten'),
-                ('xp', '✨ XP'),
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    label: Text(c.$2, style: const TextStyle(fontSize: 12)),
-                    selected: _filterAction == c.$1,
-                    onSelected: (_) => setState(() => _filterAction = c.$1),
-                    selectedColor: widget.accentBright,
-                    backgroundColor: const Color(0xFF1F1B17),
-                    labelStyle: TextStyle(
-                      color:
-                          _filterAction == c.$1 ? Colors.black : Colors.white70,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        // Action-Filter -- nur rendern wenn echte Aktionen im Audit-Log
-        // existieren. Bei leerem Log hat actions nur 'all' und der Chip
-        // wirkt redundant zum Zeitraum-Filter darueber.
-        if (actions.length > 1)
-          SizedBox(
-            height: 36,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              children: [
-                for (final a in actions)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(
-                      label: Text(
-                        a == 'all' ? 'Alle Aktionen' : a,
-                        style: const TextStyle(fontSize: 12),
-                      ),
-                      selected: _filterAction == a,
-                      onSelected: (_) => setState(() => _filterAction = a),
-                      selectedColor: widget.accent,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        const SizedBox(height: 6),
-        Expanded(
-          child: _loading
-              ? const WBLoading()
-              : _logError != null
-                  ? _AdminLoadError(message: _logError!, onRetry: _load)
-                  : _filtered.isEmpty
-                      ? const Center(
-                          child: Text('Keine Einträge',
-                              style: TextStyle(color: Colors.white60)))
-                      : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
-                          itemCount: _filtered.length,
-                          itemBuilder: (_, i) {
-                            final l = _filtered[i];
-                            if (!widget.isRootAdmin) return _buildLogRow(l);
-                            // Root-Admin: per Swipe loeschbar (nur audit_-Eintraege).
-                            final logId = (l['log_id'] as String?) ?? '';
-                            final deletable = logId.startsWith('audit_');
-                            if (!deletable) return _buildLogRow(l);
-                            return Dismissible(
-                              key: ValueKey(logId),
-                              direction: DismissDirection.endToStart,
-                              background: Container(
-                                alignment: Alignment.centerRight,
-                                padding:
-                                    const EdgeInsets.only(right: 20, bottom: 6),
-                                child: const Icon(Icons.delete_forever_rounded,
-                                    color: Colors.redAccent),
-                              ),
-                              confirmDismiss: (_) async {
-                                await _deleteEntry(l);
-                                return false; // _deleteEntry pflegt die Liste selbst.
-                              },
-                              child: _buildLogRow(l),
-                            );
-                          },
-                        ),
-        ),
-      ],
-    );
-  }
+      );
 
-  Widget _buildLogRow(Map<String, dynamic> l) {
-    final action = (l['action'] as String?) ?? '';
-    final admin = (l['admin_username'] as String?) ?? 'unknown';
-    final target = (l['target_username'] as String?) ?? '';
-    final details = (l['details'] as String?) ?? '';
-    final ts = (l['timestamp'] as String?) ?? '';
-    final icon = _iconFor(action);
-    final color = _colorFor(action);
+  Widget _row(Map<String, dynamic> l) {
+    final action = '${l['action'] ?? ''}';
+    final group = auditGroup(action);
+    final extra = auditExtra(l);
+    final color = action.contains('delete') || group == 'sperren'
+        ? _kAdminAlert
+        : widget.accentBright;
+    final undo = widget.isRootAdmin && l['undo_payload'] != null;
     return Container(
-      margin: const EdgeInsets.only(bottom: 6),
-      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
       decoration: WBBoxDecoration(
-        color: Colors.white.withValues(alpha: 0.04),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        color: const Color(0xFF161311),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
       ),
-      child: Row(children: [
-        Icon(icon, color: color, size: 20),
-        const SizedBox(width: 10),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(_auditIcon(group, action), color: color, size: 20),
+        ),
+        const SizedBox(width: 12),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(children: [
-                Text(action,
-                    style: TextStyle(
-                        color: color,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold)),
-                const Spacer(),
-                Text(
-                    ts
-                        .substring(0, ts.length >= 16 ? 16 : ts.length)
-                        .replaceAll('T', ' '),
-                    style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
-              ]),
-              Wrap(
-                spacing: 6,
-                runSpacing: 2,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(admin,
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 12)),
-                  if (AdminOwnerRegistry.isOwnerName(admin)) const _OwnerPill(),
-                  const Text('→',
-                      style: TextStyle(color: Colors.white70, fontSize: 12)),
-                  Text(target,
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 12)),
-                  if (AdminOwnerRegistry.isOwnerName(target))
-                    const _OwnerPill(),
-                ],
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(auditSentence(l),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 15, height: 1.35)),
+            if (extra.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Text(extra,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 13, height: 1.35)),
               ),
-              if (details.isNotEmpty)
-                Text(details,
-                    style: const TextStyle(color: Colors.white70, fontSize: 12),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis),
-            ],
-          ),
+            const SizedBox(height: 3),
+            Text(_adminWhen(l['timestamp']),
+                style: const TextStyle(color: Colors.white60, fontSize: 13)),
+            if (undo)
+              TextButton.icon(
+                onPressed: _undoing ? null : () => _undo(l),
+                icon: const Icon(Icons.undo_rounded, size: 18),
+                label: const Text('Rückgängig'),
+                style: TextButton.styleFrom(
+                    foregroundColor: widget.accentBright,
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, 44)),
+              ),
+          ]),
         ),
       ]),
     );
   }
 
-  IconData _iconFor(String a) {
-    if (a.contains('ban')) return Icons.block;
-    if (a.contains('delete')) return Icons.delete;
-    if (a.contains('edit')) return Icons.edit;
-    if (a.contains('role')) return Icons.shield;
-    if (a.contains('mute')) return Icons.volume_off;
-    return Icons.history;
+  Widget _item(Map<String, dynamic> l) {
+    final logId = '${l['log_id'] ?? ''}';
+    // Only real log entries can go; edited and deleted chat messages are
+    // read from the chat itself.
+    if (!widget.isRootAdmin || !logId.startsWith('audit_')) return _row(l);
+    return Dismissible(
+      key: ValueKey(logId),
+      direction: DismissDirection.endToStart,
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20, bottom: 8),
+        child:
+            const Icon(Icons.delete_forever_rounded, color: Colors.redAccent),
+      ),
+      confirmDismiss: (_) async {
+        await _deleteEntry(l);
+        return false;
+      },
+      child: _row(l),
+    );
   }
 
-  Color _colorFor(String a) {
-    if (a.contains('ban') || a.contains('delete')) return Colors.redAccent;
-    if (a.contains('role') || a.contains('admin')) return Colors.amber;
-    if (a.contains('edit')) return Colors.lightBlueAccent;
-    if (a.contains('mute')) return Colors.orangeAccent;
-    return Colors.white60;
+  @override
+  Widget build(BuildContext context) {
+    final rows = _shown;
+    return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 4, 4),
+        child: Row(children: [
+          Expanded(
+            child: _AdminSearchField(
+              controller: _search,
+              hint: 'Name oder was passiert ist',
+              onChanged: (_) => setState(() {}),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Aktualisieren',
+            icon: Icon(Icons.refresh_rounded, color: widget.accentBright),
+            onPressed: _loading ? null : _load,
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Mehr',
+            color: const Color(0xFF201B18),
+            iconColor: Colors.white70,
+            onSelected: (v) => v == 'copy' ? _copyTable(rows) : _clearAll(),
+            itemBuilder: (_) => [
+              const PopupMenuItem(
+                  value: 'copy',
+                  child: Text('Als Tabelle kopieren',
+                      style: TextStyle(color: Colors.white))),
+              if (widget.isRootAdmin)
+                const PopupMenuItem(
+                    value: 'clear',
+                    child: Text('Ganzes Protokoll löschen',
+                        style: TextStyle(color: _kAdminAlert))),
+            ],
+          ),
+        ]),
+      ),
+      _chips(const {
+        'all': 'Immer',
+        'today': 'Heute',
+        '7d': '7 Tage',
+        '30d': '30 Tage',
+      }, _range, (v) => _range = v),
+      _chips(_auditGroups, _group, (v) => _group = v),
+      const SizedBox(height: 6),
+      Expanded(
+        child: _loading
+            ? const WBLoading()
+            : _error != null
+                ? _AdminLoadError(message: _error!, onRetry: _load)
+                : RefreshIndicator(
+                    onRefresh: _load,
+                    color: widget.accent,
+                    child: ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+                      itemCount: rows.length + 1,
+                      itemBuilder: (_, i) {
+                        if (i < rows.length) return _item(rows[i]);
+                        return Column(children: [
+                          if (rows.isEmpty)
+                            const _EmptyHint('Dazu gibt es keinen Eintrag.'),
+                          if (_hasMore)
+                            _OlderButton(
+                                busy: _loadingMore,
+                                onTap: () => _load(more: true)),
+                        ]);
+                      },
+                    ),
+                  ),
+      ),
+    ]);
   }
 }

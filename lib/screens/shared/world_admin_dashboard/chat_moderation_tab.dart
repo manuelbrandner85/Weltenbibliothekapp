@@ -9,11 +9,15 @@ class _ChatModerationTab extends StatefulWidget {
   final String world;
   final AdminState admin;
   final Color accent, accentBright;
+
+  /// Sample rows for preview pictures; nothing is loaded then.
+  final List<Map<String, dynamic>>? sample;
   const _ChatModerationTab(
       {required this.world,
       required this.admin,
       required this.accent,
-      required this.accentBright});
+      required this.accentBright,
+      this.sample});
   @override
   State<_ChatModerationTab> createState() => _ChatModerationTabState();
 }
@@ -23,7 +27,11 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
   String _selectedRoom = '';
   List<Map<String, dynamic>> _messages = [];
   bool _loadingMsgs = false;
-  bool _loadingRooms = true;
+  bool _loadingOlder = false;
+  bool _hasMore = false;
+  int _turn = 0; // answers of an older room or search are dropped
+  final _search = TextEditingController();
+  Timer? _typing;
   bool _autoRefresh = true;
   final _api = CloudflareApiService();
   Timer? _pollTimer;
@@ -41,7 +49,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     super.initState();
     _loadRooms();
     _pollTimer = Timer.periodic(const Duration(seconds: 20), (_) {
-      if (_autoRefresh && _selectedRoom.isNotEmpty) _loadMessages();
+      if (_autoRefresh && widget.sample == null) _loadMessages(quiet: true);
     });
   }
 
@@ -58,7 +66,6 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     setState(() {
       _rooms = _worldRooms;
       _selectedRoom = _worldRooms.contains(own) ? own : _worldRooms.first;
-      _loadingRooms = false;
     });
     _loadMessages();
   }
@@ -66,35 +73,81 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
   @override
   void dispose() {
     _pollTimer?.cancel();
+    _typing?.cancel();
+    _search.dispose();
     super.dispose();
   }
 
   String? _msgError;
 
-  Future<void> _loadMessages() async {
-    if (!mounted) return;
-    if (mounted) setState(() => _loadingMsgs = true);
-    try {
-      final msgs = await _api.getChatMessages(_selectedRoom, limit: 50);
-      if (mounted) {
-        setState(() {
-          _messages = msgs;
-          _msgError = null;
-        });
+  /// Newest first. A quiet refresh keeps older messages that were loaded.
+  Future<void> _loadMessages({bool quiet = false, bool older = false}) async {
+    if (widget.sample != null) {
+      _messages = widget.sample!;
+      _hasMore = true;
+      return;
+    }
+    if (!mounted || (older && _loadingOlder)) return;
+    final turn = quiet || older ? _turn : ++_turn;
+    setState(() {
+      if (older) {
+        _loadingOlder = true;
+      } else if (!quiet) {
+        _loadingMsgs = true;
       }
+    });
+    try {
+      final page = await AdminDashboardApi.chatMessages(_selectedRoom,
+          query: _search.text.trim(),
+          before: older && _messages.isNotEmpty
+              ? '${_messages.last['created_at']}'
+              : null);
+      if (!mounted || turn != _turn) return;
+      setState(() {
+        _msgError = null;
+        if (older) {
+          _messages = [..._messages, ...page.rows];
+          _hasMore = page.hasMore;
+          return;
+        }
+        final ids = {for (final m in page.rows) m['id']};
+        final at = _messages.lastIndexWhere((m) => ids.contains(m['id']));
+        if (quiet && at >= 0) {
+          _messages = [...page.rows, ..._messages.skip(at + 1)];
+        } else {
+          _messages = page.rows;
+          _hasMore = page.hasMore;
+        }
+      });
     } catch (e) {
-      if (kDebugMode) debugPrint('❌ Chat laden: $e');
+      if (kDebugMode) debugPrint('Chat laden: $e');
+      if (!mounted || turn != _turn || quiet) return;
+      final text = _adminErr(e, what: 'Das Laden der Nachrichten');
+      if (older) {
+        _snack(text, color: Colors.orange.shade800);
+        return;
+      }
       // Do not keep showing the previous room's messages as if they were
       // this room's.
-      if (mounted) {
+      setState(() {
+        _messages = [];
+        _hasMore = false;
+        _msgError = text;
+      });
+    } finally {
+      if (mounted && turn == _turn) {
         setState(() {
-          _messages = [];
-          _msgError = 'Die Nachrichten dieses Raums ließen sich nicht laden.';
+          _loadingMsgs = false;
+          _loadingOlder = false;
         });
       }
-    } finally {
-      if (mounted) setState(() => _loadingMsgs = false);
     }
+  }
+
+  void _searchChanged(String _) {
+    setState(() {});
+    _typing?.cancel();
+    _typing = Timer(const Duration(milliseconds: 400), _loadMessages);
   }
 
   void _snack(String msg, {Color? color}) {
@@ -192,85 +245,28 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
     }
   }
 
-  Future<void> _banSender(Map<String, dynamic> msg) async {
+  Future<void> _muteSender(Map<String, dynamic> msg) async {
     final userId = (msg['user_id'] ?? msg['userId'] ?? '').toString();
     final username = (msg['username'] ?? 'Unbekannt').toString();
-
-    if (userId.isEmpty || userId.startsWith('user_')) {
-      _snack('⚠️ Kein gültiger Account – Ban nicht möglich');
+    if (userId.isEmpty) {
+      _snack('Zu dieser Nachricht gibt es kein Konto mehr.');
       return;
     }
-
-    // AUDIT-FIX B12: Reason-Field statt hardcodedem 'Regelverstoß'
-    final reasonCtrl = TextEditingController();
-    final confirmed = await showDialog<bool>(
-          context: context,
-          builder: (_) => WBAlertDialog(
-            backgroundColor: const Color(0xFF201B18),
-            shape: WBSlabShape(borderRadius: BorderRadius.circular(20)),
-            title: const Text('🚫 Sender sperren',
-                style: TextStyle(
-                    color: Colors.white, fontWeight: FontWeight.bold)),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Soll @$username für Chat-Verstöße gesperrt werden?\n'
-                  'Der Nutzer kann 24 Stunden lang nicht mehr chatten.',
-                  style: const TextStyle(color: Colors.white70, height: 1.4),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: reasonCtrl,
-                  autofocus: true,
-                  maxLength: 200,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    labelText: 'Grund (Pflicht)',
-                    labelStyle: TextStyle(color: Colors.white54),
-                    counterStyle: TextStyle(color: Colors.white60),
-                  ),
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('Abbrechen',
-                    style: TextStyle(color: Colors.white54)),
-              ),
-              ElevatedButton.icon(
-                onPressed: () {
-                  if (reasonCtrl.text.trim().length < 3) return;
-                  Navigator.pop(context, true);
-                },
-                icon: const Icon(Icons.block_rounded,
-                    color: Colors.white, size: 16),
-                label: const Text('Sperren',
-                    style: TextStyle(color: Colors.white)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  shape: WBSlabShape(borderRadius: BorderRadius.circular(10)),
-                ),
-              ),
-            ],
-          ),
-        ) ??
-        false;
-
-    if (!confirmed) return;
-
-    final reason = reasonCtrl.text.trim().isEmpty
-        ? 'Chat-Moderation'
-        : 'Chat-Moderation: ${reasonCtrl.text.trim()}';
-    final ok = await WorldAdminServiceV162.banUser(
-        userId: userId, reason: reason, adminUserId: widget.admin.username);
-    if (ok) {
-      _snack('🚫 @$username gesperrt', color: Colors.red.shade700);
-    } else {
-      final errMsg = _lastAdminError();
-      _snack('❌ Sperren fehlgeschlagen: $errMsg', color: Colors.orange);
+    final reason = await _askReason(
+      context,
+      title: '24 Stunden stummschalten?',
+      text: '@$username kann 24 Stunden lang in keinem Chat schreiben. Danach '
+          'geht es von selbst wieder. Der Grund wird der Person gezeigt.',
+      action: 'Stummschalten',
+    );
+    if (reason == null) return;
+    try {
+      await AdminDashboardApi.mute(userId, reason: reason, signInId: true);
+      _snack('@$username ist für 24 Stunden stumm.',
+          color: const Color(0xFF2E6B33));
+    } catch (e) {
+      _snack(_adminErr(e, what: 'Das Stummschalten'),
+          color: Colors.orange.shade800);
     }
   }
 
@@ -292,7 +288,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
           const Spacer(),
           // Auto-refresh toggle
           Row(children: [
-            const Text('Auto',
+            const Text('Von selbst neu laden',
                 style: TextStyle(color: Colors.white60, fontSize: 12)),
             const SizedBox(width: 4),
             Switch(
@@ -365,6 +361,14 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
         ),
       ),
 
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+        child: _AdminSearchField(
+            controller: _search,
+            hint: 'Name oder Wort in diesem Raum suchen',
+            onChanged: _searchChanged),
+      ),
+
       // ── Nachrichten ───────────────────────────────────────────────
       Expanded(
         child: _loadingMsgs && _messages.isEmpty
@@ -379,20 +383,28 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
                         children: [
                           const SizedBox(height: 80),
                           _EmptyHint(_msgError ??
-                              'Keine Nachrichten in diesem Raum.\nZum Aktualisieren nach unten ziehen.'),
+                              (_search.text.trim().isEmpty
+                                  ? 'Keine Nachrichten in diesem Raum.\n'
+                                      'Zum Aktualisieren nach unten ziehen.'
+                                  : 'Dazu gibt es hier keine Nachricht.')),
                         ],
                       )
                     : ListView.builder(
                         reverse: true,
-                        itemCount: _messages.length,
+                        itemCount: _messages.length + (_hasMore ? 1 : 0),
                         itemBuilder: (ctx, i) {
-                          final msg = _messages[_messages.length - 1 - i];
+                          if (i == _messages.length) {
+                            return _OlderButton(
+                                busy: _loadingOlder,
+                                onTap: () => _loadMessages(older: true));
+                          }
+                          final msg = _messages[i];
                           return _ChatMsgTile(
                             msg: msg,
                             accent: widget.accent,
                             accentBright: widget.accentBright,
                             onDelete: () => _deleteMsg(msg),
-                            onBan: () => _banSender(msg),
+                            onMute: () => _muteSender(msg),
                           );
                         },
                       ),

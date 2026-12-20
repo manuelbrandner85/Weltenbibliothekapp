@@ -1,6 +1,6 @@
 // Newer routes of the admin area: livestreams, chat supervision, pictures
 // for articles and planned messages.
-import { canonicalUserId, logAudit } from '../../lib/admin-helpers.js';
+import { canonicalUserId, containsFilter, logAudit } from '../../lib/admin-helpers.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { endLive, listLives } from '../../lib/live-admin.js';
@@ -18,12 +18,8 @@ export function chatPageQuery(params) {
     'order=created_at.desc,id.desc', `limit=${limit}`];
   const before = Date.parse(params.get('before') || '');
   if (Number.isFinite(before)) out.push(`created_at=lt.${encodeURIComponent(new Date(before).toISOString())}`);
-  // Commas, brackets and quotes would change the filter, * and % are wildcards.
-  const q = String(params.get('q') || '').replace(/[,()"\\*%]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
-  if (q) {
-    const v = encodeURIComponent(`"*${q}*"`);
-    out.push(`or=(message.ilike.${v},content.ilike.${v},username.ilike.${v})`);
-  }
+  const search = containsFilter(params.get('q'), ['message', 'content', 'username']);
+  if (search) out.push(search);
   return { query: out.join('&'), limit };
 }
 

@@ -202,7 +202,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
             maxLines: 3,
             style: const TextStyle(color: Colors.white, fontSize: 13),
             decoration: InputDecoration(
-              hintText: 'Notiz (optional, sichtbar für den User)',
+              hintText: 'Nachricht an die Person (freiwillig)',
               hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
               filled: true,
               fillColor: const Color(0x66000000),

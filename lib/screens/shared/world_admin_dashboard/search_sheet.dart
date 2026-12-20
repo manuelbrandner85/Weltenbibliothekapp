@@ -1,14 +1,14 @@
 // GLOBAL ADMIN SEARCH: part of world_admin_dashboard library.
 //
 // Opens a bottom sheet with ONE search field that fans out to:
-//   - Users      (username / display_name)
-//   - Articles   (title)
-//   - Videos     (title)
-//   - Audit log  (action / target)
+//   - members    (name and username)
+//   - articles   (title and summary)
+//   - videos     (title and category)
+//   - the log    (the sentences as they are shown)
 //
-// Tapping a result either prefills the corresponding section or navigates
-// to that area. All queries are debounced by 300ms and capped per group.
-// Reuses existing service methods only -- no new worker endpoints needed.
+// Only areas the role may open are searched. A tap opens the area with the
+// search text filled in. An area that did not answer is named, so "nothing
+// found" is never said when the search itself failed.
 part of '../world_admin_dashboard.dart';
 
 class _GlobalSearchResult {
@@ -30,6 +30,7 @@ Future<void> showGlobalAdminSearch(
   BuildContext context, {
   required Color accent,
   required Color accentBright,
+  required String? role,
   required void Function(String section, {String? query}) onJump,
 }) {
   return showModalBottomSheet<void>(
@@ -48,6 +49,7 @@ Future<void> showGlobalAdminSearch(
           child: _GlobalSearchSheet(
             accent: accent,
             accentBright: accentBright,
+            role: role,
             onJump: onJump,
           ),
         ),
@@ -59,10 +61,12 @@ Future<void> showGlobalAdminSearch(
 class _GlobalSearchSheet extends StatefulWidget {
   final Color accent;
   final Color accentBright;
+  final String? role;
   final void Function(String section, {String? query}) onJump;
   const _GlobalSearchSheet({
     required this.accent,
     required this.accentBright,
+    required this.role,
     required this.onJump,
   });
 
@@ -76,6 +80,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
   String _query = '';
   bool _loading = false;
   List<_GlobalSearchResult> _results = [];
+  List<String> _failed = const [];
 
   @override
   void dispose() {
@@ -92,139 +97,117 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
   }
 
   Future<void> _run(String q) async {
-    if (q.length < 2) {
-      setState(() {
-        _query = q;
-        _results = [];
-        _loading = false;
-      });
-      return;
-    }
     setState(() {
       _query = q;
-      _loading = true;
+      _failed = const [];
+      _loading = q.length >= 2;
+      if (q.length < 2) _results = [];
     });
-    final results = <_GlobalSearchResult>[];
-    final lower = q.toLowerCase();
-
-    // Run all groups in parallel, each capped + best-effort.
-    final futures = await Future.wait([
-      _searchUsers(lower),
-      _searchArticles(lower),
-      _searchVideos(lower),
-      _searchAudit(lower),
-    ]);
-
-    for (final group in futures) {
-      results.addAll(group);
+    if (q.length < 2) return;
+    final failed = <String>[];
+    Future<List<_GlobalSearchResult>> part(String section, String name,
+        Future<List<_GlobalSearchResult>> Function() search) async {
+      if (!adminSectionAllowed(section, widget.role)) return const [];
+      try {
+        return await search();
+      } catch (_) {
+        failed.add(name);
+        return const [];
+      }
     }
-    if (!mounted) return;
+
+    final groups = await Future.wait([
+      part('users', 'Personen', () => _searchUsers(q.toLowerCase())),
+      part('content', 'Artikel', () => _searchArticles(q)),
+      part('videos', 'Videos', () => _searchVideos(q)),
+      part('audit', 'Protokoll', () => _searchLog(q.toLowerCase())),
+    ]);
+    // A newer search has its own answer.
+    if (!mounted || q != _query) return;
     setState(() {
-      _results = results;
+      _results = [for (final g in groups) ...g];
+      _failed = failed;
       _loading = false;
     });
   }
 
+  void _jump(String section, String query) {
+    Navigator.of(context).pop();
+    widget.onJump(section, query: query);
+  }
+
   Future<List<_GlobalSearchResult>> _searchUsers(String lower) async {
-    try {
-      final users = await WorldAdminService.getAllUsers();
-      final hits = users.where((u) {
-        final un = (u.username).toLowerCase();
-        final dn = (u.displayName ?? '').toLowerCase();
-        return un.contains(lower) || dn.contains(lower);
-      }).take(5);
-      return hits.map((u) {
-        return _GlobalSearchResult(
+    final users = await WorldAdminService.getAllUsers();
+    return [
+      for (final u in users
+          .where((u) =>
+              u.username.toLowerCase().contains(lower) ||
+              (u.displayName ?? '').toLowerCase().contains(lower))
+          .take(5))
+        _GlobalSearchResult(
           group: 'users',
           title: '@${u.username}',
-          subtitle: u.displayName ?? u.role,
+          subtitle: [
+            if ((u.displayName ?? '').isNotEmpty) u.displayName!,
+            _adminRoleName(u.role),
+          ].join(', '),
           icon: Icons.person_rounded,
-          onTap: () {
-            Navigator.of(context).pop();
-            widget.onJump('users', query: u.username);
-          },
-        );
-      }).toList();
-    } catch (_) {
-      return const [];
-    }
+          onTap: () => _jump('users', u.username),
+        ),
+    ];
   }
 
-  Future<List<_GlobalSearchResult>> _searchArticles(String lower) async {
-    try {
-      final list = await WorldAdminServiceV162.getArticles();
-      if (list == null) return const [];
-      final hits = list.where((a) {
-        final t = (a['title'] as String? ?? '').toLowerCase();
-        return t.contains(lower);
-      }).take(5);
-      return hits.map((a) {
-        return _GlobalSearchResult(
+  Future<List<_GlobalSearchResult>> _searchArticles(String q) async {
+    final list = await WorldAdminServiceV162.getArticles(query: q, limit: 5);
+    if (list == null) throw StateError('articles');
+    return [
+      for (final a in list)
+        _GlobalSearchResult(
           group: 'articles',
-          title: a['title'] as String? ?? '(ohne Titel)',
-          subtitle: a['world'] as String?,
+          title: '${a['title'] ?? 'Ohne Titel'}',
+          subtitle: _adminWorldName(a['world'] ?? ''),
           icon: Icons.article_rounded,
-          onTap: () {
-            Navigator.of(context).pop();
-            widget.onJump('content');
-          },
-        );
-      }).toList();
-    } catch (_) {
-      return const [];
-    }
+          onTap: () => _jump('content', '${a['title'] ?? q}'),
+        ),
+    ];
   }
 
-  Future<List<_GlobalSearchResult>> _searchVideos(String lower) async {
-    try {
-      final list = await WorldAdminServiceV162.getArchiveVideos();
-      if (list == null) return const [];
-      final hits = list.where((v) {
-        final t = (v['title'] as String? ?? '').toLowerCase();
-        return t.contains(lower);
-      }).take(5);
-      return hits.map((v) {
-        return _GlobalSearchResult(
+  Future<List<_GlobalSearchResult>> _searchVideos(String q) async {
+    final list =
+        await WorldAdminServiceV162.getArchiveVideos(query: q, limit: 5);
+    if (list == null) throw StateError('videos');
+    return [
+      for (final v in list)
+        _GlobalSearchResult(
           group: 'videos',
-          title: v['title'] as String? ?? '(ohne Titel)',
-          subtitle: v['world'] as String?,
+          title: '${v['youtube_title'] ?? v['raw_title'] ?? 'Ohne Titel'}',
+          subtitle: [
+            if (v['worlds'] is List)
+              for (final w in v['worlds'] as List) _adminWorldName(w),
+          ].join(', '),
           icon: Icons.play_circle_outline_rounded,
-          onTap: () {
-            Navigator.of(context).pop();
-            widget.onJump('videos');
-          },
-        );
-      }).toList();
-    } catch (_) {
-      return const [];
-    }
+          onTap: () => _jump(
+              'videos', '${v['youtube_title'] ?? v['raw_title'] ?? q}'),
+        ),
+    ];
   }
 
-  Future<List<_GlobalSearchResult>> _searchAudit(String lower) async {
-    try {
-      final list = await WorldAdminServiceV162.getAuditLogFiltered(
-        action: lower,
-        limit: 5,
-      );
-      return list.map((e) {
-        final action = e['action'] as String? ?? 'unknown';
-        final actor = e['actor_username'] as String? ??
-            e['admin_username'] as String? ??
-            '?';
-        return _GlobalSearchResult(
+  Future<List<_GlobalSearchResult>> _searchLog(String lower) async {
+    final page = await AdminDashboardApi.log(limit: 300);
+    return [
+      for (final l in page.rows
+          .where((l) => '${auditSentence(l)} ${auditExtra(l)}'
+              .toLowerCase()
+              .contains(lower))
+          .take(5))
+        _GlobalSearchResult(
           group: 'audit',
-          title: action,
-          subtitle: 'durch @$actor',
+          title: auditSentence(l),
+          subtitle: _adminWhen(l['timestamp']),
           icon: Icons.history_rounded,
-          onTap: () {
-            Navigator.of(context).pop();
-            widget.onJump('audit');
-          },
-        );
-      }).toList();
-    } catch (_) {
-      return const [];
-    }
+          onTap: () => _jump('audit', _query),
+        ),
+    ];
   }
 
   Map<String, List<_GlobalSearchResult>> get _grouped {
@@ -244,7 +227,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
       case 'videos':
         return 'Videos';
       case 'audit':
-        return 'Audit-Log';
+        return 'Protokoll';
       default:
         return group;
     }
@@ -273,7 +256,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
             style: const TextStyle(color: Colors.white, fontSize: 15),
             onChanged: _onChanged,
             decoration: InputDecoration(
-              hintText: 'Suche nach Nutzer, Artikel, Video, Audit…',
+              hintText: 'Person, Artikel, Video oder Protokoll',
               hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
               prefixIcon:
                   Icon(Icons.search_rounded, color: widget.accentBright),
@@ -320,6 +303,19 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
           ),
         ),
         const Divider(color: Colors.white10, height: 1),
+        if (_failed.isNotEmpty && !_loading)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 8, 4),
+            child: Row(children: [
+              Expanded(
+                child: Text(
+                    'Hier hat die Suche nicht geklappt: ${_failed.join(', ')}.',
+                    style: const TextStyle(color: _kAdminAlert, fontSize: 14)),
+              ),
+              TextButton(
+                  onPressed: () => _run(_query), child: const Text('Nochmal')),
+            ]),
+          ),
         Expanded(
           child: _query.length < 2
               ? Center(

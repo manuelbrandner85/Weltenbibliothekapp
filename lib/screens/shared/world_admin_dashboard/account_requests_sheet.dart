@@ -19,7 +19,8 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
   List<Map<String, dynamic>> _blacklist = [];
   bool _loading = true;
   bool _busy = false;
-  int _tab = 0; // 0 = Antraege, 1 = Blacklist
+  String? _error;
+  int _tab = 0; // 0 = requests, 1 = locked names
 
   @override
   void initState() {
@@ -28,46 +29,79 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
-    final reqs =
-        await WorldAdminServiceV162.getAccountRequests(status: 'pending');
-    final bl = await WorldAdminServiceV162.getDeletedIdentities();
-    if (!mounted) return;
     setState(() {
-      _requests = reqs;
-      _blacklist = bl;
-      _loading = false;
+      _loading = true;
+      _error = null;
     });
+    try {
+      final lists = await Future.wait([
+        AdminDashboardApi.accountRequests(),
+        AdminDashboardApi.lockedNames(),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _requests = lists[0];
+        _blacklist = lists[1];
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = _adminErr(e, what: 'Das Laden der Anträge'));
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   Future<void> _resolve(Map<String, dynamic> req, bool approve) async {
     final id = req['id'] as String?;
     if (id == null) return;
+    final name = '${req['username'] ?? 'diese Person'}';
+    if (approve && req['type'] == 'self_deletion') {
+      final sure = await _askAdmin(context,
+          title: 'Konto von $name löschen?',
+          text: '$name möchte das eigene Konto löschen lassen. Profil, '
+              'Nachrichten und Punkte sind danach für immer weg.',
+          action: 'Konto löschen');
+      if (!sure || !mounted) return;
+    } else if (!approve) {
+      final sure = await _askAdmin(context,
+          title: 'Antrag ablehnen?',
+          text: 'Der Antrag von $name ist damit erledigt.',
+          action: 'Ablehnen');
+      if (!sure || !mounted) return;
+    }
     setState(() => _busy = true);
     final ok = await WorldAdminServiceV162.resolveAccountRequest(
         requestId: id, approve: approve);
     if (!mounted) return;
     setState(() => _busy = false);
     if (ok) {
-      _toast(approve ? 'Angenommen' : 'Abgelehnt');
+      _toast(approve ? 'Angenommen.' : 'Abgelehnt.');
       await _load();
     } else {
-      _toast('Fehlgeschlagen');
+      _toast('Das hat nicht geklappt: ${_lastAdminError()}');
     }
   }
 
   Future<void> _freeBlacklist(Map<String, dynamic> row) async {
     final id = row['id'] as String?;
     if (id == null) return;
+    final sure = await _askAdmin(context,
+        title: 'Namen freigeben?',
+        text: '„${row['username_lower'] ?? ''}“ kann sich danach wieder '
+            'anmelden. Das gelöschte Konto kommt dadurch nicht zurück.',
+        action: 'Freigeben',
+        danger: false);
+    if (!sure || !mounted) return;
     setState(() => _busy = true);
     final ok = await WorldAdminServiceV162.removeDeletedIdentity(id);
     if (!mounted) return;
     setState(() => _busy = false);
     if (ok) {
-      _toast('Freigegeben');
+      _toast('Freigegeben.');
       await _load();
     } else {
-      _toast('Fehlgeschlagen');
+      _toast('Das hat nicht geklappt: ${_lastAdminError()}');
     }
   }
 
@@ -78,12 +112,27 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
   }
 
   String _typeLabel(String? t) => switch (t) {
-        'reactivation' => '🔓 Reaktivierung',
-        'appeal' => '⚖️ Einspruch',
-        'self_deletion' => '🗑️ Selbst-Löschung',
+        'reactivation' => 'Möchte wieder mitmachen',
+        'appeal' => 'Einspruch gegen eine Sperre',
+        'self_deletion' => 'Möchte das Konto löschen',
         'profile_link' => '🔗 Konto verknüpfen',
-        _ => t ?? '?',
+        _ => 'Antrag',
       };
+
+  static String _scopeName(Object? scope) =>
+      const {
+        'all': 'die ganze App',
+        'chat': 'Chat',
+        'live': 'Livestream',
+        'livestream': 'Livestream',
+        'voice': 'Livestream',
+        'calls': 'Anrufe',
+        'community': 'Gemeinschaft',
+        'posts': 'Beiträge',
+        'comments': 'Kommentare',
+        'shadow_mute': 'Beiträge sind unsichtbar',
+      }['$scope'] ??
+      '$scope';
 
   @override
   Widget build(BuildContext context) {
@@ -114,13 +163,15 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
               children: [
                 _tabChip('Anträge (${_requests.length})', 0),
                 const SizedBox(width: 8),
-                _tabChip('Blacklist (${_blacklist.length})', 1),
+                _tabChip('Gesperrte Namen (${_blacklist.length})', 1),
               ],
             ),
             const SizedBox(height: 8),
             Expanded(
               child: _loading
                   ? const WBLoading()
+                  : _error != null
+                      ? _AdminLoadError(message: _error!, onRetry: _load)
                   : _tab == 0
                       ? _buildRequests(scroll)
                       : _buildBlacklist(scroll),
@@ -167,19 +218,21 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(children: [
-                Text(_typeLabel(r['type'] as String?),
-                    style: TextStyle(
-                        color: widget.accentBright,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13)),
-                const Spacer(),
+                Expanded(
+                  child: Text(_typeLabel(r['type'] as String?),
+                      style: TextStyle(
+                          color: widget.accentBright,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15)),
+                ),
+                const SizedBox(width: 8),
                 Text('@${r['username'] ?? r['user_id'] ?? '?'}',
                     style:
                         const TextStyle(color: Colors.white54, fontSize: 12)),
               ]),
               if (r['restriction_scope'] != null) ...[
                 const SizedBox(height: 3),
-                Text('Bereich: ${r['restriction_scope']}',
+                Text('Gesperrt: ${_scopeName(r['restriction_scope'])}',
                     style:
                         const TextStyle(color: Colors.white60, fontSize: 12)),
               ],
@@ -227,7 +280,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
   Widget _buildBlacklist(ScrollController scroll) {
     if (_blacklist.isEmpty) {
       return const Center(
-        child: Text('Blacklist ist leer.',
+        child: Text('Kein Name ist gesperrt.',
             style: TextStyle(color: Colors.white60)),
       );
     }
@@ -261,12 +314,12 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                           const TextStyle(color: Colors.white, fontSize: 13)),
                   const SizedBox(height: 2),
                   Text(
-                      'Status: ${const {
-                            'requested': 'Antrag gestellt',
-                            'approved': 'freigegeben',
-                            'rejected': 'abgelehnt',
-                            'blocked': 'gesperrt',
-                          }[status] ?? status}',
+                      '${const {
+                            'requested': 'Möchte wieder mitmachen',
+                            'approved': 'Freigegeben',
+                            'rejected': 'Abgelehnt',
+                            'blocked': 'Gesperrt, weil das Konto gelöscht wurde',
+                          }[status] ?? 'Gesperrt'}',
                       style: TextStyle(color: statusColor, fontSize: 12)),
                   if (b['reason'] != null)
                     Text('Grund: ${b['reason']}',

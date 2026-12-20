@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';
 import '../../screens/mein_wissen/forschungsraeume_screen.dart';
 import '../../screens/mein_wissen/themen_wache_screen.dart';
+import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/private_rooms_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/wissen/wissen_ort.dart';
@@ -39,7 +40,9 @@ class Mitteilung {
   bool get gelesen => zeile['read_at'] != null || zeile['is_read'] == true;
 
   /// Notes such as "system" only say something and lead nowhere.
-  bool get hatZiel => artName != 'Hinweis' && artName != 'Nachricht';
+  bool get hatZiel =>
+      istZiel('${data['deeplink'] ?? ''}') ||
+      (artName != 'Hinweis' && artName != 'Nachricht');
 
   /// Kept on this phone, not on the server.
   bool get lokal => id.startsWith(NeuesImBestand.vorsilbe);
@@ -130,6 +133,36 @@ String weltDerMitteilung(Map<String, dynamic> data) {
   return weltDesRaums('${data['room_id'] ?? data['roomId'] ?? ''}');
 }
 
+const _zielArten = {'chat', 'live', 'videos'};
+
+/// A place the team may choose for a message: 'chat/energie', 'live/vorhang',
+/// 'videos/materie' or 'erfolge'.
+bool istZiel(String ziel) {
+  final teile = ziel.split('/');
+  return ziel == 'erfolge' ||
+      (teile.length == 2 &&
+          _zielArten.contains(teile[0]) &&
+          worldNames.containsKey(teile[1]));
+}
+
+Future<bool> oeffneZiel(BuildContext context, String ziel) async {
+  if (!istZiel(ziel)) return false;
+  final nav = Navigator.of(context);
+  if (ziel == 'erfolge') {
+    await nav.pushNamed('/achievements');
+    return true;
+  }
+  final art = ziel.split('/').first, welt = ziel.split('/').last;
+  if (art == 'live') {
+    await openLive(context, welt);
+    return true;
+  }
+  await nav.push<void>(MaterialPageRoute(
+      builder: (_) =>
+          art == 'chat' ? chatDerWelt(welt) : MediathekScreen(world: welt)));
+  return true;
+}
+
 /// Opens what a message is about. False when there is nothing to open.
 Future<bool> oeffneMitteilung(
     BuildContext context, Map<String, dynamic> data) async {
@@ -138,6 +171,9 @@ Future<bool> oeffneMitteilung(
   if (route.isNotEmpty) {
     await nav.pushNamed(route);
     return true;
+  }
+  if (istZiel('${data['deeplink'] ?? ''}')) {
+    return oeffneZiel(context, '${data['deeplink']}');
   }
   Future<bool> seite(Widget w) async {
     await nav.push<void>(MaterialPageRoute(builder: (_) => w));

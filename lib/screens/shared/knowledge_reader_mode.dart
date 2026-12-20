@@ -8,6 +8,7 @@ import '../../data/wissen/artikel_beilage.dart';
 import '../../services/storage_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart' show WissenOrt;
+import '../../widgets/wissen/artikel_bild.dart';
 import '../../widgets/wissen/artikel_text.dart';
 import '../../widgets/wissen/lese_begleiter.dart';
 import '../wissen/artikel_verweise.dart';
@@ -56,6 +57,9 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
   void initState() {
     super.initState();
     _loadData();
+    if (UnifiedKnowledgeService.istOnlineArtikel(widget.entry.id)) {
+      UnifiedKnowledgeService.zaehleOeffnung(widget.entry.id);
+    }
     _scrollController.addListener(_updateProgress);
 
     // Auto-hide controls after 3 seconds
@@ -422,6 +426,16 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                     ),
                   ),
                 ),
+
+                if ((widget.entry.imageUrl ?? '').startsWith('http'))
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: ArtikelBild(
+                          url: widget.entry.imageUrl!,
+                          nachweis: widget.entry.imageCredit ?? ''),
+                    ),
+                  ),
 
                 if (beilage.bilder.isNotEmpty)
                   SliverPadding(

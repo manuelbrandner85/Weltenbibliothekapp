@@ -1602,7 +1602,7 @@ class _GodModeTabState extends State<_GodModeTab>
   Widget _buildQuickPrompts() {
     const prompts = <(String, String)>[
       ('🐞 Bug melden', 'Es gibt einen Bug: '),
-      ('✨ Feature', 'Neues Feature: '),
+      ('✨ Neu', 'Neue Funktion: '),
       ('⚡ Performance', 'Performance-Problem: '),
       ('🎨 UI/UX', 'UI/UX verbessern: '),
     ];
@@ -2608,7 +2608,7 @@ class _GodModeTabState extends State<_GodModeTab>
         _pipeRow(Icons.smart_toy_rounded, 'Builder-Modell', modelLabel),
         _pipeRow(Icons.psychology_alt_rounded, 'Reasoning-Modell',
             'Multi-Provider (s. KI-Provider unten)'),
-        _pipeRow(Icons.new_releases_rounded, 'Letztes Release',
+        _pipeRow(Icons.new_releases_rounded, 'Letzte Version',
             _repo.releaseTag.isEmpty ? '--' : _repo.releaseTag),
         _pipeRow(
             Icons.phone_android_rounded,
@@ -3068,7 +3068,7 @@ class _GodModeTabState extends State<_GodModeTab>
               _linkChip('Issue #${r.issueNumber ?? '?'}', r.issueUrl),
             if (r.prUrl != null) ...[
               const SizedBox(width: 6),
-              _linkChip('PR #${r.prNumber ?? '?'}', r.prUrl),
+              _linkChip('Änderung ${r.prNumber ?? ''}', r.prUrl),
             ],
           ]),
           if (r.error != null && r.error!.isNotEmpty) ...[
@@ -3320,9 +3320,9 @@ class _GodModeTabState extends State<_GodModeTab>
   String _humanError(String raw) {
     switch (raw) {
       case 'verify_gate_red':
-        return 'CI rot -- Claude versucht automatisch zu fixen. Status aktualisiert sich.';
+        return 'Eine Prüfung ist fehlgeschlagen. Claude bessert von selbst nach.';
       case 'no_pr_created':
-        return 'Kein PR erstellt -- Auftrag bitte präziser formulieren.';
+        return 'Daraus ist nichts geworden. Beschreib den Auftrag bitte genauer.';
       default:
         return 'Fehler: $raw';
     }

@@ -613,7 +613,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
     if (uid.startsWith('user_')) {
       return const _StorageHint(
         text:
-            '⚠️ Gespeichert unter Legacy-ID -- User liest evtl. mit anderer ID',
+            'Gespeichert, aber unter einem alten Konto. Vielleicht kommt es bei der Person nicht an.',
         color: Colors.orangeAccent,
       );
     }

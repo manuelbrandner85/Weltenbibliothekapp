@@ -76,29 +76,37 @@ class _SystemTabState extends State<_SystemTab> {
         title: Row(children: [
           Icon(Icons.system_update_rounded, color: widget.accent, size: 20),
           const SizedBox(width: 8),
-          Text('App-Config ($platform)',
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold)),
+          const Expanded(
+            child: Text('Update-Einstellungen',
+                style: TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.bold)),
+          ),
         ]),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildConfigField(latestCtrl, 'Aktuelle Version (latest_version)',
-                  '1.0.0', Icons.new_releases_rounded),
+              const Text(
+                  'Das trägt jede neue Version von selbst ein. Ändere hier nur '
+                  'etwas, wenn es wirklich sein muss.',
+                  style: TextStyle(
+                      color: Colors.white70, fontSize: 14, height: 1.4)),
+              const SizedBox(height: 14),
+              _buildConfigField(latestCtrl, 'Neueste Version', '5.81.0',
+                  Icons.new_releases_rounded),
               const SizedBox(height: 10),
-              _buildConfigField(minCtrl, 'Mindestversion (min_version)',
-                  '0.9.0', Icons.block_rounded),
+              _buildConfigField(minCtrl, 'Ältere Versionen müssen updaten ab',
+                  '5.0.0', Icons.block_rounded),
               const SizedBox(height: 10),
-              _buildConfigField(urlCtrl, 'APK-Download-URL', 'https://',
+              _buildConfigField(urlCtrl, 'Adresse der App-Datei', 'https://',
                   Icons.download_rounded),
               const SizedBox(height: 10),
-              _buildConfigField(changelogCtrl, 'Changelog (Release)',
-                  'Was ist neu?', Icons.notes_rounded,
+              _buildConfigField(changelogCtrl, 'Was ist neu in dieser Version?',
+                  '', Icons.notes_rounded,
                   maxLines: 4),
               const SizedBox(height: 10),
-              _buildConfigField(patchCtrl, 'Patch-Changelog (OTA)',
-                  'Bugfixes...', Icons.auto_fix_high_rounded,
+              _buildConfigField(patchCtrl, 'Was ist neu im letzten kleinen Update?',
+                  '', Icons.auto_fix_high_rounded,
                   maxLines: 3),
             ],
           ),
@@ -121,25 +129,41 @@ class _SystemTabState extends State<_SystemTab> {
 
     if (saved != true || !mounted) return;
 
+    // Only what was really changed goes out.
+    final changes = {
+      for (final e in {
+        'latest_version': latestCtrl,
+        'min_version': minCtrl,
+        'apk_download_url': urlCtrl,
+        'changelog': changelogCtrl,
+        'patch_changelog': patchCtrl,
+      }.entries)
+        if (e.value.text.trim() != '${row[e.key] ?? ''}'.trim())
+          e.key: e.value.text.trim(),
+    };
+    if (changes.isEmpty) return;
+    if (changes.keys.any((k) => !k.endsWith('changelog'))) {
+      final sure = await _askAdmin(context,
+          title: 'Wirklich ändern?',
+          text: 'Das gilt sofort für alle Handys. Eine falsche Version oder '
+              'Adresse kann Updates für alle stoppen.',
+          action: 'Ändern');
+      if (!sure || !mounted) return;
+    }
     setState(() => _appConfigLoading = true);
-    final ok = await WorldAdminServiceV162.updateAppConfig(
-      platform: platform,
-      updates: {
-        'latest_version': latestCtrl.text.trim(),
-        'min_version': minCtrl.text.trim(),
-        'apk_download_url': urlCtrl.text.trim(),
-        'changelog': changelogCtrl.text.trim(),
-        'patch_changelog': patchCtrl.text.trim(),
-      },
-    );
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(ok
-          ? '✅ app_config ($platform) gespeichert'
-          : '❌ Speichern fehlgeschlagen'),
-      backgroundColor: ok ? Colors.green : Colors.orange,
-    ));
-    _loadAppConfig();
+    try {
+      await AdminDashboardApi.saveAppConfig(platform, changes);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Gespeichert.'), backgroundColor: Color(0xFF2E6B33)));
+      }
+    } catch (e) {
+      if (mounted) {
+        await _tellAdmin(context, 'Nicht gespeichert',
+            _adminErr(e, what: 'Das Speichern'));
+      }
+    }
+    if (mounted) _loadAppConfig();
   }
 
   Widget _buildConfigField(
@@ -177,7 +201,7 @@ class _SystemTabState extends State<_SystemTab> {
     if (mounted) setState(() => _checking = false);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: const Text('✅ System-Check abgeschlossen'),
+        content: const Text('Alles ist durchgeprüft.'),
         backgroundColor: const Color(0xFF3A3220),
         duration: const Duration(seconds: 2),
       ));
@@ -251,7 +275,7 @@ class _SystemTabState extends State<_SystemTab> {
             color: hasError ? Colors.orange : const Color(0xFF22BAAC),
           ),
           const SizedBox(width: 8),
-          const Text('Worker-Diagnose',
+          const Text('Verbindung zum Server',
               style: TextStyle(color: Colors.white, fontSize: 16)),
         ]),
         content: SizedBox(
@@ -271,10 +295,9 @@ class _SystemTabState extends State<_SystemTab> {
                           color: Colors.orange.withValues(alpha: 0.4)),
                     ),
                     child: Text(
-                      'Admin-Endpoint lieferte HTTP '
-                      '${adminUsers['status']}. Probier "Reparieren" '
-                      'unten -- das lädt deine Rolle neu, leert den '
-                      'Cache und versucht es nochmal.',
+                      'Der Admin-Bereich antwortet nicht richtig (Nummer '
+                      '${adminUsers['status']}). Tippe unten auf „Reparieren“, '
+                      'dann werden deine Rechte neu geladen.',
                       style: const TextStyle(
                           color: Colors.orangeAccent, fontSize: 12),
                     ),
@@ -320,7 +343,7 @@ class _SystemTabState extends State<_SystemTab> {
     } catch (_) {/* best-effort */}
     if (!mounted) return;
     messenger.showSnackBar(const SnackBar(
-      content: Text('🛠 Cache geleert + Rolle neu aufgelöst.'),
+      content: Text('Deine Rechte sind neu geladen.'),
       duration: Duration(seconds: 2),
     ));
   }
@@ -537,7 +560,7 @@ class _SystemTabState extends State<_SystemTab> {
                               'Latenz: ${e.value.latencyMs} ms'),
                           const SizedBox(height: 6),
                           _InfoRow2(
-                              Icons.circle, 'Status: ${e.value.statusText}'),
+                              Icons.circle, e.value.statusText),
                         ]),
                         actions: [
                           TextButton(
@@ -629,9 +652,8 @@ class _SystemTabState extends State<_SystemTab> {
           ]),
           const SizedBox(height: 6),
           const Text(
-            'Sync = fehlende Profile aus auth.users nachziehen. '
-            'Diagnose = Worker-Erreichbarkeit + HMAC prüfen. '
-            'Reparatur = Cache leeren + Rolle neu auflösen.',
+            'Abgleich legt fehlende Profile an. Diagnose prüft die Verbindung '
+            'zum Server. Reparatur lädt deine Rechte neu.',
             style: TextStyle(color: Colors.white60, fontSize: 12),
           ),
 
@@ -648,7 +670,7 @@ class _SystemTabState extends State<_SystemTab> {
             _UpdateCenterSection(
                 accent: widget.accent, accentBright: widget.accentBright),
             const SizedBox(height: 16),
-            _SectionLabel('App-Releases-Konfiguration',
+            _SectionLabel('Update-Einstellungen',
                 Icons.system_update_rounded, widget.accent),
             const SizedBox(height: 10),
             if (_appConfigLoading)
@@ -699,7 +721,7 @@ class _SystemTabState extends State<_SystemTab> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              platform.toUpperCase(),
+                              platform == 'android' ? 'Android' : platform,
                               style: TextStyle(
                                   color: widget.accentBright,
                                   fontWeight: FontWeight.bold,
@@ -707,9 +729,10 @@ class _SystemTabState extends State<_SystemTab> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Aktuell: $latest  |  Min: $minV  |  APK: ${url ? "gesetzt" : "fehlt"}',
+                              'Neueste Version $latest, Pflicht ab $minV'
+                              '${url ? '' : ', Adresse der App-Datei fehlt'}',
                               style: const TextStyle(
-                                  color: Colors.white54, fontSize: 12),
+                                  color: Colors.white70, fontSize: 13),
                             ),
                           ],
                         ),

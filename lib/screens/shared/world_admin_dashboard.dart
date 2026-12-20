@@ -29,6 +29,7 @@ import '../../features/admin/state/admin_state.dart';
 import '../../core/auth/admin_resolver.dart';
 import '../../services/admin_api_client.dart';
 import '../../services/admin_auth_service.dart';
+import '../../services/admin_dashboard_api.dart';
 import '../../services/activity_heatmap_service.dart'; // 🔥 M2
 import '../../services/admin_access.dart';
 import '../../services/admin_work_counter.dart';
@@ -54,6 +55,12 @@ import 'admin/podcast_admin_section.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../widgets/wb/wb_world_meta.dart';
+import '../../utils/wb_network_image.dart';
+import '../../widgets/wissen/artikel_bild.dart';
+part 'world_admin_dashboard/admin_parts.dart';
+part 'world_admin_dashboard/admin_previews.dart';
+part 'world_admin_dashboard/audit_text.dart';
+part 'world_admin_dashboard/lives_tab.dart';
 part 'world_admin_dashboard/overview_tab.dart';
 part 'world_admin_dashboard/users_tab.dart';
 part 'world_admin_dashboard/chat_moderation_tab.dart';
@@ -227,10 +234,11 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
     if (mounted) setState(() => _status = next);
   }
 
-  void _openSection(String key) {
+  void _openSection(String key, {String? query}) {
     final def = _findAdminSection(key);
     if (def == null) return;
     setState(() {
+      _pendingUserSearch = query ?? '';
       _activeSection = def.key;
       // Keep the group when coming from its page, otherwise back -> start.
       if (_activeGroup != def.group) _activeGroup = null;
@@ -515,10 +523,10 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
       AdminState admin, _AdminSectionDef? section, _AdminGroupDef? group) {
     if (section != null) {
       // A section is only built when the role may see it.
-      if (!section.visible(admin.role)) {
-        return _accessDeniedBody();
-      }
-      return section.build(_AdminSectionCtx(
+      final allowed = _sectionFor(section.key, admin.role);
+      if (allowed == null) return _accessDeniedBody();
+      return allowed.build(_AdminSectionCtx(
+        sectionKey: section.key,
         admin: admin,
         accent: _accent,
         accentBright: _accentBright,
@@ -543,18 +551,13 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
       status: _status,
       onOpen: _openSection,
       onOpenGroup: _openGroup,
-      onSearch: (query) {
-        _pendingUserSearch = query;
-        _openSection('users');
-      },
+      onSearch: (query) => _openSection('users', query: query),
       onOpenGlobalSearch: () => showGlobalAdminSearch(
         context,
         accent: _accent,
         accentBright: _accentBright,
-        onJump: (key, {String? query}) {
-          if (query != null) _pendingUserSearch = query;
-          _openSection(key);
-        },
+        role: admin.role,
+        onJump: _openSection,
       ),
     );
   }

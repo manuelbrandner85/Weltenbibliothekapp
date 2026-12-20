@@ -974,115 +974,16 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
   // W1: Quiz-Editor. test_questions = [{question, options, correct_index}]
   Widget _buildQuizEditor(Map<String, dynamic> m) {
+    // Read once, then the form changes this very list.
     final raw = m['test_questions'];
-    final questions = (raw is List)
-        ? raw.map((e) => Map<String, dynamic>.from(e as Map)).toList()
-        : <Map<String, dynamic>>[];
-    m['test_questions'] = questions; // sicherstellen, dass es eine Liste ist
-
-    return Container(
-      padding: const EdgeInsets.all(10),
-      decoration: WBBoxDecoration(
-        color: Colors.white.withValues(alpha: 0.03),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: widget.accent.withValues(alpha: 0.25)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Icon(Icons.quiz_outlined, size: 14, color: widget.accentBright),
-            const SizedBox(width: 6),
-            Text('Quiz-Fragen (${questions.length})',
-                style: TextStyle(
-                    color: widget.accentBright,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold)),
-            const Spacer(),
-            TextButton.icon(
-              onPressed: () => setState(() {
-                questions.add({
-                  'question': '',
-                  'options': ['', '', '', ''],
-                  'correct_index': 0,
-                });
-              }),
-              icon: const Icon(Icons.add, size: 14),
-              label: const Text('Frage', style: TextStyle(fontSize: 12)),
-              style: TextButton.styleFrom(foregroundColor: widget.accentBright),
-            ),
-          ]),
-          for (int i = 0; i < questions.length; i++)
-            _buildQuestionCard(questions, i),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuestionCard(List<Map<String, dynamic>> questions, int i) {
-    final q = questions[i];
-    final options = (q['options'] is List)
-        ? (q['options'] as List).map((e) => e.toString()).toList()
-        : <String>['', '', '', ''];
-    q['options'] = options;
-    final answerIdx = _quizSolution(q);
-
-    return Container(
-      margin: const EdgeInsets.only(top: 8),
-      padding: const EdgeInsets.all(8),
-      decoration: WBBoxDecoration(
-        color: Colors.black.withValues(alpha: 0.25),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(children: [
-            Expanded(
-              child: TextFormField(
-                initialValue: q['question']?.toString() ?? '',
-                style: const TextStyle(color: Colors.white, fontSize: 12),
-                decoration: _inputDeco('Frage ${i + 1}'),
-                onChanged: (v) => q['question'] = v,
-              ),
-            ),
-            IconButton(
-              tooltip: 'Schließen',
-              icon: const Icon(Icons.close, size: 16, color: Colors.white60),
-              onPressed: () => setState(() => questions.removeAt(i)),
-            ),
-          ]),
-          const SizedBox(height: 4),
-          for (int o = 0; o < options.length; o++)
-            Row(children: [
-              Radio<int>(
-                value: o,
-                groupValue: answerIdx,
-                onChanged: (v) => setState(() {
-                  q['correct_index'] = v ?? 0;
-                  q.remove('answer_index');
-                }),
-                visualDensity: VisualDensity.compact,
-                activeColor: Colors.green,
-              ),
-              Expanded(
-                child: TextFormField(
-                  initialValue: options[o],
-                  style: const TextStyle(color: Colors.white70, fontSize: 12),
-                  decoration: _inputDeco('Antwort ${o + 1}'),
-                  onChanged: (v) => options[o] = v,
-                ),
-              ),
-            ]),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Text('Grüner Punkt = richtige Antwort',
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.6), fontSize: 12)),
-          ),
-        ],
-      ),
-    );
+    final questions =
+        raw is List<Map<String, dynamic>> ? raw : quizQuestions(raw);
+    m['test_questions'] = questions;
+    return _QuizForm(
+        key: ObjectKey(questions),
+        questions: questions,
+        accent: widget.accent,
+        accentBright: widget.accentBright);
   }
 
   // W8: Quellen-Editor. sources = [{title, url}]
@@ -1363,7 +1264,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
         title: Text('Modul $code editieren',
             style: const TextStyle(color: Colors.white)),
         content: const Text(
-          'Du editierst ein veröffentlichtes Modul. Änderungen sind sofort für alle User sichtbar.',
+          'Dieses Modul ist schon veröffentlicht. Änderungen sehen sofort alle.',
           style: TextStyle(color: Colors.white70),
         ),
         actions: [
@@ -1733,8 +1634,8 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
             const Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Tools/Rechner/Spiele brauchen echten Code + App-Update. '
-                'Diese Anfrage erstellt ein GitHub-Issue für den Entwickler/Claude Code.',
+                'Werkzeuge, Rechner und Spiele müssen erst gebaut werden. '
+                'Dein Wunsch geht an Claude und kommt mit einem Update.',
                 style: TextStyle(color: Colors.amber, fontSize: 12),
               ),
             ),
@@ -2311,7 +2212,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
             ? (res['message']?.toString() ??
                 'Zur Freigabe an den Root-Admin gesendet. Das Tool wird nach Freigabe gebaut.')
             : res['auto_created'] == true
-                ? 'Anfrage erstellt — Claude Code baut die Funktion und öffnet einen PR.'
+                ? 'Dein Wunsch ist angekommen. Claude baut die Funktion.'
                 : 'Anfrage vorbereitet — öffne den Link und klicke "Submit".';
       });
       _fnTitle.clear();
@@ -2651,7 +2552,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
           child: Text(
             '${widget.world == 'materie' || widget.world == 'energie' ? '${wbWorldName(widget.world)} hat interaktive Funktionen/Tools (kein Quiz). ' : '${wbWorldName(widget.world)} hat neben Lern-Modulen auch interaktive Funktionen/Tools. '}'
             'Beschreibe eine neue Funktion oder eine Erweiterung — die KI verfasst eine Spezifikation, '
-            'erstellt ein GitHub-Issue und Claude Code baut sie und öffnet einen PR (du mergest, dann neues APK).',
+            'schickt den Wunsch an Claude. Du gibst das Ergebnis frei, dann kommt es mit einem Update.',
             style:
                 const TextStyle(color: Colors.amber, fontSize: 12, height: 1.4),
           ),
@@ -3112,7 +3013,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
     String label;
     Color color;
     if (prUrl != null) {
-      label = 'PR bereit';
+      label = 'Bereit zur Freigabe';
       color = Colors.lightBlueAccent;
     } else if (ghState == 'closed') {
       label = 'Erledigt';

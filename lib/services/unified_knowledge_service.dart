@@ -130,6 +130,18 @@ class UnifiedKnowledgeService {
   static const onlinePrefix = 'artikel_';
   static bool istOnlineArtikel(String id) => id.startsWith(onlinePrefix);
 
+  /// Counts one opening of a published article for the admin area. Without
+  /// internet nothing happens.
+  static Future<void> zaehleOeffnung(String id) async {
+    final uuid = istOnlineArtikel(id) ? id.substring(onlinePrefix.length) : id;
+    try {
+      await Supabase.instance.client
+          .rpc<void>('article_opened', params: {'p_id': uuid});
+    } catch (e) {
+      debugPrint('article_opened: $e');
+    }
+  }
+
   /// Fetches the published articles of a world. They are stored like the
   /// bundled ones, so search, bookmarks and reading without internet work.
   Future<void> syncOnlineArticles(String world) async {
@@ -159,7 +171,8 @@ class UnifiedKnowledgeService {
       keep.add(id);
       final tags = r['tags'];
       final category = '${r['category'] ?? ''}'.trim();
-      final image = '${r['cover_image_url'] ?? ''}';
+      final image = '${r['image_url'] ?? ''}';
+      final credit = '${r['image_credit'] ?? ''}';
       final fresh = KnowledgeEntry(
         id: id,
         world: world,
@@ -176,6 +189,7 @@ class UnifiedKnowledgeService {
             DateTime.tryParse('${r['published_at'] ?? r['created_at']}') ??
                 DateTime.utc(2026),
         imageUrl: image.isEmpty ? null : image,
+        imageCredit: image.isEmpty || credit.isEmpty ? null : credit,
         author: r['username']?.toString(),
         // Highlighted by the team: shown under "Empfohlen".
         rating: r['is_featured'] == true ? 5.0 : 0.0,

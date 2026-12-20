@@ -6,7 +6,8 @@ import { appConfigProblem, compareVersions } from './src/lib/app-config.js';
 import { articleImage, imageFromPage } from './src/lib/article-images.js';
 import { endLive, listLives, mayManageLive, worldOfRoom } from './src/lib/live-admin.js';
 import { noticeType, storeNotice } from './src/lib/notices.js';
-import { clearReports } from './src/lib/reports.js';
+import { containsFilter } from './src/lib/admin-helpers.js';
+import { chatReportToInbox, clearReports } from './src/lib/reports.js';
 import { insertAll, readAll } from './src/lib/rest-pages.js';
 import { warnPerson } from './src/lib/warnings.js';
 import { quizProblem } from './src/lib/workshop.js';
@@ -236,4 +237,14 @@ test('ending a livestream', async () => {
   assert.equal(no.result.status, 403);
   assert.equal(no.calls.length, 0);
   assert.equal((await withFetch(livekit, () => endLive(env, mod, 'energie-live'))).result.status, 404);
+});
+
+test('a search text cannot change the filter', () => {
+  assert.equal(containsFilter('  ', ['title']), '');
+  assert.equal(containsFilter('a,b)*', ['title', 'excerpt']), `or=(title.ilike.${encodeURIComponent('"*a b*"')},excerpt.ilike.${encodeURIComponent('"*a b*"')})`);
+});
+
+test('a reported chat message names its author', () => {
+  const row = chatReportToInbox({ id: 1, reason: 'spam', message_id: 'm', author_id: ID, target_user: 'tom', room_id: 'energie-allgemein' });
+  assert.equal(row.context.author_id, ID);
 });

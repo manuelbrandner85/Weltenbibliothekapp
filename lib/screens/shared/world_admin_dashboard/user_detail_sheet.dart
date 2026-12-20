@@ -86,6 +86,12 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
     }
   }
 
+  /// Older rows hold the id of the admin instead of the name.
+  static String _warnedBy(Map<String, dynamic> w) {
+    final name = '${w['admin_username'] ?? ''}';
+    return name.isEmpty || _auditId.hasMatch(name) ? 'dem Team' : name;
+  }
+
   static String _serverText(Object e) {
     if (e is AdminApiException) {
       try {
@@ -162,7 +168,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           autofocus: true,
           style: const TextStyle(color: Colors.white),
           decoration: const InputDecoration(
-            labelText: 'Anmelde-ID (UUID)',
+            labelText: 'Kennung der Anmeldung',
             labelStyle: TextStyle(color: Colors.white60),
           ),
         ),
@@ -393,16 +399,18 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
         // Profile meta
         _SectionLabel('Profil', Icons.person_rounded, widget.accent),
         const SizedBox(height: 8),
-        _DetailRow('ID', widget.user.userId, Icons.fingerprint_rounded),
-        _DetailRow('Rolle', widget.user.role, Icons.shield_rounded),
-        _DetailRow(
-            'Welt', profile['world'] as String? ?? '–', Icons.public_rounded),
+        _DetailRow('Rolle', _adminRoleName(widget.user.role),
+            Icons.shield_rounded),
+        _DetailRow('Welt', _adminWorldName(profile['world'] ?? '–'),
+            Icons.public_rounded),
         _DetailRow('Mitglied seit', _fmtDate(profile['created_at']),
             Icons.calendar_today_rounded),
         _DetailRow('Zuletzt gesehen', _fmtDate(profile['last_seen_at']),
             Icons.access_time_rounded),
         if ((profile['bio'] as String? ?? '').isNotEmpty)
-          _DetailRow('Bio', profile['bio'] as String, Icons.info_rounded),
+          _DetailRow(
+              'Über sich', profile['bio'] as String, Icons.info_rounded),
+        _DetailRow('Kennung', widget.user.userId, Icons.fingerprint_rounded),
 
         if (_needsLink(profile)) _buildLinkSection(),
 
@@ -411,7 +419,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           _SectionLabel('Verwarnungen (${warnings.length})',
               Icons.warning_amber_rounded, Colors.orange),
           const SizedBox(height: 8),
-          ...warnings.take(5).map((w) {
+          ...warnings.map((w) {
             final wMap = w as Map<String, dynamic>;
             return Container(
               margin: const EdgeInsets.only(bottom: 6),
@@ -425,15 +433,14 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      wMap['reason'] as String? ?? '–',
-                      style:
-                          const TextStyle(color: Colors.white70, fontSize: 12),
+                      wMap['reason'] as String? ?? 'Ohne Grund',
+                      style: const TextStyle(color: Colors.white, fontSize: 14),
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${_fmtDate(wMap['created_at'])} · ${wMap['admin_username'] ?? 'Admin'}',
+                      '${_adminWhen(wMap['created_at'])}, von ${_warnedBy(wMap)}',
                       style:
-                          const TextStyle(color: Colors.white60, fontSize: 12),
+                          const TextStyle(color: Colors.white70, fontSize: 13),
                     ),
                   ]),
             );
@@ -442,11 +449,15 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
 
         if (actions.isNotEmpty) ...[
           const SizedBox(height: 16),
-          _SectionLabel('Letzte Admin-Aktionen (${actions.length})',
+          _SectionLabel('Was das Team getan hat (${actions.length})',
               Icons.history_rounded, widget.accentBright),
           const SizedBox(height: 8),
-          ...actions.take(5).map((a) {
-            final aMap = a as Map<String, dynamic>;
+          ...actions.map((a) {
+            final aMap = {
+              'target_username': widget.user.username,
+              ...Map<String, dynamic>.from(a as Map),
+            };
+            final extra = auditExtra(aMap);
             return Padding(
               padding: const EdgeInsets.only(bottom: 5),
               child: Row(children: [
@@ -455,8 +466,10 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
-                    '${aMap['action'] ?? '–'} · ${aMap['admin_username'] ?? 'Admin'} · ${_fmtDate(aMap['created_at'])}',
-                    style: const TextStyle(color: Colors.white54, fontSize: 12),
+                    '${auditSentence(aMap)}${extra.isEmpty ? '' : '\n$extra'}\n'
+                    '${_adminWhen(aMap['created_at'])}',
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 13, height: 1.35),
                   ),
                 ),
               ]),
@@ -467,7 +480,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
         // v124: Sensitive actions -- root_admin only.
         if (widget.isRootAdmin) ...[
           const SizedBox(height: 18),
-          _SectionLabel('Sensitive Aktionen (Root-Admin)',
+          _SectionLabel('Nur für Root-Admins',
               Icons.security_rounded, Colors.redAccent),
           const SizedBox(height: 8),
           Row(children: [
@@ -511,7 +524,8 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           ]),
           const SizedBox(height: 6),
           const Text(
-            'Jeder Klick wird im Audit-Log erfasst. Snapshot ist schreibgeschützt.',
+            'Beides steht danach im Protokoll. Beim Ansehen kannst du nichts '
+            'verändern.',
             style: TextStyle(color: Colors.white60, fontSize: 12),
           ),
         ],

@@ -19,8 +19,8 @@ const Map<String, List<List<String>>> _kRestrictionCategories = {
     ['earn_xp', 'Punkte sammeln', '⭐'],
   ],
   'Werkzeuge': [
-    ['spirit_tools', 'Spirit-Tools (alle)', '🔮'],
-    ['research_tools', 'Recherche-Tools (alle)', '🔍'],
+    ['spirit_tools', 'Alle Werkzeuge der Energie', '🔮'],
+    ['research_tools', 'Alle Recherche-Werkzeuge', '🔍'],
   ],
 };
 
@@ -44,18 +44,18 @@ class _RestrictionSheet extends StatefulWidget {
 class _RestrictionSheetState extends State<_RestrictionSheet> {
   final Set<String> _selected = {};
   final Map<String, Map<String, dynamic>> _active = {}; // scope -> row
-  final _reasonCtrl = TextEditingController(text: 'Regelverstoss');
+  final _reasonCtrl = TextEditingController(text: 'Regelverstoß');
   bool _loading = true;
   bool _busy = false;
   int _durationIdx = 2; // default 24h
   bool _all = false;
 
   static const _durLabels = [
-    '1 Std',
-    '24 Std',
+    '1 Stunde',
+    '24 Stunden',
     '7 Tage',
     '30 Tage',
-    'Permanent'
+    'Dauerhaft'
   ];
   static const _durHours = [1, 24, 168, 720, 0];
 
@@ -312,7 +312,7 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
         subtitle: Text(
           active
               ? 'Aktiv - ${_expiryLabel(_active['all']!)}'
-              : 'Sperrt sämtliche Funktionen (klassischer Ban)',
+              : 'Sperrt die ganze App',
           style: TextStyle(
               color: active ? Colors.redAccent : Colors.white60, fontSize: 12),
         ),

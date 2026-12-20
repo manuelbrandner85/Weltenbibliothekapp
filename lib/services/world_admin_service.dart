@@ -894,7 +894,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
       case 'admin':
         return 'Administrator';
       case 'content_editor':
-        return 'Content-Editor';
+        return 'Redaktion';
       case 'moderator':
         return 'Moderator';
       case 'user':
@@ -913,7 +913,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
     try {
       await AdminApiClient.instance.postJson(
         '/api/admin/users/$userId/mute',
-        body: {'reason': reason, 'durationMinutes': durationMinutes},
+        body: {'reason': reason, 'duration_h': (durationMinutes / 60).ceil()},
       );
       return true;
     } on AdminApiException catch (e) {
@@ -2258,23 +2258,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
-  /// Loescht eine einzelne Meldung/Report. NUR root_admin (Worker prueft Rolle).
-  static Future<bool> deleteReport(String reportId,
-      {String role = 'root_admin'}) async {
-    try {
-      await AdminApiClient.instance
-          .deleteJson('/api/admin/reports/$reportId', role: role);
-      return true;
-    } on AdminApiException catch (e) {
-      if (kDebugMode)
-        debugPrint('❌ deleteReport: ${e.statusCode} ${e.bodySnippet}');
-      return false;
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ deleteReport: $e');
-      return false;
-    }
-  }
-
   /// Loescht ALLE Meldungen (optional gefiltert nach status). NUR root_admin.
   static Future<bool> clearReports(
       {String? status, String role = 'root_admin'}) async {
@@ -2333,27 +2316,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
     } catch (e) {
       if (kDebugMode) debugPrint('❌ clearAuditLog: $e');
       return false;
-    }
-  }
-
-  /// Liest app_config (Update-Versionskonfiguration). Nur root_admin.
-  /// Returns Liste der Plattform-Zeilen (android, ios).
-  static Future<List<Map<String, dynamic>>?> getAppConfig() async {
-    try {
-      final data =
-          await AdminApiClient.instance.getJson('/api/admin/app-config');
-      final rows = data['rows'];
-      if (rows is List) {
-        return rows.cast<Map<String, dynamic>>();
-      }
-      return [];
-    } on AdminApiException catch (e) {
-      if (kDebugMode)
-        debugPrint('❌ getAppConfig: ${e.statusCode} ${e.bodySnippet}');
-      return null;
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ getAppConfig: $e');
-      return null;
     }
   }
 
@@ -2456,32 +2418,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
-  /// Laedt alle Artikel (global, optional gefiltert nach [world] und [status]).
-  /// [status] ∈ 'all'|'published'|'unpublished'
-  static Future<List<Map<String, dynamic>>?> getArticles({
-    String? world,
-    String status = 'all',
-    int limit = 100,
-  }) async {
-    try {
-      final qp = <String, String>{'status': status, 'limit': '$limit'};
-      if (world != null) qp['world'] = world;
-      final data = await AdminApiClient.instance.getJson(
-        '/api/admin/articles?${Uri(queryParameters: qp).query}',
-      );
-      final articles = data['articles'];
-      if (articles is List) return articles.cast<Map<String, dynamic>>();
-      return [];
-    } on AdminApiException catch (e) {
-      if (kDebugMode)
-        debugPrint('❌ getArticles: ${e.statusCode} ${e.bodySnippet}');
-      return null;
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ getArticles: $e');
-      return null;
-    }
-  }
-
   /// Aktualisiert Felder eines Artikels. [fields] darf
   /// title, content, excerpt, is_published, is_featured enthalten.
   static Future<bool> updateArticle({
@@ -2574,6 +2510,9 @@ extension WorldAdminServiceV162 on WorldAdminService {
     bool isPublished = true,
     String? editId,
     bool wasPublished = false,
+    String imageUrl = '',
+    String imageCredit = '',
+    DateTime? publishAt,
   }) async {
     return _articleWorkshop('save', {
       'title': title,
@@ -2583,6 +2522,9 @@ extension WorldAdminServiceV162 on WorldAdminService {
       if (category != null) 'category': category,
       if (tags != null) 'tags': tags,
       'is_published': isPublished,
+      'image_url': imageUrl,
+      'image_credit': imageCredit,
+      if (publishAt != null) 'publish_at': publishAt.toUtc().toIso8601String(),
       if (editId != null) 'edit_id': editId,
       if (editId != null) 'was_published': wasPublished,
     });
@@ -2613,11 +2555,13 @@ extension WorldAdminServiceV162 on WorldAdminService {
   static Future<List<Map<String, dynamic>>?> getArchiveVideos({
     String? world,
     String status = 'all',
+    String query = '',
     int limit = 200,
   }) async {
     try {
       final qp = <String, String>{'status': status, 'limit': '$limit'};
       if (world != null) qp['world'] = world;
+      if (query.isNotEmpty) qp['q'] = query;
       final data = await AdminApiClient.instance.getJson(
         '/api/admin/videos?${Uri(queryParameters: qp).query}',
       );
@@ -2952,22 +2896,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
   // v117: Antrags-Inbox + Loesch-Blacklist
   // ════════════════════════════════════════════════════════════════════
 
-  /// Laedt Antraege (Reaktivierung / Einspruch / Selbstloeschung).
-  /// [status] ∈ 'pending'|'approved'|'rejected'|'all'
-  static Future<List<Map<String, dynamic>>> getAccountRequests(
-      {String status = 'pending'}) async {
-    try {
-      final data = await AdminApiClient.instance
-          .getJson('/api/admin/account-requests?status=$status');
-      final list = data['requests'];
-      if (list is List) return list.cast<Map<String, dynamic>>();
-      return [];
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ getAccountRequests: $e');
-      return [];
-    }
-  }
-
   /// Bearbeitet einen Antrag. [approve] true = annehmen, false = ablehnen.
   static Future<bool> resolveAccountRequest({
     required String requestId,
@@ -2986,20 +2914,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
     } catch (e) {
       if (kDebugMode) debugPrint('❌ resolveAccountRequest: $e');
       return false;
-    }
-  }
-
-  /// Laedt die Loesch-Blacklist (geloeschte Identitaeten).
-  static Future<List<Map<String, dynamic>>> getDeletedIdentities() async {
-    try {
-      final data = await AdminApiClient.instance
-          .getJson('/api/admin/deleted-identities');
-      final list = data['identities'];
-      if (list is List) return list.cast<Map<String, dynamic>>();
-      return [];
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ getDeletedIdentities: $e');
-      return [];
     }
   }
 
@@ -3128,36 +3042,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
-  static Future<bool> createAnnouncement({
-    required String title,
-    required String body,
-    required DateTime runAt,
-    String? world,
-    bool push = false,
-    String? adminUsername,
-  }) async {
-    try {
-      final data = await AdminApiClient.instance.postJson(
-        '/api/admin/announcements',
-        body: {
-          'title': title,
-          'body': body,
-          'run_at': runAt.toUtc().toIso8601String(),
-          if (world != null) 'world': world,
-          'push': push,
-        },
-      );
-      return data['success'] as bool? ?? false;
-    } on AdminApiException catch (e) {
-      if (kDebugMode)
-        debugPrint('❌ createAnnouncement: ${e.statusCode} ${e.bodySnippet}');
-      return false;
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ createAnnouncement: $e');
-      return false;
-    }
-  }
-
   static Future<bool> deleteAnnouncement(String announcementId) async {
     try {
       final data = await AdminApiClient.instance
@@ -3215,34 +3099,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   // ── v123: Audit log with filter ───────────────────────────────────────────
 
-  static Future<List<Map<String, dynamic>>> getAuditLogFiltered({
-    String? actorId,
-    String? action,
-    DateTime? from,
-    DateTime? to,
-    int limit = 100,
-  }) async {
-    try {
-      final params = <String, String>{
-        'limit': '$limit',
-        if (actorId != null && actorId.isNotEmpty) 'actor': actorId,
-        if (action != null && action.isNotEmpty) 'action': action,
-        if (from != null) 'from': from.toUtc().toIso8601String(),
-        if (to != null) 'to': to.toUtc().toIso8601String(),
-      };
-      final qs = params.entries
-          .map((e) => '${e.key}=${Uri.encodeQueryComponent(e.value)}')
-          .join('&');
-      final data =
-          await AdminApiClient.instance.getJson('/api/admin/audit-log?$qs');
-      final list = data['entries'] as List? ?? data['log'] as List? ?? [];
-      return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ getAuditLogFiltered: $e');
-      return [];
-    }
-  }
-
   // ── v123: Undo last action ────────────────────────────────────────────────
 
   static Future<bool> undoAuditEntry(String entryId) async {
@@ -3261,27 +3117,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
   }
 
   // ── v123: Bulk-Warn ───────────────────────────────────────────────────────
-
-  static Future<bool> bulkWarnUsers({
-    required List<String> userIds,
-    required String reason,
-    String? adminUsername,
-  }) async {
-    try {
-      final data = await AdminApiClient.instance.postJson(
-        '/api/admin/users/bulk-warn',
-        body: {'user_ids': userIds, 'reason': reason},
-      );
-      return data['success'] as bool? ?? false;
-    } on AdminApiException catch (e) {
-      if (kDebugMode)
-        debugPrint('❌ bulkWarnUsers: ${e.statusCode} ${e.bodySnippet}');
-      return false;
-    } catch (e) {
-      if (kDebugMode) debugPrint('❌ bulkWarnUsers: $e');
-      return false;
-    }
-  }
 
   static Future<bool> bulkChangeRole({
     required List<String> userIds,

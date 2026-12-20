@@ -1,4 +1,4 @@
-import { logAudit } from '../../lib/admin-helpers.js';
+import { containsFilter, logAudit } from '../../lib/admin-helpers.js';
 import { aiJson } from '../../lib/ai.js';
 import { frageKis } from '../../lib/ki-kette.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
@@ -526,6 +526,8 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
           if (status !== 'all' && VIDEO_STATUSES.has(status)) {
             filter += `&status=eq.${status}`;
           }
+          const search = containsFilter(url.searchParams.get('q'), ['youtube_title', 'raw_title', 'category']);
+          if (search) filter += `&${search}`;
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/archive_videos?select=*${filter}&order=created_at.desc&limit=${limit}`,
             { headers: svcHeaders }

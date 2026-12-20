@@ -291,7 +291,7 @@ class _ActivityTile extends StatelessWidget {
     'edit_message': 'Nachricht bearbeitet',
     'delete_message': 'Nachricht gelöscht',
     'promote': 'Zum Admin befördert',
-    'demote': 'Degradiert',
+    'demote': 'Zurückgestuft',
     'ban': 'Nutzer gesperrt',
     'unban': 'Sperre aufgehoben',
   };
@@ -415,7 +415,7 @@ class _UserTile extends StatelessWidget {
         'admin' => '🛡️ Admin',
         'content_editor' => '✍️ Editor',
         'moderator' => '🧹 Mod',
-        _ => '👤 User',
+        _ => '👤 Mitglied',
       };
 
   // Erlaubte Rollen-Ziele abhaengig von Berechtigung. Root-Admin darf zu
@@ -432,9 +432,9 @@ class _UserTile extends StatelessWidget {
   static String _roleMenuLabel(String r) => switch (r) {
         'root_admin' => '👑 Root-Admin',
         'admin' => '🛡️ Admin',
-        'content_editor' => '✍️ Content-Editor',
+        'content_editor' => '✍️ Redaktion',
         'moderator' => '🧹 Moderator',
-        'user' => '👤 User',
+        'user' => '👤 Mitglied',
         _ => r,
       };
 
@@ -525,10 +525,10 @@ class _UserTile extends StatelessWidget {
                 // v123: Shadow-ban Badge
                 if (user.isShadowBanned)
                   const _MiniPill(
-                    label: '👻 Shadow',
+                    label: '👻 Unsichtbar',
                     color: Color(0xFFAD22C5),
                     tooltip:
-                        'Shadow-gesperrt: Nutzer sieht eigene Posts, andere nicht',
+                        'Unsichtbar: Die Person sieht ihre Beiträge, andere nicht',
                   ),
                 // v123: Mute Badge
                 if (user.isMuted)
@@ -649,7 +649,7 @@ class _UserTile extends StatelessWidget {
                     if (AppRoles.canPromoteDemote(actorRole) &&
                         user.isAdmin &&
                         !user.isRootAdmin)
-                      _ActionBtn(Icons.arrow_downward_rounded, 'Degradieren',
+                      _ActionBtn(Icons.arrow_downward_rounded, 'Zurückstufen',
                           Colors.orange, onDemote),
                     // Ban/Unban fuer Moderator+.
                     if (AppRoles.canBanUsers(actorRole))
@@ -684,7 +684,7 @@ class _UserTile extends StatelessWidget {
                     if (onShadowBan != null)
                       _ActionBtn(
                         Icons.visibility_off_rounded,
-                        user.isShadowBanned ? 'Shadow auf' : 'Shadow-Ban',
+                        user.isShadowBanned ? 'Sichtbar' : 'Unsichtbar',
                         const Color(0xFFAD22C5),
                         onShadowBan!,
                       ),
@@ -856,11 +856,11 @@ class _BulkActionBar extends StatelessWidget {
                 Icons.arrow_upward, 'Befördern', Colors.green, onPromote),
             const SizedBox(width: 6),
             _ActionBtn(
-                Icons.arrow_downward, 'Degradieren', Colors.orange, onDemote),
+                Icons.arrow_downward, 'Zurückstufen', Colors.orange, onDemote),
             const SizedBox(width: 6),
             _ActionBtn(Icons.block, 'Bannen', Colors.red, onBan),
             const SizedBox(width: 6),
-            _ActionBtn(Icons.lock_open, 'Entbannen', Colors.teal, onUnban),
+            _ActionBtn(Icons.lock_open, 'Entsperren', Colors.teal, onUnban),
             if (onWarn != null) ...[
               const SizedBox(width: 6),
               _ActionBtn(Icons.warning_amber_rounded, 'Verwarnen',
@@ -895,19 +895,19 @@ class _BulkActionBar extends StatelessWidget {
 class _ChatMsgTile extends StatelessWidget {
   final Map<String, dynamic> msg;
   final Color accent, accentBright;
-  final VoidCallback onDelete, onBan;
+  final VoidCallback onDelete, onMute;
   const _ChatMsgTile(
       {required this.msg,
       required this.accent,
       required this.accentBright,
       required this.onDelete,
-      required this.onBan});
+      required this.onMute});
 
   @override
   Widget build(BuildContext context) {
     final username = (msg['username'] ?? 'Anonym').toString();
     final content = (msg['content'] ?? msg['message'] ?? '').toString();
-    final ts = _fmt(msg['created_at'] ?? msg['timestamp'] ?? '');
+    final ts = _fmt('${msg['created_at'] ?? msg['timestamp'] ?? ''}');
     final emoji =
         (msg['avatarEmoji'] ?? msg['avatar_emoji'] ?? '👤').toString();
 
@@ -950,7 +950,7 @@ class _ChatMsgTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(content,
                 style: const TextStyle(
-                    color: Colors.white70, fontSize: 13, height: 1.4),
+                    color: Colors.white, fontSize: 14, height: 1.4),
                 maxLines: 5,
                 overflow: TextOverflow.ellipsis),
           ]),
@@ -959,20 +959,15 @@ class _ChatMsgTile extends StatelessWidget {
         Column(children: [
           IconButton(
             icon: const Icon(Icons.delete_rounded,
-                color: Colors.redAccent, size: 20),
+                color: Colors.redAccent, size: 22),
             tooltip: 'Nachricht löschen',
             onPressed: onDelete,
-            padding: const EdgeInsets.all(4),
-            constraints: const BoxConstraints(),
           ),
-          const SizedBox(height: 4),
           IconButton(
-            icon:
-                const Icon(Icons.block_rounded, color: Colors.orange, size: 20),
-            tooltip: 'Sender sperren',
-            onPressed: onBan,
-            padding: const EdgeInsets.all(4),
-            constraints: const BoxConstraints(),
+            icon: const Icon(Icons.volume_off_rounded,
+                color: Colors.orange, size: 22),
+            tooltip: '24 Stunden stummschalten',
+            onPressed: onMute,
           ),
         ]),
       ]),
@@ -982,6 +977,7 @@ class _ChatMsgTile extends StatelessWidget {
   String _fmt(String ts) {
     try {
       final dt = DateTime.parse(ts).toLocal();
+      if (DateTime.now().difference(dt).inHours >= 20) return _adminWhen(ts);
       return '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
     } catch (_) {
       return '';

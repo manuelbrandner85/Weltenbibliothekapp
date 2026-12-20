@@ -140,7 +140,7 @@ class _SpiritStatsTabState extends State<_SpiritStatsTab> {
                     Icons.auto_awesome_rounded, widget.accent)),
             const SizedBox(width: 10),
             Expanded(
-                child: _MiniMetric('Unique User', '$totalUsers',
+                child: _MiniMetric('Personen', '$totalUsers',
                     Icons.people_rounded, const Color(0xFF0086FC))),
           ]),
           const SizedBox(height: 10),
@@ -569,7 +569,7 @@ class _ProgressBranch extends StatelessWidget {
                               fontSize: 15)),
                       Text(
                           branches.isEmpty
-                              ? 'Keine Branches'
+                              ? 'Keine Themen'
                               : branches
                                   .map(
                                       (b) => '${b['branch']} (${b['modules']})')
@@ -583,10 +583,10 @@ class _ProgressBranch extends StatelessWidget {
           const SizedBox(height: 20),
 
           // Branch-Stats
-          _SectionLabel('Branches', Icons.account_tree_rounded, accent),
+          _SectionLabel('Themen', Icons.account_tree_rounded, accent),
           const SizedBox(height: 10),
           if (branches.isEmpty)
-            _EmptyHint('Keine Branch-Daten.')
+            _EmptyHint('Noch keine Zahlen zu den Themen.')
           else
             ...branches.map((b) {
               final m = b as Map<String, dynamic>;

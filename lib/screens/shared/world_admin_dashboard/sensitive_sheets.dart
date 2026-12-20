@@ -89,7 +89,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
     if (data == null) {
       setState(() {
         _loading = false;
-        _error = 'Snapshot konnte nicht geladen werden.';
+        _error = 'Das ließ sich nicht laden. Bitte nochmal versuchen.';
       });
     } else {
       setState(() {
@@ -444,7 +444,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
           Expanded(
             child: Text(
               'DSGVO-Hinweis: Pseudonyme Hash-Werte, keine Klartext-IPs. '
-              'Aufbewahrung 90 Tage. Jede Abfrage wird im Audit-Log protokolliert.',
+              'Wird 90 Tage aufgehoben. Jedes Ansehen steht im Protokoll.',
               style: TextStyle(
                   color: Colors.amber.shade100,
                   fontSize: 12,

@@ -21,6 +21,7 @@ class KnowledgeEntry {
   final List<String> tags;
   final DateTime createdAt;
   final String? imageUrl;
+  final String? imageCredit;
   final String? author;
   final int? yearPublished;
   final String? sourceUrl;
@@ -41,6 +42,7 @@ class KnowledgeEntry {
     required this.tags,
     required this.createdAt,
     this.imageUrl,
+    this.imageCredit,
     this.author,
     this.yearPublished,
     this.sourceUrl,
@@ -61,6 +63,7 @@ class KnowledgeEntry {
       'tags': tags,
       'created_at': createdAt.toIso8601String(),
       'image_url': imageUrl,
+      if (imageCredit != null) 'image_credit': imageCredit,
       'author': author,
       'year_published': yearPublished,
       'source_url': sourceUrl,
@@ -84,6 +87,7 @@ class KnowledgeEntry {
               [],
       createdAt: DateTime.parse(json['created_at'] as String),
       imageUrl: json['image_url'] as String?,
+      imageCredit: json['image_credit'] as String?,
       author: json['author'] as String?,
       yearPublished: json['year_published'] as int?,
       sourceUrl: json['source_url'] as String?,
@@ -104,6 +108,7 @@ class KnowledgeEntry {
     List<String>? tags,
     DateTime? createdAt,
     String? imageUrl,
+    String? imageCredit,
     String? author,
     int? yearPublished,
     String? sourceUrl,
@@ -122,6 +127,7 @@ class KnowledgeEntry {
       tags: tags ?? this.tags,
       createdAt: createdAt ?? this.createdAt,
       imageUrl: imageUrl ?? this.imageUrl,
+      imageCredit: imageCredit ?? this.imageCredit,
       author: author ?? this.author,
       yearPublished: yearPublished ?? this.yearPublished,
       sourceUrl: sourceUrl ?? this.sourceUrl,

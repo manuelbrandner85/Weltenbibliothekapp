@@ -424,7 +424,7 @@ class _AdminHubState extends State<_AdminHub> {
           icon: Icons.dns_rounded,
           title: 'Server',
           value: healthText,
-          sub: 'Worker, Datenbank, Live',
+          sub: 'Server, Datenbank, Live',
           color: healthColor,
         ),
       ),

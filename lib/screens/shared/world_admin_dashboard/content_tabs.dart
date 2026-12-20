@@ -15,10 +15,20 @@ class _ContentInsightsTab extends StatefulWidget {
   // Admin) -> es wird NUR der Video-Manager gezeigt, ohne die anderen
   // Content-Sub-Tabs (Editor/Artikel).
   final bool videosOnly;
+
+  /// May delete articles (admins).
+  final bool canDelete;
+
+  /// 0 modules, 1 articles, 2 videos.
+  final int initialTab;
+  final String initialQuery;
   const _ContentInsightsTab({
     required this.accent,
     required this.accentBright,
     this.videosOnly = false,
+    this.canDelete = false,
+    this.initialTab = 0,
+    this.initialQuery = '',
   });
 
   @override
@@ -37,7 +47,8 @@ class _ContentInsightsTabState extends State<_ContentInsightsTab>
     //   - "Meldungen" lebt jetzt einmalig unter Moderation.
     //   - "Fortschritt" lebt jetzt unter Insights.
     if (!widget.videosOnly) {
-      _ctrl = TabController(length: 3, vsync: this);
+      _ctrl = TabController(
+          length: 3, vsync: this, initialIndex: widget.initialTab);
     }
   }
 
@@ -53,7 +64,9 @@ class _ContentInsightsTabState extends State<_ContentInsightsTab>
     // Content-Edit-Recht).
     if (widget.videosOnly) {
       return _VideoManagerTab(
-          accent: widget.accent, accentBright: widget.accentBright);
+          accent: widget.accent,
+          accentBright: widget.accentBright,
+          initialQuery: widget.initialQuery);
     }
     return Column(children: [
       Container(
@@ -67,7 +80,7 @@ class _ContentInsightsTabState extends State<_ContentInsightsTab>
           labelStyle:
               const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
           tabs: const [
-            Tab(icon: Icon(Icons.edit_note_rounded, size: 16), text: 'Editor'),
+            Tab(icon: Icon(Icons.edit_note_rounded, size: 16), text: 'Module'),
             Tab(icon: Icon(Icons.article_rounded, size: 16), text: 'Artikel'),
             Tab(
                 icon: Icon(Icons.play_circle_outline_rounded, size: 16),
@@ -82,9 +95,16 @@ class _ContentInsightsTabState extends State<_ContentInsightsTab>
             _ModuleEditorTab(
                 accent: widget.accent, accentBright: widget.accentBright),
             _ArticleManagerTab(
-                accent: widget.accent, accentBright: widget.accentBright),
+                accent: widget.accent,
+                accentBright: widget.accentBright,
+                canDelete: widget.canDelete,
+                initialQuery:
+                    widget.initialTab == 1 ? widget.initialQuery : ''),
             _VideoManagerTab(
-                accent: widget.accent, accentBright: widget.accentBright),
+                accent: widget.accent,
+                accentBright: widget.accentBright,
+                initialQuery:
+                    widget.initialTab == 2 ? widget.initialQuery : ''),
           ],
         ),
       ),
@@ -209,14 +229,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
         text: module['youtube_search_query']?.toString() ?? '');
     final freq = TextEditingController(
         text: module['audio_frequency_hz']?.toString() ?? '');
-    // test_questions als formatiertes JSON (Array)
-    final testQraw = module['test_questions'];
-    final testQJson = testQraw == null
-        ? '[]'
-        : (testQraw is String
-            ? testQraw
-            : const JsonEncoder.withIndent('  ').convert(testQraw));
-    final testQ = TextEditingController(text: testQJson);
+    final questions = quizQuestions(module['test_questions']);
 
     bool saving = false;
 
@@ -268,39 +281,34 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                     color: Colors.white.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Text(moduleType.toUpperCase(),
+                  child: Text(_adminWorldName(moduleType),
                       style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 12,
-                          letterSpacing: 1)),
+                          color: Colors.white70, fontSize: 13)),
                 ),
               ]),
               const SizedBox(height: 14),
-              _editorField('Title', title),
-              _editorField('Subtitle', subtitle),
-              _editorField('Theory Content (Markdown OK)', theory, maxLines: 8),
-              _editorField('Case Study', caseStudy, maxLines: 4),
-              _editorField('Exercise Description', exercise, maxLines: 5),
+              _editorField('Titel', title),
+              _editorField('Untertitel', subtitle),
+              _editorField('Lerntext', theory, maxLines: 8),
+              _editorField('Beispiel', caseStudy, maxLines: 4),
+              _editorField('Übung', exercise, maxLines: 5),
               Row(children: [
                 Expanded(
-                    child: _editorField('Dauer (Min.)', duration,
+                    child: _editorField('Dauer in Minuten', duration,
                         keyboardType: TextInputType.number)),
                 const SizedBox(width: 10),
                 Expanded(
-                    child: _editorField('XP-Reward', xp,
+                    child: _editorField('Punkte', xp,
                         keyboardType: TextInputType.number)),
               ]),
-              _editorField('YouTube-Suchquery', youtube),
-              _editorField('Audio-Frequenz Hz (z.B. 432)', freq,
+              _editorField('Danach wird auf YouTube gesucht', youtube),
+              _editorField('Ton in Hertz, zum Beispiel 432', freq,
                   keyboardType: TextInputType.number),
               const SizedBox(height: 8),
-              _editorField(
-                'Test-Fragen (JSON-Array)',
-                testQ,
-                maxLines: 10,
-                hint:
-                    '[{"question":"...","options":["A","B","C"],"correct_index":0}]',
-              ),
+              _QuizForm(
+                  questions: questions,
+                  accent: widget.accent,
+                  accentBright: widget.accentBright),
               const SizedBox(height: 22),
               Row(children: [
                 Expanded(
@@ -321,6 +329,12 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                     onPressed: saving
                         ? null
                         : () async {
+                            final problem = quizProblem(questions);
+                            if (problem != null) {
+                              await _tellAdmin(
+                                  ctx, 'Das Quiz ist noch nicht fertig', problem);
+                              return;
+                            }
                             setSheet(() => saving = true);
                             final payload = <String, dynamic>{
                               'title': title.text.trim(),
@@ -339,14 +353,11 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                             if (x != null) payload['xp_reward'] = x;
                             final f = double.tryParse(freq.text.trim());
                             if (f != null) payload['audio_frequency_hz'] = f;
-                            // test_questions: parse JSON, fallback to raw string
-                            final tqRaw = testQ.text.trim();
-                            if (tqRaw.isNotEmpty) {
-                              try {
-                                payload['test_questions'] = jsonDecode(tqRaw);
-                              } catch (_) {
-                                payload['test_questions'] = tqRaw;
-                              }
+                            // An unreadable old quiz stays as it is until
+                            // somebody writes new questions.
+                            if (questions.isNotEmpty ||
+                                module['test_questions'] is List) {
+                              payload['test_questions'] = questions;
                             }
 
                             try {
@@ -368,26 +379,24 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                                 Navigator.pop(ctx);
                                 ScaffoldMessenger.of(context)
                                     .showSnackBar(SnackBar(
-                                  content: Text('✅ $moduleCode gespeichert'),
+                                  content: Text('Modul gespeichert.'),
                                   backgroundColor: const Color(0xFF3A3220),
                                 ));
                                 _load();
                               } else {
                                 setSheet(() => saving = false);
-                                ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                                  content: Text('Speichern hat nicht geklappt: '
-                                      '${_adminHttpErr(res.statusCode, res.body)}'),
-                                  backgroundColor: Colors.redAccent,
-                                ));
+                                await _tellAdmin(
+                                    ctx,
+                                    'Speichern hat nicht geklappt',
+                                    _adminHttpErr(res.statusCode, res.body));
                               }
                             } catch (e) {
                               setSheet(() => saving = false);
                               if (!ctx.mounted) return;
-                              ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                                content:
-                                    Text('Netzwerk. Bitte erneut versuchen.'),
-                                backgroundColor: Colors.redAccent,
-                              ));
+                              await _tellAdmin(
+                                  ctx,
+                                  'Speichern hat nicht geklappt',
+                                  _adminErr(e, what: 'Das Speichern'));
                             }
                           },
                     icon: saving
@@ -422,10 +431,10 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
         maxLines: maxLines,
         keyboardType: keyboardType,
         style: const TextStyle(
-            color: Colors.white, fontSize: 13, fontFamily: 'monospace'),
+            color: Colors.white, fontSize: 14, height: 1.4),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: const TextStyle(color: Colors.white60, fontSize: 12),
+          labelStyle: const TextStyle(color: Colors.white70, fontSize: 14),
           hintText: hint,
           hintStyle: const TextStyle(color: Colors.white60, fontSize: 12),
           isDense: true,
@@ -470,16 +479,11 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
         ),
       );
     }
-    final vorhangModules =
-        (((_data?['vorhang'] as Map?)?['modules'] as List?) ?? const [])
-            .cast<Map<String, dynamic>>();
-    final ursprungModules =
-        (((_data?['ursprung'] as Map?)?['modules'] as List?) ?? const [])
-            .cast<Map<String, dynamic>>();
-
     final all = <Map<String, dynamic>>[
-      ...vorhangModules.map((m) => {...m, '__type': 'vorhang'}),
-      ...ursprungModules.map((m) => {...m, '__type': 'ursprung'}),
+      for (final w in _artikelWelten.keys)
+        if (_data?[w] is Map && _data![w]['modules'] is List)
+          for (final m in _data![w]['modules'] as List)
+            if (m is Map) {...Map<String, dynamic>.from(m), '__type': w},
     ];
 
     final filtered = all.where((m) {
@@ -504,7 +508,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
             controller: _searchCtrl,
             style: const TextStyle(color: Colors.white, fontSize: 13),
             decoration: InputDecoration(
-              hintText: 'Suche Code / Title / Branch',
+              hintText: 'Titel, Thema oder Nummer suchen',
               hintStyle: const TextStyle(color: Colors.white60, fontSize: 13),
               prefixIcon: const Icon(Icons.search_rounded,
                   color: Colors.white38, size: 18),
@@ -529,8 +533,8 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
             onChanged: (v) => setState(() => _search = v),
           ),
           const SizedBox(height: 8),
-          Row(children: [
-            ...['all', 'vorhang', 'ursprung'].map((t) {
+          Wrap(runSpacing: 6, children: [
+            ...['all', ..._artikelWelten.keys].map((t) {
               final sel = _typeFilter == t;
               return Padding(
                 padding: const EdgeInsets.only(right: 6),
@@ -560,9 +564,11 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                 ),
               );
             }),
-            const Spacer(),
-            Text('${filtered.length}/${all.length}',
-                style: const TextStyle(color: Colors.white60, fontSize: 12)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+              child: Text('${filtered.length} Module',
+                  style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            ),
           ]),
         ]),
       ),
@@ -591,7 +597,8 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                     final code = m['code']?.toString() ?? '';
                     final title = m['title']?.toString() ?? code;
                     final branch = m['branch']?.toString() ?? '';
-                    final xpReward = (m['xp_reward'] ?? 0) as int;
+                    final xpReward =
+                        int.tryParse('${m['xp_reward'] ?? 0}') ?? 0;
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Material(
@@ -612,9 +619,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 6, vertical: 2),
                                 decoration: WBBoxDecoration(
-                                  color: type == 'vorhang'
-                                      ? Colors.purple.withValues(alpha: 0.2)
-                                      : Colors.teal.withValues(alpha: 0.2),
+                                  color: widget.accent.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(code,
@@ -647,7 +652,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                                     ]),
                               ),
                               if (xpReward > 0)
-                                Text('+$xpReward',
+                                Text('$xpReward P.',
                                     style: const TextStyle(
                                         color: Color(0xFFFFC107),
                                         fontSize: 12,
@@ -673,7 +678,11 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
 // =============================================================================
 class _VideoManagerTab extends StatefulWidget {
   final Color accent, accentBright;
-  const _VideoManagerTab({required this.accent, required this.accentBright});
+  final String initialQuery;
+  const _VideoManagerTab(
+      {required this.accent,
+      required this.accentBright,
+      this.initialQuery = ''});
   @override
   State<_VideoManagerTab> createState() => _VideoManagerTabState();
 }
@@ -683,6 +692,15 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
   bool _loading = true;
   String _worldFilter = 'all';
   String _statusFilter = 'all';
+  late final _search = TextEditingController(text: widget.initialQuery);
+  Timer? _typing;
+
+  @override
+  void dispose() {
+    _typing?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -693,12 +711,15 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
   Future<void> _load() async {
     if (!mounted) return;
     setState(() => _loading = true);
+    final q = _search.text.trim();
     final rows = await WorldAdminServiceV162.getArchiveVideos(
       world: _worldFilter == 'all' ? null : _worldFilter,
       status: _statusFilter,
-      limit: 200,
+      query: q,
+      limit: 500,
     );
-    if (mounted) {
+    // A newer search has its own answer.
+    if (mounted && q == _search.text.trim()) {
       setState(() {
         _videos = rows;
         _loading = false;
@@ -923,7 +944,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                       controller: moduleCodeCtrl,
                       style: const TextStyle(color: Colors.white, fontSize: 13),
                       decoration: InputDecoration(
-                        labelText: 'Modul-Code (z.B. V-03)',
+                        labelText: 'Nummer des Moduls, zum Beispiel V-03',
                         labelStyle: const TextStyle(
                             color: Colors.white60, fontSize: 12),
                         filled: true,
@@ -985,6 +1006,18 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
   Widget build(BuildContext context) {
     final videos = _videos ?? [];
     return Column(children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 2),
+        child: _AdminSearchField(
+          controller: _search,
+          hint: 'Video suchen',
+          onChanged: (_) {
+            setState(() {});
+            _typing?.cancel();
+            _typing = Timer(const Duration(milliseconds: 400), _load);
+          },
+        ),
+      ),
       // Filter-Leiste
       Container(
         color: const Color(0xFF100E0C),
@@ -1049,9 +1082,10 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
             ? const WBLoading()
             : _videos == null
                 ? const _EmptyHint(
-                    'Laden fehlgeschlagen. Ziehe zum Aktualisieren.')
+                    'Die Videos ließen sich nicht laden. Tippe oben auf '
+                    'Aktualisieren.')
                 : videos.isEmpty
-                    ? const _EmptyHint('Keine Videos. Tippe + zum Einpflegen.')
+                    ? const _EmptyHint('Hier ist kein Video.')
                     : RefreshIndicator(
                         onRefresh: _load,
                         color: widget.accent,
@@ -1140,11 +1174,16 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                               WrapCrossAlignment.center,
                                           children: [
                                             _MiniPill(
-                                                label: status,
+                                                label: const {
+                                                      'confirmed': 'Sichtbar',
+                                                      'pending': 'Wartet',
+                                                      'rejected': 'Versteckt',
+                                                    }[status] ??
+                                                    status,
                                                 color: statusColor),
                                             for (final w in worlds)
                                               _MiniPill(
-                                                  label: w,
+                                                  label: _adminWorldName(w),
                                                   color: widget.accent
                                                       .withValues(alpha: 0.7)),
                                             if (category != null)
@@ -1347,7 +1386,29 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
 
   // C1: KI-Video-Vorschläge als Bottom-Sheet.
   Future<void> _openVideoSuggestions() async {
-    final world = _worldFilter == 'all' ? 'materie' : _worldFilter;
+    var world = _worldFilter;
+    if (world == 'all') {
+      final picked = await showDialog<String>(
+        context: context,
+        builder: (ctx) => SimpleDialog(
+          backgroundColor: const Color(0xFF161311),
+          title: const Text('Für welche Welt?',
+              style: TextStyle(color: Colors.white, fontSize: 18)),
+          children: [
+            for (final w in _artikelWelten.entries)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, w.key),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                child: Text(w.value,
+                    style: const TextStyle(color: Colors.white, fontSize: 16)),
+              ),
+          ],
+        ),
+      );
+      if (picked == null || !mounted) return;
+      world = picked;
+    }
     setState(() => _suggestBusy = true);
     final candidates =
         await WorldAdminServiceV162.aiSuggestVideos(world: world);

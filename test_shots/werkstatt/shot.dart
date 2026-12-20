@@ -37,6 +37,7 @@ Future<void> werkstattSetUp({Map<String, Object> prefs = const {}}) async {
 Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
     {double height = 2340,
     String folder = 'werkstatt',
+    Future<void> Function()? open,
     void Function()? check}) async {
   final safe = name.replaceAll(RegExp(r'[^a-z0-9_]'), '_');
   tester.view.physicalSize = Size(1080, height);
@@ -57,6 +58,12 @@ Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
     await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 250)));
     await tester.pump(const Duration(milliseconds: 400));
+  }
+  if (open != null) {
+    await open();
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(milliseconds: 400));
+    }
   }
   await tester.runAsync(() async {
     final box =

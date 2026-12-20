@@ -14,6 +14,7 @@ export const REPORT_STATUSES = ['open', 'reviewing', 'resolved', 'dismissed'];
 export const REPORT_TYPES = ['bug', 'content', 'feedback', 'voice'];
 export const REPORT_WORLDS = ['materie', 'energie', 'vorhang', 'ursprung', 'meta'];
 const REASON_CODES = ['spam', 'hate', 'abuse', 'misinfo', 'other'];
+const REASON_TEXT = { spam: 'Werbung', hate: 'Hass', abuse: 'Beleidigung', misinfo: 'Falsche Angaben' };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Chat message ids are UUIDs; very old rows may be numeric.
@@ -118,6 +119,7 @@ export function chatReportToInbox(r) {
       world: r.world || null,
       room_id: r.room_id || null,
       author: r.target_user || null,
+      author_id: r.author_id || null,
       reason: r.reason || 'other',
     },
   };
@@ -133,7 +135,7 @@ export function postReportToInbox(r, post) {
     severity: 'medium',
     title: `Beitrag gemeldet${r.author_username ? ` (von @${r.author_username})` : ''}`,
     body: [post ? `Beitrag: "${text}"` : 'Beitrag: (nicht mehr vorhanden)',
-      r.reason && r.reason !== 'other' ? `Grund: ${r.reason}` : null,
+      r.reason && r.reason !== 'other' ? `Grund: ${REASON_TEXT[r.reason] || r.reason}` : null,
       r.notes ? `Notiz: ${r.notes}` : null].filter(Boolean).join('\n\n'),
     user_id: r.reporter_id || null,
     username: r.reporter_name || r.reporter_id || null,
@@ -147,6 +149,7 @@ export function postReportToInbox(r, post) {
       kind: EXTRA_SOURCES.post.kind,
       world: post?.world || null,
       author: r.author_username || null,
+      author_id: post?.user_id || null,
       reason: r.reason || 'other',
     },
   };
@@ -216,7 +219,7 @@ export async function loadReportInbox(svcHeaders, { status, type, limit = 50 } =
     const ids = [...new Set(postRows.map((r) => r.post_id).filter((id) => UUID.test(String(id))))];
     const postsById = {};
     if (ids.length) {
-      const res = await readRows(`community_posts?select=id,content,world,username&id=in.(${ids.join(',')})`, svcHeaders);
+      const res = await readRows(`community_posts?select=id,content,world,username,user_id&id=in.(${ids.join(',')})`, svcHeaders);
       for (const p of res.rows) postsById[p.id] = p;
     }
     posts = postRows.map((r) => postReportToInbox(r, postsById[r.post_id] || null));

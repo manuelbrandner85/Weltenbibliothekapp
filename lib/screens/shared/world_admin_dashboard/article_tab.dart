@@ -20,8 +20,16 @@ class _ArticleManagerTab extends StatefulWidget {
 
   /// Sample rows for preview pictures; nothing is loaded then.
   final List<Map<String, dynamic>>? sample;
+
+  /// May delete articles for good (admins).
+  final bool canDelete;
+  final String initialQuery;
   const _ArticleManagerTab(
-      {required this.accent, required this.accentBright, this.sample});
+      {required this.accent,
+      required this.accentBright,
+      this.canDelete = false,
+      this.initialQuery = '',
+      this.sample});
   @override
   State<_ArticleManagerTab> createState() => _ArticleManagerTabState();
 }
@@ -32,11 +40,20 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
   String _worldFilter = 'all';
   String _statusFilter = 'all';
   final Set<String> _busy = {};
+  late final _search = TextEditingController(text: widget.initialQuery);
+  Timer? _typing;
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _typing?.cancel();
+    _search.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -48,13 +65,20 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
     if (!mounted) return;
     setState(() => _loading = true);
     final world = _worldFilter, status = _statusFilter;
+    final q = _search.text.trim();
     final rows = await WorldAdminServiceV162.getArticles(
       world: world == 'all' ? null : world,
       status: status,
+      query: q,
       limit: 200,
     );
     // A newer filter has its own answer.
-    if (!mounted || world != _worldFilter || status != _statusFilter) return;
+    if (!mounted ||
+        world != _worldFilter ||
+        status != _statusFilter ||
+        q != _search.text.trim()) {
+      return;
+    }
     setState(() {
       _articles = rows;
       _loading = false;
@@ -80,14 +104,32 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
       Map<String, dynamic> a, Map<String, dynamic> fields, String done) async {
     final id = '${a['id'] ?? ''}';
     if (id.isEmpty || _busy.contains(id)) return;
+    await _run(id, () => AdminDashboardApi.updateArticle(id, fields), done);
+  }
+
+  Future<void> _run(
+      String id, Future<void> Function() action, String done) async {
     setState(() => _busy.add(id));
-    final ok = await WorldAdminServiceV162.updateArticle(
-        articleId: id, fields: fields);
-    if (!mounted) return;
-    setState(() => _busy.remove(id));
-    _snack(ok ? done : 'Das hat nicht geklappt. Bitte nochmal versuchen.',
-        ok: ok);
-    if (ok) _load();
+    try {
+      await action();
+      _snack(done);
+      if (mounted) _load();
+    } catch (e) {
+      _snack(_adminErr(e, what: 'Das Speichern'), ok: false);
+    }
+    if (mounted) setState(() => _busy.remove(id));
+  }
+
+  Future<void> _delete(Map<String, dynamic> a) async {
+    final id = '${a['id'] ?? ''}';
+    if (id.isEmpty || _busy.contains(id)) return;
+    final sure = await _askAdmin(context,
+        title: 'Artikel löschen?',
+        text: '„${a['title'] ?? ''}“ ist danach für immer weg. Soll ihn nur '
+            'gerade niemand sehen, wähle „Zurückziehen“.');
+    if (!sure || !mounted) return;
+    await _run(
+        id, () => AdminDashboardApi.deleteArticle(id), 'Artikel gelöscht.');
   }
 
   void _togglePublished(Map<String, dynamic> a) {
@@ -168,6 +210,9 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
     final featured = a['is_featured'] == true;
     final busy = _busy.contains('${a['id']}');
     final world = '${a['world'] ?? ''}';
+    final image = '${a['image_url'] ?? ''}';
+    final planned = published ? '' : '${a['publish_at'] ?? ''}';
+    final views = (a['view_count'] as num?)?.toInt() ?? 0;
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(14, 12, 6, 6),
@@ -179,14 +224,22 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(
           padding: const EdgeInsets.only(right: 8),
-          child: Text('${a['title'] ?? '–'}',
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                  height: 1.3,
-                  fontSize: 15)),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (image.isNotEmpty) ...[
+              _ArticleThumb(image, width: 76, height: 56),
+              const SizedBox(width: 12),
+            ],
+            Expanded(
+              child: Text('${a['title'] ?? '–'}',
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                      height: 1.3,
+                      fontSize: 15)),
+            ),
+          ]),
         ),
         const SizedBox(height: 8),
         Wrap(
@@ -195,16 +248,28 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             _MiniPill(
-                label: published ? 'Veröffentlicht' : 'Entwurf',
-                color: published ? _kAdminOk : _kAdminAlert),
+                label: published
+                    ? 'Veröffentlicht'
+                    : planned.isEmpty
+                        ? 'Entwurf'
+                        : 'Geplant',
+                color: published
+                    ? _kAdminOk
+                    : planned.isEmpty
+                        ? _kAdminAlert
+                        : widget.accentBright),
             _MiniPill(
                 label: _artikelWelten[world] ?? world,
                 color: widget.accentBright),
             Text(
               '${a['username'] ?? 'Redaktion'}, '
-              '${_fmtDate(a['published_at'] ?? a['created_at'])}',
+              '${_fmtDate(a['published_at'] ?? a['created_at'])}'
+              '${published ? ', ${views == 1 ? 'einmal' : '$views-mal'} gelesen' : ''}',
               style: const TextStyle(color: Colors.white70, fontSize: 13),
             ),
+            if (planned.isNotEmpty)
+              Text('Geht raus: ${_adminWhen(planned)}',
+                  style: TextStyle(color: widget.accentBright, fontSize: 13)),
           ],
         ),
         Row(children: [
@@ -221,7 +286,9 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                     ? 'Wird gespeichert …'
                     : published
                         ? 'Zurückziehen'
-                        : 'Veröffentlichen'),
+                        : planned.isEmpty
+                            ? 'Veröffentlichen'
+                            : 'Jetzt schon raus'),
               ),
             ),
           ),
@@ -246,6 +313,13 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
             icon:
                 const Icon(Icons.edit_rounded, color: Colors.white70, size: 20),
           ),
+          if (widget.canDelete)
+            IconButton(
+              tooltip: 'Löschen',
+              onPressed: busy ? null : () => _delete(a),
+              icon: const Icon(Icons.delete_outline_rounded,
+                  color: Colors.white70, size: 22),
+            ),
         ]),
       ]),
     );
@@ -269,6 +343,18 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
               minimumSize: const Size.fromHeight(48),
             ),
           ),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+        child: _AdminSearchField(
+          controller: _search,
+          hint: 'Artikel suchen',
+          onChanged: (_) {
+            setState(() {});
+            _typing?.cancel();
+            _typing = Timer(const Duration(milliseconds: 400), _load);
+          },
         ),
       ),
       Padding(
@@ -301,8 +387,10 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
                 ? const _EmptyHint('Die Artikel ließen sich nicht laden. '
                     'Tippe oben auf Aktualisieren.')
                 : articles.isEmpty
-                    ? const _EmptyHint('Hier ist noch kein Artikel. '
-                        'Oben kannst du einen erstellen.')
+                    ? _EmptyHint(_search.text.trim().isEmpty
+                        ? 'Hier ist noch kein Artikel. '
+                            'Oben kannst du einen erstellen.'
+                        : 'Dazu gibt es keinen Artikel.')
                     : RefreshIndicator(
                         onRefresh: _load,
                         color: widget.accent,
@@ -354,7 +442,12 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
   bool _generating = false;
   bool _expanding = false;
   bool _saving = false;
-  bool _publish = true;
+  String _image = '';
+  String _credit = '';
+
+  /// 'now', 'later' or 'draft'.
+  String _when = 'now';
+  DateTime? _publishAt;
   bool _hasDraft = false;
   bool _wasPublished = false;
   String? _editId;
@@ -382,6 +475,10 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
       _hasDraft = true;
       _editId = '${a['id'] ?? ''}';
       _wasPublished = a['is_published'] == true;
+      _image = '${a['image_url'] ?? ''}';
+      _credit = '${a['image_credit'] ?? ''}';
+      _publishAt = DateTime.tryParse('${a['publish_at'] ?? ''}')?.toLocal();
+      if (!_wasPublished) _when = _publishAt == null ? 'draft' : 'later';
       if (_artikelWelten.containsKey(a['world'])) _world = '${a['world']}';
     }
     if (widget.sampleTopics != null) {
@@ -506,6 +603,11 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
       setState(() => _error = 'Titel und Text dürfen nicht leer sein.');
       return;
     }
+    if (_when == 'later' &&
+        (_publishAt == null || !_publishAt!.isAfter(DateTime.now()))) {
+      setState(() => _error = 'Bitte wähle eine Zeit, die noch kommt.');
+      return;
+    }
     setState(() {
       _saving = true;
       _error = null;
@@ -518,7 +620,10 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
           _excerptCtrl.text.trim().isEmpty ? null : _excerptCtrl.text.trim(),
       category: _category.isEmpty ? null : _category,
       tags: _tags.isEmpty ? null : _tags,
-      isPublished: _publish,
+      isPublished: _when == 'now',
+      publishAt: _when == 'later' ? _publishAt : null,
+      imageUrl: _image,
+      imageCredit: _image.isEmpty ? '' : _credit,
       editId: _editId,
       wasPublished: _wasPublished,
     );
@@ -534,6 +639,77 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
       }
     });
   }
+
+  Future<void> _chooseWhen(String when) async {
+    if (when == 'later' && _publishAt == null && !await _pickTime()) return;
+    if (mounted) setState(() => _when = when);
+  }
+
+  Future<bool> _pickTime() async {
+    final now = DateTime.now();
+    final start = _publishAt != null && _publishAt!.isAfter(now)
+        ? _publishAt!
+        : now.add(const Duration(hours: 1));
+    final day = await showDatePicker(
+      context: context,
+      initialDate: start,
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 365)),
+    );
+    if (day == null || !mounted) return false;
+    final time = await showTimePicker(
+        context: context, initialTime: TimeOfDay.fromDateTime(start));
+    if (time == null || !mounted) return false;
+    setState(() => _publishAt =
+        DateTime(day.year, day.month, day.day, time.hour, time.minute));
+    return true;
+  }
+
+  Future<void> _choosePicture() async {
+    FocusScope.of(context).unfocus();
+    final picked = await showModalBottomSheet<Map<String, dynamic>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF161311),
+      shape: const WBSlabShape(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (_) => _PicturePicker(
+          query: _titleCtrl.text.trim(), accentBright: widget.accentBright),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _image = '${picked['url'] ?? ''}';
+      _credit = '${picked['credit'] ?? ''}';
+    });
+  }
+
+  List<Widget> _picture() => [
+        if (_image.isNotEmpty) ArtikelBild(url: _image, nachweis: _credit),
+        Row(children: [
+          TextButton.icon(
+            onPressed: _busy ? null : _choosePicture,
+            icon: const Icon(Icons.image_search_rounded, size: 20),
+            label:
+                Text(_image.isEmpty ? 'Bild dazu aussuchen' : 'Anderes Bild'),
+            style: TextButton.styleFrom(
+                foregroundColor: widget.accentBright,
+                padding: EdgeInsets.zero),
+          ),
+          if (_image.isNotEmpty) ...[
+            const SizedBox(width: 16),
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () => setState(() {
+                        _image = '';
+                        _credit = '';
+                      }),
+              style: TextButton.styleFrom(foregroundColor: Colors.white70),
+              child: const Text('Ohne Bild'),
+            ),
+          ],
+        ]),
+      ];
 
   InputDecoration _deco(String label) => InputDecoration(
         labelText: label,
@@ -698,20 +874,57 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
             minimumSize: const Size.fromHeight(46),
           ),
         ),
-        SwitchListTile(
-          value: _publish,
-          onChanged: _busy ? null : (v) => setState(() => _publish = v),
-          title: const Text('Für alle sichtbar',
-              style: TextStyle(color: Colors.white, fontSize: 15)),
-          subtitle: Text(
-              _publish
-                  ? _artikelOrt(_world)
-                  : 'Nur hier im Admin-Bereich als Entwurf.',
-              style: const TextStyle(color: Colors.white70, fontSize: 13)),
-          activeColor: widget.accentBright,
-          contentPadding: EdgeInsets.zero,
-        ),
+        const SizedBox(height: 16),
+        ..._picture(),
+        const SizedBox(height: 18),
+        const Text('Wann soll er erscheinen?',
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600)),
         const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 4, children: [
+          for (final e in {
+            'now': _wasPublished ? 'Ist sichtbar' : 'Sofort',
+            'later': 'Zu einer Uhrzeit',
+            'draft': 'Nur Entwurf',
+          }.entries)
+            ChoiceChip(
+              label: Text(e.value,
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: _when == e.key ? _kAdminInk : Colors.white)),
+              selected: _when == e.key,
+              showCheckmark: false,
+              onSelected: _busy ? null : (_) => _chooseWhen(e.key),
+              backgroundColor: Colors.white.withValues(alpha: 0.06),
+              selectedColor: widget.accentBright,
+            ),
+        ]),
+        const SizedBox(height: 6),
+        if (_when == 'later' && _publishAt != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: _busy ? null : _pickTime,
+              icon: const Icon(Icons.schedule_rounded, size: 20),
+              label: Text(_adminWhen(_publishAt!.toIso8601String()),
+                  style: const TextStyle(fontSize: 15)),
+              style: TextButton.styleFrom(
+                  foregroundColor: widget.accentBright,
+                  padding: EdgeInsets.zero),
+            ),
+          ),
+        Text(
+            switch (_when) {
+              'now' => _artikelOrt(_world),
+              'later' => 'Bis dahin sieht ihn niemand. Danach steht er von '
+                  'selbst in der Welt ${_artikelWelten[_world] ?? _world}.',
+              _ => 'Nur hier im Admin-Bereich. Niemand sonst sieht ihn.',
+            },
+            style: const TextStyle(
+                color: Colors.white70, fontSize: 14, height: 1.4)),
+        const SizedBox(height: 14),
         ElevatedButton.icon(
           onPressed: _busy ? null : _save,
           icon: _saving
@@ -719,9 +932,11 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
               : const Icon(Icons.check_circle_rounded, size: 18),
           label: Text(_saving
               ? 'Wird gespeichert …'
-              : !_publish
+              : _when == 'draft'
                   ? 'Als Entwurf speichern'
-                  : _wasPublished
+                  : _when == 'later'
+                      ? 'Zeitpunkt speichern'
+                      : _wasPublished
                       ? 'Änderungen speichern'
                       : 'Jetzt veröffentlichen'),
           style: ElevatedButton.styleFrom(
@@ -739,7 +954,9 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
         Text(
           _savedPublic
               ? 'Dein Artikel ist veröffentlicht'
-              : 'Als Entwurf gespeichert',
+              : _when == 'later'
+                  ? 'Dein Artikel ist geplant'
+                  : 'Als Entwurf gespeichert',
           textAlign: TextAlign.center,
           style: const TextStyle(
               color: Colors.white, fontSize: 20, fontWeight: FontWeight.w600),
@@ -748,8 +965,11 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
         Text(
           _savedPublic
               ? _artikelOrt(_world)
-              : 'Nutzer sehen ihn noch nicht. In der Artikel-Liste kannst du '
-                  'ihn jederzeit veröffentlichen.',
+              : _when == 'later'
+                  ? 'Er erscheint von selbst: '
+                      '${_adminWhen(_publishAt?.toIso8601String())}.'
+                  : 'Niemand sieht ihn bisher. In der Artikel-Liste kannst du '
+                      'ihn jederzeit veröffentlichen.',
           textAlign: TextAlign.center,
           style: const TextStyle(
               color: Colors.white70, fontSize: 15, height: 1.45),
@@ -849,6 +1069,152 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
   }
 }
 
+// ── PICTURES ────────────────────────────────────────────────────────────────
+
+class _ArticleThumb extends StatelessWidget {
+  final String url;
+  final double? width, height;
+  const _ArticleThumb(this.url, {this.width, this.height});
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image(
+          // Wikimedia has small copies; a list does not need the large ones.
+          image: wbNetworkImage(url.replaceFirst('/1280px-', '/330px-')),
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+          excludeFromSemantics: true,
+          errorBuilder: (_, __, ___) => Container(
+            width: width,
+            height: height,
+            color: const Color(0xFF2A2522),
+            child: const Icon(Icons.image_outlined, color: Colors.white38),
+          ),
+        ),
+      );
+}
+
+/// Search in the free pictures of Wikimedia Commons. Pops the chosen one.
+class _PicturePicker extends StatefulWidget {
+  final String query;
+  final Color accentBright;
+  const _PicturePicker({required this.query, required this.accentBright});
+
+  @override
+  State<_PicturePicker> createState() => _PicturePickerState();
+}
+
+class _PicturePickerState extends State<_PicturePicker> {
+  late final _ctrl = TextEditingController(text: widget.query);
+  List<Map<String, dynamic>> _images = const [];
+  bool _loading = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.query.isNotEmpty) _search();
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _search() async {
+    final q = _ctrl.text.trim();
+    if (q.isEmpty || _loading) return;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final list = await AdminDashboardApi.articleImages(q);
+      if (!mounted) return;
+      setState(() {
+        _images = list;
+        if (list.isEmpty) {
+          _error = 'Dazu gibt es kein freies Bild. Versuche ein kürzeres Wort, '
+              'zum Beispiel „Pyramide“.';
+        }
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = _adminErr(e, what: 'Die Suche nach Bildern'));
+      }
+    }
+    if (mounted) setState(() => _loading = false);
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding:
+            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height * 0.8,
+          child: Column(children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 8, 8),
+              child: Row(children: [
+                Expanded(
+                  child: TextField(
+                    controller: _ctrl,
+                    style: const TextStyle(color: Colors.white),
+                    textInputAction: TextInputAction.search,
+                    onSubmitted: (_) => _search(),
+                    decoration: _adminField('Was soll zu sehen sein?'),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Suchen',
+                  onPressed: _loading ? null : _search,
+                  icon: Icon(Icons.search_rounded, color: widget.accentBright),
+                ),
+              ]),
+            ),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 10),
+              child: Text(
+                  'Alle Bilder sind frei nutzbar. Wer sie gemacht hat, steht '
+                  'danach von selbst darunter.',
+                  style: TextStyle(color: Colors.white70, fontSize: 13)),
+            ),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(_error!,
+                    style: const TextStyle(color: _kAdminAlert, fontSize: 14)),
+              ),
+            Expanded(
+              child: _loading
+                  ? const WBLoading()
+                  : GridView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 220,
+                              mainAxisSpacing: 10,
+                              crossAxisSpacing: 10,
+                              childAspectRatio: 1.4),
+                      itemCount: _images.length,
+                      itemBuilder: (_, i) => Semantics(
+                        button: true,
+                        label: '${_images[i]['title'] ?? 'Bild'}',
+                        child: InkWell(
+                          onTap: () => Navigator.pop(context, _images[i]),
+                          child: _ArticleThumb('${_images[i]['url'] ?? ''}'),
+                        ),
+                      ),
+                    ),
+            ),
+          ]),
+        ),
+      );
+}
+
 // ── PREVIEWS (screenshot tests only) ────────────────────────────────────────
 
 Widget _articlePreviewPage(Widget child) => Scaffold(
@@ -860,6 +1226,7 @@ Widget adminArticleListPreview(List<Map<String, dynamic>> articles) =>
     _articlePreviewPage(_ArticleManagerTab(
         accent: _kAdminGold,
         accentBright: _kAdminGoldBright,
+        canDelete: true,
         sample: articles));
 
 Widget adminArticleWorkshopPreview({

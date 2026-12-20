@@ -17,6 +17,7 @@ import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/wissen/artikel_bild.dart';
 import '../../widgets/wissen/artikel_text.dart';
 import '../../widgets/wissen/lese_begleiter.dart';
 import '../shared/book_detail_screen.dart';
@@ -145,6 +146,7 @@ class _WissenArtikelScreenState extends State<WissenArtikelScreen> {
   void initState() {
     super.initState();
     _laden();
+    UnifiedKnowledgeService.zaehleOeffnung(widget.id);
   }
 
   Future<void> _laden() async {
@@ -152,7 +154,7 @@ class _WissenArtikelScreenState extends State<WissenArtikelScreen> {
     try {
       final row = await Supabase.instance.client
           .from('articles')
-          .select('id,title,content,world')
+          .select('id,title,content,world,image_url,image_credit')
           .eq('id', widget.id)
           .maybeSingle();
       if (!mounted) return;
@@ -191,6 +193,12 @@ class _WissenArtikelScreenState extends State<WissenArtikelScreen> {
             child: Center(child: CircularProgressIndicator()),
           )
         else ...[
+          if ('${row['image_url'] ?? ''}'.startsWith('http')) ...[
+            ArtikelBild(
+                url: '${row['image_url']}',
+                nachweis: '${row['image_credit'] ?? ''}'),
+            const SizedBox(height: 18),
+          ],
           SelectableText.rich(
             TextSpan(
               children: artikelSpans(

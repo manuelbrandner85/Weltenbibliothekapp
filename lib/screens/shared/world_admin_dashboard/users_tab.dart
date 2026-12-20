@@ -317,7 +317,7 @@ class _UsersTabState extends State<_UsersTab> {
                       ? () => _showModuleAccess(a)
                       : null,
                   onChangeRole: AppRoles.canPromoteDemote(widget.admin.role)
-                      ? (newRole) => _changeRole(u, newRole)
+                      ? (newRole) => _changeRole(a, newRole)
                       : null,
                   onViewDetail: () => _viewDetail(a),
                   onRestrict: AppRoles.canBanUsers(widget.admin.role)
@@ -348,27 +348,25 @@ class _UsersTabState extends State<_UsersTab> {
   static String _httpLabel(int code) {
     switch (code) {
       case 400:
-        return 'Fehlerhafte Anfrage (400) - Daten prüfen.';
+        return 'Etwas an den Angaben stimmt nicht.';
       case 401:
-        return 'Nicht authentifiziert (401) - Erneut einloggen.';
+        return 'Bitte melde dich neu an.';
       case 403:
-        return 'Keine Berechtigung (403) - Admin-Rechte prüfen.';
+        return 'Dafür fehlen dir die Rechte.';
       case 404:
-        return 'Endpunkt nicht gefunden (404) - Worker-Version prüfen.';
+        return 'Das gibt es nicht mehr.';
       case 409:
-        return 'Konflikt (409) - Aktion wurde möglicherweise schon ausgeführt.';
+        return 'Das ist vielleicht schon passiert. Bitte neu laden.';
       case 429:
-        return 'Zu viele Anfragen (429) - Bitte kurz warten.';
+        return 'Zu viele Versuche. Bitte kurz warten.';
       case 500:
-        return 'Server-Fehler (500) - Worker-Logs prüfen.';
+        return 'Der Server hat ein Problem. Bitte gleich noch einmal.';
       case 502:
-        return 'Worker nicht erreichbar (502) - Deployment prüfen.';
+        return 'Der Server antwortet gerade nicht. Bitte gleich noch einmal.';
       case 503:
-        return 'Dienst nicht verfügbar (503) - Wartungsarbeiten?';
+        return 'Der Server macht gerade Pause. Bitte gleich noch einmal.';
       default:
-        if (code >= 500) return 'Server-Fehler ($code).';
-        if (code >= 400) return 'Client-Fehler ($code).';
-        return 'Fehler ($code).';
+        return 'Das hat nicht geklappt (Nummer $code).';
     }
   }
 
@@ -466,13 +464,13 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _shadowBan(WorldUser u) async {
     if (!widget.admin.isRootAdmin) return;
     final enable = !u.isShadowBanned;
-    final action = enable ? 'Shadow-sperren' : 'Shadow-Sperre aufheben';
+    final action = enable ? 'Unsichtbar machen?' : 'Wieder sichtbar machen?';
     final confirmed = await _confirm(
       action,
       enable
-          ? '@${u.username} wird Shadow-gesperrt.\n\nDer Nutzer sieht eigene '
-              'Posts normal, aber andere Nutzer sehen sie nicht.'
-          : '@${u.username} Shadow-Sperre wird aufgehoben.',
+          ? '@${u.username} sieht die eigenen Beiträge wie immer, aber sonst '
+              'sieht sie niemand mehr. Die Person merkt davon nichts.'
+          : 'Die Beiträge von @${u.username} sehen danach wieder alle.',
       confirmColor: enable ? const Color(0xFFAD22C5) : Colors.teal,
     );
     if (!confirmed) return;
@@ -487,13 +485,14 @@ class _UsersTabState extends State<_UsersTab> {
     if (ok) {
       _snack(
         enable
-            ? '👻 @${u.username} shadow-gesperrt'
-            : '👻 Shadow-Sperre aufgehoben',
+            ? 'Die Beiträge von @${u.username} sieht jetzt niemand mehr.'
+            : 'Die Beiträge von @${u.username} sind wieder sichtbar.',
         color: enable ? const Color(0xFFAD22C5) : Colors.teal,
       );
       _load();
     } else {
-      _snack('❌ Shadow-Ban fehlgeschlagen', color: Colors.red);
+      _snack('Das hat nicht geklappt: ${_lastAdminError()}',
+          color: Colors.red);
     }
   }
 
@@ -746,7 +745,7 @@ class _UsersTabState extends State<_UsersTab> {
                   maxLength: 200,
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                   decoration: InputDecoration(
-                    labelText: 'Grund (für Audit-Log + Push)',
+                    labelText: 'Grund (sieht auch die Person)',
                     labelStyle: const TextStyle(color: Colors.white54),
                     counterStyle:
                         const TextStyle(color: Colors.white60, fontSize: 12),
@@ -769,7 +768,7 @@ class _UsersTabState extends State<_UsersTab> {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'Ban wird im Audit-Log protokolliert und an den Nutzer gesendet.',
+                  'Die Person bekommt eine Mitteilung, und es steht im Protokoll.',
                   style: TextStyle(color: Colors.white60, fontSize: 12),
                 ),
               ],
@@ -934,7 +933,7 @@ class _UsersTabState extends State<_UsersTab> {
       final autoBanned = res['auto_banned'] == true;
       _snack(
         autoBanned
-            ? '🚫 @${u.username}: $count. Verwarnung -> Auto-Ban (7 Tage)'
+            ? '🚫 @${u.username}: $count. Verwarnung, jetzt 7 Tage gesperrt'
             : '⚠️ @${u.username} verwarnt ($count/3)',
         color: autoBanned ? Colors.red.shade700 : Colors.orange,
       );
@@ -1070,9 +1069,9 @@ class _UsersTabState extends State<_UsersTab> {
   String _prettyRole(String r) => switch (r) {
         'root_admin' => '👑 Root-Admin',
         'admin' => '🛡️ Admin',
-        'content_editor' => '✍️ Content-Editor',
+        'content_editor' => '✍️ Redaktion',
         'moderator' => '🧹 Moderator',
-        'user' => '👤 User',
+        'user' => '👤 Mitglied',
         _ => r,
       };
 
@@ -1170,8 +1169,9 @@ class _UsersTabState extends State<_UsersTab> {
 
   Future<void> _demote(WorldUser u) async {
     final confirmed = await _confirm(
-      'Degradieren',
-      'Soll @${u.username} wirklich degradiert werden?\n\nRolle wird auf "User" zurückgesetzt.',
+      'Zurückstufen?',
+      '@${u.username} verliert alle Team-Rechte und ist danach ein normales '
+          'Mitglied.',
       confirmColor: Colors.orange,
     );
     if (!confirmed) return;
@@ -1185,11 +1185,12 @@ class _UsersTabState extends State<_UsersTab> {
     if (!mounted) return;
     setState(() => _processing = false);
     if (ok) {
-      _snack('⬇️ @${u.username} degradiert', color: Colors.orange);
+      _snack('@${u.username} ist jetzt ein normales Mitglied.',
+          color: Colors.orange);
       _load();
     } else {
       final errMsg = _lastAdminError();
-      _snack('❌ Degradieren fehlgeschlagen: $errMsg', color: Colors.red);
+      _snack('Zurückstufen hat nicht geklappt: $errMsg', color: Colors.red);
     }
   }
 
@@ -1231,7 +1232,7 @@ class _UsersTabState extends State<_UsersTab> {
                   ),
                   const SizedBox(height: 14),
                   const Text(
-                    'Grund (Pflicht, für Audit-Trail):',
+                    'Grund (steht danach im Protokoll):',
                     style: TextStyle(color: Colors.white54, fontSize: 12),
                   ),
                   const SizedBox(height: 6),
@@ -1369,7 +1370,7 @@ class _UsersTabState extends State<_UsersTab> {
     if (!mounted) return;
     setState(() => _processing = false);
     if (result == null) {
-      _snack('❌ Sync fehlgeschlagen', color: Colors.red);
+      _snack('Der Abgleich hat nicht geklappt: ${_lastAdminError()}', color: Colors.red);
       return;
     }
     final inserted = result['profiles_inserted'] ?? 0;
@@ -1503,7 +1504,7 @@ class _UsersTabState extends State<_UsersTab> {
                   maxLength: 80,
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
-                    labelText: 'Begründung (sichtbar in Push)',
+                    labelText: 'Grund (sieht auch die Person)',
                     labelStyle: const TextStyle(color: Colors.white54),
                     filled: true,
                     fillColor: Colors.white.withValues(alpha: 0.05),
@@ -1524,7 +1525,7 @@ class _UsersTabState extends State<_UsersTab> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text('Vergabe wird im Audit-Log protokolliert.',
+                const Text('Das steht danach im Protokoll.',
                     style: TextStyle(color: Colors.white60, fontSize: 12)),
               ],
             ),
@@ -1715,7 +1716,7 @@ class _UsersTabState extends State<_UsersTab> {
                       ['all', 'user', 'admin', 'root_admin', 'banned'].map((r) {
                     final labels = {
                       'all': '✦ Alle',
-                      'user': '👤 User',
+                      'user': '👤 Mitglieder',
                       'admin': '🛡️ Admin',
                       'root_admin': '👑 Root',
                       'banned': '🚫 Gesperrt',
@@ -1897,7 +1898,7 @@ class _UsersTabState extends State<_UsersTab> {
                         color: Colors.redAccent, size: 15),
                     const SizedBox(width: 6),
                     Text(
-                      '${ghosts.length} Ghost-Profile bereinigen',
+                      '${ghosts.length} leere Konten aufräumen',
                       style: const TextStyle(
                           color: Colors.redAccent,
                           fontSize: 12,
@@ -2059,13 +2060,15 @@ class _UsersTabState extends State<_UsersTab> {
   // ── Bulk-Actions ────────────────────────────────────────────────────
   Future<void> _bulkApply({
     required String label,
+    required String text,
     required Future<bool> Function(WorldUser u) action,
   }) async {
     final targets = _all.where((u) => _selectedIds.contains(u.userId)).toList();
     if (targets.isEmpty) return;
     final ok = await _confirm(
-      label,
-      'Aktion auf ${targets.length} Nutzer anwenden?',
+      '$label?',
+      '${targets.length == 1 ? 'Eine Person' : '${targets.length} Personen'} '
+          '$text',
     );
     if (!ok) return;
     setState(() => _processing = true);
@@ -2087,12 +2090,17 @@ class _UsersTabState extends State<_UsersTab> {
       _selectedIds.clear();
     });
     _snack(
-        '✅ $success erfolgreich${failed > 0 ? ', $failed fehlgeschlagen' : ''}');
+        failed == 0
+            ? 'Erledigt für $success.'
+            : 'Bei $success hat es geklappt, bei $failed nicht: '
+                '${_lastAdminError()}',
+        color: failed > 0 ? Colors.orange : null);
     _load();
   }
 
   Future<void> _bulkPromote() => _bulkApply(
-        label: 'Befördern (Bulk)',
+        label: 'Zu Admins machen',
+        text: 'bekommen alle Rechte eines Admins.',
         action: (u) async => WorldAdminServiceV162.changeUserRole(
           userId: u.userId,
           newRole: 'admin',
@@ -2100,23 +2108,39 @@ class _UsersTabState extends State<_UsersTab> {
         ),
       );
   Future<void> _bulkDemote() => _bulkApply(
-        label: 'Degradieren (Bulk)',
+        label: 'Zurückstufen',
+        text: 'verlieren alle Team-Rechte.',
         action: (u) async => WorldAdminServiceV162.changeUserRole(
           userId: u.userId,
           newRole: 'user',
           adminUsername: widget.admin.username,
         ),
       );
-  Future<void> _bulkBan() => _bulkApply(
-        label: 'Bannen (Bulk)',
-        action: (u) async => WorldAdminServiceV162.banUser(
-          userId: u.userId,
-          reason: 'Bulk-Admin-Aktion',
-          adminUserId: widget.admin.username,
-        ),
-      );
+  Future<void> _bulkBan() async {
+    final n = _all.where((u) => _selectedIds.contains(u.userId)).length;
+    if (n == 0) return;
+    final reason = await _askReason(
+      context,
+      title: n == 1 ? 'Dauerhaft sperren?' : '$n Personen dauerhaft sperren?',
+      text: 'Die Sperre gilt, bis jemand vom Team sie aufhebt. Willst du nur '
+          'für eine Weile sperren, mach es bei jeder Person einzeln.',
+      action: 'Dauerhaft sperren',
+    );
+    if (reason == null || !mounted) return;
+    await _bulkApply(
+      label: 'Wirklich sperren',
+      text: 'können die App danach nicht mehr nutzen.',
+      action: (u) async => WorldAdminServiceV162.banUser(
+        userId: u.userId,
+        reason: reason,
+        adminUserId: widget.admin.username,
+      ),
+    );
+  }
+
   Future<void> _bulkUnban() => _bulkApply(
-        label: 'Entbannen (Bulk)',
+        label: 'Sperre aufheben',
+        text: 'können die App wieder nutzen.',
         action: (u) async => WorldAdminServiceV162.unbanUser(
           userId: u.userId,
           adminUserId: widget.admin.username,
@@ -2127,27 +2151,27 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _bulkWarn() async {
     final targets = _all.where((u) => _selectedIds.contains(u.userId)).toList();
     if (targets.isEmpty) return;
-    final reasonCtrl = TextEditingController(text: 'Regelverstoß (Bulk)');
+    final reasonCtrl = TextEditingController(text: 'Regelverstoß');
     final reason = await showDialog<String>(
       context: context,
       builder: (ctx) => WBAlertDialog(
         backgroundColor: const Color(0xFF161311),
         shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-        title: Text('${targets.length} Nutzer verwarnen',
+        title: Text('${targets.length} Personen verwarnen',
             style: const TextStyle(color: Colors.white)),
-        content: TextField(
-          controller: reasonCtrl,
-          style: const TextStyle(color: Colors.white),
-          decoration: InputDecoration(
-            hintText: 'Grund',
-            hintStyle: const TextStyle(color: Colors.white60),
-            filled: true,
-            fillColor: Colors.white.withValues(alpha: 0.05),
-            border: WBInsetBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide.none),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Text(
+              'Jede Person bekommt eine Mitteilung mit dem Grund. Bei der '
+              'dritten Verwarnung wird sie von selbst gesperrt.',
+              style: TextStyle(
+                  color: Colors.white70, fontSize: 15, height: 1.4)),
+          const SizedBox(height: 14),
+          TextField(
+            controller: reasonCtrl,
+            style: const TextStyle(color: Colors.white),
+            decoration: _adminField('Grund'),
           ),
-        ),
+        ]),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx),
@@ -2169,22 +2193,23 @@ class _UsersTabState extends State<_UsersTab> {
     );
     if (reason == null) return;
     setState(() => _processing = true);
-    final ok = await WorldAdminServiceV162.bulkWarnUsers(
-      userIds: targets.map((u) => u.userId).toList(),
-      reason: reason,
-      adminUsername: widget.admin.username,
-    );
+    String text;
+    var ok = false;
+    try {
+      final res = await AdminDashboardApi.warnMany(
+          [for (final u in targets) u.userId], reason);
+      text = bulkWarnText(res, {for (final u in targets) u.userId: u.username});
+      ok = (res['failed'] as List? ?? const []).isEmpty;
+    } catch (e) {
+      text = _adminErr(e, what: 'Das Verwarnen');
+    }
     if (!mounted) return;
     setState(() {
       _processing = false;
-      _selectedIds.clear();
+      if (ok) _selectedIds.clear();
     });
-    _snack(
-        ok
-            ? '⚠️ ${targets.length} Nutzer verwarnt'
-            : '❌ Bulk-Verwarnung fehlgeschlagen',
-        color: ok ? Colors.orange : Colors.red);
-    if (ok) _load();
+    _snack(text, color: ok ? const Color(0xFF2E6B33) : Colors.red.shade700);
+    _load();
   }
 
   // v123: Bulk-Rollenwechsel via single Worker call.
@@ -2232,8 +2257,8 @@ class _UsersTabState extends State<_UsersTab> {
     });
     _snack(
         ok
-            ? '🛡️ Rolle auf $_prettyRole($newRole) gesetzt'
-            : '❌ Bulk-Rollenwechsel fehlgeschlagen',
+            ? 'Rolle geändert: ${_prettyRole(newRole)}'
+            : 'Ändern hat nicht geklappt: ${_lastAdminError()}',
         color: ok ? Colors.green : Colors.red);
     if (ok) _load();
   }
@@ -2261,7 +2286,7 @@ class _UsersTabState extends State<_UsersTab> {
       try {
         if (await WorldAdminServiceV162.deleteUser(
           userId: u.userId,
-          reason: 'Bulk-Löschung',
+          reason: 'Mehrere auf einmal gelöscht',
           adminUsername: widget.admin.username,
         )) {
           deleted++;
@@ -2290,10 +2315,10 @@ class _UsersTabState extends State<_UsersTab> {
   Future<void> _bulkDeleteGhosts(List<WorldUser> ghosts) async {
     if (!widget.admin.isRootAdmin) return;
     final confirmed = await _confirm(
-      'Ghost-Profile löschen',
-      '${ghosts.length} automatisch generierte Profile (user_<ts>) werden '
-          'unwiderruflich gelöscht.\n\nDiese Nutzer haben sich nie '
-          'eingeloggt / kein echtes Profil angelegt.',
+      'Leere Konten löschen?',
+      '${ghosts.length} Konten ohne Namen werden für immer gelöscht.\n\n'
+          'Diese Personen haben die App geöffnet, aber nie ein Profil '
+          'angelegt.',
       confirmColor: Colors.red,
     );
     if (!confirmed) return;
@@ -2303,7 +2328,7 @@ class _UsersTabState extends State<_UsersTab> {
     for (final u in ghosts) {
       final ok = await WorldAdminServiceV162.deleteUser(
         userId: u.userId,
-        reason: 'Bulk Ghost-Bereinigung',
+        reason: 'Leeres Konto aufgeräumt',
         adminUsername: widget.admin.username,
       );
       if (ok) deleted++;
@@ -2312,8 +2337,9 @@ class _UsersTabState extends State<_UsersTab> {
     setState(() => _processing = false);
     _snack(
       deleted == ghosts.length
-          ? '🗑️ $deleted Ghost-Profile gelöscht'
-          : '🗑️ $deleted/${ghosts.length} gelöscht (${ghosts.length - deleted} Fehler)',
+          ? '$deleted leere Konten gelöscht.'
+          : '$deleted von ${ghosts.length} gelöscht, bei den anderen hat es '
+              'nicht geklappt.',
       color: deleted > 0 ? Colors.orange : Colors.red,
     );
     _load();
@@ -2333,6 +2359,28 @@ class _UsersTabState extends State<_UsersTab> {
       ),
     );
   }
+}
+
+/// What a warning for several people really did, in one sentence.
+String bulkWarnText(Map<String, dynamic> res, Map<String, String> names) {
+  int n(String k) => (res[k] as num?)?.toInt() ?? 0;
+  final warned = n('warned'), banned = n('banned');
+  final failed = [
+    for (final f in (res['failed'] as List? ?? const []))
+      if (f is Map)
+        '@${names['${f['user_id']}'] ?? 'Unbekannt'} (${f['error'] ?? 'Fehler'})',
+  ];
+  return [
+    warned == 0
+        ? 'Niemand wurde verwarnt.'
+        : warned == 1
+            ? 'Eine Person verwarnt.'
+            : '$warned Personen verwarnt.',
+    if (banned > 0)
+      '${banned == 1 ? 'Eine davon ist' : '$banned davon sind'} jetzt gesperrt, '
+          'weil es die dritte Verwarnung war.',
+    if (failed.isNotEmpty) 'Nicht geklappt bei: ${failed.join(', ')}',
+  ].join(' ');
 }
 
 /// Preview picture of the user list with two accounts sharing one name.

@@ -14,7 +14,7 @@ class _PushBroadcastTab extends StatefulWidget {
 class _PushBroadcastTabState extends State<_PushBroadcastTab> {
   final _title = TextEditingController();
   final _body = TextEditingController();
-  final _deeplink = TextEditingController();
+  String _goal = '';
   String _target = 'all';
   bool _sending = false;
   List<Map<String, dynamic>> _history = [];
@@ -51,15 +51,17 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     };
     final bodies = {
       'failed':
-          'Alle fehlgeschlagenen Push-Einträge entfernen? Der Fehler-Zähler wird auf 0 gesetzt.',
+          'Alle Mitteilungen aus der Liste nehmen, die nicht angekommen sind? '
+              'Die Zahl steht danach wieder auf 0.',
       'pending':
-          'Alle ausstehenden Push-Einträge entfernen? Diese werden dann NICHT mehr zugestellt. '
-              'Sinnvoll um einen festgefahrenen Backlog zu räumen.',
+          'Alle Mitteilungen löschen, die noch warten? Sie werden dann nicht '
+              'mehr verschickt.',
       'all':
-          'Alle erledigten Push-Einträge (zugestellt + fehlgeschlagen) entfernen?',
+          'Alle erledigten Mitteilungen aus der Liste nehmen, angekommene und '
+              'nicht angekommene?',
       'everything':
-          'ALLE Push-Einträge entfernen (zugestellt + fehlgeschlagen + ausstehend)? '
-              'Setzt alle drei Zähler auf 0. Ausstehende werden nicht mehr gesendet.',
+          'Alles aus der Liste nehmen? Alle drei Zahlen stehen danach auf 0, '
+              'und was noch wartet, wird nicht mehr verschickt.',
     };
     final confirmed = await showDialog<bool>(
           context: context,
@@ -87,7 +89,9 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     if (!mounted) return;
     setState(() => _clearingQueue = false);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(ok ? 'Push-Zähler bereinigt' : 'Löschen fehlgeschlagen'),
+      content: Text(ok
+          ? 'Die Liste ist aufgeräumt.'
+          : 'Das hat nicht geklappt: ${_lastAdminError()}'),
       backgroundColor: ok ? Colors.green : Colors.redAccent,
     ));
     if (ok) _loadStats();
@@ -108,7 +112,6 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
   void dispose() {
     _title.dispose();
     _body.dispose();
-    _deeplink.dispose();
     _directUsername.dispose();
     _directTitle.dispose();
     _directBody.dispose();
@@ -212,77 +215,96 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     }
   }
 
+  static const _targets = {
+    'all': 'Alle',
+    'active': 'Aktive',
+    'materie': 'Materie',
+    'energie': 'Energie',
+    'vorhang': 'Vorhang',
+    'ursprung': 'Ursprung',
+    'admins': 'Nur das Team',
+  };
+
+  /// "an alle" – who gets it, for the button and the question before sending.
+  String get _targetText => switch (_target) {
+        'all' => 'an alle',
+        'active' => 'an alle, die in den letzten 7 Tagen da waren',
+        'admins' => 'an das Team',
+        _ => 'an die Welt ${_targets[_target]}',
+      };
+
+  /// What opens when somebody taps the message (see oeffneZiel).
+  static final _goals = {
+    '': 'Nichts, nur lesen',
+    for (final w in _artikelWelten.entries) ...{
+      'chat/${w.key}': 'Chat in ${w.value}',
+      'live/${w.key}': 'Livestream in ${w.value}',
+      'videos/${w.key}': 'Videos in ${w.value}',
+    },
+    'erfolge': 'Erfolge und Punkte',
+  };
+
   Future<void> _send() async {
-    if (_title.text.trim().isEmpty || _body.text.trim().isEmpty) {
+    final title = _title.text.trim(), body = _body.text.trim();
+    if (title.isEmpty || body.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Bitte Titel und Text ausfüllen.'),
         backgroundColor: Colors.redAccent,
       ));
       return;
     }
+    FocusScope.of(context).unfocus();
     setState(() => _sending = true);
     try {
-      final adminHeaders = await AdminAuthService.instance.headers();
-      final res = await http
-          .post(
-            Uri.parse('${ApiConfig.workerUrl}/api/admin/push/broadcast'),
-            headers: {
-              'Content-Type': 'application/json',
-              ...adminHeaders,
-            },
-            body: jsonEncode({
-              'target': _target,
-              'title': _title.text.trim(),
-              'body': _body.text.trim(),
-              if (_deeplink.text.trim().isNotEmpty)
-                'deeplink': _deeplink.text.trim(),
-            }),
-          )
-          .timeout(const Duration(seconds: 30));
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final enq = data['enqueued'] ?? 0;
-        // The worker already queues the push for every recipient and writes
-        // the audit log. A second broadcast here sent everything twice.
-        if (mounted) {
-          if (enq == 0) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text(
-                'Niemand erreicht: In dieser Gruppe hat gerade niemand '
-                'Mitteilungen eingeschaltet.',
-              ),
-              backgroundColor: Colors.orange,
-              duration: Duration(seconds: 5),
-            ));
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content:
-                  Text('$enq Empfänger eingeplant. Die Mitteilung kommt in den '
-                      'nächsten 5 Minuten an.'),
-              backgroundColor: const Color(0xFF3A3220),
-            ));
-          }
-          _title.clear();
-          _body.clear();
-          _deeplink.clear();
-          await _loadHistory();
-        }
-      } else {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text('Senden hat nicht geklappt: '
-                '${_adminHttpErr(res.statusCode, res.body)}'),
-            backgroundColor: Colors.redAccent,
-          ));
-        }
+      final people = await AdminDashboardApi.countRecipients(_target,
+          title: title, body: body);
+      if (!mounted) return;
+      if (people == 0) {
+        await _tellAdmin(context, 'Niemand würde sie bekommen',
+            'In dieser Gruppe ist gerade niemand. Es wurde nichts verschickt.');
+        return;
       }
+      final sure = await showDialog<bool>(
+        context: context,
+        builder: (_) => _SendPreview(
+            title: title,
+            text: body,
+            people: people,
+            target: _targetText,
+            goal: _goal.isEmpty ? null : _goals[_goal]),
+      );
+      if (sure != true || !mounted) return;
+      final res = await AdminApiClient.instance.postJson(
+          '/api/admin/push/broadcast',
+          timeout: const Duration(seconds: 60),
+          body: {
+            'target': _target,
+            'title': title,
+            'body': body,
+            if (_goal.isNotEmpty) 'deeplink': _goal,
+          });
+      if (!mounted) return;
+      final sent = (res['enqueued'] as num?)?.toInt() ?? 0;
+      final missed = (res['missed'] as num?)?.toInt() ?? 0;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(missed == 0
+            ? 'Geht an $sent ${sent == 1 ? 'Person' : 'Personen'} raus, in den '
+                'nächsten 5 Minuten.'
+            : 'Geht an $sent Personen raus. Bei $missed hat es nicht geklappt.'),
+        backgroundColor:
+            missed == 0 ? const Color(0xFF2E6B33) : Colors.orange.shade800,
+        duration: const Duration(seconds: 6),
+      ));
+      _title.clear();
+      _body.clear();
+      _goal = '';
+      await _loadHistory();
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Netzwerk. Bitte erneut versuchen.'),
-          backgroundColor: Colors.redAccent,
-        ));
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(_adminErr(e, what: 'Das Senden')),
+        backgroundColor: Colors.redAccent,
+      ));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -309,8 +331,9 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     setState(() => _sendingDirect = false);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(ok
-          ? '✅ Push an "$recipient" gesendet'
-          : '❌ ${errMsg ?? "Nutzer nicht gefunden oder Push fehlgeschlagen"}'),
+          ? 'Nachricht an $recipient ist raus. Sie steht in der App bei den '
+              'Mitteilungen.'
+          : errMsg ?? 'Das hat nicht geklappt: ${_lastAdminError()}'),
       backgroundColor: ok ? Colors.green : Colors.redAccent,
     ));
     if (ok) {
@@ -319,24 +342,12 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     }
   }
 
-  // Zeigt eine Klartext-Warnung wenn FCM nicht korrekt konfiguriert ist
-  // (haeufigste Ursache fuer "Push kommt nicht an").
+  /// Plain words when messages cannot reach the phones at all.
   Widget _buildFcmStatusBanner(String status, String? error, int devices) {
-    final isInvalid = status == 'invalid';
-    final color = isInvalid ? Colors.red : Colors.orange;
-    final title = isInvalid
-        ? 'FCM falsch konfiguriert - es gehen KEINE Push-Nachrichten raus'
-        : 'FCM nicht eingerichtet - nur In-App-Benachrichtigungen';
-    final detail = isInvalid
-        ? 'Das Secret FCM_SERVICE_ACCOUNT ist gesetzt, aber ungültig '
-            '(kein valides Firebase-Service-Account-JSON). Bitte in den '
-            'GitHub-Repo-Secrets FCM_SERVICE_ACCOUNT_JSON durch das korrekte '
-            'JSON ersetzen und den Worker neu deployen.'
-        : 'Kein FCM_SERVICE_ACCOUNT-Secret hinterlegt. Setze es in den '
-            'GitHub-Repo-Secrets (FCM_SERVICE_ACCOUNT_JSON), damit echte '
-            'Push-Nachrichten zugestellt werden können.';
+    final broken = status == 'invalid';
+    final color = broken ? Colors.red : Colors.orange;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
@@ -345,27 +356,29 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            Icon(Icons.warning_amber_rounded, color: color, size: 18),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(title,
-                  style: TextStyle(
-                      color: color, fontSize: 13, fontWeight: FontWeight.bold)),
-            ),
-          ]),
+          Text(
+              broken
+                  ? 'Gerade kommen keine Mitteilungen auf den Handys an'
+                  : 'Mitteilungen sieht man gerade nur in der App',
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
-          Text(detail,
-              style: const TextStyle(color: Colors.white70, fontSize: 12)),
+          Text(
+              broken
+                  ? 'Der Zugang zu Googles Nachrichtendienst stimmt nicht mehr. '
+                      'Er muss neu hinterlegt werden.'
+                  : 'Der Zugang zu Googles Nachrichtendienst fehlt noch. '
+                      'Solange er fehlt, meldet sich das Handy nicht.',
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 14, height: 1.4)),
           const SizedBox(height: 6),
-          Text('Registrierte Geräte mit Token: $devices',
-              style: const TextStyle(color: Colors.white60, fontSize: 12)),
-          if (error != null) ...[
-            const SizedBox(height: 4),
-            Text('Fehler: $error',
-                style: TextStyle(
-                    color: color.withValues(alpha: 0.8), fontSize: 12)),
-          ],
+          Text('$devices Handys sind für Mitteilungen angemeldet.',
+              style: const TextStyle(color: Colors.white70, fontSize: 13)),
+          if (error != null)
+            Text('Meldung vom Dienst: $error',
+                style: const TextStyle(color: Colors.white60, fontSize: 13)),
         ],
       ),
     );
@@ -513,28 +526,19 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('MITTEILUNG AN ALLE',
+                const Text('Mitteilung an viele',
                     style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
-                        letterSpacing: 2,
-                        fontWeight: FontWeight.bold)),
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600)),
                 const SizedBox(height: 12),
-                _field('Empfänger-Zielgruppe', children: [
-                  for (final t in [
-                    'all',
-                    'admins',
-                    'active',
-                    'materie',
-                    'energie',
-                    'vorhang',
-                    'ursprung'
-                  ])
+                _field('Wer soll sie bekommen?', children: [
+                  for (final t in _targets.keys)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: ChoiceChip(
-                        label: Text(t.toUpperCase(),
-                            style: const TextStyle(fontSize: 12)),
+                        label: Text(_targets[t]!,
+                            style: const TextStyle(fontSize: 14)),
                         selected: _target == t,
                         onSelected: (_) => setState(() => _target = t),
                         selectedColor: widget.accent,
@@ -545,7 +549,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                 TextField(
                   controller: _title,
                   style: const TextStyle(color: Colors.white),
-                  decoration: _inputDeco('Titel (max 60 Zeichen)'),
+                  decoration: _inputDeco('Titel'),
                   maxLength: 60,
                 ),
                 const SizedBox(height: 10),
@@ -554,14 +558,22 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                   style: const TextStyle(color: Colors.white),
                   maxLines: 3,
                   maxLength: 200,
-                  decoration: _inputDeco('Text (höchstens 200 Zeichen)'),
+                  decoration: _inputDeco('Text'),
                 ),
                 const SizedBox(height: 10),
-                TextField(
-                  controller: _deeplink,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: _inputDeco(
-                      'Ziel in der App (freiwillig, z.B. /vorhang/module)'),
+                const Text('Was öffnet sich beim Antippen?',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+                DropdownButton<String>(
+                  isExpanded: true,
+                  value: _goal,
+                  dropdownColor: const Color(0xFF201B18),
+                  style: const TextStyle(color: Colors.white, fontSize: 15),
+                  items: [
+                    for (final g in _goals.entries)
+                      DropdownMenuItem(value: g.key, child: Text(g.value)),
+                  ],
+                  onChanged:
+                      _sending ? null : (v) => setState(() => _goal = v ?? ''),
                 ),
                 const SizedBox(height: 14),
                 SizedBox(
@@ -575,9 +587,9 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.send),
-                    label: Text(_sending ? 'Sende …' : 'AN ALLE SENDEN',
+                    label: Text(_sending ? 'Einen Moment …' : 'Ansehen und senden',
                         style: const TextStyle(
-                            fontWeight: FontWeight.w800, letterSpacing: 1.5)),
+                            fontSize: 15, fontWeight: FontWeight.w600)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: widget.accent,
                       foregroundColor: Colors.white,
@@ -605,18 +617,17 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                   Icon(Icons.person_pin_rounded,
                       color: widget.accent, size: 18),
                   const SizedBox(width: 8),
-                  Text('DIREKTNACHRICHT',
+                  const Text('Nachricht an eine Person',
                       style: TextStyle(
-                          color: widget.accentBright,
-                          fontSize: 12,
-                          letterSpacing: 2,
-                          fontWeight: FontWeight.bold)),
+                          color: Colors.white,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600)),
                 ]),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _directUsername,
                   style: const TextStyle(color: Colors.white),
-                  decoration: _inputDeco('Name oder @Username des Empfängers'),
+                  decoration: _inputDeco('Name der Person'),
                 ),
                 const SizedBox(height: 10),
                 TextField(
@@ -645,9 +656,9 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.send_rounded, size: 16),
-                    label: Text(_sendingDirect ? 'Sende...' : 'DIREKT SENDEN',
+                    label: Text(_sendingDirect ? 'Wird gesendet …' : 'Senden',
                         style: const TextStyle(
-                            fontWeight: FontWeight.w800, letterSpacing: 1.2)),
+                            fontSize: 15, fontWeight: FontWeight.w600)),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: widget.accent,
                       foregroundColor: Colors.white,
@@ -660,13 +671,13 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           const SizedBox(height: 18),
 
           Row(children: [
-            Text('VERLAUF · ${_history.length} Mitteilungen',
-                style: TextStyle(
-                    color: widget.accentBright,
-                    fontSize: 12,
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.bold)),
-            const Spacer(),
+            Expanded(
+              child: Text('Schon verschickt (${_history.length})',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600)),
+            ),
             if (_history.isNotEmpty)
               TextButton.icon(
                 onPressed: _clearHistory,
@@ -719,23 +730,26 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
           Text((b['title'] as String?) ?? '',
               style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: FontWeight.bold)),
           Text((b['body'] as String?) ?? '',
-              style: const TextStyle(color: Colors.white70, fontSize: 12),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
               maxLines: 2,
               overflow: TextOverflow.ellipsis),
           const SizedBox(height: 6),
-          Row(children: [
-            Text((b['created_at'] as String?)?.substring(0, 16) ?? '',
-                style: const TextStyle(color: Colors.white54, fontSize: 12)),
-            const Spacer(),
-            _stat('✓', sent, Colors.green),
-            const SizedBox(width: 6),
-            _stat('⏳', pending, Colors.amber),
-            const SizedBox(width: 6),
-            _stat('✗', failed, Colors.redAccent),
-          ]),
+          Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(_adminWhen(b['created_at']),
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 13)),
+                _stat('angekommen', sent, Colors.green),
+                if (pending > 0) _stat('warten', pending, Colors.amber),
+                if (failed > 0)
+                  _stat('nicht angekommen', failed, Colors.redAccent),
+              ]),
         ],
       ),
     );
@@ -746,7 +760,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
         decoration: WBBoxDecoration(
             color: c.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(8)),
-        child: Text('$icon $n',
+        child: Text('$n $icon',
             style:
                 TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.bold)),
       );
@@ -780,6 +794,92 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
     );
   }
 }
+
+/// The last look before a message goes out to many people.
+class _SendPreview extends StatelessWidget {
+  final String title, text, target;
+  final String? goal;
+  final int people;
+  const _SendPreview(
+      {required this.title,
+      required this.text,
+      required this.target,
+      required this.people,
+      this.goal});
+
+  @override
+  Widget build(BuildContext context) => WBAlertDialog(
+        backgroundColor: const Color(0xFF161311),
+        title: const Text('So kommt sie an',
+            style: TextStyle(color: Colors.white, fontSize: 18)),
+        content: SingleChildScrollView(
+          child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: WBBoxDecoration(
+                    color: const Color(0xFF2A2522),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Weltenbibliothek, jetzt',
+                            style:
+                                TextStyle(color: Colors.white60, fontSize: 12)),
+                        const SizedBox(height: 4),
+                        Text(title,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600)),
+                        const SizedBox(height: 2),
+                        Text(text,
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 14)),
+                      ]),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                    'Geht $target: ${people == 1 ? 'eine Person' : '$people Personen'}.'
+                    '${goal == null ? '' : '\nBeim Antippen öffnet sich: $goal.'}'
+                    '\nZurückholen geht danach nicht mehr.',
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 15, height: 1.45)),
+              ]),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Noch ändern'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: _kAdminGoldBright,
+                foregroundColor: _kAdminInk),
+            child: const Text('Jetzt senden'),
+          ),
+        ],
+      );
+}
+
+/// Preview picture (screenshot test only).
+Widget adminSendPreview() => Scaffold(
+      backgroundColor: _kAdminBg,
+      body: const Center(
+        child: _SendPreview(
+            title: 'Neue Videos in Vorhang',
+            text: 'Seit heute gibt es rund 30 Videos zu jedem Thema. '
+                'Schau vorbei!',
+            target: 'an die Welt Vorhang',
+            people: 24,
+            goal: 'Videos in Vorhang'),
+      ),
+    );
 
 class _PushStatCard extends StatelessWidget {
   final String label, value;

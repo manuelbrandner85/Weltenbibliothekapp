@@ -515,7 +515,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                       fontWeight: FontWeight.w700,
                       fontSize: 15)),
               Text(key,
-                  style: const TextStyle(color: Colors.white38, fontSize: 11)),
+                  style: const TextStyle(color: Colors.white38, fontSize: 13)),
               const SizedBox(height: 6),
               ...lines,
             ]),
@@ -1058,8 +1058,14 @@ class _NoticeTimeChoiceState extends State<_NoticeTimeChoice> {
 class _AnnouncementsPanel extends StatefulWidget {
   final Color accent, accentBright;
   final AdminState admin;
+
+  /// Sample rows for preview pictures; nothing is loaded then.
+  final List<Map<String, dynamic>>? sample;
   const _AnnouncementsPanel(
-      {required this.accent, required this.accentBright, required this.admin});
+      {required this.accent,
+      required this.accentBright,
+      required this.admin,
+      this.sample});
 
   @override
   State<_AnnouncementsPanel> createState() => _AnnouncementsPanelState();
@@ -1078,6 +1084,11 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
   }
 
   Future<void> _load() async {
+    if (widget.sample != null) {
+      _items = widget.sample!;
+      _loading = false;
+      return;
+    }
     try {
       final items =
           await WorldAdminServiceV162.getAnnouncements(throwOnError: true);
@@ -1097,12 +1108,20 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
     }
   }
 
-  Future<void> _create() async {
-    final titleCtrl = TextEditingController();
-    final bodyCtrl = TextEditingController();
-    DateTime runAt = DateTime.now().add(const Duration(hours: 1));
-    bool push = false;
-    String? world;
+  /// Plans a new announcement, or changes [item].
+  Future<void> _edit([Map<String, dynamic>? item]) async {
+    final titleCtrl = TextEditingController(text: '${item?['title'] ?? ''}');
+    final bodyCtrl = TextEditingController(text: '${item?['body'] ?? ''}');
+    final now = DateTime.now();
+    final planned = DateTime.tryParse('${item?['run_at'] ?? ''}')?.toLocal();
+    // A missed one gets a new time, otherwise it would be missed again.
+    DateTime runAt = planned != null && planned.isAfter(now)
+        ? planned
+        : now.add(const Duration(hours: 1));
+    bool push = item?['push'] == true;
+    String? world = _artikelWelten.containsKey(item?['world'])
+        ? '${item!['world']}'
+        : null;
 
     final ok = await showDialog<bool>(
       context: context,
@@ -1110,8 +1129,9 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-          title: const Text('Neue Ankündigung',
-              style: TextStyle(color: Colors.white, fontSize: 16)),
+          title: Text(
+              item == null ? 'Neue Ankündigung' : 'Ankündigung ändern',
+              style: const TextStyle(color: Colors.white, fontSize: 18)),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               TextField(
@@ -1130,13 +1150,13 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
-                  'Sendezeit: ${runAt.toLocal().toString().substring(0, 16)}',
-                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                  'Geht raus: ${_adminWhen(runAt.toIso8601String())}',
+                  style: const TextStyle(color: Colors.white, fontSize: 15),
                 ),
                 trailing: IconButton(
-                  tooltip: 'Planen',
+                  tooltip: 'Zeit ändern',
                   icon:
-                      const Icon(Icons.schedule_rounded, color: Colors.white54),
+                      const Icon(Icons.schedule_rounded, color: Colors.white70),
                   onPressed: () async {
                     final picked = await showDatePicker(
                       context: ctx2,
@@ -1162,8 +1182,10 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
                   activeColor: widget.accent,
                   onChanged: (v) => setDs(() => push = v ?? false),
                 ),
-                const Text('Mitteilung aufs Handy senden',
-                    style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const Expanded(
+                  child: Text('Auch als Mitteilung aufs Handy',
+                      style: TextStyle(color: Colors.white70, fontSize: 14)),
+                ),
               ]),
               DropdownButtonFormField<String?>(
                 value: world,
@@ -1203,37 +1225,37 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
             ElevatedButton(
               onPressed: () => Navigator.pop(ctx, true),
               style: ElevatedButton.styleFrom(backgroundColor: widget.accent),
-              child: const Text('Planen'),
+              child: Text(item == null ? 'Planen' : 'Speichern'),
             ),
           ],
         ),
       ),
     );
-    if (ok != true) return;
-    if (titleCtrl.text.trim().isEmpty || bodyCtrl.text.trim().isEmpty) return;
+    if (ok != true || !mounted) return;
     setState(() => _processing = true);
-    final created = await WorldAdminServiceV162.createAnnouncement(
-      title: titleCtrl.text.trim(),
-      body: bodyCtrl.text.trim(),
-      runAt: runAt,
-      world: world,
-      push: push,
-      adminUsername: widget.admin.username,
-    );
-    if (!mounted) return;
-    setState(() => _processing = false);
-    if (created) {
+    try {
+      await AdminDashboardApi.saveAnnouncement({
+        'title': titleCtrl.text.trim(),
+        'body': bodyCtrl.text.trim(),
+        'run_at': runAt.toUtc().toIso8601String(),
+        'world': world,
+        'push': push,
+      }, id: item == null ? null : '${item['id']}');
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: const Text('Ankündigung geplant'),
+        content: Text(
+            'Geplant für ${_adminWhen(runAt.toIso8601String())}.'),
         backgroundColor: Colors.green.shade800,
       ));
-      _load();
-    } else {
+    } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('Planen hat nicht geklappt: ${_lastAdminError()}'),
+        content: Text(_adminErr(e, what: 'Das Speichern')),
         backgroundColor: Colors.orange.shade800,
       ));
     }
+    setState(() => _processing = false);
+    _load();
   }
 
   Future<void> _delete(String id) async {
@@ -1302,7 +1324,9 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
             final title = item['title']?.toString() ?? '';
             final body = item['body']?.toString() ?? '';
             final runAt = item['run_at']?.toString() ?? '';
-            final sent = item['sent'] as bool? ?? false;
+            final state = '${item['state'] ?? ''}';
+            final sent = item['sent'] == true;
+            final missed = !sent && state == 'missed';
             final push = item['push'] as bool? ?? false;
             final world = item['world']?.toString();
             return Container(
@@ -1321,55 +1345,71 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
               ),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(sent ? Icons.check_circle_rounded : Icons.schedule_rounded,
-                    color: sent ? Colors.white30 : widget.accentBright,
+                Icon(
+                    sent
+                        ? Icons.check_circle_rounded
+                        : missed
+                            ? Icons.warning_amber_rounded
+                            : Icons.schedule_rounded,
+                    color: sent
+                        ? Colors.white38
+                        : missed
+                            ? _kAdminAlert
+                            : widget.accentBright,
                     size: 18),
                 const SizedBox(width: 10),
                 Expanded(
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                      Text(title,
+                      Text(title.isEmpty ? 'Ohne Titel' : title,
                           style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w600,
-                              fontSize: 13)),
+                              fontSize: 15)),
                       Text(body,
                           style: const TextStyle(
-                              color: Colors.white54, fontSize: 12),
+                              color: Colors.white70, fontSize: 14),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis),
                       const SizedBox(height: 4),
-                      Wrap(spacing: 8, children: [
-                        if (runAt.isNotEmpty)
-                          Text(_fmtTs(runAt),
-                              style: const TextStyle(
-                                  color: Colors.white60, fontSize: 12)),
-                        if (world != null)
-                          Text('[$world]',
-                              style: const TextStyle(
-                                  color: Colors.white60, fontSize: 12)),
-                        if (push)
-                          const Text('[Push]',
-                              style: TextStyle(
-                                  color: Colors.orangeAccent, fontSize: 12)),
-                        Text(sent ? 'Gesendet' : 'Ausstehend',
-                            style: TextStyle(
-                                color:
-                                    sent ? Colors.white30 : Colors.greenAccent,
-                                fontSize: 12)),
-                      ]),
+                      Text(
+                          '${_adminWhen(runAt)}, '
+                          '${world == null ? 'alle Welten' : _adminWorldName(world)}'
+                          '${push ? ', mit Mitteilung aufs Handy' : ''}',
+                          style: const TextStyle(
+                              color: Colors.white60, fontSize: 13)),
+                      const SizedBox(height: 2),
+                      Text(
+                          sent
+                              ? 'Ist raus'
+                              : missed
+                                  ? 'Ging nicht raus. Tippe auf den Stift und '
+                                      'gib eine neue Zeit an.'
+                                  : 'Wartet',
+                          style: TextStyle(
+                              color: missed
+                                  ? _kAdminAlert
+                                  : sent
+                                      ? Colors.white60
+                                      : _kAdminOk,
+                              fontSize: 13)),
                     ])),
                 if (!sent)
-                  IconButton(
-                    tooltip: 'Löschen',
-                    icon: const Icon(Icons.delete_outline_rounded,
-                        color: Colors.white60, size: 18),
-                    onPressed: () => _delete(id),
-                    padding: EdgeInsets.zero,
-                    constraints:
-                        const BoxConstraints(minWidth: 32, minHeight: 32),
-                  ),
+                  Column(children: [
+                    IconButton(
+                      tooltip: 'Ändern',
+                      icon: const Icon(Icons.edit_rounded,
+                          color: Colors.white70, size: 20),
+                      onPressed: _processing ? null : () => _edit(item),
+                    ),
+                    IconButton(
+                      tooltip: 'Löschen',
+                      icon: const Icon(Icons.delete_outline_rounded,
+                          color: Colors.white70, size: 20),
+                      onPressed: _processing ? null : () => _delete(id),
+                    ),
+                  ]),
               ]),
             );
           }),
@@ -1387,7 +1427,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         right: 16,
         bottom: 16,
         child: FloatingActionButton.extended(
-          onPressed: _processing ? null : _create,
+          onPressed: _processing ? null : () => _edit(),
           backgroundColor: widget.accent,
           label: const Text('Planen'),
           icon: const Icon(Icons.add_rounded),
@@ -1395,16 +1435,19 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       ),
     ]);
   }
-
-  String _fmtTs(String ts) {
-    try {
-      final dt = DateTime.parse(ts).toLocal();
-      return '${dt.day.toString().padLeft(2, '0')}.${dt.month.toString().padLeft(2, '0')} ${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
-    } catch (_) {
-      return ts;
-    }
-  }
 }
+
+/// Preview picture (screenshot test only).
+Widget adminAnnouncementsPreview(List<Map<String, dynamic>> items) => Scaffold(
+      backgroundColor: _kAdminBg,
+      body: SafeArea(
+        child: _AnnouncementsPanel(
+            accent: _kAdminGold,
+            accentBright: _kAdminGoldBright,
+            admin: AdminState.empty('materie'),
+            sample: items),
+      ),
+    );
 
 // ── Content Queue Panel ────────────────────────────────────────────────────
 class _ContentQueuePanel extends StatefulWidget {
