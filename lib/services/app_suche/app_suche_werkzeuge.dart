@@ -25,6 +25,12 @@ import '../../screens/materie/recherche_tief/tiefer_graben_screen.dart';
 import '../../screens/materie/spurensuche_screen.dart';
 import '../../screens/materie/tools/osint_tools_hub.dart';
 import '../../screens/materie/ufo_sightings_screen.dart';
+import '../../screens/materie/verborgen/antrag_screen.dart';
+import '../../screens/materie/verborgen/darknet_screen.dart';
+import '../../screens/materie/verborgen/orte_oben_screen.dart';
+import '../../screens/materie/verborgen/sperrfrist_screen.dart';
+import '../../screens/materie/verborgen/verborgene_akten_screen.dart';
+import '../../screens/materie/verborgen/verborgene_recherche_screen.dart';
 import '../../screens/materie/verstehen_screen.dart';
 import '../../screens/materie/world_today_screen.dart';
 import '../../screens/mein_wissen/themen_wache_screen.dart';
@@ -224,6 +230,38 @@ List<SuchTreffer> _seitenDerWelt(WBWorld w) {
 List<SuchTreffer> _materie() => [
       _w('materie', 'Recherche', 'Alles zu einem Thema',
           () => const KaninchenbauScreen(), 'Kaninchenbau'),
+      _w('materie', 'Darknet und Deep Web', 'Geprüfte Türen, Gerichtsakten, Legenden', () => const DarknetScreen(),
+          'Tor Onion Zwiebel dunkles Netz'),
+      _w('materie', 'Unter der Oberfläche', 'Drei Ebenen des Netzes mit echten Zielen', () => const OberflaecheScreen(),
+          'Deep Web Datenbanken Register'),
+      _w('materie', 'Geprüfte Türen', 'Seriöse Seiten im Tor-Netz', () => const TuerenScreen(),
+          'Onion Darknet Adresse'),
+      _w('materie', 'Darknet-Akten', 'Was Ermittler und Gerichte schrieben', () => const DarknetAktenScreen(),
+          'Urteil FBI BKA Marktplatz'),
+      _w('materie', 'Legenden des Darknets', 'Cicada 3301, Red Rooms, Marianas Web', () => const DarknetLegendenScreen(),
+          'Mythos Rätsel'),
+      _w('materie', 'Nur Verborgenes suchen', 'Archive, die Suchmaschinen kaum zeigen', () => const VerborgeneRechercheScreen(),
+          'Recherche Archive Datenbanken'),
+      _w('materie', 'Verborgene Akten', 'Geschwärztes, geheime Patente, Tonbänder', () => const VerborgeneAktenScreen(),
+          'geheim freigegeben'),
+      _w('materie', 'Unter der Schwärzung', 'Dieselbe Seite, erst schwarz, dann offen', () => const SchwaerzungScreen(),
+          'geschwärzt Kennedy CIA vergleichen'),
+      _w('materie', 'Die Sperre läuft ab', 'Wann welche Akten öffnen', () => const SperrfristScreen(),
+          'Sperrfrist Schutzfrist Kalender Erinnerung'),
+      _w('materie', 'Akten freibekommen', 'Antrag an eine Behörde vorbereiten', () => const AntragScreen(),
+          'FragDenStaat Informationsfreiheit Anfrage IFG'),
+      _w('materie', 'Deine Familie in den Akten', 'Stasi, Bundesarchiv, Arolsen', () => const FamilieScreen(),
+          'Ahnenforschung Vorfahren Wehrmacht'),
+      _w('materie', 'Geheime Erfindungen', 'Patente unter Verschluss', () => const ErfindungenScreen(),
+          'Geheimpatent Zeichnungen'),
+      _w('materie', 'Geheime Orte von oben', 'Luftbild früher und heute', () => const OrteObenScreen(),
+          'Satellit Area 51 Karte'),
+      _w('materie', 'Zahlensender', 'Stimmen, die nur Zahlen vorlesen', () => const ZahlensenderScreen(),
+          'Kurzwelle Spione Radio'),
+      _w('materie', 'Die Tonbänder', 'Nixon, Kennedy und Apollo im Original', () => const TonbaenderScreen(),
+          'Aufnahmen anhören'),
+      _w('materie', 'Verschwundene Forscher', 'Diesel, Majorana, Le Prince', () => const VerschwundeneScreen(),
+          'Erfinder vermisst'),
       _w(
           'materie',
           'Tiefer graben',

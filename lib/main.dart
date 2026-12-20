@@ -41,7 +41,9 @@ import 'services/sende_status.dart';
 import 'widgets/sende_leiste.dart';
 import 'screens/energie/jahreslauf/raunaechte_screen.dart';
 import 'screens/energie/neumond_wuensche_screen.dart';
+import 'screens/materie/verborgen/sperrfrist_screen.dart';
 import 'services/neumond_wuensche.dart';
+import 'services/sperrfrist_erinnerung.dart';
 import 'screens/energie/calculators/new_spirit_tool_screens.dart'
     show TarotDailyDrawScreen;
 import 'screens/settings/push_preferences_screen.dart';
@@ -598,6 +600,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             'tarot_daily': (context) => const TarotDailyDrawScreen(),
             'raunaechte': (context) => const RaunaechteScreen(),
             NeumondErinnerung.route: (context) => const NeumondWuenscheScreen(),
+            SperrfristErinnerung.route: (context) => const SperrfristScreen(),
             '/health': (context) =>
                 const BackendHealthMonitorScreen(), // 🏥 HEALTH MONITOR
             UpdateHistoryScreen.routeName: (context) =>

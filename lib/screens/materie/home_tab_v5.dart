@@ -19,6 +19,8 @@ import 'recherche_tief/tiefer_graben_screen.dart';
 import 'tools/osint_tools_hub.dart';
 import 'claim_check_screen.dart';
 import 'spurensuche_screen.dart';
+import 'verborgen/darknet_screen.dart';
+import 'verborgen/verborgene_akten_screen.dart';
 import 'verstehen_screen.dart';
 import 'world_today_screen.dart';
 import '../shared/lehre_screens.dart';
@@ -215,6 +217,20 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           sub: 'Geheime Orte, Medizin, Tesla, Deutschland',
           onTap: () => _go(const AktenUebersichtScreen(
               world: WBWorld.materie, title: 'Akten', bereiche: aktenMaterie)),
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_krypto'),
+          icon: Icons.lock_open_rounded,
+          label: 'Verborgene Akten',
+          sub: 'Geschwärztes, geheime Patente, Tonbänder, Anträge',
+          onTap: () => _go(const VerborgeneAktenScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_seekabel'),
+          icon: Icons.layers_outlined,
+          label: 'Darknet und Deep Web',
+          sub: 'Geprüfte Türen, Gerichtsakten, Legenden',
+          onTap: () => _go(const DarknetScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('materie_lesezeichen'),
