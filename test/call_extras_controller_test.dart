@@ -365,8 +365,7 @@ void main() {
     t.dispose();
   });
 
-  test('a piece from before a revoke never lands in a new agreement',
-      () async {
+  test('a piece from before a revoke never lands in a new agreement', () async {
     final t = await Setup.talking();
     await t.bothAgree();
     final ai = t.slowAi = Completer<void>();
