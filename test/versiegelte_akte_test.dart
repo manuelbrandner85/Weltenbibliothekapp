@@ -190,8 +190,7 @@ void main() {
   testWidgets('in the second round the file can be read at once',
       (tester) async {
     schmal(tester, height: 9000);
-    final jetzt =
-        DateTime.utc(2026, 12, 15 + 7 * versiegelteAkten.length, 12);
+    final jetzt = DateTime.utc(2026, 12, 15 + 7 * versiegelteAkten.length, 12);
     await tester.pumpWidget(MaterialApp(
         home: VersiegelteAkteScreen(world: WBWorld.materie, jetzt: jetzt)));
     await tester.pumpAndSettle();

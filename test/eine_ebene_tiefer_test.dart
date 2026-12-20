@@ -110,8 +110,7 @@ void main() {
     expect(tester.takeException(), isNull);
   }
 
-  testWidgets('three levels on a narrow phone with large type',
-      (tester) async {
+  testWidgets('three levels on a narrow phone with large type', (tester) async {
     await zeige(
         tester,
         EineEbeneTieferScreen(
@@ -148,7 +147,7 @@ void main() {
       ),
     ));
     expect(find.text('Eine Ebene tiefer'), findsOneWidget);
-    expect(tester.getSize(find.byType(InkWell)).height,
-        greaterThanOrEqualTo(48));
+    expect(
+        tester.getSize(find.byType(InkWell)).height, greaterThanOrEqualTo(48));
   });
 }

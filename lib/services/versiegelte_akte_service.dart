@@ -17,8 +17,8 @@ DateTime deutscheZeit(DateTime moment) {
     return ende.subtract(Duration(days: ende.weekday % 7));
   }
 
-  final sommer = !utc.isBefore(letzterSonntag(3)) &&
-      utc.isBefore(letzterSonntag(10));
+  final sommer =
+      !utc.isBefore(letzterSonntag(3)) && utc.isBefore(letzterSonntag(10));
   return utc.add(Duration(hours: sommer ? 2 : 1));
 }
 
@@ -27,8 +27,7 @@ DateTime _montag(DateTime tag) => DateTime.utc(tag.year, tag.month, tag.day)
 
 /// ISO week: the week belongs to the year of its Thursday.
 int kalenderwoche(DateTime moment) {
-  final donnerstag =
-      _montag(deutscheZeit(moment)).add(const Duration(days: 3));
+  final donnerstag = _montag(deutscheZeit(moment)).add(const Duration(days: 3));
   final neujahr = DateTime.utc(donnerstag.year);
   return donnerstag.difference(neujahr).inDays ~/ 7 + 1;
 }
