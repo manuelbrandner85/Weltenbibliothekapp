@@ -20,6 +20,22 @@ export function isNamedProfile(p) {
   return [p.username, p.display_name].some((n) => n && !AUTO_NAME.test(String(n)));
 }
 
+/**
+ * One entry per person. A device sign-in has a row of its own without a
+ * chosen username; when a named profile is bound to that sign-in
+ * (auth_uid), both are the same person and only the named one stays.
+ */
+export function withoutOwnDevices(rows) {
+  const owner = new Map();
+  for (const p of rows) if (p.auth_uid && p.auth_uid !== p.id) owner.set(String(p.auth_uid), p);
+  return rows.filter((p) => {
+    const main = owner.get(String(p.id));
+    if (!main || (p.username && !AUTO_NAME.test(String(p.username)))) return true;
+    if (Date.parse(p.last_seen_at || '') > (Date.parse(main.last_seen_at || '') || 0)) main.last_seen_at = p.last_seen_at;
+    return false;
+  });
+}
+
 /** World given to the endpoints: one of the worlds, or null for all. */
 export function statWorld(raw) {
   const w = String(raw || '').toLowerCase();
@@ -45,7 +61,7 @@ export async function fetchNamedProfiles(svcHeaders, { world = null, maxPages = 
   const out = [];
   const size = 1000;
   for (let page = 0; page < maxPages; page++) {
-    let q = `profiles?select=id,username,display_name,world,created_at,last_seen_at` +
+    let q = `profiles?select=id,auth_uid,username,display_name,world,created_at,last_seen_at` +
       `&or=(username.not.is.null,display_name.not.is.null)&order=created_at.desc` +
       `&limit=${size}&offset=${page * size}`;
     if (world) q += `&world=eq.${world}`;
@@ -56,7 +72,7 @@ export async function fetchNamedProfiles(svcHeaders, { world = null, maxPages = 
     out.push(...rows);
     if (rows.length < size) break;
   }
-  return out.filter(isNamedProfile);
+  return withoutOwnDevices(out).filter(isNamedProfile);
 }
 
 /**
