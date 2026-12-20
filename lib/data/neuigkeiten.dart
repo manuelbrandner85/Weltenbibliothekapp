@@ -27,9 +27,15 @@ const neuigkeitenJson = r'''
           "foto": "intro_halle"
         },
         {
-          "titel": "Frag den Archivar",
-          "was": "Die KI erklärt dir die Originalseite, die du gerade liest.",
-          "wo": "Beim Lesen einer Originalseite",
+          "titel": "Die versiegelte Akte",
+          "was": "Jede Woche ein echter, wenig bekannter Fall. Löse das Rätsel, dann bricht das Siegel und du bekommst 30 Punkte.",
+          "wo": "Heute, in jeder Welt",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Eine Ebene tiefer",
+          "was": "Unter Artikeln und Akten führt ein Knopf Stufe für Stufe bis zum Original. Die KI erklärt dir die Seite, die du gerade liest.",
+          "wo": "Unter Wissens-Artikeln und Akten",
           "foto": "intro_halle"
         }
       ]

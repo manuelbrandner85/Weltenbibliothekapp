@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 
 /// One scanned page.
 class OriginalSeite {
-  const OriginalSeite(this.bild, {this.label = '', this.dienst});
+  const OriginalSeite(this.bild, {this.label = '', this.dienst, this.breite});
 
   /// Address of the picture when there is no image service.
   final String bild;
@@ -16,9 +16,17 @@ class OriginalSeite {
   /// Base address of the IIIF image service: pictures in any size.
   final String? dienst;
 
-  /// The page about [breite] pixels wide.
-  String inBreite(int breite) =>
-      dienst == null ? bild : '$dienst/full/$breite,/0/default.jpg';
+  /// Width of the scan itself, when the archive names it.
+  final int? breite;
+
+  /// The page about [pixel] wide, never wider than the scan: archive.org
+  /// answers a larger request with an error.
+  String inBreite(int pixel) {
+    if (dienst == null) return bild;
+    final scan = breite;
+    final width = scan != null && scan > 0 && scan < pixel ? scan : pixel;
+    return '$dienst/full/$width,/0/default.jpg';
+  }
 }
 
 /// A work to open in the reader.
@@ -64,7 +72,7 @@ List<OriginalSeite> seitenAusManifest(Map<String, dynamic> m) {
     for (final c in (sequences.first as Map)['canvases'] as List? ?? const []) {
       final images = (c as Map)['images'];
       if (images is! List || images.isEmpty) continue;
-      _add(pages, (images.first as Map)['resource'], c['label']);
+      _add(pages, (images.first as Map)['resource'], c);
     }
     return pages;
   }
@@ -73,22 +81,27 @@ List<OriginalSeite> seitenAusManifest(Map<String, dynamic> m) {
     if (annotationPages is! List || annotationPages.isEmpty) continue;
     final notes = (annotationPages.first as Map)['items'];
     if (notes is! List || notes.isEmpty) continue;
-    _add(pages, (notes.first as Map)['body'], c['label']);
+    _add(pages, (notes.first as Map)['body'], c);
   }
   return pages;
 }
 
-void _add(List<OriginalSeite> pages, Object? resource, Object? label) {
+void _add(List<OriginalSeite> pages, Object? resource, Map canvas) {
   if (resource is! Map) return;
   final picture = '${resource['id'] ?? resource['@id'] ?? ''}';
   var service = resource['service'];
   if (service is List) service = service.isEmpty ? null : service.first;
   final base = service is Map ? '${service['id'] ?? service['@id'] ?? ''}' : '';
   if (picture.isEmpty && base.isEmpty) return;
+  // archive.org names the width of the scan only on the canvas.
+  final width = (service is Map ? service['width'] : null) ??
+      resource['width'] ??
+      canvas['width'];
   pages.add(OriginalSeite(
     picture,
-    label: _label(label),
+    label: _label(canvas['label']),
     dienst: base.isEmpty ? null : base.replaceFirst(RegExp(r'/+$'), ''),
+    breite: width is num ? width.toInt() : null,
   ));
 }
 

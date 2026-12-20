@@ -83,6 +83,34 @@ void main() {
     expect(seitenAusManifest({}), isEmpty);
   });
 
+  test('never asks for more pixels than the scan has', () {
+    final page = seitenAusManifest({
+      'items': [
+        {
+          'width': 1867,
+          'items': [
+            {
+              'items': [
+                {
+                  'body': {
+                    'id': 'https://a.example/p.jpg',
+                    'service': [
+                      {'id': 'https://a.example/iiif/p'}
+                    ],
+                  },
+                }
+              ],
+            }
+          ],
+        }
+      ],
+    }).single;
+    expect(page.inBreite(1100),
+        'https://a.example/iiif/p/full/1100,/0/default.jpg');
+    expect(page.inBreite(2200),
+        'https://a.example/iiif/p/full/1867,/0/default.jpg');
+  });
+
   test('a page without image service keeps its own address', () {
     expect(const OriginalSeite('https://c.example/x.jpg').inBreite(500),
         'https://c.example/x.jpg');
