@@ -287,6 +287,7 @@ class _NetzMaler extends CustomPainter {
       text: TextSpan(
           text: t,
           style: TextStyle(
+              fontFamily: 'Roboto',
               color: farbe,
               fontSize: groesse,
               fontWeight: fett ? FontWeight.w700 : FontWeight.w500,

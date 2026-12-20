@@ -77,9 +77,18 @@ class TresorVergleichScreen extends StatelessWidget {
         // Stripes stand for how much of the page is black.
         _streifen(v.stand),
         const SizedBox(height: 6),
-        Text(v.stand.isEmpty ? 'Freigabe' : v.stand,
-            style: verborgenSub.copyWith(
-                color: farbe, fontWeight: FontWeight.w600, fontSize: 13)),
+        // One word per line, shrunk to the card: long German words such
+        // as "Schwärzungen" never break in the middle.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+              (v.stand.isEmpty ? 'Freigabe' : v.stand)
+                  .split(RegExp(r'\s+'))
+                  .join('\n'),
+              style: verborgenSub.copyWith(
+                  color: farbe, fontWeight: FontWeight.w600, fontSize: 13)),
+        ),
         const Spacer(),
         const SizedBox(height: 8),
         Semantics(
