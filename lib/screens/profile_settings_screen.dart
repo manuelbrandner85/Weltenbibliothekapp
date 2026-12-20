@@ -1968,57 +1968,60 @@ class _GenderCardState extends State<_GenderCard> {
       ),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
       // The rows paint their ripples on this, not below the box.
-      child: Material(type: MaterialType.transparency, child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+      child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ClipOval(
-                child: WBRemotePicture(
-                  wbCallAvatarAsset('vorhang', '', g),
-                  width: 64,
-                  height: 64,
-                  fallback: const SizedBox(width: 64, height: 64),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  'Ohne Profilbild zeigt der Livestream eine Steinfigur, '
-                  'passend zu deiner Wahl. Die anderen sehen die Figur und '
-                  'damit, ob sie männlich, weiblich oder divers ist. '
-                  'Gespeichert wird die Angabe nur auf diesem Handy. Bei '
-                  '„Keine Angabe“ sehen alle eine neutrale Figur.',
-                  style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.7),
-                      fontSize: 14,
-                      height: 1.35),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          for (final option in WbGender.values)
-            RadioListTile<WbGender>(
-              contentPadding: EdgeInsets.zero,
-              dense: true,
-              value: option,
-              groupValue: g,
-              activeColor: const Color(0xFFFFB84A),
-              title: Text(option.label,
-                  style: const TextStyle(color: Colors.white, fontSize: 15)),
-              subtitle: option == WbGender.diverse
-                  ? Text('Figur mit Zügen von beiden',
+              Row(
+                children: [
+                  ClipOval(
+                    child: WBRemotePicture(
+                      wbCallAvatarAsset('vorhang', '', g),
+                      width: 64,
+                      height: 64,
+                      fallback: const SizedBox(width: 64, height: 64),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      'Ohne Profilbild zeigt der Livestream eine Steinfigur, '
+                      'passend zu deiner Wahl. Die anderen sehen die Figur und '
+                      'damit, ob sie männlich, weiblich oder divers ist. '
+                      'Gespeichert wird die Angabe nur auf diesem Handy. Bei '
+                      '„Keine Angabe“ sehen alle eine neutrale Figur.',
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.55),
-                          fontSize: 13))
-                  : null,
-              onChanged: (v) {
-                if (v != null) _set(v);
-              },
-            ),
-        ],
-      )),
+                          color: Colors.white.withValues(alpha: 0.7),
+                          fontSize: 14,
+                          height: 1.35),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              for (final option in WbGender.values)
+                RadioListTile<WbGender>(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  value: option,
+                  groupValue: g,
+                  activeColor: const Color(0xFFFFB84A),
+                  title: Text(option.label,
+                      style:
+                          const TextStyle(color: Colors.white, fontSize: 15)),
+                  subtitle: option == WbGender.diverse
+                      ? Text('Figur mit Zügen von beiden',
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.55),
+                              fontSize: 13))
+                      : null,
+                  onChanged: (v) {
+                    if (v != null) _set(v);
+                  },
+                ),
+            ],
+          )),
     );
   }
 }
