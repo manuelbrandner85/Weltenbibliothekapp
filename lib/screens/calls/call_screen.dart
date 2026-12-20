@@ -1483,7 +1483,7 @@ class _NoticeArea extends StatelessWidget {
             icon: Icons.notes_rounded,
             text: '${d.firstName} möchte nach dem Anruf eine Zusammenfassung. '
                 'Dafür schreiben eure Handys das Gespräch im Hintergrund mit. '
-                'Es wird nirgends gespeichert.',
+                'Auf keinem Server wird etwas davon gespeichert.',
             action: 'Zustimmen',
             onAction: onAcceptSummary,
             secondary: 'Nein danke',

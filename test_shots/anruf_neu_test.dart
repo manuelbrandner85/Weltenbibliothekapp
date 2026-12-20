@@ -82,8 +82,8 @@ void main() {
     await werkstattShot(
         tester,
         'neu_video',
-        const CallStageView(
-          data: CallStageData(
+        CallStageView(onHangUp: _no, onMic: _no, onSpeaker: _no, onCamera: _no, onAdd: _no, onHold: _no, onSummary: _no, onAcceptSummary: _no, onDeclineSummary: _no, onUnmuteHint: _no, onVideoBack: _no, onDismissNotice: _no, 
+          data: const CallStageData(
             title: 'Mira Sonnfeld',
             status: '12:05',
             phase: CallPhase.talking,
@@ -212,7 +212,7 @@ void main() {
     await werkstattShot(
         tester,
         'neu_zustimmung',
-        CallStageView(
+        CallStageView(onHangUp: _no, onMic: _no, onSpeaker: _no, onCamera: _no, onAdd: _no, onHold: _no, onSummary: _no, onAcceptSummary: _no, onDeclineSummary: _no, onUnmuteHint: _no, onVideoBack: _no, onDismissNotice: _no, 
             data: _talk(
                 notice: CallNotice.summaryAsk,
                 summary: SummaryConsentState.peerAsks)),
@@ -223,7 +223,7 @@ void main() {
     await werkstattShot(
         tester,
         'neu_zusammenfassung_an',
-        CallStageView(
+        CallStageView(onHangUp: _no, onMic: _no, onSpeaker: _no, onCamera: _no, onAdd: _no, onHold: _no, onSummary: _no, onAcceptSummary: _no, onDeclineSummary: _no, onUnmuteHint: _no, onVideoBack: _no, onDismissNotice: _no, 
             data: _talk(level: 0.12, summary: SummaryConsentState.on)),
         folder: 'anruf');
   });
