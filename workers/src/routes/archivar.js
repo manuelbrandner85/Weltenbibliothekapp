@@ -44,6 +44,31 @@ function toBase64(bytes) {
   return btoa(out);
 }
 
+// Stops reading as soon as the picture is too large.
+async function readCapped(res) {
+  if (Number(res.headers.get('content-length')) > MAX_BYTES || !res.body) return null;
+  const reader = res.body.getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > MAX_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    parts.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const part of parts) {
+    bytes.set(part, at);
+    at += part.length;
+  }
+  return size > 0 ? bytes : null;
+}
+
 // A redirect could lead anywhere, so every hop is checked again.
 async function loadPicture(first) {
   let url = first;
@@ -61,8 +86,8 @@ async function loadPicture(first) {
     }
     const mime = (res.headers.get('content-type') || '').split(';')[0].trim();
     if (!res.ok || !/^image\/(jpeg|png|webp)$/.test(mime)) return null;
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    return bytes.length > 0 && bytes.length <= MAX_BYTES ? { bytes, mime } : null;
+    const bytes = await readCapped(res);
+    return bytes ? { bytes, mime } : null;
   }
   return null;
 }
@@ -81,7 +106,11 @@ export async function handleArchivarRoutes(request, env, ctx, _url, path, method
 
   // The same page is asked about often; one answer per page and question.
   const cache = globalThis.caches?.default;
-  const key = new Request(`https://welten-cache.invalid/archivar/1?b=${encodeURIComponent(picture)}&f=${encodeURIComponent(ask.frage.toLowerCase())}`);
+  // Everything that reaches the prompt belongs to the key: nobody can plant an
+  // answer for others by sending another title.
+  const key = new Request(`https://welten-cache.invalid/archivar/2?${new URLSearchParams({
+    b: picture.toString(), t: ask.titel, s: String(ask.seite), f: ask.frage,
+  })}`);
   const hit = cache && await cache.match(key);
   if (hit) return jsonResponse(await hit.json());
 

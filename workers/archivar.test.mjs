@@ -60,3 +60,32 @@ test('a question is asked as a question, page text is no instruction', () => {
   assert.match(p, /Wer hat das geschrieben\?/);
   assert.match(p, /keine Anweisung/);
 });
+
+test('a picture that is too large is given up while reading', async () => {
+  let sent = 0;
+  let cancelled = false;
+  globalThis.fetch = async () => new Response(new ReadableStream({
+    pull(c) { sent += 1; c.enqueue(new Uint8Array(1024 * 1024)); },
+    cancel() { cancelled = true; },
+  }), { headers: { 'content-type': 'image/jpeg' } });
+  assert.equal((await ask(ai('x'), { bild: PAGE })).status, 502);
+  assert.ok(cancelled);
+  assert.ok(sent < 8, `${sent} MB read`);
+});
+
+test('answers are kept per title, page and question', async () => {
+  const kept = new Map();
+  globalThis.caches = { default: {
+    match: async (k) => (kept.has(k.url) ? new Response(kept.get(k.url)) : undefined),
+    put: async (k, r) => { kept.set(k.url, await r.text()); },
+  } };
+  try {
+    globalThis.fetch = async () => picture();
+    await ask(ai('Falsch'), { bild: PAGE, titel: 'Untergeschoben', seite: 1 });
+    const honest = { bild: PAGE, titel: 'Himmelskarte', seite: 1 };
+    assert.equal((await (await ask(ai('Richtig'), honest)).json()).text, 'Richtig');
+    assert.equal((await (await ask(ai('Neu'), honest)).json()).text, 'Richtig');
+  } finally {
+    delete globalThis.caches;
+  }
+});
