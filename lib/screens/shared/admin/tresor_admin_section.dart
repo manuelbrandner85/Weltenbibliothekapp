@@ -78,7 +78,8 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
 
   void _tippt(String text) {
     _warte?.cancel();
-    _warte = Timer(const Duration(milliseconds: 350), () => unawaited(_suche()));
+    _warte =
+        Timer(const Duration(milliseconds: 350), () => unawaited(_suche()));
   }
 
   Future<void> _suche() async {
@@ -151,13 +152,15 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
   Widget _trefferZeile(TresorTreffer t) {
     final Widget rechts;
     if (t.istRoot) {
-      rechts = const Text('Hauptadmin', style: TextStyle(color: Colors.white60));
+      rechts =
+          const Text('Hauptadmin', style: TextStyle(color: Colors.white60));
     } else if (t.freigeschaltet) {
-      rechts = const Text('Freigeschaltet',
-          style: TextStyle(color: Colors.white60));
+      rechts =
+          const Text('Freigeschaltet', style: TextStyle(color: Colors.white60));
     } else {
       rechts = FilledButton(
-        onPressed: _arbeitetAn == null ? () => unawaited(_freischalten(t)) : null,
+        onPressed:
+            _arbeitetAn == null ? () => unawaited(_freischalten(t)) : null,
         style: FilledButton.styleFrom(
             backgroundColor: widget.accent, minimumSize: const Size(48, 48)),
         child: Semantics(
