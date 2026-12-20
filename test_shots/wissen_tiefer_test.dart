@@ -103,7 +103,7 @@ void main() {
   });
 
   testWidgets('opened files', (tester) async {
-    for (final id in ['kensington', 'poyais', 'n_strahlen']) {
+    for (final id in ['kensington', 'poyais', 'perkins']) {
       await shot(
           tester,
           'versiegelt_offen_$id',

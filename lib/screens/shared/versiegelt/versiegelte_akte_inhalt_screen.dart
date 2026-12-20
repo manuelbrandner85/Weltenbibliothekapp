@@ -4,6 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/versiegelt/versiegelte_akte.dart';
+import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../wissen/eine_ebene_tiefer_screen.dart' show OriginalKarte;

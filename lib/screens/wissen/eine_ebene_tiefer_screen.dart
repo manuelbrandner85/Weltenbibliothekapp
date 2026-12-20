@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../data/wissen/artikel_beilage.dart';
 import '../../services/eine_ebene_tiefer.dart';
 import '../../services/original_werk.dart';
+import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/welten/wissen_bausteine.dart';

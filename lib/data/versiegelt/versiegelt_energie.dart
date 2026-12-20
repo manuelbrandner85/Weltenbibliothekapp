@@ -90,87 +90,110 @@ const versiegeltEnergie = <VersiegelteAkte>[
     ],
   ),
   VersiegelteAkte(
-    id: 'n_strahlen',
+    id: 'perkins',
     welt: 'energie',
     zeichen: 'E 2',
-    andeutung: 'Über hundert Forscher messen eine neue Strahlung. Sie soll auch aus '
-        'dem menschlichen Körper kommen. Dann kommt ein Besucher.',
-    raetsel: 'Der Entdecker benannte seine Strahlen nach der Stadt, in der er '
-        'lehrte. Ihr Name beginnt mit N. Wie heißt die Stadt?',
+    andeutung: 'Zwei kleine Stäbe ziehen Schmerzen aus dem Körper. Ein Präsident '
+        'kauft ein Paar. Dann baut ein Arzt sie heimlich nach.',
+    raetsel: 'Ein Arzt ließ 1799 falsche Stäbe machen und so bemalen, dass sie wie '
+        'die echten aussahen. Lies die erste Zeile seines Berichts. Woraus waren '
+        'sie?',
     raetselBilder: [
       AktenBild(
-        datei: 'versiegelt/nstrahlen_titel.webp',
-        breite: 1200,
-        hoehe: 840,
-        text: 'Die Titelseite seines Buches auf Englisch',
-        herkunft: 'archive.org, Blondlot 1905, gemeinfrei',
-        url: 'https://archive.org/details/nrayscollectiono00blon',
+        datei: 'versiegelt/perkins_text.webp',
+        breite: 1310,
+        hoehe: 950,
+        text: 'Aus dem englischen Bericht von 1800. Das lange s sieht hier aus wie '
+            'ein f',
+        herkunft: 'archive.org, Haygarth 1800, gemeinfrei',
+        url: 'https://archive.org/details/b21949037',
       ),
     ],
-    loesungen: ['nancy'],
+    loesungen: ['holz', 'wooden', 'wood', 'aus holz', 'hoelzern'],
     tipps: [
-      'Suche die kleine Zeile unter dem Namen R. Blondlot. Dort steht, wo er '
-          'Professor war.',
-      'Es ist eine Stadt in Lothringen: „Professor in the University of …“.',
+      'Die Stäbe heißen hier „Tractors“. Das Wort davor sagt, woraus sie sind.',
+      'Auf Deutsch ist es der Stoff, aus dem Baumstämme sind.',
     ],
-    aufloesung: 'Das N steht für NANCY. Blondlot war dort Professor.',
-    titel: 'N-Strahlen: das Leuchten, das es nicht gab',
-    zeit: '1903 bis 1905',
-    kurz: 'Ein angesehener Physiker entdeckte Strahlen, die viele Kollegen '
-        'bestätigten. Es gab sie nie.',
-    erzaehlt: 'Nach den Röntgenstrahlen gebe es noch eine Strahlung. Sonne, '
-        'Glühlicht, Muskeln, Nerven und das Gehirn sendeten sie aus. Wer sie '
-        'treffe, sehe schwaches Licht heller.',
-    belegt: 'Außerhalb Frankreichs gelang der Nachweis nicht. 1904 nahm der '
-        'Physiker Robert Wood im dunklen Labor heimlich das Prisma aus dem '
-        'Gerät. Die Beobachter sahen trotzdem weiter ihre Linien.',
+    aufloesung: 'Dort steht „two wooden Tractors“: zwei Stäbe aus HOLZ.',
+    titel: 'Die Zauberstäbe des Doktor Perkins',
+    zeit: '1796 bis um 1810',
+    kurz: 'Zwei Metallstäbe sollten eine schädliche Elektrizität aus dem Körper '
+        'ziehen. Zwei bemalte Holzstücke konnten es genauso gut.',
+    erzaehlt: 'Man streicht etwa zwanzig Minuten über die schmerzende Stelle, dann '
+        'ist das Leiden fort. Perkins sprach von 5000 Geheilten. Auch George '
+        'Washington kaufte ein Paar.',
+    belegt: 'Im Januar 1799 wurden fünf Kranke in Bath erst mit Holz, dann mit den '
+        'echten Stäben behandelt. Beide Male sagten vier von ihnen, es gehe '
+        'ihnen besser.',
     abschnitte: [
       AktenAbschnitt(
-        'Wie der Irrtum entstand',
-        'René Blondlot suchte nicht nach Geld oder Ruhm. Er beobachtete einen sehr '
-            'schwachen Schimmer und meinte, er werde heller. Genau an dieser '
-            'Grenze sieht das Auge, was es erwartet. Rund 120 Forscher schrieben '
-            'etwa 300 Arbeiten darüber.',
+        'Drei Zoll Stahl und Messing',
+        'Elisha Perkins war Arzt in Connecticut. 1796 bekam er ein Patent auf seine '
+            '„Tractors“. Er sagte, sie bestünden aus besonderen Legierungen. '
+            'Es waren Stahl und Messing. Die Ärzte seiner Heimat schlossen ihn '
+            'aus. Sein Sohn verkaufte die Stäbe in London für fünf Guineen.',
         bilder: [
           AktenBild(
-            datei: 'versiegelt/nstrahlen_fotos.webp',
-            breite: 900,
-            hoehe: 1593,
-            text: 'Blondlots Fotos: links ohne, rechts angeblich mit N-Strahlen',
-            herkunft: 'archive.org, Blondlot 1905, gemeinfrei',
-            url: 'https://archive.org/details/nrayscollectiono00blon',
+            datei: 'versiegelt/perkins_staebe.webp',
+            breite: 980,
+            hoehe: 900,
+            text: 'Moderne Nachbildungen der Stäbe im Science Museum',
+            herkunft: 'Wikimedia Commons, Foto Geni, CC BY-SA 3.0',
+            url: 'https://commons.wikimedia.org/wiki/File:Perkins_tractors_science_museum_2011.JPG',
           ),
         ],
       ),
       AktenAbschnitt(
-        'Der Versuch mit dem Holzstück',
-        'Eine Feile aus Stahl sollte N-Strahlen aussenden und das Sehen im Dunkeln '
-            'verbessern. Wood tauschte sie unbemerkt gegen ein Stück Holz. Die '
-            'Wirkung blieb, obwohl Holz keine solchen Strahlen abgeben sollte. '
-            'Wood sprach nicht von Betrug, sondern von Selbsttäuschung.',
+        'Das Experiment von Bath',
+        'Der Arzt John Haygarth hatte eine einfache Idee: Niemand sollte wissen, '
+            'welche Stäbe echt sind. In Bristol machte ein Kollege weiter, mit '
+            'Nägeln in Siegellack, Knochen und bemalten Tabakpfeifen. Er '
+            'schrieb, sie hätten sich kaum ansehen können, ohne zu lächeln. Das '
+            'gilt als eine der ersten Untersuchungen zum Placebo.',
+        bilder: [
+          AktenBild(
+            datei: 'versiegelt/perkins_spott.webp',
+            breite: 1150,
+            hoehe: 940,
+            text: 'Spottbild von James Gillray: Aus der Nase des Kranken schlagen '
+                'Flammen',
+            herkunft: 'Wikimedia Commons, James Gillray, gemeinfrei',
+            url:
+                'https://commons.wikimedia.org/wiki/File:Hand-coloured_etching_by_James_Gillray,_depicting_the_use_of_Perkins%27_Tractors.jpg',
+          ),
+        ],
       ),
       AktenAbschnitt(
-        'Warum das bis heute zählt',
-        'Auch für die Aura und für manche Messgeräte wird mit schwachem Leuchten '
-            'geworben. Die Frage von Wood hilft weiter: Was sieht man, wenn man '
-            'nicht weiß, ob das Gerät gerade an ist?',
+        'Was daran stimmt',
+        'Die Kranken spürten wirklich etwas. Einer konnte nach Tagen den Arm '
+            'wieder heben. Haygarth schloss daraus, wie stark die Vorstellung auf den Körper '
+            'wirkt. Bei Schmerzen kann Erwartung wirklich lindern. Eine '
+            'Krankheit verschwindet dadurch nicht. Perkins selbst starb 1799 an '
+            'Gelbfieber. Er hatte ein eigenes Mittel dagegen erprobt.',
       ),
     ],
     originale: [
       OriginalWerk(
-        titel: 'Blondlot: „N“ Rays, englische Ausgabe von 1905',
+        titel: 'Haygarth: Von der Einbildungskraft, 1800',
         herkunft: 'archive.org, gemeinfrei',
-        url: 'https://archive.org/details/nrayscollectiono00blon',
-        manifest:
-            'https://iiif.archive.org/iiif/3/nrayscollectiono00blon/manifest.json',
-        start: 41,
-        satz: 'Hier gibt Blondlot den Strahlen ihren Namen. Die Erklärung steht '
-            'unten in der Fußnote.',
+        url: 'https://archive.org/details/b21949037',
+        manifest: 'https://iiif.archive.org/iiif/3/b21949037/manifest.json',
+        start: 6,
+        satz: 'Das Experiment mit den falschen Stäben, vom Arzt selbst erzählt. '
+            'Danach folgen die Versuche aus Bristol.',
+      ),
+      OriginalWerk(
+        titel: 'Benjamin Perkins: Die Wirkung der Stäbe, 1798',
+        herkunft: 'archive.org, gemeinfrei',
+        url: 'https://archive.org/details/b21458121',
+        manifest: 'https://iiif.archive.org/iiif/3/b21458121/manifest.json',
+        start: 0,
+        satz: 'Die Werbeschrift des Sohnes mit vielen Berichten von Geheilten.',
       ),
     ],
     quellen: [
-      AktenQuelle('Wikipedia über N-Strahlen',
-          'https://de.wikipedia.org/wiki/N-Strahlen'),
+      AktenQuelle('Wikipedia über Elisha Perkins (englisch)',
+          'https://en.wikipedia.org/wiki/Elisha_Perkins'),
     ],
   ),
   VersiegelteAkte(
