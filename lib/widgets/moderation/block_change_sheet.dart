@@ -264,7 +264,9 @@ class _BlockChangeSheetState extends State<BlockChangeSheet> {
         _heading(widget.block.scope == 'shadow_mute'
             ? 'Grund (nur das Team sieht ihn)'
             : 'Grund (die Person sieht ihn)'),
+        // The key keeps cursor and keyboard when the rows above come and go.
         TextField(
+          key: const ValueKey('reason'),
           controller: _reason,
           maxLength: 200,
           minLines: 1,
