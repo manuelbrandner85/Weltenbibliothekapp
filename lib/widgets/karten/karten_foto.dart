@@ -80,8 +80,8 @@ class KartenFotoNachweis extends StatelessWidget {
 /// serves are allowed, see karten_bildnachweise.dart. Other addresses stay.
 String kartenVorschau(String url, int breite) {
   if (!url.contains('wikimedia.org') || !url.contains('/thumb/')) return url;
-  return url.replaceFirstMapped(
-      RegExp(r'/((?:[a-z0-9-]+-)?)(\d+)px-([^/]+)$'), (m) {
+  return url.replaceFirstMapped(RegExp(r'/((?:[a-z0-9-]+-)?)(\d+)px-([^/]+)$'),
+      (m) {
     final da = int.parse(m[2]!);
     return da <= breite ? m[0]! : '/${m[1]}${breite}px-${m[3]}';
   });
@@ -315,8 +315,7 @@ class _NadelMaler extends CustomPainter {
           mitte.dx - 5, mitte.dy + r + 2, mitte.dx - 17, mitte.dy + 23)
       ..arcToPoint(Offset(mitte.dx + 17, mitte.dy + 23),
           radius: const Radius.circular(r), largeArc: true)
-      ..quadraticBezierTo(
-          mitte.dx + 5, mitte.dy + r + 2, spitze.dx, spitze.dy)
+      ..quadraticBezierTo(mitte.dx + 5, mitte.dy + r + 2, spitze.dx, spitze.dy)
       ..close();
     if (gewaehlt) {
       canvas.drawPath(
@@ -418,10 +417,8 @@ class KartenStapel extends StatelessWidget {
                     child: ColoredBox(
                       color: Color.lerp(farbe, Colors.black, 0.45)!,
                       child: i + b.length >= 3
-                          ? KartenFoto(
-                              kartenVorschau(b[i + b.length - 3], 120),
-                              width: 39,
-                              height: 39)
+                          ? KartenFoto(kartenVorschau(b[i + b.length - 3], 120),
+                              width: 39, height: 39)
                           : null,
                     ),
                   ),

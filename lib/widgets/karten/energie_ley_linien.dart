@@ -53,8 +53,8 @@ class _V {
 
   factory _V.ort(LatLng p) {
     final b = p.latitude * math.pi / 180, l = p.longitude * math.pi / 180;
-    return _V(math.cos(b) * math.cos(l), math.cos(b) * math.sin(l),
-        math.sin(b));
+    return _V(
+        math.cos(b) * math.cos(l), math.cos(b) * math.sin(l), math.sin(b));
   }
 
   final double x, y, z;
@@ -403,8 +403,7 @@ double _laenge(double l) => (l + 180) % 360 - 180;
 
 /// Two points a quarter turn apart on the circle square to [achse].
 List<LatLng> _quer(_V achse) {
-  final hilf =
-      achse.z.abs() < 0.9 ? const _V(0, 0, 1) : const _V(1, 0, 0);
+  final hilf = achse.z.abs() < 0.9 ? const _V(0, 0, 1) : const _V(1, 0, 0);
   final a = (hilf + achse * -hilf.punkt(achse)).eins;
   final b = _V(achse.y * a.z - achse.z * a.y, achse.z * a.x - achse.x * a.z,
       achse.x * a.y - achse.y * a.x);

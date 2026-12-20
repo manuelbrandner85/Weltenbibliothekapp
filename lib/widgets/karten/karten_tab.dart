@@ -501,8 +501,8 @@ class _KartenTabState extends State<KartenTab>
               for (final p in orte)
                 _punkt(
                   p,
-                  besucht: besucht.contains(
-                      KartenBesucheService.schluessel(_welt, p.name)),
+                  besucht: besucht
+                      .contains(KartenBesucheService.schluessel(_welt, p.name)),
                   leise: auswahl != null && !auswahl.contains(p),
                 ),
             ], widget.farbe),

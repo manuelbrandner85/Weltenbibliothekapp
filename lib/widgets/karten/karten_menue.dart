@@ -327,8 +327,7 @@ class _Plakette extends StatelessWidget {
                     Color.lerp(farbe, Colors.black, 0.78)!,
                   ],
           ),
-          border:
-              Border.all(color: farbe.withValues(alpha: an ? 0.95 : 0.45)),
+          border: Border.all(color: farbe.withValues(alpha: an ? 0.95 : 0.45)),
         ),
         child: Icon(icon,
             size: 19,

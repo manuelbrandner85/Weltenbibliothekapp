@@ -10,22 +10,17 @@ import '../materie/tools/osint_tools_hub.dart';
 
 /// Filters of the Vorhang map.
 const vorhangKategorien = [
-  KartenKategorie('thinktank', 'Denkfabriken und Politik', Icons.groups,
-      Color(0xFFFFDE66)),
   KartenKategorie(
-      'finance', 'Geld', Icons.account_balance, Color(0xFFFFB300)),
+      'thinktank', 'Denkfabriken und Politik', Icons.groups, Color(0xFFFFDE66)),
+  KartenKategorie('finance', 'Geld', Icons.account_balance, Color(0xFFFFB300)),
+  KartenKategorie('media', 'Medien', Icons.newspaper, Color(0xFFE57368)),
   KartenKategorie(
-      'media', 'Medien', Icons.newspaper, Color(0xFFE57368)),
-  KartenKategorie('intel', 'Geheimdienste und Militär', Icons.shield,
-      Color(0xFF90A4AE)),
+      'intel', 'Geheimdienste und Militär', Icons.shield, Color(0xFF90A4AE)),
+  KartenKategorie('secret', 'Bünde und Orden', Icons.lock, Color(0xFFA98BE0)),
   KartenKategorie(
-      'secret', 'Bünde und Orden', Icons.lock, Color(0xFFA98BE0)),
-  KartenKategorie('tech', 'Technik und Stiftungen', Icons.hub_rounded,
-      Color(0xFF6FA8FF)),
-  KartenKategorie(
-      'edu', 'Hochschulen', Icons.school, Color(0xFF6FBF73)),
-  KartenKategorie(
-      'religion', 'Religion', Icons.church, Color(0xFFFFA84D)),
+      'tech', 'Technik und Stiftungen', Icons.hub_rounded, Color(0xFF6FA8FF)),
+  KartenKategorie('edu', 'Hochschulen', Icons.school, Color(0xFF6FBF73)),
+  KartenKategorie('religion', 'Religion', Icons.church, Color(0xFFFFA84D)),
 ];
 
 class VorhangMapTab extends StatelessWidget {

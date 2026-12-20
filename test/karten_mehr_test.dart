@@ -45,7 +45,8 @@ void main() {
     expect(o.land, 'Polen');
     expect(o.description, startsWith('Alte Burg.\n\n'));
     expect(o.punkte, ['Höhe: 300 Meter', 'Fläche: 2 Hektar']);
-    expect(o.imageUrl, endsWith('/thumb/a/ab/Burg_%281%29.jpg/500px-Burg_%281%29.jpg'));
+    expect(o.imageUrl,
+        endsWith('/thumb/a/ab/Burg_%281%29.jpg/500px-Burg_%281%29.jpg'));
     expect(commonsDatei(o.imageUrl!), 'Burg_(1).jpg');
     expect(kartenWikipediaArtikel(o), 'Burg (Polen)');
   });
@@ -53,7 +54,8 @@ void main() {
   test('the four-worlds map carries photo and text of every place', () {
     final alle = buildUnifiedMarkers();
     expect(alle.length, greaterThan(1900));
-    expect(alle.every((m) => m.ort != null && m.description.isNotEmpty), isTrue);
+    expect(
+        alle.every((m) => m.ort != null && m.description.isNotEmpty), isTrue);
     expect({for (final m in alle) m.layerId},
         {for (final l in MapLayers.all) l.id});
   });
@@ -61,7 +63,8 @@ void main() {
   test('the guide gets a list the server reads whole, best places first', () {
     for (final w in _welten) {
       final orte = kartenOrteDerWelt(w);
-      final wahl = kartenFuehrerAuswahl(orte, 'Was weißt du über ${orte.last.name}?');
+      final wahl =
+          kartenFuehrerAuswahl(orte, 'Was weißt du über ${orte.last.name}?');
       expect(wahl.length, lessThanOrEqualTo(220));
       expect(wahl.take(100).map((o) => o.name), contains(orte.last.name));
       expect(kartenFuehrerAnweisung(orte, 'Tempel').length, lessThan(12000));
