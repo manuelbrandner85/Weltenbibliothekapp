@@ -1,8 +1,8 @@
 // The hidden teachings in Energie, with the real pictures from pages_extra.
-import 'dart:io';
-
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart' show debugNetworkImageHttpClientProvider;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/data/verborgene_lehren/geheimlehren.dart';
 import 'package:weltenbibliothek/data/verborgene_lehren/meister.dart';
 import 'package:weltenbibliothek/data/verborgene_lehren/mysterien.dart';
@@ -19,18 +19,26 @@ import 'package:weltenbibliothek/services/rv_blindversuch.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 
 import 'seiten_bilder.dart';
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await werkstattSetUp();
+    await interAlsAsset();
+  });
 
   Future<void> shot(WidgetTester t, String name, Widget w,
-          {double height = 2340, Future<void> Function()? open}) =>
-      HttpOverrides.runZoned(
-        () => werkstattShot(t, 'lehren_$name', w,
-            folder: '', height: height, open: open),
-        createHttpClient: (_) => SeitenBilderClient(),
-      );
+      {double height = 2340, Future<void> Function()? open}) async {
+    debugNetworkImageHttpClientProvider = SeitenBilderClient.new;
+    try {
+      await werkstattShot(t, 'lehren_$name', w,
+          folder: '', height: height, open: open);
+    } finally {
+      debugNetworkImageHttpClientProvider = null;
+    }
+  }
 
   Future<void> warte(WidgetTester t) async {
     for (var i = 0; i < 4; i++) {

@@ -112,7 +112,7 @@ class LehrKnopf extends StatelessWidget {
   Widget build(BuildContext context) => FilledButton(
         style: FilledButton.styleFrom(
           backgroundColor: context.wb.palette(WBWorld.energie).primary,
-          foregroundColor: const Color(0xFF16121C),
+          foregroundColor: Colors.white,
           disabledBackgroundColor: const Color(0xFF3A3144),
           disabledForegroundColor: Colors.white70,
           minimumSize: const Size(0, 52),

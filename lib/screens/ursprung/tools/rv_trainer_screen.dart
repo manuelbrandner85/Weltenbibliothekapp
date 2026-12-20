@@ -63,6 +63,10 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       ? const Color(0xFF00E9BB)
       : context.wb.palette(widget.world).primary;
 
+  /// Small letters need a lighter tone than the violet of Energie.
+  Color get _hell =>
+      widget.world == WBWorld.ursprung ? _cyan : const Color(0xFFEBBE3A);
+
   @override
   void initState() {
     super.initState();
@@ -401,7 +405,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
           backgroundColor: _cyan,
-          foregroundColor: _bgDeep,
+          foregroundColor:
+              widget.world == WBWorld.ursprung ? _bgDeep : Colors.white,
           minimumSize: const Size(0, 52),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
         ),
@@ -426,7 +431,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Das Siegel dieser Runde',
-              style: TextStyle(color: _cyan, fontSize: 14)),
+              style: TextStyle(color: _hell, fontSize: 14)),
           const SizedBox(height: 4),
           SelectableText(_runde.siegel,
               style: const TextStyle(
@@ -671,7 +676,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         liveRegion: true,
         child: Text(treffer ? 'Treffer' : 'Diesmal nicht',
             style: TextStyle(
-                color: treffer ? _cyan : Colors.white,
+                color: treffer ? _hell : Colors.white,
                 fontSize: 28,
                 fontWeight: FontWeight.w600)),
       ),
@@ -704,7 +709,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           _siegel(),
           const SizedBox(height: 10),
           Text('Dieser Satz war versiegelt',
-              style: TextStyle(color: _cyan, fontSize: 14)),
+              style: TextStyle(color: _hell, fontSize: 14)),
           const SizedBox(height: 4),
           SelectableText(_runde.klartext,
               style: const TextStyle(

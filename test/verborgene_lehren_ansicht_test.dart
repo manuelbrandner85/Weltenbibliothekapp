@@ -115,10 +115,14 @@ void main() {
 
   testWidgets('near-death filter and help at the end', (t) async {
     await _zeige(t, const NahtodArchivScreen(), schrift: 1);
-    await t.tap(find.text('Rückblick auf das Leben'));
+    final chip = find.widgetWithText(FilterChip, 'Rückblick auf das Leben');
+    await t.ensureVisible(chip);
     await t.pump();
-    expect(find.textContaining('von ${nahtodBerichte.length} Berichten'),
-        findsOneWidget);
+    await t.tap(chip);
+    await t.pump();
+    final zahl = find.textContaining('von ${nahtodBerichte.length} Berichten');
+    await _bis(t, zahl);
+    expect(zahl, findsOneWidget);
     await _bis(t, find.textContaining('0800 111 0 111'));
     expect(find.textContaining('0800 111 0 111'), findsOneWidget);
   });

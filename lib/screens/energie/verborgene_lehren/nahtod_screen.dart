@@ -53,9 +53,7 @@ class _NahtodArchivScreenState extends State<NahtodArchivScreen> {
                 label: Text(m.value),
                 labelStyle: TextStyle(
                     fontSize: 14,
-                    color: _wahl.contains(m.key)
-                        ? const Color(0xFF16121C)
-                        : Colors.white),
+                    color: Colors.white),
                 selected: _wahl.contains(m.key),
                 selectedColor: accent,
                 backgroundColor: const Color(0xFF15161A),
