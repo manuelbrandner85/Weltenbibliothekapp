@@ -85,7 +85,10 @@ class MeisterScreen extends StatelessWidget {
                         'Aus: ${w.fund.titel}. Ins heutige Deutsch für die '
                         'App übertragen.',
                         style: lehrSoft),
-                    OriginalKnopf.fund(w.fund, satz: w.original),
+                    if (w.fund.nurLink)
+                      QuelleLink(w.fund.titel, w.fund.url)
+                    else
+                      OriginalKnopf.fund(w.fund, satz: w.original),
                   ],
                 ),
               ),

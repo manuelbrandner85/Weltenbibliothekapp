@@ -86,6 +86,12 @@ import '../../screens/ursprung/tools/ursprung_tools.dart';
 import '../../screens/ursprung/ursprung_research_tab.dart';
 import '../../screens/ursprung/ursprung_timeline_screen.dart';
 import '../../screens/ursprung/wortlinie_screen.dart';
+import '../../screens/ursprung/vergessen/entdeckung_screen.dart';
+import '../../screens/ursprung/vergessen/kuesten_screen.dart';
+import '../../screens/ursprung/vergessen/sprachen_screen.dart';
+import '../../screens/ursprung/vergessen/tafel_screen.dart';
+import '../../screens/ursprung/vergessen/urhimmel_screen.dart';
+import '../../screens/ursprung/vergessen/vergessen_screen.dart';
 import '../../screens/vorhang/botschaften/botschaften_screen.dart';
 import '../../screens/vorhang/gespraech_screen.dart';
 import '../../screens/vorhang/verhandlung_screen.dart';
@@ -547,6 +553,30 @@ List<SuchTreffer> _ursprung() => [
           () => const AktenUebersichtScreen(
               world: WBWorld.ursprung, title: 'Akten', bereiche: aktenUrsprung),
           'Geheimakten'),
+      _w('ursprung', 'Vergessenes Wissen', 'Bücher, Tafeln, Geräte, Sprachen',
+          () => const VergessenesWissenScreen(), 'verborgen geheim alt'),
+      _w('ursprung', 'Versunkene Zeiten', 'Versunkene Orte und alter Himmel',
+          () => const VersunkeneZeitenScreen(), 'Atlantis Meer Steinzeit'),
+      _w(
+          'ursprung',
+          'Verbotene Bücher',
+          'Zum Lesen im Original',
+          () => const VerboteneBuecherScreen(),
+          'Index Zensur Bücherverbrennung'),
+      _w('ursprung', 'Verlorene Bibliotheken', 'Und was gerettet wurde',
+          () => const VerloreneBibliothekenScreen(), 'Alexandria Nalanda'),
+      _w('ursprung', 'Keilschrift selbst lesen', 'Sieben echte Tafeln',
+          () => const TafelListeScreen(), 'Sumer Babylon Tontafel'),
+      _w('ursprung', 'Rätselhafte Geräte', 'Alle Erklärungen im Vergleich',
+          () => const RaetselGeraeteScreen(), 'Artefakte Oopart'),
+      _w('ursprung', 'Versunkene Orte', 'Die Küste durch 20.000 Jahre',
+          () => const VersunkeneOrteScreen(), 'Doggerland Meeresspiegel'),
+      _w('ursprung', 'Sterbende Sprachen', 'Echte Stimmen zum Anhören',
+          () => const SterbendeSprachenScreen(), 'bedroht ausgestorben'),
+      _w('ursprung', 'Verworfene Entdeckungen', 'Bestätigt oder widerlegt?',
+          () => const EntdeckungRatenScreen(), 'Ratespiel Quiz Irrtum'),
+      _w('ursprung', 'Himmelswissen der Alten', 'Sterne bis 10.000 v. Chr.',
+          () => const UrhimmelScreen(), 'Sternenhimmel Polarstern Präzession'),
       _w('ursprung', 'Große Fragen', 'Fünf Ebenen, und du wählst den Weg',
           () => const _FragenSeite(), 'Kaninchenbau Bewusstseins-Atlas Rätsel'),
       _w('ursprung', 'Werkzeuge', 'Atem, Klang, Wahrnehmung, Wörter',

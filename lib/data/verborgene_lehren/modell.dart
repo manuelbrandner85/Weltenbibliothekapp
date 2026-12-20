@@ -7,7 +7,7 @@ import '../akten/akten_modell.dart';
 /// One page of a scanned book at the Internet Archive.
 class Fund {
   const Fund(this.id, this.seite, this.titel,
-      {this.herkunft = 'Internet Archive, gemeinfrei'});
+      {this.herkunft = 'Internet Archive, gemeinfrei', this.nurLink = false});
 
   final String id;
 
@@ -17,6 +17,9 @@ class Fund {
   /// Book and edition in plain words.
   final String titel;
   final String herkunft;
+
+  /// The edition may still be protected here: quoted and linked, not shown.
+  final bool nurLink;
 
   String get url => 'https://archive.org/details/$id';
 

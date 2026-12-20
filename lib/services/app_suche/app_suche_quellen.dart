@@ -183,6 +183,12 @@ List<SuchQuelle> _baueQuellen() => [
         eintraege: urzeitTreffer,
       ),
       LokaleQuelle(
+        id: 'vergessen',
+        name: 'Vergessenes Wissen',
+        icon: Icons.auto_stories_outlined,
+        eintraege: vergessenTreffer,
+      ),
+      LokaleQuelle(
         id: 'planet',
         name: 'Himmel und Natur',
         icon: Icons.public,

@@ -72,7 +72,7 @@ const meister = <Meister>[
             'Herz freier und ruhiger sein, als es vorher war.',
         Fund('mirrorofsimpleso00unse', 83,
             'The Mirror of Simple Souls, New York 1927',
-            herkunft: 'Internet Archive'),
+            herkunft: 'Internet Archive', nurLink: true),
       ),
     ],
     bild: bildMeisterPorete,

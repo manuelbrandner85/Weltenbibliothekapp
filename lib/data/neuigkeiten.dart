@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-11",
+      "titel": "Energie und Ursprung: verborgen und vergessen",
+      "items": [
+        {
+          "titel": "Verborgene Lehren",
+          "was": "Alte Geheimschriften Zeile für Zeile, der Gang durch Eleusis, dein Traum in vier alten Traumbüchern und ein echter Blindtest zur Fernwahrnehmung.",
+          "wo": "Energie, Start, Verborgene Lehren",
+          "foto": "ursprung_gateway"
+        },
+        {
+          "titel": "Vergessenes Wissen",
+          "was": "Lies verbotene Bücher, entziffere 4000 Jahre alte Keilschrift, dreh das Getriebe von Antikythera und höre Stimmen fast verschwundener Sprachen.",
+          "wo": "Ursprung, Start, Vergessenes Wissen",
+          "foto": "ursprung_entdecken"
+        },
+        {
+          "titel": "Versunkene Zeiten",
+          "was": "Schieb die Küste durch 20.000 Jahre und sieh den Sternenhimmel über Gizeh oder Stonehenge, wie er damals war.",
+          "wo": "Ursprung, Start, Versunkene Zeiten",
+          "foto": "ursprung_sterne"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-10",
       "titel": "Vorhang: geheime Schriften",
       "items": [
