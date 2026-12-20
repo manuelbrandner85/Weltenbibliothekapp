@@ -9,6 +9,7 @@ import '../kaninchenbau/widgets/kb_result_list.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X3 — Prognose-Märkte
 // Was wettet die Crowd auf geopolitische Ereignisse? Live-Wahrscheinlichkeiten
@@ -125,7 +126,7 @@ class _PredictionMarketsScreenState extends State<PredictionMarketsScreen> {
   Future<void> _open(String slug) async {
     if (slug.isEmpty) return;
     final uri = Uri.parse('https://polymarket.com/event/$slug');
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

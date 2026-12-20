@@ -185,7 +185,6 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
         ],
       ),
     );
-    ctrl.dispose();
     if (uid == null || uid.isEmpty || !mounted) return;
     final valid = RegExp(
             r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',

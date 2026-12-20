@@ -13,6 +13,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 // =====================================================================
 // SHARE PLATFORM
@@ -280,7 +281,7 @@ class SocialSharingService {
       }
 
       final uri = Uri.parse(shareUrl);
-      if (await canLaunchUrl(uri)) {
+      if (await kannOeffnen(uri)) {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
 
         // Track share

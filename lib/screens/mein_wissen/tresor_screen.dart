@@ -121,7 +121,6 @@ class _TresorScreenState extends State<TresorScreen> {
         ],
       ),
     );
-    c.dispose();
     if (text == null) return;
     if (zu != null) {
       await Tresor.aendere(zu.mitNotiz(text.trim()));

@@ -5,6 +5,7 @@ import 'package:photo_view/photo_view_gallery.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// In-App Image Gallery für themen-relevante Bilder
 ///
@@ -299,7 +300,7 @@ class _ImageGalleryFullscreenState extends State<ImageGalleryFullscreen> {
                           onPressed: () async {
                             final uri =
                                 Uri.parse((image['url'] ?? '') as String);
-                            if (await canLaunchUrl(uri)) {
+                            if (await kannOeffnen(uri)) {
                               await launchUrl(uri,
                                   mode: LaunchMode.externalApplication);
                             }

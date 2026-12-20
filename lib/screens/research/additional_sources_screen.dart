@@ -12,6 +12,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../data/erklaert/archiv_beispiel.dart';
 import '../shared/akten/akten_screen.dart';
 import '../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class _Source {
   final String title;
@@ -587,7 +588,7 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
 
   Future<void> _launchExternal(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
@@ -765,7 +766,7 @@ class _SourceWebViewScreenState extends State<_SourceWebViewScreen> {
 
   Future<void> _openExternal() async {
     final uri = Uri.parse(widget.source.url);
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

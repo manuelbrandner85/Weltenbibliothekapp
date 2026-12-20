@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// M1: Einheitliches Quellen-/Disclaimer-Banner fuer OSINT-Tools.
 ///
@@ -128,7 +129,7 @@ class _SourceChip extends StatelessWidget {
     final url = source.url;
     if (url == null) return;
     final uri = Uri.tryParse(url);
-    if (uri != null && await canLaunchUrl(uri)) {
+    if (uri != null && await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

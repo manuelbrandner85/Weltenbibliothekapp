@@ -756,7 +756,7 @@ class _YogaAsanaGuideScreenState extends State<YogaAsanaGuideScreen> {
                   '${asana['name']} ${asana['german']} Yoga Tutorial');
               final uri = Uri.parse(
                   'https://www.youtube.com/results?search_query=$query');
-              if (await canLaunchUrl(uri)) {
+              if (await kannOeffnen(uri)) {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               }
             },

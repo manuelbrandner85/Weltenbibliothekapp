@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// Markdown-Light Renderer für Chat-Nachrichten.
 ///
@@ -164,7 +165,7 @@ class ChatMarkdownText extends StatelessWidget {
   static Future<void> _openUrl(String url) async {
     final uri = Uri.tryParse(url);
     if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

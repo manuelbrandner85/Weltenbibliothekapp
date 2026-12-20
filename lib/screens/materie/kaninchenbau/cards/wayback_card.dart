@@ -13,6 +13,7 @@ import '../models/thread.dart';
 import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class WaybackCard extends StatelessWidget {
   final List<WaybackSnapshot> snapshots;
@@ -187,7 +188,7 @@ class WaybackCard extends StatelessWidget {
     HapticFeedback.lightImpact();
     final uri = Uri.tryParse(url);
     if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

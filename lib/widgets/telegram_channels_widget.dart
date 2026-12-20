@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// Telegram Channels Widget v7.4
 ///
@@ -189,7 +190,7 @@ class TelegramChannelsWidget extends StatelessWidget {
 
   Future<void> _openTelegramChannel(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

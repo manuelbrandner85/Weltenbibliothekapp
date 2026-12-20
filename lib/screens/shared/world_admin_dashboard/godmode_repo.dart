@@ -932,7 +932,6 @@ extension _GodModeRepo on _GodModeTabState {
         ),
       ),
     );
-    ctrl.dispose();
   }
 
   String _humanError(String raw) {

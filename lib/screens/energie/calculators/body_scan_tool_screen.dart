@@ -275,7 +275,7 @@ class _ScanTabState extends State<_ScanTab> {
                     child: Theme(
                       data: Theme.of(context)
                           .copyWith(dividerColor: Colors.transparent),
-                      child: ExpansionTile(
+                      child: Material(type: MaterialType.transparency, child: ExpansionTile(
                         initiallyExpanded: true,
                         iconColor: Colors.white54,
                         collapsedIconColor: Colors.white54,
@@ -316,7 +316,7 @@ class _ScanTabState extends State<_ScanTab> {
                                     color: Colors.white60, fontSize: 12)),
                           );
                         }).toList(),
-                      ),
+                      )),
                     ),
                   );
                 },
@@ -1055,7 +1055,7 @@ class _InfoTab extends StatelessWidget {
           ),
           child: Theme(
             data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
+            child: Material(type: MaterialType.transparency, child: ExpansionTile(
               iconColor: Colors.white70,
               collapsedIconColor: Colors.white54,
               tilePadding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1110,7 +1110,7 @@ class _InfoTab extends StatelessWidget {
                     text: c['heal'] as String,
                     color: Colors.lightGreenAccent),
               ],
-            ),
+            )),
           ),
         );
       },

@@ -16,6 +16,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
 import 'kaninchenbau/services/kb_result.dart';
 import 'kaninchenbau/widgets/kb_result_list.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class EventPredictorScreen extends StatefulWidget {
   const EventPredictorScreen({super.key});
@@ -840,7 +841,7 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
             ? null
             : () async {
                 final uri = Uri.parse(url);
-                if (await canLaunchUrl(uri)) {
+                if (await kannOeffnen(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },

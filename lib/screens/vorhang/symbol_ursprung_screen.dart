@@ -70,7 +70,8 @@ class _SymbolUrsprungScreenState extends State<SymbolUrsprungScreen> {
   Future<void> _load(String q) async {
     final text = q.trim();
     if (text.length < 2) return;
-    FocusScope.of(context).unfocus();
+    // Also called while the page is built, so not through the context.
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _busy = true;
       _error = null;

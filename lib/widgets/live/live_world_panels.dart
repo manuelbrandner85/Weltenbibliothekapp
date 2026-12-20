@@ -360,7 +360,6 @@ class LiveTranscriptPanel extends StatelessWidget {
         ],
       ),
     );
-    ctrl.dispose();
     if (text != null) transcript.edit(line, text);
   }
 
@@ -400,7 +399,6 @@ class LiveTranscriptPanel extends StatelessWidget {
         ],
       ),
     );
-    ctrl.dispose();
     if (title == null) return;
     final clean = title.trim().isEmpty ? liveRoomLabel(world) : title.trim();
     try {

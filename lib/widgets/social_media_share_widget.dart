@@ -3,6 +3,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// Social Media Share Widget v8.0
 ///
@@ -129,7 +130,7 @@ class SocialMediaShareWidget extends StatelessWidget {
         'Interessante Recherche: $query\n\n$url\n\n#Weltenbibliothek #AlternativeMedien');
     final uri = Uri.parse('https://twitter.com/intent/tweet?text=$text');
 
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
@@ -141,7 +142,7 @@ class SocialMediaShareWidget extends StatelessWidget {
     final uri =
         Uri.parse('https://www.reddit.com/submit?title=$title&url=$urlEncoded');
 
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
@@ -151,7 +152,7 @@ class SocialMediaShareWidget extends StatelessWidget {
     final text = Uri.encodeComponent('Interessante Recherche: $query\n\n$url');
     final uri = Uri.parse('https://t.me/share/url?url=$url&text=$text');
 
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
@@ -161,7 +162,7 @@ class SocialMediaShareWidget extends StatelessWidget {
     final text = Uri.encodeComponent('Interessante Recherche: $query\n\n$url');
     final uri = Uri.parse('https://wa.me/?text=$text');
 
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

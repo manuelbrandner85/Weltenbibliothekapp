@@ -1843,7 +1843,6 @@ class _GodModeTabState extends State<_GodModeTab>
         ],
       ),
     );
-    ctrl.dispose();
     if (newLabel == null || newLabel.isEmpty || newLabel == t.label) return;
     final ok = await GodModeService.renameTopic(t.slug, newLabel);
     if (!mounted) return;

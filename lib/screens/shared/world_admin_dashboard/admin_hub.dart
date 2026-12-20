@@ -951,7 +951,6 @@ Future<String?> showAdminConfirm(
       });
     },
   );
-  reasonCtrl.dispose();
   return result;
 }
 

@@ -15,6 +15,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Colours
@@ -310,9 +311,6 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
         ),
       ),
     );
-    titleCtrl.dispose();
-    locationCtrl.dispose();
-    descCtrl.dispose();
   }
 
   Widget _dlgField(
@@ -673,7 +671,7 @@ class _UfoSightingsScreenState extends State<UfoSightingsScreen>
           GestureDetector(
             onTap: () async {
               final uri = Uri.parse('https://ssd.jpl.nasa.gov/');
-              if (await canLaunchUrl(uri))
+              if (await kannOeffnen(uri))
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
             },
             child: Container(

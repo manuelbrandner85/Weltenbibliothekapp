@@ -94,6 +94,8 @@ import 'widgets/realtime_notification_host.dart'; // 🔔 v95 In-App Activity Ba
 // 🔔 v95
 import 'services/pip_service.dart'; // 📺 B10.3 PiP
 import 'services/feature_flags.dart'; // 🚩 v5.44.2 Phase-2-Toggle-System
+import 'screens/energie/spirit_tab_modern.dart';
+import 'widgets/spirit_for_you.dart';
 
 void main() => http.runWithClient(
       _startApp,
@@ -285,6 +287,8 @@ Future<void> _startApp() async {
   // werden entfernt, der Rest bleibt fuer den naechsten Versuch.
   unawaited(XpRetryQueue.flush());
   unawaited(LektionFortschritt.instance.nachsenden());
+  // Links to Spirit tools work before the Spirit page was opened once.
+  openSpiritTool = oeffneSpiritWerkzeug;
 
   // ═══════════════════════════════════════════════════════════
   // APP STARTEN (NICHT BLOCKIEREND)

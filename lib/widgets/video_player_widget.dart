@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../utils/wb_network_image.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// In-App Video Player Widget
 ///
@@ -293,7 +294,7 @@ class _InAppVideoPlayerState extends State<InAppVideoPlayer> {
 
   Future<void> _openInBrowser(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else {
       if (mounted) {
@@ -375,7 +376,7 @@ class FullscreenVideoPlayer extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: () async {
                 final uri = Uri.parse(embedUrl);
-                if (await canLaunchUrl(uri)) {
+                if (await kannOeffnen(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },

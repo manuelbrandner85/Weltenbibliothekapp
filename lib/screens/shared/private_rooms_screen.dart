@@ -202,7 +202,6 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
       ),
     );
     final name = nameCtrl.text.trim();
-    nameCtrl.dispose();
     if (ok != true || !mounted) return;
     if (name.isEmpty) {
       _toast(context, 'Bitte gib dem Raum einen Namen.');

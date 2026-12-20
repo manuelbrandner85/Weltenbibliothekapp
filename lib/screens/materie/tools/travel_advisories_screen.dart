@@ -10,6 +10,7 @@ import '../kaninchenbau/widgets/kb_result_list.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/restriction_gate.dart';
 import '../../../utils/suche.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X7 — Reisewarnungen & Sicherheits-Advisories
 // Offizielle Länder-Sicherheitseinstufungen (Level 1-4) des US-Außen-
@@ -151,7 +152,7 @@ class _TravelAdvisoriesScreenState extends State<TravelAdvisoriesScreen> {
   Future<void> _open(String url) async {
     if (url.isEmpty) return;
     final uri = Uri.tryParse(url);
-    if (uri != null && await canLaunchUrl(uri)) {
+    if (uri != null && await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

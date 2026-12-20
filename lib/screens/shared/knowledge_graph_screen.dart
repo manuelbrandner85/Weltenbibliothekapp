@@ -659,8 +659,6 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
       ),
     );
 
-    labelCtrl.dispose();
-    descCtrl.dispose();
 
     if (confirmed != true || labelCtrl.text.trim().isEmpty) return;
 

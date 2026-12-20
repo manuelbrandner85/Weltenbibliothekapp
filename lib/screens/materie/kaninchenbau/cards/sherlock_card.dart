@@ -13,6 +13,7 @@ import '../services/kaninchenbau_service.dart';
 import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class SherlockCard extends StatefulWidget {
   /// Vorausgefüllter Username aus dem Thema (wird normalisiert: lowercase, ohne Leerzeichen).
@@ -202,7 +203,7 @@ class _SherlockCardState extends State<SherlockCard> {
       onTap: () async {
         HapticFeedback.lightImpact();
         final uri = Uri.tryParse(h.url);
-        if (uri != null && await canLaunchUrl(uri)) {
+        if (uri != null && await kannOeffnen(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
         }
       },

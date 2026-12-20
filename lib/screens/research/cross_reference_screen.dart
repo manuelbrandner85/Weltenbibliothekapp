@@ -16,6 +16,7 @@ import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class CrossReferenceScreen extends StatefulWidget {
   const CrossReferenceScreen({super.key});
@@ -86,7 +87,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   Future<void> _openUrl(String url) async {
     final uri = Uri.tryParse(url);
     if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

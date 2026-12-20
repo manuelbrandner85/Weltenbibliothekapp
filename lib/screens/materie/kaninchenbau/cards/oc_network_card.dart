@@ -12,6 +12,7 @@ import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
 import 'network_card.dart';
 import '../../../../widgets/wb_empty_text.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class OcNetworkCard extends StatefulWidget {
   final List<OcNetworkOfficer> items;
@@ -226,7 +227,7 @@ class _OcNetworkCardState extends State<OcNetworkCard> {
             : () async {
                 HapticFeedback.lightImpact();
                 final uri = Uri.tryParse(o.url);
-                if (uri != null && await canLaunchUrl(uri)) {
+                if (uri != null && await kannOeffnen(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },

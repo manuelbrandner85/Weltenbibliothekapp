@@ -12,6 +12,7 @@ import '../../../utils/wb_error_text.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
 import '../../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // A — Bildanalyse
@@ -98,7 +99,7 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
 
   Future<void> _openUrl(String url) async {
     final u = Uri.parse(url);
-    if (await canLaunchUrl(u)) {
+    if (await kannOeffnen(u)) {
       await launchUrl(u, mode: LaunchMode.externalApplication);
     }
   }

@@ -203,7 +203,6 @@ class _KbSpurScreenState extends State<KbSpurScreen> {
         ],
       ),
     );
-    c.dispose();
     if (text == null) return;
     setState(() => k.notiz = text);
     await KbSpurSpeicher.sichern(_spur);

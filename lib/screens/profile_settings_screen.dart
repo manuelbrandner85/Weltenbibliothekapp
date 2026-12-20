@@ -1776,7 +1776,7 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
               const Color(0xFF00E9BB).withValues(alpha: enabled ? 0.4 : 0.12),
         ),
       ),
-      child: SwitchListTile(
+      child: Material(type: MaterialType.transparency, child: SwitchListTile(
         title: const Text('Anonym recherchieren',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
         subtitle: Text(
@@ -1796,7 +1796,7 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
           enabled ? Icons.privacy_tip : Icons.privacy_tip_outlined,
           color: enabled ? const Color(0xFF00E9BB) : Colors.white38,
         ),
-      ),
+      )),
     );
   }
 }

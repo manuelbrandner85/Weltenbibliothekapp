@@ -10,6 +10,7 @@ import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class EveryPoliticianCard extends StatelessWidget {
   final List<EveryPolitician> items;
@@ -78,7 +79,7 @@ class EveryPoliticianCard extends StatelessWidget {
             : () async {
                 HapticFeedback.lightImpact();
                 final uri = Uri.tryParse(p.url);
-                if (uri != null && await canLaunchUrl(uri)) {
+                if (uri != null && await kannOeffnen(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },

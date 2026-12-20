@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// In-App PDF Viewer für themen-relevante Dokumente
 ///
@@ -218,7 +219,7 @@ class InAppPdfViewer extends StatelessWidget {
         'https://docs.google.com/viewer?url=${Uri.encodeComponent(pdfUrl)}&embedded=true';
     final uri = Uri.parse(viewerUrl);
 
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
@@ -261,7 +262,7 @@ class PdfFullscreenViewer extends StatelessWidget {
             icon: const Icon(Icons.open_in_new),
             onPressed: () async {
               final uri = Uri.parse(viewerUrl);
-              if (await canLaunchUrl(uri)) {
+              if (await kannOeffnen(uri)) {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
               }
             },
@@ -304,7 +305,7 @@ class PdfFullscreenViewer extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: () async {
                 final uri = Uri.parse(viewerUrl);
-                if (await canLaunchUrl(uri)) {
+                if (await kannOeffnen(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },

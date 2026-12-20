@@ -17,6 +17,7 @@ import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
 import '../../../../utils/wb_network_image.dart';
 import '../../../../widgets/wb_empty_text.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class DeepResearchCard extends StatefulWidget {
   final String topic;
@@ -101,7 +102,7 @@ class _DeepResearchCardState extends State<DeepResearchCard> {
     HapticFeedback.lightImpact();
     final uri = Uri.tryParse(url);
     if (uri == null) return;
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

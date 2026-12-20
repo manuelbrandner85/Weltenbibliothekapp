@@ -1668,8 +1668,6 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       ),
     );
     if (submitted != true) {
-      titleCtrl.dispose();
-      descCtrl.dispose();
       return;
     }
     final res = await AdminWerkstattApi.requestTool(
@@ -1677,8 +1675,6 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
       description: descCtrl.text.trim(),
       world: _world,
     );
-    titleCtrl.dispose();
-    descCtrl.dispose();
     if (!mounted) return;
     if (res['success'] == true) {
       if (res['pending_approval'] == true) {

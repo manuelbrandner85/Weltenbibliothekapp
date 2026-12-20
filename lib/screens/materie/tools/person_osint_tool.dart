@@ -10,6 +10,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../utils/osint_result_share.dart';
 import '../../../utils/wb_network_image.dart';
 import '../../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // M-X1 — Person / Entitäts-Recherche (öffentliche Wissensquellen)
@@ -136,7 +137,7 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
 
   Future<void> _open(String url) async {
     final uri = Uri.tryParse(url);
-    if (uri != null && await canLaunchUrl(uri)) {
+    if (uri != null && await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

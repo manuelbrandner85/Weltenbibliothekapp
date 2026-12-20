@@ -10,6 +10,7 @@ import '../services/kb_result.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
 import '../../../../widgets/wb_empty_text.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class EuCuriaCard extends StatelessWidget {
   final List<EuCuriaCase> items;
@@ -77,7 +78,7 @@ class EuCuriaCard extends StatelessWidget {
             : () async {
                 HapticFeedback.lightImpact();
                 final uri = Uri.tryParse(c.url);
-                if (uri != null && await canLaunchUrl(uri)) {
+                if (uri != null && await kannOeffnen(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },

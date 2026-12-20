@@ -1223,7 +1223,7 @@ class _RitualCard extends StatelessWidget {
                 primary: Color(0xFFBB85FF),
               ),
         ),
-        child: ExpansionTile(
+        child: Material(type: MaterialType.transparency, child: ExpansionTile(
           initiallyExpanded: initiallyExpanded,
           tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -1302,7 +1302,7 @@ class _RitualCard extends StatelessWidget {
                 ),
               ),
           ],
-        ),
+        )),
       ),
     );
   }

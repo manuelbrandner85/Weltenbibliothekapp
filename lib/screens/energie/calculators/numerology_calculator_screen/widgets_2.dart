@@ -257,7 +257,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
       {String title = 'So wird gerechnet'}) {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-      child: ExpansionTile(
+      child: Material(type: MaterialType.transparency, child: ExpansionTile(
         tilePadding: EdgeInsets.zero,
         childrenPadding: const EdgeInsets.only(top: 4, bottom: 8),
         iconColor: color,
@@ -299,7 +299,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 

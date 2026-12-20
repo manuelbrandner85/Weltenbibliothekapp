@@ -12,6 +12,7 @@ import '../../../utils/wb_error_text.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
 import '../../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // G — Geo-Analyse
@@ -99,7 +100,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
   Future<void> _openMap(double lat, double lon) async {
     final uri = Uri.parse(
         'https://www.openstreetmap.org/?mlat=$lat&mlon=$lon#map=12/$lat/$lon');
-    if (await canLaunchUrl(uri)) {
+    if (await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
@@ -334,7 +335,7 @@ class _GeoAnalysisToolState extends State<GeoAnalysisTool> {
                           final title = article['title'] as String? ?? '';
                           final wikiUri = Uri.parse(
                               'https://de.wikipedia.org/wiki/${Uri.encodeComponent(title)}');
-                          if (await canLaunchUrl(wikiUri)) {
+                          if (await kannOeffnen(wikiUri)) {
                             await launchUrl(wikiUri,
                                 mode: LaunchMode.externalApplication);
                           }

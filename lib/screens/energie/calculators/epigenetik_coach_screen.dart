@@ -20,6 +20,7 @@ import '../../../widgets/wb/wb_panel.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class EpigenetikCoachScreen extends StatefulWidget {
   const EpigenetikCoachScreen({super.key});
@@ -751,7 +752,7 @@ class _PracticeDetailSheetState extends State<_PracticeDetailSheet> {
                     final uri = Uri.parse(
                       'https://de.wikipedia.org/wiki/${Uri.encodeComponent(p.wikiQuery)}',
                     );
-                    if (await canLaunchUrl(uri)) {
+                    if (await kannOeffnen(uri)) {
                       await launchUrl(uri,
                           mode: LaunchMode.externalApplication);
                     }

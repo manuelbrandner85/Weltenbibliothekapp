@@ -10,6 +10,7 @@ import '../kaninchenbau/services/kb_result.dart';
 import '../kaninchenbau/widgets/kb_result_list.dart';
 import '../../../utils/osint_result_share.dart';
 import '../../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X2 — GDELT Medien-Tonalität
@@ -186,7 +187,7 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
   Future<void> _open(String? url) async {
     if (url == null) return;
     final uri = Uri.tryParse(url);
-    if (uri != null && await canLaunchUrl(uri)) {
+    if (uri != null && await kannOeffnen(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }

@@ -2,6 +2,7 @@ import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// Enhanced Source Card - Expandable Quelle mit vollständigem Text
 class EnhancedSourceCard extends StatefulWidget {
@@ -211,7 +212,7 @@ class _EnhancedSourceCardState extends State<EnhancedSourceCard> {
     try {
       final Uri uri = Uri.parse(url);
 
-      if (!await canLaunchUrl(uri)) {
+      if (!await kannOeffnen(uri)) {
         throw 'Kann URL nicht öffnen: $url';
       }
 

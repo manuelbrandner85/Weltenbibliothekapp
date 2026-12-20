@@ -25,6 +25,7 @@ import '../../widgets/visualisierung/wb_photo_network.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 const _kAccent = Color(0xFF1970FF);
 const _kSurface = Color(0xFF0B0C0D);
@@ -1754,7 +1755,7 @@ class _NodeDetailSheet extends StatelessWidget {
                   label: const Text('Wikidata'),
                   onPressed: () async {
                     final uri = Uri.parse(entry.url);
-                    if (await canLaunchUrl(uri)) {
+                    if (await kannOeffnen(uri)) {
                       await launchUrl(uri,
                           mode: LaunchMode.externalApplication);
                     }

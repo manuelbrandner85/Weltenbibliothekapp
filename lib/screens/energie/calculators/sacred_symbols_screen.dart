@@ -16,6 +16,7 @@ import '../../../widgets/wb/wb_tabs.dart';
 import '../practice_screen.dart';
 import '../../../widgets/restriction_gate.dart';
 import '../../../utils/suche.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class SacredSymbolsScreen extends StatefulWidget {
   const SacredSymbolsScreen({super.key});
@@ -623,7 +624,7 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
                     final uri = Uri.parse(
                       'https://de.wikipedia.org/wiki/${Uri.encodeComponent(s.wikiQuery)}',
                     );
-                    if (await canLaunchUrl(uri)) {
+                    if (await kannOeffnen(uri)) {
                       await launchUrl(uri,
                           mode: LaunchMode.externalApplication);
                     }

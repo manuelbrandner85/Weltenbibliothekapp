@@ -37,6 +37,7 @@ import '../../../data/deity_questions.dart';
 import 'crystal_ritual_screen.dart';
 import 'god_oracle_chat_screen.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 part 'new_spirit_tool_screens/tarot.dart';
 part 'new_spirit_tool_screens/crystals.dart';

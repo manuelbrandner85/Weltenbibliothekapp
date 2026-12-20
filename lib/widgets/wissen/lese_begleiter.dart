@@ -256,7 +256,6 @@ class _LeseBegleiterState extends State<LeseBegleiter> {
         ],
       ),
     );
-    ctrl.dispose();
     if (!mounted || name == null || name.trim().length < 2) return;
     await zeigeErklaerung(context,
         begriff: name.trim(), kontext: widget.text, welt: widget.welt);

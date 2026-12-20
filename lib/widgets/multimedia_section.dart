@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 /// Multimedia Section Widget - Zeigt Videos, Bilder, Dokumente, Audio
 class MultimediaSection extends StatelessWidget {
@@ -212,7 +213,7 @@ class MultimediaSection extends StatelessWidget {
     try {
       final Uri uri = Uri.parse(url);
 
-      if (!await canLaunchUrl(uri)) {
+      if (!await kannOeffnen(uri)) {
         throw 'Kann URL nicht öffnen: $url';
       }
 

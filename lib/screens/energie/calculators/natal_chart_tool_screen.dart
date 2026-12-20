@@ -431,7 +431,7 @@ class _NewChartTabState extends State<_NewChartTab> {
             ),
           ],
         ),
-        CheckboxListTile(
+        Material(type: MaterialType.transparency, child: CheckboxListTile(
           value: _timeUnknown,
           onChanged: (v) => setState(() {
             _timeUnknown = v ?? false;
@@ -445,7 +445,7 @@ class _NewChartTabState extends State<_NewChartTab> {
           activeColor: _kIndigo,
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
-        ),
+        )),
         const SizedBox(height: 8),
         _section(
           _prefilled

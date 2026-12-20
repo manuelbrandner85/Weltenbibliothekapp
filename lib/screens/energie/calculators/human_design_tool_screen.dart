@@ -716,7 +716,7 @@ class _HdResultCard extends StatelessWidget {
                 .toList(),
           ),
           const SizedBox(height: 16),
-          ExpansionTile(
+          Material(type: MaterialType.transparency, child: ExpansionTile(
             title: const Text(
               'Aktivierungen (Personality / Design)',
               style: TextStyle(color: _kTeal, fontWeight: FontWeight.bold),
@@ -730,7 +730,7 @@ class _HdResultCard extends StatelessWidget {
               const SizedBox(height: 8),
               _activationTable('Design ☉ (unbewusst, 88°)', result.design),
             ],
-          ),
+          )),
         ],
       ),
     );

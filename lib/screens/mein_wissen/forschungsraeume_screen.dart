@@ -115,8 +115,6 @@ class _ForschungsraeumeScreenState extends State<ForschungsraeumeScreen> {
     );
     final t = titel.text;
     final th = thema.text;
-    titel.dispose();
-    thema.dispose();
     if (ok != true) return;
     final f = pruefeRaumTitel(t);
     if (f != null) {
@@ -435,7 +433,6 @@ class _ForschungsraumScreenState extends State<ForschungsraumScreen> {
         ],
       ),
     );
-    c.dispose();
     if (name == null || name.trim().isEmpty) return;
     try {
       await _s.einladen(_r.id, name);

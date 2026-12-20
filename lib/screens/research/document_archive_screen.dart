@@ -21,6 +21,7 @@ import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
 import 'additional_sources_screen.dart';
 import '../../widgets/restriction_gate.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 const _accent = Color(0xFF1970FF);
 const _bg = Color(0xFF0A0A0A);
@@ -364,7 +365,7 @@ class _DocDetailSheetState extends State<_DocDetailSheet> {
             InkWell(
               onTap: () async {
                 final uri = Uri.parse(d['original_url'] as String);
-                if (await canLaunchUrl(uri)) {
+                if (await kannOeffnen(uri)) {
                   await launchUrl(uri, mode: LaunchMode.externalApplication);
                 }
               },

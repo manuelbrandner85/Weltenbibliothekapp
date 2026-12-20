@@ -137,7 +137,6 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
         ),
       );
       grund = c.text;
-      c.dispose();
       if (ok != true) return;
     }
     if (widget.demo != null) return;
