@@ -2,6 +2,7 @@
 // "Wissen" with a freshly published article. No backend.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/screens/shared/unified_knowledge_tab.dart';
 import 'package:weltenbibliothek/screens/shared/world_admin_dashboard.dart'
     show adminArticleListPreview, adminArticleWorkshopPreview;
@@ -9,6 +10,7 @@ import 'package:weltenbibliothek/services/sqlite_storage_service_io.dart';
 import 'package:weltenbibliothek/services/unified_knowledge_service.dart';
 
 import 'memory_database.dart';
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 const _rows = <Map<String, dynamic>>[
@@ -71,7 +73,11 @@ const _topics = <Map<String, dynamic>>[
 ];
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await werkstattSetUp();
+    await interAlsAsset();
+  });
 
   testWidgets('article list', (tester) async {
     await werkstattShot(
