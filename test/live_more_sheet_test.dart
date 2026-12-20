@@ -72,10 +72,11 @@ void main() {
       for (final t in ['Hand heben', 'Bild zeigen', 'Umfrage', 'Einladen']) {
         expect(find.text(t), findsOneWidget, reason: t);
       }
-      const groups = {
+      final groups = {
         'Gemeinsam machen': [
           'Fragerunde', 'Live-Quiz', 'Mitmachen', 'Gemeinsame Tafel', //
-          'KI-Hilfe', 'Rundgang', 'Gemeinsam lesen',
+          'KI-Hilfe', 'Rundgang',
+          world == 'ursprung' ? 'Quantenphysik ansehen' : 'Gemeinsam lesen',
         ],
         'Zeigen und einladen': [
           'Leute und Handzeichen', 'Bildschirm teilen', //

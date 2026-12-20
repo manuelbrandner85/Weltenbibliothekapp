@@ -62,6 +62,9 @@ class _ControlBar extends StatelessWidget {
                         : Icons.mic_off_rounded,
                     label: service.pttActive
                         ? 'Sprechtaste'
+                        : (service.micEnabled ? 'Mikro an' : 'Mikro aus'),
+                    semanticLabel: service.pttActive
+                        ? 'Sprechtaste'
                         : (service.micEnabled ? 'Mikrofon an' : 'Mikrofon aus'),
                     active: service.micEnabled || service.pttActive,
                     activeColor:

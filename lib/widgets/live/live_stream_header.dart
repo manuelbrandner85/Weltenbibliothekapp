@@ -77,15 +77,15 @@ class LiveStreamHeader extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 14),
             tapTargetSize: MaterialTapTargetSize.padded,
             visualDensity: VisualDensity.standard,
-            textStyle: compact
-                ? const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)
-                : null,
           ),
           onPressed: onJoin,
           child: Semantics(
             label: live ? 'Live beitreten' : 'Live starten',
             excludeSemantics: true,
-            child: Text(live ? 'Beitreten' : 'Live starten'),
+            child: Text(
+              live ? 'Beitreten' : 'Live starten',
+              style: compact ? const TextStyle(fontSize: 13) : null,
+            ),
           ),
         ),
       );
