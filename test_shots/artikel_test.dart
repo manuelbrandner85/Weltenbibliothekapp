@@ -82,8 +82,9 @@ void main() {
   testWidgets('workshop with topic ideas', (tester) async {
     await werkstattShot(tester, 'artikel_ideen',
         adminArticleWorkshopPreview(topics: _topics),
-        height: 2600, folder: '');
-    expect(find.text('Danach haben Nutzer gefragt'), findsOneWidget);
+        height: 2600, folder: '', check: () {
+      expect(find.text('Danach haben Nutzer gefragt'), findsOneWidget);
+    });
   });
 
   testWidgets('workshop with a draft', (tester) async {
@@ -95,9 +96,10 @@ void main() {
   testWidgets('after publishing', (tester) async {
     await werkstattShot(tester, 'artikel_fertig',
         adminArticleWorkshopPreview(published: true),
-        height: 1700, folder: '');
-    expect(find.text('Dein Artikel ist veröffentlicht'), findsOneWidget);
-    expect(find.text('Artikel ansehen'), findsOneWidget);
+        height: 1700, folder: '', check: () {
+      expect(find.text('Dein Artikel ist veröffentlicht'), findsOneWidget);
+      expect(find.text('Artikel ansehen'), findsOneWidget);
+    });
   });
 
   testWidgets('the tab Wissen shows the new article', (tester) async {
@@ -106,7 +108,8 @@ void main() {
         .applyOnlineArticles('materie', [_rows[0]]));
     await werkstattShot(tester, 'artikel_im_wissen',
         const Scaffold(body: UnifiedKnowledgeTab(world: 'materie')),
-        height: 2340, folder: '');
-    expect(find.text('Neue Artikel'), findsOneWidget);
+        height: 2340, folder: '', check: () {
+      expect(find.text('Neue Artikel'), findsOneWidget);
+    });
   });
 }

@@ -142,13 +142,18 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
           ValueChanged<String> onChanged) =>
       DropdownButtonHideUnderline(
         child: DropdownButton<String>(
+          isExpanded: true,
           value: value,
           dropdownColor: const Color(0xFF201B18),
           iconEnabledColor: Colors.white70,
-          style: const TextStyle(color: Colors.white, fontSize: 14),
           items: [
             for (final e in items.entries)
-              DropdownMenuItem(value: e.key, child: Text(e.value)),
+              DropdownMenuItem(
+                value: e.key,
+                child: Text(e.value,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontSize: 14)),
+              ),
           ],
           onChanged: (v) {
             if (v == null) return;
@@ -269,15 +274,18 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(children: [
-          _filter({'all': 'Alle Welten', ..._artikelWelten}, _worldFilter,
-              (v) => _worldFilter = v),
-          const SizedBox(width: 12),
-          _filter(const {
-            'all': 'Alle',
-            'published': 'Veröffentlicht',
-            'unpublished': 'Entwürfe',
-          }, _statusFilter, (v) => _statusFilter = v),
-          const Spacer(),
+          Expanded(
+            child: _filter({'all': 'Alle Welten', ..._artikelWelten},
+                _worldFilter, (v) => _worldFilter = v),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: _filter(const {
+              'all': 'Alle Artikel',
+              'published': 'Veröffentlicht',
+              'unpublished': 'Entwürfe',
+            }, _statusFilter, (v) => _statusFilter = v),
+          ),
           IconButton(
             icon: Icon(Icons.refresh_rounded,
                 color: widget.accentBright, size: 20),

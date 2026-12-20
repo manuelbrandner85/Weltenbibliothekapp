@@ -33,8 +33,11 @@ Future<void> werkstattSetUp({Map<String, Object> prefs = const {}}) async {
 
 /// Renders [screen] on a phone-sized view and writes
 /// build/shots/[folder]/[name].png (folder '' = build/shots/[name].png).
+/// [check] runs while the screen is still there.
 Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
-    {double height = 2340, String folder = 'werkstatt'}) async {
+    {double height = 2340,
+    String folder = 'werkstatt',
+    void Function()? check}) async {
   final safe = name.replaceAll(RegExp(r'[^a-z0-9_]'), '_');
   tester.view.physicalSize = Size(1080, height);
   tester.view.devicePixelRatio = 2.75;
@@ -66,6 +69,7 @@ Future<void> werkstattShot(WidgetTester tester, String name, Widget screen,
       ..createSync(recursive: true)
       ..writeAsBytesSync(png!.buffer.asUint8List());
   });
+  check?.call();
   await tester.pumpWidget(const SizedBox());
   await tester.pump(const Duration(seconds: 30));
 }
