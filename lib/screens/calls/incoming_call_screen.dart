@@ -119,7 +119,7 @@ class IncomingCallView extends StatelessWidget {
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: Material(
-          color: CallInk.night,
+          color: CallStageInk.night,
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -147,7 +147,7 @@ class IncomingCallView extends StatelessWidget {
                     Text(
                       call.kind,
                       style: const TextStyle(
-                          color: CallInk.gold,
+                          color: CallStageInk.gold,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           letterSpacing: 0.2),
@@ -176,7 +176,7 @@ class IncomingCallView extends StatelessWidget {
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      color: CallInk.parchment,
+                                      color: CallStageInk.parchment,
                                       fontSize: 32,
                                       fontWeight: FontWeight.w500,
                                       height: 1.15,
@@ -194,7 +194,7 @@ class IncomingCallView extends StatelessWidget {
                                 const SizedBox(height: 8),
                                 const Text('ruft dich an',
                                     style: TextStyle(
-                                        color: CallInk.muted, fontSize: 16)),
+                                        color: CallStageInk.muted, fontSize: 16)),
                               ],
                             ),
                           ),
@@ -208,13 +208,13 @@ class IncomingCallView extends StatelessWidget {
                         children: [
                           _BigAnswer(
                             label: 'Ablehnen',
-                            color: CallInk.end,
+                            color: CallStageInk.end,
                             icon: Icons.call_end_rounded,
                             onTap: onDecline,
                           ),
                           _BigAnswer(
                             label: 'Annehmen',
-                            color: CallInk.accept,
+                            color: CallStageInk.accept,
                             icon: call.video
                                 ? Icons.videocam_rounded
                                 : Icons.phone_rounded,
@@ -228,14 +228,14 @@ class IncomingCallView extends StatelessWidget {
                       child: TextButton.icon(
                         onPressed: onMessage,
                         style: TextButton.styleFrom(
-                          foregroundColor: CallInk.parchment,
+                          foregroundColor: CallStageInk.parchment,
                           backgroundColor: const Color(0x1FFFFFFF),
                           minimumSize: const Size(0, 48),
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           shape: const StadiumBorder(),
                         ),
                         icon: const Icon(Icons.chat_bubble_outline_rounded,
-                            size: 18, color: CallInk.gold),
+                            size: 18, color: CallStageInk.gold),
                         label: const Text('Mit Nachricht ablehnen',
                             style: TextStyle(fontSize: 15)),
                       ),
@@ -285,7 +285,7 @@ class _BigAnswer extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(label,
-                style: const TextStyle(color: CallInk.parchment, fontSize: 15)),
+                style: const TextStyle(color: CallStageInk.parchment, fontSize: 15)),
           ],
         ),
       );
@@ -365,23 +365,23 @@ class _QuickReplySheetState extends State<QuickReplySheet> {
                 padding: const EdgeInsets.fromLTRB(24, 20, 24, 4),
                 child: Text('Ablehnen und $first schreiben',
                     style: const TextStyle(
-                        color: CallInk.parchment,
+                        color: CallStageInk.parchment,
                         fontSize: 20,
                         fontWeight: FontWeight.w500)),
               ),
               const Padding(
                 padding: EdgeInsets.fromLTRB(24, 0, 24, 12),
                 child: Text('Die Nachricht kommt im privaten Chat an.',
-                    style: TextStyle(color: CallInk.muted, fontSize: 14)),
+                    style: TextStyle(color: CallStageInk.muted, fontSize: 14)),
               ),
               for (final r in callQuickReplies)
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 24),
                   leading: const Icon(Icons.chat_bubble_outline_rounded,
-                      color: CallInk.gold, size: 20),
+                      color: CallStageInk.gold, size: 20),
                   title: Text(r,
                       style: const TextStyle(
-                          color: CallInk.parchment, fontSize: 16)),
+                          color: CallStageInk.parchment, fontSize: 16)),
                   onTap: () => _pick(r),
                 ),
               Padding(
@@ -394,11 +394,11 @@ class _QuickReplySheetState extends State<QuickReplySheet> {
                         maxLength: callReplyMaxLength,
                         textInputAction: TextInputAction.send,
                         onSubmitted: _pick,
-                        style: const TextStyle(color: CallInk.parchment),
-                        cursorColor: CallInk.gold,
+                        style: const TextStyle(color: CallStageInk.parchment),
+                        cursorColor: CallStageInk.gold,
                         decoration: InputDecoration(
                           hintText: 'Eigene Nachricht',
-                          hintStyle: const TextStyle(color: CallInk.faint),
+                          hintStyle: const TextStyle(color: CallStageInk.faint),
                           counterText: '',
                           filled: true,
                           fillColor: const Color(0x14FFFFFF),
@@ -416,7 +416,7 @@ class _QuickReplySheetState extends State<QuickReplySheet> {
                       tooltip: 'Senden',
                       onPressed: canSend ? () => _pick(_own.text) : null,
                       icon: Icon(Icons.send_rounded,
-                          color: canSend ? CallInk.gold : CallInk.faint),
+                          color: canSend ? CallStageInk.gold : CallStageInk.faint),
                     ),
                   ],
                 ),

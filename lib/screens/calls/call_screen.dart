@@ -29,8 +29,8 @@ const String callBackdrop = 'assets/images/anruf/raum.jpg';
 
 /// Colours of the call screens: ink of a reading room at night, parchment
 /// text, gold leaf for what is alive.
-class CallInk {
-  CallInk._();
+class CallStageInk {
+  CallStageInk._();
   static const Color night = Color(0xFF0E0B16);
   static const Color gold = Color(0xFFE8C98A);
   static const Color goldDeep = Color(0xFFB8955A);
@@ -550,7 +550,7 @@ class _CallStageViewState extends State<CallStageView> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: CallInk.night,
+        backgroundColor: CallStageInk.night,
         body: Stack(
           fit: StackFit.expand,
           children: [
@@ -715,13 +715,13 @@ class _TopBar extends StatelessWidget {
               tooltip: 'Verkleinern – der Anruf läuft weiter',
               onPressed: onMinimize,
               icon: const Icon(Icons.keyboard_arrow_down_rounded,
-                  color: CallInk.parchment, size: 30),
+                  color: CallStageInk.parchment, size: 30),
             ),
             const Spacer(),
             Text(
               video ? 'Videoanruf' : 'Sprachanruf',
               style: const TextStyle(
-                  color: CallInk.gold,
+                  color: CallStageInk.gold,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                   letterSpacing: 0.2),
@@ -750,7 +750,7 @@ class NetBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final weak = bars <= 1;
-    final on = weak ? CallInk.warn : CallInk.gold;
+    final on = weak ? CallStageInk.warn : CallStageInk.gold;
     return Semantics(
       label: _label,
       child: SizedBox(
@@ -817,7 +817,7 @@ class _Portrait extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: CallInk.parchment,
+                    color: CallStageInk.parchment,
                     fontSize: 30,
                     fontWeight: FontWeight.w500,
                     height: 1.15,
@@ -861,10 +861,10 @@ class _TranscriptMark extends StatelessWidget {
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.notes_rounded, size: 16, color: CallInk.gold),
+              Icon(Icons.notes_rounded, size: 16, color: CallStageInk.gold),
               SizedBox(width: 8),
               Text('Zusammenfassung nach dem Anruf ist an',
-                  style: TextStyle(color: CallInk.gold, fontSize: 13)),
+                  style: TextStyle(color: CallStageInk.gold, fontSize: 13)),
             ],
           ),
         ),
@@ -889,7 +889,7 @@ class _VideoHeader extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                    color: CallInk.parchment,
+                    color: CallStageInk.parchment,
                     fontSize: 22,
                     fontWeight: FontWeight.w500,
                     shadows: [
@@ -932,7 +932,7 @@ class _StatusLine extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (held) ...[
-                const Icon(Icons.pause_rounded, size: 18, color: CallInk.gold),
+                const Icon(Icons.pause_rounded, size: 18, color: CallStageInk.gold),
                 const SizedBox(width: 6),
               ],
               Flexible(
@@ -943,8 +943,8 @@ class _StatusLine extends StatelessWidget {
                     color: ended
                         ? const Color(0xFFF2B3A6)
                         : held
-                            ? CallInk.gold
-                            : CallInk.muted,
+                            ? CallStageInk.gold
+                            : CallStageInk.muted,
                     fontSize: 16,
                     fontFeatures: const [FontFeature.tabularFigures()],
                     letterSpacing: 0.2,
@@ -1038,10 +1038,10 @@ class _CallHaloState extends State<CallHalo>
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  CallInk.gold.withValues(alpha: 0),
-                  CallInk.gold.withValues(alpha: 0),
-                  CallInk.gold.withValues(alpha: 0.05 + 0.30 * v),
-                  CallInk.gold.withValues(alpha: 0),
+                  CallStageInk.gold.withValues(alpha: 0),
+                  CallStageInk.gold.withValues(alpha: 0),
+                  CallStageInk.gold.withValues(alpha: 0.05 + 0.30 * v),
+                  CallStageInk.gold.withValues(alpha: 0),
                 ],
                 stops: [0, 0.6, 0.66 + 0.04 * v, 1],
               ),
@@ -1054,7 +1054,7 @@ class _CallHaloState extends State<CallHalo>
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: CallInk.gold.withValues(alpha: 0.28 + 0.62 * v),
+                color: CallStageInk.gold.withValues(alpha: 0.28 + 0.62 * v),
                 width: 1.5 + 1.5 * v,
               ),
             ),
@@ -1086,7 +1086,7 @@ class _CallHaloState extends State<CallHalo>
               border: Border.all(color: const Color(0x66E8C98A)),
             ),
             child: Icon(Icons.pause_rounded,
-                color: CallInk.gold, size: size * 0.2),
+                color: CallStageInk.gold, size: size * 0.2),
           ),
       ],
     );
@@ -1114,7 +1114,7 @@ class _CallHaloState extends State<CallHalo>
                           shape: BoxShape.circle,
                           border: Border.all(
                             color:
-                                CallInk.gold.withValues(alpha: 0.5 * (1 - t)),
+                                CallStageInk.gold.withValues(alpha: 0.5 * (1 - t)),
                             width: 1.5,
                           ),
                         ),
@@ -1328,7 +1328,7 @@ class _TileGrid extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        color: CallInk.parchment,
+                        color: CallStageInk.parchment,
                         fontSize: 20,
                         fontWeight: FontWeight.w500)),
                 const SizedBox(height: 4),
@@ -1363,7 +1363,7 @@ class _Tile extends StatelessWidget {
           color: const Color(0x991A1424),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: tile.speaking ? CallInk.gold : const Color(0x26E8C98A),
+            color: tile.speaking ? CallStageInk.gold : const Color(0x26E8C98A),
             width: tile.speaking ? 2 : 1,
           ),
         ),
@@ -1392,7 +1392,7 @@ class _Tile extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: CallInk.parchment,
+                            color: CallStageInk.parchment,
                             fontWeight: FontWeight.w500,
                             shadows: [
                               Shadow(blurRadius: 6, color: Colors.black)
@@ -1408,7 +1408,7 @@ class _Tile extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(tile.note!,
                         style:
-                            const TextStyle(color: CallInk.gold, fontSize: 12)),
+                            const TextStyle(color: CallStageInk.gold, fontSize: 12)),
                   ],
                 ],
               ),
@@ -1465,7 +1465,7 @@ class _NoticeArea extends StatelessWidget {
         case CallNotice.netVideoOff:
           card = CallNoticeCard(
             icon: Icons.wifi_off_rounded,
-            tone: CallInk.warn,
+            tone: CallStageInk.warn,
             text: 'Schwaches Netz. Dein Video ist aus, der Ton läuft weiter.',
             action: 'OK',
             onAction: onDismiss,
@@ -1538,7 +1538,7 @@ class CallNoticeCard extends StatelessWidget {
     this.secondary,
     this.onSecondary,
     this.onClose,
-    this.tone = CallInk.gold,
+    this.tone = CallStageInk.gold,
   });
   final IconData icon;
   final String text;
@@ -1556,15 +1556,15 @@ class CallNoticeCard extends StatelessWidget {
       if (secondary != null)
         TextButton(
           onPressed: onSecondary,
-          style: TextButton.styleFrom(foregroundColor: CallInk.muted),
+          style: TextButton.styleFrom(foregroundColor: CallStageInk.muted),
           child: Text(secondary!),
         ),
       if (action != null)
         FilledButton(
           onPressed: onAction,
           style: FilledButton.styleFrom(
-            backgroundColor: CallInk.parchment,
-            foregroundColor: CallInk.night,
+            backgroundColor: CallStageInk.parchment,
+            foregroundColor: CallStageInk.night,
             minimumSize: const Size(0, 40),
             padding: const EdgeInsets.symmetric(horizontal: 16),
           ),
@@ -1584,7 +1584,7 @@ class CallNoticeCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xB3181220),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: CallInk.hairline),
+                border: Border.all(color: CallStageInk.hairline),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1597,7 +1597,7 @@ class CallNoticeCard extends StatelessWidget {
                       Expanded(
                         child: Text(text,
                             style: const TextStyle(
-                                color: CallInk.parchment,
+                                color: CallStageInk.parchment,
                                 fontSize: 14.5,
                                 height: 1.35)),
                       ),
@@ -1611,7 +1611,7 @@ class CallNoticeCard extends StatelessWidget {
                           onPressed: onClose,
                           visualDensity: VisualDensity.compact,
                           icon: const Icon(Icons.close_rounded,
-                              size: 18, color: CallInk.faint),
+                              size: 18, color: CallStageInk.faint),
                         )
                       else if (!long)
                         const SizedBox(width: 8),
@@ -1676,9 +1676,9 @@ class _Controls extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.fromLTRB(8, 20, 8, 20),
               decoration: BoxDecoration(
-                color: CallInk.glass,
+                color: CallStageInk.glass,
                 borderRadius: BorderRadius.circular(32),
-                border: Border.all(color: CallInk.hairline),
+                border: Border.all(color: CallStageInk.hairline),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -1739,7 +1739,7 @@ class _Controls extends StatelessWidget {
                         button: true,
                         label: 'Auflegen',
                         child: Material(
-                          color: CallInk.end,
+                          color: CallStageInk.end,
                           shape: const CircleBorder(),
                           child: InkWell(
                             customBorder: const CircleBorder(),
@@ -1812,7 +1812,7 @@ class CallRoundButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Material(
-                color: on ? CallInk.parchment : const Color(0x1FFFFFFF),
+                color: on ? CallStageInk.parchment : const Color(0x1FFFFFFF),
                 shape: const CircleBorder(),
                 child: InkWell(
                   customBorder: const CircleBorder(),
@@ -1821,7 +1821,7 @@ class CallRoundButton extends StatelessWidget {
                     width: d,
                     height: d,
                     child: Icon(icon,
-                        color: on ? CallInk.night : CallInk.parchment,
+                        color: on ? CallStageInk.night : CallStageInk.parchment,
                         size: small ? 22 : 26),
                   ),
                 ),
@@ -1830,7 +1830,7 @@ class CallRoundButton extends StatelessWidget {
               Text(label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: CallInk.muted, fontSize: 12)),
+                  style: const TextStyle(color: CallStageInk.muted, fontSize: 12)),
             ],
           ),
         ),
@@ -1870,8 +1870,8 @@ class _MoreSheet extends StatelessWidget {
             _ => 'Nur wenn ${d.firstName} auch zustimmt. Eine KI im '
                 'Internet schreibt mit, wir speichern nichts auf einem Server.',
           };
-    const titleStyle = TextStyle(color: CallInk.parchment, fontSize: 16);
-    const subStyle = TextStyle(color: CallInk.muted, fontSize: 13, height: 1.3);
+    const titleStyle = TextStyle(color: CallStageInk.parchment, fontSize: 16);
+    const subStyle = TextStyle(color: CallStageInk.muted, fontSize: 13, height: 1.3);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
@@ -1892,9 +1892,9 @@ class _MoreSheet extends StatelessWidget {
               onChanged: d.summaryPossible && d.talking && onSummary != null
                   ? (_) => onSummary!()
                   : null,
-              activeColor: CallInk.night,
-              activeTrackColor: CallInk.gold,
-              secondary: const Icon(Icons.notes_rounded, color: CallInk.gold),
+              activeColor: CallStageInk.night,
+              activeTrackColor: CallStageInk.gold,
+              secondary: const Icon(Icons.notes_rounded, color: CallStageInk.gold),
               title: const Text('Zusammenfassung nach dem Anruf',
                   style: titleStyle),
               subtitle: Text(sumText, style: subStyle),
@@ -1902,14 +1902,14 @@ class _MoreSheet extends StatelessWidget {
             if (d.cameraOn)
               ListTile(
                 leading: const Icon(Icons.cameraswitch_rounded,
-                    color: CallInk.parchment),
+                    color: CallStageInk.parchment),
                 title: const Text('Kamera wechseln', style: titleStyle),
                 onTap: onFlip,
               ),
             if (onAdd != null)
               ListTile(
                 leading: const Icon(Icons.person_add_alt_1_rounded,
-                    color: CallInk.parchment),
+                    color: CallStageInk.parchment),
                 title: const Text('Person hinzufügen', style: titleStyle),
                 onTap: onAdd,
               ),
