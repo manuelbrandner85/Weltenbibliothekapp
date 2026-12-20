@@ -105,8 +105,11 @@ class _SystemTabState extends State<_SystemTab> {
                   '', Icons.notes_rounded,
                   maxLines: 4),
               const SizedBox(height: 10),
-              _buildConfigField(patchCtrl, 'Was ist neu im letzten kleinen Update?',
-                  '', Icons.auto_fix_high_rounded,
+              _buildConfigField(
+                  patchCtrl,
+                  'Was ist neu im letzten kleinen Update?',
+                  '',
+                  Icons.auto_fix_high_rounded,
                   maxLines: 3),
             ],
           ),
@@ -159,8 +162,8 @@ class _SystemTabState extends State<_SystemTab> {
       }
     } catch (e) {
       if (mounted) {
-        await _tellAdmin(context, 'Nicht gespeichert',
-            _adminErr(e, what: 'Das Speichern'));
+        await _tellAdmin(
+            context, 'Nicht gespeichert', _adminErr(e, what: 'Das Speichern'));
       }
     }
     if (mounted) _loadAppConfig();
@@ -559,8 +562,7 @@ class _SystemTabState extends State<_SystemTab> {
                           _InfoRow2(Icons.speed_rounded,
                               'Latenz: ${e.value.latencyMs} ms'),
                           const SizedBox(height: 6),
-                          _InfoRow2(
-                              Icons.circle, e.value.statusText),
+                          _InfoRow2(Icons.circle, e.value.statusText),
                         ]),
                         actions: [
                           TextButton(
@@ -670,8 +672,8 @@ class _SystemTabState extends State<_SystemTab> {
             _UpdateCenterSection(
                 accent: widget.accent, accentBright: widget.accentBright),
             const SizedBox(height: 16),
-            _SectionLabel('Update-Einstellungen',
-                Icons.system_update_rounded, widget.accent),
+            _SectionLabel('Update-Einstellungen', Icons.system_update_rounded,
+                widget.accent),
             const SizedBox(height: 10),
             if (_appConfigLoading)
               const WBLoading()

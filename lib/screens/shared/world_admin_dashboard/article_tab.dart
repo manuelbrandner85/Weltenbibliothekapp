@@ -692,8 +692,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
             label:
                 Text(_image.isEmpty ? 'Bild dazu aussuchen' : 'Anderes Bild'),
             style: TextButton.styleFrom(
-                foregroundColor: widget.accentBright,
-                padding: EdgeInsets.zero),
+                foregroundColor: widget.accentBright, padding: EdgeInsets.zero),
           ),
           if (_image.isNotEmpty) ...[
             const SizedBox(width: 16),
@@ -937,8 +936,8 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
                   : _when == 'later'
                       ? 'Zeitpunkt speichern'
                       : _wasPublished
-                      ? 'Änderungen speichern'
-                      : 'Jetzt veröffentlichen'),
+                          ? 'Änderungen speichern'
+                          : 'Jetzt veröffentlichen'),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.green.shade700,
             foregroundColor: Colors.white,

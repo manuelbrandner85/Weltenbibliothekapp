@@ -399,8 +399,8 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
         // Profile meta
         _SectionLabel('Profil', Icons.person_rounded, widget.accent),
         const SizedBox(height: 8),
-        _DetailRow('Rolle', _adminRoleName(widget.user.role),
-            Icons.shield_rounded),
+        _DetailRow(
+            'Rolle', _adminRoleName(widget.user.role), Icons.shield_rounded),
         _DetailRow('Welt', _adminWorldName(profile['world'] ?? '–'),
             Icons.public_rounded),
         _DetailRow('Mitglied seit', _fmtDate(profile['created_at']),
@@ -408,8 +408,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
         _DetailRow('Zuletzt gesehen', _fmtDate(profile['last_seen_at']),
             Icons.access_time_rounded),
         if ((profile['bio'] as String? ?? '').isNotEmpty)
-          _DetailRow(
-              'Über sich', profile['bio'] as String, Icons.info_rounded),
+          _DetailRow('Über sich', profile['bio'] as String, Icons.info_rounded),
         _DetailRow('Kennung', widget.user.userId, Icons.fingerprint_rounded),
 
         if (_needsLink(profile)) _buildLinkSection(),
@@ -480,8 +479,8 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
         // v124: Sensitive actions -- root_admin only.
         if (widget.isRootAdmin) ...[
           const SizedBox(height: 18),
-          _SectionLabel('Nur für Root-Admins',
-              Icons.security_rounded, Colors.redAccent),
+          _SectionLabel(
+              'Nur für Root-Admins', Icons.security_rounded, Colors.redAccent),
           const SizedBox(height: 8),
           Row(children: [
             Expanded(

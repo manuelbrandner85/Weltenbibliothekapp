@@ -409,7 +409,8 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
   Future<void> _clearReports() async {
     final filter = _filterText;
     final sure = await _askAdmin(context,
-        title: filter.isEmpty ? 'Alle Meldungen löschen?' : 'Meldungen löschen?',
+        title:
+            filter.isEmpty ? 'Alle Meldungen löschen?' : 'Meldungen löschen?',
         text: filter.isEmpty
             ? 'Wirklich alle Meldungen löschen, auch die offenen? Das lässt '
                 'sich nicht rückgängig machen.'
@@ -451,7 +452,8 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       );
       _say('Nachricht gelöscht. Die Meldung kannst du jetzt abschließen.');
     } catch (_) {
-      _say('Löschen hat nicht geklappt. Vielleicht ist die Nachricht schon weg.',
+      _say(
+          'Löschen hat nicht geklappt. Vielleicht ist die Nachricht schon weg.',
           ok: false);
     }
   }
@@ -964,8 +966,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
                       _load();
                     }),
                     _filterPill(
-                        'Sprache', 'voice', _filterType, _byType['voice'],
-                        (v) {
+                        'Sprache', 'voice', _filterType, _byType['voice'], (v) {
                       setState(() => _filterType = v);
                       _load();
                     }),
@@ -1333,7 +1334,10 @@ class _AuditLogTabState extends State<_AuditLogTab> {
         world: widget.world, logId: logId);
     if (!mounted) return;
     if (ok) setState(() => _logs.removeWhere((e) => e['log_id'] == logId));
-    _toast(ok ? 'Eintrag gelöscht.' : 'Löschen hat nicht geklappt: ${_lastAdminError()}',
+    _toast(
+        ok
+            ? 'Eintrag gelöscht.'
+            : 'Löschen hat nicht geklappt: ${_lastAdminError()}',
         ok: ok);
   }
 
@@ -1346,7 +1350,10 @@ class _AuditLogTabState extends State<_AuditLogTab> {
     if (!sure) return;
     final ok = await WorldAdminServiceV162.clearAuditLog(world: widget.world);
     if (!mounted) return;
-    _toast(ok ? 'Protokoll geleert.' : 'Leeren hat nicht geklappt: ${_lastAdminError()}',
+    _toast(
+        ok
+            ? 'Protokoll geleert.'
+            : 'Leeren hat nicht geklappt: ${_lastAdminError()}',
         ok: ok);
     if (ok) _load();
   }
@@ -1401,7 +1408,8 @@ class _AuditLogTabState extends State<_AuditLogTab> {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(auditSentence(l),
                 style: const TextStyle(
                     color: Colors.white, fontSize: 15, height: 1.35)),
