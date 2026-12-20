@@ -104,17 +104,17 @@ class EreignisAussichten {
     return Future.wait([
       for (final f in _bebenFragen)
         () async {
-          final data = await kbGetJson(Uri.parse(
-              'https://earthquake.usgs.gov/fdsnws/event/1/count'
-              '?format=geojson&starttime=$bebenSeit-01-01&${f.filter}'));
+          final data = await kbGetJson(
+              Uri.parse('https://earthquake.usgs.gov/fdsnws/event/1/count'
+                  '?format=geojson&starttime=$bebenSeit-01-01&${f.filter}'));
           final anzahl = data is Map ? kbInt(data['count']) : null;
           if (anzahl == null) throw const KbSourceException('USGS');
           return BebenAussicht(
             was: f.was,
             zeitraum: f.zeitraum,
             anzahl: anzahl,
-            prozent: chanceInProzent(
-                anzahl: anzahl, beobachtet: tage, tage: f.tage),
+            prozent:
+                chanceInProzent(anzahl: anzahl, beobachtet: tage, tage: f.tage),
           );
         }(),
     ]);

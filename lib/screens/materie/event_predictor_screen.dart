@@ -130,8 +130,8 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
     }
   }
 
-  void _sage(String text) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(text)));
+  void _sage(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _tippen(OffeneFrage frage, bool ja) async {
     try {
@@ -374,15 +374,16 @@ class _AussichtenTabState extends State<_AussichtenTab> {
             _lade<List<BebenAussicht>>(
               _beben,
               'Die Erdbebenwarte antwortet gerade nicht.',
-              (liste) =>
-                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                for (final b in liste)
-                  _wert(
-                      b.was,
-                      'Mindestens eines ${b.zeitraum}. Seit $bebenSeit gab es '
-                      '${b.anzahl} solche Beben.',
-                      b.prozent),
-              ]),
+              (liste) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final b in liste)
+                      _wert(
+                          b.was,
+                          'Mindestens eines ${b.zeitraum}. Seit $bebenSeit gab es '
+                          '${b.anzahl} solche Beben.',
+                          b.prozent),
+                  ]),
             ),
             const SizedBox(height: 12),
             const Text(
@@ -399,22 +400,23 @@ class _AussichtenTabState extends State<_AussichtenTab> {
             _lade<SonnenAussicht>(
               _sonne,
               'Die Vorhersage für die Sonne ist gerade nicht erreichbar.',
-              (s) =>
-                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _wert(
-                    'Starker Ausbruch (Klasse M) innerhalb eines Tages',
-                    'Einen Tag später: ${prozentText(s.stark[1].toDouble())}, '
-                    'zwei Tage später: ${prozentText(s.stark[2].toDouble())}.',
-                    s.stark[0].toDouble()),
-                _wert(
-                    'Sehr starker Ausbruch (Klasse X) innerhalb eines Tages',
-                    'Einen Tag später: '
-                    '${prozentText(s.sehrStark[1].toDouble())}, zwei Tage '
-                    'später: ${prozentText(s.sehrStark[2].toDouble())}.',
-                    s.sehrStark[0].toDouble()),
-                const SizedBox(height: 10),
-                Text('Vorhersage vom ${kbDay(s.datum)}', style: _text),
-              ]),
+              (s) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _wert(
+                        'Starker Ausbruch (Klasse M) innerhalb eines Tages',
+                        'Einen Tag später: ${prozentText(s.stark[1].toDouble())}, '
+                            'zwei Tage später: ${prozentText(s.stark[2].toDouble())}.',
+                        s.stark[0].toDouble()),
+                    _wert(
+                        'Sehr starker Ausbruch (Klasse X) innerhalb eines Tages',
+                        'Einen Tag später: '
+                            '${prozentText(s.sehrStark[1].toDouble())}, zwei Tage '
+                            'später: ${prozentText(s.sehrStark[2].toDouble())}.',
+                        s.sehrStark[0].toDouble()),
+                    const SizedBox(height: 10),
+                    Text('Vorhersage vom ${kbDay(s.datum)}', style: _text),
+                  ]),
             ),
             const QuelleLink(
                 'NOAA', 'https://www.spaceweather.gov/products/3-day-forecast'),
@@ -424,20 +426,21 @@ class _AussichtenTabState extends State<_AussichtenTab> {
             _lade<SturmAussicht>(
               _sturm,
               'Die Vorhersage für das Magnetfeld ist gerade nicht erreichbar.',
-              (s) =>
-                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const SizedBox(height: 8),
-                Text(s.text,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 15, height: 1.45)),
-                const SizedBox(height: 8),
-                Text(
-                  'Höchster Wert der nächsten Tage: '
-                  'Kp ${s.kp.toStringAsFixed(1).replaceFirst('.', ',')} von 9, '
-                  'am ${kbDay(s.wann)}.',
-                  style: _text,
-                ),
-              ]),
+              (s) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 8),
+                    Text(s.text,
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 15, height: 1.45)),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Höchster Wert der nächsten Tage: '
+                      'Kp ${s.kp.toStringAsFixed(1).replaceFirst('.', ',')} von 9, '
+                      'am ${kbDay(s.wann)}.',
+                      style: _text,
+                    ),
+                  ]),
             ),
             const QuelleLink('NOAA',
                 'https://www.spaceweather.gov/products/planetary-k-index'),

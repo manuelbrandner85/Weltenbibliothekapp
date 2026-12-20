@@ -134,8 +134,8 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen> {
           IconButton(
             tooltip: '3D-Globus',
             icon: const Icon(Icons.public_rounded, color: _hell),
-            onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const _GlobeScreen())),
+            onPressed: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const _GlobeScreen())),
           ),
         ],
       ),
@@ -300,17 +300,16 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen> {
           onTap: () => _zeige(o),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(o.name,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 2),
-                  Text('${o.was} · $verbindungen', style: _grau),
-                ]),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(o.name,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600)),
+              const SizedBox(height: 2),
+              Text('${o.was} · $verbindungen', style: _grau),
+            ]),
           ),
         );
       },
@@ -394,8 +393,8 @@ class _OrtBlattState extends State<_OrtBlatt> {
     final details = _details;
     return SafeArea(
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.85),
+        constraints:
+            BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
         child: SingleChildScrollView(
           key: ValueKey(_ort.id),
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
@@ -455,8 +454,7 @@ class _OrtBlattState extends State<_OrtBlatt> {
                         onRetry: () => setState(_lade));
                   }
                   if (liste.isEmpty) {
-                    return const Text(
-                        'Dazu steht in Wikidata gerade nichts.',
+                    return const Text('Dazu steht in Wikidata gerade nichts.',
                         style: _grau);
                   }
                   return Column(

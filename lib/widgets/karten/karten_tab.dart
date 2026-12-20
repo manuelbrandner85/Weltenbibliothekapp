@@ -494,8 +494,7 @@ class _KartenTabState extends State<KartenTab>
     // Back closes the open place, then the tour, before it leaves the map.
     final ortOffen = o != null && o != _startOrt;
     // Behind another tab the map leaves the back button alone.
-    final schliessbar =
-        (ortOffen || _tour != null) && TickerMode.of(context);
+    final schliessbar = (ortOffen || _tour != null) && TickerMode.of(context);
     return PopScope(
       canPop: !schliessbar,
       onPopInvokedWithResult: (didPop, _) {
