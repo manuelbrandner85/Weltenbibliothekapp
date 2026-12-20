@@ -166,7 +166,8 @@ class _TresorZeitleisteState extends State<TresorZeitleisteScreen> {
           Text(e.name,
               style:
                   verborgenName.copyWith(color: verborgenGold, fontSize: 20)),
-          Text('${_seite + 1} von ${epochen.length} · ${e.akten.length} ${e.akten.length == 1 ? 'Akte' : 'Akten'}',
+          Text(
+              '${_seite + 1} von ${epochen.length} · ${e.akten.length} ${e.akten.length == 1 ? 'Akte' : 'Akten'}',
               style: verborgenSub),
         ]),
       ),
