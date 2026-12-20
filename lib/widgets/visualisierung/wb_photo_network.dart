@@ -119,13 +119,51 @@ Map<String, Offset> wbNetworkLayout(
   }
   final sx = maxX - minX < 1 ? 1.0 : w / (maxX - minX);
   final sy = maxY - minY < 1 ? 1.0 : h / (maxY - minY);
+  for (var i = 0; i < n; i++) {
+    pos[i] = Offset((pos[i].dx - minX) * sx, (pos[i].dy - minY) * sy);
+  }
+  _spread(pos, w, h);
   return {
-    for (var i = 0; i < n; i++)
-      ids[i]: Offset(
-        padding + (pos[i].dx - minX) * sx,
-        padding + (pos[i].dy - minY) * sy,
-      ),
+    for (var i = 0; i < n; i++) ids[i]: pos[i].translate(padding, padding),
   };
+}
+
+/// Canvas for [n] nodes: small enough that names stay readable on a phone,
+/// big enough that every node keeps its distance.
+Size wbNetworkCanvas(int n) {
+  final side = math.max(480.0, 190 + math.sqrt(n) * 150);
+  return Size(side, side * 1.25);
+}
+
+/// Room one node needs with its name, see [_WBPhotoNetworkState._placed].
+const wbNetNodeRoom = Size(138, 122);
+
+/// Pushes nodes apart until no name lies on another one. Small separate
+/// groups would otherwise end up as a pile.
+void _spread(List<Offset> pos, double w, double h) {
+  for (var round = 0; round < 600; round++) {
+    var moved = false;
+    for (var i = 0; i < pos.length; i++) {
+      for (var j = i + 1; j < pos.length; j++) {
+        final d = pos[j] - pos[i];
+        final ox = wbNetNodeRoom.width - d.dx.abs();
+        final oy = wbNetNodeRoom.height - d.dy.abs();
+        if (ox <= 0.5 || oy <= 0.5) continue;
+        moved = true;
+        // Now and then the longer way: nodes at the rim get unstuck.
+        final other = round > 40 && (round + i + j) % 4 == 0;
+        final push = (ox < oy) != other
+            ? Offset((d.dx < 0 ? -ox : ox) / 2, 0)
+            : Offset(0, (d.dy < 0 ? -oy : oy) / 2);
+        pos[i] -= push;
+        pos[j] += push;
+        for (final k in [i, j]) {
+          pos[k] = Offset(pos[k].dx.clamp(0.0, w), pos[k].dy.clamp(0.0, h));
+        }
+      }
+    }
+    if (!moved) return;
+  }
 }
 
 /// Shows a network as photo nodes on a dark photographic desk.
@@ -137,6 +175,7 @@ class WBPhotoNetwork extends StatefulWidget {
     required this.onTap,
     this.background = 'assets/images/tools/materie_schreibtisch.webp',
     this.selectedId,
+    this.minFit = 0.2,
   });
 
   final List<WBNetNode> nodes;
@@ -144,6 +183,10 @@ class WBPhotoNetwork extends StatefulWidget {
   final void Function(String id) onTap;
   final String background;
   final String? selectedId;
+
+  /// Smallest size at the start. Bigger than the view needs: names stay
+  /// readable and the net is dragged, starting at its biggest node.
+  final double minFit;
 
   @override
   State<WBPhotoNetwork> createState() => _WBPhotoNetworkState();
@@ -166,11 +209,7 @@ class _WBPhotoNetworkState extends State<WBPhotoNetwork> {
     final sig = _sig();
     if (sig == _signature) return;
     _signature = sig;
-    final n = widget.nodes.length;
-    // Small enough that names stay readable when the whole net is fitted
-    // to a phone, big enough that nodes keep their distance.
-    final side = math.max(480.0, math.sqrt(n) * 150);
-    _canvas = Size(side, side * 1.25);
+    _canvas = wbNetworkCanvas(widget.nodes.length);
     _pos = wbNetworkLayout(
       widget.nodes.map((e) => e.id).toList(),
       widget.edges,
@@ -185,9 +224,17 @@ class _WBPhotoNetworkState extends State<WBPhotoNetwork> {
     _fittedFor = viewport;
     final s = math
         .min(viewport.width / _canvas.width, viewport.height / _canvas.height)
-        .clamp(0.2, 1.0);
-    final dx = (viewport.width - _canvas.width * s) / 2;
-    final dy = (viewport.height - _canvas.height * s) / 2;
+        .clamp(widget.minFit, 1.0);
+    final main = widget.nodes.isEmpty
+        ? null
+        : widget.nodes.reduce((a, b) => b.weight > a.weight ? b : a);
+    final at = _pos[widget.selectedId ?? main?.id] ?? _canvas.center(Offset.zero);
+    // Centred when it fits, otherwise around [at] without empty edges.
+    double start(double view, double net, double p) => net <= view
+        ? (view - net) / 2
+        : (view / 2 - p).clamp(view - net, 0.0);
+    final dx = start(viewport.width, _canvas.width * s, at.dx * s);
+    final dy = start(viewport.height, _canvas.height * s, at.dy * s);
     _view.value = Matrix4.diagonal3Values(s, s, 1)
       ..setTranslationRaw(dx, dy, 0);
   }

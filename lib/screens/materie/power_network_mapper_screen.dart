@@ -162,7 +162,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Text(
-                'Antippen zeigt mehr. Verbindungen laut Wikidata, Stand '
+                'Ziehen verschiebt, antippen zeigt mehr. Laut Wikidata, Stand '
                 '$machtNetzStand. Fehlt eine Linie, steht sie dort nicht.',
                 textAlign: TextAlign.center,
                 style: _grau.copyWith(fontSize: 13),
@@ -254,6 +254,7 @@ class _PowerNetworkMapperScreenState extends State<PowerNetworkMapperScreen> {
     final hoechster = grad.values.fold(1, (a, b) => a > b ? a : b);
     return WBPhotoNetwork(
       selectedId: _umfeld?.id,
+      minFit: 0.8,
       nodes: [
         for (final o in machtOrte)
           if (grad[o.id] case final int anzahl)
