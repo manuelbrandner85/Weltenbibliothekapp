@@ -221,7 +221,7 @@ class _LiveMoreSheetState extends State<LiveMoreSheet> {
 
   List<LiveAction> _of(LiveActionGroup g) => [
         for (final a in widget.actions)
-          if (a.group == g) a
+          if (a.group == g && !a.quick) a
       ];
 
   /// What is running comes first, so it is easy to stop, then what was used
