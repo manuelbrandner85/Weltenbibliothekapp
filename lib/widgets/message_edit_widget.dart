@@ -53,16 +53,8 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
     setState(() => _isSaving = true);
 
     try {
+      // The chat reports the result once the server has answered.
       widget.onSave(newContent);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Nachricht aktualisiert'),
-            backgroundColor: Colors.green,
-            duration: Duration(seconds: 2),
-          ),
-        );
-      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
