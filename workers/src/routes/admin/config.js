@@ -1,10 +1,16 @@
 import { logAudit } from '../../lib/admin-helpers.js';
+import { appConfigProblem } from '../../lib/app-config.js';
+import { quizProblem, normTestQuestions } from '../../lib/workshop.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
 // with the next group in the original order.
+const MODULE_WORLDS = ['vorhang', 'ursprung', 'materie', 'energie'];
+// These two fields exist only in the older module tables.
+const ONLY_OLD = ['exercise_duration_minutes', 'audio_frequency_hz'];
+
 export async function handleAdminConfig(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif) {
 
       // ── PATCH /api/admin/module/:type/:code  (Modul-Felder editieren) ──
@@ -14,7 +20,7 @@ export async function handleAdminConfig(request, env, ctx, url, path, method, ca
           const parts = path.split('/');
           const moduleType = parts[4]; // vorhang|ursprung
           const moduleCode = parts[5];
-          if (!['vorhang', 'ursprung'].includes(moduleType) || !moduleCode) {
+          if (!MODULE_WORLDS.includes(moduleType) || !moduleCode) {
             return errorResponse('Invalid module path', 400);
           }
           const tableName = `${moduleType}_modules`;
@@ -25,10 +31,15 @@ export async function handleAdminConfig(request, env, ctx, url, path, method, ca
             'youtube_search_query', 'audio_frequency_hz', 'test_questions'];
           const patch = {};
           for (const k of allowed) {
-            if (k in body) patch[k] = body[k];
+            if (k in body && !(ONLY_OLD.includes(k) && ['materie', 'energie'].includes(moduleType))) patch[k] = body[k];
           }
           if (Object.keys(patch).length === 0) {
-            return errorResponse('Keine editierbaren Felder gefunden', 400);
+            return errorResponse('Es wurde nichts geändert.', 400);
+          }
+          if ('test_questions' in patch) {
+            const problem = quizProblem(patch.test_questions);
+            if (problem) return errorResponse(problem, 400, 'quiz_invalid');
+            patch.test_questions = normTestQuestions(patch.test_questions);
           }
           const reviewer = caller.username; // AUDIT-FIX B1: aus verifiziertem Header
           const r = await fetch(
@@ -44,6 +55,7 @@ export async function handleAdminConfig(request, env, ctx, url, path, method, ca
             return errorResponse(`Supabase ${r.status}: ${txt.substring(0, 200)}`);
           }
           const updated = await r.json().catch(() => []);
+          if (Array.isArray(updated) && updated.length === 0) return errorResponse('Dieses Modul gibt es nicht mehr.', 404);
           fetch(`${SUPABASE_URL}/rest/v1/admin_audit_log`, {
             method: 'POST',
             headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
@@ -64,7 +76,7 @@ export async function handleAdminConfig(request, env, ctx, url, path, method, ca
           const parts = path.split('/');
           const moduleType = parts[4];
           const moduleCode = parts[5];
-          if (!['vorhang', 'ursprung'].includes(moduleType) || !moduleCode) {
+          if (!MODULE_WORLDS.includes(moduleType) || !moduleCode) {
             return errorResponse('Invalid module path', 400);
           }
           const r = await fetch(
@@ -178,8 +190,13 @@ export async function handleAdminConfig(request, env, ctx, url, path, method, ca
             if (k in body && body[k] !== undefined) updates[k] = body[k];
           }
           if (Object.keys(updates).length === 0) {
-            return errorResponse('Keine Felder zum Aktualisieren', 400);
+            return errorResponse('Es wurde nichts geändert.', 400);
           }
+          const cur = await fetch(`${SUPABASE_URL}/rest/v1/app_config?platform=eq.${platform}&select=*&limit=1`, { headers: svcHeaders });
+          const old = cur.ok ? (await cur.json().catch(() => []))[0] : null;
+          if (!old) return errorResponse('Die jetzigen Werte ließen sich nicht lesen. Es wurde nichts geändert.', 502);
+          const problem = appConfigProblem({ ...old, ...updates }, updates);
+          if (problem) return errorResponse(problem, 400, 'config_invalid');
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/app_config?platform=eq.${platform}`,
             {
@@ -197,6 +214,7 @@ export async function handleAdminConfig(request, env, ctx, url, path, method, ca
             action: 'app_config_update',
             target_id: platform,
             details: updates,
+            undo_payload: { action: 'app_config_restore', platform, values: Object.fromEntries(Object.keys(updates).map((k) => [k, old[k] ?? null])) },
           });
           return jsonResponse({ success: true, platform, updated: updates });
         } catch (e) { return errorResponse(`app-config-Update-Fehler: ${e.message}`); }

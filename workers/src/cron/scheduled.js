@@ -1,5 +1,6 @@
 import { runWerkstattWache } from './werkstatt-wache.js';
 import { queueScheduledAnnouncements } from './announcements.js';
+import { publishDueArticles } from './articles.js';
 import { runAutoScanCron } from './auto-scan.js';
 import { runGodmodeWeeklyReport } from './godmode-report.js';
 import { erneuereModelle } from '../lib/ki-kette.js';
@@ -75,6 +76,11 @@ export async function runScheduled(event, env, ctx) {
       await queueScheduledAnnouncements(pushAuth);
     } catch (e) {
       console.error('cron announcements failed:', e.message);
+    }
+    try {
+      await publishDueArticles(pushAuth);
+    } catch (e) {
+      console.error('cron articles failed:', e.message);
     }
     try {
       const res = await runWerkstattWache(env, pushAuth);

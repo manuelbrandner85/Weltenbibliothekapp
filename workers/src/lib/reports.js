@@ -276,25 +276,35 @@ export async function deleteReport(svcHeaders, rawId) {
   return { ok: true, ref };
 }
 
-/** Deletes all reports (optionally of one inbox status) in all three tables. */
-export async function clearReports(svcHeaders, status) {
+/**
+ * Deletes the reports the filter shows, in every table it covers. Reports
+ * about posts and chat messages count as "content". Returns { ok, deleted }
+ * or { error, status }: a table that failed is never reported as empty.
+ */
+export async function clearReports(svcHeaders, status, type) {
   const wanted = status && status !== 'all' ? status : null;
-  if (wanted && !REPORT_STATUSES.includes(wanted)) return { error: 'status invalid', status: 400 };
+  const kind = type && type !== 'all' ? type : null;
+  if (wanted && !REPORT_STATUSES.includes(wanted)) return { error: 'Diesen Status gibt es nicht.', status: 400 };
+  if (kind && !REPORT_TYPES.includes(kind)) return { error: 'Diese Art gibt es nicht.', status: 400 };
+  const extras = !kind || kind === 'content';
   const targets = [
-    ['user_reports', wanted ? `status=eq.${wanted}` : 'id=not.is.null'],
-    ['reported_posts', wanted ? `status=eq.${legacyStatus(wanted)}` : 'id=not.is.null'],
-    ['reported_messages', wanted ? `status=eq.${legacyStatus(wanted)}` : 'id=not.is.null'],
+    ['user_reports', [wanted ? `status=eq.${wanted}` : 'id=not.is.null', kind ? `type=eq.${kind}` : ''].filter(Boolean).join('&')],
+    ...(extras ? ['reported_posts', 'reported_messages'].map((t) =>
+      [t, wanted ? `status=eq.${legacyStatus(wanted)}` : 'id=not.is.null']) : []),
   ];
   const results = await Promise.all(targets.map(async ([table, filter]) => {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${filter}`, {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${filter}&select=id`, {
       method: 'DELETE',
-      headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-    });
-    return { table, ok: r.ok, status: r.status, text: r.ok ? '' : await r.text().catch(() => '') };
+      headers: { ...svcHeaders, 'Prefer': 'return=representation' },
+    }).catch(() => null);
+    const rows = r?.ok ? await r.json().catch(() => []) : [];
+    return { table, ok: r?.ok === true, deleted: Array.isArray(rows) ? rows.length : 0 };
   }));
-  const main = results[0];
-  if (!main.ok) return { error: `Reports-Clear-Fehler: ${main.status} ${main.text.slice(0, 200)}`, status: 502 };
-  return { ok: true, results };
+  const deleted = results.reduce((n, x) => n + x.deleted, 0);
+  if (results.some((x) => !x.ok)) {
+    return { error: `Nicht alle Meldungen ließen sich löschen (${deleted} gelöscht). Bitte nochmal versuchen.`, status: 502 };
+  }
+  return { ok: true, deleted, results };
 }
 
 // ── Chat reports from the live chats (/api/moderation/*) ──────────────

@@ -157,7 +157,7 @@ test('audit search query is filtered and encoded', () => {
 test('module progress rows map to the snapshot shape', () => {
   assert.deepEqual(
     moduleProgressRow({ theory_read: true, case_study_read: true, vorhang_modules: { module_code: 'V1' } }),
-    { module_code: 'V1', status: 'in_progress', progress_percent: 50, updated_at: null });
+    { module_code: 'V1', world: 'vorhang', status: 'in_progress', progress_percent: 50, updated_at: null });
   assert.equal(moduleProgressRow({ test_passed: true, completed_at: '2026-01-01' }).progress_percent, 100);
 });
 

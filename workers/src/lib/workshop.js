@@ -41,6 +41,24 @@ export function normTestQuestions(raw) {
     && Number.isInteger(q.correct_index) && q.correct_index >= 0 && q.correct_index < q.options.length);
 }
 
+/** The first thing that is wrong with a quiz, in German, or null. */
+export function quizProblem(raw) {
+  if (!Array.isArray(raw)) return 'Die Fragen haben nicht die richtige Form.';
+  if (raw.length > 15) return 'Bitte höchstens 15 Fragen.';
+  for (let i = 0; i < raw.length; i++) {
+    const q = raw[i] || {};
+    const n = `Frage ${i + 1}`;
+    if (!String(q.question || q.q || '').trim()) return `${n}: Der Fragetext fehlt.`;
+    const options = Array.isArray(q.options) ? q.options.map((o) => String(o ?? '').trim()) : [];
+    if (options.length < 2) return `${n}: Es braucht mindestens zwei Antworten.`;
+    if (options.length > 6) return `${n}: Bitte höchstens sechs Antworten.`;
+    if (options.some((o) => !o)) return `${n}: Eine Antwort ist leer.`;
+    if (new Set(options.map((o) => o.toLowerCase())).size < options.length) return `${n}: Zwei Antworten sind gleich.`;
+    if (normTestQuestions([q]).length === 0) return `${n}: Bitte die richtige Antwort ankreuzen.`;
+  }
+  return null;
+}
+
 // W8: Quellen normalisieren -> [{title, url}].
 export function normSources(raw) {
   if (!Array.isArray(raw)) return [];

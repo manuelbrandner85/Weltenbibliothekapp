@@ -2,13 +2,14 @@ import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../..
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { linkProfile } from '../../lib/profile-link.js';
+import { warnPerson } from '../../lib/warnings.js';
 import { profileForUid } from '../../lib/actor.js';
 
 /**
  * The person an action is about. With ?uid=1 the id comes from a chat message
  * or a live room (the sign-in id) and leads to the profile bound to it.
  */
-async function personId(env, url, rawId) {
+export async function personId(env, url, rawId) {
   if (url.searchParams.get('uid') !== '1') return rawId;
   return (await profileForUid(env, rawId))?.id || rawId;
 }
@@ -345,122 +346,13 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
         try {
           const rawUserId = path.split('/')[4];
           if (!rawUserId) return errorResponse('userId fehlt', 400);
-          const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
-          if (String(userId) === String(caller.userId)) {
-            return errorResponse('Selbst-Verwarnung ist nicht erlaubt', 403);
-          }
           let body = {};
           try { body = await request.clone().json(); } catch (_) {}
           const reason = String(body?.reason || '').trim().slice(0, 500);
-          if (reason.length < 3) {
-            return errorResponse('Grund (min. 3 Zeichen) ist Pflicht', 400);
-          }
-
-          // Ziel-Username + bisherige Verwarnungen holen.
-          const tgtRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=username&limit=1`,
-            { headers: svcHeaders },
-          );
-          const tgtRows = tgtRes.ok ? await tgtRes.json().catch(() => []) : [];
-          if (tgtRows.length === 0) return errorResponse('User nicht gefunden', 404);
-          const targetUsername = tgtRows[0]?.username || null;
-
-          // Verwarnung anlegen.
-          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/admin_warnings`, {
-            method: 'POST',
-            headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-            body: JSON.stringify({
-              user_id: userId,
-              username: targetUsername,
-              warned_by: caller.username,
-              reason,
-              created_at: new Date().toISOString(),
-            }),
-          });
-          if (!insRes.ok) {
-            const t = await insRes.text().catch(() => '');
-            return errorResponse(`Verwarnung-Fehler: ${insRes.status} ${t.slice(0, 200)}`);
-          }
-
-          // Aktuelle Anzahl ermitteln (count=exact via Range-Header).
-          const cntRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/admin_warnings?user_id=eq.${encodeURIComponent(userId)}&select=id`,
-            { headers: { ...svcHeaders, 'Prefer': 'count=exact', 'Range': '0-0' } },
-          );
-          const warnCount = parseInt(
-            cntRes.headers.get('content-range')?.split('/')[1] || '1', 10);
-
-          logAudit(svcHeaders, {
-            admin_username: caller.username,
-            action: 'warning',
-            target_id: userId,
-            target_username: targetUsername,
-            details: { reason, warning_count: warnCount },
-          });
-
-          // 3-Strike: ab der 3. Verwarnung Auto-Ban (7 Tage).
-          let autoBanned = false;
-          if (warnCount >= 3) {
-            const expiresAt = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
-            await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`,
-              {
-                method: 'PATCH',
-                headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-                body: JSON.stringify({ is_banned: true }),
-              },
-            ).catch(() => {});
-            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans`, {
-              method: 'POST',
-              headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-              body: JSON.stringify({
-                user_id: userId,
-                username: targetUsername,
-                banned_by: 'system',
-                reason: `Auto-Ban nach ${warnCount} Verwarnungen`,
-                is_permanent: false,
-                expires_at: expiresAt,
-                created_at: new Date().toISOString(),
-              }),
-            }).catch(() => {});
-            autoBanned = true;
-            logAudit(svcHeaders, {
-              admin_username: 'system',
-              action: 'ban',
-              target_id: userId,
-              target_username: targetUsername,
-              details: { reason: `Auto-Ban nach ${warnCount} Verwarnungen`, expires_at: expiresAt, auto: true },
-            });
-            await pushNotif(userId, 'system', '🚫 Konto gesperrt',
-              `Du wurdest nach ${warnCount} Verwarnungen automatisch fuer 7 Tage gesperrt.`,
-              { type: 'banned', auto: true });
-          } else if (warnCount === 2) {
-            // v117 Eskalation: 2. Verwarnung -> automatisch 24h Chat-Sperre.
-            const chatExpires = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
-            fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?on_conflict=user_id,scope`, {
-              method: 'POST',
-              headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-              body: JSON.stringify({
-                user_id: userId, username: targetUsername, scope: 'chat',
-                reason: `Auto-Chatsperre nach ${warnCount} Verwarnungen`,
-                created_by: 'system', is_permanent: false,
-                expires_at: chatExpires, created_at: new Date().toISOString(),
-              }),
-            }).catch(() => {});
-            await pushNotif(userId, 'system', '⚠️ Verwarnung + Chat-Sperre',
-              `Du wurdest verwarnt (${warnCount}/3) und fuer 24h vom Chat gesperrt. Grund: ${reason}`,
-              { type: 'warning', count: warnCount, reason, auto_chat_block: true });
-          } else {
-            await pushNotif(userId, 'system', '⚠️ Verwarnung',
-              `Du wurdest verwarnt (${warnCount}/3). Grund: ${reason}`,
-              { type: 'warning', count: warnCount, reason });
-          }
-
-          return jsonResponse({
-            success: true,
-            warning_count: warnCount,
-            auto_banned: autoBanned,
-          });
+          if (reason.length < 3) return errorResponse('Bitte einen Grund angeben (mindestens 3 Zeichen).', 400);
+          const done = await warnPerson(svcHeaders, caller, rawUserId, reason, pushNotif);
+          if (done.error) return errorResponse(done.error, done.status);
+          return jsonResponse({ success: true, ...done });
         } catch (e) { return errorResponse(`Verwarnung-Fehler: ${e.message}`); }
       }
 
@@ -523,10 +415,11 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           const parts = path.split('/');
           const noteId = parts[parts.length - 1];
           if (!noteId) return errorResponse('noteId fehlt', 400);
-          await fetch(
+          const r = await fetch(
             `${SUPABASE_URL}/rest/v1/admin_user_notes?id=eq.${encodeURIComponent(noteId)}`,
             { method: 'DELETE', headers: svcHeaders },
           );
+          if (!r.ok) return errorResponse('Die Notiz ließ sich nicht löschen.', 502);
           return jsonResponse({ success: true });
         } catch (e) { return errorResponse(`Notes-Delete-Fehler: ${e.message}`); }
       }
@@ -780,6 +673,11 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           }
           const adminUsername = caller.username;
 
+          const before = await fetch(
+            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=role&limit=1`,
+            { headers: svcHeaders });
+          const oldRole = before.ok ? (await before.json().catch(() => []))[0]?.role || 'user' : null;
+
           // PATCH profiles via Service-Role
           const patchRes = await fetch(
             `${SUPABASE_URL}/rest/v1/profiles?id=eq.${userId}`,
@@ -811,7 +709,10 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
             admin_username: caller.username,
             action: 'role_change_explicit',
             target_id: userId,
-            details: { new_role: newRole, source: 'api/admin/users/role' },
+            target_username: updated.username || null,
+            details: { new_role: newRole, ...(oldRole ? { old_role: oldRole } : {}) },
+            ...(oldRole && oldRole !== newRole && oldRole !== 'root_admin'
+              ? { undo_payload: { action: 'role_set', user_id: userId, role: oldRole } } : {}),
           });
 
           return jsonResponse({

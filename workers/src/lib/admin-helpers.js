@@ -1,4 +1,5 @@
 import { SUPABASE_URL } from './http.js';
+import { storeNotice } from './notices.js';
 
 
 /**
@@ -189,21 +190,8 @@ export async function notifyAdmins(svcHeaders, title, body, data = {}, roles = '
     if (!res.ok) return;
     const admins = await res.json().catch(() => []);
     if (!Array.isArray(admins)) return;
-    await Promise.all(admins.flatMap((a) => {
-      if (!a.id) return [];
-      const notifRow = { user_id: a.id, type: 'admin_alert', title, body, data };
-      const queueRow = { user_id: a.id, title, body, data, status: 'pending' };
-      return [
-        fetch(`${SUPABASE_URL}/rest/v1/notifications`, {
-          method: 'POST', headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-          body: JSON.stringify(notifRow),
-        }).catch(() => {}),
-        fetch(`${SUPABASE_URL}/rest/v1/notification_queue`, {
-          method: 'POST', headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-          body: JSON.stringify(queueRow),
-        }).catch(() => {}),
-      ];
-    }));
+    await Promise.all(admins.filter((a) => a.id).map((a) =>
+      storeNotice(svcHeaders, a.id, 'system', title, body, { type: 'admin_alert', ...data })));
   } catch (_) { /* best-effort */ }
 }
 
@@ -214,23 +202,7 @@ export async function notifyAdmins(svcHeaders, title, body, data = {}, roles = '
  * Fire-and-forget, schluckt Fehler.
  */
 export async function enqueuePush(pushAuth, userId, type, title, body, data = {}) {
-  if (!userId) return;
-  const h = { ...pushAuth, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' };
-  const isLegacy = String(userId).startsWith('user_');
-  const queueRow = isLegacy
-    ? { legacy_user_id: userId, title, body, data, status: 'pending' }
-    : { user_id: userId, title, body, data, status: 'pending' };
-  const notifRow = isLegacy
-    ? { legacy_user_id: userId, type, title, body, data }
-    : { user_id: userId, type, title, body, data };
-  await Promise.all([
-    fetch(`${SUPABASE_URL}/rest/v1/notifications`, {
-      method: 'POST', headers: h, body: JSON.stringify(notifRow),
-    }).catch(() => {}),
-    fetch(`${SUPABASE_URL}/rest/v1/notification_queue`, {
-      method: 'POST', headers: h, body: JSON.stringify(queueRow),
-    }).catch(() => {}),
-  ]);
+  return storeNotice(pushAuth, userId, type, title, body, data);
 }
 
 /** Rank of a role: root_admin 3, admin 2, moderator/content_editor 1, else 0. */

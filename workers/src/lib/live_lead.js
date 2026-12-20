@@ -110,14 +110,14 @@ export async function verifyLiveToken(token, secret, nowSec = Math.floor(Date.no
 }
 
 /// Short-lived server token with admin rights on one room.
-export async function roomAdminJwt(apiKey, apiSecret, room, sub, nowSec = Math.floor(Date.now() / 1000)) {
+export async function roomAdminJwt(apiKey, apiSecret, room, sub, nowSec = Math.floor(Date.now() / 1000), grants = {}) {
   const header = b64urlBytes(enc.encode(JSON.stringify({ alg: 'HS256', typ: 'JWT' })));
   const payload = b64urlBytes(enc.encode(JSON.stringify({
     iss: apiKey,
     sub,
     nbf: nowSec,
     exp: nowSec + 300,
-    video: { roomAdmin: true, room },
+    video: { roomAdmin: true, room, ...grants },
   })));
   const key = await hmacKey(apiSecret, 'sign');
   const sig = await crypto.subtle.sign('HMAC', key, enc.encode(`${header}.${payload}`));

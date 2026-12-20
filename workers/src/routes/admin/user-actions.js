@@ -1,7 +1,9 @@
 import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../../lib/admin-helpers.js';
 import { checkAdminRateLimit } from '../../lib/auth.js';
 import { UUID_RE, allowed, pgValue } from '../../lib/actor.js';
+import { personId } from './user-restrictions.js';
 import { linkProfile } from '../../lib/profile-link.js';
+import { readProgress } from '../../lib/module-progress.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 
@@ -47,9 +49,8 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           const [profileRes, progressRes, warningsRes, actionsRes] = await Promise.all([
             fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=*&limit=1`,
               { headers: svcHeaders }),
-            fetch(`${SUPABASE_URL}/rest/v1/user_vorhang_progress?user_id=eq.${encodeURIComponent(userId)}&select=module_code,completed_at,exercise_completed,test_passed&order=completed_at.desc`,
-              { headers: svcHeaders }),
-            fetch(`${SUPABASE_URL}/rest/v1/admin_warnings?user_id=eq.${encodeURIComponent(userId)}&select=id,reason,created_at,admin_username&order=created_at.desc&limit=10`,
+            readProgress(svcHeaders, userId),
+            fetch(`${SUPABASE_URL}/rest/v1/admin_warnings?user_id=eq.${encodeURIComponent(userId)}&select=*&order=created_at.desc&limit=20`,
               { headers: svcHeaders }),
             fetch(`${SUPABASE_URL}/rest/v1/admin_audit_log?target_identity=eq.${encodeURIComponent(userId)}&select=action,details,created_at,admin_username&order=created_at.desc&limit=10`,
               { headers: svcHeaders }),
@@ -57,8 +58,9 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
 
           const profileData = profileRes.ok ? await profileRes.json().catch(() => []) : [];
           const profile = Array.isArray(profileData) ? profileData[0] || null : null;
-          const progress = progressRes.ok ? await progressRes.json().catch(() => []) : [];
-          const warnings = warningsRes.ok ? await warningsRes.json().catch(() => []) : [];
+          const progress = progressRes;
+          const warnings = (warningsRes.ok ? await warningsRes.json().catch(() => []) : [])
+            .map((w) => ({ id: w.id, reason: w.reason, created_at: w.created_at, admin_username: w.warned_by || w.admin_username || null }));
           const actions = actionsRes.ok ? await actionsRes.json().catch(() => []) : [];
 
           if (!profile) return errorResponse('Nutzer nicht gefunden', 404);
@@ -127,8 +129,9 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           }
           if (!userId) return errorResponse('Nutzer nicht gefunden (weder Name noch Benutzername)', 404);
 
-          await pushNotif(userId, body.type || 'admin_message', title, msgBody,
-            { source: 'admin_direct', admin: caller.username });
+          const sent = await pushNotif(userId, 'system', title, msgBody,
+            { type: 'admin_message', source: 'admin_direct', admin: caller.username });
+          if (!sent.inApp && !sent.push) return errorResponse('Die Nachricht ließ sich nicht zustellen. Bitte nochmal versuchen.', 502);
           logAudit(svcHeaders, {
             admin_username: caller.username,
             action: 'direct_push',
@@ -600,6 +603,7 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
             target_id: userId,
             target_username: updated[0]?.username || null,
             details: { reason, expires_at: expiresAt },
+            undo_payload: { action: 'unban', user_id: userId },
           });
           return jsonResponse({ success: true, action: 'banned', user_id: userId });
         } catch (e) { return errorResponse(`Ban-Fehler: ${e.message}`); }
@@ -655,7 +659,7 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
       // in admin_mutes via v106-Migration. Body: { reason?, duration_h? }
       if (method === 'POST' && path.includes('/mute') && !path.includes('/unmute')) {
         try {
-          const rawUserId = path.split('/')[4];
+          const rawUserId = await personId(env, url, path.split('/')[4]);
           if (!rawUserId) return errorResponse('userId fehlt', 400);
           const target = await checkOutranks(caller, rawUserId, svcHeaders);
           if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
@@ -689,14 +693,16 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           }).catch(() => {});
 
           await pushNotif(userId, 'system', '🔇 Stummgeschaltet',
-            `Du wurdest fuer ${durationH}h stummgeschaltet. Grund: ${reason}`,
+            `Du wurdest für ${durationH} Stunden stummgeschaltet. Grund: ${reason}`,
             { type: 'muted', reason, expires_at: expiresAt });
 
           logAudit(svcHeaders, {
             admin_username: caller.username,
             action: 'mute',
             target_id: userId,
+            target_username: muted[0]?.username || null,
             details: { reason, duration_h: durationH, expires_at: expiresAt },
+            undo_payload: { action: 'temp_unmute', user_id: userId },
           });
 
           return jsonResponse({ success: true, action: 'muted', user_id: userId, expires_at: expiresAt });

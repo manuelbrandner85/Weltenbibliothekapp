@@ -1,4 +1,5 @@
 import { SUPABASE_URL } from '../lib/http.js';
+import { insertAll, readAll } from '../lib/rest-pages.js';
 
 const WORLDS = ['materie', 'energie', 'vorhang', 'ursprung'];
 
@@ -30,31 +31,28 @@ export async function queueScheduledAnnouncements(pushAuth, now = Date.now()) {
   let delivered = 0;
   for (const a of await due.json()) {
     const filter = WORLDS.includes(a.world) ? `&world=eq.${a.world}` : '';
-    const rec = await fetch(`${rest}/profiles?select=id,legacy_user_id${filter}&limit=5000`, { headers: pushAuth });
-    if (!rec.ok) { console.error('announcement recipients:', rec.status); continue; }
-    const people = (await rec.json()).filter((p) => p.id && !String(p.id).startsWith('00000000-'));
+    let people;
+    try {
+      people = (await readAll(`profiles?select=id,legacy_user_id${filter}&order=id.asc`, pushAuth))
+        .filter((p) => p.id && !String(p.id).startsWith('00000000-'));
+    } catch (e) {
+      // Nobody has it yet, so the next run may try again.
+      console.error('announcement recipients:', e.message);
+      await fetch(`${rest}/scheduled_announcements?id=eq.${a.id}`, { method: 'PATCH', headers: json, body: '{"sent":false}' }).catch(() => {});
+      continue;
+    }
     if (people.length === 0) continue;
     const data = { type: 'admin_broadcast', source: 'scheduled_announcement', announcement_id: a.id };
-    const inApp = await fetch(`${rest}/notifications`, {
-      method: 'POST',
-      headers: { ...json, Prefer: 'return=minimal' },
-      body: JSON.stringify(people.map((p) => ({
-        user_id: p.id, type: 'system', title: a.title, body: a.body, data,
-      }))),
-    });
-    if (!inApp.ok) console.error('announcement notifications:', inApp.status);
+    const stored = await insertAll('notifications', people.map((p) => ({
+      user_id: p.id, type: 'system', title: a.title, body: a.body, data,
+    })), pushAuth);
     if (a.push) {
-      const queued = await fetch(`${rest}/notification_queue`, {
-        method: 'POST',
-        headers: { ...json, Prefer: 'return=minimal' },
-        body: JSON.stringify(people.map((p) => ({
-          user_id: p.id, legacy_user_id: p.legacy_user_id || null,
-          title: a.title, body: a.body, data, status: 'pending',
-        }))),
-      });
-      if (!queued.ok) console.error('announcement queue:', queued.status);
+      await insertAll('notification_queue', people.map((p) => ({
+        user_id: p.id, legacy_user_id: p.legacy_user_id || null,
+        title: a.title, body: a.body, data, status: 'pending',
+      })), pushAuth);
     }
-    delivered += people.length;
+    delivered += stored;
   }
   return delivered;
 }

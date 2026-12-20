@@ -1,8 +1,10 @@
 import { callerLevel, canonicalUserId, checkOutranks, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
 import { berlinDay, fetchNamedProfiles, joinedWithinDays } from '../../lib/admin-stats.js';
+import { readProgress } from '../../lib/module-progress.js';
 import { recordProfileSession } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { warnPerson } from '../../lib/warnings.js';
 import { parseSuggestRequest, suggestNoticeTexts } from '../../lib/schalter-ki.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
@@ -53,7 +55,8 @@ export function moduleProgressRow(r) {
   const done = steps.filter(Boolean).length;
   const finished = Boolean(r.completed_at) || r.test_passed === true;
   return {
-    module_code: r.vorhang_modules?.module_code || '-',
+    module_code: r.module_code || r.vorhang_modules?.module_code || '-',
+    world: r.world || 'vorhang',
     status: finished ? 'completed' : done > 0 ? 'in_progress' : 'not_started',
     progress_percent: finished ? 100 : Math.round((done / steps.length) * 100),
     updated_at: r.completed_at || null,
@@ -149,32 +152,24 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
         try {
           const body = await request.json().catch(() => ({}));
           const userIds = Array.isArray(body.user_ids) ? body.user_ids : [];
-          const reason = String(body.reason || 'Regelverstoß (Bulk)').slice(0, 500);
-          if (userIds.length === 0) return errorResponse('user_ids erforderlich', 400);
+          const reason = String(body.reason || '').trim().slice(0, 500);
+          if (reason.length < 3) return errorResponse('Bitte einen Grund angeben (mindestens 3 Zeichen).', 400);
+          if (userIds.length === 0) return errorResponse('Es ist niemand ausgewählt.', 400);
+          if (userIds.length > 50) return errorResponse('Bitte höchstens 50 Personen auf einmal.', 400);
+          // The same steps as for a single warning, one after the other.
+          const failed = [];
           let warned = 0;
-          for (const rawUid of userIds) {
-            try {
-              const uid = await resolveProfileUuid(rawUid, svcHeaders) ?? rawUid;
-              // Insert into admin_warnings
-              await fetch(`${SUPABASE_URL}/rest/v1/admin_warnings`, {
-                method: 'POST',
-                headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-                body: JSON.stringify({
-                  user_id: uid,
-                  warned_by: caller.userId,
-                  reason,
-                  created_at: new Date().toISOString(),
-                }),
-              });
+          let banned = 0;
+          for (const id of [...new Set(userIds.map(String))]) {
+            const done = await warnPerson(svcHeaders, caller, id, reason, pushNotif)
+              .catch(() => ({ error: 'Das hat nicht geklappt.' }));
+            if (done.error) failed.push({ user_id: id, error: done.error });
+            else {
               warned++;
-            } catch (_) {}
+              if (done.auto_banned) banned++;
+            }
           }
-          logAudit(svcHeaders, {
-            admin_username: caller.username,
-            action: 'bulk_warn',
-            details: { count: warned, reason, user_ids: userIds.slice(0, 10) },
-          });
-          return jsonResponse({ success: true, warned });
+          return jsonResponse({ success: warned > 0, warned, banned, failed, total: warned + failed.length });
         } catch (e) { return errorResponse(`Bulk-warn Fehler: ${e.message}`); }
       }
 
@@ -281,53 +276,6 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
         } catch (e) { return errorResponse(`Feature-flag Fehler: ${e.message}`); }
       }
 
-      // ── GET /api/admin/announcements ──────────────────────────────
-      if (method === 'GET' && path === '/api/admin/announcements') {
-        try {
-          const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/scheduled_announcements?select=*&order=run_at.asc&limit=100`,
-            { headers: svcHeaders }
-          );
-          const announcements = res.ok ? await res.json() : [];
-          return jsonResponse({ success: true, announcements });
-        } catch (e) { return errorResponse(`Announcements Fehler: ${e.message}`); }
-      }
-
-      // ── POST /api/admin/announcements ─────────────────────────────
-      if (method === 'POST' && path === '/api/admin/announcements') {
-        // Reaches many users, like the broadcast routes: admins only.
-        if (!caller.isHighPrivilege) {
-          return errorResponse('Nur Admins dürfen Ankündigungen planen', 403, 'insufficient_privilege');
-        }
-        try {
-          const body = await request.json().catch(() => ({}));
-          const title = String(body.title || '').slice(0, 200);
-          const msgBody = String(body.body || '').slice(0, 2000);
-          const runAt = body.run_at ? new Date(body.run_at).toISOString() : new Date(Date.now() + 3600000).toISOString();
-          if (!title || !msgBody) return errorResponse('title und body erforderlich', 400);
-          const insRes = await fetch(`${SUPABASE_URL}/rest/v1/scheduled_announcements`, {
-            method: 'POST',
-            headers: { ...svcHeaders, 'Prefer': 'return=representation' },
-            body: JSON.stringify({
-              title,
-              body: msgBody,
-              run_at: runAt,
-              world: body.world || null,
-              push: body.push === true,
-              sent: false,
-              created_by: caller.username,
-            }),
-          });
-          const row = insRes.ok ? (await insRes.json())[0] : null;
-          logAudit(svcHeaders, {
-            admin_username: caller.username,
-            action: 'announcement_scheduled',
-            details: { title, run_at: runAt, world: body.world },
-          });
-          return jsonResponse({ success: insRes.ok, announcement: row });
-        } catch (e) { return errorResponse(`Announcement Fehler: ${e.message}`); }
-      }
-
       // ── DELETE /api/admin/announcements/:id ───────────────────────
       if (method === 'DELETE' && path.startsWith('/api/admin/announcements/')) {
         if (!caller.isHighPrivilege) {
@@ -378,33 +326,42 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           }
           // Execute undo based on action
           const undoAction = payload.action;
-          if (undoAction === 'shadow_unban' || undoAction === 'shadow_ban') {
-            const enable = undoAction === 'shadow_ban';
-            await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${payload.user_id}`, {
-              method: 'PATCH',
-              headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-              body: JSON.stringify({ shadow_banned: enable }),
+          const person = payload.user_id ? `profiles?id=eq.${encodeURIComponent(payload.user_id)}` : null;
+          const write = async (target, init) => {
+            const r = await fetch(`${SUPABASE_URL}/rest/v1/${target}`, {
+              ...init, headers: { ...svcHeaders, 'Prefer': init.prefer || 'return=minimal' },
             });
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          };
+          const patch = (target, body) => write(target, { method: 'PATCH', body: JSON.stringify(body) });
+          if (undoAction.startsWith('feature_flag_')) {
+            await write('feature_flags', {
+              method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
+              body: JSON.stringify({ key: payload.key, enabled: undoAction === 'feature_flag_enable', world: payload.world, updated_by: caller.username, updated_at: new Date().toISOString() }),
+            });
+          } else if (!person && undoAction !== 'app_config_restore') {
+            return errorResponse('Das lässt sich nicht rückgängig machen.', 422);
+          } else if (undoAction === 'shadow_unban' || undoAction === 'shadow_ban') {
+            await patch(person, { shadow_banned: undoAction === 'shadow_ban' });
           } else if (undoAction === 'temp_unmute') {
-            await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${payload.user_id}`, {
-              method: 'PATCH',
-              headers: { ...svcHeaders, 'Prefer': 'return=minimal' },
-              body: JSON.stringify({ muted_until: null }),
-            });
-          } else if (undoAction === 'feature_flag_enable' || undoAction === 'feature_flag_disable') {
-            const enable = undoAction === 'feature_flag_enable';
-            await fetch(`${SUPABASE_URL}/rest/v1/feature_flags`, {
-              method: 'POST',
-              headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-              body: JSON.stringify({ key: payload.key, enabled: enable, world: payload.world, updated_by: caller.username, updated_at: new Date().toISOString() }),
-            });
+            await patch(person, { muted_until: null });
+          } else if (undoAction === 'unban') {
+            await patch(person, { is_banned: false });
+            await write(`admin_bans?user_id=eq.${encodeURIComponent(payload.user_id)}`, { method: 'DELETE' });
+          } else if (undoAction === 'role_set' && ['user', 'moderator', 'content_editor', 'admin'].includes(payload.role)) {
+            await patch(person, { role: payload.role });
+          } else if (undoAction === 'app_config_restore' && payload.platform && payload.values) {
+            await patch(`app_config?platform=eq.${encodeURIComponent(payload.platform)}`, payload.values);
           } else {
-            return errorResponse(`Undo fuer Aktion '${undoAction}' nicht unterstuetzt`, 422);
+            return errorResponse('Das lässt sich nicht rückgängig machen.', 422);
           }
+          // Only once: a second undo would overwrite what happened since.
+          await patch(`admin_audit_log?id=eq.${encodeURIComponent(entryId)}`, { undo_payload: null }).catch(() => {});
           logAudit(svcHeaders, {
             admin_username: caller.username,
             action: `undo_${entry.action || 'action'}`,
-            details: { original_entry_id: entryId, undo_action: undoAction },
+            target_id: entry.target_identity, target_username: entry.target_username,
+            details: { original_entry_id: entryId },
           });
           return jsonResponse({ success: true, undo_action: undoAction });
         } catch (e) { return errorResponse(`Undo Fehler: ${e.message}`); }
@@ -418,11 +375,12 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           const DAY = 86400000;
           const today = berlinDay(Date.now());
           const weekAgo = new Date(Date.now() - 7 * DAY).toISOString();
-          const [named, activityRows, videos] = await Promise.all([
+          const [named, activityRows, videos, articles] = await Promise.all([
             fetchNamedProfiles(svcHeaders),
             ...[
-              `user_activity_log?select=world,created_at&created_at=gte.${weekAgo}&order=created_at.desc&limit=1000`,
+              `user_activity_log?select=world,kind,label,created_at&created_at=gte.${weekAgo}&order=created_at.desc&limit=1000`,
               `archive_videos?select=youtube_title,worlds&status=eq.confirmed&order=created_at.desc&limit=5`,
+              'articles?select=title,world,view_count&is_published=eq.true&view_count=gt.0&order=view_count.desc,created_at.desc&limit=5',
             ].map(async (q) => {
               const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: svcHeaders });
               return r.ok ? r.json() : [];
@@ -444,6 +402,25 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
             w.users++;
             if (seen(p) && berlinDay(seen(p)) === today) w.active_today++;
           }
+
+          // What people opened most this week, per world.
+          const opened = {};
+          for (const row of activityRows) {
+            const list = /tool/.test(row.kind || '') ? 'top_tool' : /modul/.test(row.kind || '') ? 'top_module' : null;
+            if (!list || !row.label || !worlds[row.world]) continue;
+            const c = (opened[`${row.world}|${list}`] ||= {});
+            c[row.label] = (c[row.label] || 0) + 1;
+          }
+          for (const [k, c] of Object.entries(opened)) {
+            const [w, list] = k.split('|');
+            worlds[w][list] = Object.entries(c).sort((a, b) => b[1] - a[1])[0][0];
+          }
+          // Of the people who joined 7 to 37 days ago: who was here this week.
+          const older = named.filter((p) => {
+            const age = Date.now() - Date.parse(p.created_at);
+            return age >= 7 * DAY && age < 37 * DAY;
+          });
+          const back = older.filter((p) => Date.now() - seen(p) < 7 * DAY).length;
 
           // Heatmap from activity log (hour x weekday)
           const heatmap = [];
@@ -468,12 +445,13 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
               users_today: daily[6].count,
               users_week: joinedWithinDays(named, 7),
               daily_new: daily,
+              ...(older.length ? { retention_7d: Math.round((back / older.length) * 100) } : {}),
             },
             online_now: online.length,
             online_worlds: [...new Set(online.map((p) => p.world).filter(Boolean))],
             heatmap,
             worlds,
-            top_articles: [],
+            top_articles: articles.map((a) => ({ title: a.title, world: a.world, views: a.view_count })),
             top_videos: topVideos,
           });
         } catch (e) { return errorResponse(`Insights Fehler: ${e.message}`); }
@@ -672,21 +650,14 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
               `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=xp,world,created_at,last_seen_at`,
               { headers: svcHeaders },
             ),
-            fetch(
-              // user_module_progress does not exist; progress lives in
-              // user_vorhang_progress (one row per module, see v60).
-              `${SUPABASE_URL}/rest/v1/user_vorhang_progress?user_id=eq.${encodeURIComponent(userId)}&select=theory_read,case_study_read,exercise_completed,test_passed,completed_at,vorhang_modules(module_code)&limit=20`,
-              { headers: svcHeaders },
-            ),
+            readProgress(svcHeaders, userId),
           ]);
 
           const activity = actRes.status === 'fulfilled' && actRes.value.ok
               ? await actRes.value.json().catch(() => []) : [];
           const prefRows = prefRes.status === 'fulfilled' && prefRes.value.ok
               ? await prefRes.value.json().catch(() => []) : [];
-          const progRows = progRes.status === 'fulfilled' && progRes.value.ok
-              ? await progRes.value.json().catch(() => []) : [];
-          const modules = (Array.isArray(progRows) ? progRows : []).map(moduleProgressRow);
+          const modules = (progRes.status === 'fulfilled' ? progRes.value : []).map(moduleProgressRow);
 
           return jsonResponse({
             success: true,

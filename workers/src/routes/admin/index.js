@@ -1,8 +1,10 @@
 import { requireAdmin } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
+import { storeNotice } from '../../lib/notices.js';
 import { SUPABASE_URL, jsonResponse } from '../../lib/http.js';
 import { handleAdminConfig } from './config.js';
 import { handleAdminContent } from './content.js';
+import { handleAdminDashboard } from './dashboard.js';
 import { handleAdminGodmode } from './godmode.js';
 import { handleAdminKarten } from './karten.js';
 import { handleAdminMisc } from './misc.js';
@@ -68,27 +70,14 @@ export async function handleAdminRoutes(request, env, ctx, url, path, method) {
       // v96: InvisibleAuth-tauglich. Wenn userId mit 'user_' beginnt, ist
       // es eine InvisibleAuth-ID -> wir setzen legacy_user_id statt
       // user_id (UUID). Sonst normal UUID-Pfad.
-      const pushNotif = async (userId, type, title, body, data = {}) => {
-        if (!userId || !svcKey) return;
-        const h = svcHeaders;
-        const isLegacy = String(userId).startsWith('user_');
-        const queueRow = isLegacy
-          ? { legacy_user_id: userId, title, body, data, status: 'pending' }
-          : { user_id: userId, title, body, data, status: 'pending' };
-        const notifRow = isLegacy
-          ? { legacy_user_id: userId, type, title, body, data }
-          : { user_id: userId, type, title, body, data };
-        await Promise.all([
-          fetch(`${SUPABASE_URL}/rest/v1/notifications`, {
-            method: 'POST', headers: { ...h, 'Prefer': 'return=minimal' },
-            body: JSON.stringify(notifRow),
-          }).catch(() => {}),
-          fetch(`${SUPABASE_URL}/rest/v1/notification_queue`, {
-            method: 'POST', headers: { ...h, 'Prefer': 'return=minimal' },
-            body: JSON.stringify(queueRow),
-          }).catch(() => {}),
-        ]);
-      };
+      const pushNotif = (userId, type, title, body, data = {}) => (svcKey
+        ? storeNotice(svcHeaders, userId, type, title, body, data)
+        : Promise.resolve({ inApp: false, push: false }));
+      {
+        const _r = await handleAdminDashboard(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif);
+        if (_r !== NO_MATCH) return _r;
+      }
+
       {
         const _r = await handleAdminKarten(request, env, ctx, url, path, method, caller, svcKey, svcHeaders);
         if (_r !== NO_MATCH) return _r;

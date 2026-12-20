@@ -318,7 +318,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         {
           // Prüfe ob Nachricht dem User gehört (via username)
           const checkRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${pgValue(messageId)}&select=id,username,user_id`,
+            `${SUPABASE_URL}/rest/v1/chat_messages?id=eq.${pgValue(messageId)}&select=id,username,user_id,room_id,message,content`,
             {
               method: 'GET',
               headers: {
@@ -337,9 +337,10 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           if (!access.allowed) return errorResponse(access.message, access.status);
           if (access.asAdmin) {
             logAudit({ apikey: svcKey, Authorization: `Bearer ${svcKey}` }, {
-              admin_username: access.caller?.username, action: 'chat_delete',
+              admin_username: access.caller?.username, action: 'chat_delete', room_name: existingMsg.room_id,
               target_id: existingMsg.user_id, target_username: existingMsg.username,
-              details: { message_id: messageId },
+              // The text is gone afterwards; the log keeps what was removed.
+              details: { message_id: messageId, text: String(existingMsg.message || existingMsg.content || '').slice(0, 200) },
             });
           }
         }

@@ -1,5 +1,7 @@
 import { WELT_THEMEN, schlageThemenVor, titelListe } from '../../lib/artikel-themen.js';
 import { logAudit } from '../../lib/admin-helpers.js';
+import { articleImage } from '../../lib/article-images.js';
+import { insertAll, readAll } from '../../lib/rest-pages.js';
 import { AI_BUSY_MSG, aiJson } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { getFcmAccessToken } from '../../lib/fcm.js';
@@ -14,6 +16,19 @@ export const ARTICLE_LIST = /^\/api\/admin\/content\/(?!(?:tables|rows|row)$)[\w
 export const ARTICLE_ITEM = /^\/api\/admin\/content\/[\w-]+\/[^/]+$/;
 export const ARTICLE_FEATURE = /^\/api\/admin\/content\/[\w-]+\/[^/]+\/feature$/;
 export const ARTICLE_VERIFY = /^\/api\/admin\/content\/[\w-]+\/[^/]+\/verify$/;
+
+/**
+ * When an article goes public. `publish_at` in the future plans it, anything
+ * else clears a plan. Returns { fields } or { error }.
+ */
+export function publishFields(body, now = Date.now()) {
+  if (!body?.publish_at) return { fields: { publish_at: null } };
+  const at = Date.parse(body.publish_at);
+  if (!Number.isFinite(at)) return { error: 'Diesen Zeitpunkt verstehe ich nicht.' };
+  if (at <= now) return { error: 'Der Zeitpunkt liegt in der Vergangenheit.' };
+  if (at > now + 366 * 86400000) return { error: 'Bitte höchstens ein Jahr im Voraus planen.' };
+  return { fields: { publish_at: new Date(at).toISOString(), is_published: false, published_at: null } };
+}
 
 export async function handleAdminContent(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif) {
 
@@ -33,7 +48,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           if (status === 'published') filter += '&is_published=eq.true';
           else if (status === 'unpublished') filter += '&is_published=eq.false';
           const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/articles?select=id,title,excerpt,content,world,category,tags,username,is_published,is_featured,published_at,created_at,updated_at${filter}&order=created_at.desc&limit=${limit}`,
+            `${SUPABASE_URL}/rest/v1/articles?select=id,title,excerpt,content,world,category,tags,username,is_published,is_featured,published_at,publish_at,image_url,image_credit,view_count,created_at,updated_at${filter}&order=created_at.desc&limit=${limit}`,
             { headers: svcHeaders }
           );
           if (!res.ok) return errorResponse(`Supabase ${res.status}`, res.status);
@@ -50,13 +65,26 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           if (!articleId) return errorResponse('articleId fehlt', 400);
           let body = {};
           try { body = await request.clone().json(); } catch (_) {}
-          const allowed = ['title', 'content', 'excerpt', 'is_published', 'is_featured'];
+          const allowed = ['title', 'content', 'excerpt', 'is_published', 'is_featured', 'image_url', 'image_credit'];
           const patch = {};
           for (const k of allowed) {
             if (k in body) patch[k] = body[k];
           }
-          if (Object.keys(patch).length === 0) return errorResponse('Keine Felder zum Aktualisieren', 400);
+          if (Object.keys(patch).length === 0 && !('publish_at' in body)) return errorResponse('Es wurde nichts geändert.', 400);
+          if ('image_url' in patch) {
+            const img = articleImage(patch.image_url);
+            if (!img.ok) return errorResponse('Diese Bildadresse geht nicht.', 400);
+            patch.image_url = img.value;
+            patch.image_credit = img.value ? String(patch.image_credit || '').slice(0, 300) || null : null;
+          }
           if (patch.is_published === true) patch.published_at = new Date().toISOString();
+          if ('publish_at' in body) {
+            const plan = publishFields(body);
+            if (plan.error) return errorResponse(plan.error, 400);
+            Object.assign(patch, plan.fields);
+          } else if ('is_published' in patch) {
+            patch.publish_at = null;
+          }
           patch.updated_at = new Date().toISOString();
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(articleId)}`,
@@ -75,7 +103,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             admin_username: caller.username,
             action: 'article_edit',
             target_id: articleId,
-            details: { fields: Object.keys(patch).filter(k => k !== 'updated_at') },
+            details: { title: changed[0].title, fields: Object.keys(patch).filter(k => k !== 'updated_at') },
           });
           return jsonResponse({ success: true });
         } catch (e) { return errorResponse(`article-PATCH-Fehler: ${e.message}`); }
@@ -178,24 +206,35 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             const category = body?.category ? String(body.category).slice(0, 60) : null;
             const tags = Array.isArray(body?.tags) ? body.tags.map(String).slice(0, 8) : [];
             const excerpt = body?.excerpt ? String(body.excerpt).slice(0, 400) : null;
+            const plan = body?.publish_at ? publishFields(body) : { fields: {} };
+            if (plan.error) return errorResponse(plan.error, 400);
+            const image = {};
+            if (body && 'image_url' in body) {
+              const img = articleImage(body.image_url);
+              if (!img.ok) return errorResponse('Diese Bildadresse geht nicht.', 400);
+              image.image_url = img.value;
+              image.image_credit = img.value ? String(body.image_credit || '').slice(0, 300) || null : null;
+            }
 
             if (editId) {
               const now = new Date().toISOString();
-              const patch = { title, content, world, updated_at: now };
+              const patch = { title, content, world, updated_at: now, ...image };
               if (category) patch.category = category;
               if (tags.length) patch.tags = tags;
               if (excerpt) patch.excerpt = excerpt;
               if (typeof body?.is_published === 'boolean') {
                 patch.is_published = isPublished;
+                patch.publish_at = null;
                 if (isPublished && body?.was_published !== true) patch.published_at = now;
               }
-              const r = await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(editId)}&select=id,is_published`,
+              Object.assign(patch, plan.fields);
+              const r = await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(editId)}&select=id,is_published,publish_at`,
                 { method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=representation' }, body: JSON.stringify(patch) });
               if (!r.ok) return errorResponse('Der Artikel ließ sich nicht speichern. Bitte nochmal versuchen.', 502);
               const changed = await r.json().catch(() => []);
               if (!changed?.[0]) return errorResponse('Diesen Artikel gibt es nicht mehr.', 404);
-              logAudit(svcHeaders, { admin_username: caller.username, action: 'article_ai_update', target_id: editId, details: { world } });
-              return jsonResponse({ success: true, action: 'updated', id: editId, world, is_published: changed[0].is_published === true });
+              logAudit(svcHeaders, { admin_username: caller.username, action: 'article_ai_update', target_id: editId, details: { world, title } });
+              return jsonResponse({ success: true, action: 'updated', id: editId, world, is_published: changed[0].is_published === true, publish_at: changed[0].publish_at || null });
             }
 
             // Slug aus Titel + kurzer Zufallssuffix (Eindeutigkeit).
@@ -209,13 +248,14 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
               category: category || 'Wissen', tags,
               is_published: isPublished,
               published_at: isPublished ? new Date().toISOString() : null,
+              ...image, ...plan.fields,
             };
             const r = await fetch(`${SUPABASE_URL}/rest/v1/articles`,
               { method: 'POST', headers: { ...svcHeaders, 'Prefer': 'return=representation' }, body: JSON.stringify(row) });
             const created = r.ok ? await r.json().catch(() => []) : [];
             if (!created?.[0]?.id) return errorResponse('Der Artikel ließ sich nicht speichern. Bitte nochmal versuchen.', 502);
-            logAudit(svcHeaders, { admin_username: caller.username, action: 'article_ai_create', target_id: created?.[0]?.id, details: { world, slug } });
-            return jsonResponse({ success: true, action: 'created', id: created[0].id, slug, world, is_published: created[0].is_published === true });
+            logAudit(svcHeaders, { admin_username: caller.username, action: 'article_ai_create', target_id: created?.[0]?.id, details: { world, title } });
+            return jsonResponse({ success: true, action: 'created', id: created[0].id, slug, world, is_published: created[0].is_published === true, publish_at: created[0].publish_at || null });
           }
 
           return errorResponse('Unbekannte Aktion', 404);
@@ -355,8 +395,16 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
         try {
           const parts = path.split('/');
           const contentId = parts[parts.length - 1];
-          await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${contentId}`, {
-            method: 'DELETE', headers: svcHeaders,
+          if (!caller.isHighPrivilege) return errorResponse('Nur Admins dürfen Artikel löschen.', 403, 'insufficient_privilege');
+          const r = await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(contentId)}&select=id,title,world`, {
+            method: 'DELETE', headers: { ...svcHeaders, 'Prefer': 'return=representation' },
+          });
+          if (!r.ok) return errorResponse('Der Artikel ließ sich nicht löschen. Bitte nochmal versuchen.', 502);
+          const gone = (await r.json().catch(() => []))[0];
+          if (!gone) return errorResponse('Diesen Artikel gibt es nicht mehr.', 404);
+          logAudit(svcHeaders, {
+            admin_username: caller.username, action: 'article_delete', target_id: contentId,
+            world: gone.world, details: { title: gone.title },
           });
           return jsonResponse({ success: true });
         } catch (e) { return errorResponse(`Delete-Content-Fehler: ${e.message}`); }
@@ -401,16 +449,11 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           // AUDIT-FIX 2026-06-07: auch legacy_user_id mitziehen, damit
           // InvisibleAuth-User (Geraet unter legacy_user_id registriert)
           // den Broadcast erhalten. Der Dispatcher matcht beide Identitaeten.
-          const recRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/profiles?select=id,legacy_user_id${filter}&limit=5000`,
-            { headers: svcH }
-          );
-          if (!recRes.ok) return errorResponse(`Empfänger-Fetch ${recRes.status}`);
-          const recipients = await recRes.json().catch(() => []);
+          const recipients = await readAll(`profiles?select=id,legacy_user_id${filter}&order=id.asc`, svcH);
           const valid = (Array.isArray(recipients) ? recipients : [])
             .filter(r => r.id && !r.id.startsWith('00000000-'));
           if (valid.length === 0) {
-            return jsonResponse({ success: true, enqueued: 0, target, note: 'keine Empfänger' });
+            return jsonResponse({ success: true, enqueued: 0, recipients: 0, target, note: 'keine Empfänger' });
           }
 
           // Bulk-Insert in notification_queue (data.type=admin_broadcast damit
@@ -427,21 +470,16 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             status: 'pending',
             created_at: now,
           }));
-          const userIds = valid.map(r => r.id);
-          const insRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/notification_queue`,
-            { method: 'POST', headers: { ...svcH, 'Prefer': 'return=minimal' }, body: JSON.stringify(rows) }
-          );
-          if (!insRes.ok) {
-            const txt = await insRes.text().catch(() => '');
-            return errorResponse(`Enqueue ${insRes.status}: ${txt.substring(0, 200)}`);
-          }
+          // Only a look: how many people would get it.
+          if (body.dry_run === true) return jsonResponse({ success: true, dry_run: true, recipients: valid.length, target });
+          const stored = await insertAll('notification_queue', rows, svcH);
+          if (stored === 0) return errorResponse('Die Mitteilung ließ sich nicht verschicken. Bitte nochmal versuchen.', 502);
           logAudit(svcHeaders, {
             admin_username: caller.username,
             action: 'push_broadcast',
-            details: { target, title, recipients: userIds.length },
+            details: { target, title, recipients: stored },
           });
-          return jsonResponse({ success: true, enqueued: userIds.length, target });
+          return jsonResponse({ success: true, enqueued: stored, missed: rows.length - stored, target });
         } catch (e) { return errorResponse(`Broadcast-Fehler: ${e.message}`); }
       }
 

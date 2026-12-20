@@ -194,23 +194,30 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
       if (method === 'GET' && path.match(/\/api\/admin\/audit\/\w+/)) {
         try {
           const world = path.split('/')[4];
-          const limit = parseInt(url.searchParams.get('limit') || '100', 10);
+          const limit = Math.min(500, Math.max(1, parseInt(url.searchParams.get('limit') || '100', 10) || 100));
           const isAllWorlds = world === 'all';
+          const beforeMs = Date.parse(url.searchParams.get('before') || '');
+          const older = (column) => (Number.isFinite(beforeMs)
+            ? `&${column}=lt.${encodeURIComponent(new Date(beforeMs).toISOString())}` : '');
+          // Only the rooms of the worlds; private rooms stay private.
+          const rooms = isAllWorlds
+            ? 'room_id=in.(materie-allgemein,energie-allgemein,vorhang-allgemein,ursprung-allgemein)'
+            : `room_id=like.${encodeURIComponent(world)}*`;
           const auditFilter = isAllWorlds
             ? ''
             : `or=(world.eq.${world},world.is.null)&`;
 
           const [auditRes, editedRes, deletedRes] = await Promise.all([
             fetch(
-              `${SUPABASE_URL}/rest/v1/admin_audit_log?${auditFilter}order=created_at.desc&limit=${limit}`,
+              `${SUPABASE_URL}/rest/v1/admin_audit_log?${auditFilter}order=created_at.desc&limit=${limit}${older('created_at')}`,
               { headers: svcHeaders }
             ).catch(() => null),
             fetch(
-              `${SUPABASE_URL}/rest/v1/chat_messages?select=id,username,message,edited_at,room_id&edited_at=not.is.null&room_id=like.${world}%25&order=edited_at.desc&limit=${limit}`,
+              `${SUPABASE_URL}/rest/v1/chat_messages?select=id,username,message,content,edited_at,room_id&edited_at=not.is.null&${rooms}&order=edited_at.desc&limit=${limit}${older('edited_at')}`,
               { headers: svcHeaders }
             ),
             fetch(
-              `${SUPABASE_URL}/rest/v1/chat_messages?select=id,username,message,deleted_at,room_id&is_deleted=eq.true&room_id=like.${world}%25&order=deleted_at.desc&limit=${limit}`,
+              `${SUPABASE_URL}/rest/v1/chat_messages?select=id,username,message,content,deleted_at,room_id&is_deleted=eq.true&${rooms}&order=deleted_at.desc&limit=${limit}${older('deleted_at')}`,
               { headers: svcHeaders }
             ),
           ]);
@@ -227,6 +234,8 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
             admin_username: r.admin_username || 'unknown',
             action: r.action || '',
             target_username: r.target_username || r.target_identity || '',
+            // The values as they are: the app puts them into a sentence.
+            values: r.details && typeof r.details === 'object' ? r.details : {},
             details: typeof r.details === 'object'
               ? Object.entries(r.details || {}).map(([k, v]) => `${k}=${v}`).join(' · ')
               : String(r.details || ''),
@@ -236,21 +245,24 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           const edited = (Array.isArray(editedData) ? editedData : []).map((m, i) => ({
             log_id: `edit_${m.id || i}`, admin_username: m.username || 'unknown',
             action: 'edit_message', target_username: m.username || '',
-            details: `Nachricht bearbeitet: "${(m.message || '').substring(0, 60)}"`,
+            values: { text: (m.message || m.content || '').substring(0, 200) },
+            details: `Nachricht bearbeitet: "${(m.message || m.content || '').substring(0, 60)}"`,
             room_id: m.room_id || '',
             timestamp: m.edited_at || new Date().toISOString(),
           }));
           const deleted = (Array.isArray(deletedData) ? deletedData : []).map((m, i) => ({
             log_id: `del_${m.id || i}`, admin_username: m.username || 'unknown',
             action: 'delete_message', target_username: m.username || '',
-            details: `Nachricht gelöscht: "${(m.message || '').substring(0, 60)}"`,
+            values: { text: (m.message || m.content || '').substring(0, 200) },
+            details: `Nachricht gelöscht: "${(m.message || m.content || '').substring(0, 60)}"`,
             room_id: m.room_id || '',
             timestamp: m.deleted_at || new Date().toISOString(),
           }));
           const logs = [...audit, ...edited, ...deleted].sort((a, b) =>
             new Date(b.timestamp) - new Date(a.timestamp)
           ).slice(0, limit);
-          return jsonResponse({ success: true, logs });
+          const hasMore = [auditData, editedData, deletedData].some((x) => Array.isArray(x) && x.length >= limit);
+          return jsonResponse({ success: true, logs, has_more: hasMore });
         } catch (e) { return errorResponse(`Audit-Fehler: ${e.message}`); }
       }
 
@@ -435,10 +447,11 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           }
           if (url.searchParams.get('all') === 'true') {
             const status = url.searchParams.get('status');
-            const done = await clearReports(svcHeaders, status);
+            const type = url.searchParams.get('type');
+            const done = await clearReports(svcHeaders, status, type);
             if (done.error) return errorResponse(done.error, done.status);
-            logAudit(svcHeaders, { admin_username: caller.username, action: 'report_clear', target_id: status || 'all', details: {} });
-            return jsonResponse({ success: true, action: 'cleared' });
+            logAudit(svcHeaders, { admin_username: caller.username, action: 'report_clear', target_id: status || 'all', details: { deleted: done.deleted, ...(type ? { type } : {}) } });
+            return jsonResponse({ success: true, action: 'cleared', deleted: done.deleted });
           }
           return errorResponse('reportId oder all=true erforderlich', 400);
         } catch (e) { return errorResponse(`Report-Delete-Fehler: ${e.message}`); }
