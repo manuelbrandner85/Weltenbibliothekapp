@@ -43,8 +43,8 @@ Future<void> _open(WidgetTester t, Widget child) async {
 }
 
 void main() {
-  setUp(() => RoleLookupService.instance
-      .seed({_lena: 'user', _boss: 'root_admin'}));
+  setUp(() =>
+      RoleLookupService.instance.seed({_lena: 'user', _boss: 'root_admin'}));
 
   test('who may act on whom', () {
     expect(AppRoles.mayActOn('root_admin', 'admin'), isTrue);

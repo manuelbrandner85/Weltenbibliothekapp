@@ -344,8 +344,8 @@ class _PersonModerationState extends State<PersonModeration> {
       if (sure != true) return;
     }
     await _run(
-        () => widget.service.block(id, _areas.toList(),
-            hours: _hours, reason: _reason.text),
+        () => widget.service
+            .block(id, _areas.toList(), hours: _hours, reason: _reason.text),
         '${widget.person.name} ist gesperrt: ${_areaText(_areas)}.');
   }
 
@@ -381,8 +381,8 @@ class _PersonModerationState extends State<PersonModeration> {
         backgroundColor: _card,
         selectedColor: _gold.withValues(alpha: 0.26),
         side: BorderSide(color: on ? _gold : Colors.white24),
-        labelStyle:
-            TextStyle(color: on ? Colors.white : Colors.white70, fontSize: 14.5),
+        labelStyle: TextStyle(
+            color: on ? Colors.white : Colors.white70, fontSize: 14.5),
       );
 
   Widget _hint(String text) => Padding(

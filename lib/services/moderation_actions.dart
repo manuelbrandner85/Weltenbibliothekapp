@@ -83,13 +83,13 @@ class ModerationActions {
         'scopes': [scope],
       });
 
-  Future<String?> pin(String roomId, String messageId, String preview) =>
-      _post('/api/moderation/pin',
-          {'room_id': roomId, 'message_id': messageId, 'preview': preview});
+  Future<String?> pin(String roomId, String messageId, String preview) => _post(
+      '/api/moderation/pin',
+      {'room_id': roomId, 'message_id': messageId, 'preview': preview});
 
-  Future<String?> unpin(String roomId, String messageId) =>
-      _post('/api/moderation/pin',
-          {'room_id': roomId, 'message_id': messageId, 'off': true});
+  Future<String?> unpin(String roomId, String messageId) => _post(
+      '/api/moderation/pin',
+      {'room_id': roomId, 'message_id': messageId, 'off': true});
 
   Future<String?> _post(String path, Map<String, dynamic> body) async {
     try {
