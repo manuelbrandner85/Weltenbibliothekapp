@@ -285,6 +285,40 @@ void main() {
     t.dispose();
   });
 
+  test('an answer that arrives after closing the page changes nothing',
+      () async {
+    final slow = Completer<void>();
+    var asked = 0;
+    final s = CallSession(
+      api: CallApi(client: MockClient((req) async {
+        if (!req.url.path.endsWith('/start') && asked++ == 0) {
+          await slow.future;
+        }
+        return http.Response(
+            json.encode({
+              'call': view('ringing', status: 'ringing'),
+              'rang': 1,
+              'reached': 1
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'});
+      })),
+      media: FakeMedia(),
+      me: me,
+      myName: 'Anna',
+      pollEvery: const Duration(milliseconds: 20),
+      giveUpAfter: const Duration(seconds: 5),
+    );
+    await s.startOutgoing([
+      const CallMember(id: ben, name: 'Ben', avatar: null, state: 'ringing')
+    ], video: false);
+    await settle();
+    expect(asked, greaterThan(0));
+    s.dispose();
+    slow.complete();
+    await settle(); // used to throw "used after being disposed"
+  });
+
   test('a third person in the room ends the summary and drops the text',
       () async {
     final t = await Setup.talking();

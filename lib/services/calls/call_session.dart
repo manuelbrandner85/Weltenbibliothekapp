@@ -95,6 +95,7 @@ class CallSession extends ChangeNotifier {
   Timer? _poll;
   Timer? _giveUp;
   bool _left = false;
+  bool _disposed = false;
   bool _hadRemote = false;
 
   /// The others in the call (with their state), newest view of the server.
@@ -240,7 +241,10 @@ class CallSession extends ChangeNotifier {
     final c = _call;
     if (c == null || _left) return;
     try {
-      _call = await api.state(c.id);
+      final now = await api.state(c.id);
+      // Hung up or page closed while the answer was on its way.
+      if (_left || _disposed) return;
+      _call = now;
     } on CallError {
       return; // try again on the next tick
     }
@@ -319,8 +323,15 @@ class CallSession extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Answers of the server may still arrive after the page is gone.
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
   @override
   void dispose() {
+    _disposed = true;
     _poll?.cancel();
     _giveUp?.cancel();
     media.removeListener(_onMedia);
