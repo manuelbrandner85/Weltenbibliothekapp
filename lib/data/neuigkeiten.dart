@@ -11,6 +11,24 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-12",
+      "titel": "Version 5.82.0",
+      "items": [
+        {
+          "titel": "Darknet direkt in der App",
+          "was": "Die geprüften Darknet-Adressen öffnen sich jetzt in einem eigenen Fenster der App. Du brauchst kein zweites Programm mehr.",
+          "wo": "Materie, Start, Darknet und Deep Web",
+          "foto": "materie_seekabel"
+        },
+        {
+          "titel": "Anrufe in Ruhe",
+          "was": "Anrufe klingeln mit dem eigenen Ton der Weltenbibliothek und blockieren Telefon, WhatsApp und Lautstärke nicht mehr.",
+          "wo": "Überall, sobald dich jemand anruft",
+          "foto": "materie_telefon"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-11",
       "titel": "Energie und Ursprung: verborgen und vergessen",
       "items": [

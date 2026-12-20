@@ -215,6 +215,7 @@ class CallController {
     }
     // A call taken on the ringing screen while the app was closed.
     Timer(const Duration(milliseconds: 600), resumeAccepted);
+    unawaited(CallRinger.noteOwnTone());
     _life = AppLifecycleListener(onResume: () {
       // The press on "Annehmen" may have been missed while the app slept.
       unawaited(resumeAccepted());

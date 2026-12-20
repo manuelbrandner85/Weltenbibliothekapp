@@ -1,8 +1,12 @@
 package com.myapp.mobile
 
 import android.app.PictureInPictureParams
+import android.content.ComponentName
 import android.content.res.Configuration
 import android.os.Build
+import android.telecom.PhoneAccountHandle
+import android.telecom.TelecomManager
+import android.util.Log
 import android.util.Rational
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -16,6 +20,7 @@ class MainActivity : FlutterActivity() {
     private var inPipMode = false
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        forgetOldPhoneAccount()
         super.configureFlutterEngine(flutterEngine)
 
         // ── PiP-Channel ────────────────────────────────────────────────────
@@ -60,6 +65,25 @@ class MainActivity : FlutterActivity() {
                     LiveCallService.stop(applicationContext)
                     result.success(null)
                 }
+                else -> result.notImplemented()
+            }
+        }
+
+        // ── Checked onion pages over the embedded Tor (DoorActivity.kt) ────
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "weltenbibliothek/door",
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "available" -> result.success(true)
+                "open" -> result.success(
+                    DoorActivity.open(
+                        this,
+                        call.argument<String>("url") ?: "",
+                        call.argument<String>("title") ?: "Darknet",
+                        call.argument<List<String>>("hosts") ?: emptyList(),
+                    ),
+                )
                 else -> result.notImplemented()
             }
         }
@@ -127,6 +151,22 @@ class MainActivity : FlutterActivity() {
             } else {
                 result.notImplemented()
             }
+        }
+    }
+
+    /**
+     * Versions up to 5.81.0 registered calls with Android Telecom, and Android
+     * remembers that across an update. Nothing to remove on a new install.
+     */
+    private fun forgetOldPhoneAccount() {
+        try {
+            val telecom = getSystemService(TELECOM_SERVICE) as? TelecomManager ?: return
+            val service = ComponentName(
+                this, "com.hiennv.flutter_callkit_incoming.CallkitConnectionService",
+            )
+            telecom.unregisterPhoneAccount(PhoneAccountHandle(service, "flutter_callkit_incoming_in_app_call_account"))
+        } catch (e: Exception) {
+            Log.w("MainActivity", "old phone account stays", e)
         }
     }
 

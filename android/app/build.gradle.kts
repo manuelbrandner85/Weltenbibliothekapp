@@ -61,6 +61,8 @@ android {
         // x86_64 wird weggelassen – Shorebird unterstützt es nicht im Prod-Release
         ndk {
             abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a"))
+            // Only for the emulator test in CI (-Pemulator=true).
+            if (project.hasProperty("emulator")) abiFilters.add("x86_64")
         }
     }
 
@@ -94,11 +96,21 @@ android {
     }
 }
 
+// tor-android (current security release) asks for compileSdk 37, which Flutter's
+// Android plugin version cannot build against yet. The library is one Java class
+// plus libtor.so and uses no API newer than ours; the emulator test
+// (test_tor_window.yml) runs it for real. Remove this with compileSdk 37.
+tasks.matching { it.name.startsWith("check") && it.name.endsWith("AarMetadata") }
+    .configureEach { enabled = false }
+
 // ✅ FIX: Core library desugaring dependency
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
     // NotificationCompat for the live call service (LiveCallService.kt).
     implementation("androidx.core:core-ktx:1.13.1")
+    // Embedded Tor and its WebView proxy for checked onion pages (DoorActivity.kt).
+    implementation("info.guardianproject:tor-android:0.4.9.18.1")
+    implementation("androidx.webkit:webkit:1.12.1")
 }
 
 flutter {

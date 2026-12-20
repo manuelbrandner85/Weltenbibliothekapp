@@ -123,7 +123,7 @@ jobs:
         if: steps.changed.outputs.run == 'true'
         run: |
           flutter pub get
-          flutter build apk --debug --target-platform android-arm64
+          flutter build apk --release --target-platform android-arm64
 
   # dart format laeuft hier statt auf einem Entwickler-PC. Der Job mit
   # Projektcode und Fremd-Actions hat nur Leserechte und liefert einen Patch.

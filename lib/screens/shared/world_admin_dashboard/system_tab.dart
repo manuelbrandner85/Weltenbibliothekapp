@@ -93,7 +93,7 @@ class _SystemTabState extends State<_SystemTab> {
                   style: TextStyle(
                       color: Colors.white70, fontSize: 14, height: 1.4)),
               const SizedBox(height: 14),
-              _buildConfigField(latestCtrl, 'Neueste Version', '5.81.0',
+              _buildConfigField(latestCtrl, 'Neueste Version', '5.82.0',
                   Icons.new_releases_rounded),
               const SizedBox(height: 10),
               _buildConfigField(minCtrl, 'Ältere Versionen müssen updaten ab',

@@ -92,3 +92,9 @@
 -keepattributes RuntimeVisibleAnnotations
 -keepattributes AnnotationDefault
 -renamesourcefileattribute SourceFile
+
+# Embedded Tor: native code looks these classes up by name
+# GeoipUtils stays out: unused, and it would hold 26 MB of country lists.
+-keep class org.torproject.jni.TorService { *; }
+-keep class org.torproject.jni.TorService$* { *; }
+-keep class net.freehaven.tor.control.** { *; }
