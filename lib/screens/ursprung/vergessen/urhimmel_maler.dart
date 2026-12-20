@@ -158,9 +158,11 @@ class UrhimmelMaler extends CustomPainter {
       for (final e in urSternNamen.entries) {
         final p = orte[e.key];
         if (p == null || hoehen[e.key]! < 1) continue;
+        if (!(Offset.zero & size).contains(p)) continue;
         _text(canvas, size, e.value, p + const Offset(6, -8), 12, Colors.white);
       }
       for (final (name, p) in namen) {
+        if (!kuppel && p.dy > _boden(size) - 10) continue;
         _text(canvas, size, name, p, 11, const Color(0xCC9DB4E0), mittig: true);
       }
     }
@@ -238,7 +240,7 @@ class UrhimmelMaler extends CustomPainter {
 
   void _polzeichen(Canvas canvas, Size size) {
     final p = _ort([breite, 0], size);
-    if (p == null) return;
+    if (p == null || !(Offset.zero & size).contains(p)) return;
     final strich = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.6
