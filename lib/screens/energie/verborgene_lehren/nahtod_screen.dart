@@ -51,9 +51,7 @@ class _NahtodArchivScreenState extends State<NahtodArchivScreen> {
                 materialTapTargetSize: MaterialTapTargetSize.padded,
                 showCheckmark: false,
                 label: Text(m.value),
-                labelStyle: TextStyle(
-                    fontSize: 14,
-                    color: Colors.white),
+                labelStyle: TextStyle(fontSize: 14, color: Colors.white),
                 selected: _wahl.contains(m.key),
                 selectedColor: accent,
                 backgroundColor: const Color(0xFF15161A),
