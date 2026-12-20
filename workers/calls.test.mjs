@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
 import { cleanTargets, inLive, isCallRoom, reachState, ringData } from './src/routes/calls.js';
+import { tokensOfProfile } from './src/lib/push.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
@@ -92,6 +93,47 @@ test('start asks the database and reports who rings', async () => {
   // Without the push secret nobody is reached, and nothing pretends so.
   assert.equal(body.reached, 0);
   assert.equal(calls.length, 1);
+});
+
+test('a call to the sign-in of a connected account rings that account', async () => {
+  const MAIN = '99999999-9999-4999-8999-999999999999';
+  const rows = [
+    { id: YOU, username: `user_${'0a'.repeat(16)}`, role: 'user', auth_uid: null },
+    { id: MAIN, username: 'Hauptkonto', role: 'root_admin', auth_uid: YOU },
+  ];
+  let started = null;
+  let answered = null;
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    if (u.includes(`or=(id.eq.${YOU}`)) return Response.json(rows);
+    if (u.endsWith('/rpc/call_start')) {
+      started = JSON.parse(init.body).p_targets;
+      return Response.json(callView('ringing'));
+    }
+    if (u.endsWith('/rpc/call_answer')) {
+      answered = JSON.parse(init.body).p_me;
+      return Response.json(callView('accepted'));
+    }
+    return Response.json([]);
+  };
+  const post = async (path, who, body) => worker.fetch(new Request(`https://w.test/api/call/${path}`, {
+    method: 'POST', headers: { 'X-Supabase-Token': await token(who) }, body: JSON.stringify(body),
+  }), env(), ctx);
+  assert.equal((await post('start', ME, { to: [YOU, MAIN] })).status, 200);
+  assert.deepEqual(started, [MAIN], 'one person, called once');
+  assert.equal((await post('answer', YOU, { call_id: CALL, action: 'accept' })).status, 200);
+  assert.equal(answered, started[0], 'who is called can answer');
+  assert.equal((await post('start', YOU, { to: [MAIN] })).status, 400, 'nobody calls themselves');
+});
+
+test('a connected account is reached on the phone of its sign-in', async () => {
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes('/profiles?id=eq.')) return Response.json([{ legacy_user_id: null, auth_uid: YOU }]);
+    if (u.includes(`user_devices?profile_id=eq.${YOU}`)) return Response.json([{ fcm_token: 'phone' }]);
+    return Response.json([]);
+  };
+  assert.deepEqual(await tokensOfProfile({}, ME), ['phone']);
 });
 
 test('a blocked caller sees a normal call that nobody answers', async () => {

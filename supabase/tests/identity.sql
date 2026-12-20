@@ -515,3 +515,58 @@ DO $$ BEGIN
   ASSERT public.push_choice('00000000-0000-0000-0000-000000000b02') -> 'disabled_types' = '[]'::jsonb, 'others get everything';
   RAISE NOTICE 'push choice ok';
 END $$;
+
+-- v228: the main account and its device are one person.
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_seen_at timestamptz;
+CREATE TABLE public.call_members (call_id uuid, profile_id uuid, PRIMARY KEY (call_id, profile_id));
+INSERT INTO auth.users (id) VALUES ('00000000-0000-0000-0000-000000000c02') ON CONFLICT DO NOTHING;
+INSERT INTO public.profiles (id, username, display_name, role, xp) VALUES
+  ('00000000-0000-0000-0000-000000000c01', 'Weltenbibliothek', 'Team', 'root_admin', 0),
+  ('00000000-0000-0000-0000-000000000c02', 'user_00000000000000000000000000000c02', 'Max Muster', 'user', 0),
+  ('00000000-0000-0000-0000-000000000c03', 'Altkonto', 'Altkonto', 'user', 0);
+\ir ../migrations/20261220_v228_one_main_account.sql
+\ir ../migrations/20261220_v228_one_main_account.sql
+DO $$ BEGIN
+  ASSERT (SELECT auth_uid IS NULL FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000c01'), 'a trial connects nobody';
+  ASSERT (SELECT display_name = 'Max Muster' FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000c02'), 'a trial changes nothing';
+END $$;
+-- The device hangs on an older account: that must not be in the way.
+UPDATE public.profiles SET auth_uid = '00000000-0000-0000-0000-000000000c02' WHERE id = '00000000-0000-0000-0000-000000000c03';
+UPDATE public.profiles SET xp = 130 WHERE id = '00000000-0000-0000-0000-000000000c01';
+UPDATE public.profiles SET xp = 75 WHERE id = '00000000-0000-0000-0000-000000000c02';
+INSERT INTO public.point_events (profile_id, key, day, points) VALUES
+  ('00000000-0000-0000-0000-000000000c01', 'achievement:first_read', current_date, 10),
+  ('00000000-0000-0000-0000-000000000c02', 'achievement:first_read', current_date, 10),
+  ('00000000-0000-0000-0000-000000000c02', 'achievement:curator', current_date, 65);
+INSERT INTO public.achievement_progress (profile_id, achievement, progress) VALUES
+  ('00000000-0000-0000-0000-000000000c01', 'reader_25', 3), ('00000000-0000-0000-0000-000000000c02', 'reader_25', 9);
+INSERT INTO public.call_members VALUES
+  ('00000000-0000-0000-0000-00000000ca11', '00000000-0000-0000-0000-000000000c02');
+DO $$ BEGIN
+  ASSERT public.connect_main_account('00000000-0000-0000-0000-000000000c02') = 'linked', 'connected';
+  ASSERT public.connect_main_account('00000000-0000-0000-0000-000000000c02') = 'linked', 'again without harm';
+  ASSERT (SELECT auth_uid = '00000000-0000-0000-0000-000000000c02' AND xp = 195 FROM public.profiles
+          WHERE id = '00000000-0000-0000-0000-000000000c01'), 'points together, doubles once';
+  ASSERT (SELECT xp = 0 AND display_name = username FROM public.profiles
+          WHERE id = '00000000-0000-0000-0000-000000000c02'), 'the device is no second person';
+  ASSERT (SELECT auth_uid IS NULL FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000c03'), 'the older link gave way';
+  ASSERT (SELECT progress FROM public.achievement_progress WHERE profile_id = '00000000-0000-0000-0000-000000000c01' AND achievement = 'reader_25') = 9, 'best progress';
+  ASSERT (SELECT count(*) FROM public.call_members WHERE profile_id = '00000000-0000-0000-0000-000000000c01') = 1, 'call log moved';
+  UPDATE public.profiles SET last_seen_at = now() WHERE id = '00000000-0000-0000-0000-000000000c02';
+  ASSERT (SELECT last_seen_at IS NOT NULL FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000c01'), 'seen with the device';
+  -- Even a chosen name on the device row gives way to the main account.
+  UPDATE public.profiles SET username = 'MaxMuster' WHERE id = '00000000-0000-0000-0000-000000000c02';
+END $$;
+SET ROLE authenticated;
+SET test.uid = '00000000-0000-0000-0000-000000000c02';
+DO $$ BEGIN
+  ASSERT public.my_profile_id() = '00000000-0000-0000-0000-000000000c01', 'I am the main account';
+  ASSERT public.my_profile() ->> 'role' = 'root_admin', 'with its role';
+  BEGIN
+    PERFORM public.connect_main_account('00000000-0000-0000-0000-000000000c02');
+    ASSERT false, 'nobody connects from the app';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+  RAISE NOTICE 'one main account ok';
+END $$;
+RESET ROLE;
+SET test.uid = '';

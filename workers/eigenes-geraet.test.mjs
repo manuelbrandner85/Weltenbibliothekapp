@@ -18,7 +18,11 @@ test('only the own nameless device row is folded in', () => {
   assert.equal(out[0].last_seen_at, '2026-12-20T03:00:00Z');
   const named = rows();
   named[0].username = 'Anna';
-  assert.equal(withoutOwnDevices(named).length, 3, 'a chosen name is never hidden');
+  assert.equal(withoutOwnDevices(named).length, 2, 'the main account and its device are one person');
+  const member = rows();
+  member[0].username = 'Anna';
+  member[1].role = 'user';
+  assert.equal(withoutOwnDevices(member).length, 3, 'the chosen name of a member is never hidden');
   const free = rows();
   free[1].auth_uid = null;
   assert.equal(withoutOwnDevices(free).length, 3, 'without the link nothing is hidden');

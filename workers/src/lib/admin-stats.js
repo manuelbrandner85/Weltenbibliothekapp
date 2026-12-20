@@ -30,7 +30,8 @@ export function withoutOwnDevices(rows) {
   for (const p of rows) if (p.auth_uid && p.auth_uid !== p.id) owner.set(String(p.auth_uid), p);
   return rows.filter((p) => {
     const main = owner.get(String(p.id));
-    if (!main || (p.username && !AUTO_NAME.test(String(p.username)))) return true;
+    const named = p.username && !AUTO_NAME.test(String(p.username));
+    if (!main || (named && main.role !== 'root_admin')) return true;
     if (Date.parse(p.last_seen_at || '') > (Date.parse(main.last_seen_at || '') || 0)) main.last_seen_at = p.last_seen_at;
     return false;
   });
@@ -61,7 +62,7 @@ export async function fetchNamedProfiles(svcHeaders, { world = null, maxPages = 
   const out = [];
   const size = 1000;
   for (let page = 0; page < maxPages; page++) {
-    let q = `profiles?select=id,auth_uid,username,display_name,world,created_at,last_seen_at` +
+    let q = `profiles?select=id,auth_uid,username,display_name,role,world,created_at,last_seen_at` +
       `&or=(username.not.is.null,display_name.not.is.null)&order=created_at.desc` +
       `&limit=${size}&offset=${page * size}`;
     if (world) q += `&world=eq.${world}`;

@@ -11,6 +11,18 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-6",
+      "titel": "Ein Konto, ein Profil",
+      "items": [
+        {
+          "titel": "Anrufe landen beim richtigen Profil",
+          "was": "Wer sein Konto auf einem neuen Handy weiter nutzt, steht nur noch einmal in der Liste und kann Anrufe wieder annehmen.",
+          "wo": "Anrufe und dein Profil",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-5",
       "titel": "Anrufe annehmen klappt wieder",
       "items": [

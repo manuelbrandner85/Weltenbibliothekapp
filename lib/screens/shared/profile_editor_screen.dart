@@ -692,9 +692,47 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
 
   /// The two team accounts prove themselves with a password on every save.
   static bool _isTeamAccount(String name) => const {
-        'Weltenbibliothek',
-        'Weltenbibliothekedit',
-      }.contains(name.trim());
+        'weltenbibliothek',
+        'weltenbibliothekedit',
+      }.contains(name.trim().toLowerCase());
+
+  bool get _isMainName =>
+      _usernameController.text.trim().toLowerCase() == 'weltenbibliothek';
+
+  /// This phone is signed in to the main account: no password needed.
+  bool _mainConnected = false;
+
+  Future<void> _checkMainConnected() async {
+    if (!_isTeamAccount(_usernameController.text)) return;
+    final own = await UsernameAvailabilityService.instance.ownChosenName();
+    if (!mounted || own?.trim().toLowerCase() != 'weltenbibliothek') return;
+    setState(() => _mainConnected = true);
+  }
+
+  /// A team account exists only with the answer of the server: without it
+  /// nothing is stored, so nobody believes it worked. True when handled.
+  Future<bool> _teamNeedsServer(String name) async {
+    if (!_isTeamAccount(name) || ProfileSyncService.lastSaveReached) {
+      return false;
+    }
+    if (!mounted) return true;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => WBAlertDialog(
+        title: const Text('Nicht gespeichert'),
+        content: Text(ProfileSyncService.lastSaveText ??
+            'Der Server hat gerade nicht geantwortet. Prüf bitte dein '
+                'Internet und speichere dann noch einmal.'),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Verstanden'),
+          ),
+        ],
+      ),
+    );
+    return true;
+  }
 
   Future<void> _loadProfile() async {
     setState(() => _isLoading = true);
@@ -757,6 +795,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           unawaited(_checkStoredName(profile.username));
         }
       }
+      unawaited(_checkMainConnected());
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Fehler beim Laden des Profils: $e');
@@ -1045,7 +1084,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           profile,
           password: password,
         );
-        if (updatedProfile == null && await _showRefusal(desiredUsername)) {
+        if (updatedProfile == null &&
+            (await _showRefusal(desiredUsername) ||
+                await _teamNeedsServer(desiredUsername))) {
           return;
         }
 
@@ -1173,7 +1214,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           password: password,
           clearEmpty: true,
         );
-        if (updatedProfile == null && await _showRefusal(desiredUsername)) {
+        if (updatedProfile == null &&
+            (await _showRefusal(desiredUsername) ||
+                await _teamNeedsServer(desiredUsername))) {
           return;
         }
 
@@ -1728,7 +1771,24 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                         ],
 
                         // ✅ NEU: Root-Admin Passwortfeld (conditional)
-                        if (_isWeltenbibliothek) ...[
+                        if (_isWeltenbibliothek &&
+                            _mainConnected &&
+                            _isMainName) ...[
+                          const SizedBox(height: 16),
+                          const Row(
+                            children: [
+                              Icon(Icons.check_circle,
+                                  color: Color(0xFF66BB6A)),
+                              SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  'Dieses Handy ist mit dem Hauptkonto '
+                                  'verbunden. Du brauchst kein Passwort.',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ] else if (_isWeltenbibliothek) ...[
                           const SizedBox(height: 16),
                           Container(
                             decoration: WBBoxDecoration(
@@ -1746,8 +1806,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                         color: Colors.amber),
                                     const SizedBox(width: 8),
                                     Text(
-                                      _usernameController.text.trim() ==
-                                              'Weltenbibliothek'
+                                      _isMainName
                                           ? '👑 Root-Admin Zugriff'
                                           : '✏️ Content-Editor Zugriff',
                                       style: TextStyle(
@@ -1764,12 +1823,10 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   obscureText: true,
                                   decoration: InputDecoration(
                                     labelText:
-                                        _usernameController.text.trim() ==
-                                                'Weltenbibliothek'
+                                        _isMainName
                                             ? '🔐 Root-Admin Passwort'
                                             : '🔐 Content-Editor Passwort',
-                                    hintText: _usernameController.text.trim() ==
-                                            'Weltenbibliothek'
+                                    hintText: _isMainName
                                         ? 'Erforderlich für Root-Admin Rechte'
                                         : 'Erforderlich für Content-Editor Rechte',
                                     prefixIcon: const Icon(Icons.lock),
@@ -1783,11 +1840,10 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   ),
                                   validator: (value) {
                                     if (_isWeltenbibliothek) {
-                                      if (value == null || value.isEmpty) {
+                                      // Right or wrong is for the server to say.
+                                      if (value == null ||
+                                          value.trim().isEmpty) {
                                         return 'Admin-Passwort erforderlich';
-                                      }
-                                      if (value != 'Jolene2305') {
-                                        return 'Falsches Admin-Passwort';
                                       }
                                     }
                                     return null;

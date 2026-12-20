@@ -384,46 +384,54 @@ test('an old profile is not taken over by its device id', async () => {
   } finally { f.restore(); }
 });
 
-test('the main account is bound to the device after its password', async () => {
+test('the main account is connected with the device after its password', async () => {
   const auto = `user_${'0a1b2c3d'.repeat(4)}`;
-  const device = { ...MY_PROFILE, username: auto, legacy_user_id: null };
-  const main = { id: OTHER, username: 'Weltenbibliothek', role: 'root_admin', auth_uid: null };
-  const env = { ...ENV, ROOT_ADMIN_PASSWORD: 'test-only' };
-  const run = async (password, rows = [main], bindFails = false) => {
+  const main = { id: OTHER, username: 'Weltenbibliothek', role: 'root_admin' };
+  const run = async (password, { rows = [main], answer = 'linked', status = 200, own = auto, mine = null, secret = 'test-only' } = {}) => {
     const f = stubFetch((url, init) => {
+      if (url.includes('/rpc/connect_main_account')) return new Response(JSON.stringify(answer), { status });
       if (url.includes('username=ilike.')) return new Response(JSON.stringify(rows), { status: 200 });
-      if (bindFails && String(init.body).includes('auth_uid')) return new Response('{}', { status: 400 });
       if (url.includes('/rest/v1/profiles') && init.method === 'PATCH') return new Response(JSON.stringify([main]), { status: 200 });
       return new Response('[]', { status: 200 });
-    }, device);
+    }, mine || { ...MY_PROFILE, username: own, legacy_user_id: null });
     try {
-      const res = await call(handleProfileRoutes, '/api/profile/materie', 'POST', { env, body: { username: 'Weltenbibliothek', password, bio: 'x' } });
-      return { res, data: await res.json(), writes: f.seen.filter((s) => s.init.method === 'PATCH') };
+      const res = await call(handleProfileRoutes, '/api/profile/materie', 'POST',
+        { env: { ...ENV, ROOT_ADMIN_PASSWORD: secret }, body: { username: 'Weltenbibliothek', password, bio: 'x' } });
+      return { res, data: await res.json(), seen: f.seen, writes: f.seen.filter((s) => s.init.method === 'PATCH'),
+        connect: f.seen.filter((s) => s.url.includes('connect_main_account')) };
     } finally { f.restore(); }
   };
   for (const wrong of ['falsch', undefined]) {
     const no = await run(wrong);
     assert.equal(no.res.status, 403);
-    assert.equal(no.writes.length, 0, 'nothing changes without the password');
+    assert.equal(no.writes.length + no.connect.length, 0, 'nothing changes without the password');
     assert.equal(no.data.code, 'admin_password');
   }
-  const ok = await run('test-only');
-  assert.equal(ok.res.status, 200);
-  assert.equal(ok.data.isRootAdmin, true);
-  assert.equal(ok.data.userId, OTHER);
-  const bind = ok.writes.find((s) => String(s.init.body).includes('auth_uid'));
-  assert.ok(bind.url.includes(`id=eq.${OTHER}`));
-  assert.deepEqual(JSON.parse(bind.init.body), { auth_uid: ME });
-  const chat = ok.writes.find((s) => s.url.includes('chat_messages'));
-  assert.ok(chat.url.includes(`user_id=eq.${ME}`) && chat.url.includes(`username=eq.${auto}`), 'only own nameless messages');
-  assert.ok(!ok.writes.some((s) => String(s.init.body).includes('test-only')), 'password is never stored');
-  const other = await run('test-only', [{ ...main, role: 'user' }]);
-  assert.ok(!other.writes.some((s) => String(s.init.body).includes('auth_uid')), 'only the team row is bound');
-  // Without a code the app would say "waiting for the internet".
-  const broken = await run('test-only', undefined, true);
+  // A device with a name of its own is the same person too.
+  for (const own of [auto, 'MaxMuster']) {
+    const ok = await run('test-only', { own });
+    assert.equal(ok.res.status, 200, own);
+    assert.equal(ok.data.isRootAdmin, true);
+    assert.equal(ok.data.userId, OTHER);
+    assert.deepEqual(JSON.parse(ok.connect[0].init.body), { p_uid: ME });
+    const chat = ok.writes.find((s) => s.url.includes('chat_messages'));
+    assert.ok(chat.url.includes(`user_id=eq.${ME}`) && chat.url.includes(`username=eq.${own}`), 'only own messages');
+    assert.ok(!ok.seen.some((s) => String(s.init?.body).includes('test-only')), 'password is never stored');
+  }
+  assert.equal((await run('test-only', { secret: 'test-only\n' })).res.status, 200, 'a pasted line end does not matter');
+  const other = await run('test-only', { rows: [{ ...main, role: 'user' }] });
+  assert.equal(other.connect.length, 0, 'only the team row is connected');
+  // With the reason, so a fault can be found.
+  const broken = await run('test-only', { answer: { code: '23505' }, status: 409 });
   assert.equal(broken.res.status, 409);
   assert.equal(broken.data.code, 'admin_not_ready');
-  assert.match(broken.data.error, /Das Passwort stimmt, aber/);
+  assert.match(broken.data.error, /Das Passwort stimmt, aber.*23505/);
+  assert.equal(broken.writes.length, 0);
+  // Connected once: saves the app repeats on its own need no password.
+  const again = await run(undefined, { mine: { ...MY_PROFILE, ...main } });
+  assert.equal(again.res.status, 200);
+  assert.equal(again.connect.length, 0);
+  assert.equal((await run('falsch', { mine: { ...MY_PROFILE, ...main } })).res.status, 403);
 });
 
 test('a bound profile wins over the nameless device row', async () => {
@@ -436,6 +444,7 @@ test('a bound profile wins over the nameless device row', async () => {
   const bound = { id: OTHER, username: 'Anna', auth_uid: ME };
   assert.equal(await look([{ id: ME, username: auto }, bound]), OTHER);
   assert.equal(await look([{ id: ME, username: 'Mira' }, bound]), ME);
+  assert.equal(await look([{ id: ME, username: 'Mira' }, { ...bound, role: 'root_admin' }]), OTHER, 'the main account always');
   assert.equal(await look([bound]), OTHER);
 });
 

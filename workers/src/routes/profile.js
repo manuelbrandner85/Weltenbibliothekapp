@@ -121,15 +121,20 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           // Bei fehlendem Secret wird ein 503 zurueckgegeben statt eines
           // bekannten Passworts zu akzeptieren.
           const ADMIN_USERNAME = 'weltenbibliothek';
-          const ADMIN_PASSWORD = env.ROOT_ADMIN_PASSWORD;
-          if (body.username && body.username.toLowerCase() === ADMIN_USERNAME) {
+          // Spaces and line ends come from pasting; the app trims its field too.
+          const ADMIN_PASSWORD = String(env.ROOT_ADMIN_PASSWORD || '').trim();
+          // A sign-in that is connected already has proven itself: later saves
+          // (also the ones the app repeats on its own) need no password.
+          const mainProven = actor.profile?.role === 'root_admin' &&
+            String(actor.profile.username || '').toLowerCase() === ADMIN_USERNAME;
+          if (body.username && body.username.toLowerCase() === ADMIN_USERNAME && !(mainProven && !body.password)) {
             // The codes let the app say what happened instead of "saved".
             if (!ADMIN_PASSWORD) {
               return jsonResponse({ success: false, code: 'admin_not_ready',
                 error: 'Das Passwort für das Hauptkonto ist auf dem Server noch nicht hinterlegt. ' +
                        'Dein Profil wurde nicht gespeichert.' }, 409);
             }
-            if (!body.password || body.password !== ADMIN_PASSWORD) {
+            if (!body.password || String(body.password).trim() !== ADMIN_PASSWORD) {
               return jsonResponse({ success: false, code: 'admin_password',
                 error: body.password
                   ? 'Das Passwort stimmt nicht mit dem auf dem Server überein. ' +
@@ -208,31 +213,38 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
             ? { id: actor.profile.id, username: actor.profile.username, role: actor.profile.role, legacy_user_id: actor.profile.legacy_user_id }
             : null;
           // The main account: its password is checked above, which is the proof
-          // that this sign-in belongs to it. The device's own nameless row is
-          // not a person yet, so it does not stand in the way. The name of the
-          // main account is never changed here (see the PATCH below).
+          // that this sign-in belongs to it. The name of the main account is
+          // never changed here (see the PATCH below).
           const isMain = !!body.username && body.username.toLowerCase() === ADMIN_USERNAME;
-          if (isMain && (!existing || !existing.username || isAutoName(existing.username))) {
+          if (isMain && !mainProven) {
             const svcH = { 'Content-Type': 'application/json', 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` };
-            // With a code, so the app does not take it for a missing connection.
-            const unavailable = () => jsonResponse({ success: false, code: 'admin_not_ready',
-              error: 'Das Passwort stimmt, aber der Server konnte dein Konto gerade nicht mit diesem Handy ' +
-                     'verbinden. Bitte versuch es gleich noch einmal.' }, 409);
+            // With a code, so the app does not take it for a missing
+            // connection, and with the reason of the database.
+            const unavailable = (why) => {
+              console.error('main account not connected', why);
+              return jsonResponse({ success: false, code: 'admin_not_ready',
+                error: 'Das Passwort stimmt, aber der Server konnte dein Konto gerade nicht mit diesem Handy ' +
+                       `verbinden. Bitte versuch es gleich noch einmal. (Grund: ${why})` }, 409);
+            };
             const lookup = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id,auth_uid&username=ilike.${ADMIN_USERNAME}&limit=10`,
+              `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id&username=ilike.${ADMIN_USERNAME}&limit=10`,
               { headers: svcH }
             ).catch(() => null);
             const arr = lookup && lookup.ok ? await lookup.json().catch(() => null) : null;
-            if (!Array.isArray(arr)) return unavailable();
+            if (!Array.isArray(arr)) return unavailable(`Suche ${lookup?.status || 'ohne Antwort'}`);
             const main = arr.find((p) => p.role === 'root_admin');
-            if (main && String(main.id) !== actor.uid && String(main.auth_uid || '') !== actor.uid) {
-              const bind = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${pgValue(main.id)}&role=eq.root_admin`, {
-                method: 'PATCH', headers: { ...svcH, 'Prefer': 'return=minimal' },
-                body: JSON.stringify({ auth_uid: actor.uid }),
+            if (main) {
+              // One step in the database (v228): connects this sign-in, also
+              // when it had a profile of its own, and takes over its points.
+              const bind = await fetch(`${SUPABASE_URL}/rest/v1/rpc/connect_main_account`, {
+                method: 'POST', headers: svcH, body: JSON.stringify({ p_uid: actor.uid }),
               }).catch(() => null);
-              if (!bind || !bind.ok) return unavailable();
+              const said = bind ? await bind.json().catch(() => null) : null;
+              if (!bind || !bind.ok || said !== 'linked') {
+                return unavailable(String(said?.code || (typeof said === 'string' && said) || bind?.status || 'ohne Antwort').slice(0, 20));
+              }
               // Messages already sent from this device get the real name.
-              if (existing && isAutoName(existing.username)) {
+              if (existing && String(existing.id) === actor.uid && existing.username) {
                 await fetch(`${SUPABASE_URL}/rest/v1/chat_messages?user_id=eq.${pgValue(actor.uid)}&username=eq.${pgValue(existing.username)}`, {
                   method: 'PATCH', headers: { ...svcH, 'Prefer': 'return=minimal' },
                   body: JSON.stringify({ username: main.username }),
@@ -240,8 +252,8 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
               }
             }
             existing = main || existing || arr[0] || null;
-            if (existing?.username && !isAutoName(existing.username)) body.username = existing.username;
           }
+          if (isMain && existing?.username && !isAutoName(existing.username)) body.username = existing.username;
 
           // An old profile row (made before sign-ins, found only by its
           // device id) is never taken over on the id alone: the id is no

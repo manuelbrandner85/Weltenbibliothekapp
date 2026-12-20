@@ -49,6 +49,19 @@ void main() {
     });
   }
 
+  testWidgets('a connected phone needs no password', (tester) async {
+    UsernameAvailabilityService.instance.ownName =
+        (() async => 'Weltenbibliothek');
+    SharedPreferences.setMockInitialValues(
+        {'sp_energie_profile': _profile('Weltenbibliothek')});
+    await werkstattShot(tester, 'admin_verbunden',
+        const ProviderScope(child: ProfileEditorScreen(world: 'energie')),
+        height: 2600, folder: '', check: () {
+      expect(find.text('🔐 Root-Admin Passwort'), findsNothing);
+      expect(find.textContaining('mit dem Hauptkonto'), findsOneWidget);
+    });
+  });
+
   testWidgets('everybody else sees no password field', (tester) async {
     SharedPreferences.setMockInitialValues({'sp_energie_profile': _profile('Sternenkind')});
     await werkstattShot(tester, 'admin_passwort_andere',

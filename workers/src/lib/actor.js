@@ -16,7 +16,8 @@ function svcHeaders(env) {
 /**
  * Profile of a token subject: the row whose id is the subject, otherwise the
  * row bound to it (profiles.auth_uid, migration v205). Null when none.
- * A bound row wins over the nameless row the device sign-in created.
+ * A bound row wins over the nameless row the device sign-in created, the
+ * main account over any own row.
  */
 export async function profileForUid(env, uid) {
   if (!env.SUPABASE_SERVICE_ROLE_KEY || !UUID_RE.test(String(uid || ''))) return null;
@@ -34,6 +35,8 @@ export async function profileForUid(env, uid) {
     if (!rows || rows.length === 0) return null;
     const own = rows.find((p) => String(p.id) === uid);
     const bound = rows.find((p) => String(p.id) !== uid && String(p.auth_uid || '') === uid);
+    // Connected with its password: this person is the main account, always.
+    if (bound && bound.role === 'root_admin') return bound;
     if (own && bound && (!own.username || isAutoName(own.username))) return bound;
     return own || rows[0];
   } catch (_) {

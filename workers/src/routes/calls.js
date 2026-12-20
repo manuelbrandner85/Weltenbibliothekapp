@@ -141,6 +141,14 @@ export async function callPerson(env, uid) {
   return { me, out };
 }
 
+/// The people behind [ids]. Lists and chats may name the sign-in of somebody
+/// whose profile is bound to it; that person answers as the profile, so the
+/// call has to go there too.
+export async function callTargets(env, ids, me) {
+  const people = await Promise.all(ids.map(async (id) => String((await profileForUid(env, id))?.id || id)));
+  return [...new Set(people)].filter((id) => id !== me);
+}
+
 export async function mayJoinCall(env, identity, roomName) {
   if (!UUID_RE.test(String(identity || ''))) return false;
   try {
@@ -175,8 +183,10 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
         return errorResponse('Bitte melde dich mit deinem Konto an.', 403);
       }
       const free = () => jsonResponse({ state: 'free' });
-      const target = url.searchParams.get('id') || '';
-      if (!UUID_RE.test(target) || target === me) return free();
+      const asked = url.searchParams.get('id') || '';
+      if (!UUID_RE.test(asked)) return free();
+      const [target] = await callTargets(env, [asked], me);
+      if (!target) return free();
       // Per caller, per caller and person, per person: nobody can watch
       // someone, alone or with many accounts.
       if (!env.LIVE_GUEST_LIMITER) return free();
@@ -186,7 +196,8 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       }
       const db = await rpc(env, 'call_reach_state', { p_me: me, p_target: target }).catch(() => 'no');
       if (db !== 'dnd' && db !== 'ok') return free();
-      const live = db === 'ok' ? await targetInLive(env, target) : false;
+      // In a live room people are known by their sign-in.
+      const live = db === 'ok' ? await targetInLive(env, asked) : false;
       return jsonResponse({ state: reachState({ db, live }) });
     }
     if (path === '/api/call/state') {
@@ -207,8 +218,10 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
     const callId = String(body?.call_id || '');
 
     if (path === '/api/call/start' || path === '/api/call/invite') {
-      const targets = cleanTargets(body?.to);
-      if (targets.length === 0) return errorResponse('Wen möchtest du anrufen?', 400);
+      const asked = cleanTargets(body?.to);
+      if (asked.length === 0) return errorResponse('Wen möchtest du anrufen?', 400);
+      const targets = await callTargets(env, asked, me);
+      if (targets.length === 0) return errorResponse('Das bist du selbst.', 400);
       if (env.LIVE_GUEST_LIMITER) {
         // Per caller, per network and per caller+person, so nobody can ring
         // someone over and over. How often a person rings in total is

@@ -347,10 +347,16 @@ export async function tokensOfProfile(pushAuth, profileId) {
     `${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${id}&fcm_token=not.is.null&is_active=eq.true&select=fcm_token`,
   ];
   try {
-    const pr = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${id}&select=legacy_user_id&limit=1`,
+    const pr = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${id}&select=legacy_user_id,auth_uid&limit=1`,
       { headers: pushAuth });
     const rows = pr.ok ? await pr.json().catch(() => []) : [];
     const legacy = Array.isArray(rows) && rows[0] ? rows[0].legacy_user_id : null;
+    // The phones of a connected account are registered under its sign-in.
+    const uid = Array.isArray(rows) && rows[0]?.auth_uid ? encodeURIComponent(rows[0].auth_uid) : '';
+    if (uid) {
+      urls.push(`${SUPABASE_URL}/rest/v1/user_devices?profile_id=eq.${uid}&fcm_token=not.is.null&select=fcm_token`,
+        `${SUPABASE_URL}/rest/v1/push_subscriptions?user_id=eq.${uid}&fcm_token=not.is.null&is_active=eq.true&select=fcm_token`);
+    }
     if (legacy) {
       urls.push(`${SUPABASE_URL}/rest/v1/user_devices?legacy_user_id=eq.${encodeURIComponent(legacy)}`
         + '&fcm_token=not.is.null&select=fcm_token');
