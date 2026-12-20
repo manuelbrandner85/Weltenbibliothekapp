@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 
 import '../config/wb_design.dart';
 import '../services/incall_chat_service.dart';
+import 'chat/chat_scroll.dart';
 import 'wb_empty_text.dart';
 import 'wb/wb_role_badge.dart';
 
@@ -62,15 +63,7 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
     super.dispose();
   }
 
-  void _scrollToBottom() {
-    if (_scrollCtrl.hasClients) {
-      _scrollCtrl.animateTo(
-        _scrollCtrl.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOut,
-      );
-    }
-  }
+  void _scrollToBottom() => scrollChatToEnd(_scrollCtrl);
 
   Future<void> _send() async {
     final text = _controller.text.trim();

@@ -54,16 +54,7 @@ extension _Widgets2 on _WeltLiveChatScreenState {
   }
 
   void _scrollToBottom() {
-    // Wait for the next frame so the ListView has measured the new items
-    // before jumping — avoids a race where maxScrollExtent is still stale.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scrollController.hasClients) return;
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      );
-    });
+    scrollChatToEnd(_scrollController);
     if (mounted) {
       setState(() {
         _isAtBottom = true;

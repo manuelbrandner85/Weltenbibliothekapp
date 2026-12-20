@@ -91,6 +91,8 @@ import '../../widgets/chat/chat_floating_bar.dart';
 import '../../widgets/chat/chat_compass_sheet.dart';
 import '../../widgets/chat/chat_theme_sheet.dart';
 import '../../widgets/chat/chat_jump_controller.dart';
+import '../../widgets/chat/chat_scroll.dart';
+import '../../services/chat/chat_merge.dart';
 import '../../widgets/chat/chat_connection_line.dart';
 import '../../services/chat/chat_theme_service.dart';
 import '../../services/chat/chat_navigator.dart';
@@ -361,6 +363,13 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   bool _hasMoreOlder = true;
   bool _reconnecting = false;
 
+  // Live line of the room. Without it new messages are fetched.
+  int _subscription = 0;
+  bool _live = false;
+  bool _fetching = false;
+  DateTime _lastFetch = DateTime.now();
+  AppLifecycleListener? _lifecycle;
+
   // Chat 7.0: shared look per world, jump-to-message with highlight.
   final ChatJumpController _jump = ChatJumpController();
   ChatWorldStyle get _chatStyle => ChatWorldStyle.byName(_w);
@@ -483,6 +492,12 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     // Bundle 6.6: Auto-Refresh-Timer entfernt — Realtime ist primär,
     // 30s-Polling war doppelter Server-Traffic. Profil/Polls werden
     // bei Roomwechsel und beim manuellen Pull-to-Refresh nachgeladen.
+
+    // Safety net for everything the live line missed: every 10 s while it is
+    // down, every 40 s otherwise, and at once when the app comes back.
+    _refreshTimer =
+        Timer.periodic(const Duration(seconds: 10), (_) => _catchUp());
+    _lifecycle = AppLifecycleListener(onResume: () => _catchUp(force: true));
 
     // Profil VOR Nachrichten laden → Username garantiert gesetzt wenn User schreibt.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -628,6 +643,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     _inputFocusNode.dispose();
     _refreshTimer?.cancel();
     _refreshTimer = null;
+    _lifecycle?.dispose();
     _pendingSub?.cancel();
     _pendingSub = null;
     _resolvedSub?.cancel();
@@ -995,8 +1011,14 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                             ),
                         ], // End keyboard-hidden headers
                         // Feature #21: swipe left/right between rooms
+                        // The key keeps the scroll position when the parts
+                        // around it come and go.
                         Expanded(
-                          child: _buildMessageList(),
+                          key: const ValueKey('chat-messages'),
+                          child: ChatStayAtEnd(
+                            controller: _scrollController,
+                            child: _buildMessageList(),
+                          ),
                         ),
                         // ⌨️ TYPING INDICATORS: right above the input, where
                         // the next message will appear (inside the bar while

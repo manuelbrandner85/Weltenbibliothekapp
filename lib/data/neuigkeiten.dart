@@ -11,6 +11,18 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-4",
+      "titel": "Chat: Nachrichten sind sofort da",
+      "items": [
+        {
+          "titel": "Gesendet heißt gleich zu sehen",
+          "was": "Deine Nachricht steht sofort im Chat, auch bei offener Tastatur. Nachrichten von anderen kommen an, ohne dass du den Raum verlassen musst.",
+          "wo": "Chat in jeder Welt und private Räume",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-3",
       "titel": "Anrufen klingt jetzt nach Weltenbibliothek",
       "items": [

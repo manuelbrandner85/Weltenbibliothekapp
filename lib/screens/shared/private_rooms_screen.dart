@@ -14,6 +14,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../services/chat/chat_image_pick.dart';
+import '../../services/chat/chat_merge.dart';
 import '../../services/chat/chat_theme_service.dart';
 import '../../services/chat/private_room_service.dart';
 import '../../services/chat/user_block_service.dart';
@@ -27,6 +28,7 @@ import '../../widgets/chat/chat_avatar.dart';
 import '../../widgets/chat/chat_floating_bar.dart';
 import '../../widgets/chat/chat_message_bubble.dart';
 import '../../widgets/chat/chat_reply_quote.dart';
+import '../../widgets/chat/chat_scroll.dart';
 import '../../widgets/chat/chat_world_style.dart';
 import '../../widgets/chat/voice_send_status_bar.dart';
 import '../calls/call_people_sheet.dart';
@@ -556,7 +558,7 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
           text: '🎤 Sprachnachricht (${d.inSeconds}s)',
           type: 'voice',
           mediaUrl: url);
-      _add(m);
+      _add(m, own: true);
     },
     cleanup: deleteVoiceRecording,
   );
@@ -636,24 +638,21 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
     }
   }
 
-  void _add(Map<String, dynamic> m) {
+  /// [own]: just sent from here, so the list always goes to it.
+  void _add(Map<String, dynamic> m, {bool own = false}) {
     if (!mounted) return;
     final id = m['id']?.toString();
-    if (id != null && _messages.any((x) => x['id']?.toString() == id)) return;
+    if (id != null && _messages.any((x) => x['id']?.toString() == id)) {
+      if (own) _toEnd();
+      return;
+    }
     final atEnd = !_scroll.hasClients ||
         _scroll.position.pixels >= _scroll.position.maxScrollExtent - 120;
     setState(() => _messages = [..._messages, m]);
-    if (atEnd) _toEnd();
+    if (own || atEnd) _toEnd();
   }
 
-  void _toEnd() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scroll.hasClients) {
-        _scroll.animateTo(_scroll.position.maxScrollExtent,
-            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
-      }
-    });
-  }
+  void _toEnd() => scrollChatToEnd(_scroll);
 
   Future<void> _load({bool quiet = false}) async {
     if (!quiet) {
@@ -665,9 +664,11 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
     try {
       final page = await _svc.messages(_room.id);
       if (!mounted) return;
-      final grow = page.messages.length > _messages.length;
+      final atEnd = !_scroll.hasClients || _scroll.position.extentAfter < 120;
+      final merged = mergeChatMessages(_messages, page.messages, limit: 200);
+      final grow = atEnd && merged.length > _messages.length;
       setState(() {
-        _messages = page.messages;
+        _messages = merged;
         if (page.room != null) _room = page.room!;
         _live = page.live;
         _serverMe = page.me ?? _serverMe;
@@ -692,8 +693,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       final m = await _svc.send(_room.id,
           text: text, replyTo: _replyTo?['id']?.toString());
       _input.clear();
-      setState(() => _replyTo = null);
-      _add(m);
+      if (mounted) setState(() => _replyTo = null);
+      _add(m, own: true);
     } on PrivateRoomError catch (e) {
       if (mounted) _toast(context, e.message);
     } finally {
@@ -723,7 +724,7 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
       if (url == null) throw const PrivateRoomError('Upload fehlgeschlagen');
       final m = await _svc.send(_room.id,
           text: '📷 Bild', type: 'image', mediaUrl: url);
-      _add(m);
+      _add(m, own: true);
       if (mounted) ScaffoldMessenger.of(context).hideCurrentSnackBar();
     } on PrivateRoomError catch (e) {
       if (mounted) _toast(context, e.message);
@@ -1116,7 +1117,10 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
           Expanded(
             child: ListenableBuilder(
               listenable: UserBlockService.instance,
-              builder: (_, __) => _list(s, me, theme),
+              builder: (_, __) => ChatStayAtEnd(
+                controller: _scroll,
+                child: _list(s, me, theme),
+              ),
             ),
           ),
           VoiceSendStatusBar(sender: _voice),

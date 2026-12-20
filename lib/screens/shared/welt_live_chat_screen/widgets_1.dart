@@ -74,6 +74,8 @@ extension _Widgets1 on _WeltLiveChatScreenState {
 
   // 🔴 SUPABASE REALTIME: Subscribe to live chat updates
   void _subscribeToRoom(String roomId) {
+    final subscription = ++_subscription;
+    _live = false;
     _realtimeChannel?.unsubscribe();
     _reconnecting = true;
     _realtimeChannel = SupabaseChatService.instance.subscribeToRoom(
@@ -161,13 +163,20 @@ extension _Widgets1 on _WeltLiveChatScreenState {
         });
       },
       onSubscribed: () {
+        if (!mounted || subscription != _subscription) return;
         _realtimeRetryCount = 0;
         _realtimeRetryTimer?.cancel();
-        if (mounted && _reconnecting) {
-          setState(() => _reconnecting = false);
-        }
+        _live = true;
+        if (_reconnecting) setState(() => _reconnecting = false);
+        // Whatever was written while the line was down.
+        _catchUp(force: true);
+      },
+      onClosed: () {
+        if (subscription == _subscription) _live = false;
       },
       onError: (e) {
+        if (subscription != _subscription) return;
+        _live = false;
         if (kDebugMode) debugPrint('⚠️ Realtime error: $e');
         if (mounted && !_reconnecting) {
           setState(() => _reconnecting = true);
@@ -196,6 +205,43 @@ extension _Widgets1 on _WeltLiveChatScreenState {
     );
     if (kDebugMode) {
       debugPrint('🔴 [$_label Realtime] Subscribed to room: $roomId');
+    }
+  }
+
+  /// Fetches what the live line did not bring and reopens it when needed.
+  /// Nothing happens while the page is hidden.
+  Future<void> _catchUp({bool force = false}) async {
+    if (_isPreview || !mounted || _fetching || _isLoading) return;
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (state != null && state != AppLifecycleState.resumed) return;
+    if (!TickerMode.getNotifier(context).value) return;
+    if (!_live && !force && _realtimeRetryTimer?.isActive != true) {
+      _subscribeToRoom(_fullRoomId);
+    }
+    final since = DateTime.now().difference(_lastFetch);
+    if (!force && _live && since < const Duration(seconds: 40)) return;
+    _fetching = true;
+    _lastFetch = DateTime.now();
+    try {
+      final server = await _api.getChatMessages(_fullRoomId,
+          realm: _w, limit: 50, onlyServer: true);
+      if (!mounted) return;
+      final merged = mergeChatMessages(_messages, server, limit: 50);
+      if (sameChatMessages(_messages, merged)) return;
+      final known = {for (final m in _messages) '${m['id']}'};
+      final fresh = merged
+          .where((m) => !known.contains('${m['id']}') && !_isOwn(m))
+          .length;
+      setState(() {
+        _messages = merged;
+        _errorMessage = null;
+        if (!_isAtBottom) _newMessagesCount += fresh;
+      });
+      _scrollToBottomIfAtEnd();
+    } catch (e) {
+      if (kDebugMode) debugPrint('[$_label Chat] catch up failed: $e');
+    } finally {
+      _fetching = false;
     }
   }
 

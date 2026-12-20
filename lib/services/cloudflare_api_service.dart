@@ -203,6 +203,7 @@ class CloudflareApiService {
     String roomId, {
     String? realm,
     int limit = 50,
+    bool onlyServer = false,
   }) async {
     if (kDebugMode) {
       debugPrint('💬 getChatMessages: room=$roomId realm=$realm limit=$limit');
@@ -215,7 +216,7 @@ class CloudflareApiService {
       final supaResult = await supabase
           .from('chat_messages')
           .select(
-              'id,room_id,user_id,username,avatar_url,content,message,message_type,created_at,edited_at,is_deleted,reply_to_id,reply_to_content,reply_to_sender_name')
+              'id,room_id,user_id,username,avatar_url,avatar_emoji,content,message,message_type,media_url,created_at,edited_at,is_deleted,reply_to_id,reply_to_content,reply_to_sender_name')
           .eq('room_id', roomId)
           .eq('is_deleted', false)
           .order('created_at', ascending: false)
@@ -302,6 +303,7 @@ class CloudflareApiService {
     // ─────────────────────────────────────────────────────────────────────────
     // 3️⃣ LAST RESORT: Local storage
     // ─────────────────────────────────────────────────────────────────────────
+    if (onlyServer) throw const ChatLoadFailed();
     try {
       final messages = await _localChat.getMessages(
         roomId,

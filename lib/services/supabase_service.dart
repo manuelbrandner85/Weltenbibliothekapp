@@ -810,6 +810,7 @@ class SupabaseChatService {
     void Function(String messageId)? onDelete,
     void Function()? onSubscribed,
     void Function(Object error)? onError,
+    void Function()? onClosed,
     void Function(String userId, String username, bool isTyping)? onTyping,
   }) {
     // Wenn dieselbe Welt nochmal subscribed → erst alte Channel kappen,
@@ -879,6 +880,9 @@ class SupabaseChatService {
       } else if (status == RealtimeSubscribeStatus.channelError ||
           status == RealtimeSubscribeStatus.timedOut) {
         onError?.call(error ?? 'channel $status');
+      } else if (status == RealtimeSubscribeStatus.closed) {
+        // Also when a second page of the same room took the channel over.
+        onClosed?.call();
       }
     });
 
