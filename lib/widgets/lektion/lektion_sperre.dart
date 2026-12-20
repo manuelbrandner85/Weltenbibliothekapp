@@ -142,7 +142,8 @@ Future<void> _zeige(
                             const TextStyle(color: Colors.white, fontSize: 16)),
                     subtitle: lektionGesperrt(l)
                         ? const Text('Vom Team geschlossen',
-                            style: TextStyle(color: Colors.white60, fontSize: 14))
+                            style:
+                                TextStyle(color: Colors.white60, fontSize: 14))
                         : null,
                     onTap: lektionGesperrt(l)
                         ? null
