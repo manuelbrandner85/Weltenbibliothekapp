@@ -9,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import '../services/kb_history_service.dart';
+import '../../verborgen/verborgene_recherche_screen.dart';
 import 'kb_design.dart';
 import 'kb_shaft.dart';
 
@@ -37,6 +38,9 @@ class _CinematicIntroState extends State<CinematicIntro>
   bool _typewriterDone = false;
   String _typed = '';
   List<String> _history = const [];
+
+  /// Only archives and databases, nothing from the ordinary web.
+  bool _nurVerborgenes = false;
   static const String _virgilLine = 'Was möchtest du erforschen?';
 
   // Vorgeschlagene Themen (rotieren)
@@ -124,6 +128,11 @@ class _CinematicIntroState extends State<CinematicIntro>
     if (v.isEmpty) return;
     HapticFeedback.heavyImpact();
     _focus.unfocus();
+    if (_nurVerborgenes) {
+      await Navigator.of(context).push<void>(MaterialPageRoute(
+          builder: (_) => VerborgeneRechercheScreen(thema: v)));
+      return;
+    }
     await _collapse.forward();
     if (!mounted) return;
     widget.onSubmit(v);
@@ -277,7 +286,24 @@ class _CinematicIntroState extends State<CinematicIntro>
               ),
             ),
           ),
-          const SizedBox(height: 28),
+          AnimatedOpacity(
+            duration: const Duration(milliseconds: 400),
+            opacity: _typewriterDone ? 1.0 : 0.0,
+            child: Material(
+              type: MaterialType.transparency,
+              child: SwitchListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                value: _nurVerborgenes,
+                onChanged: (v) => setState(() => _nurVerborgenes = v),
+                title: const Text('Nur Verborgenes',
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                subtitle: const Text(
+                    'Archive und Datenbanken, die Suchmaschinen kaum zeigen',
+                    style: TextStyle(color: Colors.white60, fontSize: 14)),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           AnimatedOpacity(
             duration: const Duration(milliseconds: 600),
             opacity: _typewriterDone ? 1.0 : 0.0,

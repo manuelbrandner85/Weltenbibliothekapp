@@ -25,6 +25,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../config/api_config.dart';
 import 'push_preferences_service.dart';
+import 'sperrfrist_erinnerung.dart';
 import 'neumond_wuensche.dart';
 import 'raunacht_tagebuch.dart';
 import 'storage_service.dart';
@@ -341,6 +342,11 @@ class PushNotificationManager with WidgetsBindingObserver {
       await NeumondErinnerung.plane();
     } catch (e) {
       if (kDebugMode) debugPrint('new moon reminder failed: $e');
+    }
+    try {
+      await SperrfristErinnerung.plane();
+    } catch (e) {
+      if (kDebugMode) debugPrint('file opening reminder failed: $e');
     }
     await _initFirebase();
 

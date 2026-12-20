@@ -6,12 +6,26 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 const _gold = Color(0xFFEBBE3A);
 
+/// Pages open on top of the app, one step back leads out again. Files for
+/// other programs (PDF) and video or chat links go to their own app.
+LaunchMode quellenModus(Uri uri) {
+  const own = ['youtube.com', 'youtu.be', 't.me', 'play.google.com'];
+  final host = uri.host.toLowerCase();
+  final apart = own.any((h) => host == h || host.endsWith('.$h'));
+  return apart || uri.path.toLowerCase().endsWith('.pdf')
+      ? LaunchMode.externalApplication
+      : LaunchMode.inAppBrowserView;
+}
+
 Future<void> oeffneQuelle(BuildContext context, String url) async {
   final uri = Uri.tryParse(url);
   var ok = false;
   if (uri != null && (uri.scheme == 'https' || uri.scheme == 'http')) {
     try {
-      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      ok = await launchUrl(uri, mode: quellenModus(uri));
+      if (!ok) {
+        ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
     } catch (_) {
       ok = false;
     }

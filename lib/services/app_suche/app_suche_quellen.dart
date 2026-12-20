@@ -54,6 +54,7 @@ import 'app_suche.dart';
 import 'app_suche_heilkunde.dart';
 import 'app_suche_netz.dart';
 import 'app_suche_ursprung.dart';
+import 'app_suche_verborgen.dart';
 import 'app_suche_vorhang.dart';
 import 'app_suche_werkzeuge.dart';
 import '../wissensraum/wissensraum_suche.dart';
@@ -134,6 +135,12 @@ List<SuchQuelle> _baueQuellen() => [
         eintraege: vorhangTreffer,
       ),
       LokaleQuelle(
+        id: 'verborgen',
+        name: 'Verborgenes Wissen',
+        icon: Icons.lock_open_rounded,
+        eintraege: verborgenTreffer,
+      ),
+      LokaleQuelle(
         id: 'unseen',
         name: 'Übernatürliches',
         icon: Icons.nights_stay_outlined,
@@ -174,6 +181,12 @@ List<SuchQuelle> _baueQuellen() => [
         name: 'Zeitleiste der Menschheit',
         icon: Icons.timeline_rounded,
         eintraege: urzeitTreffer,
+      ),
+      LokaleQuelle(
+        id: 'vergessen',
+        name: 'Vergessenes Wissen',
+        icon: Icons.auto_stories_outlined,
+        eintraege: vergessenTreffer,
       ),
       LokaleQuelle(
         id: 'planet',

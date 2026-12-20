@@ -24,6 +24,7 @@ import '../../../widgets/wb_skeleton.dart';
 import '../../../widgets/welten/pages_bild.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/akten/akten_screen.dart';
+import '../vergessen/urhimmel_screen.dart';
 import 'planetenmuster_screen.dart';
 import 'sternenhimmel_astro.dart';
 import 'sternenhimmel_daten.dart';
@@ -1101,6 +1102,16 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
             );
           }),
           const SizedBox(height: 12),
+          WBLinkRow(
+            accent: _kCyan,
+            link: WBTodayLink(
+              icon: Icons.history_edu,
+              label: 'Derselbe Himmel vor 12.000 Jahren',
+              sub: 'Stonehenge, Gizeh, Göbekli Tepe mit Jahresregler',
+              onTap: () => Navigator.push<void>(context,
+                  MaterialPageRoute(builder: (_) => const UrhimmelScreen())),
+            ),
+          ),
           if (_skyLoading && _planets.isEmpty)
             Semantics(
               label: 'Planeten werden geladen',

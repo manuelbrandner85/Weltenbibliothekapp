@@ -11,6 +11,102 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-12",
+      "titel": "Version 5.82.0",
+      "items": [
+        {
+          "titel": "Darknet direkt in der App",
+          "was": "Die geprüften Darknet-Adressen öffnen sich jetzt in einem eigenen Fenster der App. Du brauchst kein zweites Programm mehr.",
+          "wo": "Materie, Start, Darknet und Deep Web",
+          "foto": "materie_seekabel"
+        },
+        {
+          "titel": "Anrufe in Ruhe",
+          "was": "Anrufe klingeln mit dem eigenen Ton der Weltenbibliothek und blockieren Telefon, WhatsApp und Lautstärke nicht mehr.",
+          "wo": "Überall, sobald dich jemand anruft",
+          "foto": "materie_telefon"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-11",
+      "titel": "Energie und Ursprung: verborgen und vergessen",
+      "items": [
+        {
+          "titel": "Verborgene Lehren",
+          "was": "Alte Geheimschriften Zeile für Zeile, der Gang durch Eleusis, dein Traum in vier alten Traumbüchern und ein echter Blindtest zur Fernwahrnehmung.",
+          "wo": "Energie, Start, Verborgene Lehren",
+          "foto": "ursprung_gateway"
+        },
+        {
+          "titel": "Vergessenes Wissen",
+          "was": "Lies verbotene Bücher, entziffere 4000 Jahre alte Keilschrift, dreh das Getriebe von Antikythera und höre Stimmen fast verschwundener Sprachen.",
+          "wo": "Ursprung, Start, Vergessenes Wissen",
+          "foto": "ursprung_entdecken"
+        },
+        {
+          "titel": "Versunkene Zeiten",
+          "was": "Schieb die Küste durch 20.000 Jahre und sieh den Sternenhimmel über Gizeh oder Stonehenge, wie er damals war.",
+          "wo": "Ursprung, Start, Versunkene Zeiten",
+          "foto": "ursprung_sterne"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-10",
+      "titel": "Vorhang: geheime Schriften",
+      "items": [
+        {
+          "titel": "Geheime Schriften",
+          "was": "Blättere im Voynich-Manuskript, knacke Kryptos und schicke Freunden Nachrichten in Geheimschrift, zum Beispiel mit der Freimaurer-Chiffre.",
+          "wo": "Vorhang, Start, Geheime Schriften",
+          "foto": "vorhang_symbole"
+        },
+        {
+          "titel": "Selbst durchschauen",
+          "was": "Finde Verstecktes in elf berühmten Gemälden, probiere fünf App-Tricks gefahrlos aus und teste, ob unterschwellige Bilder bei dir wirken.",
+          "wo": "Vorhang, Start, Selbst durchschauen",
+          "foto": "vorhang_detektor"
+        },
+        {
+          "titel": "Originale der Geheimbünde",
+          "was": "Lies die beschlagnahmten Papiere der Illuminaten und die Schriften der Rosenkreuzer. Dazu Protokolle aus Spukhäusern und Séancen.",
+          "wo": "Vorhang, Akten und Übernatürliches",
+          "foto": "vorhang_leaks"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-9",
+      "titel": "Verborgene Akten und Darknet",
+      "items": [
+        {
+          "titel": "Verborgene Akten",
+          "was": "Sieh, was unter der Schwärzung stand, hör die Nixon-Bänder und vergleiche geheime Orte früher und heute. Die Originale öffnen sich direkt in der App.",
+          "wo": "Materie, Start, Verborgene Akten",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Darknet und Deep Web",
+          "was": "Originale aus den Ermittlungen zu Silk Road und AlphaBay, die Rätsel von Cicada 3301 und fünfzehn geprüfte Türen ins Tor-Netz.",
+          "wo": "Materie, Start, Darknet und Deep Web",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Die versiegelte Akte",
+          "was": "Jede Woche ein echter, wenig bekannter Fall. Löse das Rätsel, dann bricht das Siegel und du bekommst 30 Punkte.",
+          "wo": "Heute, in jeder Welt",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Eine Ebene tiefer",
+          "was": "Unter Artikeln und Akten führt ein Knopf Stufe für Stufe bis zum Original. Die KI erklärt dir die Seite, die du gerade liest.",
+          "wo": "Unter Wissens-Artikeln und Akten",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-8",
       "titel": "Ton und Chat repariert",
       "items": [

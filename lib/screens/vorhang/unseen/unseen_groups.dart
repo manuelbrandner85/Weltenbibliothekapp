@@ -19,6 +19,7 @@ import 'unseen_checker_screen.dart';
 import 'unseen_people_screen.dart';
 import 'unseen_screen.dart';
 import 'unseen_world_screen.dart';
+import '../wissen/wissen_seiten.dart';
 
 /// One way: a row with a photo, or with a quiet icon when there is none.
 class UnseenWeg {
@@ -259,6 +260,12 @@ List<UnseenWeg> archivWege() {
       'Geheimakten',
       '${archiveFiles.length} freigegebene US-Akten, Seite für Seite',
       const ArchiveItemsScreen(title: 'Geheimakten', items: archiveFiles),
+    ),
+    w(
+      Icons.history_edu,
+      'Protokolle des Übernatürlichen',
+      'Séancen und Spukhäuser, Seite für Seite',
+      const ProtokolleScreen(),
     ),
     w(
       Icons.menu_book,

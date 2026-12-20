@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'verborgene_lehren/verborgene_lehren_screen.dart';
 import '../../data/akten/akten_katalog.dart';
 import '../../data/moon_day_advice.dart';
 import '../../data/raunaechte.dart';
@@ -10,6 +11,7 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
+import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/welt_live_chat_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
@@ -97,6 +99,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           sub: 'Im Chat starten, andere machen mit',
           onTap: () => _go(const WeltLiveChatScreen(world: WBWorld.energie)),
         ),
+        versiegelteAkteTuer(context, WBWorld.energie),
       ],
       ways: [
         WBWay(
@@ -126,6 +129,13 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           sub: 'Simulation, Höhle, Stimmen im Rauschen',
           onTap: () => _go(AktenBereichScreen(
               world: WBWorld.energie, bereich: aktenEnergie.first)),
+        ),
+        WBWay(
+          photo: 'assets/images/spirit/hermetik.webp',
+          icon: Icons.auto_stories,
+          label: 'Verborgene Lehren',
+          sub: 'Geheime Schriften, Mysterien, Nahtod, Träume',
+          onTap: () => _go(const VerborgeneLehrenScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),

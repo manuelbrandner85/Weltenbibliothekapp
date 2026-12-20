@@ -8,7 +8,7 @@ import {
   parseLittleSisEntities, parseLittleSisRelations, parseLobbyRegister, parseOffshore, parseOpenAlex,
   parseEuropePmc, parsePubmed, parseSemanticScholar, parseTagesschau, parseTed, parseUsaSpending, parseWaybackCdx,
   parseWikidataNetwork, parseWikiSearch, parseWorldBank, pickEntity, pickPolitician,
-  safePhrase, searchUnSanctions,
+  safePhrase, searchUnSanctions, stripHtml,
 } from '../lib/research.js';
 import { translateItems } from '../lib/translate.js';
 
@@ -454,6 +454,94 @@ async function scandals({ topic, size, pageNo }) {
   );
 }
 
+// "Nur Verborgenes": archives and databases whose contents general search
+// engines hardly reach. Every hit leads straight to the record.
+async function hiddenArchives({ topic, q, pageNo, size }) {
+  const part = Math.max(4, Math.ceil(size / 4));
+  const from = (pageNo - 1) * part;
+  const day = (d) => String(d || '').slice(0, 10);
+  const short = (s) => stripHtml(s).slice(0, 260);
+  const row = (title, date, text, url) => ({ title: stripHtml(title), date, snippet: short(text), url });
+  // These two also answer with reports that only resemble the topic: kept is
+  // what names every word of it.
+  const words = safePhrase(q).toLowerCase().split(' ');
+  const named = (pairs) => {
+    const items = pairs.filter(([x]) => {
+      const text = `${x.title} ${x.description || x.abstract || ''}`.toLowerCase();
+      return words.every((w) => text.includes(w));
+    }).map(([, r]) => r);
+    return { total: items.length, items };
+  };
+  const loaders = {
+    'CIA-Lesesaal': async () => {
+      const r = await archiveSearch(
+        `${about(q)} AND mediatype:texts AND (creator:"Central Intelligence Agency" OR creator:CIA OR subject:CIA)`,
+        { start: from, size: part },
+      );
+      return { total: r.total, items: r.items.map((x) => row(x.title, x.date, x.snippet, x.url)) };
+    },
+    DocumentCloud: async () => {
+      const r = await documentCloud(phrase(q), { start: from, size: part });
+      return { total: r.total, items: r.items.map((x) => row(x.title, x.date, x.description, x.url)) };
+    },
+    FragDenStaat: async () => {
+      const d = await fetchSource(
+        `https://fragdenstaat.de/api/v1/request/search/?q=${enc(phrase(topic))}&limit=${part}&offset=${from}`, { timeout: 15000 },
+      );
+      return {
+        total: d.meta?.total_count || 0,
+        items: (d.objects || []).filter((x) => x.public !== false && x.url)
+          .map((x) => row(x.title, day(x.created_at || x.first_message), x.public_body?.name || x.jurisdiction_name || '', `https://fragdenstaat.de${x.url}`)),
+      };
+    },
+    'Britisches Nationalarchiv': async () => {
+      const d = await fetchSource(
+        `https://discovery.nationalarchives.gov.uk/API/search/records?sps.searchQuery=${enc(phrase(q))}&sps.resultsPageSize=${part}&sps.page=${pageNo - 1}`,
+        { timeout: 15000 },
+      );
+      return {
+        total: d.count || 0,
+        items: (d.records || []).map((x) => row(
+          x.title || x.description, x.coveringDates || '', [x.reference, x.description, x.context].filter(Boolean).join(' · '),
+          `https://discovery.nationalarchives.gov.uk/details/r/${enc(x.id)}`,
+        )),
+      };
+    },
+    'US-Energieministerium (OSTI)': async () => {
+      const d = await fetchSource(`https://www.osti.gov/api/v1/records?q=${enc(phrase(q))}&rows=${part}&page=${pageNo}`, { timeout: 15000 });
+      return named((Array.isArray(d) ? d : [])
+        .map((x) => [x, row(x.title, day(x.publication_date), x.description, `https://www.osti.gov/biblio/${enc(x.osti_id)}`)]));
+    },
+    'NASA-Berichte': async () => {
+      const d = await fetchSource(
+        `https://ntrs.nasa.gov/api/citations/search?q=${enc(phrase(q))}&page.size=${part}&page.from=${from}`, { timeout: 15000 },
+      );
+      return named((d.results || []).map((x) => [x, row(
+        x.title, day(x.publications?.[0]?.publicationDate || x.distributionDate), x.abstract, `https://ntrs.nasa.gov/citations/${enc(x.id)}`,
+      )]));
+    },
+    'Menschenrechtsgerichtshof': async () => {
+      const r = await SOURCES.hudoc.load({ q, start: from, size: part });
+      return { total: r.total, items: r.items.map((x) => row(x.title, x.date, x.conclusion, x.url)) };
+    },
+  };
+  const names = Object.keys(loaders);
+  const results = await Promise.allSettled(names.map((n) => loaders[n]()));
+  const failedSources = names.filter((_, i) => results[i].status === 'rejected');
+  if (failedSources.length === names.length) throw results[0].reason;
+  const lists = results.map((r, i) => (r.value?.items || []).filter((x) => x.title).map((x) => ({ ...x, source: names[i] })));
+  // Taken in turns, so that no archive buries the others.
+  const items = [];
+  for (let i = 0; i < part; i += 1) for (const l of lists) if (l[i]) items.push(l[i]);
+  return {
+    items,
+    total: results.reduce((n, r) => n + (r.value?.total || 0), 0),
+    hasMore: results.some((r) => (r.value?.items.length || 0) > 0 && from + part < (r.value?.total || 0)),
+    sources: names.map((n, i) => ({ name: n, total: results[i].value?.total ?? null })),
+    failedSources,
+  };
+}
+
 const link = (title, url, description) => ({ title, url, description });
 
 // list: key of the result list that the apps read.
@@ -683,6 +771,11 @@ export const SOURCES = {
       `${about(q)} AND mediatype:texts AND (subject:NSA OR subject:Snowden OR subject:"National Security Agency")`, { start, size },
     ),
     searchUrl: (q) => `https://search.ddosecrets.com/?q=${enc(q)}`,
+  },
+  verborgen: {
+    list: 'items',
+    size: 20,
+    load: hiddenArchives,
   },
   wikileaks: {
     list: 'items',

@@ -1,167 +1,157 @@
-import 'package:weltenbibliothek/utils/wb_error_text.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+// Remote viewing as a blind test after the released SRI protocol: the target
+// is drawn and sealed first, then the notes, then the choice among four
+// pictures. Hits are compared with chance.
+
 import 'dart:async';
-import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
-
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
-import '../../../data/ursprung/originalakten.dart';
-import '../../../widgets/ursprung/original_seiten.dart';
-import '../../../utils/wb_network_image.dart';
-import '../../../widgets/wb_empty_text.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-/// 👁️ RV Trainer — Controlled Remote Viewing nach Ingo Swann
-///
-/// Stufen:
-///   1. Ideogramm + Gestalt-Wörter
-///   2. Sensorische Eindrücke (Farben, Texturen, Temperatur)
-///   3. Sketch-Canvas (vereinfacht: Notizfeld + Reveal)
-///   Reveal: zeigt echtes Target-Bild + Score (Match-Heuristik).
+import '../../../data/ursprung/originalakten.dart';
+import '../../../data/verborgene_lehren/rv_akten.dart';
+import '../../../data/verborgene_lehren/rv_ziele.dart';
+import '../../../services/rv_blindversuch.dart';
+import '../../../widgets/ursprung/original_seiten.dart';
+import '../../../widgets/wb_empty_text.dart';
+import '../../../widgets/welten/pages_bild.dart';
+import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../shared/erklaert/erklaert_screen.dart' show BildZeile;
+import '../../shared/original/original_leser_screen.dart';
+
 class RvTrainerScreen extends StatefulWidget {
-  const RvTrainerScreen({super.key});
+  const RvTrainerScreen({
+    super.key,
+    this.world = WBWorld.ursprung,
+    this.neueRunde = RvRunde.neu,
+    this.speicher = const RvSpeicher(),
+  });
+
+  final WBWorld world;
+
+  /// Draws a round; tests hand in a fixed one.
+  final RvRunde Function() neueRunde;
+  final RvSpeicher speicher;
 
   @override
   State<RvTrainerScreen> createState() => _RvTrainerScreenState();
 }
 
-class _RvTrainerScreenState extends State<RvTrainerScreen> {
-  static const _cyan = Color(0xFF00E9BB);
-  static const _bgDeep = Color(0xFF090705);
+/// Steps of one round.
+enum _Schritt { start, form, sinne, einzelheiten, zeichnen, waehlen, ergebnis }
 
-  bool _loading = true;
-  String? _error;
-  Map<String, dynamic>? _target; // {id, target_number}
-  Map<String, dynamic>? _revealed; // full target after reveal
-  int _stage = 0; // 0=intro, 1=stage1, 2=stage2, 3=stage3, 4=reveal
-  final _gestaltCtrl = TextEditingController();
-  final _sensoryCtrl = TextEditingController();
-  final _sketchCtrl = TextEditingController();
-  int _score = 0;
-  DateTime? _startedAt;
+class _RvTrainerScreenState extends State<RvTrainerScreen> {
+  static const _bgDeep = Color(0xFF090705);
+  static const _text =
+      TextStyle(color: Colors.white70, fontSize: 15, height: 1.45);
+  static const _soft =
+      TextStyle(color: Colors.white54, fontSize: 14, height: 1.4);
+
+  final _formCtrl = TextEditingController();
+  final _sinneCtrl = TextEditingController();
+  final _einzelCtrl = TextEditingController();
+  final _striche = <List<Offset>>[];
+
+  /// Fixed before the first note. Nothing of it is shown until the choice.
+  late RvRunde _runde = widget.neueRunde();
+  _Schritt _schritt = _Schritt.start;
+  RvVerlauf _verlauf = const RvVerlauf();
+  RvZiel? _wahl;
+
+  Color get _cyan => widget.world == WBWorld.ursprung
+      ? const Color(0xFF00E9BB)
+      : context.wb.palette(widget.world).primary;
+
+  /// Small letters need a lighter tone than the violet of Energie.
+  Color get _hell =>
+      widget.world == WBWorld.ursprung ? _cyan : const Color(0xFFEBBE3A);
 
   @override
   void initState() {
     super.initState();
-    _loadTarget();
+    _ladeVerlauf();
   }
 
   @override
   void dispose() {
-    _gestaltCtrl.dispose();
-    _sensoryCtrl.dispose();
-    _sketchCtrl.dispose();
+    _formCtrl.dispose();
+    _sinneCtrl.dispose();
+    _einzelCtrl.dispose();
     super.dispose();
   }
 
-  Future<void> _loadTarget() async {
+  Future<void> _ladeVerlauf() async {
+    final v = await widget.speicher.lade();
+    if (mounted) setState(() => _verlauf = v);
+  }
+
+  void _weiter() {
+    FocusScope.of(context).unfocus();
+    final next = _Schritt.values[_schritt.index + 1];
+    if (next == _Schritt.waehlen) {
+      unawaited(widget.speicher.merkeAufgedeckt());
+    }
+    setState(() => _schritt = next);
+  }
+
+  Future<void> _waehle(RvZiel z) async {
+    if (_wahl != null) return;
     setState(() {
-      _loading = true;
-      _error = null;
+      _wahl = z;
+      _schritt = _Schritt.ergebnis;
     });
-    try {
-      final client = Supabase.instance.client;
-      final res =
-          await client.from('rv_targets').select('id,target_number').limit(200);
-      final list = (res as List).cast<Map<String, dynamic>>();
-      if (list.isEmpty) throw 'Keine Ziele zum Üben in der Datenbank';
-      list.shuffle();
-      if (!mounted) return;
-      setState(() {
-        _target = list.first;
-        _stage = 0;
-        _loading = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _error = wbErrorText(e);
-        _loading = false;
-      });
-    }
+    final v = await widget.speicher.speichere(RvDurchgang(
+      wann: DateTime.now(),
+      ziel: _runde.zielBild.id,
+      wahl: z.id,
+      notiz: _notiz,
+    ));
+    if (mounted) setState(() => _verlauf = v);
   }
 
-  Future<void> _reveal() async {
-    if (_target == null) return;
-    setState(() => _loading = true);
-    try {
-      final client = Supabase.instance.client;
-      final res = await client
-          .from('rv_targets')
-          .select('*')
-          .eq('id', _target!['id'])
-          .limit(1);
-      final list = (res as List).cast<Map<String, dynamic>>();
-      if (list.isEmpty) throw 'Target nicht gefunden';
-      final t = list.first;
+  String get _notiz => [
+        _formCtrl.text.trim(),
+        _sinneCtrl.text.trim(),
+        _einzelCtrl.text.trim(),
+      ].where((s) => s.isNotEmpty).join('\n');
 
-      // Simple match heuristic: count keyword overlap.
-      final all = <String>{};
-      for (final k
-          in (t['gestalt_keywords'] as List? ?? const []).cast<String>()) {
-        all.add(k.toLowerCase());
-      }
-      for (final k
-          in (t['sensory_keywords'] as List? ?? const []).cast<String>()) {
-        all.add(k.toLowerCase());
-      }
-      final response =
-          ('${_gestaltCtrl.text} ${_sensoryCtrl.text} ${_sketchCtrl.text}')
-              .toLowerCase();
-      int hits = 0;
-      for (final k in all) {
-        if (k.length >= 3 && response.contains(k)) hits++;
-      }
-      final pct =
-          all.isEmpty ? 0 : ((hits / all.length) * 100).clamp(0, 100).round();
-
-      if (!mounted) return;
-      setState(() {
-        _revealed = t;
-        _score = pct;
-        _stage = 4;
-        _loading = false;
-      });
-
-      try {
-        final user = client.auth.currentUser;
-        if (user != null && _target != null) {
-          final secs = _startedAt == null
-              ? null
-              : DateTime.now().difference(_startedAt!).inSeconds;
-          await client.from('rv_sessions').insert({
-            'user_id': user.id,
-            'target_id': _target!['id'],
-            'stage1_response': {'gestalt': _gestaltCtrl.text.trim()},
-            'stage2_response': {'sensory': _sensoryCtrl.text.trim()},
-            'stage3_sketch_url': null, // text description only
-            'score_percent': pct,
-            'session_mode': 'training',
-            'duration_seconds': secs,
-          });
-        }
-      } catch (_) {/* non-fatal */}
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _error = wbErrorText(e);
-        _loading = false;
-      });
-    }
+  void _nochmal() {
+    _formCtrl.clear();
+    _sinneCtrl.clear();
+    _einzelCtrl.clear();
+    setState(() {
+      _striche.clear();
+      _wahl = null;
+      _runde = widget.neueRunde();
+      _schritt = _Schritt.start;
+    });
   }
 
-  void _next() {
-    if (_stage == 0) {
-      _startedAt = DateTime.now();
-      setState(() => _stage = 1);
-    } else if (_stage < 3) {
-      setState(() => _stage++);
-    } else {
-      _reveal();
-    }
+  Future<void> _loesche() async {
+    final ja = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Alle Durchgänge löschen?'),
+        content: const Text(
+            'Deine Treffer und Notizen auf diesem Gerät sind dann weg.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Behalten')),
+          FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('Löschen')),
+        ],
+      ),
+    );
+    if (ja != true) return;
+    await widget.speicher.loesche();
+    await _ladeVerlauf();
   }
 
   /// Loads the user's past RV sessions and shows aggregate stats + history.
-  Future<void> _showStats() async {
+  Future<void> _showAlterVerlauf() async {
     final client = Supabase.instance.client;
     final user = client.auth.currentUser;
     if (user == null) {
@@ -223,15 +213,15 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                 width: 40,
                 height: 4,
                 decoration: WBBoxDecoration(
-                  world: WBWorld.ursprung,
+                  world: widget.world,
                   color: _cyan.withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Dein Verlauf',
+            Text(
+              'Ältere Übungen mit Stichwörtern',
               style: TextStyle(
                 color: _cyan,
                 fontSize: 14,
@@ -247,8 +237,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               )
             else if (count == 0)
               WBEmptyText(
-                'Noch keine Übung. Schließ einen Durchgang ab, '
-                'um deine Trefferquote zu verfolgen.',
+                'Hier stehen nur Übungen aus der ersten Fassung. Damals wurde '
+                'nach Stichwörtern gezählt.',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.6), height: 1.5),
               )
@@ -286,7 +276,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
         decoration: WBBoxDecoration(
-          world: WBWorld.ursprung,
+          world: widget.world,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: _cyan.withValues(alpha: 0.25)),
           gradient: LinearGradient(
@@ -350,7 +340,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: WBBoxDecoration(
-              world: WBWorld.ursprung,
+              world: widget.world,
               color: scoreColor.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
@@ -369,402 +359,532 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return WBScaffold(
-      world: WBWorld.ursprung,
-      backgroundColor: _bgDeep,
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
+  Widget build(BuildContext context) => WBScaffold(
+        world: widget.world,
         backgroundColor: _bgDeep,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: _cyan),
-        title: const Text('Fernwahrnehmung üben',
-            maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: [
-          IconButton(
-            tooltip: 'Dein Verlauf',
-            icon: const Icon(Icons.insights_rounded, color: _cyan),
-            onPressed: _showStats,
-          ),
-          if (_stage == 4)
-            IconButton(
-              tooltip: 'Aktualisieren',
-              icon: const Icon(Icons.refresh, color: _cyan),
-              onPressed: () {
-                _gestaltCtrl.clear();
-                _sensoryCtrl.clear();
-                _sketchCtrl.clear();
-                _revealed = null;
-                _loadTarget();
-              },
-            ),
-        ],
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: _loading
-              ? const WBLoading(world: WBWorld.ursprung)
-              : _error != null
-                  ? WBErrorState(
-                      world: WBWorld.ursprung,
-                      message: _error!,
-                      onRetry: _loadTarget,
-                    )
-                  : _buildStage(),
+        appBar: AppBar(
+          flexibleSpace: WBAppBarWall(world: widget.world),
+          backgroundColor: _bgDeep,
+          elevation: 0,
+          iconTheme: IconThemeData(color: _cyan),
+          title: const Text('Fernwahrnehmung üben',
+              maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
-      ),
-    );
-  }
+        body: SafeArea(child: _seite()),
+      );
 
-  Widget _buildStage() {
-    if (_stage == 0) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _seite() => switch (_schritt) {
+        _Schritt.start => _start(),
+        _Schritt.form => _notizSeite(
+            'Schritt 1: Form',
+            'Was kommt zuerst? Form, Größe, Material. Kurze Wörter reichen.',
+            'groß, hart, senkrecht, hell',
+            _formCtrl),
+        _Schritt.sinne => _notizSeite(
+            'Schritt 2: Sinne',
+            'Farben, Oberfläche, warm oder kalt, Geräusche, Gerüche.',
+            'warm, beige, sandig, leise',
+            _sinneCtrl),
+        _Schritt.einzelheiten => _notizSeite(
+            'Schritt 3: Einzelheiten',
+            'Beschreib, was du genauer siehst. Rate nicht, was es ist.',
+            'drei spitze Formen in einer Reihe',
+            _einzelCtrl),
+        _Schritt.zeichnen => _zeichnen(),
+        _Schritt.waehlen => _waehlen(),
+        _Schritt.ergebnis => _ergebnis(),
+      };
+
+  Widget _liste(List<Widget> children) => ListView(
+        key: ValueKey(_schritt),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        children: children,
+      );
+
+  Widget _knopf(String text, VoidCallback onTap) => ElevatedButton(
+        onPressed: onTap,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: _cyan,
+          foregroundColor:
+              widget.world == WBWorld.ursprung ? _bgDeep : Colors.white,
+          minimumSize: const Size(0, 52),
+          shape: WBSlabShape(borderRadius: BorderRadius.circular(14)),
+        ),
+        child: Text(text,
+            textAlign: TextAlign.center,
+            style:
+                const TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0)),
+      );
+
+  Widget _kasten(Widget child) => Container(
+        padding: const EdgeInsets.all(18),
+        decoration: WBBoxDecoration(
+          world: widget.world,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: _cyan.withValues(alpha: 0.30)),
+          color: _cyan.withValues(alpha: 0.06),
+        ),
+        child: child,
+      );
+
+  Widget _siegel() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: WBBoxDecoration(
-              world: WBWorld.ursprung,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: _cyan.withValues(alpha: 0.30)),
-              gradient: LinearGradient(
-                colors: [
-                  _cyan.withValues(alpha: 0.10),
-                  _bgDeep,
-                ],
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Verstecktes Bild Nummer',
-                  style: TextStyle(
-                    color: _cyan.withValues(alpha: 0.7),
-                    letterSpacing: 0,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _target?['target_number']?.toString() ?? '????',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 48,
-                    fontWeight: FontWeight.w200,
-                    letterSpacing: 0,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Hinter der Nummer steckt ein Bild, das du noch nicht siehst. '
-                  'Schreib auf, was dir als Erstes einfällt.',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.6),
-                    fontSize: 14,
-                    height: 1.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.remove_red_eye,
-                  size: 64,
-                  color: _cyan.withValues(alpha: 0.6),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Drei Schritte nach Ingo Swann.\nDann siehst du das Bild.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.7),
-                    height: 1.6,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          ElevatedButton(
-            onPressed: _next,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: _cyan,
-              foregroundColor: _bgDeep,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: WBSlabShape(
-                borderRadius: BorderRadius.circular(14),
-              ),
-            ),
-            child: const Text(
-              'Starten',
-              style: TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0),
-            ),
-          ),
+          Text('Das Siegel dieser Runde',
+              style: TextStyle(color: _hell, fontSize: 14)),
+          const SizedBox(height: 4),
+          SelectableText(_runde.siegel,
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 14, height: 1.4)),
         ],
       );
-    }
 
-    if (_stage == 4) {
-      final imageUrl = _revealed?['target_image_url'] as String?;
-      final name = _revealed?['target_name'] as String? ?? '';
-      final cat = _revealed?['target_category'] as String? ?? '';
-      final desc = _revealed?['target_description'] as String? ?? '';
-      return SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _start() => _liste([
+        const Text(
+          'Das Ziel steht schon fest, du siehst es nur noch nicht. Es ist '
+          'ein echtes Foto von einem Ort, einem Tier oder einem Ding. '
+          'Schreib und zeichne, was dir dazu in den Sinn kommt. Danach '
+          'suchst du es unter vier Bildern.',
+          style: _text,
+        ),
+        const SizedBox(height: 16),
+        _knopf('Starten', _weiter),
+        const SizedBox(height: 18),
+        _kasten(Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: WBBoxDecoration(
-                world: WBWorld.ursprung,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: _cyan.withValues(alpha: 0.40)),
-                gradient: LinearGradient(
-                  colors: [
-                    _cyan.withValues(alpha: 0.18),
-                    _bgDeep,
-                  ],
-                ),
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    'Treffer',
-                    style: TextStyle(
-                      color: _cyan.withValues(alpha: 0.7),
-                      letterSpacing: 0,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '$_score%',
-                    style: const TextStyle(
-                      color: _cyan,
-                      fontSize: 64,
-                      fontWeight: FontWeight.w200,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'So entsteht die Zahl: Zu jedem Bild gehört eine Liste '
-                    'mit Stichwörtern. Gezählt wird, wie viele davon in '
-                    'deinem Text vorkommen. Wer viel schreibt, trifft leichter '
-                    'ein Wort, und ein treffendes anderes Wort zählt nicht. '
-                    'Schau deshalb selbst, was passt.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        color: Colors.white70, fontSize: 14, height: 1.45),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (imageUrl != null && imageUrl.isNotEmpty)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Image(
-                  image: wbNetworkImage(imageUrl),
-                  height: 200,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(
-                    height: 200,
-                    color: Colors.white.withValues(alpha: 0.05),
-                    child: const Icon(
-                      Icons.broken_image,
-                      color: Colors.white24,
-                      size: 48,
-                    ),
-                  ),
-                ),
-              ),
-            const SizedBox(height: 12),
-            Text(
-              name,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-            Text(
-              cat,
-              style: TextStyle(
-                color: _cyan,
-                fontSize: 14,
-                letterSpacing: 0,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              desc,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.7),
-                height: 1.6,
-              ),
-            ),
-            const SizedBox(height: 20),
-            _summary('Schritt 1: Form', _gestaltCtrl.text),
-            _summary('Schritt 2: Sinne', _sensoryCtrl.text),
-            _summary('Schritt 3: Einzelheiten', _sketchCtrl.text),
-            const SizedBox(height: 16),
-            const OriginalSeiten(
-              titel: 'So sahen die echten Versuche aus',
-              text: 'Für die CIA und die US-Armee zeichneten Versuchspersonen '
-                  'in den 1970er Jahren Orte, die sie nicht kannten. Hier '
-                  'sind zwei Skizzen aus den freigegebenen Akten und das, was '
-                  'die Prüfer dazu schrieben. Vergleich sie mit deinem '
-                  'eigenen Versuch.',
-              bilder: fernwahrnehmungSkizzen,
+            _siegel(),
+            const SizedBox(height: 8),
+            const Text(
+              'Diese Zeichen sind aus dem Ziel errechnet. Nach deiner Wahl '
+              'kannst du nachprüfen, dass niemand es ausgetauscht hat.',
+              style: _soft,
             ),
           ],
+        )),
+        const WissenTitel('Deine Treffer'),
+        _statistik(),
+        const WissenTitel('So lief es bei den echten Versuchen'),
+        const Text(
+          'Ab den 1970er Jahren bezahlten die CIA und die US-Armee solche '
+          'Versuche in Kalifornien. Die Akten sind heute frei.',
+          style: _text,
         ),
-      );
-    }
+        _akten(),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            style: TextButton.styleFrom(
+                foregroundColor: Colors.white70,
+                minimumSize: const Size(48, 48),
+                padding: EdgeInsets.zero),
+            onPressed: _showAlterVerlauf,
+            child: const Text('Ältere Übungen ansehen'),
+          ),
+        ),
+      ]);
 
-    final stageInfo = {
-      1: const _StageInfo(
-        'Schritt 1: Form',
-        'Was kommt zuerst? Form, Größe, Material. Kurze Wörter reichen.',
-        'z.B. „groß, hart, vertikal, hell"',
-      ),
-      2: const _StageInfo(
-        'Schritt 2: Sinne',
-        'Farben, Oberfläche, warm oder kalt, Geräusche, Gerüche.',
-        'z.B. „warm, beige, sandig, leise, trocken"',
-      ),
-      3: const _StageInfo(
-        'Schritt 3: Einzelheiten',
-        'Beschreib, was du genauer siehst.',
-        'z.B. „dreieckige Form, drei in einer Reihe, Wüstenboden"',
-      ),
-    }[_stage]!;
+  Widget _akten() => Column(children: [
+        for (final a in rvAkten)
+          BildZeile(
+            titel: a.titel,
+            unter: a.unter,
+            onTap: () => oeffneOriginal(context, widget.world,
+                a.fund.werk(erklaerungen: a.erklaerungen)),
+          ),
+      ]);
 
-    final ctrl = _stage == 1
-        ? _gestaltCtrl
-        : _stage == 2
-            ? _sensoryCtrl
-            : _sketchCtrl;
-
+  Widget _statistik() {
+    final s = RvStatistik.aus(_verlauf);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          stageInfo.title,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.w300,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          stageInfo.description,
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.6),
-            height: 1.5,
-          ),
-        ),
-        const SizedBox(height: 16),
-        Expanded(
-          child: TextField(
-            controller: ctrl,
-            maxLines: null,
-            expands: true,
-            textAlignVertical: TextAlignVertical.top,
-            style: const TextStyle(color: Colors.white, height: 1.5),
-            decoration: InputDecoration(
-              hintText: stageInfo.hint,
-              hintStyle: TextStyle(
-                color: Colors.white.withValues(alpha: 0.6),
-              ),
-              filled: true,
-              fillColor: Colors.white.withValues(alpha: 0.04),
-              border: WBInsetBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: _cyan.withValues(alpha: 0.20)),
-              ),
-              enabledBorder: WBInsetBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: _cyan.withValues(alpha: 0.20)),
-              ),
-              focusedBorder: WBInsetBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: _cyan.withValues(alpha: 0.6)),
-              ),
+        if (s.anzahl > 0) ...[
+          Text('${s.treffer} von ${s.anzahl} richtig',
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 10),
+          Semantics(
+            label: 'Deine Trefferquote ${(s.quote * 100).round()} Prozent, '
+                'beim Raten 25 Prozent',
+            child: ExcludeSemantics(
+              child: _Balken(quote: s.quote, farbe: _cyan),
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: _next,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: _cyan,
-            foregroundColor: _bgDeep,
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            shape: WBSlabShape(
-              borderRadius: BorderRadius.circular(12),
+          const SizedBox(height: 8),
+        ],
+        Text(s.erklaerung, style: _text),
+        if (s.abgebrochen > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              s.abgebrochen == 1
+                  ? 'Einmal hast du die Bilder gesehen und nicht gewählt. '
+                      'Das zählt hier nicht mit, steht aber da.'
+                  : '${s.abgebrochen} Mal hast du die Bilder gesehen und '
+                      'nicht gewählt. Das zählt hier nicht mit, steht aber '
+                      'da.',
+              style: _soft,
             ),
           ),
-          child: Text(
-            _stage < 3 ? 'Weiter' : 'Bild zeigen',
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0,
+        if (_verlauf.aufgedeckt > 0)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                  foregroundColor: Colors.white54,
+                  minimumSize: const Size(48, 48),
+                  padding: EdgeInsets.zero),
+              onPressed: _loesche,
+              child: const Text('Von vorn zählen'),
             ),
           ),
-        ),
       ],
     );
   }
 
-  Widget _summary(String label, String value) {
-    if (value.trim().isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: 12),
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: WBBoxDecoration(
-          world: WBWorld.ursprung,
-          color: Colors.white.withValues(alpha: 0.03),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: _cyan.withValues(alpha: 0.15)),
-        ),
+  Widget _notizSeite(
+          String titel, String text, String hint, TextEditingController c) =>
+      Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              label,
-              style: TextStyle(
-                color: _cyan.withValues(alpha: 0.7),
-                fontSize: 12,
-                letterSpacing: 0,
-                fontWeight: FontWeight.w700,
+            Text(titel,
+                style: const TextStyle(color: Colors.white, fontSize: 20)),
+            const SizedBox(height: 6),
+            Text(text, style: _text),
+            const SizedBox(height: 14),
+            Expanded(
+              child: TextField(
+                key: ValueKey(_schritt),
+                controller: c,
+                maxLines: null,
+                expands: true,
+                textAlignVertical: TextAlignVertical.top,
+                style: const TextStyle(color: Colors.white, height: 1.5),
+                decoration: InputDecoration(
+                  hintText: hint,
+                  hintStyle: const TextStyle(color: Colors.white38),
+                  filled: true,
+                  fillColor: Colors.white.withValues(alpha: 0.04),
+                  border: WBInsetBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: _cyan.withValues(alpha: 0.4)),
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              value,
-              style: const TextStyle(color: Colors.white70, height: 1.5),
-            ),
+            const SizedBox(height: 12),
+            _knopf('Weiter', _weiter),
           ],
         ),
+      );
+
+  Widget _zeichnen() => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text('Schritt 4: Zeichnen',
+                style: TextStyle(color: Colors.white, fontSize: 20)),
+            const SizedBox(height: 6),
+            const Text(
+                'Zeichne mit dem Finger, was du siehst. Ein paar '
+                'Striche reichen.',
+                style: _text),
+            const SizedBox(height: 14),
+            Expanded(
+              child: Semantics(
+                label: 'Zeichenfläche',
+                child: GestureDetector(
+                  onPanStart: (d) =>
+                      setState(() => _striche.add([d.localPosition])),
+                  onPanUpdate: (d) =>
+                      setState(() => _striche.last.add(d.localPosition)),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: CustomPaint(
+                      painter: _Skizze(_striche, _striche.length),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (_striche.isNotEmpty)
+              TextButton(
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.white70,
+                    minimumSize: const Size(48, 48)),
+                onPressed: () => setState(_striche.removeLast),
+                child: const Text('Letzten Strich löschen'),
+              ),
+            const SizedBox(height: 12),
+            _knopf('Vier Bilder zeigen', _weiter),
+          ],
+        ),
+      );
+
+  Widget _waehlen() => _liste([
+        const Text('Welches Bild war dein Ziel?',
+            style: TextStyle(color: Colors.white, fontSize: 20)),
+        const SizedBox(height: 6),
+        const Text(
+          'Vergleich mit deinen Notizen und tipp auf das Bild, das am besten '
+          'passt. Du hast eine Wahl.',
+          style: _text,
+        ),
+        const SizedBox(height: 14),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          children: [
+            for (final z in _runde.bilder)
+              Semantics(
+                button: true,
+                label: z.text,
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: InkWell(
+                    key: ValueKey('wahl_${z.id}'),
+                    onTap: () => _waehle(z),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: PagesBild(z.datei),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        _eigenes(),
+      ]);
+
+  Widget _ergebnis() {
+    final ziel = _runde.zielBild;
+    final wahl = _wahl!;
+    final treffer = wahl.id == ziel.id;
+    return _liste([
+      Semantics(
+        liveRegion: true,
+        child: Text(treffer ? 'Treffer' : 'Diesmal nicht',
+            style: TextStyle(
+                color: treffer ? _hell : Colors.white,
+                fontSize: 28,
+                fontWeight: FontWeight.w600)),
       ),
+      const SizedBox(height: 4),
+      Text(
+        treffer
+            ? 'Du hast das richtige Bild gefunden. Ein einzelner Treffer '
+                'gelingt durch Raten in einem von vier Fällen.'
+            : 'Das hier war das Ziel:',
+        style: _text,
+      ),
+      const SizedBox(height: 12),
+      _bildMitText(ziel),
+      if (!treffer) ...[
+        const SizedBox(height: 8),
+        const Text('Das hast du gewählt:', style: _text),
+        const SizedBox(height: 8),
+        _bildMitText(wahl),
+      ],
+      const SizedBox(height: 10),
+      _knopf('Nächster Durchgang', _nochmal),
+      const WissenTitel('Deine Treffer'),
+      _statistik(),
+      const WissenTitel('Deine Notizen'),
+      _eigenes(),
+      const WissenTitel('War alles ehrlich?'),
+      _kasten(Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _siegel(),
+          const SizedBox(height: 10),
+          Text('Dieser Satz war versiegelt',
+              style: TextStyle(color: _hell, fontSize: 14)),
+          const SizedBox(height: 4),
+          SelectableText(_runde.klartext,
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 14, height: 1.4)),
+          const SizedBox(height: 8),
+          Text(
+            RvRunde.passt(_runde.klartext, _runde.siegel)
+                ? 'Beides passt zusammen. Du kannst es mit jedem '
+                    'SHA-256-Rechner im Internet selbst nachrechnen.'
+                : 'Das passt nicht zusammen. Bitte zähl diesen Durchgang '
+                    'nicht.',
+            style: _soft,
+          ),
+        ],
+      )),
+      const SizedBox(height: 16),
+      OriginalSeiten(
+        world: widget.world,
+        titel: 'So sahen die echten Versuche aus',
+        text: 'Für die CIA und die US-Armee zeichneten Versuchspersonen '
+            'in den 1970er Jahren Orte, die sie nicht kannten. Hier '
+            'sind zwei Skizzen aus den freigegebenen Akten und das, was '
+            'die Prüfer dazu schrieben. Vergleich sie mit deinem '
+            'eigenen Versuch.',
+        bilder: fernwahrnehmungSkizzen,
+      ),
+      _akten(),
+    ]);
+  }
+
+  Widget _bildMitText(RvZiel z) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            image: true,
+            label: z.text,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: AspectRatio(aspectRatio: 4 / 3, child: PagesBild(z.datei)),
+            ),
+          ),
+          const SizedBox(height: 6),
+          ExcludeSemantics(child: Text(z.text, style: _soft)),
+          QuelleLink(z.herkunft, z.url),
+        ],
+      );
+
+  /// Own notes and the sketch.
+  Widget _eigenes() {
+    if (_notiz.isEmpty && _striche.isEmpty) {
+      return const Text('Du hast nichts aufgeschrieben.', style: _soft);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_notiz.isNotEmpty) Text(_notiz, style: _text),
+        if (_striche.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Semantics(
+            image: true,
+            label: 'Deine Zeichnung',
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: CustomPaint(
+                    painter:
+                        _Skizze(_striche, _striche.length, einpassen: true)),
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
 
-class _StageInfo {
-  final String title;
-  final String description;
-  final String hint;
-  const _StageInfo(this.title, this.description, this.hint);
+/// Own rate as a bar, with a mark where guessing alone ends up.
+class _Balken extends StatelessWidget {
+  const _Balken({required this.quote, required this.farbe});
+
+  final double quote;
+  final Color farbe;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 22,
+            child: LayoutBuilder(
+              builder: (_, c) => Stack(children: [
+                Positioned.fill(
+                  top: 5,
+                  bottom: 5,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: ColoredBox(
+                      color: Colors.white12,
+                      child: FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: quote.clamp(0.0, 1.0),
+                        child: ColoredBox(color: farbe),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: c.maxWidth * RvStatistik.chance - 1,
+                  top: 0,
+                  bottom: 0,
+                  width: 2,
+                  child: const ColoredBox(color: Colors.white),
+                ),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+              'Du ${(quote * 100).round()} Prozent, der weiße Strich zeigt '
+              'das Raten mit 25 Prozent',
+              style: const TextStyle(color: Colors.white54, fontSize: 14)),
+        ],
+      );
+}
+
+/// Strokes of the finger. [einpassen] scales the sketch into the area.
+class _Skizze extends CustomPainter {
+  _Skizze(this.striche, this.anzahl, {this.einpassen = false});
+
+  final List<List<Offset>> striche;
+  final int anzahl;
+  final bool einpassen;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..clipRect(Offset.zero & size)
+      ..drawRect(Offset.zero & size, Paint()..color = const Color(0xFFF3EEE2));
+    final punkte = [for (final s in striche) ...s];
+    if (punkte.isEmpty) return;
+    if (einpassen) {
+      var b = Rect.fromPoints(punkte.first, punkte.first);
+      for (final p in punkte) {
+        b = b.expandToInclude(Rect.fromPoints(p, p));
+      }
+      b = b.inflate(12);
+      final f = (size.width / b.width) < (size.height / b.height)
+          ? size.width / b.width
+          : size.height / b.height;
+      canvas
+        ..translate(
+            (size.width - b.width * f) / 2, (size.height - b.height * f) / 2)
+        ..scale(f)
+        ..translate(-b.left, -b.top);
+    }
+    final stift = Paint()
+      ..color = const Color(0xFF1E1B16)
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+    for (final s in striche) {
+      if (s.length == 1) {
+        canvas.drawCircle(s.first, 1.5, stift);
+        continue;
+      }
+      final path = Path()..moveTo(s.first.dx, s.first.dy);
+      for (final p in s.skip(1)) {
+        path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(path, stift);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Skizze old) => true;
 }

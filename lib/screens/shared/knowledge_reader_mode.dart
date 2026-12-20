@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import '../../models/knowledge_extended_models.dart';
 import '../../services/annotation_service.dart'; // 🖍️ L3 Highlight + Notiz
 import '../../data/wissen/artikel_beilage.dart';
+import '../../services/eine_ebene_tiefer.dart';
 import '../../services/lesestelle.dart';
 import '../../services/storage_service.dart';
 import '../../services/unified_knowledge_service.dart';
@@ -13,6 +14,7 @@ import '../../widgets/wissen/artikel_bild.dart';
 import '../../widgets/wissen/artikel_text.dart';
 import '../../widgets/wissen/lese_begleiter.dart';
 import '../wissen/artikel_verweise.dart';
+import '../wissen/eine_ebene_tiefer_screen.dart';
 import 'akten/akten_screen.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -532,6 +534,21 @@ class _KnowledgeReaderModeState extends State<KnowledgeReaderMode> {
                           ],
                         );
                       },
+                    ),
+                  ),
+                ),
+
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverToBoxAdapter(
+                    child: EbeneTieferKnopf(
+                      world: world,
+                      thema: tieferFuerArtikel(
+                        id: widget.entry.id,
+                        titel: widget.entry.title,
+                        beschreibung: widget.entry.description,
+                        text: widget.entry.fullContent,
+                      ),
                     ),
                   ),
                 ),

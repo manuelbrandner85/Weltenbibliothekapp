@@ -10,6 +10,12 @@ import '../../data/raunaechte.dart';
 import '../../data/sternnamen.dart';
 import '../../screens/achievements_screen.dart';
 import '../../screens/daily_challenges_screen.dart';
+import '../../screens/energie/verborgene_lehren/geheimlehren_screen.dart';
+import '../../screens/energie/verborgene_lehren/meister_screen.dart';
+import '../../screens/energie/verborgene_lehren/mysterien_screen.dart';
+import '../../screens/energie/verborgene_lehren/nahtod_screen.dart';
+import '../../screens/energie/verborgene_lehren/traumwissen_screen.dart';
+import '../../screens/energie/verborgene_lehren/verborgene_lehren_screen.dart';
 import '../../screens/energie/calculators/audio_meditation_screen.dart';
 import '../../screens/energie/chakra_hub_screen.dart';
 import '../../screens/energie/energie_day_screen.dart';
@@ -25,6 +31,12 @@ import '../../screens/materie/recherche_tief/tiefer_graben_screen.dart';
 import '../../screens/materie/spurensuche_screen.dart';
 import '../../screens/materie/tools/osint_tools_hub.dart';
 import '../../screens/materie/ufo_sightings_screen.dart';
+import '../../screens/materie/verborgen/antrag_screen.dart';
+import '../../screens/materie/verborgen/darknet_screen.dart';
+import '../../screens/materie/verborgen/orte_oben_screen.dart';
+import '../../screens/materie/verborgen/sperrfrist_screen.dart';
+import '../../screens/materie/verborgen/verborgene_akten_screen.dart';
+import '../../screens/materie/verborgen/verborgene_recherche_screen.dart';
 import '../../screens/materie/verstehen_screen.dart';
 import '../../screens/materie/world_today_screen.dart';
 import '../../screens/mein_wissen/themen_wache_screen.dart';
@@ -42,6 +54,7 @@ import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/noch_nicht_gesendet_screen.dart';
 import '../../screens/shared/notification_center_screen.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
+import '../../screens/shared/versiegelt/versiegelte_akte_screen.dart';
 import '../../screens/shared/welt_live_chat_screen.dart';
 import '../../screens/shared/world_learn_screen.dart';
 import '../../screens/shared/world_news_screen.dart';
@@ -73,6 +86,12 @@ import '../../screens/ursprung/tools/ursprung_tools.dart';
 import '../../screens/ursprung/ursprung_research_tab.dart';
 import '../../screens/ursprung/ursprung_timeline_screen.dart';
 import '../../screens/ursprung/wortlinie_screen.dart';
+import '../../screens/ursprung/vergessen/entdeckung_screen.dart';
+import '../../screens/ursprung/vergessen/kuesten_screen.dart';
+import '../../screens/ursprung/vergessen/sprachen_screen.dart';
+import '../../screens/ursprung/vergessen/tafel_screen.dart';
+import '../../screens/ursprung/vergessen/urhimmel_screen.dart';
+import '../../screens/ursprung/vergessen/vergessen_screen.dart';
 import '../../screens/vorhang/botschaften/botschaften_screen.dart';
 import '../../screens/vorhang/gespraech_screen.dart';
 import '../../screens/vorhang/verhandlung_screen.dart';
@@ -88,6 +107,7 @@ import '../../screens/vorhang/tools/vorhang_tools.dart';
 import '../../screens/vorhang/unseen/unseen_screen.dart';
 import '../../screens/vorhang/vorhang_map_tab.dart';
 import '../../screens/vorhang/vorhang_symbol_decoder_screen.dart';
+import '../../screens/vorhang/wissen/wissen_seiten.dart';
 import '../../screens/wissen/lernkarten_screen.dart';
 import '../../screens/wissen/wissen_screen.dart';
 import '../../theme/wb_cinematic_tokens.dart' show WBWorld;
@@ -132,6 +152,12 @@ List<SuchTreffer> suchWerkzeuge() => [
 List<SuchTreffer> _seitenDerApp() => [
       _w('', 'Frag die Bibliothek', 'Antworten mit Fundstellen',
           () => const WissenScreen(), 'KI Frage Antwort'),
+      _w(
+          '',
+          'Die versiegelte Akte',
+          'Jede Woche ein echter Fall hinter einem Rätsel',
+          () => const VersiegelteAkteScreen(world: WBWorld.neutral),
+          'Rätsel Geheimschrift Fälschung Siegel Wochenrätsel'),
       _w(
           '',
           'Profil und Einstellungen',
@@ -226,6 +252,74 @@ List<SuchTreffer> _materie() => [
           () => const KaninchenbauScreen(), 'Kaninchenbau'),
       _w(
           'materie',
+          'Darknet und Deep Web',
+          'Geprüfte Türen, Gerichtsakten, Legenden',
+          () => const DarknetScreen(),
+          'Tor Onion Zwiebel dunkles Netz'),
+      _w(
+          'materie',
+          'Unter der Oberfläche',
+          'Drei Ebenen des Netzes mit echten Zielen',
+          () => const OberflaecheScreen(),
+          'Deep Web Datenbanken Register'),
+      _w('materie', 'Geprüfte Türen', 'Seriöse Seiten im Tor-Netz',
+          () => const TuerenScreen(), 'Onion Darknet Adresse'),
+      _w('materie', 'Darknet-Akten', 'Was Ermittler und Gerichte schrieben',
+          () => const DarknetAktenScreen(), 'Urteil FBI BKA Marktplatz'),
+      _w(
+          'materie',
+          'Legenden des Darknets',
+          'Cicada 3301, Red Rooms, Marianas Web',
+          () => const DarknetLegendenScreen(),
+          'Mythos Rätsel'),
+      _w(
+          'materie',
+          'Nur Verborgenes suchen',
+          'Archive, die Suchmaschinen kaum zeigen',
+          () => const VerborgeneRechercheScreen(),
+          'Recherche Archive Datenbanken'),
+      _w(
+          'materie',
+          'Verborgene Akten',
+          'Geschwärztes, geheime Patente, Tonbänder',
+          () => const VerborgeneAktenScreen(),
+          'geheim freigegeben'),
+      _w(
+          'materie',
+          'Unter der Schwärzung',
+          'Dieselbe Seite, erst schwarz, dann offen',
+          () => const SchwaerzungScreen(),
+          'geschwärzt Kennedy CIA vergleichen'),
+      _w(
+          'materie',
+          'Die Sperre läuft ab',
+          'Wann welche Akten öffnen',
+          () => const SperrfristScreen(),
+          'Sperrfrist Schutzfrist Kalender Erinnerung'),
+      _w(
+          'materie',
+          'Akten freibekommen',
+          'Antrag an eine Behörde vorbereiten',
+          () => const AntragScreen(),
+          'FragDenStaat Informationsfreiheit Anfrage IFG'),
+      _w(
+          'materie',
+          'Deine Familie in den Akten',
+          'Stasi, Bundesarchiv, Arolsen',
+          () => const FamilieScreen(),
+          'Ahnenforschung Vorfahren Wehrmacht'),
+      _w('materie', 'Geheime Erfindungen', 'Patente unter Verschluss',
+          () => const ErfindungenScreen(), 'Geheimpatent Zeichnungen'),
+      _w('materie', 'Geheime Orte von oben', 'Luftbild früher und heute',
+          () => const OrteObenScreen(), 'Satellit Area 51 Karte'),
+      _w('materie', 'Zahlensender', 'Stimmen, die nur Zahlen vorlesen',
+          () => const ZahlensenderScreen(), 'Kurzwelle Spione Radio'),
+      _w('materie', 'Die Tonbänder', 'Nixon, Kennedy und Apollo im Original',
+          () => const TonbaenderScreen(), 'Aufnahmen anhören'),
+      _w('materie', 'Verschwundene Forscher', 'Diesel, Majorana, Le Prince',
+          () => const VerschwundeneScreen(), 'Erfinder vermisst'),
+      _w(
+          'materie',
           'Tiefer graben',
           'Originalquellen, Widersprüche, Gegenseite, Geldgeber',
           () => const TieferGrabenScreen(),
@@ -291,6 +385,44 @@ List<SuchTreffer> _materie() => [
     ];
 
 List<SuchTreffer> _energie() => [
+      _w('energie', 'Verborgene Lehren', 'Geheime Schriften im alten Druck',
+          () => const VerborgeneLehrenScreen(), 'Geheimwissen Mystik'),
+      _w(
+          'energie',
+          'Geheimlehren im Original',
+          'Mystiker, Sufis und Hermes erklärt',
+          () => const GeheimlehrenScreen(),
+          'Meister Eckhart Corpus Hermeticum Poimandres Mechthild Rumi Hafis Plotin Theologia deutsch Sefer Jezira Tabula Smaragdina Angelus Silesius'),
+      _w(
+          'energie',
+          'Mysterienschulen',
+          'Eleusis, Mithras und Isis Schritt für Schritt',
+          () => const MysterienScreen(),
+          'Einweihung Weihe Demeter Persephone Antike'),
+      _w(
+          'energie',
+          'Traumwissen der Völker',
+          'Was alte Traumbücher zu deinem Traum sagen',
+          () => const TraumwissenScreen(),
+          'Artemidor Ibn Sirin Somniale Danielis Talmud Traumdeutung'),
+      _w(
+          'energie',
+          'Nahtod-Archiv',
+          'Berichte von Platon bis heute',
+          () => const NahtodArchivScreen(),
+          'Nahtoderfahrung Jenseits Licht Tunnel van Lommel Parnia Heim'),
+      _w(
+          'energie',
+          'Vergessene Meister',
+          'Mystiker in eigenen Worten',
+          () => const MeisterListeScreen(),
+          'Marguerite Porete Rabia Hadewijch Sarmad Lalla Molinos Halladsch Kuhlmann Weigel Franck Guyon Leade Angela Foligno'),
+      _w(
+          'energie',
+          'Selbstversuch nach Geheimakte',
+          'Fernwahrnehmung blind testen',
+          () => const RvTrainerScreen(world: WBWorld.energie),
+          'CIA SRI Stargate Zufall'),
       _w('energie', 'Dein Tag', 'Tageskarte, Mantra, Mond und Sonne',
           () => const EnergieDayScreen()),
       _w('energie', 'Neues in Energie', 'Artikel, Themen und Gespräche',
@@ -397,13 +529,20 @@ List<SuchTreffer> _vorhang() => [
           () => const UnseenScreen(), 'Gespenster'),
       _w('vorhang', 'Versteckte Botschaften', 'Filme, Logen, Propaganda',
           () => const BotschaftenScreen(), 'Disney'),
+      _w('vorhang', 'Akten Vorhang', 'Originaldokumente und was erzählt wird',
+          () => const VorhangAktenScreen(), 'Geheimakten'),
       _w(
           'vorhang',
-          'Akten Vorhang',
-          'Originaldokumente und was erzählt wird',
-          () => const AktenUebersichtScreen(
-              world: WBWorld.vorhang, title: 'Akten', bereiche: aktenVorhang),
-          'Geheimakten'),
+          'Geheime Schriften',
+          'Ungelöste Texte, alte Handschriften, Werkstatt',
+          () => const GeheimeSchriftenScreen(),
+          'Codes Chiffren Zauberbücher'),
+      _w(
+          'vorhang',
+          'Selbst durchschauen',
+          'Gemälde, App-Tricks, Unterschwelliges, Handbücher',
+          () => const SelbstDurchschauenScreen(),
+          'Selbstversuch Manipulation'),
     ];
 
 List<SuchTreffer> _ursprung() => [
@@ -414,6 +553,30 @@ List<SuchTreffer> _ursprung() => [
           () => const AktenUebersichtScreen(
               world: WBWorld.ursprung, title: 'Akten', bereiche: aktenUrsprung),
           'Geheimakten'),
+      _w('ursprung', 'Vergessenes Wissen', 'Bücher, Tafeln, Geräte, Sprachen',
+          () => const VergessenesWissenScreen(), 'verborgen geheim alt'),
+      _w('ursprung', 'Versunkene Zeiten', 'Versunkene Orte und alter Himmel',
+          () => const VersunkeneZeitenScreen(), 'Atlantis Meer Steinzeit'),
+      _w(
+          'ursprung',
+          'Verbotene Bücher',
+          'Zum Lesen im Original',
+          () => const VerboteneBuecherScreen(),
+          'Index Zensur Bücherverbrennung'),
+      _w('ursprung', 'Verlorene Bibliotheken', 'Und was gerettet wurde',
+          () => const VerloreneBibliothekenScreen(), 'Alexandria Nalanda'),
+      _w('ursprung', 'Keilschrift selbst lesen', 'Sieben echte Tafeln',
+          () => const TafelListeScreen(), 'Sumer Babylon Tontafel'),
+      _w('ursprung', 'Rätselhafte Geräte', 'Alle Erklärungen im Vergleich',
+          () => const RaetselGeraeteScreen(), 'Artefakte Oopart'),
+      _w('ursprung', 'Versunkene Orte', 'Die Küste durch 20.000 Jahre',
+          () => const VersunkeneOrteScreen(), 'Doggerland Meeresspiegel'),
+      _w('ursprung', 'Sterbende Sprachen', 'Echte Stimmen zum Anhören',
+          () => const SterbendeSprachenScreen(), 'bedroht ausgestorben'),
+      _w('ursprung', 'Verworfene Entdeckungen', 'Bestätigt oder widerlegt?',
+          () => const EntdeckungRatenScreen(), 'Ratespiel Quiz Irrtum'),
+      _w('ursprung', 'Himmelswissen der Alten', 'Sterne bis 10.000 v. Chr.',
+          () => const UrhimmelScreen(), 'Sternenhimmel Polarstern Präzession'),
       _w('ursprung', 'Große Fragen', 'Fünf Ebenen, und du wählst den Weg',
           () => const _FragenSeite(), 'Kaninchenbau Bewusstseins-Atlas Rätsel'),
       _w('ursprung', 'Werkzeuge', 'Atem, Klang, Wahrnehmung, Wörter',
