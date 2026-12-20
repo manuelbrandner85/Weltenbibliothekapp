@@ -10,8 +10,8 @@ import '../../services/mitnahme/mitnahme_dienst.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _grau = TextStyle(color: Colors.white70, fontSize: 14, height: 1.4);
-const _hell = TextStyle(
-    color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);
+const _hell =
+    TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);
 
 /// The one sentence. Also used in the question after the start.
 const mitnahmeSatz =

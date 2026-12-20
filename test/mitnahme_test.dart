@@ -188,13 +188,21 @@ void main() {
 
   test('die neuere Änderung gewinnt', () {
     final stand = MitnahmeStand()..profil = 'p';
-    stand.erfasse('karte', {'1': {'stufe': 1}}, 1000);
+    stand.erfasse(
+        'karte',
+        {
+          '1': {'stufe': 1}
+        },
+        1000);
     expect(
-        stand.uebernimm([const Sendung('karte', '1', 900, daten: {'stufe': 9})]),
+        stand.uebernimm([
+          const Sendung('karte', '1', 900, daten: {'stufe': 9})
+        ]),
         isEmpty);
     expect(
-        stand.uebernimm(
-            [const Sendung('karte', '1', 2000, daten: {'stufe': 3})]),
+        stand.uebernimm([
+          const Sendung('karte', '1', 2000, daten: {'stufe': 3})
+        ]),
         hasLength(1));
     expect(stand.offen, isEmpty);
   });

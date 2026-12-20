@@ -84,7 +84,8 @@ List<GespeicherterEintrag> gespeichertFilter(
       GespeichertArt.ort,
     );
   }
-  if (id.startsWith('spirit_tool_')) return ('energie', GespeichertArt.werkzeug);
+  if (id.startsWith('spirit_tool_'))
+    return ('energie', GespeichertArt.werkzeug);
   if (id.startsWith('kb_source_')) return ('materie', GespeichertArt.quelle);
   return (welt, istArtikel ? GespeichertArt.artikel : GespeichertArt.quelle);
 }

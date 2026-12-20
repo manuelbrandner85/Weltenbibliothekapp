@@ -129,8 +129,7 @@ Future<List<GespeicherterEintrag>> _tresor() async => [
             if (e.text.isNotEmpty && e.notiz.isNotEmpty) e.notiz,
           ].join(' · '),
           zeit: e.zeit,
-          oeffnen:
-              e.quelle.isEmpty ? null : (c) => oeffneTresorEintrag(c, e),
+          oeffnen: e.quelle.isEmpty ? null : (c) => oeffneTresorEintrag(c, e),
           entfernen: () => Tresor.entferne(e.id),
           frage: e.art == 'notiz'
               ? 'Diese Notiz löschen? Das lässt sich nicht rückgängig machen.'
@@ -275,10 +274,8 @@ Future<List<GespeicherterEintrag>> _beitraege() async {
         titel: b.content.trim().isEmpty ? 'Beitrag mit Bild' : b.content,
         unter: 'Von ${b.authorUsername}',
         zeit: b.createdAt,
-        oeffnen: (c) => _seite(
-            c,
-            WorldPostsScreen(
-                world: weltAus(w), postId: b.id, ownPage: true)),
+        oeffnen: (c) => _seite(c,
+            WorldPostsScreen(world: weltAus(w), postId: b.id, ownPage: true)),
         entfernen: () => _ausListe(key, b.id),
       ));
     }

@@ -119,8 +119,7 @@ class Tresor {
 
   static Future<void> _speichern(List<TresorEintrag> e) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-        _key, jsonEncode([for (final x in e) x.toJson()]));
+    await prefs.setString(_key, jsonEncode([for (final x in e) x.toJson()]));
     MitnahmeSignal.melde();
   }
 

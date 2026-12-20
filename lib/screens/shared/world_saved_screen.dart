@@ -12,6 +12,6 @@ class WorldSavedScreen extends StatelessWidget {
   final WBWorld world;
 
   @override
-  Widget build(BuildContext context) => GespeichertScreen(
-      welt: world == WBWorld.neutral ? null : world.name);
+  Widget build(BuildContext context) =>
+      GespeichertScreen(welt: world == WBWorld.neutral ? null : world.name);
 }

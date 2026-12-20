@@ -264,9 +264,8 @@ class MitnahmeDienst extends ChangeNotifier {
       }
       _gefragt = _uhr();
       if (a.daten['on'] != true) {
-        _setze(a.daten['on'] == false
-            ? MitnahmeLage.aus
-            : MitnahmeLage.ungefragt);
+        _setze(
+            a.daten['on'] == false ? MitnahmeLage.aus : MitnahmeLage.ungefragt);
         return;
       }
       // Said yes on another phone: the things of the account come here.
@@ -371,8 +370,8 @@ class MitnahmeDienst extends ChangeNotifier {
   }
 
   /// Writes what came from the account into the stores of this phone.
-  Future<void> _uebernimm(SharedPreferences p, MitnahmeStand stand,
-      List<Sendung> ankommend) async {
+  Future<void> _uebernimm(
+      SharedPreferences p, MitnahmeStand stand, List<Sendung> ankommend) async {
     var neues = false;
     for (final s in _speicher) {
       final von = [
