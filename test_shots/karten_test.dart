@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:weltenbibliothek/data/karten_orte_mehr.dart';
 import 'package:weltenbibliothek/data/karten_videos.dart';
@@ -20,6 +21,7 @@ import 'package:weltenbibliothek/screens/shared/unified_world_map_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/ursprung_map_tab.dart';
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 const _gold = Color(0xFFEBBE3A);
@@ -121,6 +123,8 @@ void main() {
         .setMockMethodCallHandler(
             const MethodChannel('plugins.flutter.io/path_provider'),
             (call) async => tmp.path);
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await interAlsAsset();
   });
 
   testWidgets('map with markers and lines', (tester) async {
