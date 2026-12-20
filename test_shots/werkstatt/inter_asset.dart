@@ -25,11 +25,13 @@ Future<void> interAlsAsset() async {
     'Black',
   ];
   final fonts = [
-    for (final n in namen) ...[
-      'google_fonts/Inter-$n.ttf',
-      'google_fonts/Inter-${n}Italic.ttf'
+    for (final f in ['Inter', 'EBGaramond', 'Marcellus', 'JosefinSans']) ...[
+      for (final n in namen) ...[
+        'google_fonts/$f-$n.ttf',
+        'google_fonts/$f-${n}Italic.ttf'
+      ],
+      'google_fonts/$f-Italic.ttf',
     ],
-    'google_fonts/Inter-Italic.ttf',
   ];
   ByteData bytes(List<int> b) => Uint8List.fromList(b).buffer.asByteData();
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
