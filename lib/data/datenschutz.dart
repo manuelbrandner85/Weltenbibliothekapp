@@ -41,6 +41,9 @@ const datenschutzAbsaetze = <(String, String)>[
   (
     'Technische Meldungen',
     'Beim Start schickt die App eine kurze Meldung ohne deinen Namen. '
+        'Dazu speichert der Server zu deinem Konto, welche Version und '
+        'welches Update der App bei dir läuft. Das sieht nur die Leitung '
+        'der App. '
         'Wenn ein Fehler passiert, schickt sie einen Fehlerbericht, damit '
         'wir ihn beheben können.',
   ),

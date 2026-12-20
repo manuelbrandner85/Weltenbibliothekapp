@@ -78,6 +78,7 @@ part 'world_admin_dashboard/sensitive_sheets.dart';
 part 'world_admin_dashboard/module_workshop_tab.dart';
 part 'world_admin_dashboard/godmode_tab.dart';
 part 'world_admin_dashboard/update_center_section.dart';
+part 'world_admin_dashboard/update_people_section.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // WORLD ADMIN DASHBOARD
