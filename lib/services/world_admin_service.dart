@@ -2565,7 +2565,6 @@ extension WorldAdminServiceV162 on WorldAdminService {
       final qp = <String, String>{'status': status, 'limit': '$limit'};
       if (world != null) qp['world'] = world;
       if (query.isNotEmpty) qp['q'] = query;
-      if (query.isNotEmpty) qp['q'] = query;
       final data = await AdminApiClient.instance.getJson(
         '/api/admin/videos?${Uri(queryParameters: qp).query}',
       );
