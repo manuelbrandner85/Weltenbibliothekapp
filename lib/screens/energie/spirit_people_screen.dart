@@ -251,7 +251,7 @@ class _PersonTile extends StatelessWidget {
     );
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: onTap == null ? tile : WBPressable(onTap: onTap, child: tile),
+      child: onTap == null ? tile : WBPressable(onTap: onTap!, child: tile),
     );
   }
 }

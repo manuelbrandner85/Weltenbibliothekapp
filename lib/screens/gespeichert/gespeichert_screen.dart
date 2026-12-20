@@ -286,15 +286,14 @@ class _GespeichertScreenState extends State<GespeichertScreen> {
         onSelected: (_) => setState(waehle),
       );
 
-  Widget _hinweisFehlt(GespeichertQuelle q) => Row(
+  Widget _hinweisFehlt(GespeichertQuelle q) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: MwHinweis(
-              q.netz == null
-                  ? 'Ein Teil deiner gemerkten Sachen ließ sich nicht lesen.'
-                  : '${q.netz} laden gerade nicht. Dafür brauchst du Internet.',
-              icon: Icons.cloud_off_outlined,
-            ),
+          MwHinweis(
+            q.netz == null
+                ? 'Ein Teil deiner gemerkten Sachen ließ sich nicht lesen.'
+                : '${q.netz} laden gerade nicht. Dafür brauchst du Internet.',
+            icon: Icons.cloud_off_outlined,
           ),
           TextButton(
             style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
