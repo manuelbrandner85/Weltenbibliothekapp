@@ -16,6 +16,7 @@ import '../../services/calls/call_extras_controller.dart';
 import '../../services/calls/call_mic_pieces.dart';
 import '../../services/calls/call_ringer.dart';
 import '../../services/calls/call_session.dart';
+import '../../services/calls/call_waiting_tone.dart';
 import '../../services/calls/livekit_call_media.dart';
 import '../../services/livekit_call_service.dart';
 import '../../services/storage_service.dart';
@@ -272,6 +273,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       await s.answerIncoming(req.incomingCallId!,
           video: req.video, peerName: req.peerName, peerAvatar: req.peerAvatar);
     } else {
+      CallWaitingTone(s);
       await s.startOutgoing(req.targets, video: req.video);
     }
   }

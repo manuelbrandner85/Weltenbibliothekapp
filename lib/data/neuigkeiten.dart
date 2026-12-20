@@ -11,6 +11,18 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-3",
+      "titel": "Anrufen klingt jetzt nach Weltenbibliothek",
+      "items": [
+        {
+          "titel": "Eigener Warteton",
+          "was": "Wenn du jemanden anrufst, hörst du eine ruhige Melodie, bis die Person rangeht.",
+          "wo": "Profil einer Person › Anrufen",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-2",
       "titel": "Blockieren, Gilden und fünf neue Spirit-Seiten",
       "items": [
