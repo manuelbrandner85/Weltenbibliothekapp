@@ -229,9 +229,12 @@ const darknetAkten = <VerborgenFall>[
 ];
 
 /// The secret sentence at the end of the first Cicada picture. Every letter
-/// stands four places too far on.
-const cicadaGeheim = 'lxxtw>33evglmzi2svg3hixempw3q=w]O2ntk';
+/// stands four places too far on. Wording of 2012 as printed by clevcode.org;
+/// the copy of the picture on archive.org carries a changed last line.
+const cicadaGeheim = 'lxxt>33m2mqkyv2gsq3q=w]O2ntk';
 const cicadaSchluessel = 4;
+
+/// The picture behind the solved address, kept by the archive.
 const cicadaLoesung = 'https://archive.org/details/m9sYK.jpg';
 
 /// Moves every character [um] places back, as in a Caesar cipher.
@@ -274,8 +277,9 @@ const darknetLegenden = <VerborgenFall>[
         ],
         erklaerungen: {
           0: 'Der Anfang. Der Text sagt: Wir suchen hochintelligente Menschen. '
-              'In diesem Bild sei eine Botschaft versteckt. Sie steht ganz am '
-              'Ende der Bilddatei.',
+              'In diesem Bild sei eine Botschaft versteckt. Sie stand ganz am '
+              'Ende der Bilddatei. In dieser Archivkopie wurde die Zeile '
+              'später geändert, damit sie zum Archiv führt.',
           1: 'Wer die Botschaft entschlüsselte, fand diese Ente. Darauf steht, '
               'hier gebe es nur Attrappen. Auch sie enthält eine Botschaft.',
           2: 'Das erste Bild der zweiten Runde.',
@@ -312,6 +316,8 @@ const darknetLegenden = <VerborgenFall>[
     quellen: [
       AktenQuelle('Wikipedia, Cicada 3301 (englisch)',
           'https://en.wikipedia.org/wiki/Cicada_3301'),
+      AktenQuelle('ClevCode, der Lösungsweg von 2012 (englisch)',
+          'https://www.clevcode.org/cicada-3301/'),
       AktenQuelle('Boxentriq, Lösung der ersten Runde (englisch)',
           'https://www.boxentriq.com/code-breaking/cicada-3301-first-puzzle-walkthrough'),
     ],

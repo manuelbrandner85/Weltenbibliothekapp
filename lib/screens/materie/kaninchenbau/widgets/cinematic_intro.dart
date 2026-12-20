@@ -289,7 +289,9 @@ class _CinematicIntroState extends State<CinematicIntro>
           AnimatedOpacity(
             duration: const Duration(milliseconds: 400),
             opacity: _typewriterDone ? 1.0 : 0.0,
-            child: SwitchListTile(
+            child: Material(
+              type: MaterialType.transparency,
+              child: SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),
               value: _nurVerborgenes,
               onChanged: (v) => setState(() => _nurVerborgenes = v),
@@ -298,6 +300,7 @@ class _CinematicIntroState extends State<CinematicIntro>
               subtitle: const Text(
                   'Archive und Datenbanken, die Suchmaschinen kaum zeigen',
                   style: TextStyle(color: Colors.white60, fontSize: 14)),
+            ),
             ),
           ),
           const SizedBox(height: 16),

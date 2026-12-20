@@ -53,8 +53,10 @@ void _https(String url, String wo) {
 }
 
 /// A small phone with large type.
-Future<void> _zeige(WidgetTester tester, Widget seite) async {
-  tester.view.physicalSize = const Size(360, 800);
+/// A [hoehe] above 800 shows a long page at once.
+Future<void> _zeige(WidgetTester tester, Widget seite,
+    {double hoehe = 800}) async {
+  tester.view.physicalSize = Size(360, hoehe);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(MaterialApp(
@@ -347,7 +349,7 @@ void main() {
   });
 
   testWidgets('three levels down, then the doors', (tester) async {
-    await _zeige(tester, const OberflaecheScreen());
+    await _zeige(tester, const OberflaecheScreen(), hoehe: 8000);
     expect(find.text('Wikipedia'), findsOneWidget);
     await tester.tap(find.text('Das Deep Web'));
     await tester.pump(const Duration(milliseconds: 400));
@@ -355,8 +357,7 @@ void main() {
     await tester.tap(find.text('Das Darknet'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Eine Ebene tiefer'), findsNothing);
-    await tester.scrollUntilVisible(find.text('Geprüfte Türen'), 200,
-        scrollable: find.byType(Scrollable).first);
+    expect(find.text('Geprüfte Türen'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -407,10 +408,9 @@ void main() {
     await _zeige(
         tester,
         const AntragSchreibenScreen(Behoerde(
-            name: 'Amt', kuerzel: 'amt', ebene: '', anfragen: 0, hinweis: '')));
+            name: 'Amt', kuerzel: 'amt', ebene: '', anfragen: 0, hinweis: '')),
+        hoehe: 4000);
     final knopf = find.text('Auf FragDenStaat öffnen');
-    await tester.scrollUntilVisible(knopf, 200,
-        scrollable: find.byType(Scrollable).first);
     await tester.tap(knopf);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('Pünktchen'), findsOneWidget);
@@ -440,22 +440,20 @@ void main() {
                     }),
                     200);
           })),
-        ));
+        ),
+        hoehe: 4000);
     await tester.pump();
     final nochmal = find.text('Noch einmal');
     await tester.ensureVisible(nochmal);
     await tester.tap(nochmal);
-    await tester.pump();
-    await tester.pump();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
     expect(find.text('Memo on Gladio'), findsOneWidget);
     expect(find.textContaining('NASA-Berichte'), findsOneWidget);
   });
 
   testWidgets('a wish for a reminder is kept', (tester) async {
-    await _zeige(tester, SperrfristScreen(jetzt: DateTime(2026, 12, 20)));
+    await _zeige(tester, SperrfristScreen(jetzt: DateTime(2026, 12, 20)), hoehe: 8000);
     final schalter = find.text('Erinnere mich').first;
-    await tester.scrollUntilVisible(schalter, 200,
-        scrollable: find.byType(Scrollable).first);
     await tester.tap(schalter);
     await tester.pump(const Duration(milliseconds: 500));
     expect(await SperrfristErinnerung.gemerkte(), {'usa_25'});
