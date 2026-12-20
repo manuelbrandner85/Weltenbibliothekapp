@@ -1,6 +1,7 @@
 import { findBlacklistedIdentity } from '../lib/admin-helpers.js';
 import { UUID_RE, pgValue, resolveActor } from '../lib/actor.js';
 import { freeNameAllowed, newUsernameProblem } from '../lib/names.js';
+import { isAutoName } from '../lib/person-name.js';
 import { fileLinkRequest } from '../lib/profile-link.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
@@ -184,6 +185,39 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           let existing = actor.profile
             ? { id: actor.profile.id, username: actor.profile.username, role: actor.profile.role, legacy_user_id: actor.profile.legacy_user_id }
             : null;
+          // The main account: its password is checked above, which is the proof
+          // that this sign-in belongs to it. The device's own nameless row is
+          // not a person yet, so it does not stand in the way. The name of the
+          // main account is never changed here (see the PATCH below).
+          const isMain = !!body.username && body.username.toLowerCase() === ADMIN_USERNAME;
+          if (isMain && (!existing || !existing.username || isAutoName(existing.username))) {
+            const svcH = { 'Content-Type': 'application/json', 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` };
+            const unavailable = () => jsonResponse({ success: false, error: 'Speichern ist gerade nicht möglich. Bitte gleich noch einmal.' }, 503);
+            const lookup = await fetch(
+              `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id,auth_uid&username=ilike.${ADMIN_USERNAME}&limit=10`,
+              { headers: svcH }
+            ).catch(() => null);
+            const arr = lookup && lookup.ok ? await lookup.json().catch(() => null) : null;
+            if (!Array.isArray(arr)) return unavailable();
+            const main = arr.find((p) => p.role === 'root_admin');
+            if (main && String(main.id) !== actor.uid && String(main.auth_uid || '') !== actor.uid) {
+              const bind = await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${pgValue(main.id)}&role=eq.root_admin`, {
+                method: 'PATCH', headers: { ...svcH, 'Prefer': 'return=minimal' },
+                body: JSON.stringify({ auth_uid: actor.uid }),
+              }).catch(() => null);
+              if (!bind || !bind.ok) return unavailable();
+              // Messages already sent from this device get the real name.
+              if (existing && isAutoName(existing.username)) {
+                await fetch(`${SUPABASE_URL}/rest/v1/chat_messages?user_id=eq.${pgValue(actor.uid)}&username=eq.${pgValue(existing.username)}`, {
+                  method: 'PATCH', headers: { ...svcH, 'Prefer': 'return=minimal' },
+                  body: JSON.stringify({ username: main.username }),
+                }).catch(() => null);
+              }
+            }
+            existing = main || existing || arr[0] || null;
+            if (existing?.username && !isAutoName(existing.username)) body.username = existing.username;
+          }
+
           // An old profile row (made before sign-ins, found only by its
           // device id) is never taken over on the id alone: the id is no
           // proof. Such a row is linked to the sign-in by the team.
@@ -200,18 +234,6 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
               return jsonResponse({ success: false, code: 'link_required',
                 error: 'Dein altes Profil muss einmalig verknüpft werden. Das Team wurde benachrichtigt.' }, 409);
             }
-          }
-
-          // The main account signs in without an id. Its password is checked
-          // above. Its name is never changed here (see the PATCH below).
-          if (!existing && body.username && body.username.toLowerCase() === ADMIN_USERNAME) {
-            const lookup = await fetch(
-              `${SUPABASE_URL}/rest/v1/profiles?select=id,username,role,legacy_user_id&username=ilike.${ADMIN_USERNAME}&limit=10`,
-              { headers: { 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
-            );
-            const arr = await lookup.json().catch(() => []);
-            if (Array.isArray(arr)) existing = arr.find((p) => p.role === 'root_admin') || arr[0] || null;
-            if (existing) body.username = existing.username;
           }
 
           // Device sign-in creates a row without a name of its own.
