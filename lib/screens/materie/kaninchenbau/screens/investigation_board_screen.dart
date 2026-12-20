@@ -258,8 +258,7 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
     if (_items.isNotEmpty) {
       area = Rect.fromPoints(_items.first.position, _items.first.position);
       for (final i in _items) {
-        area = area
-            .expandToInclude(Rect.fromPoints(i.position, i.position));
+        area = area.expandToInclude(Rect.fromPoints(i.position, i.position));
       }
     }
     area = area.inflate(120);
@@ -762,32 +761,31 @@ class _InvestigationBoardScreenState extends State<InvestigationBoardScreen> {
                   onRetry: _retryLoad,
                 )
               : Stack(
-              children: [
-                _buildCanvas(),
-                if (_connectingFrom != null)
-                  Positioned(
-                    bottom: 80,
-                    left: 16,
-                    right: 16,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 8),
-                      decoration: WBBoxDecoration(
-                        world: WBWorld.materie,
-                        color: _accent.withValues(alpha: 0.2),
-                        border: Border.all(color: _accent),
-                        borderRadius: BorderRadius.circular(8),
+                  children: [
+                    _buildCanvas(),
+                    if (_connectingFrom != null)
+                      Positioned(
+                        bottom: 80,
+                        left: 16,
+                        right: 16,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.materie,
+                            color: _accent.withValues(alpha: 0.2),
+                            border: Border.all(color: _accent),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Text(
+                            'Verbindungs-Modus: Tippe auf das Ziel-Element.',
+                            style: TextStyle(color: Colors.white, fontSize: 14),
+                          ),
+                        ),
                       ),
-                      child: const Text(
-                        'Verbindungs-Modus: Tippe auf das Ziel-Element.',
-                        style: TextStyle(color: Colors.white, fontSize: 14),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-      floatingActionButton:
-          _loading || _loadFailed ? null : _buildAddMenu(),
+                  ],
+                ),
+      floatingActionButton: _loading || _loadFailed ? null : _buildAddMenu(),
     );
   }
 

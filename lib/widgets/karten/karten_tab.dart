@@ -468,104 +468,105 @@ class _KartenTabState extends State<KartenTab>
         ortOffen ? _zu() : _tourEnde();
       },
       child: Stack(children: [
-      ValueListenableBuilder<Set<String>>(
-        valueListenable: KartenBesucheService.instance.besucht,
-        builder: (context, besucht, _) => FlutterMap(
-          mapController: _karte,
-          options: MapOptions(
-            initialCenter: widget.startMitte,
-            initialZoom: widget.startZoom,
-            minZoom: 2,
-            maxZoom: 16,
-            backgroundColor: Colors.black,
-            onPositionChanged: (_, geste) {
-              if (geste && !_kopfZu) setState(() => _kopfZu = true);
-            },
-            onLongPress: widget.livePins
-                ? (_, latlng) => kartenLivePinSenden(context, latlng,
-                    world: widget.world,
-                    accent: widget.farbe,
-                    flaeche: widget.flaeche)
-                : null,
-          ),
-          children: [
-            if (widget.kacheln) ...kartenStilLagen(context, _stil),
-            if (widget.livePins)
-              LivePinsLayer(world: _welt, accent: widget.farbe),
-            ...widget.zusatzLagen,
-            if (linien.isNotEmpty)
-              GestureDetector(
-                onTap: _linieErklaeren,
-                child: PolylineLayer<KartenLinie>(
-                  hitNotifier: _treffer,
-                  polylines: [
-                    for (final l in linien)
-                      Polyline<KartenLinie>(
-                        points: [
-                          LatLng(l.a.lat, l.a.lng),
-                          LatLng(l.b.lat, l.b.lng)
-                        ],
-                        strokeWidth: 2.5,
-                        color: widget.farbe.withValues(alpha: 0.75),
-                        pattern: StrokePattern.dashed(segments: const [10, 6]),
-                        hitValue: l,
-                      ),
-                  ],
+        ValueListenableBuilder<Set<String>>(
+          valueListenable: KartenBesucheService.instance.besucht,
+          builder: (context, besucht, _) => FlutterMap(
+            mapController: _karte,
+            options: MapOptions(
+              initialCenter: widget.startMitte,
+              initialZoom: widget.startZoom,
+              minZoom: 2,
+              maxZoom: 16,
+              backgroundColor: Colors.black,
+              onPositionChanged: (_, geste) {
+                if (geste && !_kopfZu) setState(() => _kopfZu = true);
+              },
+              onLongPress: widget.livePins
+                  ? (_, latlng) => kartenLivePinSenden(context, latlng,
+                      world: widget.world,
+                      accent: widget.farbe,
+                      flaeche: widget.flaeche)
+                  : null,
+            ),
+            children: [
+              if (widget.kacheln) ...kartenStilLagen(context, _stil),
+              if (widget.livePins)
+                LivePinsLayer(world: _welt, accent: widget.farbe),
+              ...widget.zusatzLagen,
+              if (linien.isNotEmpty)
+                GestureDetector(
+                  onTap: _linieErklaeren,
+                  child: PolylineLayer<KartenLinie>(
+                    hitNotifier: _treffer,
+                    polylines: [
+                      for (final l in linien)
+                        Polyline<KartenLinie>(
+                          points: [
+                            LatLng(l.a.lat, l.a.lng),
+                            LatLng(l.b.lat, l.b.lng)
+                          ],
+                          strokeWidth: 2.5,
+                          color: widget.farbe.withValues(alpha: 0.75),
+                          pattern:
+                              StrokePattern.dashed(segments: const [10, 6]),
+                          hitValue: l,
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            kartenMarkerLageBauen([
-              for (final p in orte)
-                _punkt(
-                  p,
-                  besucht: besucht
-                      .contains(KartenBesucheService.schluessel(_welt, p.name)),
-                  leise: auswahl != null && !auswahl.contains(p),
-                ),
-            ], widget.farbe),
-          ],
-        ),
-      ),
-      Positioned(
-        top: 0,
-        left: 0,
-        right: 0,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          _kopfZu ? _kopfKlein(orte) : _kopf(orte),
-          if (_zeitAn) _zeitLeiste(orte),
-          if (auswahl != null && _tour == null) _auswahlLeiste(auswahl),
-        ]),
-      ),
-      if (!sucht && o == null)
-        Positioned(
-          left: 0,
-          right: 0,
-          top: (_kopfZu ? 60 : 152) +
-              (_zeitAn ? 112 : 0) +
-              (auswahl != null && _tour == null ? 52 : 0),
-          bottom: _tour != null ? 150 : 12,
-          child: _menue(),
-        ),
-      if (orte.isEmpty)
-        Positioned(
-          left: 96,
-          right: 16,
-          top: 260,
-          child: _leer(),
-        ),
-      if (_tour != null && o == null)
-        Positioned(left: 0, right: 0, bottom: 0, child: _tourLeiste()),
-      if (o != null)
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: SlideTransition(
-            position: Tween(begin: const Offset(0, 1), end: Offset.zero)
-                .animate(CurvedAnimation(
-                    parent: _blatt, curve: Curves.easeOutCubic)),
-            child: _detail(o),
+              kartenMarkerLageBauen([
+                for (final p in orte)
+                  _punkt(
+                    p,
+                    besucht: besucht.contains(
+                        KartenBesucheService.schluessel(_welt, p.name)),
+                    leise: auswahl != null && !auswahl.contains(p),
+                  ),
+              ], widget.farbe),
+            ],
           ),
         ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            _kopfZu ? _kopfKlein(orte) : _kopf(orte),
+            if (_zeitAn) _zeitLeiste(orte),
+            if (auswahl != null && _tour == null) _auswahlLeiste(auswahl),
+          ]),
+        ),
+        if (!sucht && o == null)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: (_kopfZu ? 60 : 152) +
+                (_zeitAn ? 112 : 0) +
+                (auswahl != null && _tour == null ? 52 : 0),
+            bottom: _tour != null ? 150 : 12,
+            child: _menue(),
+          ),
+        if (orte.isEmpty)
+          Positioned(
+            left: 96,
+            right: 16,
+            top: 260,
+            child: _leer(),
+          ),
+        if (_tour != null && o == null)
+          Positioned(left: 0, right: 0, bottom: 0, child: _tourLeiste()),
+        if (o != null)
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: SlideTransition(
+              position: Tween(begin: const Offset(0, 1), end: Offset.zero)
+                  .animate(CurvedAnimation(
+                      parent: _blatt, curve: Curves.easeOutCubic)),
+              child: _detail(o),
+            ),
+          ),
       ]),
     );
   }

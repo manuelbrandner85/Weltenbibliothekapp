@@ -214,8 +214,7 @@ class _AbschlussPruefungScreenState extends State<AbschlussPruefungScreen> {
     GamificationService().checkAndUpdateStreak(welt).ignore();
     if (_schonBestanden) return;
     if (userId != null) {
-      await BranchBossTestService.instance
-          .merkeBestanden(userId, _test.branch);
+      await BranchBossTestService.instance.merkeBestanden(userId, _test.branch);
     }
     final grund = 'boss_test_${_test.branch}';
     try {

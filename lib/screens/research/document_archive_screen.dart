@@ -195,37 +195,38 @@ class _ArchiveTabState extends State<_ArchiveTab> {
           child: _loading
               ? const WBListLoading()
               : _failed
-              ? SingleChildScrollView(
-                  child: WBErrorState(
-                    title: 'Die Dokumente laden gerade nicht',
-                    onRetry: _load,
-                  ),
-                )
-              : _docs.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: WBEmptyText(
-                          _searchCtrl.text.trim().isEmpty
-                              ? 'Noch keine Dokumente.\nUnter „Hinzufügen“ kannst du ein PDF laden.'
-                              : 'Kein Dokument enthält dieses Wort.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.5),
-                              fontSize: 14),
-                        ),
+                  ? SingleChildScrollView(
+                      child: WBErrorState(
+                        title: 'Die Dokumente laden gerade nicht',
+                        onRetry: _load,
                       ),
                     )
-                  : RefreshIndicator(
-                      color: _accent,
-                      onRefresh: _load,
-                      child: ListView.separated(
-                        padding: const EdgeInsets.all(16),
-                        itemCount: _docs.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 10),
-                        itemBuilder: (_, i) => _docCard(_docs[i]),
-                      ),
-                    ),
+                  : _docs.isEmpty
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: WBEmptyText(
+                              _searchCtrl.text.trim().isEmpty
+                                  ? 'Noch keine Dokumente.\nUnter „Hinzufügen“ kannst du ein PDF laden.'
+                                  : 'Kein Dokument enthält dieses Wort.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.5),
+                                  fontSize: 14),
+                            ),
+                          ),
+                        )
+                      : RefreshIndicator(
+                          color: _accent,
+                          onRefresh: _load,
+                          child: ListView.separated(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: _docs.length,
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(height: 10),
+                            itemBuilder: (_, i) => _docCard(_docs[i]),
+                          ),
+                        ),
         ),
       ],
     );

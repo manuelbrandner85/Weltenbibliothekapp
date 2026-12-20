@@ -256,10 +256,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
         actions: [
           if (_currentUrl.isNotEmpty)
             IconButton(
-              icon: Icon(
-                  isWatched
-                      ? Icons.bookmark
-                      : Icons.bookmark_outline,
+              icon: Icon(isWatched ? Icons.bookmark : Icons.bookmark_outline,
                   color: isWatched ? _accent : Colors.white70),
               tooltip: isWatched ? 'Nicht mehr merken' : 'Seite merken',
               onPressed: _toggleWatch,

@@ -111,8 +111,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('Bitte warte eine Minute'), findsOneWidget);
     // The text is back in the field.
-    expect(
-        t.widget<TextField>(find.byType(TextField)).controller?.text,
+    expect(t.widget<TextField>(find.byType(TextField)).controller?.text,
         'Was ist Ihnen wichtig?');
   });
 }

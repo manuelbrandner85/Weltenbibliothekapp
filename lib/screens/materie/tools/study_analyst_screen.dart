@@ -267,229 +267,248 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
         maxChildSize: 0.95,
         expand: false,
         builder: (_, scroll) => ListenableBuilder(
-          listenable: _aiTldrChanged,
-          builder: (_, __) => StatefulBuilder(
-          builder: (ctx, setSheet) {
-            final tldr = _aiTldrCache[p.id];
-            final isLoading = tldr == '__loading__';
-            return ListView(
-              controller: scroll,
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
-              children: [
-                Center(
-                    child: Container(
-                  width: 42,
-                  height: 4,
-                  decoration: WBBoxDecoration(
-                      world: WBWorld.materie,
-                      color: Colors.white24,
-                      borderRadius: BorderRadius.circular(2)),
-                )),
-                const SizedBox(height: 14),
-                Row(children: [
-                  _qualityBadge(p.qualityScore, big: true),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: WBBoxDecoration(
-                        world: WBWorld.materie,
-                        color: p.studyTypeColor.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                            color: p.studyTypeColor.withValues(alpha: 0.5)),
-                      ),
-                      child: Text(p.studyTypeLabel,
-                          style: TextStyle(
-                              color: p.studyTypeColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold)),
-                    ),
-                  ),
-                ]),
-                const SizedBox(height: 12),
-                Text(p.title,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        height: 1.4)),
-                const SizedBox(height: 6),
-                Text(
-                    '${p.authorsShort} · ${p.year ?? "?"}${p.journal != null ? " · ${p.journal}" : ""}',
-                    style:
-                        const TextStyle(color: Colors.white60, fontSize: 14)),
-                const SizedBox(height: 8),
-                Row(children: [
-                  _chip(p.sourceLabel, _primary),
-                  if (p.citationCount != null && p.citationCount! > 0) ...[
-                    const SizedBox(width: 6),
-                    _chip('📊 ${p.citationCount} Zitate', Colors.cyan),
-                  ],
-                  if (p.influentialCitationCount != null &&
-                      p.influentialCitationCount! > 0) ...[
-                    const SizedBox(width: 6),
-                    _chip(
-                        '⭐ ${p.influentialCitationCount} einflussreich', _gold),
-                  ],
-                  if (p.sampleSize != null) ...[
-                    const SizedBox(width: 6),
-                    _chip('👥 N=${p.sampleSize}', Colors.greenAccent),
-                  ],
-                ]),
-                if (p.fields.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Wrap(
-                      spacing: 4,
-                      runSpacing: 4,
-                      children: p.fields
-                          .map((f) => _chip(f, Colors.white24))
-                          .toList()),
-                ],
-                const SizedBox(height: 16),
-                if (p.tldr != null && p.tldr!.isNotEmpty) ...[
-                  const Text('S2-TLDR · auto-generated',
-                      style: TextStyle(
-                          color: _gold,
-                          fontSize: 12,
-                          letterSpacing: 0,
-                          fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 4),
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.materie,
-                      color: _gold.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: _gold.withValues(alpha: 0.3)),
-                    ),
-                    child: Text(p.tldr!,
-                        style: const TextStyle(
-                            color: Colors.white, fontSize: 14, height: 1.5)),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                if (p.abstractText != null && p.abstractText!.isNotEmpty) ...[
-                  const Text('Abstract',
-                      style: TextStyle(
-                          color: _gold,
-                          fontSize: 12,
-                          letterSpacing: 0,
-                          fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 4),
-                  SelectableText(p.abstractText!,
-                      style: const TextStyle(
-                          color: Colors.white70, fontSize: 14, height: 1.5)),
-                  const SizedBox(height: 14),
-                ],
-                if (tldr == null && _aiTldrFailed.contains(p.id))
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 8),
-                    child: Text(
-                        'Die Zusammenfassung hat nicht geklappt. Bitte '
-                        'versuche es noch einmal.',
-                        style: TextStyle(color: Colors.white70, fontSize: 14)),
-                  ),
-                if (tldr == null)
-                  ElevatedButton.icon(
-                    onPressed: (p.abstractText != null &&
-                                p.abstractText!.isNotEmpty) ||
-                            p.tldr != null
-                        ? () => _requestAiTldr(p)
-                        : null,
-                    icon: const Icon(Icons.auto_awesome_rounded, size: 16),
-                    label: const Text('KI-3-Satz-Zusammenfassung'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _accent,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                    ),
-                  )
-                else if (isLoading)
-                  AnimatedBuilder(
-                    animation: _glowCtrl,
-                    builder: (_, __) => Row(children: [
-                      Icon(Icons.auto_awesome,
-                          color: _accent.withValues(
-                              alpha: 0.5 + 0.3 * _glowCtrl.value),
-                          size: 16),
-                      const SizedBox(width: 6),
-                      const Text('Stratege liest die Studie…',
-                          style:
-                              TextStyle(color: Colors.white70, fontSize: 14)),
-                    ]),
-                  )
-                else
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.materie,
-                      color: _accent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: _accent.withValues(alpha: 0.4)),
-                    ),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(children: [
-                            Icon(Icons.auto_awesome_rounded,
-                                color: _accent, size: 14),
-                            const SizedBox(width: 4),
-                            const Text('Stratege · KI-Tldr',
-                                style: TextStyle(
-                                    color: _accent,
-                                    fontSize: 12,
-                                    letterSpacing: 0,
-                                    fontWeight: FontWeight.w700)),
-                          ]),
-                          const SizedBox(height: 6),
-                          SelectableText(tldr,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  height: 1.6)),
+            listenable: _aiTldrChanged,
+            builder: (_, __) => StatefulBuilder(
+                  builder: (ctx, setSheet) {
+                    final tldr = _aiTldrCache[p.id];
+                    final isLoading = tldr == '__loading__';
+                    return ListView(
+                      controller: scroll,
+                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+                      children: [
+                        Center(
+                            child: Container(
+                          width: 42,
+                          height: 4,
+                          decoration: WBBoxDecoration(
+                              world: WBWorld.materie,
+                              color: Colors.white24,
+                              borderRadius: BorderRadius.circular(2)),
+                        )),
+                        const SizedBox(height: 14),
+                        Row(children: [
+                          _qualityBadge(p.qualityScore, big: true),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
+                              decoration: WBBoxDecoration(
+                                world: WBWorld.materie,
+                                color: p.studyTypeColor.withValues(alpha: 0.2),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                    color: p.studyTypeColor
+                                        .withValues(alpha: 0.5)),
+                              ),
+                              child: Text(p.studyTypeLabel,
+                                  style: TextStyle(
+                                      color: p.studyTypeColor,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold)),
+                            ),
+                          ),
                         ]),
-                  ),
-                const SizedBox(height: 16),
-                Row(children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        _toggleBib(p);
-                        setSheet(() {});
-                      },
-                      icon: Icon(
-                          _isInBib(p) ? Icons.bookmark : Icons.bookmark_outline,
-                          color: _gold,
-                          size: 16),
-                      label: Text(_isInBib(p) ? 'In Bibliothek' : 'Speichern',
-                          style: const TextStyle(color: _gold)),
-                      style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: _gold.withValues(alpha: 0.5)),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  if (p.url != null)
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: () => _openUrl(p.url),
-                        icon: const Icon(Icons.open_in_new_rounded, size: 16),
-                        label: const Text('Paper öffnen'),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: _primary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                        ),
-                      ),
-                    ),
-                ]),
-              ],
-            );
-          },
-        )),
+                        const SizedBox(height: 12),
+                        Text(p.title,
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                height: 1.4)),
+                        const SizedBox(height: 6),
+                        Text(
+                            '${p.authorsShort} · ${p.year ?? "?"}${p.journal != null ? " · ${p.journal}" : ""}',
+                            style: const TextStyle(
+                                color: Colors.white60, fontSize: 14)),
+                        const SizedBox(height: 8),
+                        Row(children: [
+                          _chip(p.sourceLabel, _primary),
+                          if (p.citationCount != null &&
+                              p.citationCount! > 0) ...[
+                            const SizedBox(width: 6),
+                            _chip('📊 ${p.citationCount} Zitate', Colors.cyan),
+                          ],
+                          if (p.influentialCitationCount != null &&
+                              p.influentialCitationCount! > 0) ...[
+                            const SizedBox(width: 6),
+                            _chip(
+                                '⭐ ${p.influentialCitationCount} einflussreich',
+                                _gold),
+                          ],
+                          if (p.sampleSize != null) ...[
+                            const SizedBox(width: 6),
+                            _chip('👥 N=${p.sampleSize}', Colors.greenAccent),
+                          ],
+                        ]),
+                        if (p.fields.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Wrap(
+                              spacing: 4,
+                              runSpacing: 4,
+                              children: p.fields
+                                  .map((f) => _chip(f, Colors.white24))
+                                  .toList()),
+                        ],
+                        const SizedBox(height: 16),
+                        if (p.tldr != null && p.tldr!.isNotEmpty) ...[
+                          const Text('S2-TLDR · auto-generated',
+                              style: TextStyle(
+                                  color: _gold,
+                                  fontSize: 12,
+                                  letterSpacing: 0,
+                                  fontWeight: FontWeight.w700)),
+                          const SizedBox(height: 4),
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.materie,
+                              color: _gold.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                  color: _gold.withValues(alpha: 0.3)),
+                            ),
+                            child: Text(p.tldr!,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    height: 1.5)),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        if (p.abstractText != null &&
+                            p.abstractText!.isNotEmpty) ...[
+                          const Text('Abstract',
+                              style: TextStyle(
+                                  color: _gold,
+                                  fontSize: 12,
+                                  letterSpacing: 0,
+                                  fontWeight: FontWeight.w700)),
+                          const SizedBox(height: 4),
+                          SelectableText(p.abstractText!,
+                              style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 14,
+                                  height: 1.5)),
+                          const SizedBox(height: 14),
+                        ],
+                        if (tldr == null && _aiTldrFailed.contains(p.id))
+                          const Padding(
+                            padding: EdgeInsets.only(bottom: 8),
+                            child: Text(
+                                'Die Zusammenfassung hat nicht geklappt. Bitte '
+                                'versuche es noch einmal.',
+                                style: TextStyle(
+                                    color: Colors.white70, fontSize: 14)),
+                          ),
+                        if (tldr == null)
+                          ElevatedButton.icon(
+                            onPressed: (p.abstractText != null &&
+                                        p.abstractText!.isNotEmpty) ||
+                                    p.tldr != null
+                                ? () => _requestAiTldr(p)
+                                : null,
+                            icon: const Icon(Icons.auto_awesome_rounded,
+                                size: 16),
+                            label: const Text('KI-3-Satz-Zusammenfassung'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: _accent,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(vertical: 12),
+                            ),
+                          )
+                        else if (isLoading)
+                          AnimatedBuilder(
+                            animation: _glowCtrl,
+                            builder: (_, __) => Row(children: [
+                              Icon(Icons.auto_awesome,
+                                  color: _accent.withValues(
+                                      alpha: 0.5 + 0.3 * _glowCtrl.value),
+                                  size: 16),
+                              const SizedBox(width: 6),
+                              const Text('Stratege liest die Studie…',
+                                  style: TextStyle(
+                                      color: Colors.white70, fontSize: 14)),
+                            ]),
+                          )
+                        else
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.materie,
+                              color: _accent.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                  color: _accent.withValues(alpha: 0.4)),
+                            ),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(children: [
+                                    Icon(Icons.auto_awesome_rounded,
+                                        color: _accent, size: 14),
+                                    const SizedBox(width: 4),
+                                    const Text('Stratege · KI-Tldr',
+                                        style: TextStyle(
+                                            color: _accent,
+                                            fontSize: 12,
+                                            letterSpacing: 0,
+                                            fontWeight: FontWeight.w700)),
+                                  ]),
+                                  const SizedBox(height: 6),
+                                  SelectableText(tldr,
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          height: 1.6)),
+                                ]),
+                          ),
+                        const SizedBox(height: 16),
+                        Row(children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                _toggleBib(p);
+                                setSheet(() {});
+                              },
+                              icon: Icon(
+                                  _isInBib(p)
+                                      ? Icons.bookmark
+                                      : Icons.bookmark_outline,
+                                  color: _gold,
+                                  size: 16),
+                              label: Text(
+                                  _isInBib(p) ? 'In Bibliothek' : 'Speichern',
+                                  style: const TextStyle(color: _gold)),
+                              style: OutlinedButton.styleFrom(
+                                side: BorderSide(
+                                    color: _gold.withValues(alpha: 0.5)),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 12),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          if (p.url != null)
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: () => _openUrl(p.url),
+                                icon: const Icon(Icons.open_in_new_rounded,
+                                    size: 16),
+                                label: const Text('Paper öffnen'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: _primary,
+                                  foregroundColor: Colors.white,
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 12),
+                                ),
+                              ),
+                            ),
+                        ]),
+                      ],
+                    );
+                  },
+                )),
       ),
     );
   }

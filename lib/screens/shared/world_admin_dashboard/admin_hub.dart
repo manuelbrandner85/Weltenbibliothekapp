@@ -140,8 +140,8 @@ class _AdminHubState extends State<_AdminHub> {
           'Die Update-Verteilung ist angehalten', 'system'));
     }
     if (_has('flags') && b.maintenanceFlag) {
-      out.add(const _AdminTodo(Icons.toggle_on_rounded,
-          'Der Wartungs-Hinweis ist an', 'flags'));
+      out.add(const _AdminTodo(
+          Icons.toggle_on_rounded, 'Der Wartungs-Hinweis ist an', 'flags'));
     }
     return out;
   }
