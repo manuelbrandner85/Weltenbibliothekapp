@@ -131,6 +131,12 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
 
   Future<void> _loadOnline() async {
     try {
+      await _svc.syncOnlineArticles(widget.world);
+      if (mounted) await _load();
+    } catch (e) {
+      debugPrint('knowledge articles: $e');
+    }
+    try {
       final topics = await CrossWorldTopicsService.instance.fetch();
       if (mounted) setState(() => _topics = topics);
     } catch (e) {
@@ -143,6 +149,15 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
     } catch (e) {
       debugPrint('knowledge videos: $e');
     }
+  }
+
+  /// What the team published lately, newest first.
+  List<KnowledgeEntry> get _fresh {
+    final all = _entries
+        .where((e) => UnifiedKnowledgeService.istOnlineArtikel(e.id))
+        .toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return all.take(5).toList();
   }
 
   /// Only categories that have entries.
@@ -389,6 +404,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
     final best = start
         ? _entries.where((e) => e.rating >= 4).take(3).toList()
         : const <KnowledgeEntry>[];
+    final fresh = start ? _fresh : const <KnowledgeEntry>[];
     return RefreshIndicator(
       onRefresh: _refresh,
       child: CustomScrollView(
@@ -396,6 +412,11 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
         slivers: [
           // A world with nothing but books needs no choice.
           if (_categories.length > 2) SliverToBoxAdapter(child: _filters()),
+          if (fresh.isNotEmpty) ...[
+            SliverToBoxAdapter(child: _section('Neue Artikel')),
+            SliverList.list(children: fresh.map(_row).toList()),
+            const SliverToBoxAdapter(child: SizedBox(height: 12)),
+          ],
           if (_bookCount > 0 && (start || _category == _books))
             SliverToBoxAdapter(
               child: BuecherBereich(welt: widget.world, onZurueck: _load),

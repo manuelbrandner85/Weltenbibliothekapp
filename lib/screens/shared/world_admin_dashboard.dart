@@ -45,7 +45,9 @@ import '../../widgets/wb/wb_remote_notice.dart';
 import '../../services/update_manifest.dart' show UpdateRollout;
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/responsive_web_container.dart';
+import '../../services/unified_knowledge_service.dart';
 import '../wissen/wissen_luecken_section.dart';
+import '../wissen/wissen_ort.dart' show WissenArtikelScreen;
 import 'admin/karten_admin_section.dart';
 import 'admin/podcast_admin_section.dart';
 
@@ -61,6 +63,7 @@ part 'world_admin_dashboard/notes_sheet.dart';
 part 'world_admin_dashboard/moderation_sheet.dart';
 part 'world_admin_dashboard/module_access_sheet.dart';
 part 'world_admin_dashboard/moderation_queue_screen.dart';
+part 'world_admin_dashboard/article_tab.dart';
 part 'world_admin_dashboard/content_tabs.dart';
 part 'world_admin_dashboard/spirit_module_tabs.dart';
 part 'world_admin_dashboard/push_broadcast_tab.dart';

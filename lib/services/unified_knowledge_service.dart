@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'sqlite_storage_service.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -123,6 +124,77 @@ class UnifiedKnowledgeService {
       written++;
     }
     return written;
+  }
+
+  /// Ids of articles the team published in the admin area.
+  static const onlinePrefix = 'artikel_';
+  static bool istOnlineArtikel(String id) => id.startsWith(onlinePrefix);
+
+  /// Fetches the published articles of a world. They are stored like the
+  /// bundled ones, so search, bookmarks and reading without internet work.
+  Future<void> syncOnlineArticles(String world) async {
+    const max = 200;
+    final rows = await Supabase.instance.client
+        .from('articles')
+        .select()
+        .eq('world', world)
+        .eq('is_published', true)
+        .order('created_at', ascending: false)
+        .limit(max);
+    await applyOnlineArticles(world, rows, complete: rows.length < max);
+  }
+
+  /// Stores [rows]; withdrawn articles disappear when the list is [complete].
+  @visibleForTesting
+  Future<void> applyOnlineArticles(
+      String world, List<Map<String, dynamic>> rows,
+      {bool complete = true}) async {
+    await init();
+    final db = SqliteStorageService.instance;
+    final keep = <String>{};
+    for (final r in rows) {
+      final text = '${r['content'] ?? ''}'.trim();
+      if (r['id'] == null || text.isEmpty) continue;
+      final id = '$onlinePrefix${r['id']}';
+      keep.add(id);
+      final tags = r['tags'];
+      final category = '${r['category'] ?? ''}'.trim();
+      final image = '${r['cover_image_url'] ?? ''}';
+      final fresh = KnowledgeEntry(
+        id: id,
+        world: world,
+        title: '${r['title'] ?? 'Artikel'}',
+        description: '${r['excerpt'] ?? ''}',
+        fullContent: text,
+        category: category.isEmpty ? 'Wissen' : category,
+        type: 'article',
+        tags: [
+          if (tags is List)
+            for (final t in tags) '$t',
+        ],
+        createdAt:
+            DateTime.tryParse('${r['published_at'] ?? r['created_at']}') ??
+                DateTime.utc(2026),
+        imageUrl: image.isEmpty ? null : image,
+        author: r['username']?.toString(),
+        // Highlighted by the team: shown under "Empfohlen".
+        rating: r['is_featured'] == true ? 5.0 : 0.0,
+      ).toJson();
+      final stored = db.getSync(_knowledgeBox, id);
+      if (stored is Map) {
+        fresh['view_count'] = stored['view_count'] ?? 0;
+        if (jsonEncode(stored) == jsonEncode(fresh)) continue;
+      }
+      await db.put(_knowledgeBox, id, fresh);
+    }
+    if (!complete) return;
+    for (final id in await db.getKeys(_knowledgeBox)) {
+      if (!istOnlineArtikel(id) || keep.contains(id)) continue;
+      final stored = db.getSync(_knowledgeBox, id);
+      if (stored is Map && stored['world'] == world) {
+        await db.delete(_knowledgeBox, id);
+      }
+    }
   }
 
   // ==========================================

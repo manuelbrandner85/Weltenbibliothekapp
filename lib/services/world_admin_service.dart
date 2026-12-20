@@ -2534,8 +2534,18 @@ extension WorldAdminServiceV162 on WorldAdminService {
 
   // ── B3: KI-ARTIKEL-WERKSTATT ──────────────────────────────────────────────
 
+  // Every call returns the answer of the server or {'error': reason}.
+
+  /// New topics for a world; [known] are titles that must not come again.
+  static Future<Map<String, dynamic>> articleTopics({
+    required String world,
+    List<String> known = const [],
+  }) =>
+      _articleWorkshop(
+          'topics', {'world': world, 'known': known.take(200).toList()});
+
   /// Generiert einen kompletten Artikel-Entwurf aus einem Thema.
-  static Future<Map<String, dynamic>?> generateArticle({
+  static Future<Map<String, dynamic>> generateArticle({
     required String topic,
     required String world,
   }) async {
@@ -2543,7 +2553,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
   }
 
   /// Baut einen bestehenden Artikel-Entwurf per KI aus.
-  static Future<Map<String, dynamic>?> expandArticle({
+  static Future<Map<String, dynamic>> expandArticle({
     required String title,
     required String content,
     required String world,
@@ -2553,7 +2563,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
   }
 
   /// Speichert/veroeffentlicht einen Artikel (neu oder Update via editId).
-  static Future<Map<String, dynamic>?> saveArticle({
+  static Future<Map<String, dynamic>> saveArticle({
     required String title,
     required String content,
     required String world,
@@ -2562,6 +2572,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
     List<String>? tags,
     bool isPublished = true,
     String? editId,
+    bool wasPublished = false,
   }) async {
     return _articleWorkshop('save', {
       'title': title,
@@ -2572,26 +2583,25 @@ extension WorldAdminServiceV162 on WorldAdminService {
       if (tags != null) 'tags': tags,
       'is_published': isPublished,
       if (editId != null) 'edit_id': editId,
+      if (editId != null) 'was_published': wasPublished,
     });
   }
 
-  static Future<Map<String, dynamic>?> _articleWorkshop(
+  static Future<Map<String, dynamic>> _articleWorkshop(
       String action, Map<String, dynamic> body) async {
     try {
       final data = await AdminApiClient.instance.postJson(
           '/api/admin/article-workshop/$action',
           body: body,
-          timeout: const Duration(seconds: 50));
+          timeout: const Duration(seconds: 60));
       if (data['success'] == true) return data;
-      return null;
+      return {'error': '${data['error'] ?? 'Das hat nicht geklappt.'}'};
     } on AdminApiException catch (e) {
-      if (kDebugMode)
-        debugPrint(
-            '❌ articleWorkshop/$action: ${e.statusCode} ${e.bodySnippet}');
-      return null;
+      if (kDebugMode) debugPrint('articleWorkshop/$action: ${e.statusCode}');
+      return {'error': e.grund};
     } catch (e) {
-      if (kDebugMode) debugPrint('❌ articleWorkshop/$action: $e');
-      return null;
+      if (kDebugMode) debugPrint('articleWorkshop/$action: $e');
+      return {'error': 'Keine Verbindung. Bitte nochmal versuchen.'};
     }
   }
 
