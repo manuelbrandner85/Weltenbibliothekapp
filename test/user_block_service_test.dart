@@ -18,8 +18,7 @@ http.Response _json(Object body, [int status = 200]) =>
     http.Response(jsonEncode(body), status,
         headers: {'content-type': 'application/json; charset=utf-8'});
 
-UserBlockService _service(
-        Future<http.Response> Function(http.Request) answer,
+UserBlockService _service(Future<http.Response> Function(http.Request) answer,
         {String account = 'me'}) =>
     UserBlockService(
       client: MockClient(answer),

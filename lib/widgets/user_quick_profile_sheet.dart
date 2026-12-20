@@ -179,9 +179,8 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
     final nav = Navigator.of(context);
     final person = CallMember(
       id: _userId!,
-      name: (_displayName?.isNotEmpty ?? false)
-          ? _displayName!
-          : widget.username,
+      name:
+          (_displayName?.isNotEmpty ?? false) ? _displayName! : widget.username,
       avatar: _avatarUrl,
       state: '',
     );
@@ -220,8 +219,8 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                 return;
               }
               final messenger = ScaffoldMessenger.of(context);
-              final problem = await blocks.unblock(
-                  id: _userId, name: widget.username);
+              final problem =
+                  await blocks.unblock(id: _userId, name: widget.username);
               messenger.showSnackBar(SnackBar(
                   content: Text(problem ??
                       '${widget.username} ist nicht mehr blockiert.')));
@@ -425,9 +424,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
               ),
             ),
           ],
-          if (widget.privateWorld != null &&
-              _userId != null &&
-              !_isMe) ...[
+          if (widget.privateWorld != null && _userId != null && !_isMe) ...[
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,

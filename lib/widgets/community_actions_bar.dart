@@ -260,8 +260,8 @@ class _CommentSheetState extends State<_CommentSheet> {
   void _gone(String id) {
     widget.onCountChanged(-1);
     if (!mounted) return;
-    setState(() =>
-        _comments = _comments.where((c) => '${c['id']}' != id).toList());
+    setState(
+        () => _comments = _comments.where((c) => '${c['id']}' != id).toList());
     WBToast.success(context, 'Kommentar entfernt');
   }
 
