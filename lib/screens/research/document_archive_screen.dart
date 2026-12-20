@@ -18,6 +18,7 @@ import '../../services/supabase_service.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
+import '../../widgets/wb/wb_behalten.dart';
 import '../../widgets/wb_empty_text.dart';
 import 'additional_sources_screen.dart';
 import '../../widgets/restriction_gate.dart';
@@ -83,9 +84,9 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
       body: TabBarView(
         controller: _tab,
         children: const [
-          AdditionalSourcesScreen(),
-          _ArchiveTab(),
-          _UploadTab(),
+          WBBehalten(child: AdditionalSourcesScreen()),
+          WBBehalten(child: _ArchiveTab()),
+          WBBehalten(child: _UploadTab()),
         ],
       ),
     );

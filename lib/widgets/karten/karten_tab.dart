@@ -228,6 +228,18 @@ class _KartenTabState extends State<KartenTab>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Kept alive behind another tab: the tour must not go on talking.
+    // A page opened on top of the map does not count, there it may go on.
+    final oben = ModalRoute.of(context)?.isCurrent ?? true;
+    if (!TickerMode.of(context) && oben && _liest) {
+      _liest = false;
+      _stimme?.stop();
+    }
+  }
+
+  @override
   void dispose() {
     _stimme?.stop();
     _stimme?.dispose();
@@ -395,6 +407,28 @@ class _KartenTabState extends State<KartenTab>
     }
   }
 
+  /// The visible way to the live pin. Nothing is sent here: the user picks
+  /// where the point goes and confirms it in the next sheet.
+  Future<void> _livePunkt() async {
+    final wahl = await kartenLivePunktWaehlen(context,
+        farbe: widget.farbe, flaeche: widget.flaeche);
+    if (wahl == null || !mounted) return;
+    LatLng punkt;
+    if (wahl == LivePunktWahl.standort) {
+      final pos = await kartenPositionHolen(_meldung,
+          ohneRecht: 'Ohne Erlaubnis für den Standort geht das nicht. Du '
+              'kannst stattdessen die Mitte der Karte nehmen.');
+      if (pos == null || !mounted) return;
+      punkt = livePunktGerundet(pos.latitude, pos.longitude);
+      _karte.move(punkt, 9);
+    } else {
+      punkt = _karte.camera.center;
+    }
+    if (!mounted) return;
+    await kartenLivePinSenden(context, punkt,
+        world: widget.world, accent: widget.farbe, flaeche: widget.flaeche);
+  }
+
   void _linieErklaeren() {
     final hit = _treffer.value;
     if (hit == null || hit.hitValues.isEmpty) return;
@@ -459,7 +493,9 @@ class _KartenTabState extends State<KartenTab>
     ];
     // Back closes the open place, then the tour, before it leaves the map.
     final ortOffen = o != null && o != _startOrt;
-    final schliessbar = ortOffen || _tour != null;
+    // Behind another tab the map leaves the back button alone.
+    final schliessbar =
+        (ortOffen || _tour != null) && TickerMode.of(context);
     return PopScope(
       canPop: !schliessbar,
       onPopInvokedWithResult: (didPop, _) {
@@ -635,6 +671,13 @@ class _KartenTabState extends State<KartenTab>
           hilfe: 'Kartenansicht: ${stil.label}',
           onTap: _stilWaehlen,
         ),
+        if (widget.livePins)
+          KartenWerkzeug(
+            icon: Icons.location_on,
+            label: 'Mein Punkt',
+            hilfe: 'Meinen Live-Punkt setzen',
+            onTap: _livePunkt,
+          ),
         ...widget.mehrWerkzeuge,
         KartenWerkzeug(
           icon: Icons.my_location,

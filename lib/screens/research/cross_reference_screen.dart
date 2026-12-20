@@ -1,5 +1,5 @@
-// Cross-Reference-Screen (R7).
-// Parallel-Suche ueber 10 Quellen mit collapsible Sektionen + Verlauf.
+// "Quervergleich": one search in twelve sources at once, with foldable
+// sections and the last searches.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -15,11 +15,15 @@ import '../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/cinematic/wb_vignette.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/restriction_gate.dart';
 import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class CrossReferenceScreen extends StatefulWidget {
-  const CrossReferenceScreen({super.key});
+  const CrossReferenceScreen({super.key, this.query});
+
+  /// Searched right away.
+  final String? query;
 
   @override
   State<CrossReferenceScreen> createState() => _CrossReferenceScreenState();
@@ -32,6 +36,10 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   final _searchCtrl = TextEditingController();
   CrossReferenceResult? _result;
   bool _loading = false;
+  bool _failed = false;
+
+  /// The newest search; answers of earlier ones are dropped.
+  int _run = 0;
   String _filter = 'all';
   List<String> _history = [];
   // Collapsed sections per source.
@@ -42,6 +50,11 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
     super.initState();
     StreakTrackingService().trackToolUsage('cross_reference');
     _loadHistory();
+    final q = widget.query?.trim() ?? '';
+    if (q.isNotEmpty) {
+      _searchCtrl.text = q;
+      _search(q);
+    }
   }
 
   @override
@@ -69,19 +82,31 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
     if (mounted) setState(() => _history = list);
   }
 
-  Future<void> _search(String query) async {
-    if (query.trim().isEmpty) return;
+  Future<void> _search(String text) async {
+    final query = text.trim();
+    if (query.isEmpty) return;
+    final run = ++_run;
     setState(() {
       _loading = true;
+      _failed = false;
       _result = null;
+      _filter = 'all';
     });
-    final res = await CrossReferenceService.instance.searchAll(query);
-    if (!mounted) return;
-    setState(() {
-      _result = res;
-      _loading = false;
-    });
-    await _saveHistory(query);
+    try {
+      final res = await CrossReferenceService.instance.searchAll(query);
+      if (!mounted || run != _run) return;
+      setState(() {
+        _result = res;
+        _loading = false;
+      });
+      await _saveHistory(query);
+    } catch (_) {
+      if (!mounted || run != _run) return;
+      setState(() {
+        _failed = true;
+        _loading = false;
+      });
+    }
   }
 
   Future<void> _openUrl(String url) async {
@@ -104,7 +129,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
       backgroundColor: const Color(0xFF080706),
       extendBodyBehindAppBar: true,
       appBar: const WBGlassAppBar(
-        title: 'Cross-Referenz',
+        title: 'Quervergleich',
         world: WBWorld.materie,
       ),
       body: Stack(
@@ -143,14 +168,23 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
       child: TextField(
         controller: _searchCtrl,
         style: const TextStyle(color: Colors.white, fontSize: 16),
-        decoration: const InputDecoration(
-          hintText: 'Suchbegriff (z.B. Snowden, NSA, Watergate)...',
-          hintStyle: TextStyle(color: Colors.white60, fontSize: 14),
-          prefixIcon:
-              Icon(Icons.search_rounded, color: const Color(0xFF1970FF)),
+        decoration: InputDecoration(
+          hintText: 'Thema, zum Beispiel Watergate',
+          hintStyle: const TextStyle(color: Colors.white60, fontSize: 14),
+          prefixIcon: const Icon(Icons.search_rounded, color: _accent),
+          suffixIcon: IconButton(
+            tooltip: 'Suchen',
+            icon: const Icon(Icons.arrow_forward_rounded, color: _accent),
+            onPressed: () {
+              FocusScope.of(context).unfocus();
+              _search(_searchCtrl.text);
+            },
+          ),
           border: InputBorder.none,
-          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         ),
+        textInputAction: TextInputAction.search,
         onSubmitted: _search,
       ),
     );
@@ -169,7 +203,8 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
               _search(q);
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: WBBoxDecoration(
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
@@ -184,9 +219,14 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                     size: 13,
                   ),
                   const SizedBox(width: 5),
-                  Text(
-                    q,
-                    style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  Flexible(
+                    child: Text(
+                      q,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          const TextStyle(color: Colors.white70, fontSize: 14),
+                    ),
                   ),
                 ],
               ),
@@ -210,7 +250,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
             r.crossRefWorks.length +
             r.semanticScholarPapers.length,
       ),
-      ('preprint', 'Preprints', r.arxivPapers.length),
+      ('preprint', 'Vorabdrucke', r.arxivPapers.length),
       (
         'news',
         'Nachrichten',
@@ -232,6 +272,8 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
                 onTap: () => setState(() => _filter = f.$1),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
+                  constraints: const BoxConstraints(minHeight: 48),
+                  alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 6,
@@ -273,16 +315,24 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
             CircularProgressIndicator(color: _accent),
             SizedBox(height: 14),
             Text(
-              'Suche in 12 Quellen...',
+              'Suche in zwölf Quellen …',
               style: TextStyle(color: Colors.white60, fontSize: 14),
             ),
           ],
         ),
       );
     }
+    if (_failed) {
+      return SingleChildScrollView(
+        child: WBErrorState(
+          title: 'Die Suche hat gerade nicht geklappt',
+          onRetry: () => _search(_searchCtrl.text),
+        ),
+      );
+    }
     if (_result == null) {
       return Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -294,8 +344,9 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
               ),
               const SizedBox(height: 16),
               const Text(
-                'Cross-Referenz-Suche\nueber Wikidata, Wikipedia, Studien,\n'
-                'arXiv, Nachrichten, Archiv, Bücher -- 12 Quellen parallel.',
+                'Ein Thema, zwölf Quellen auf einmal: Lexikon, Studien, '
+                'Nachrichten, Archive und Bücher. So siehst du, wer darüber '
+                'schreibt und wer nicht. Viele Treffer sind noch kein Beweis.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white60,
@@ -373,7 +424,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
           ),
         if (_includesSection('preprint') && r.arxivPapers.isNotEmpty)
           _section(
-            'arXiv (Preprints)',
+            'arXiv (Vorabdrucke)',
             '🔬',
             r.arxivPapers.length,
             'arxiv',
@@ -389,7 +440,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
           ),
         if (_includesSection('news') && r.gdeltArticles.isNotEmpty)
           _section(
-            'GDELT (Live)',
+            'GDELT (Weltpresse)',
             '🌍',
             r.gdeltArticles.length,
             'gdelt',
@@ -432,27 +483,8 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
     );
   }
 
-  bool _includesSection(String type) {
-    if (_filter == 'all') return true;
-    // 'wiki' filter shows both wikidata and wikipedia sections.
-    if (_filter == 'wiki') return type == 'wiki' || type == 'wikipedia';
-    // 'archive' filter shows both timeline and internet-archive sections.
-    if (_filter == 'archive') {
-      return type == 'archive' || type == 'internet-archive';
-    }
-    // 'study' filter shows openalex, pubmed, crossref, semantic-scholar.
-    if (_filter == 'study') {
-      return type == 'openalex' ||
-          type == 'pubmed' ||
-          type == 'crossref' ||
-          type == 'semantic-scholar';
-    }
-    // 'news' filter shows guardian and gdelt.
-    if (_filter == 'news') return type == 'guardian' || type == 'gdelt';
-    // 'books' filter shows open-library.
-    if (_filter == 'books') return type == 'open-library';
-    return _filter == type;
-  }
+  /// [type] is the filter a section belongs to.
+  bool _includesSection(String type) => _filter == 'all' || _filter == type;
 
   Widget _section(
     String title,
@@ -623,7 +655,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   Widget _crossRefTile(CrossRefWork w) => _baseResultTile(
         title: w.title,
         subtitle: '${w.year ?? ''} · ${w.publisher}',
-        body: 'Zitiert: ${w.citedBy}x',
+        body: '${w.citedBy}-mal zitiert',
         url: 'https://doi.org/${w.doi}',
       );
 
@@ -665,7 +697,7 @@ class _CrossReferenceScreenState extends State<CrossReferenceScreen> {
   Widget _semanticScholarTile(SemanticScholarPaper p) => _baseResultTile(
         title: p.title,
         subtitle:
-            '${p.year != null ? "${p.year} · " : ""}${p.authorsDisplay}  |  ${p.citationCount}x zitiert',
+            '${p.year != null ? "${p.year} · " : ""}${p.authorsDisplay} · ${p.citationCount}-mal zitiert',
         body: p.abstract,
         url: p.pdfUrl ?? p.url,
       );

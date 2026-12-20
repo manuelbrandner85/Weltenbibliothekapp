@@ -1,25 +1,87 @@
-// Event-Predictor (R4): 4 Tabs - Klassik (hardcoded Fallback), Live-
-// Indikatoren (GDELT/USGS/NOAA/Guardian), Community-Voting
-// (prediction_votes-Tabelle), Archiv (prediction_outcomes verifiziert).
+// "Ereignis-Vorhersage": calculated chances (earthquakes, sun), open
+// questions to tip on, live data, the tips of everybody and the archive with
+// verified outcomes. Nothing here is invented: every number names its source.
 
-import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:weltenbibliothek/utils/link_helfer.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../services/ereignis_aussichten.dart';
 import '../../services/free_api_service.dart';
 import '../../services/prediction_outcome_service.dart';
 import '../../services/supabase_service.dart';
-
-import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../widgets/restriction_gate.dart';
+import '../../widgets/wb/wb_behalten.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../widgets/welten/wissen_bausteine.dart';
 import 'kaninchenbau/services/kb_result.dart';
 import 'kaninchenbau/widgets/kb_result_list.dart';
-import 'package:weltenbibliothek/utils/link_helfer.dart';
+import 'recherche_tief/tiefer_graben_screen.dart';
+import 'tools/prediction_markets_screen.dart';
+
+const _accent = Color(0xFF1970FF);
+
+/// Light blue for text on dark ground.
+const _hell = Color(0xFF8FB8FF);
+
+/// The tips of everybody and the own ones (true = yes).
+class TippDaten {
+  const TippDaten(this.stand, [this.meine = const {}]);
+  final Map<String, TippStand> stand;
+  final Map<String, bool> meine;
+}
+
+/// Reads and writes the tips. Tests and pictures bring their own.
+class TippQuelle {
+  const TippQuelle();
+
+  bool get angemeldet => supabase.auth.currentUser != null;
+
+  Future<TippDaten> laden() async {
+    final zeilen = await supabase
+        .from('prediction_votes')
+        .select('prediction_id, vote')
+        .order('updated_at', ascending: false)
+        .limit(1000);
+    final ich = supabase.auth.currentUser?.id;
+    final eigene = ich == null
+        ? const <Map<String, dynamic>>[]
+        : await supabase
+            .from('prediction_votes')
+            .select('prediction_id, vote')
+            .eq('user_id', ich);
+    return TippDaten(zaehleTipps(zeilen), {
+      for (final z in eigene)
+        kbText(z['prediction_id']): (kbInt(z['vote']) ?? 0) > 0,
+    });
+  }
+
+  /// One tip per person and question, a later one replaces it.
+  Future<void> tippen(String frage, bool ja) =>
+      supabase.from('prediction_votes').upsert({
+        'prediction_id': frage,
+        'vote': ja ? 1 : 0,
+        'user_id': supabase.auth.currentUser!.id,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      }, onConflict: 'prediction_id,user_id');
+}
 
 class EventPredictorScreen extends StatefulWidget {
-  const EventPredictorScreen({super.key});
+  const EventPredictorScreen({
+    super.key,
+    this.aussichten = const EreignisAussichten(),
+    this.tipps = const TippQuelle(),
+    this.reiter = 0,
+  });
+
+  final EreignisAussichten aussichten;
+  final TippQuelle tipps;
+
+  /// Tab to open first.
+  final int reiter;
 
   @override
   State<EventPredictorScreen> createState() => _EventPredictorScreenState();
@@ -27,153 +89,22 @@ class EventPredictorScreen extends StatefulWidget {
 
 class _EventPredictorScreenState extends State<EventPredictorScreen>
     with SingleTickerProviderStateMixin {
-  static const _accent = Color(0xFF1970FF);
-  static const _bg = Color(0xFF0A0A0A);
+  late final TabController _tab =
+      TabController(length: 5, vsync: this, initialIndex: widget.reiter);
 
-  late final TabController _tab;
-  final _searchController = TextEditingController();
-  String _selectedCategory = 'all';
+  TippDaten? _daten;
+  bool _tippFehler = false;
 
-  List<Map<String, dynamic>>? _predictions;
-  List<Map<String, dynamic>>? _filteredPredictions;
-  bool _isLoading = false;
-
-  /// Admins (admin/root_admin) can record what became of a prediction.
+  /// Admins (admin/root_admin) can record what became of a question.
   bool _canResolve = false;
 
   /// Bumped after a saved verdict so the archive reloads.
   final _archiveVersion = ValueNotifier<int>(0);
 
-  // Hardcoded fallback predictions (gekuerzt vs Original).
-  final Map<String, List<Map<String, dynamic>>> _predictionDatabase = {
-    'economy': [
-      {
-        'id': 'wirtschaftskrise-2025',
-        'title': 'Globale Wirtschaftskrise 2025',
-        'timeframe': '2025-Q2',
-        'category': 'economy',
-        'patterns': ['Ähnlich 2008', 'Schuldenblase', 'Inflation 1970er'],
-        'indicators': [
-          'Inflation >7% in Industrieländern',
-          'Zentralbanken Zinsen 5%+',
-          'Aktienmarkt -20% Korrekturen',
-          'Immobilienpreise fallen US/EU'
-        ],
-        'description':
-            'Historische Schuldenblasen führen zu Finanzkrisen. Aktuelle Zinspolitik verschärft Spannungen.',
-        'alternativePerspektive':
-            'Mainstream verschweigt: Fiat-Geldsystem am Ende. Bitcoin & Edelmetalle als Schutz.',
-      },
-      {
-        'id': 'euro-krise-2',
-        'title': 'Euro-Krise 2.0',
-        'timeframe': '2025-2026',
-        'category': 'economy',
-        'patterns': ['Euro-Krise 2011-2013', 'Staatsschuldenkrise'],
-        'indicators': [
-          'Italien Schuldenquote >150%',
-          'EZB Bondaufkäufe steigen',
-          'Süd-Nord-Spreads ausweiten',
-        ],
-        'description':
-            'Strukturprobleme der Eurozone ungelöst. Südländer-Schulden nicht tragfähig.',
-        'alternativePerspektive':
-            'EU-Zentralisierung gescheitert. Dezentrale Lösungen nötig.',
-      },
-      {
-        'id': 'brics-currency',
-        'title': 'BRICS-Währung Launch',
-        'timeframe': '2024-2025',
-        'category': 'economy',
-        'patterns': ['Petrodollar Ende', 'Goldrückdeckung'],
-        'indicators': [
-          'Russland/China Handel in Yuan',
-          'Goldreserven BRICS steigen',
-          'De-Dollarisierung beschleunigt',
-        ],
-        'description':
-            'BRICS-Staaten arbeiten an Dollar-Alternative. Gold-gedeckte Währung geplant.',
-        'alternativePerspektive':
-            'Multipolare Weltordnung entsteht. Dollar-Hegemonie endet.',
-      },
-    ],
-    'politics': [
-      {
-        'id': 'geo-eskalation',
-        'title': 'Geopolitische Eskalation Europa',
-        'timeframe': '2024-2025',
-        'category': 'politics',
-        'patterns': ['Kalter Krieg', 'Balkan 1990er'],
-        'indicators': [
-          'NATO-Russland Spannungen maximal',
-          'Militärausgaben steigen EU >2%',
-          'Wehrpflicht-Diskussionen',
-        ],
-        'description':
-            'Militarisierung führt historisch zu Konflikten. Rhetorik verschärft sich.',
-        'alternativePerspektive':
-            'Waffenlobby profitiert. Friedensbewegung totgeschwiegen.',
-      },
-      {
-        'id': 'eu-fragmentierung',
-        'title': 'EU-Fragmentierung',
-        'timeframe': '2025-2027',
-        'category': 'politics',
-        'patterns': ['Brexit 2016', 'Sowjetunion Zerfall'],
-        'indicators': [
-          'Rechtspopulisten stärker',
-          'EU-Kritik steigt',
-          'Brüssel-Distanz wächst',
-        ],
-        'description':
-            'Zentrifugale Kräfte in EU stärker. Mitgliedstaaten wollen Souveränität.',
-        'alternativePerspektive':
-            'Demokratiedefizit EU nicht lösbar. Dezentralisierung ist Zukunft.',
-      },
-    ],
-    'technology': [
-      {
-        'id': 'ki-arbeitsmarkt',
-        'title': 'KI ersetzt 30% der Bürojobs',
-        'timeframe': '2025-2027',
-        'category': 'technology',
-        'patterns': ['Industrielle Revolution', 'Automatisierung'],
-        'indicators': [
-          'GPT-Modelle übernehmen Texte',
-          'Junior-Jobs verschwinden',
-          'Entlassungswellen Tech',
-        ],
-        'description':
-            'KI-Modelle ersetzen Routine-Bürojobs schneller als erwartet.',
-        'alternativePerspektive':
-            'Tech-Konzerne profitieren. Soziale Spaltung verschärft.',
-      },
-    ],
-    'society': [
-      {
-        'id': 'zensur-infrastruktur',
-        'title': 'Globale Zensur-Infrastruktur',
-        'timeframe': '2024-2026',
-        'category': 'society',
-        'patterns': ['DSA EU', 'Plattform-Regulierung'],
-        'indicators': [
-          'DSA EU Durchsetzung',
-          'Algorithmische Moderation Standard',
-          'Bewegungsprofile Standard',
-        ],
-        'description':
-            'Technologie ermöglicht totalitäre Überwachung. Privatsphäre verschwindet.',
-        'alternativePerspektive':
-            'Social-Credit-System nach chinesischem Vorbild geplant.',
-      },
-    ],
-  };
-
   @override
   void initState() {
     super.initState();
-    _tab = TabController(length: 4, vsync: this);
-    _loadAllPredictions();
+    _ladeTipps();
     PredictionOutcomeService().currentUserCanResolve().then((can) {
       if (mounted && can) setState(() => _canResolve = true);
     }).catchError((Object e) {
@@ -181,13 +112,48 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
     });
   }
 
-  /// Prediction id -> title, so the archive shows names instead of ids.
-  Map<String, String> get _titles => {
-        for (final list in _predictionDatabase.values)
-          for (final p in list) p['id'] as String: p['title'] as String,
-      };
+  @override
+  void dispose() {
+    _archiveVersion.dispose();
+    _tab.dispose();
+    super.dispose();
+  }
 
-  Future<void> _showResolveSheet(Map<String, dynamic> pred) async {
+  Future<void> _ladeTipps() async {
+    if (_tippFehler) setState(() => _tippFehler = false);
+    try {
+      final daten = await widget.tipps.laden();
+      if (mounted) setState(() => _daten = daten);
+    } catch (e) {
+      if (kDebugMode) debugPrint('prediction votes: $e');
+      if (mounted) setState(() => _tippFehler = true);
+    }
+  }
+
+  void _sage(String text) => ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _tippen(OffeneFrage frage, bool ja) async {
+    try {
+      if (!widget.tipps.angemeldet) {
+        _sage('Zum Tippen musst du angemeldet sein.');
+        return;
+      }
+      await widget.tipps.tippen(frage.id, ja);
+      if (!mounted) return;
+      _sage('Dein Tipp ist gespeichert: ${ja ? 'Ja' : 'Nein'}.');
+      await _ladeTipps();
+    } catch (e) {
+      if (kDebugMode) debugPrint('vote err: $e');
+      if (mounted) {
+        _sage('Dein Tipp wurde nicht gespeichert. '
+            'Bitte versuch es später noch einmal.');
+      }
+    }
+  }
+
+  Future<void> _showResolveSheet(
+      String id, String title, String timeframe) async {
     final saved = await showModalBottomSheet<bool>(
       context: context,
       backgroundColor: const Color(0xFF1A1A1A),
@@ -195,438 +161,532 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
       shape: const WBSlabShape(
           borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (_) => _ResolveSheet(
-        predictionId: pred['id'] as String,
-        title: pred['title'] as String,
-        timeframe: pred['timeframe'] as String,
+        predictionId: id,
+        title: title,
+        timeframe: timeframe,
       ),
     );
     if (saved != true || !mounted) return;
     _archiveVersion.value++;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-          content: Text('Ausgang gespeichert. Steht jetzt im Archiv.')),
-    );
+    _sage('Ausgang gespeichert. Steht jetzt im Archiv.');
   }
 
   @override
-  void dispose() {
-    _archiveVersion.dispose();
-    _tab.dispose();
-    _searchController.dispose();
-    super.dispose();
-  }
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
 
-  void _loadAllPredictions() {
-    setState(() => _isLoading = true);
-    Future.delayed(const Duration(milliseconds: 300), () {
-      final all = <Map<String, dynamic>>[];
-      _predictionDatabase.forEach((_, list) => all.addAll(list));
-      if (!mounted) return;
-      setState(() {
-        _predictions = all;
-        _filteredPredictions = all;
-        _isLoading = false;
-      });
-    });
-  }
-
-  void _searchPredictions(String query) {
-    if (_predictions == null) return;
-    setState(() {
-      if (query.isEmpty) {
-        _filteredPredictions = _predictions;
-      } else {
-        final q = query.toLowerCase();
-        _filteredPredictions = _predictions!.where((p) {
-          return (p['title'] as String).toLowerCase().contains(q) ||
-              (p['description'] as String).toLowerCase().contains(q);
-        }).toList();
-      }
-      if (_selectedCategory != 'all') {
-        _filteredPredictions = _filteredPredictions!
-            .where((p) => p['category'] == _selectedCategory)
-            .toList();
-      }
-    });
-  }
-
-  void _filterByCategory(String c) {
-    setState(() => _selectedCategory = c);
-    _searchPredictions(_searchController.text);
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
-      backgroundColor: _bg,
+      backgroundColor: const Color(0xFF0A0A0A),
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: const Color(0xFF0549B4),
         elevation: 0,
-        title: const Text('Ereignisprognose',
+        title: const Text('Ereignis-Vorhersage',
             maxLines: 1, overflow: TextOverflow.ellipsis),
         bottom: TabBar(
           controller: _tab,
           isScrollable: true,
-          indicatorColor: const Color(0xFF1970FF),
+          indicatorColor: _accent,
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white60,
           labelStyle: const TextStyle(
               fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 0),
           tabs: const [
-            Tab(text: 'Klassik'),
+            Tab(text: 'Aussichten'),
+            Tab(text: 'Tippen'),
             Tab(text: 'Live'),
-            Tab(text: 'Community'),
+            Tab(text: 'Alle Tipps'),
             Tab(text: 'Archiv'),
           ],
         ),
       ),
-      body: Container(
-        decoration: const WBBoxDecoration(
-          world: WBWorld.materie,
-          gradient: LinearGradient(
-            colors: [Color(0xFF0549B4), Color(0xFF1A1A1A), Color(0xFF000000)],
-          ),
-        ),
-        child: TabBarView(
-          controller: _tab,
-          children: [
-            _buildKlassikTab(),
-            const _LiveIndicatorsTab(),
-            const _CommunityVotingTab(),
-            _ArchivTab(titles: _titles, version: _archiveVersion),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildKlassikTab() {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Container(
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              color: Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-            ),
-            child: TextField(
-              controller: _searchController,
-              style: const TextStyle(color: Colors.white),
-              decoration: const InputDecoration(
-                hintText: 'Thema suchen ...',
-                hintStyle: TextStyle(color: Colors.white60),
-                prefixIcon: Icon(Icons.search, color: Colors.white54),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.all(14),
-              ),
-              onChanged: _searchPredictions,
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 40,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              _categoryChip('all', 'Alle', Icons.grid_view),
-              _categoryChip('economy', 'Wirtschaft', Icons.attach_money),
-              _categoryChip('politics', 'Politik', Icons.gavel),
-              _categoryChip('technology', 'Technologie', Icons.computer),
-              _categoryChip('society', 'Gesellschaft', Icons.groups),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Expanded(
-          child: _isLoading
-              ? const WBLoading(world: WBWorld.materie)
-              : (_filteredPredictions?.isEmpty ?? true)
-                  ? Center(
-                      child: WBEmptyText('Keine Vorhersagen gefunden',
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.5))),
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: _filteredPredictions!.length,
-                      itemBuilder: (_, i) =>
-                          _predictionCard(_filteredPredictions![i]),
-                    ),
-        ),
-      ],
-    );
-  }
-
-  Widget _categoryChip(String c, String label, IconData icon) {
-    final sel = _selectedCategory == c;
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: FilterChip(
-        selected: sel,
-        label: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 14, color: sel ? Colors.white : Colors.white70),
-            const SizedBox(width: 4),
-            Text(label),
-          ],
-        ),
-        onSelected: (_) => _filterByCategory(c),
-        backgroundColor: Colors.white.withValues(alpha: 0.05),
-        selectedColor: _accent,
-        labelStyle: TextStyle(
-            color: sel ? Colors.white : Colors.white70,
-            fontSize: 14,
-            fontWeight: sel ? FontWeight.bold : FontWeight.normal),
-        side: BorderSide(
-            color: sel ? _accent : Colors.white.withValues(alpha: 0.2)),
-      ),
-    );
-  }
-
-  Widget _predictionCard(Map<String, dynamic> pred) {
-    const color = Color(0xFF8A97A6);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(18),
-      decoration: WBBoxDecoration(
-        world: WBWorld.materie,
-        gradient: LinearGradient(
-          colors: [color.withValues(alpha: 0.3), color.withValues(alpha: 0.1)],
-        ),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color, width: 1.5),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      body: TabBarView(
+        controller: _tab,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(pred['title'],
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold)),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              const Icon(Icons.access_time, color: Colors.white70, size: 14),
-              const SizedBox(width: 6),
-              Text(pred['timeframe'],
-                  style: const TextStyle(color: Colors.white70, fontSize: 14)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(pred['description'],
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 14, height: 1.5)),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              color: const Color(0xFF1970FF).withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                  color: const Color(0xFF1970FF).withValues(alpha: 0.5)),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.remove_red_eye,
-                    color: Color(0xFF1970FF), size: 16),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Alternative Perspektive',
-                          style: TextStyle(
-                              color: Color(0xFF1970FF),
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 0)),
-                      const SizedBox(height: 4),
-                      Text(pred['alternativePerspektive'],
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 14, height: 1.4)),
-                    ],
-                  ),
-                ),
-              ],
+          WBBehalten(child: _AussichtenTab(widget.aussichten)),
+          WBBehalten(
+            child: _FragenTab(
+              daten: _daten,
+              fehler: _tippFehler,
+              neuLaden: _ladeTipps,
+              tippen: _tippen,
+              eintragen: _canResolve ? _showResolveSheet : null,
             ),
           ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: (pred['patterns'] as List<String>)
-                .map((p) => Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
-                      decoration: WBBoxDecoration(
-                        world: WBWorld.materie,
-                        color: Colors.white.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(p,
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
-                    ))
-                .toList(),
-          ),
-          const SizedBox(height: 10),
-          ...(pred['indicators'] as List<String>).map((i) => Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.trending_up, color: color, size: 14),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(i,
-                          style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 14,
-                              height: 1.4)),
-                    ),
-                  ],
-                ),
-              )),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              TextButton.icon(
-                icon: const Icon(Icons.psychology, size: 14),
-                label: const Text('KI-Analyse'),
-                style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFF1970FF),
-                    padding: const EdgeInsets.symmetric(horizontal: 8)),
-                onPressed: () => _showAiAnalysis(pred, color),
-              ),
-              const Spacer(),
-              TextButton.icon(
-                icon: const Icon(Icons.thumb_up_alt_outlined, size: 14),
-                label: const Text('Voten'),
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.white70,
-                    padding: const EdgeInsets.symmetric(horizontal: 8)),
-                onPressed: () => _voteForPrediction(pred),
-              ),
-            ],
-          ),
-          if (_canResolve)
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton.icon(
-                icon: const Icon(Icons.edit_note, size: 14),
-                label: const Text('Ausgang eintragen (Admin)'),
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.amber,
-                    padding: const EdgeInsets.symmetric(horizontal: 8)),
-                onPressed: () => _showResolveSheet(pred),
-              ),
-            ),
+          const WBBehalten(child: _LiveIndicatorsTab()),
+          _AlleTippsTab(
+              daten: _daten, fehler: _tippFehler, neuLaden: _ladeTipps),
+          WBBehalten(child: _ArchivTab(version: _archiveVersion)),
         ],
       ),
     );
   }
+}
 
-  void _showAiAnalysis(Map<String, dynamic> pred, Color color) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: const Color(0xFF1A1A1A),
-      isScrollControlled: true,
-      shape: const WBSlabShape(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-      builder: (_) => Padding(
-        padding: const EdgeInsets.all(20),
+/// Dark card of this page.
+class _Karte extends StatelessWidget {
+  const _Karte({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.all(16),
+        decoration: WBBoxDecoration(
+          world: WBWorld.materie,
+          color: Colors.white.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+        ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(Icons.psychology, color: color, size: 20),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(pred['title'],
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold)),
-                ),
-              ],
+            crossAxisAlignment: CrossAxisAlignment.start, children: children),
+      );
+}
+
+const _titel = TextStyle(
+    color: Colors.white,
+    fontSize: 17,
+    height: 1.3,
+    fontWeight: FontWeight.w700);
+const _text = TextStyle(color: Colors.white70, fontSize: 14, height: 1.45);
+
+/// A share between 0 and 1 as a calm bar.
+class _Balken extends StatelessWidget {
+  const _Balken(this.anteil);
+  final double anteil;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(3),
+          child: LinearProgressIndicator(
+            value: anteil.clamp(0.0, 1.0),
+            minHeight: 6,
+            color: _hell,
+            backgroundColor: Colors.white12,
+          ),
+        ),
+      );
+}
+
+// ─── AUSSICHTEN ──────────────────────────────────────────────────────────────
+
+class _AussichtenTab extends StatefulWidget {
+  const _AussichtenTab(this.quelle);
+  final EreignisAussichten quelle;
+
+  @override
+  State<_AussichtenTab> createState() => _AussichtenTabState();
+}
+
+class _AussichtenTabState extends State<_AussichtenTab> {
+  late Future<List<BebenAussicht>> _beben;
+  late Future<SonnenAussicht> _sonne;
+  late Future<SturmAussicht> _sturm;
+
+  @override
+  void initState() {
+    super.initState();
+    _starte();
+  }
+
+  void _starte() {
+    // The cards show errors; ignore() only keeps them out of the log.
+    _beben = widget.quelle.beben()..ignore();
+    _sonne = widget.quelle.sonne()..ignore();
+    _sturm = widget.quelle.sturm()..ignore();
+  }
+
+  Future<void> _neu() async {
+    setState(_starte);
+    for (final f in [_beben, _sonne, _sturm]) {
+      try {
+        await f;
+      } catch (_) {
+        // The card shows it.
+      }
+    }
+  }
+
+  Widget _lade<T>(Future<T> was, String fehler, Widget Function(T) zeige) =>
+      FutureBuilder<T>(
+        future: was,
+        builder: (context, snap) {
+          if (snap.connectionState != ConnectionState.done) {
+            return const WissenLaden('Messwerte werden geladen …');
+          }
+          final wert = snap.data;
+          if (snap.hasError || wert == null) {
+            return WissenFehler(fehler, onRetry: _neu);
+          }
+          return zeige(wert);
+        },
+      );
+
+  Widget _wert(String was, String zusatz, double prozent) => Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: MergeSemantics(
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Text(was,
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 15, height: 1.35)),
+              ),
+              const SizedBox(width: 12),
+              Text(prozentText(prozent),
+                  style: const TextStyle(
+                      color: _hell, fontSize: 17, fontWeight: FontWeight.w700)),
+            ]),
+            const SizedBox(height: 6),
+            _Balken(prozent / 100),
+            const SizedBox(height: 6),
+            Text(zusatz, style: _text),
+          ]),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      onRefresh: _neu,
+      color: _accent,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          const Text(
+            'Diese Zahlen sind aus Messreihen gerechnet oder kommen vom '
+            'Wetterdienst für das Weltall. Sie sagen, wie wahrscheinlich '
+            'etwas ist, nicht, dass es passiert.',
+            style: _text,
+          ),
+          const SizedBox(height: 16),
+          _Karte(children: [
+            const Text('Starke Erdbeben', style: _titel),
+            _lade<List<BebenAussicht>>(
+              _beben,
+              'Die Erdbebenwarte antwortet gerade nicht.',
+              (liste) =>
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                for (final b in liste)
+                  _wert(
+                      b.was,
+                      'Mindestens eines ${b.zeitraum}. Seit $bebenSeit gab es '
+                      '${b.anzahl} solche Beben.',
+                      b.prozent),
+              ]),
             ),
             const SizedBox(height: 12),
             const Text(
-              'Synthese aus Mustern und Indikatoren:',
-              style: TextStyle(color: Colors.white70, fontSize: 14),
+              'Ort und Tag eines einzelnen Bebens kann niemand vorhersagen. '
+              'Die Rechnung nimmt an, dass Beben so häufig bleiben wie bisher '
+              'und nicht voneinander abhängen.',
+              style: _text,
+            ),
+            const QuelleLink(
+                'USGS', 'https://earthquake.usgs.gov/earthquakes/search/'),
+          ]),
+          _Karte(children: [
+            const Text('Ausbrüche auf der Sonne', style: _titel),
+            _lade<SonnenAussicht>(
+              _sonne,
+              'Die Vorhersage für die Sonne ist gerade nicht erreichbar.',
+              (s) =>
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                _wert(
+                    'Starker Ausbruch (Klasse M) innerhalb eines Tages',
+                    'Einen Tag später: ${prozentText(s.stark[1].toDouble())}, '
+                    'zwei Tage später: ${prozentText(s.stark[2].toDouble())}.',
+                    s.stark[0].toDouble()),
+                _wert(
+                    'Sehr starker Ausbruch (Klasse X) innerhalb eines Tages',
+                    'Einen Tag später: '
+                    '${prozentText(s.sehrStark[1].toDouble())}, zwei Tage '
+                    'später: ${prozentText(s.sehrStark[2].toDouble())}.',
+                    s.sehrStark[0].toDouble()),
+                const SizedBox(height: 10),
+                Text('Vorhersage vom ${kbDay(s.datum)}', style: _text),
+              ]),
+            ),
+            const QuelleLink(
+                'NOAA', 'https://www.spaceweather.gov/products/3-day-forecast'),
+          ]),
+          _Karte(children: [
+            const Text('Sonnensturm und Polarlicht', style: _titel),
+            _lade<SturmAussicht>(
+              _sturm,
+              'Die Vorhersage für das Magnetfeld ist gerade nicht erreichbar.',
+              (s) =>
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                const SizedBox(height: 8),
+                Text(s.text,
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 15, height: 1.45)),
+                const SizedBox(height: 8),
+                Text(
+                  'Höchster Wert der nächsten Tage: '
+                  'Kp ${s.kp.toStringAsFixed(1).replaceFirst('.', ',')} von 9, '
+                  'am ${kbDay(s.wann)}.',
+                  style: _text,
+                ),
+              ]),
+            ),
+            const QuelleLink('NOAA',
+                'https://www.spaceweather.gov/products/planetary-k-index'),
+          ]),
+          _Karte(children: [
+            const Text('Was andere erwarten', style: _titel),
+            const SizedBox(height: 6),
+            const Text(
+              'Auf Wettmärkten setzen Menschen Geld auf Politik, Wirtschaft '
+              'und Sport. Daraus entsteht ein Meinungsbild, kein Wissen. Hier '
+              'kannst du nur lesen, nicht wetten.',
+              style: _text,
             ),
             const SizedBox(height: 10),
-            Text(
-              '${pred['description']}\n\n'
-              'Treiber: ${(pred['indicators'] as List).take(2).join("; ")}.\n'
-              'Historische Parallelen: ${(pred['patterns'] as List).join(", ")}.\n\n'
-              'Zeitraum der Einschätzung: ${pred['timeframe']}.',
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 14, height: 1.5),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                  foregroundColor: _hell,
+                  side: const BorderSide(color: Colors.white24),
+                  minimumSize: const Size(48, 48)),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                  builder: (_) => const PredictionMarketsScreen())),
+              child: const Text('Prognosen ansehen'),
             ),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: WBBoxDecoration(
-                world: WBWorld.materie,
-                color: Colors.amber.withValues(alpha: 0.1),
-                border: Border.all(color: Colors.amber.withValues(alpha: 0.4)),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Text(
-                'Hinweis: Redaktionelle Szenarien ohne berechnete Wahrscheinlichkeit, keine Anlage- oder Politikberatung.',
-                style: TextStyle(color: Colors.amber, fontSize: 14),
-              ),
-            ),
-          ],
+          ]),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── TIPPEN ──────────────────────────────────────────────────────────────────
+
+class _FragenTab extends StatefulWidget {
+  const _FragenTab({
+    required this.daten,
+    required this.fehler,
+    required this.neuLaden,
+    required this.tippen,
+    this.eintragen,
+  });
+
+  final TippDaten? daten;
+  final bool fehler;
+  final Future<void> Function() neuLaden;
+  final Future<void> Function(OffeneFrage frage, bool ja) tippen;
+
+  /// Admins only: record the outcome (id, title, period).
+  final Future<void> Function(String id, String titel, String zeitraum)?
+      eintragen;
+
+  @override
+  State<_FragenTab> createState() => _FragenTabState();
+}
+
+class _FragenTabState extends State<_FragenTab> {
+  final _suche = TextEditingController();
+  FragenThema? _thema;
+  String? _speichert;
+
+  @override
+  void dispose() {
+    _suche.dispose();
+    super.dispose();
+  }
+
+  List<OffeneFrage> get _sichtbar {
+    final q = _suche.text.trim().toLowerCase();
+    return [
+      for (final f in offeneFragen)
+        if ((_thema == null || f.thema == _thema) &&
+            (q.isEmpty ||
+                '${f.titel} ${f.messung} ${f.suche}'.toLowerCase().contains(q)))
+          f,
+    ];
+  }
+
+  Future<void> _tippe(OffeneFrage f, bool ja) async {
+    setState(() => _speichert = f.id);
+    await widget.tippen(f, ja);
+    if (mounted) setState(() => _speichert = null);
+  }
+
+  Widget _chip(String label, FragenThema? thema) => ChoiceChip(
+        label: Text(label),
+        selected: _thema == thema,
+        materialTapTargetSize: MaterialTapTargetSize.padded,
+        onSelected: (_) => setState(() => _thema = thema),
+      );
+
+  Widget _antwort(OffeneFrage f, bool ja) {
+    final meine = widget.daten?.meine[f.id] == ja;
+    final style = FilledButton.styleFrom(
+      backgroundColor: meine ? _accent : Colors.white.withValues(alpha: 0.08),
+      foregroundColor: Colors.white,
+      disabledForegroundColor: Colors.white60,
+      minimumSize: const Size(48, 48),
+    );
+    return Expanded(
+      child: Semantics(
+        selected: meine,
+        child: FilledButton(
+          style: style,
+          onPressed: _speichert != null ? null : () => _tippe(f, ja),
+          child: Text(ja ? 'Ja' : 'Nein'),
         ),
       ),
     );
   }
 
-  Future<void> _voteForPrediction(Map<String, dynamic> pred) async {
-    try {
-      final client = supabase;
-      // 2026-06-07: Upsert auf UNIQUE(prediction_id, user_id) -- ein
-      // schneller Doppelklick erzeugt jetzt 1 Reihe statt 2. Idempotent.
-      await client.from('prediction_votes').upsert({
-        'prediction_id': pred['id'],
-        'vote': 1,
-        'user_id': client.auth.currentUser?.id,
-        'updated_at': DateTime.now().toUtc().toIso8601String(),
-      }, onConflict: 'prediction_id,user_id');
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Vote registriert'),
-            backgroundColor: Color(0xFF2196F3)),
+  Widget _karte(OffeneFrage f) {
+    final stand = widget.daten?.stand[f.id];
+    final laeuft = f.laeuft(DateTime.now());
+    final meine = widget.daten?.meine[f.id];
+    return _Karte(children: [
+      Text('${f.thema.label} · bis ${kbDay(f.letzterTag)}', style: _text),
+      const SizedBox(height: 4),
+      Text(f.titel, style: _titel),
+      const SizedBox(height: 10),
+      Text('So wird entschieden: ${f.messung}', style: _text),
+      const SizedBox(height: 8),
+      Text('Bisher: ${f.bisher}', style: _text),
+      QuelleLink(f.quelle, f.url),
+      const SizedBox(height: 8),
+      if (laeuft)
+        Row(children: [
+          _antwort(f, true),
+          const SizedBox(width: 10),
+          _antwort(f, false),
+        ])
+      else
+        const Text(
+            'Der Zeitraum ist vorbei. Der Ausgang steht im Archiv, sobald er '
+            'geprüft ist.',
+            style: _text),
+      const SizedBox(height: 10),
+      if (stand != null && stand.alle > 0) ...[
+        _Balken(stand.anteilJa),
+        const SizedBox(height: 6),
+      ],
+      Text(
+        [
+          if (meine != null) 'Dein Tipp: ${meine ? 'Ja' : 'Nein'}',
+          if (stand != null && stand.alle > 0)
+            '${stand.ja} für Ja, ${stand.nein} für Nein'
+          else if (widget.daten != null)
+            'Noch kein Tipp',
+        ].join(' · '),
+        style: _text,
+      ),
+      Wrap(children: [
+        TextButton(
+          style: TextButton.styleFrom(
+              foregroundColor: _hell,
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(48, 48)),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => TieferGrabenScreen(topic: f.suche))),
+          child: const Text('Quellen dazu suchen'),
+        ),
+        if (widget.eintragen != null) ...[
+          const SizedBox(width: 16),
+          _eintragen(f.id, f.titel, 'bis ${kbDay(f.letzterTag)}'),
+        ],
+      ]),
+    ]);
+  }
+
+  Widget _eintragen(String id, String titel, String zeitraum) =>
+      TextButton.icon(
+        icon: const Icon(Icons.edit_note, size: 18),
+        label: const Text('Ausgang eintragen (Admin)'),
+        style: TextButton.styleFrom(
+            foregroundColor: Colors.amber,
+            padding: EdgeInsets.zero,
+            minimumSize: const Size(48, 48)),
+        onPressed: () => widget.eintragen!(id, titel, zeitraum),
       );
-    } catch (e) {
-      if (kDebugMode) debugPrint('vote err: $e');
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Vote derzeit nicht möglich')),
-      );
-    }
+
+  @override
+  Widget build(BuildContext context) {
+    final fragen = _sichtbar;
+    return RefreshIndicator(
+      onRefresh: widget.neuLaden,
+      color: _accent,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          const Text(
+            'Was glaubst du? Jede Frage hat ein festes Ende und eine Quelle, '
+            'an der sich der Ausgang prüfen lässt. Deinen Tipp kannst du bis '
+            'dahin ändern.',
+            style: _text,
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            controller: _suche,
+            style: const TextStyle(color: Colors.white),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: 'Frage suchen',
+              hintStyle: const TextStyle(color: Colors.white60),
+              prefixIcon: const Icon(Icons.search, color: Colors.white54),
+              filled: true,
+              fillColor: Colors.white.withValues(alpha: 0.05),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: Colors.white12),
+              ),
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, children: [
+            _chip('Alle', null),
+            for (final t in FragenThema.values) _chip(t.label, t),
+          ]),
+          const SizedBox(height: 10),
+          if (widget.fehler)
+            WissenFehler('Die Tipps konnten nicht geladen werden.',
+                onRetry: widget.neuLaden),
+          if (fragen.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Text('Dazu gibt es keine Frage.', style: _text),
+            ),
+          for (final f in fragen) _karte(f),
+          if (_thema == null && _suche.text.trim().isEmpty)
+            _Karte(children: [
+              const Text('Frühere Themen', style: _titel),
+              const SizedBox(height: 6),
+              const Text(
+                'Diese Themen waren zu ungenau, um sie klar zu entscheiden. '
+                'Tippen geht hier nicht mehr. Geprüfte Ausgänge stehen im '
+                'Archiv.',
+                style: _text,
+              ),
+              for (final e in frueheresThema.entries) ...[
+                const SizedBox(height: 12),
+                Text('${e.value.$1} (${e.value.$2})',
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 15, height: 1.4)),
+                if (widget.eintragen != null)
+                  _eintragen(e.key, e.value.$1, e.value.$2),
+              ],
+            ]),
+        ],
+      ),
+    );
   }
 }
 
@@ -641,8 +701,6 @@ class _LiveIndicatorsTab extends StatefulWidget {
 
 class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
     with SingleTickerProviderStateMixin {
-  static const _accent = Color(0xFF1970FF);
-
   late final TabController _sub;
   final _api = FreeApiService.instance;
 
@@ -859,148 +917,63 @@ class _LiveIndicatorsTabState extends State<_LiveIndicatorsTab>
       );
 }
 
-// ─── COMMUNITY-VOTING-TAB ────────────────────────────────────────────────────
+// ─── ALLE TIPPS ──────────────────────────────────────────────────────────────
 
-class _CommunityVotingTab extends StatefulWidget {
-  const _CommunityVotingTab();
+class _AlleTippsTab extends StatelessWidget {
+  const _AlleTippsTab({
+    required this.daten,
+    required this.fehler,
+    required this.neuLaden,
+  });
 
-  @override
-  State<_CommunityVotingTab> createState() => _CommunityVotingTabState();
-}
-
-class _CommunityVotingTabState extends State<_CommunityVotingTab> {
-  List<Map<String, dynamic>> _ranks = [];
-  bool _loading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    setState(() => _loading = true);
-    try {
-      final client = supabase;
-      final res = await client
-          .from('prediction_votes')
-          .select('prediction_id, vote')
-          .limit(500);
-      final Map<String, int> tally = {};
-      for (final row in res as List) {
-        final m = Map<String, dynamic>.from(row as Map);
-        final id = m['prediction_id'] as String? ?? '';
-        final v = (m['vote'] as num?)?.toInt() ?? 0;
-        if (id.isEmpty) continue;
-        tally[id] = (tally[id] ?? 0) + v;
-      }
-      final ranks = tally.entries
-          .map((e) => {'id': e.key, 'score': e.value})
-          .toList()
-        ..sort((a, b) => (b['score'] as int).compareTo(a['score'] as int));
-      if (!mounted) return;
-      setState(() {
-        _ranks = ranks;
-        _loading = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _ranks = [];
-        _loading = false;
-      });
-    }
-  }
+  final TippDaten? daten;
+  final bool fehler;
+  final Future<void> Function() neuLaden;
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) {
-      return const WBLoading(world: WBWorld.materie);
-    }
-    if (_ranks.isEmpty) {
-      return RefreshIndicator(
-        onRefresh: _load,
-        color: const Color(0xFF2196F3),
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Center(
-              child: Column(
-                children: [
-                  Icon(Icons.how_to_vote_outlined,
-                      color: Colors.white.withValues(alpha: 0.3), size: 64),
-                  const SizedBox(height: 12),
-                  WBEmptyText('Noch keine Votes.',
-                      style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.5),
-                          fontSize: 14)),
-                  const SizedBox(height: 6),
-                  Text('Stimme im Klassik-Tab für eine Vorhersage ab.',
-                      style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.6),
-                          fontSize: 14)),
-                ],
+    final d = daten;
+    if (d == null && !fehler) return const WBLoading(world: WBWorld.materie);
+    final rang = (d?.stand.entries.toList() ?? [])
+      ..sort((a, b) => b.value.alle.compareTo(a.value.alle));
+    return RefreshIndicator(
+      onRefresh: neuLaden,
+      color: _accent,
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          if (fehler)
+            WissenFehler('Die Tipps konnten nicht geladen werden.',
+                onRetry: neuLaden)
+          else if (rang.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Text(
+                'Noch hat niemand getippt. Unter „Tippen“ kannst du den '
+                'Anfang machen.',
+                style: _text,
+              ),
+            )
+          else
+            const Padding(
+              padding: EdgeInsets.only(bottom: 14),
+              child: Text(
+                'Das glauben die Menschen in der App. Ein Meinungsbild, keine '
+                'Vorhersage.',
+                style: _text,
               ),
             ),
-          ],
-        ),
-      );
-    }
-    return RefreshIndicator(
-      onRefresh: _load,
-      color: const Color(0xFF2196F3),
-      child: ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: _ranks.length,
-        itemBuilder: (_, i) {
-          final r = _ranks[i];
-          return Container(
-            margin: const EdgeInsets.only(bottom: 8),
-            padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(
-              world: WBWorld.materie,
-              color: Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                  color: const Color(0xFF2196F3).withValues(alpha: 0.4)),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 30,
-                  height: 30,
-                  alignment: Alignment.center,
-                  decoration: const WBCoinDecoration(Color(0xFF2196F3)),
-                  child: Text('${i + 1}',
-                      style: const TextStyle(
-                          color: WBCoinDecoration.ink,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14)),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(r['id'] as String,
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 14)),
-                ),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.materie,
-                    color: Colors.green.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text('+${r['score']}',
-                      style: const TextStyle(
-                          color: Colors.green,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14)),
-                ),
-              ],
-            ),
-          );
-        },
+          for (final e in rang)
+            _Karte(children: [
+              Text(fragenTitel(e.key), style: _titel),
+              const SizedBox(height: 10),
+              _Balken(e.value.anteilJa),
+              const SizedBox(height: 6),
+              Text('${e.value.ja} für Ja, ${e.value.nein} für Nein',
+                  style: _text),
+            ]),
+        ],
       ),
     );
   }
@@ -1009,10 +982,7 @@ class _CommunityVotingTabState extends State<_CommunityVotingTab> {
 // ─── ARCHIV-TAB ──────────────────────────────────────────────────────────────
 
 class _ArchivTab extends StatefulWidget {
-  const _ArchivTab({required this.titles, required this.version});
-
-  /// Prediction id -> title of the predictions shown in "Klassik".
-  final Map<String, String> titles;
+  const _ArchivTab({required this.version});
 
   /// Changes after an admin saved a verdict.
   final ValueListenable<int> version;
@@ -1153,9 +1123,7 @@ class _ArchivTabState extends State<_ArchivTab> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        widget.titles[o['prediction_id']] ??
-                            o['prediction_id'] as String? ??
-                            '',
+                        fragenTitel(kbText(o['prediction_id'])),
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,

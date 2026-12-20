@@ -20,11 +20,13 @@ import '../../screens/energie/spirit_tab_modern.dart';
 import '../../screens/energie/spirit_tool_info.dart';
 import '../../screens/materie/claim_check_screen.dart';
 import '../../screens/materie/kaninchenbau/kaninchenbau_screen.dart';
+import '../../screens/materie/recherche_tief/tiefer_graben_screen.dart';
 import '../../screens/materie/spurensuche_screen.dart';
 import '../../screens/materie/tools/osint_tools_hub.dart';
 import '../../screens/materie/ufo_sightings_screen.dart';
 import '../../screens/materie/verstehen_screen.dart';
 import '../../screens/materie/world_today_screen.dart';
+import '../../screens/mein_wissen/themen_wache_screen.dart';
 import '../../screens/onboarding/whats_new_screen.dart';
 import '../../screens/profile_settings_screen.dart';
 import '../../screens/settings/push_preferences_screen.dart';
@@ -161,6 +163,18 @@ List<SuchTreffer> _seitenDerWelt(WBWorld w) {
 List<SuchTreffer> _materie() => [
       _w('materie', 'Recherche', 'Alles zu einem Thema',
           () => const KaninchenbauScreen(), 'Kaninchenbau'),
+      _w(
+          'materie',
+          'Tiefer graben',
+          'Originalquellen, Widersprüche, Gegenseite, Geldgeber',
+          () => const TieferGrabenScreen(),
+          'Recherche Dokumente Beweise'),
+      _w(
+          'materie',
+          'Themen beobachten',
+          'Nachricht, wenn die Bibliothek Neues dazu hat',
+          () => const ThemenWacheScreen(),
+          'Benachrichtigung folgen merken'),
       _w('materie', 'Verstehen', 'Geld, Politik und Wissenschaft',
           () => const VerstehenScreen(), 'Einfach erklärt'),
       _w('materie', 'Zeitleiste der Enthüllungen', 'Wie Geheimes ans Licht kam',
@@ -210,7 +224,7 @@ List<SuchTreffer> _materie() => [
             titel: t.name,
             untertitel: 'Materie · ${kachel.sub}',
             welt: 'materie',
-            worte: '${kachel.label} ${t.help}',
+            worte: '${kachel.label} ${kachel.sub} ${t.help}',
             oeffnen: (context) => openMaterieTool(context, t.id),
           ),
     ];

@@ -7,6 +7,7 @@ import '../../widgets/daily_path_widget.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../mein_wissen/themen_wache_screen.dart';
 import '../shared/akten/akten_screen.dart';
 import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/world_news_screen.dart';
@@ -14,6 +15,7 @@ import '../shared/world_saved_screen.dart';
 import '../vorhang/tools/power_tools.dart';
 import '../vorhang/vorhang_map_tab.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
+import 'recherche_tief/tiefer_graben_screen.dart';
 import 'tools/osint_tools_hub.dart';
 import 'claim_check_screen.dart';
 import 'spurensuche_screen.dart';
@@ -120,6 +122,20 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           label: 'Recherche',
           sub: 'Alles zu einem Thema',
           onTap: _openResearch,
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_versionen'),
+          icon: Icons.travel_explore,
+          label: 'Tiefer graben',
+          sub: 'Originale, Gegenseite, Geldgeber',
+          onTap: () => _go(const TieferGrabenScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('materie_schreibtisch'),
+          icon: Icons.visibility_rounded,
+          label: 'Themen beobachten',
+          sub: 'Nachricht bei Neuem',
+          onTap: () => _go(const ThemenWacheScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('materie_spurensuche'),

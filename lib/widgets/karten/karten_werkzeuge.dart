@@ -73,10 +73,16 @@ Future<String?> kartenStilWaehlen(BuildContext context,
       ]),
     );
 
-/// Asks for the position once and returns it. The position is only used on
-/// the phone to sort places; it is neither stored nor sent anywhere.
-/// Returns null with [fehler] filled when it is not available.
-Future<Position?> kartenPositionHolen(void Function(String) fehler) async {
+/// Asks for the position once and returns it. This function neither stores
+/// nor sends it; "In der Nähe" only sorts places with it on the phone.
+/// Returns null with [fehler] filled when it is not available. [ohneRecht]
+/// says what does not work without the permission.
+Future<Position?> kartenPositionHolen(
+  void Function(String) fehler, {
+  String ohneRecht =
+      'Ohne Erlaubnis für den Standort kann die Karte keine Orte in '
+          'deiner Nähe zeigen.',
+}) async {
   try {
     if (!await Geolocator.isLocationServiceEnabled()) {
       fehler('Die Standortfunktion des Handys ist aus. Schalte sie ein und '
@@ -89,8 +95,7 @@ Future<Position?> kartenPositionHolen(void Function(String) fehler) async {
     }
     if (recht == LocationPermission.denied ||
         recht == LocationPermission.deniedForever) {
-      fehler('Ohne Erlaubnis für den Standort kann die Karte keine Orte in '
-          'deiner Nähe zeigen.');
+      fehler(ohneRecht);
       return null;
     }
     return await Geolocator.getCurrentPosition(

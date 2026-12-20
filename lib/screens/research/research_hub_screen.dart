@@ -52,7 +52,7 @@ class ResearchHubScreen extends StatelessWidget {
             _toolCard(
               context,
               icon: Icons.hub_outlined,
-              title: 'Cross-Reference',
+              title: 'Quervergleich',
               subtitle: '12 Quellen parallel durchsuchen',
               color: const Color(0xFFCE31E8),
               screen: const CrossReferenceScreen(),
