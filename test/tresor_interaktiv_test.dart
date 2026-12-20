@@ -367,14 +367,14 @@ void main() {
           tresorBildErlaubt('https://upload.wikimedia.org.evil.example/x.png'),
           isFalse);
       expect(tresorBildErlaubt('https://notarchive.org/x.png'), isFalse);
-      expect(tresorBildErlaubt('https://evil@upload.wikimedia.org/x.png'),
-          isFalse);
-      expect(tresorBildErlaubt('https://upload.wikimedia.org:8443/x.png'),
-          isFalse);
-      expect(
-          tresorBildErlaubt(
-              'https://adtviduaftdquvfjpojb.supabase.co/rest/v1/profiles'),
-          isFalse);
+      expect(tresorBildErlaubt('https://archive.org/services/img/x'), isTrue);
+      expect(tresorBildErlaubt('https://archive.org/details/x'), isFalse);
+      expect(tresorBildErlaubt('https://web.archive.org/web/2020/https://tracker.example/p.png'), isFalse);
+      expect(tresorBildErlaubt('https://scholar.archive.org/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://iax.us.archive.org/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://evil@upload.wikimedia.org/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://upload.wikimedia.org:8443/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://adtviduaftdquvfjpojb.supabase.co/rest/v1/profiles'), isFalse);
       expect(tresorBildErlaubt(''), isFalse);
     });
 

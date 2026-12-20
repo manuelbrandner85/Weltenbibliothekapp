@@ -574,8 +574,10 @@ const tresorBildHosts = <String>{
   'upload.wikimedia.org',
   'commons.wikimedia.org',
   'weltenbibliothek-web.pages.dev',
-  'archive.org',
 };
+
+/// Data nodes of archive.org, such as ia800300.us.archive.org.
+final _archivKnoten = RegExp(r'^ia\d+\.us\.archive\.org$');
 
 /// Storage of the project: only its public pictures.
 const tresorBildSpeicher =
@@ -588,7 +590,12 @@ bool tresorBildErlaubt(String url) {
   if (u.userInfo.isNotEmpty || u.hasPort) return false;
   final host = u.host.toLowerCase();
   if (tresorBildHosts.contains(host)) return true;
-  if (host.endsWith('.archive.org')) return true;
+  // web.archive.org replays any foreign page, so it never counts.
+  if (host == 'web.archive.org') return false;
+  if (host == 'archive.org') {
+    return u.path.startsWith('/download/') || u.path.startsWith('/services/img/');
+  }
+  if (_archivKnoten.hasMatch(host)) return true;
   return '$host${u.path}'.startsWith(tresorBildSpeicher);
 }
 

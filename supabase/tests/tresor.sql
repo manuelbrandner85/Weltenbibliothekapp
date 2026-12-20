@@ -190,6 +190,12 @@ DO $$ BEGIN
     SELECT id, 'bild', 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg' FROM tresor_boards LIMIT 1$q$), 'Wikimedia picture allowed';
   ASSERT NOT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
     SELECT id, 'bild', 'https://ia800300.us.archive.org/1/items/x/x.jpg' FROM tresor_boards LIMIT 1$q$), 'archive.org picture allowed';
+  ASSERT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://web.archive.org/web/2020/https://tracker.example/p.png' FROM tresor_boards LIMIT 1$q$), 'no replay of foreign pages';
+  ASSERT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://archive.org/details/x' FROM tresor_boards LIMIT 1$q$), 'archive.org only downloads';
+  ASSERT NOT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://archive.org/services/img/x' FROM tresor_boards LIMIT 1$q$), 'archive.org cover allowed';
   DELETE FROM tresor_board_items WHERE kind = 'bild';
   ASSERT refused($q$INSERT INTO tresor_follows (user_id, topic) VALUES ('00000000-0000-0000-0000-0000000000d4', 'alles')$q$), 'follows only for oneself';
 END $$;
@@ -241,11 +247,14 @@ DO $$ BEGIN
 END $$;
 INSERT INTO tresor_entries (id, world, section, kind, title, url)
   VALUES ('test-neu', 'materie', 'Machenschaften', 'dokument', 'Neue Akte', 'https://example.org/');
+-- The notice table is a test stub, read it as its owner.
+RESET ROLE;
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM test_notices) = 1, 'one notice, not two, and none for Dora';
   ASSERT (SELECT user_id FROM test_notices) = '00000000-0000-0000-0000-0000000000b2', 'Ben is told';
   ASSERT (SELECT body FROM test_notices) LIKE 'Neue Akte%', 'notice names the entry';
 END $$;
+SET ROLE authenticated;
 DELETE FROM tresor_chat;
 DELETE FROM tresor_entries WHERE id = 'test-neu';
 DO $$ BEGIN
