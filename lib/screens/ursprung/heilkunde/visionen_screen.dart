@@ -3,6 +3,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/heilkunde/entheogene.dart';
+import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/merk_knopf.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../energie/jahreslauf/jahreslauf_teile.dart';
