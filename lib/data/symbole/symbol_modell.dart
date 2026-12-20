@@ -163,7 +163,7 @@ class Symbolzeichen {
 const symbolRechtshinweis =
     'Dieses Zeichen öffentlich zu zeigen, kann in Deutschland nach § 86a StGB '
     'strafbar sein. Ausgenommen sind unter anderem Aufklärung, Kunst und '
-    'Wissenschaft. Foto und Zeichnung dienen allein der Aufklärung: Sie '
+    'Wissenschaft. Die Bilder hier dienen allein der Aufklärung: Sie '
     'zeigen, wie das Zeichen aussieht und wo es vorkam, und werben nicht '
     'dafür.';
 
