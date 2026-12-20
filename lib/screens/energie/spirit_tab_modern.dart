@@ -87,6 +87,10 @@ import 'merkaba_screen.dart';
 import 'mudras_screen.dart';
 // 🆕 V115 MEGA UPDATE TOOLS
 import 'planetary_transit_screen.dart'; // 🪐 Planeten & Transite
+import 'jahreshoroskop_screen.dart';
+import 'stunden_tage_screens.dart';
+import 'weltzeichen_screens.dart';
+import 'zahlen_screens.dart';
 import 'energie_recherche_screen.dart'; // 🔮 Spirituelle Recherche
 
 /// All Spirit tools by title; texts are in spirit_tool_info.dart.
@@ -142,6 +146,20 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF7C4DFF),
     'category': 'numerologie',
     'screen': const EverydayNumerologyScreen(),
+  },
+  {
+    'icon': Icons.grid_view,
+    'title': 'Lo-Shu-Quadrat',
+    'color': const Color(0xFF7C4DFF),
+    'category': 'numerologie',
+    'screen': const LoShuScreen(),
+  },
+  {
+    'icon': Icons.badge,
+    'title': 'Namen vergleichen',
+    'color': const Color(0xFF7C4DFF),
+    'category': 'numerologie',
+    'screen': const NamenVergleichScreen(),
   },
   {
     'icon': Icons.psychology,
@@ -241,6 +259,13 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF37474F),
     'category': 'astro',
     'screen': const MoonCalendarToolScreen(),
+  },
+  {
+    'icon': Icons.calendar_today,
+    'title': 'Guter Tag',
+    'color': const Color(0xFF37474F),
+    'category': 'astro',
+    'screen': const GuterTagScreen(),
   },
 
   // 🔮 Tarot-Tagesziehung
@@ -582,6 +607,41 @@ final List<Map<String, dynamic>> _spiritTools = [
     'category': 'astro',
     'screen': const BirthChart360Screen(),
   },
+  {
+    'icon': Icons.cake,
+    'title': 'Jahreshoroskop',
+    'color': const Color(0xFF895AD9),
+    'category': 'astro',
+    'screen': const JahreshoroskopScreen(),
+  },
+  {
+    'icon': Icons.pets,
+    'title': 'Chinesisches Horoskop',
+    'color': const Color(0xFF895AD9),
+    'category': 'astro',
+    'screen': const ChinesischScreen(),
+  },
+  {
+    'icon': Icons.eco,
+    'title': 'Maya und Baumkreis',
+    'color': const Color(0xFF895AD9),
+    'category': 'astro',
+    'screen': const MayaKeltenScreen(),
+  },
+  {
+    'icon': Icons.nights_stay,
+    'title': 'Vedisches Horoskop',
+    'color': const Color(0xFF895AD9),
+    'category': 'astro',
+    'screen': const VedischScreen(),
+  },
+  {
+    'icon': Icons.explore,
+    'title': 'Feng Shui',
+    'color': const Color(0xFF895AD9),
+    'category': 'astro',
+    'screen': const FengShuiScreen(),
+  },
 
   // 🌀 Human Design — cinematic Body-Graph mit Visual-Zentren
   {
@@ -718,6 +778,13 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF1A237E),
     'category': 'astro',
     'screen': const PlanetaryTransitScreen(),
+  },
+  {
+    'icon': Icons.schedule,
+    'title': 'Planetenstunden',
+    'color': const Color(0xFF1A237E),
+    'category': 'astro',
+    'screen': const PlanetenstundenScreen(),
   },
 
   // 🔮 Spirituelle Recherche

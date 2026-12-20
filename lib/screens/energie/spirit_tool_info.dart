@@ -109,6 +109,15 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'garten haare schneiden vollmond neumond ritual',
     tab: 'Kalender',
   ),
+  'Guter Tag': SpiritToolInfo(
+    subtitle: 'Wann dein Vorhaben gut passt',
+    help:
+        'Wähle, was du vorhast. Du siehst drei Tage aus den nächsten 30, die nach Mondphase, Mondzeichen und Wochentag gut passen. Dringendes verschiebst du nie deswegen.',
+    words:
+        'vorhaben termin vertrag reise gespräch prüfung umzug treffen wann zeitpunkt',
+    tab: 'Guter Tag',
+    leader: 'Mondkalender',
+  ),
   'Mondphasen': SpiritToolInfo(
     subtitle: 'Der Mond in den nächsten 7 Tagen',
     help:
@@ -189,6 +198,24 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
         'Beantworte die Fragen und prüfe, wie viel du schon über Zahlen weißt.',
     words: 'lernen test spiel',
     tab: 'Quiz',
+    leader: 'Numerologie',
+  ),
+  'Lo-Shu-Quadrat': SpiritToolInfo(
+    subtitle: 'Dein Geburtstag in neun Feldern',
+    help:
+        'Die Ziffern deines Geburtstags wandern in ein altes Zahlenquadrat. Helle Felder sind deine Stärken, dunkle darfst du üben.',
+    words:
+        'china magisches quadrat zahlen geburtstag stärken loshu',
+    tab: 'Lo-Shu',
+    leader: 'Numerologie',
+  ),
+  'Namen vergleichen': SpiritToolInfo(
+    subtitle: 'Bis zu vier Namen nebeneinander',
+    help:
+        'Schreib zwei bis vier Namen auf, zum Beispiel deinen Geburtsnamen und deinen neuen Namen. Du liest, wie jeder nach der Zahlenlehre klingt.',
+    words:
+        'vorname nachname ehename künstlername babyname taufe hochzeit',
+    tab: 'Namen',
     leader: 'Numerologie',
   ),
   'Enneagramm': SpiritToolInfo(
@@ -532,8 +559,55 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Dein Himmel bei der Geburt',
     help:
         'Oben steht, was der Himmel heute für dich bedeutet. Das Rad zeigt, wo Sonne, Mond und Planeten bei deiner Geburt standen. Tippe auf einen Planeten, um mehr zu lesen. Für den Aszendenten brauchst du Geburtszeit und Ort.',
-    words: 'sternzeichen aszendent astrologie planeten nachschlagen lexikon',
+    words:
+        'sternzeichen aszendent astrologie planeten nachschlagen lexikon mondknoten lilith chiron geburtsmond',
     name: 'Geburtshoroskop',
+    tab: 'Horoskop',
+  ),
+  'Jahreshoroskop': SpiritToolInfo(
+    subtitle: 'Was dein neues Lebensjahr bringt',
+    help:
+        'Die Seite sucht den Moment, in dem die Sonne an ihren Platz bei deiner Geburt zurückkehrt. Sein Himmel steht für dein Lebensjahr. Mit Geburtszeit und Ort liest du mehr.',
+    words:
+        'solar geburtstag lebensjahr rückkehr aszendent astrologie',
+    tab: 'Dein Jahr',
+    leader: 'Geburtshoroskop 360°',
+  ),
+  'Chinesisches Horoskop': SpiritToolInfo(
+    subtitle: 'Tierzeichen, Element und vier Säulen',
+    help:
+        'Aus deinem Geburtstag ergeben sich Tier und Element. Darunter stehen deine Säulen für Jahr, Monat, Tag und Stunde. Für die vierte brauchst du die Geburtszeit.',
+    words:
+        'china tierzeichen tierkreis element bazi ba zi säulen ratte büffel tiger hase drache schlange pferd ziege affe hahn hund schwein',
+    tab: 'China',
+    leader: 'Geburtshoroskop 360°',
+  ),
+  'Maya und Baumkreis': SpiritToolInfo(
+    subtitle: 'Dein Maya-Tag und dein Baum',
+    help:
+        'Dein Geburtstag genügt. Du siehst deinen Tag im alten Kalender der Maya und deinen Baum im Baumkreis.',
+    words:
+        'tzolkin kin keltisch kelten baumhoroskop baum lebensbaum tageszeichen kalender',
+    tab: 'Maya & Baum',
+    leader: 'Geburtshoroskop 360°',
+  ),
+  'Vedisches Horoskop': SpiritToolInfo(
+    subtitle: 'Dein Mondhaus und deine Lebensphasen',
+    help:
+        'In Indien zählt der Mond. Du siehst sein Haus bei deiner Geburt. Mit Geburtszeit liest du auch, welche Phase deines Lebens gerade läuft.',
+    words:
+        'indien indisch jyotish nakshatra mondhaus dasha lebensphase sterne',
+    tab: 'Indien',
+    leader: 'Geburtshoroskop 360°',
+  ),
+  'Feng Shui': SpiritToolInfo(
+    subtitle: 'Dein Stern und gute Richtungen',
+    help:
+        'Aus deinem Geburtsjahr ergeben sich dein Stern im Neun-Sterne-Ki und vier gute Himmelsrichtungen. Wähle dafür die Rechnung für Frauen oder Männer.',
+    words:
+        'kua himmelsrichtung kompass schlafen bett schreibtisch wohnen neun sterne ki china japan',
+    tab: 'Feng Shui',
+    leader: 'Geburtshoroskop 360°',
   ),
   'Human Design': SpiritToolInfo(
     subtitle: 'Typ, Strategie und 9 Zentren',
@@ -590,6 +664,16 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     help:
         'Oben stehen die drei stärksten Einflüsse auf dein Geburtshoroskop. Darunter siehst du, wo die Planeten heute stehen.',
     words: 'astrologie merkur rückläufig',
+    tab: 'Heute',
+  ),
+  'Planetenstunden': SpiritToolInfo(
+    subtitle: 'Welcher Planet gerade dran ist',
+    help:
+        'Jede Stunde gehört nach alter Vorstellung einem Planeten. Die Liste gilt für heute und deinen Standort.',
+    words:
+        'stunde uhrzeit zeitpunkt sonne venus mars jupiter saturn merkur',
+    tab: 'Stunden',
+    leader: 'Planeten & Transite',
   ),
   'Spirituelle Recherche': SpiritToolInfo(
     subtitle: 'Bücher, Studien und Wissen',

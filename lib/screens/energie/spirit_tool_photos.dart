@@ -73,6 +73,15 @@ const Map<String, String> kSpiritToolPhotos = {
   'Handlinien': 'handlinien',
   'Krafttiere': 'krafttiere',
   'Astralreisen': 'astralreise',
+  'Jahreshoroskop': 'horoskop_lexikon',
+  'Chinesisches Horoskop': 'stammbaum',
+  'Maya und Baumkreis': 'medi_wurzeln',
+  'Vedisches Horoskop': 'medi_sterne',
+  'Feng Shui': 'tools/materie_geo',
+  'Lo-Shu-Quadrat': 'tools/ursprung_natur',
+  'Namen vergleichen': 'tools/intro_neu',
+  'Planetenstunden': 'tools/ursprung_sterne',
+  'Guter Tag': 'medi_gehen',
 };
 
 String? spiritToolPhoto(String title) {

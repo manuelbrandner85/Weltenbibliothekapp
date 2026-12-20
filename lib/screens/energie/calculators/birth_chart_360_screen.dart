@@ -18,9 +18,12 @@ import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../data/astrology_houses.dart';
+import '../../../data/geburt_extra_texte.dart';
 import '../../../data/mondknoten.dart';
 import '../../../data/spirit_tables.dart';
 import '../../../services/birth_chart_texts.dart';
+import '../../../services/lilith_chiron.dart';
+import '../../../services/moon_calculator.dart' show calculateMoonSnapshot;
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/personal_transits.dart';
 import '../../../services/spirit_reading_service.dart';
@@ -355,7 +358,11 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   const SizedBox(height: 14),
                 ],
                 if (_chart != null) ...[
+                  _geburtsmondPanel(),
+                  const SizedBox(height: 14),
                   _knotenPanel(),
+                  const SizedBox(height: 14),
+                  _lilithChironPanel(),
                   const SizedBox(height: 14),
                 ],
                 _linksPanel(),
@@ -400,6 +407,82 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           const SizedBox(height: 14),
           const AktenBildKarte(WBWorld.energie, mondknotenBild),
           const QuelleLink('Wikipedia: Mondknoten', mondknotenQuelle),
+        ],
+      ),
+    );
+  }
+
+  /// The moon as it stood in the sky at birth.
+  Widget _geburtsmondPanel() {
+    final utc = _birthUtc;
+    final moon = calculateMoonSnapshot(utc);
+    const half = Duration(hours: 12);
+    final sure = _hasTime ||
+        calculateMoonSnapshot(utc.subtract(half)).phaseKey ==
+            calculateMoonSnapshot(utc.add(half)).phaseKey;
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Der Mond bei deiner Geburt',
+              style: TextStyle(
+                  color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
+          _part(
+            '${moon.phaseLabel}, etwa ${moon.illuminationPercent} hell',
+            geburtsmondTexte[moon.phaseKey]!,
+          ),
+          if (!sure)
+            const Padding(
+              padding: EdgeInsets.only(top: 10),
+              child: Text(
+                  'An diesem Tag wechselte die Mondphase. Ohne Geburtszeit '
+                  'gilt das Ergebnis für die Mittagszeit.',
+                  style: TextStyle(
+                      color: Colors.white70, fontSize: 14, height: 1.5)),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _lilithChironPanel() {
+    final utc = _birthUtc;
+    final asc = (_houses?['ascendant'] as PlanetPosition?)?.longitude;
+    Widget punkt(String title, double? Function(DateTime) at,
+        String Function(List<int>) text) {
+      final lon = at(utc);
+      if (lon == null) {
+        return _part(title, 'Für dieses Jahr fehlen uns die Bahndaten.');
+      }
+      final signs = moeglicheZeichen(utc, at, zeitBekannt: _hasTime);
+      final house =
+          asc == null ? null : houseFor(((lon - asc) % 360) ~/ 30 + 1);
+      return _part(
+        '$title: ${signs.map((s) => kZodiacSigns[s]).join(' oder ')}'
+        '${house == null ? '' : ', ${house.name}'}',
+        text(signs),
+      );
+    }
+
+    const klein = TextStyle(color: Colors.white, fontSize: 14, height: 1.5);
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Lilith und Chiron',
+              style: TextStyle(
+                  color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
+          punkt('Lilith', lilithLaenge, lilithText),
+          const SizedBox(height: 6),
+          const Text(lilithErklaerung, style: klein),
+          punkt('Chiron', chironLaenge, chironText),
+          const SizedBox(height: 6),
+          const Text(chironErklaerung, style: klein),
+          const SizedBox(height: 8),
+          const QuelleLink('Wikipedia: Lilith in der Astrologie', lilithQuelle),
+          const QuelleLink('Wikipedia: Chiron', chironQuelle),
         ],
       ),
     );
