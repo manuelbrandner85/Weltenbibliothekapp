@@ -1,13 +1,12 @@
-// Sensitive content: forbidden signs, borrowed books, plants of visions.
+// Sensitive content: borrowed books and plants of visions. Symbol pages
+// load cached network pictures, which need a platform; widget tests cover them.
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart' show debugNetworkImageHttpClientProvider;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/data/heilkunde/entheogene.dart';
-import 'package:weltenbibliothek/data/symbole/symbol_lexikon.dart';
 import 'package:weltenbibliothek/data/vorhang_wissen/handbuecher.dart';
 import 'package:weltenbibliothek/screens/ursprung/heilkunde/visionen_screen.dart';
-import 'package:weltenbibliothek/screens/vorhang/symbole/symbol_detail_screen.dart';
 import 'package:weltenbibliothek/screens/vorhang/wissen/original_regal.dart';
 
 import 'seiten_bilder.dart';
@@ -29,11 +28,6 @@ void main() {
           pflanze: visionsPflanzen.firstWhere((p) => p.id == 'hexenkraeuter')),
       5600
     ),
-    'hakenkreuz': (
-      SymbolDetailScreen(symbol: symbolNachId('extrem_hakenkreuz')!),
-      4200
-    ),
-    'pkk': (SymbolDetailScreen(symbol: symbolNachId('extrem_pkk')!), 4200),
     'bernays': (
       OriginalEintragScreen(handbuecher.firstWhere((e) => e.id == 'bernays')),
       4200
