@@ -80,9 +80,9 @@ class ModerationActions {
   /// The chat knows the sign-in, the admin area the profile ([isProfileId]).
   Future<List<ActiveBlock>> blocksOf(String accountId,
       {bool isProfileId = false}) async {
-    final data = await AdminApiClient.instance.getJson(
-        '/api/admin/users/$accountId/restrictions'
-        '${isProfileId ? '' : '?uid=1'}');
+    final data = await AdminApiClient.instance
+        .getJson('/api/admin/users/$accountId/restrictions'
+            '${isProfileId ? '' : '?uid=1'}');
     return ActiveBlock.parse(data, DateTime.now());
   }
 
@@ -99,9 +99,10 @@ class ModerationActions {
           {bool isProfileId = false}) =>
       _post(
           '/api/admin/users/$accountId/unrestrict'
-          '${isProfileId ? '' : '?uid=1'}', {
-        'scopes': [scope],
-      });
+          '${isProfileId ? '' : '?uid=1'}',
+          {
+            'scopes': [scope],
+          });
 
   /// Another end or reason for a running block. [until] null = for good;
   /// with [keepEnd] only the reason changes.

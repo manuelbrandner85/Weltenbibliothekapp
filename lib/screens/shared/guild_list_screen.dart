@@ -408,8 +408,7 @@ class _GuildFormState extends State<GuildForm> {
           divisions: 48,
           activeColor: widget.accent,
           semanticFormatterCallback: (v) => '${v.round()} Mitglieder',
-          onChanged:
-              _busy ? null : (v) => setState(() => _places = v.round()),
+          onChanged: _busy ? null : (v) => setState(() => _places = v.round()),
         ),
         Row(children: [
           Expanded(

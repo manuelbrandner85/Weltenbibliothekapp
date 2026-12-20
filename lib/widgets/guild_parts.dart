@@ -190,8 +190,8 @@ Future<T?> showGuildSheet<T>(BuildContext context, Widget child) =>
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (ctx) => SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(kWBMargin, 20, kWBMargin,
-            MediaQuery.viewInsetsOf(ctx).bottom + 24),
+        padding: EdgeInsets.fromLTRB(
+            kWBMargin, 20, kWBMargin, MediaQuery.viewInsetsOf(ctx).bottom + 24),
         child: child,
       ),
     );

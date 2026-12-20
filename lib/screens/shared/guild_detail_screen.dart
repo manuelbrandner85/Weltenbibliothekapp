@@ -128,8 +128,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> {
     );
     if (!sure || !mounted) return;
     if (g.iLead && next == null) {
-      await _doAndClose(
-          () => _service.leave(g.id), 'Die Gilde ist gelöscht.');
+      await _doAndClose(() => _service.leave(g.id), 'Die Gilde ist gelöscht.');
     } else {
       await _do(() => _service.leave(g.id),
           done: 'Du hast die Gilde verlassen.');
@@ -139,8 +138,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> {
   Future<void> _edit(Guild g) async {
     final id = await showGuildSheet<String>(
       context,
-      GuildForm(
-          accent: _accent, world: g.world, service: _service, guild: g),
+      GuildForm(accent: _accent, world: g.world, service: _service, guild: g),
     );
     if (id == null || !mounted) return;
     WBToast.success(context, 'Gespeichert.');
@@ -154,7 +152,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> {
             'Schon erhaltene Punkte bleiben.',
         action: 'Auflösen');
     if (!sure || !mounted) return;
-    await _doAndClose(() => _service.dissolve(g.id), 'Die Gilde ist aufgelöst.');
+    await _doAndClose(
+        () => _service.dissolve(g.id), 'Die Gilde ist aufgelöst.');
   }
 
   Future<void> _removeAsTeam(Guild g) async {
@@ -390,8 +389,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> {
         ),
       _title('Mitglieder'),
       if (people == null)
-        const Text('Wer dabei ist, sehen nur die Mitglieder.',
-            style: guildSoft)
+        const Text('Wer dabei ist, sehen nur die Mitglieder.', style: guildSoft)
       else
         for (final p in people) _member(g, p),
     ];
@@ -456,8 +454,8 @@ class _GuildDetailScreenState extends State<GuildDetailScreen> {
       if (!g.open)
         const Padding(
           padding: EdgeInsets.only(top: 8),
-          child: Text('Die Leitung entscheidet, wer dazukommt.',
-              style: guildSoft),
+          child:
+              Text('Die Leitung entscheidet, wer dazukommt.', style: guildSoft),
         ),
     ];
   }

@@ -1148,7 +1148,8 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-          title: Text(item == null ? 'Neue Nachricht planen' : 'Nachricht ändern',
+          title: Text(
+              item == null ? 'Neue Nachricht planen' : 'Nachricht ändern',
               style: const TextStyle(color: Colors.white, fontSize: 18)),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [

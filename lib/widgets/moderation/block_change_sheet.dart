@@ -286,8 +286,8 @@ class _BlockChangeSheetState extends State<BlockChangeSheet> {
             child: Semantics(
               liveRegion: true,
               child: Text(_problem!,
-                  style: const TextStyle(
-                      color: _red, fontSize: 15, height: 1.4)),
+                  style:
+                      const TextStyle(color: _red, fontSize: 15, height: 1.4)),
             ),
           ),
         const SizedBox(height: 16),

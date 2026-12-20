@@ -234,8 +234,9 @@ class GuildPage {
 
   factory GuildPage.fromJson(Map<String, dynamic> j) => GuildPage(
         guild: Guild.fromJson(j),
-        people:
-            j['people'] == null ? null : _rows(j['people'], GuildPerson.fromJson),
+        people: j['people'] == null
+            ? null
+            : _rows(j['people'], GuildPerson.fromJson),
         requests: _rows(j['requests'], GuildPerson.fromJson),
         tasks: _rows(j['tasks'], GuildTask.fromJson),
         team: j['team'] == true,
@@ -326,8 +327,8 @@ class GuildService {
   Future<bool> leave(String id) async =>
       await _ask('guild_leave', {'p_guild': id}) != 'dissolved';
 
-  Future<void> answer(String id, String person, bool yes) => _ask(
-      'guild_answer', {'p_guild': id, 'p_person': person, 'p_yes': yes});
+  Future<void> answer(String id, String person, bool yes) =>
+      _ask('guild_answer', {'p_guild': id, 'p_person': person, 'p_yes': yes});
 
   /// 'leader' hands the lead over.
   Future<void> setRole(String id, String person, String role) => _ask(

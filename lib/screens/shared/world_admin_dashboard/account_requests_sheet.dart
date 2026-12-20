@@ -20,7 +20,8 @@ class _AccountRequestsSection extends StatefulWidget {
       this.sample});
 
   @override
-  State<_AccountRequestsSection> createState() => _AccountRequestsSectionState();
+  State<_AccountRequestsSection> createState() =>
+      _AccountRequestsSectionState();
 }
 
 class _AccountRequestsSectionState extends State<_AccountRequestsSection> {
@@ -248,8 +249,7 @@ class _AccountRequestsSectionState extends State<_AccountRequestsSection> {
               if (msg.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 Text(msg,
-                    style:
-                        const TextStyle(
+                    style: const TextStyle(
                         color: Colors.white, fontSize: 15, height: 1.4)),
               ],
               const SizedBox(height: 10),

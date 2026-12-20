@@ -225,8 +225,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
             divisions: t.goal,
             activeColor: _accent,
             semanticFormatterCallback: (v) => t.stepText(v.round()),
-            onChanged:
-                _busy ? null : (v) => setState(() => _value = v.round()),
+            onChanged: _busy ? null : (v) => setState(() => _value = v.round()),
           ),
         const SizedBox(height: 12),
         GuildButton('Stand speichern',
@@ -379,8 +378,7 @@ class _GuildTaskFormState extends State<GuildTaskForm> {
             divisions: 27,
             activeColor: widget.accent,
             semanticFormatterCallback: (v) => '${v.round()} Tage',
-            onChanged:
-                _busy ? null : (v) => setState(() => _days = v.round()),
+            onChanged: _busy ? null : (v) => setState(() => _days = v.round()),
           ),
           const SizedBox(height: 8),
           TextField(

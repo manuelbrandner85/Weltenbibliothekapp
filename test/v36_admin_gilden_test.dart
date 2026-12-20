@@ -268,8 +268,8 @@ void main() {
       expect(task(DateTime(2026, 12, 20)).endText(now), 'Endet heute');
       expect(task(DateTime(2026, 12, 21)).endText(now), 'Endet morgen');
       expect(task(DateTime(2026, 12, 25)).endText(now), 'Noch 5 Tage');
-      expect(task(DateTime(2026, 12, 25), running: false).endText(now),
-          'Vorbei');
+      expect(
+          task(DateTime(2026, 12, 25), running: false).endText(now), 'Vorbei');
     });
 
     test('points like the database', () {
@@ -321,8 +321,7 @@ void main() {
               ownPage: true,
               service: _Guilds(
                   problem: const PostgrestException(
-                      message: 'Bitte melde dich zuerst an.',
-                      code: 'P0001'))));
+                      message: 'Bitte melde dich zuerst an.', code: 'P0001'))));
       expect(find.text('Bitte melde dich zuerst an.'), findsOneWidget);
       expect(find.text('Nochmal laden'), findsOneWidget);
       await _close(t);
