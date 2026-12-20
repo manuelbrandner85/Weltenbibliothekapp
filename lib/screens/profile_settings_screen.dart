@@ -640,7 +640,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.redAccent.withValues(alpha: 0.25)),
       ),
-      child: Column(children: [
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(children: [
         ListTile(
           leading: const Icon(Icons.gavel_rounded, color: Colors.orangeAccent),
           title: const Text('Einspruch gegen Sperre',
@@ -664,6 +666,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           onTap: _showSelfDeleteDialog,
         ),
       ]),
+      ),
     );
   }
 
