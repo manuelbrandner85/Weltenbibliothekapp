@@ -265,8 +265,7 @@ class _UpdatePeopleSectionState extends State<_UpdatePeopleSection> {
               url.startsWith('https://') ? NetworkImage(url) : null,
           onForegroundImageError:
               url.startsWith('https://') ? (_, __) {} : null,
-          child: Text(
-              name.isEmpty ? '?' : name.characters.first.toUpperCase(),
+          child: Text(name.isEmpty ? '?' : name.characters.first.toUpperCase(),
               style: const TextStyle(color: Colors.white, fontSize: 15)),
         ),
         const SizedBox(width: 12),
