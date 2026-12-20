@@ -94,21 +94,36 @@ test('start asks the database and reports who rings', async () => {
   assert.equal(calls.length, 1);
 });
 
-test('who blocked the caller does not ring, and nobody learns why', async () => {
-  const calls = [];
-  globalThis.fetch = async (url) => {
-    if (/\/(profiles|user_restrictions)\?/.test(String(url))) return new Response('[]');
-    calls.push(String(url));
-    return Response.json([]);
+test('a blocked caller sees a normal call that nobody answers', async () => {
+  const answerFor = async (free) => {
+    globalThis.fetch = async (url, init) => {
+      const u = String(url);
+      if (u.endsWith('/rpc/not_blocked_by')) return Response.json(free);
+      if (u.endsWith('/rpc/call_start')) {
+        assert.deepEqual(JSON.parse(init.body).p_targets, [YOU]);
+        return Response.json({
+          id: '33333333-3333-4333-8333-333333333333', room_name: 'r', video: false, status: 'ringing',
+          members: [{ id: ME, state: 'calling', name: 'Ich' }, { id: YOU, state: 'ringing', name: 'Du' }],
+        });
+      }
+      return Response.json([]);
+    };
+    const res = await worker.fetch(new Request('https://w.test/api/call/start', {
+      method: 'POST',
+      headers: { 'X-Supabase-Token': await token(ME) },
+      body: JSON.stringify({ to: [YOU] }),
+    }), env(), ctx);
+    return { status: res.status, body: await res.json() };
   };
-  const res = await worker.fetch(new Request('https://w.test/api/call/start', {
-    method: 'POST',
-    headers: { 'X-Supabase-Token': await token(ME) },
-    body: JSON.stringify({ to: [YOU] }),
-  }), env(), ctx);
-  assert.equal(res.status, 409);
-  assert.doesNotMatch((await res.json()).error, /blockier/i);
-  assert.equal(calls.some((u) => u.includes('call_start')), false);
+  const blocked = await answerFor([]);
+  const open = await answerFor([YOU]);
+  assert.equal(blocked.status, 200);
+  assert.deepEqual(blocked.body.call, open.body.call);
+  assert.equal(blocked.body.rang, open.body.rang);
+  assert.equal(blocked.body.reached, 1);
+  // The open call went to the push step, which has no secret here; the
+  // blocked one never got there.
+  assert.equal(open.body.reached, 0);
 });
 
 test('a refused start comes back as a clear message', async () => {

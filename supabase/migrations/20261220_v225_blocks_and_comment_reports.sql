@@ -69,9 +69,6 @@ BEGIN
       RETURN jsonb_build_object('error', 'Mehr als 500 Personen kannst du nicht blockieren.');
     END IF;
     INSERT INTO public.user_blocks (blocker, blocked) VALUES (p_me, other) ON CONFLICT DO NOTHING;
-    -- Open invitations of that person go away.
-    DELETE FROM public.private_room_members m
-      WHERE m.profile_id = p_me AND m.status = 'invited' AND m.added_by = other;
   ELSE
     DELETE FROM public.user_blocks WHERE blocker = p_me AND blocked = other;
   END IF;
@@ -104,6 +101,51 @@ END $$;
 DROP TRIGGER IF EXISTS aa_skip_blocked ON public.notification_queue;
 CREATE TRIGGER aa_skip_blocked BEFORE INSERT ON public.notification_queue
   FOR EACH ROW EXECUTE FUNCTION public.skip_notice_of_blocked();
+
+-- ── 2b. Calls and invitations of a blocked person stay out of sight ───────
+-- The other side sees an open invitation or an unanswered call, as with
+-- anybody who does not react. Nothing tells that person about the block.
+CREATE OR REPLACE FUNCTION public.private_room_invitations(p_me uuid) RETURNS jsonb
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT COALESCE(jsonb_agg(jsonb_build_object(
+           'room_id', r.id, 'name', r.name, 'world', r.world, 'invited_at', m.joined_at,
+           'invited_by', COALESCE(NULLIF(p.username, ''), 'Mitglied'), 'invited_by_avatar', p.avatar_url,
+           'members', (SELECT count(*) FROM private_room_members x
+                        WHERE x.room_id = r.id AND x.status = 'accepted'))
+           ORDER BY m.joined_at DESC), '[]'::jsonb)
+    FROM private_room_members m
+    JOIN private_rooms r ON r.id = m.room_id
+    LEFT JOIN profiles p ON p.id = m.added_by
+   WHERE m.profile_id = p_me AND m.status = 'invited'
+     AND NOT public.has_blocked(p_me, m.added_by)
+$$;
+
+CREATE OR REPLACE FUNCTION public.call_history(p_me uuid, p_limit integer DEFAULT 60)
+RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT COALESCE(jsonb_agg(x ORDER BY (x->>'created_at') DESC), '[]'::jsonb) FROM (
+    SELECT jsonb_build_object(
+        'id', c.id, 'video', c.video, 'created_at', c.created_at,
+        'answered_at', c.answered_at, 'ended_at', c.ended_at, 'status', c.status,
+        'outgoing', me.invited_by IS NULL OR c.created_by = p_me,
+        'my_state', me.state,
+        'seconds', CASE WHEN me.joined_at IS NOT NULL AND c.answered_at IS NOT NULL
+                        THEN GREATEST(0, EXTRACT(EPOCH FROM COALESCE(me.left_at, c.ended_at, now())
+                                                  - GREATEST(me.joined_at, c.answered_at)))::int
+                        ELSE 0 END,
+        'others', COALESCE((
+          SELECT jsonb_agg(jsonb_build_object('id', p.id,
+                   'name', public.person_label(p.username, p.display_name), 'avatar', p.avatar_url,
+                   'state', o.state) ORDER BY o.invited_at)
+            FROM call_members o JOIN profiles p ON p.id = o.profile_id
+           WHERE o.call_id = c.id AND o.profile_id <> p_me), '[]'::jsonb)) AS x
+      FROM call_members me JOIN calls c ON c.id = me.call_id
+     WHERE me.profile_id = p_me
+       AND NOT (me.invited_by IS NOT NULL AND me.state IN ('ringing', 'missed')
+                AND public.has_blocked(p_me, me.invited_by))
+     ORDER BY c.created_at DESC
+     LIMIT LEAST(GREATEST(COALESCE(p_limit, 60), 1), 200)
+  ) h
+$$;
 
 -- ── 3. Reported comments ──────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS public.reported_comments (
