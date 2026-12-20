@@ -8,6 +8,7 @@ import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../materie/claim_check_screen.dart';
 import '../shared/akten/akten_screen.dart';
+import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/world_learn_home.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
@@ -61,6 +62,7 @@ class VorhangHomeTab extends StatelessWidget {
           sub: 'Artikel, Themen und Gespräche',
           onTap: () => go(const WorldNewsScreen(world: WBWorld.vorhang)),
         ),
+        versiegelteAkteTuer(context, WBWorld.vorhang),
       ],
       leadWays: [
         WBWay(

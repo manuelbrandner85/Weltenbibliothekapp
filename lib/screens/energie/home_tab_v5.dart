@@ -10,6 +10,7 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../shared/akten/akten_screen.dart';
+import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/welt_live_chat_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
@@ -97,6 +98,7 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           sub: 'Im Chat starten, andere machen mit',
           onTap: () => _go(const WeltLiveChatScreen(world: WBWorld.energie)),
         ),
+        versiegelteAkteTuer(context, WBWorld.energie),
       ],
       ways: [
         WBWay(

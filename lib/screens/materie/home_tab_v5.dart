@@ -10,6 +10,7 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../mein_wissen/themen_wache_screen.dart';
 import '../shared/akten/akten_screen.dart';
 import '../shared/erklaert/erklaert_screen.dart';
+import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import '../vorhang/tools/power_tools.dart';
@@ -103,6 +104,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           sub: 'Artikel, Themen und Gespräche',
           onTap: () => _go(const WorldNewsScreen(world: WBWorld.materie)),
         ),
+        versiegelteAkteTuer(context, WBWorld.materie),
       ],
       ways: [
         WBWay(
