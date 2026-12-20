@@ -70,7 +70,8 @@ class _DestinyCardScreenState extends State<DestinyCardScreen>
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
- title: const Text('Schicksalskarte', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('Schicksalskarte',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),

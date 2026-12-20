@@ -302,9 +302,9 @@ class _HauntedWorldScreenState extends State<HauntedWorldScreen> {
                 children: [
                   ...wbSatelliteLayers(context),
                   MapClusteringHelper.createClusterLayer(
- clusterColor: const Color(0xFF5A4316),
- maxClusterRadius: 60,
- showPopup: false,
+                    clusterColor: const Color(0xFF5A4316),
+                    maxClusterRadius: 60,
+                    showPopup: false,
                     markers: [
                       if (_shown.contains('Spukorte'))
                         for (final p in hauntedPins)

@@ -184,7 +184,8 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
         backgroundColor: const Color(0xFF070605),
         elevation: 0,
         iconTheme: IconThemeData(color: _accent),
- title: Text('Vier-Welten-Karte', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text('Vier-Welten-Karte',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: Stack(
         children: [

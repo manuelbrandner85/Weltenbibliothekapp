@@ -171,8 +171,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
   }
 
   Future<List<_GlobalSearchResult>> _searchVideos(String q) async {
-    final list =
-        await AdminInhalteApi.getArchiveVideos(query: q, limit: 5);
+    final list = await AdminInhalteApi.getArchiveVideos(query: q, limit: 5);
     if (list == null) throw StateError('videos');
     return [
       for (final v in list)

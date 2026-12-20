@@ -242,7 +242,8 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent,
- title: const Text('Epigenetik-Coach', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('Epigenetik-Coach',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.energie)

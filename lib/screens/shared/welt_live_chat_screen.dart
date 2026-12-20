@@ -341,7 +341,6 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   // Feature #17: Smart replies
   List<String> _smartReplies = [];
 
-
   // 🆕 FEATURE 3: SWIPE TO REPLY
   Map<String, dynamic>? _replyingTo;
 

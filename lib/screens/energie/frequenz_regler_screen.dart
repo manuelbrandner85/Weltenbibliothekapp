@@ -152,7 +152,8 @@ class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
- title: const Text('Frequenz-Generator', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('Frequenz-Generator',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: SafeArea(
         child: SingleChildScrollView(

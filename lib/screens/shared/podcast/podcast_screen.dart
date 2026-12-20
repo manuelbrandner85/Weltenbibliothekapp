@@ -546,7 +546,8 @@ class _PodcastPlayerScreenState extends State<PodcastPlayerScreen> {
         backgroundColor: _bg,
         elevation: 0,
         foregroundColor: Colors.white,
- title: Text(widget.preview ? 'Vorschau' : _e.topic, maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text(widget.preview ? 'Vorschau' : _e.topic,
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),

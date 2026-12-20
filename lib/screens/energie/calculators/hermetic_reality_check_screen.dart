@@ -189,7 +189,8 @@ class _HermeticRealityCheckScreenState
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
- title: const Text('Meine Frage', maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: const Text('Meine Frage',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: _submitted ? _buildResult() : _buildForm(),
     );
