@@ -79,8 +79,9 @@ class _TresorFolgenScreenState extends State<TresorFolgenScreen> {
   Widget _schalter(String thema, String satz) => SwitchListTile(
         contentPadding: EdgeInsets.zero,
         value: _an.contains(thema),
-        onChanged:
-            _laeuft.contains(thema) ? null : (v) => unawaited(_schalten(thema, v)),
+        onChanged: _laeuft.contains(thema)
+            ? null
+            : (v) => unawaited(_schalten(thema, v)),
         title: Text(tresorThemaName(thema), style: verborgenName),
         subtitle: Text(satz, style: verborgenSub),
       );

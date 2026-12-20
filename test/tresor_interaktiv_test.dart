@@ -40,8 +40,10 @@ void main() {
       _akte('y', personen: const [_b]),
     ];
     const links = [
-      TresorVerbindung('a', 'b', 'Kollegen', 'Bericht 1999', 'https://example.org/b'),
-      TresorVerbindung('d', 'a', 'Geschwister', 'Urkunde', 'https://example.org/u'),
+      TresorVerbindung(
+          'a', 'b', 'Kollegen', 'Bericht 1999', 'https://example.org/b'),
+      TresorVerbindung(
+          'd', 'a', 'Geschwister', 'Urkunde', 'https://example.org/u'),
     ];
     final verz = tresorPersonenVerzeichnis(const [_a, _b, _d], akten);
 
@@ -59,7 +61,8 @@ void main() {
     });
 
     test('layout puts the centre in the middle and others on a circle', () {
-      final netz = tresorNetzBauen('a', verz, links, akten, breite: 400, hoehe: 400);
+      final netz =
+          tresorNetzBauen('a', verz, links, akten, breite: 400, hoehe: 400);
       expect(netz.knoten.first.mitte, isTrue);
       expect(netz.knoten.first.x, 200);
       expect(netz.knoten.first.y, 200);
@@ -80,7 +83,8 @@ void main() {
     });
 
     test('taps find the node and the line', () {
-      final netz = tresorNetzBauen('a', verz, links, akten, breite: 400, hoehe: 400);
+      final netz =
+          tresorNetzBauen('a', verz, links, akten, breite: 400, hoehe: 400);
       expect(tresorKnotenBei(netz, 203, 198)!.person.id, 'a');
       expect(tresorKnotenBei(netz, 10, 10), isNull);
       // Half way between the centre and Bert.
@@ -101,7 +105,8 @@ void main() {
   group('Zeitleiste', () {
     final akten = [
       _akte('n', von: DateTime(1962, 3, 13)),
-      _akte('m', von: DateTime(1953, 4, 13), welt: 'energie', rubrik: 'Bewusstsein'),
+      _akte('m',
+          von: DateTime(1953, 4, 13), welt: 'energie', rubrik: 'Bewusstsein'),
       _akte('p', von: DateTime(1903, 8, 26), rubrik: 'Bücher'),
       _akte('alt', von: DateTime(1776), rubrik: 'Bücher'),
       _akte('j', von: DateTime(1965), sortierung: 2),
@@ -119,12 +124,17 @@ void main() {
     });
 
     test('filters by world and section', () {
-      expect(tresorZeitleiste(akten, welt: 'energie').single.akten.single.id, 'm');
       expect(
-          tresorZeitleiste(akten, rubrik: 'Bücher').map((e) => e.jahrzehnt).toList(),
+          tresorZeitleiste(akten, welt: 'energie').single.akten.single.id, 'm');
+      expect(
+          tresorZeitleiste(akten, rubrik: 'Bücher')
+              .map((e) => e.jahrzehnt)
+              .toList(),
           [1700, 1900]);
-      expect(tresorRubrikenMitZeit(akten), ['Bücher', 'Bewusstsein', 'Machenschaften']);
-      expect(tresorRubrikenMitZeit(akten, welt: 'materie'), ['Bücher', 'Machenschaften']);
+      expect(tresorRubrikenMitZeit(akten),
+          ['Bücher', 'Bewusstsein', 'Machenschaften']);
+      expect(tresorRubrikenMitZeit(akten, welt: 'materie'),
+          ['Bücher', 'Machenschaften']);
     });
   });
 
@@ -144,7 +154,8 @@ void main() {
     });
 
     test('yellow and red', () {
-      expect(tresorAmpel(_akte('u', beleg: 'umstritten')).titel, 'Gelb: umstritten');
+      expect(tresorAmpel(_akte('u', beleg: 'umstritten')).titel,
+          'Gelb: umstritten');
       final r = tresorAmpel(_akte('w', beleg: 'widerlegt'));
       expect(r.titel, 'Rot: widerlegt');
       expect(r.satz, contains('eine Quelle'));
@@ -191,10 +202,12 @@ void main() {
 
   group('Volltextsuche', () {
     test('excerpt split at the marks', () {
-      final t = tresorAusschnitt('… ein Schiff in «Guantanamo» sprengen und «Kuba» …');
+      final t = tresorAusschnitt(
+          '… ein Schiff in «Guantanamo» sprengen und «Kuba» …');
       expect(t.map((x) => x.text).toList(),
           ['… ein Schiff in ', 'Guantanamo', ' sprengen und ', 'Kuba', ' …']);
-      expect(t.map((x) => x.treffer).toList(), [false, true, false, true, false]);
+      expect(
+          t.map((x) => x.treffer).toList(), [false, true, false, true, false]);
     });
 
     test('no marks, open mark and empty text', () {
@@ -227,9 +240,26 @@ void main() {
       'title': 'Test',
       'intro': 'Los',
       'steps': [
-        {'frage': '1?', 'antworten': ['a', 'b', 'c'], 'richtig': 1, 'erklaerung': 'b', 'akte': 'x'},
-        {'frage': 'kaputt', 'antworten': ['a'], 'richtig': 3, 'akte': 'x'},
-        {'frage': '2?', 'antworten': ['a', 'b'], 'richtig': 0, 'erklaerung': 'a', 'akte': 'y'},
+        {
+          'frage': '1?',
+          'antworten': ['a', 'b', 'c'],
+          'richtig': 1,
+          'erklaerung': 'b',
+          'akte': 'x'
+        },
+        {
+          'frage': 'kaputt',
+          'antworten': ['a'],
+          'richtig': 3,
+          'akte': 'x'
+        },
+        {
+          'frage': '2?',
+          'antworten': ['a', 'b'],
+          'richtig': 0,
+          'erklaerung': 'a',
+          'akte': 'y'
+        },
       ],
       'solution': 'So war es',
       'proof': 'x',
@@ -278,7 +308,10 @@ void main() {
           welt: 'materie',
           titel: '',
           einleitung: '',
-          schritte: const [TresorFallSchritt('?', ['a', 'b', 'c', 'd', 'e', 'f', 'g'], 6, '', 'x')],
+          schritte: const [
+            TresorFallSchritt(
+                '?', ['a', 'b', 'c', 'd', 'e', 'f', 'g'], 6, '', 'x')
+          ],
           loesung: '',
           beleg: 'x',
           punkte: 40));
@@ -298,9 +331,13 @@ void main() {
 
     test('a new card goes right of the last, then to a new row', () {
       expect(tresorNeuerPlatz(const []), [40, 40]);
-      expect(tresorNeuerPlatz(const [TresorZettel(id: '1', art: 'notiz', x: 40, y: 40)]),
+      expect(
+          tresorNeuerPlatz(
+              const [TresorZettel(id: '1', art: 'notiz', x: 40, y: 40)]),
           [220, 40]);
-      expect(tresorNeuerPlatz(const [TresorZettel(id: '1', art: 'notiz', x: 600, y: 40)]),
+      expect(
+          tresorNeuerPlatz(
+              const [TresorZettel(id: '1', art: 'notiz', x: 600, y: 40)]),
           [40, 164]);
     });
 
@@ -314,18 +351,34 @@ void main() {
     test('card titles and rows from the server', () {
       final akten = {'x': _akte('x')};
       final personen = {'a': _a};
-      expect(tresorZettelTitel(const TresorZettel(id: '1', art: 'akte', ref: 'x'), akten, personen), 'Akte x');
-      expect(tresorZettelTitel(const TresorZettel(id: '1', art: 'akte', ref: 'q'), akten, personen),
+      expect(
+          tresorZettelTitel(const TresorZettel(id: '1', art: 'akte', ref: 'x'),
+              akten, personen),
+          'Akte x');
+      expect(
+          tresorZettelTitel(const TresorZettel(id: '1', art: 'akte', ref: 'q'),
+              akten, personen),
           'Akte nicht mehr da');
-      expect(tresorZettelTitel(const TresorZettel(id: '1', art: 'person', ref: 'a'), akten, personen), 'Anna');
-      expect(tresorZettelTitel(const TresorZettel(id: '1', art: 'notiz'), akten, personen), 'Leere Notiz');
-      final z = TresorZettel.aus({'id': 'z', 'kind': 'unbekannt', 'body': 'hi', 'x': 12.5, 'y': '30'});
+      expect(
+          tresorZettelTitel(
+              const TresorZettel(id: '1', art: 'person', ref: 'a'),
+              akten,
+              personen),
+          'Anna');
+      expect(
+          tresorZettelTitel(
+              const TresorZettel(id: '1', art: 'notiz'), akten, personen),
+          'Leere Notiz');
+      final z = TresorZettel.aus(
+          {'id': 'z', 'kind': 'unbekannt', 'body': 'hi', 'x': 12.5, 'y': '30'});
       expect(z.art, 'notiz');
       expect(z.x, 12.5);
       expect(z.y, 30);
-      final b = TresorBrett.aus({'id': 'b', 'title': 'T', 'owner': 'o', 'shared': true});
+      final b = TresorBrett.aus(
+          {'id': 'b', 'title': 'T', 'owner': 'o', 'shared': true});
       expect(b.geteilt, isTrue);
-      expect(TresorFaden.aus({'id': 'f', 'from_item': 'a', 'to_item': 'b'}).zu, 'b');
+      expect(TresorFaden.aus({'id': 'f', 'from_item': 'a', 'to_item': 'b'}).zu,
+          'b');
     });
   });
 

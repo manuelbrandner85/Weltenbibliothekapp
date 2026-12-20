@@ -41,7 +41,8 @@ class TresorVergleichScreen extends StatelessWidget {
           TresorTitel(g.key),
           const SizedBox(height: 6),
           IntrinsicHeight(
-            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            child:
+                Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               for (var i = 0; i < g.value.length; i++) ...[
                 if (i > 0)
                   const Padding(

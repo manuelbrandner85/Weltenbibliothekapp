@@ -53,7 +53,8 @@ class _TresorSucheScreenState extends State<TresorSucheScreen> {
   void _getippt(String t) {
     if (widget.funde != null) return;
     _warten?.cancel();
-    _warten = Timer(const Duration(milliseconds: 450), () => unawaited(_suchen(t)));
+    _warten =
+        Timer(const Duration(milliseconds: 450), () => unawaited(_suchen(t)));
   }
 
   Future<void> _suchen(String t) async {
@@ -153,7 +154,8 @@ class _TresorSucheScreenState extends State<TresorSucheScreen> {
             decoration: const BoxDecoration(
               border: Border(bottom: BorderSide(color: Color(0x1FFFFFFF))),
             ),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${tresorWelten[f.welt] ?? f.welt} · ${f.rubrik}',
                   style: verborgenSub.copyWith(color: verborgenGold)),
               const SizedBox(height: 2),

@@ -89,8 +89,7 @@ class TresorAmpelPunkt extends StatelessWidget {
 
 /// Row of one entry: the light (tap shows the sources), title and line.
 class TresorAkteZeile extends StatelessWidget {
-  const TresorAkteZeile(this.akte,
-      {super.key, required this.onTap, this.oben});
+  const TresorAkteZeile(this.akte, {super.key, required this.onTap, this.oben});
   final TresorAkte akte;
   final VoidCallback onTap;
 
@@ -227,7 +226,9 @@ class _TresorFolgenKnopfState extends State<TresorFolgenKnopf> {
     final an = _an ?? false;
     final name = tresorThemaName(widget.thema);
     final icon = Icon(
-        an ? Icons.notifications_active_rounded : Icons.notifications_none_rounded,
+        an
+            ? Icons.notifications_active_rounded
+            : Icons.notifications_none_rounded,
         color: an ? verborgenGold : Colors.white70);
     final tap = _an == null || _laeuft ? null : () => unawaited(_umschalten());
     if (widget.mitText) {

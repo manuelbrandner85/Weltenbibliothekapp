@@ -22,10 +22,10 @@ String _geloestKey(String id) => 'tresor_fall_geloest_$id';
 /// Gives the points of a solved case. The server counts each case once.
 typedef TresorPunkteGeben = void Function(TresorFall fall, int punkte);
 
-void _punkteGeben(TresorFall fall, int punkte) => unawaited(PointsService
-    .instance
-    .add('once', 'tresor_fall_${fall.id}', punkte, world: fall.welt)
-    .catchError((Object _) {}));
+void _punkteGeben(TresorFall fall, int punkte) =>
+    unawaited(PointsService.instance
+        .add('once', 'tresor_fall_${fall.id}', punkte, world: fall.welt)
+        .catchError((Object _) {}));
 
 class TresorFaelleScreen extends StatefulWidget {
   const TresorFaelleScreen(
@@ -301,7 +301,8 @@ class _TresorFallScreenState extends State<TresorFallScreen> {
         world: WBWorld.materie,
         child: SizedBox(
           width: double.infinity,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               const Icon(Icons.emoji_events_rounded, color: verborgenGold),
               const SizedBox(width: 8),

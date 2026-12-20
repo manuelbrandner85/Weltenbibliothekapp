@@ -83,8 +83,8 @@ Map<String, TresorPerson> tresorPersonenVerzeichnis(
 
 /// All proofs between [mitte] and each other person: links of the database
 /// and entries in which both appear.
-Map<String, List<TresorNetzBeleg>> tresorNachbarn(String mitte,
-    List<TresorVerbindung> verbindungen, List<TresorAkte> akten) {
+Map<String, List<TresorNetzBeleg>> tresorNachbarn(
+    String mitte, List<TresorVerbindung> verbindungen, List<TresorAkte> akten) {
   final out = <String, List<TresorNetzBeleg>>{};
   for (final v in verbindungen) {
     final ander = v.von == mitte
@@ -541,8 +541,8 @@ class TresorZettel {
   final double x;
   final double y;
 
-  TresorZettel verschoben(double nx, double ny) => TresorZettel(
-      id: id, art: art, ref: ref, text: text, x: nx, y: ny);
+  TresorZettel verschoben(double nx, double ny) =>
+      TresorZettel(id: id, art: art, ref: ref, text: text, x: nx, y: ny);
 
   factory TresorZettel.aus(Map m) => TresorZettel(
         id: _s(m['id']),
@@ -609,8 +609,8 @@ List<double> tresorNeuerPlatz(List<TresorZettel> zettel) {
 /// No thread twice between the same two cards and none to itself.
 bool tresorFadenErlaubt(List<TresorFaden> faeden, String von, String zu) {
   if (von == zu) return false;
-  return !faeden.any(
-      (f) => (f.von == von && f.zu == zu) || (f.von == zu && f.zu == von));
+  return !faeden
+      .any((f) => (f.von == von && f.zu == zu) || (f.von == zu && f.zu == von));
 }
 
 // ── Chat and following ────────────────────────────────────────────────────

@@ -168,10 +168,10 @@ class _TresorScreenState extends State<TresorScreen> {
     final werkzeuge = <Widget>[
       TresorWerkzeug(Icons.hub_rounded, 'Personennetz',
           'Wer mit wem, jede Linie mit Beleg',
-          onTap: () => verborgenGeh(
-              context, TresorNetzScreen(akten: alle, service: s))),
-      TresorWerkzeug(Icons.timeline_rounded, 'Zeitleiste',
-          'Durch die Jahrzehnte wischen',
+          onTap: () =>
+              verborgenGeh(context, TresorNetzScreen(akten: alle, service: s))),
+      TresorWerkzeug(
+          Icons.timeline_rounded, 'Zeitleiste', 'Durch die Jahrzehnte wischen',
           onTap: () => verborgenGeh(
               context, TresorZeitleisteScreen(akten: alle, service: s))),
       TresorWerkzeug(Icons.map_rounded, 'Karte', 'Die Orte der Akten',
@@ -191,8 +191,8 @@ class _TresorScreenState extends State<TresorScreen> {
           'In allen Texten mit Fundstelle',
           onTap: () => verborgenGeh(
               context, TresorSucheScreen(akten: alle, service: s))),
-      TresorWerkzeug(Icons.forum_rounded, 'Tresor-Chat',
-          'Mit allen, die den Tresor sehen',
+      TresorWerkzeug(
+          Icons.forum_rounded, 'Tresor-Chat', 'Mit allen, die den Tresor sehen',
           onTap: () =>
               verborgenGeh(context, TresorChatScreen(akten: alle, service: s))),
       TresorWerkzeug(Icons.notifications_active_rounded, 'Hinweise',
@@ -270,8 +270,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
             child: InkWell(
               borderRadius: BorderRadius.circular(20),
               onTap: () => unawaited(zeigeTresorAmpel(context, e)),
-              child: _marke(tresorBelege[e.beleg] ?? e.beleg,
-                  tresorBelegFarbe(e.beleg),
+              child: _marke(
+                  tresorBelege[e.beleg] ?? e.beleg, tresorBelegFarbe(e.beleg),
                   punkt: true),
             ),
           ),
@@ -339,7 +339,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
               style: verborgenName.copyWith(color: verborgenGold)),
           for (final p in e.personen)
             VerborgenZeile(
-              titel: p.rolleHier.isEmpty ? p.name : '${p.name} · ${p.rolleHier}',
+              titel:
+                  p.rolleHier.isEmpty ? p.name : '${p.name} · ${p.rolleHier}',
               satz: p.rolle.isEmpty ? 'Im Personennetz zeigen' : p.rolle,
               onTap: () => verborgenGeh(context,
                   TresorNetzScreen(start: p.id, service: widget.service)),
@@ -452,11 +453,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
                     tresorZuerst: true))),
       _knopf(Icons.push_pin_rounded, 'An die Pinnwand',
           () => unawaited(tresorAnPinnwand(context, 'akte', e.id, service: s))),
-      _knopf(
-          Icons.forum_rounded,
-          'Im Tresor-Chat besprechen',
-          () => verborgenGeh(
-              context, TresorChatScreen(service: s, zuAkte: e))),
+      _knopf(Icons.forum_rounded, 'Im Tresor-Chat besprechen',
+          () => verborgenGeh(context, TresorChatScreen(service: s, zuAkte: e))),
       TresorFolgenKnopf(tresorThemaRubrik(e.rubrik),
           service: s, an: widget.vorschau ? false : null, mitText: true),
     ]);

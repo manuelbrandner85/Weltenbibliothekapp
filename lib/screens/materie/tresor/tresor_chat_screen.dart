@@ -102,7 +102,8 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_liste.hasClients) {
         unawaited(_liste.animateTo(_liste.position.maxScrollExtent,
-            duration: const Duration(milliseconds: 250), curve: Curves.easeOut));
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOut));
       }
     });
   }
@@ -203,11 +204,10 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
     return Align(
       alignment: meins ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.8),
+        constraints:
+            BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.8),
         child: GestureDetector(
-          onLongPress:
-              meins || _root ? () => unawaited(_loeschen(m)) : null,
+          onLongPress: meins || _root ? () => unawaited(_loeschen(m)) : null,
           child: Container(
             margin: EdgeInsets.only(top: gleich ? 3 : 12),
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
@@ -220,7 +220,8 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
                 bottomRight: Radius.circular(meins ? 4 : 16),
               ),
             ),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (!meins && !gleich)
                 Text(m.autorName,
                     style: verborgenSub.copyWith(
@@ -232,8 +233,8 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
                     avatar: const Icon(Icons.description_rounded, size: 16),
                     label: Text(akte.titel,
                         maxLines: 1, overflow: TextOverflow.ellipsis),
-                    onPressed: () => verborgenGeh(
-                        context, TresorAkteScreen(akte, service: widget.service)),
+                    onPressed: () => verborgenGeh(context,
+                        TresorAkteScreen(akte, service: widget.service)),
                   ),
                 ),
               Text(m.text, style: verborgenText),
@@ -277,11 +278,14 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           if (_bezug != null)
             Row(children: [
-              const Icon(Icons.description_rounded, size: 16, color: verborgenGold),
+              const Icon(Icons.description_rounded,
+                  size: 16, color: verborgenGold),
               const SizedBox(width: 6),
               Expanded(
                 child: Text('Zu: ${_bezug!.titel}',
-                    style: verborgenSub, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    style: verborgenSub,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis),
               ),
               IconButton(
                 tooltip: 'Bezug entfernen',

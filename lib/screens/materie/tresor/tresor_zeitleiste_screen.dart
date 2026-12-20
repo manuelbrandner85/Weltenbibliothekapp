@@ -164,15 +164,15 @@ class _TresorZeitleisteState extends State<TresorZeitleisteScreen> {
       Expanded(
         child: Column(children: [
           Text(e.name,
-              style: verborgenName.copyWith(color: verborgenGold, fontSize: 20)),
+              style:
+                  verborgenName.copyWith(color: verborgenGold, fontSize: 20)),
           Text('${_seite + 1} von ${epochen.length} · ${e.akten.length} Akten',
               style: verborgenSub),
         ]),
       ),
       IconButton(
         tooltip: 'Später',
-        onPressed:
-            _seite < epochen.length - 1 ? () => _gehe(_seite + 1) : null,
+        onPressed: _seite < epochen.length - 1 ? () => _gehe(_seite + 1) : null,
         icon: const Icon(Icons.arrow_forward_rounded),
       ),
     ]);
@@ -186,9 +186,11 @@ class _TresorZeitleisteState extends State<TresorZeitleisteScreen> {
               SizedBox(
                 width: 18,
                 child: Column(children: [
-                  Container(width: 2, height: 22, color: const Color(0x55EBBE3A)),
+                  Container(
+                      width: 2, height: 22, color: const Color(0x55EBBE3A)),
                   const Icon(Icons.circle, size: 10, color: verborgenGold),
-                  Container(width: 2, height: 70, color: const Color(0x55EBBE3A)),
+                  Container(
+                      width: 2, height: 70, color: const Color(0x55EBBE3A)),
                 ]),
               ),
               const SizedBox(width: 6),

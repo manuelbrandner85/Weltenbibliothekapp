@@ -249,7 +249,8 @@ class TresorService {
     try {
       final rows = await _db
           .from('tresor_cases')
-          .select('id, world, title, intro, steps, solution, proof, points, sort')
+          .select(
+              'id, world, title, intro, steps, solution, proof, points, sort')
           .order('sort');
       return [
         for (final r in (rows as List).whereType<Map>()) TresorFall.aus(r),
@@ -337,10 +338,8 @@ class TresorService {
     }
   }
 
-  Future<void> brettTeilen(String id, bool geteilt) =>
-      _schreiben(() => _db
-          .from('tresor_boards')
-          .update({'shared': geteilt}).eq('id', id));
+  Future<void> brettTeilen(String id, bool geteilt) => _schreiben(
+      () => _db.from('tresor_boards').update({'shared': geteilt}).eq('id', id));
 
   Future<void> brettLoeschen(String id) =>
       _schreiben(() => _db.from('tresor_boards').delete().eq('id', id));
@@ -398,8 +397,8 @@ class TresorService {
       _schreiben(() => _db.from('tresor_board_items').update(
           {'x': tresorAufBrett(x), 'y': tresorAufBrett(y)}).eq('id', id));
 
-  Future<void> zettelText(String id, String text) => _schreiben(() =>
-      _db.from('tresor_board_items').update({'body': text}).eq('id', id));
+  Future<void> zettelText(String id, String text) => _schreiben(
+      () => _db.from('tresor_board_items').update({'body': text}).eq('id', id));
 
   Future<void> zettelLoeschen(String id) =>
       _schreiben(() => _db.from('tresor_board_items').delete().eq('id', id));

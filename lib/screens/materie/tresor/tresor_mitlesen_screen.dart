@@ -90,7 +90,8 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
       _folgen = true;
     });
     if (p != null && p.value.isInitialized) {
-      await p.seekTo(Duration(milliseconds: (_teile[i].sekunde * 1000).round()));
+      await p
+          .seekTo(Duration(milliseconds: (_teile[i].sekunde * 1000).round()));
       if (!p.value.isPlaying) await p.play();
     }
   }
@@ -123,7 +124,9 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                 style: verborgenSub),
           ),
           IconButton(
-            tooltip: _folgen ? 'Text nicht mehr mitlaufen lassen' : 'Text mitlaufen lassen',
+            tooltip: _folgen
+                ? 'Text nicht mehr mitlaufen lassen'
+                : 'Text mitlaufen lassen',
             onPressed: () => setState(() => _folgen = !_folgen),
             icon: Icon(_folgen ? Icons.lock_rounded : Icons.lock_open_rounded,
                 color: _folgen ? verborgenGold : Colors.white54),
@@ -194,7 +197,8 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
       ClipRRect(
         borderRadius: BorderRadius.circular(12),
         child: AspectRatio(
-          aspectRatio: bereit && p.value.aspectRatio > 0 ? p.value.aspectRatio : 16 / 9,
+          aspectRatio:
+              bereit && p.value.aspectRatio > 0 ? p.value.aspectRatio : 16 / 9,
           child: Container(
             color: Colors.black,
             child: bereit
@@ -204,7 +208,8 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                         ? Padding(
                             padding: const EdgeInsets.all(16),
                             child: Text(_fehler!,
-                                style: verborgenText, textAlign: TextAlign.center),
+                                style: verborgenText,
+                                textAlign: TextAlign.center),
                           )
                         : widget.abspielen
                             ? const CircularProgressIndicator()

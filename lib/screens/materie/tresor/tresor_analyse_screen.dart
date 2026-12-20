@@ -16,8 +16,7 @@ import '../../../widgets/welten/wissen_bausteine.dart';
 import 'tresor_bausteine.dart';
 
 class TresorAnalyseScreen extends StatefulWidget {
-  const TresorAnalyseScreen(this.akte,
-      {super.key, this.service, this.analyse});
+  const TresorAnalyseScreen(this.akte, {super.key, this.service, this.analyse});
   final TresorAkte akte;
   final TresorService? service;
 

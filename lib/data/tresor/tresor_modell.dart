@@ -90,8 +90,8 @@ class TresorVersion {
   static List<TresorVersion> ausListe(Object? v) => [
         for (final m in _liste(v))
           if (_s(m['url']).startsWith('https://'))
-            TresorVersion(_s(m['titel']), _s(m['url']), _s(m['datum']),
-                _s(m['stand'])),
+            TresorVersion(
+                _s(m['titel']), _s(m['url']), _s(m['datum']), _s(m['stand'])),
       ];
 }
 
@@ -268,9 +268,8 @@ class TresorAkte {
       transkript: TresorAbschnitt.ausListe(m['transcript']),
       personen: leute,
       sortierung: (m['sort'] as num?)?.toInt() ?? 0,
-      medienUrl: _s(m['media_url']).startsWith('https://')
-          ? _s(m['media_url'])
-          : null,
+      medienUrl:
+          _s(m['media_url']).startsWith('https://') ? _s(m['media_url']) : null,
     );
   }
 }

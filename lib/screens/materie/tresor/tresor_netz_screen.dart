@@ -208,9 +208,9 @@ class _TresorNetzScreenState extends State<TresorNetzScreen> {
             );
           }),
           TresorTitel('Verbindungen von ${_verzeichnis[mitte]?.name ?? ''}'),
-          for (final k in tresorNetzBauen(
-                  mitte, _verzeichnis, _verbindungen, _akten)
-              .kanten)
+          for (final k
+              in tresorNetzBauen(mitte, _verzeichnis, _verbindungen, _akten)
+                  .kanten)
             VerborgenZeile(
               titel: _verzeichnis[k.zu]?.name ?? k.zu,
               satz: k.belege.length == 1
@@ -280,8 +280,8 @@ class _NetzMaler extends CustomPainter {
     return teile.take(2).map((t) => t[0].toUpperCase()).join();
   }
 
-  void _text(Canvas c, String t, double x, double y, double groesse,
-      Color farbe,
+  void _text(
+      Canvas c, String t, double x, double y, double groesse, Color farbe,
       {bool fett = false, double breite = 80}) {
     final tp = TextPainter(
       text: TextSpan(

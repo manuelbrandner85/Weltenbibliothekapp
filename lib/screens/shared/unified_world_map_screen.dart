@@ -102,7 +102,10 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   }
 
   void _tresorSetzen(List<TresorAkte> akten) {
-    _tresor = [for (final a in akten) if (a.hatOrt) a];
+    _tresor = [
+      for (final a in akten)
+        if (a.hatOrt) a
+    ];
     _tresorVon.clear();
     for (final a in _tresor) {
       _tresorVon[UnifiedMapMarker(
@@ -325,14 +328,16 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
       themen: [
         if (_tresor.isNotEmpty) MapLayers.tresor,
         for (final layer in MapLayers.all) layer,
-      ].map((layer) => KartenThema(
-            id: layer.id,
-            label: layer.label,
-            icon: layer.icon,
-            farbe: layer.color,
-            anzahl: _allMarkers.where((m) => m.layerId == layer.id).length,
-            an: _activeLayers.contains(layer.id),
-          )).toList(),
+      ]
+          .map((layer) => KartenThema(
+                id: layer.id,
+                label: layer.label,
+                icon: layer.icon,
+                farbe: layer.color,
+                anzahl: _allMarkers.where((m) => m.layerId == layer.id).length,
+                an: _activeLayers.contains(layer.id),
+              ))
+          .toList(),
       werkzeuge: [
         KartenWerkzeug(
           icon: stil.icon,
