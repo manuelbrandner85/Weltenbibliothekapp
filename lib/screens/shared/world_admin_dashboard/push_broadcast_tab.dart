@@ -854,6 +854,7 @@ class _SendPreview extends StatelessWidget {
         ),
         actions: [
           TextButton(
+            style: TextButton.styleFrom(foregroundColor: Colors.white70),
             onPressed: () => Navigator.pop(context, false),
             child: const Text('Noch ändern'),
           ),
