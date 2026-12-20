@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-9",
+      "titel": "Verborgene Akten und Darknet",
+      "items": [
+        {
+          "titel": "Verborgene Akten",
+          "was": "Sieh, was unter der Schwärzung stand, hör die Nixon-Bänder und vergleiche geheime Orte früher und heute. Die Originale öffnen sich direkt in der App.",
+          "wo": "Materie, Start, Verborgene Akten",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Darknet und Deep Web",
+          "was": "Originale aus den Ermittlungen zu Silk Road und AlphaBay, die Rätsel von Cicada 3301 und fünfzehn geprüfte Türen ins Tor-Netz.",
+          "wo": "Materie, Start, Darknet und Deep Web",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Frag den Archivar",
+          "was": "Die KI erklärt dir die Originalseite, die du gerade liest.",
+          "wo": "Beim Lesen einer Originalseite",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-8",
       "titel": "Ton und Chat repariert",
       "items": [

@@ -10,7 +10,7 @@ import { rateLimitKey } from '../../media.mjs';
 const HOSTS = [
   'archive.org', 'vatlib.it', 'digitale-sammlungen.de', 'library.yale.edu',
   'bodleian.ox.ac.uk', 'wikimedia.org', 'cdli.earth',
-  'weltenbibliothek-web.pages.dev',
+  'weltenbibliothek-web.pages.dev', 'patentimages.storage.googleapis.com',
 ];
 const MAX_BYTES = 4 * 1024 * 1024;
 const DAY = 86400;
