@@ -1776,27 +1776,30 @@ class _PrivacyModeCardState extends State<_PrivacyModeCard> {
               const Color(0xFF00E9BB).withValues(alpha: enabled ? 0.4 : 0.12),
         ),
       ),
-      child: Material(type: MaterialType.transparency, child: SwitchListTile(
-        title: const Text('Anonym recherchieren',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-        subtitle: Text(
-          enabled
-              ? 'An: Wo es geht, fragt unser Server für dich, etwa bei '
-                  'Studien, Flügen, Reisewarnungen und Webarchiven. Die Quelle '
-                  'sieht dann nicht die Adresse deines Geräts. Andere '
-                  'Werkzeuge fragen weiter direkt.'
-              : 'Aus: Die Werkzeuge fragen die Quellen direkt ab.',
-          style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
-        ),
-        value: enabled,
-        activeColor: const Color(0xFF00E9BB),
-        onChanged: (v) => PrivacyModeService.instance.setEnabled(v),
-        secondary: Icon(
-          enabled ? Icons.privacy_tip : Icons.privacy_tip_outlined,
-          color: enabled ? const Color(0xFF00E9BB) : Colors.white38,
-        ),
-      )),
+      child: Material(
+          type: MaterialType.transparency,
+          child: SwitchListTile(
+            title: const Text('Anonym recherchieren',
+                style: TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.w600)),
+            subtitle: Text(
+              enabled
+                  ? 'An: Wo es geht, fragt unser Server für dich, etwa bei '
+                      'Studien, Flügen, Reisewarnungen und Webarchiven. Die Quelle '
+                      'sieht dann nicht die Adresse deines Geräts. Andere '
+                      'Werkzeuge fragen weiter direkt.'
+                  : 'Aus: Die Werkzeuge fragen die Quellen direkt ab.',
+              style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
+            ),
+            value: enabled,
+            activeColor: const Color(0xFF00E9BB),
+            onChanged: (v) => PrivacyModeService.instance.setEnabled(v),
+            secondary: Icon(
+              enabled ? Icons.privacy_tip : Icons.privacy_tip_outlined,
+              color: enabled ? const Color(0xFF00E9BB) : Colors.white38,
+            ),
+          )),
     );
   }
 }

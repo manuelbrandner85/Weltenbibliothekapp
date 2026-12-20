@@ -1223,86 +1223,89 @@ class _RitualCard extends StatelessWidget {
                 primary: Color(0xFFBB85FF),
               ),
         ),
-        child: Material(type: MaterialType.transparency, child: ExpansionTile(
-          initiallyExpanded: initiallyExpanded,
-          tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          iconColor: Colors.white70,
-          collapsedIconColor: Colors.white54,
-          leading: WBEmojiIcon(emoji, size: 32),
-          title: Text(
-            ritual.title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w700,
-              fontSize: 16,
-            ),
-          ),
-          subtitle: Row(
-            children: [
-              Text(
-                phaseLabel,
+        child: Material(
+            type: MaterialType.transparency,
+            child: ExpansionTile(
+              initiallyExpanded: initiallyExpanded,
+              tilePadding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              iconColor: Colors.white70,
+              collapsedIconColor: Colors.white54,
+              leading: WBEmojiIcon(emoji, size: 32),
+              title: Text(
+                ritual.title,
                 style: const TextStyle(
-                  color: Colors.white54,
-                  fontSize: 14,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 16,
                 ),
               ),
-              if (isCurrent) ...[
-                const SizedBox(width: 8),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: WBBoxDecoration(
-                    world: WBWorld.energie,
-                    color: Color(0xFFBB85FF).withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: const Text(
-                    'Heute',
-                    style: TextStyle(
-                      color: Color(0xFFBB85FF),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+              subtitle: Row(
+                children: [
+                  Text(
+                    phaseLabel,
+                    style: const TextStyle(
+                      color: Colors.white54,
+                      fontSize: 14,
                     ),
                   ),
-                ),
-              ],
-            ],
-          ),
-          children: [
-            Text(
-              ritual.description,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                height: 1.45,
+                  if (isCurrent) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 2),
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
+                        color: Color(0xFFBB85FF).withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Text(
+                        'Heute',
+                        style: TextStyle(
+                          color: Color(0xFFBB85FF),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
               ),
-            ),
-            const SizedBox(height: 14),
-            const Text(
-              'Ablauf',
-              style: TextStyle(
-                color: Color(0xFFBB85FF),
-                fontWeight: FontWeight.w700,
-                fontSize: 14,
-                letterSpacing: 0.5,
-              ),
-            ),
-            const SizedBox(height: 8),
-            for (final step in ritual.steps)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Text(
-                  step,
+              children: [
+                Text(
+                  ritual.description,
                   style: const TextStyle(
-                    color: Colors.white70,
+                    color: Colors.white,
                     fontSize: 14,
-                    height: 1.4,
+                    height: 1.45,
                   ),
                 ),
-              ),
-          ],
-        )),
+                const SizedBox(height: 14),
+                const Text(
+                  'Ablauf',
+                  style: TextStyle(
+                    color: Color(0xFFBB85FF),
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final step in ritual.steps)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      step,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+              ],
+            )),
       ),
     );
   }

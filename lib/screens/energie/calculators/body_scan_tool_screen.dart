@@ -275,48 +275,51 @@ class _ScanTabState extends State<_ScanTab> {
                     child: Theme(
                       data: Theme.of(context)
                           .copyWith(dividerColor: Colors.transparent),
-                      child: Material(type: MaterialType.transparency, child: ExpansionTile(
-                        initiallyExpanded: true,
-                        iconColor: Colors.white54,
-                        collapsedIconColor: Colors.white54,
-                        title: Row(children: [
-                          Text(first['chakra_emoji'] as String? ?? '',
-                              style: const TextStyle(fontSize: 20)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(first['chakra_name'] as String? ?? '',
-                                style: const TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600)),
-                          ),
-                          Text('${items.length}',
-                              style: const TextStyle(
-                                  color: Colors.white60, fontSize: 14)),
-                        ]),
-                        children: items.map((s) {
-                          final id = s['id'] as String;
-                          final sel = _selected.contains(id);
-                          return CheckboxListTile(
-                            dense: true,
-                            value: sel,
-                            onChanged: (v) => setState(() {
-                              if (v == true) {
-                                _selected.add(id);
-                              } else {
-                                _selected.remove(id);
-                              }
-                            }),
-                            activeColor: _kPink,
-                            checkColor: Colors.white,
-                            title: Text(s['symptom_text'] as String,
-                                style: const TextStyle(
-                                    color: Colors.white70, fontSize: 14)),
-                            subtitle: Text(s['symptom_category'] as String,
-                                style: const TextStyle(
-                                    color: Colors.white60, fontSize: 12)),
-                          );
-                        }).toList(),
-                      )),
+                      child: Material(
+                          type: MaterialType.transparency,
+                          child: ExpansionTile(
+                            initiallyExpanded: true,
+                            iconColor: Colors.white54,
+                            collapsedIconColor: Colors.white54,
+                            title: Row(children: [
+                              Text(first['chakra_emoji'] as String? ?? '',
+                                  style: const TextStyle(fontSize: 20)),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                    first['chakra_name'] as String? ?? '',
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w600)),
+                              ),
+                              Text('${items.length}',
+                                  style: const TextStyle(
+                                      color: Colors.white60, fontSize: 14)),
+                            ]),
+                            children: items.map((s) {
+                              final id = s['id'] as String;
+                              final sel = _selected.contains(id);
+                              return CheckboxListTile(
+                                dense: true,
+                                value: sel,
+                                onChanged: (v) => setState(() {
+                                  if (v == true) {
+                                    _selected.add(id);
+                                  } else {
+                                    _selected.remove(id);
+                                  }
+                                }),
+                                activeColor: _kPink,
+                                checkColor: Colors.white,
+                                title: Text(s['symptom_text'] as String,
+                                    style: const TextStyle(
+                                        color: Colors.white70, fontSize: 14)),
+                                subtitle: Text(s['symptom_category'] as String,
+                                    style: const TextStyle(
+                                        color: Colors.white60, fontSize: 12)),
+                              );
+                            }).toList(),
+                          )),
                     ),
                   );
                 },
@@ -1055,62 +1058,68 @@ class _InfoTab extends StatelessWidget {
           ),
           child: Theme(
             data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-            child: Material(type: MaterialType.transparency, child: ExpansionTile(
-              iconColor: Colors.white70,
-              collapsedIconColor: Colors.white54,
-              tilePadding: const EdgeInsets.symmetric(horizontal: 16),
-              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              title: Row(children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: WBCoinDecoration(color),
-                  alignment: Alignment.center,
-                  child: WBEmojiIcon(c['emoji'] as String, size: 22),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('${c['nr']}. ${c['name']}',
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600)),
-                      const SizedBox(height: 2),
-                      Text(c['sanskrit'] as String,
-                          style: TextStyle(color: color, fontSize: 14)),
-                    ],
-                  ),
-                ),
-              ]),
-              children: [
-                _InfoRow(
-                    label: 'Ort', value: c['location'] as String, color: color),
-                _InfoRow(
-                    label: 'Element',
-                    value: c['element'] as String,
-                    color: color),
-                _InfoRow(
-                    label: 'Thema', value: c['theme'] as String, color: color),
-                const SizedBox(height: 8),
-                _InfoBlock(
-                    title: 'Im Gleichgewicht',
-                    text: c['balance'] as String,
-                    color: color),
-                const SizedBox(height: 8),
-                _InfoBlock(
-                    title: 'Bei Blockade',
-                    text: c['blockade'] as String,
-                    color: Colors.orangeAccent),
-                const SizedBox(height: 8),
-                _InfoBlock(
-                    title: 'Heilpraxis',
-                    text: c['heal'] as String,
-                    color: Colors.lightGreenAccent),
-              ],
-            )),
+            child: Material(
+                type: MaterialType.transparency,
+                child: ExpansionTile(
+                  iconColor: Colors.white70,
+                  collapsedIconColor: Colors.white54,
+                  tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  title: Row(children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: WBCoinDecoration(color),
+                      alignment: Alignment.center,
+                      child: WBEmojiIcon(c['emoji'] as String, size: 22),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('${c['nr']}. ${c['name']}',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600)),
+                          const SizedBox(height: 2),
+                          Text(c['sanskrit'] as String,
+                              style: TextStyle(color: color, fontSize: 14)),
+                        ],
+                      ),
+                    ),
+                  ]),
+                  children: [
+                    _InfoRow(
+                        label: 'Ort',
+                        value: c['location'] as String,
+                        color: color),
+                    _InfoRow(
+                        label: 'Element',
+                        value: c['element'] as String,
+                        color: color),
+                    _InfoRow(
+                        label: 'Thema',
+                        value: c['theme'] as String,
+                        color: color),
+                    const SizedBox(height: 8),
+                    _InfoBlock(
+                        title: 'Im Gleichgewicht',
+                        text: c['balance'] as String,
+                        color: color),
+                    const SizedBox(height: 8),
+                    _InfoBlock(
+                        title: 'Bei Blockade',
+                        text: c['blockade'] as String,
+                        color: Colors.orangeAccent),
+                    const SizedBox(height: 8),
+                    _InfoBlock(
+                        title: 'Heilpraxis',
+                        text: c['heal'] as String,
+                        color: Colors.lightGreenAccent),
+                  ],
+                )),
           ),
         );
       },

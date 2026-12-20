@@ -659,7 +659,6 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
       ),
     );
 
-
     if (confirmed != true || labelCtrl.text.trim().isEmpty) return;
 
     try {

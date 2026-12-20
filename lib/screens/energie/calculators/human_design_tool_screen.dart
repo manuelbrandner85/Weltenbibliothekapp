@@ -716,21 +716,24 @@ class _HdResultCard extends StatelessWidget {
                 .toList(),
           ),
           const SizedBox(height: 16),
-          Material(type: MaterialType.transparency, child: ExpansionTile(
-            title: const Text(
-              'Aktivierungen (Personality / Design)',
-              style: TextStyle(color: _kTeal, fontWeight: FontWeight.bold),
-            ),
-            iconColor: _kTeal,
-            collapsedIconColor: _kTeal,
-            tilePadding: EdgeInsets.zero,
-            childrenPadding: EdgeInsets.zero,
-            children: [
-              _activationTable('Personality ☉ (bewusst)', result.personality),
-              const SizedBox(height: 8),
-              _activationTable('Design ☉ (unbewusst, 88°)', result.design),
-            ],
-          )),
+          Material(
+              type: MaterialType.transparency,
+              child: ExpansionTile(
+                title: const Text(
+                  'Aktivierungen (Personality / Design)',
+                  style: TextStyle(color: _kTeal, fontWeight: FontWeight.bold),
+                ),
+                iconColor: _kTeal,
+                collapsedIconColor: _kTeal,
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: EdgeInsets.zero,
+                children: [
+                  _activationTable(
+                      'Personality ☉ (bewusst)', result.personality),
+                  const SizedBox(height: 8),
+                  _activationTable('Design ☉ (unbewusst, 88°)', result.design),
+                ],
+              )),
         ],
       ),
     );

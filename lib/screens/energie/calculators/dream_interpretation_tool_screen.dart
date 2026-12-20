@@ -575,25 +575,32 @@ class _NewDreamTabState extends State<_NewDreamTab>
             ),
             child: Column(
               children: [
-                Material(type: MaterialType.transparency, child: SwitchListTile(
-                  title: const Text('Luzider Traum',
-                      style: TextStyle(color: Colors.white)),
-                  subtitle: const Text('Du wusstest, dass du träumst',
-                      style: TextStyle(color: Colors.white54, fontSize: 14)),
-                  value: _lucid,
-                  activeColor: _kPurple,
-                  onChanged: (v) => setState(() => _lucid = v),
-                )),
+                Material(
+                    type: MaterialType.transparency,
+                    child: SwitchListTile(
+                      title: const Text('Luzider Traum',
+                          style: TextStyle(color: Colors.white)),
+                      subtitle: const Text('Du wusstest, dass du träumst',
+                          style:
+                              TextStyle(color: Colors.white54, fontSize: 14)),
+                      value: _lucid,
+                      activeColor: _kPurple,
+                      onChanged: (v) => setState(() => _lucid = v),
+                    )),
                 Divider(color: Colors.white.withValues(alpha: 0.1), height: 1),
-                Material(type: MaterialType.transparency, child: SwitchListTile(
-                  title: const Text('Wiederkehrender Traum',
-                      style: TextStyle(color: Colors.white)),
-                  subtitle: const Text('Dieser Traum kehrt regelmäßig wieder',
-                      style: TextStyle(color: Colors.white54, fontSize: 14)),
-                  value: _recurring,
-                  activeColor: _kPurple,
-                  onChanged: (v) => setState(() => _recurring = v),
-                )),
+                Material(
+                    type: MaterialType.transparency,
+                    child: SwitchListTile(
+                      title: const Text('Wiederkehrender Traum',
+                          style: TextStyle(color: Colors.white)),
+                      subtitle: const Text(
+                          'Dieser Traum kehrt regelmäßig wieder',
+                          style:
+                              TextStyle(color: Colors.white54, fontSize: 14)),
+                      value: _recurring,
+                      activeColor: _kPurple,
+                      onChanged: (v) => setState(() => _recurring = v),
+                    )),
               ],
             ),
           ),
@@ -802,16 +809,18 @@ class _SymbolListTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _kTeal.withValues(alpha: 0.25)),
       ),
-      child: Material(type: MaterialType.transparency, child: ListTile(
-        leading: WBEmojiIcon(symbol['emoji'] ?? '🔮', size: 28),
-        title: Text(symbol['symbol_name'] ?? '',
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.w600)),
-        subtitle: Text(_kategorien[symbol['category']] ?? '',
-            style: const TextStyle(color: Colors.white60, fontSize: 14)),
-        trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-        onTap: () => showDetailFrom(context),
-      )),
+      child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            leading: WBEmojiIcon(symbol['emoji'] ?? '🔮', size: 28),
+            title: Text(symbol['symbol_name'] ?? '',
+                style: const TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.w600)),
+            subtitle: Text(_kategorien[symbol['category']] ?? '',
+                style: const TextStyle(color: Colors.white60, fontSize: 14)),
+            trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+            onTap: () => showDetailFrom(context),
+          )),
     );
   }
 
