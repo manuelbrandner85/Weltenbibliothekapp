@@ -177,8 +177,8 @@ const orteVonOben = <OrtVonOben>[
     id: 'cyberbunker',
     titel: 'Cyberbunker',
     land: 'Traben-Trarbach',
-    breite: 49.9650,
-    laenge: 7.1290,
+    breite: 49.9678,
+    laenge: 7.1206,
     zoom: 16,
     text: 'In diesem früheren Bunker des Militärs standen die Rechner für '
         'illegale Marktplätze.',
