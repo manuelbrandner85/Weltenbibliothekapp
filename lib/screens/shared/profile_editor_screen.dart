@@ -73,9 +73,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
   bool _nameLost = false;
 
   /// The stored name of this person, or null when there is none (any more).
-  String? get _ownStoredName => _nameLost
-      ? null
-      : _materieProfile?.username ?? _energieProfile?.username;
+  String? get _ownStoredName =>
+      _nameLost ? null : _materieProfile?.username ?? _energieProfile?.username;
 
   /// A name that was taken in the meantime (older versions kept it on the
   /// phone without saying so) is unlocked, so the person can act.

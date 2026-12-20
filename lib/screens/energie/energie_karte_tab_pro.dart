@@ -3,22 +3,25 @@
 // the ley lines as an extra layer, live pins on long press and the earlier
 // bookmarks. The category enum and the data class of the places stay here.
 
-import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/karten_modell.dart';
 import '../../widgets/karten/energie_ley_linien.dart';
+import '../../widgets/karten/karten_menue.dart';
 import '../../widgets/karten/karten_tab.dart';
 import '../../widgets/karten/karten_welten.dart';
 
 /// ENERGIE-Karte Tab - Spirituelle Kraftorte & Ley-Lines
 class EnergieKarteTabPro extends StatefulWidget {
-  const EnergieKarteTabPro({super.key, this.start});
+  const EnergieKarteTabPro({super.key, this.start, this.vorschau = false});
 
   /// Name of the place to open first.
   final String? start;
+
+  /// Preview pictures: no network, no map tiles, no live pins.
+  final bool vorschau;
 
   @override
   State<EnergieKarteTabPro> createState() => _EnergieKarteTabProState();
@@ -29,7 +32,6 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro> {
   static const _flaeche = Color(0xFF17131A);
 
   bool _leyLinien = true;
-  late final List<Polyline> _linien = energieLeyLinien();
 
   @override
   Widget build(BuildContext context) {
@@ -49,24 +51,22 @@ class _EnergieKarteTabProState extends State<EnergieKarteTabPro> {
         start: widget.start,
         startMitte: const LatLng(46.8182, 8.2275),
         startZoom: 5,
-        livePins: true,
+        livePins: !widget.vorschau,
+        netzLaden: !widget.vorschau,
+        kacheln: !widget.vorschau,
         suchHinweis: 'Kraftorte, Tempel, Ley-Lines suchen',
         zusatzLagen: [
-          if (_leyLinien) PolylineLayer(polylines: _linien),
+          if (_leyLinien)
+            LeyLinienLage(
+                onLinie: (l) => leyLinieErklaeren(context, l, _flaeche)),
         ],
-        kopfZusatz: [
-          FilterChip(
-            selected: _leyLinien,
-            showCheckmark: false,
-            avatar: Icon(_leyLinien ? Icons.visibility : Icons.visibility_off,
-                size: 18, color: Colors.white),
-            label: Text(_leyLinien ? 'Ley-Lines an' : 'Ley-Lines aus'),
-            tooltip: 'Ley-Lines sind eine esoterische Überlieferung, '
-                'keine gemessene Erscheinung.',
-            onSelected: (v) => setState(() => _leyLinien = v),
-            selectedColor: _farbe.withValues(alpha: 0.35),
-            backgroundColor: _flaeche.withValues(alpha: 0.9),
-            labelStyle: const TextStyle(color: Colors.white, fontSize: 14),
+        mehrWerkzeuge: [
+          KartenWerkzeug(
+            icon: _leyLinien ? Icons.visibility : Icons.visibility_off,
+            label: 'Ley-Lines',
+            hilfe: leyHinweis,
+            an: _leyLinien,
+            onTap: () => setState(() => _leyLinien = !_leyLinien),
           ),
         ],
       ),

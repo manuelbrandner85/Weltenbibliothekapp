@@ -6,12 +6,15 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/energie_kraftorte.dart';
 import '../../data/karten_modell.dart';
+import '../../data/karten_orte_mehr.dart';
 import '../../data/materie_locations.dart';
 import '../../data/ursprung_research_sites.dart';
 import '../../data/vorhang_power_centers.dart';
 import '../../models/location_category.dart';
 import '../../models/materie_location_detail.dart';
 import '../../screens/energie/energie_karte_tab_pro.dart';
+import '../../screens/ursprung/ursprung_map_tab.dart';
+import '../../screens/vorhang/vorhang_map_tab.dart';
 import 'karten_tab.dart';
 
 KartenOrt materieAlsOrt(MaterieLocationDetail m) => KartenOrt(
@@ -61,19 +64,44 @@ KartenOrt energieAlsOrt(EnergieLocationDetail e) => KartenOrt(
 
 final List<KartenOrt> materieOrte = [
   for (final m in allMaterieLocations) materieAlsOrt(m),
+  ...mehrOrte('materie'),
 ];
 
 final List<KartenOrt> energieOrte = [
   for (final e in allEnergieLocations) energieAlsOrt(e),
+  ...mehrOrte('energie'),
+];
+
+final List<KartenOrt> vorhangOrte = [
+  ...allVorhangCenters,
+  ...mehrOrte('vorhang'),
+];
+
+final List<KartenOrt> ursprungOrte = [
+  ...allUrsprungSites,
+  ...mehrOrte('ursprung'),
 ];
 
 /// Built-in places of a world.
 List<KartenOrt> kartenOrteDerWelt(String welt) => switch (welt) {
       'materie' => materieOrte,
       'energie' => energieOrte,
-      'vorhang' => allVorhangCenters,
-      _ => allUrsprungSites,
+      'vorhang' => vorhangOrte,
+      _ => ursprungOrte,
     };
+
+/// Filters of a world map.
+List<KartenKategorie> kartenKategorienDerWelt(String welt) => switch (welt) {
+      'materie' => materieKategorien,
+      'energie' => energieKategorien,
+      'vorhang' => vorhangKategorien,
+      _ => ursprungKategorien,
+    };
+
+KartenKategorie kartenKategorie(String welt, String id) {
+  final alle = kartenKategorienDerWelt(welt);
+  return alle.firstWhere((k) => k.id == id, orElse: () => alle.first);
+}
 
 String materieKategorieName(LocationCategory c) => switch (c) {
       LocationCategory.geopolitics => 'Geopolitik',

@@ -3,6 +3,7 @@
 import 'package:intl/intl.dart';
 
 import '../../services/profile_sync_service.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_material.dart';
 
 class KontoWiederfindenDialog extends StatefulWidget {
@@ -56,8 +57,7 @@ class _KontoWiederfindenDialogState extends State<KontoWiederfindenDialog> {
     final typed = _birth.text.trim();
     final iso = KontoWiederfindenDialog.isoDate(typed);
     if (typed.isNotEmpty && iso == null) {
-      setState(
-          () => _message = 'Bitte das Datum so schreiben: 01.05.1990');
+      setState(() => _message = 'Bitte das Datum so schreiben: 01.05.1990');
       return;
     }
     if (_name.text.trim().isEmpty && iso == null) {

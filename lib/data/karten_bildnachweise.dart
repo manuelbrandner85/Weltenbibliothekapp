@@ -1,6 +1,8 @@
 // Author and licence of the Wikimedia Commons pictures on the maps.
 // Read from the Commons API, December 2026.
 
+import 'karten_orte_mehr.dart';
+
 class KartenBildnachweis {
   const KartenBildnachweis(this.urheber, this.lizenz);
 
@@ -33,7 +35,8 @@ Uri? commonsSeite(String url) {
 }
 
 KartenBildnachweis? kartenBildnachweis(String url) =>
-    kartenBildnachweise[commonsDatei(url)];
+    kartenBildnachweise[commonsDatei(url)] ??
+    mehrBildnachweise[commonsDatei(url)];
 
 const kartenBildnachweise = <String, KartenBildnachweis>{
   '"Pyramids_of_Ghizeh."_1893.jpg':

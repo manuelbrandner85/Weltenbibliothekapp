@@ -6,8 +6,9 @@ import 'package:latlong2/latlong.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/akten/versunkene_welten.dart';
-import '../../data/ursprung_research_sites.dart';
+import '../../widgets/karten/karten_menue.dart';
 import '../../widgets/karten/karten_tab.dart';
+import '../../widgets/karten/karten_welten.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../shared/akten/akten_screen.dart';
 import 'ursprung_timeline_screen.dart';
@@ -40,18 +41,8 @@ class UrsprungMapTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ActionChip chip(IconData icon, String label, Widget Function() seite) =>
-        ActionChip(
-          avatar: Icon(icon, size: 18, color: Colors.white),
-          label: Text(label),
-          onPressed: () => Navigator.push<void>(
-            context,
-            MaterialPageRoute(builder: (_) => seite()),
-          ),
-          backgroundColor: flaeche.withValues(alpha: 0.9),
-          labelStyle: const TextStyle(color: Colors.white, fontSize: 14),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
-        );
+    Future<void> go(Widget seite) =>
+        Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
     return WBScaffold(
       fullWidth: true,
       world: WBWorld.ursprung,
@@ -59,7 +50,7 @@ class UrsprungMapTab extends StatelessWidget {
       body: KartenTab(
         world: WBWorld.ursprung,
         titel: 'Orte des Ursprungs',
-        orte: allUrsprungSites,
+        orte: ursprungOrte,
         kategorien: ursprungKategorien,
         farbe: farbe,
         flaeche: flaeche,
@@ -72,17 +63,19 @@ class UrsprungMapTab extends StatelessWidget {
         netzLaden: !vorschau,
         kacheln: !vorschau,
         suchHinweis: 'Ort, Volk oder Rätsel',
-        kopfZusatz: [
-          chip(
-            Icons.folder_open,
-            'Akten: ${versunkeneWeltenBereich.titel}',
-            () => const AktenBereichScreen(
-                world: WBWorld.ursprung, bereich: versunkeneWeltenBereich),
+        mehrWerkzeuge: [
+          KartenWerkzeug(
+            icon: Icons.folder_open,
+            label: 'Akten',
+            hilfe: 'Akten: ${versunkeneWeltenBereich.titel}',
+            onTap: () => go(const AktenBereichScreen(
+                world: WBWorld.ursprung, bereich: versunkeneWeltenBereich)),
           ),
-          chip(
-            Icons.timeline_rounded,
-            'Zeitleiste der Menschheit',
-            () => const UrsprungTimelineScreen(),
+          KartenWerkzeug(
+            icon: Icons.timeline_rounded,
+            label: 'Menschheit',
+            hilfe: 'Zeitleiste der Menschheit',
+            onTap: () => go(const UrsprungTimelineScreen()),
           ),
         ],
       ),

@@ -9,6 +9,7 @@ import '../../models/knowledge_extended_models.dart';
 import '../../screens/shared/knowledge_reader_mode.dart';
 import '../../screens/shared/podcast/podcast_screen.dart';
 import '../../screens/wissen/cinematic_book_reader_screen.dart';
+import '../../services/free_research_tools_service.dart';
 import '../../services/podcast_service.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../welten/wissen_bausteine.dart';
@@ -297,6 +298,64 @@ class _KartenMehrDazuState extends State<KartenMehrDazu> {
                   PodcastPlayerScreen(episode: f, primary: widget.farbe),
             )),
           ),
+      ],
+    );
+  }
+}
+
+/// Wikipedia article a place was taken from, or null.
+String? kartenWikipediaArtikel(KartenOrt o) {
+  if (o.quellen.isEmpty) return null;
+  final q = KartenQuelle.lesen(o.quellen.first);
+  const vorn = 'Wikipedia: ';
+  return q.name.startsWith(vorn) ? q.name.substring(vorn.length) : null;
+}
+
+/// Beginning of the Wikipedia article, loaded when the place is opened.
+/// Without network nothing is shown; the own text above stays.
+class KartenWikipedia extends StatefulWidget {
+  KartenWikipedia(this.ort, {required this.farbe, this.laden})
+      : super(key: ValueKey('wiki_${ort.name}'));
+
+  final KartenOrt ort;
+  final Color farbe;
+
+  /// For tests: replaces the network.
+  final Future<WikipediaSummary?> Function(String artikel)? laden;
+
+  @override
+  State<KartenWikipedia> createState() => _KartenWikipediaState();
+}
+
+class _KartenWikipediaState extends State<KartenWikipedia> {
+  WikipediaSummary? _text0;
+
+  @override
+  void initState() {
+    super.initState();
+    _laden();
+  }
+
+  Future<void> _laden() async {
+    final artikel = kartenWikipediaArtikel(widget.ort);
+    if (artikel == null) return;
+    final s = await (widget.laden ??
+        FreeResearchToolsService().getWikipediaSummary)(artikel);
+    if (s != null && s.extract.trim().isNotEmpty && mounted) {
+      setState(() => _text0 = s);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = _text0;
+    if (s == null) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const WissenTitel('Aus Wikipedia'),
+        Text(s.extract.trim(), style: _text),
+        QuelleLink('Wikipedia, CC BY-SA 4.0: ${s.title}', s.url),
       ],
     );
   }

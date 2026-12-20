@@ -7,6 +7,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/akten/geheime_orte.dart';
+import '../../widgets/karten/karten_menue.dart';
 import '../../widgets/karten/karten_tab.dart';
 import '../../widgets/karten/karten_welten.dart';
 import '../shared/akten/akten_screen.dart';
@@ -42,21 +43,18 @@ class MaterieKarteTabPro extends StatelessWidget {
         suchHinweis: 'Ort, Ereignis oder Stichwort',
         // Bookmarks made before the shared map used "map_<name>".
         alteMerkIds: (o) => ['map_${o.name}'],
-        kopfZusatz: [
-          ActionChip(
-            avatar:
-                const Icon(Icons.folder_open, size: 18, color: Colors.white),
-            label: Text('Akten: ${geheimeOrteBereich.titel}'),
-            onPressed: () => Navigator.push<void>(
+        mehrWerkzeuge: [
+          KartenWerkzeug(
+            icon: Icons.folder_open,
+            label: 'Akten',
+            hilfe: 'Akten: ${geheimeOrteBereich.titel}',
+            onTap: () => Navigator.push<void>(
               context,
               MaterialPageRoute(
                 builder: (_) => const AktenBereichScreen(
                     world: WBWorld.materie, bereich: geheimeOrteBereich),
               ),
             ),
-            backgroundColor: flaeche.withValues(alpha: 0.9),
-            labelStyle: const TextStyle(color: Colors.white, fontSize: 14),
-            side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
           ),
         ],
       ),
