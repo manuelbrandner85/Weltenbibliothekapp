@@ -1,10 +1,6 @@
-// GlobalBookmarksScreen -- welten-uebergreifender Lesezeichen- & Verlauf-Screen.
-//
-// FEATURE: Buendelt gespeicherte (Favoriten) und kuerzlich gelesene Inhalte
-// aller 4 Welten an einem Ort. Bisher waren Favoriten nur pro Welt im
-// jeweiligen Wissens-Tab sichtbar. Tap auf einen Eintrag oeffnet den Reader.
-//
-// Route: '/global_bookmarks'
+// "Zuletzt gelesen": books and knowledge entries of all four worlds that were
+// opened on this phone. What was saved is on its own page, see
+// gespeichert_screen.dart ('/global_bookmarks' leads there).
 
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -29,42 +25,25 @@ class GlobalBookmarksScreen extends StatefulWidget {
   State<GlobalBookmarksScreen> createState() => _GlobalBookmarksScreenState();
 }
 
-class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
-    with SingleTickerProviderStateMixin {
+class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen> {
   final _svc = UnifiedKnowledgeService();
-  late final TabController _tabs;
-
-  List<KnowledgeEntry> _favorites = const [];
   List<KnowledgeEntry> _history = const [];
-  List<Buch> _savedBooks = const [];
   List<BuchStand> _readBooks = const [];
   bool _loading = true;
 
   @override
   void initState() {
     super.initState();
-    _tabs = TabController(length: 2, vsync: this);
     _load();
-  }
-
-  @override
-  void dispose() {
-    _tabs.dispose();
-    super.dispose();
   }
 
   Future<void> _load() async {
     try {
-      // world == null -> across all 4 worlds.
-      final favs = await _svc.getFavorites();
       final hist = await _svc.getReadEntries();
-      final savedBooks = await BuecherService.instance.gemerkt();
       final readBooks = await BuecherService.instance.zuletzt();
       if (!mounted) return;
       setState(() {
-        _favorites = favs;
         _history = hist;
-        _savedBooks = savedBooks;
         _readBooks = readBooks;
         _loading = false;
       });
@@ -96,39 +75,20 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text('Meine Bibliothek'),
-        bottom: TabBar(
-          controller: _tabs,
-          tabs: const [
-            Tab(text: 'Gespeichert'),
-            Tab(text: 'Zuletzt gelesen'),
-          ],
-        ),
+        title: const Text('Zuletzt gelesen'),
       ),
       body: _loading
           ? const WBListLoading()
-          : TabBarView(
-              controller: _tabs,
-              children: [
-                _buildList(
-                  _favorites,
-                  books: [for (final b in _savedBooks) _bookCard(b, b.autor)],
-                  emptyIcon: Icons.bookmark_border_rounded,
-                  emptyText: 'Noch keine gespeicherten Inhalte.\n'
-                      'Tippe im Wissens-Tab auf das Lesezeichen-Symbol.',
-                ),
-                _buildList(
-                  _history,
-                  books: [
-                    for (final s in _readBooks)
-                      if (buchMitId(s.id) case final Buch b)
-                        _bookCard(b, '${s.prozent} gelesen'),
-                  ],
-                  emptyIcon: Icons.history_rounded,
-                  emptyText: 'Noch nichts gelesen.\n'
-                      'Geöffnete Inhalte erscheinen hier.',
-                ),
+          : _buildList(
+              _history,
+              books: [
+                for (final s in _readBooks)
+                  if (buchMitId(s.id) case final Buch b)
+                    _bookCard(b, '${s.prozent} gelesen'),
               ],
+              emptyIcon: Icons.history_rounded,
+              emptyText: 'Noch nichts gelesen.\n'
+                  'Geöffnete Inhalte erscheinen hier.',
             ),
     );
   }

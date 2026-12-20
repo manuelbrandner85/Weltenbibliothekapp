@@ -9,6 +9,11 @@ class SqliteStorageService {
   static final instance = SqliteStorageService._();
 
   SharedPreferences? _prefs;
+
+  /// False before [init] or when it failed: nothing can be told about the
+  /// stored entries then.
+  bool get bereit => _prefs != null;
+
   final Map<String, dynamic> _cache = {};
 
   String _ck(String box, String key) => '$box\x00$key';

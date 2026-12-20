@@ -1,4 +1,5 @@
-// What somebody saved from the content of the app, on this phone.
+// What somebody saved from the content of the app, on this phone. With the
+// person's consent a copy moves along with the account (mitnahme/).
 //
 // An entry is "<source>|<id>" with the ids of the search register, so every
 // kind of content can be saved and opened again without its own list.
@@ -7,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_suche/app_suche.dart';
 import 'app_suche/app_suche_quellen.dart';
+import 'mitnahme/mitnahme_signal.dart';
 import 'symbole_service.dart';
 
 class Merkliste {
@@ -26,6 +28,7 @@ class Merkliste {
     final liste = [...?prefs.getStringList(_key)]..remove(eintrag);
     if (an) liste.insert(0, eintrag);
     await prefs.setStringList(_key, liste);
+    MitnahmeSignal.melde();
   }
 
   /// Saved teachings, files and symbols of one world, newest first. Entries

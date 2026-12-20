@@ -1,4 +1,5 @@
-// "Wissenstresor": own passages and notes, kept on this phone only.
+// "Wissenstresor": own passages and notes, kept on this phone. With the
+// person's consent a copy moves along with the account (mitnahme/).
 //
 // A passage is text the person marked while reading (a page of a complete
 // book, a part of a lesson), with where it came from, so it opens again at
@@ -10,6 +11,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../mitnahme/mitnahme_signal.dart';
 
 class TresorEintrag {
   const TresorEintrag({
@@ -114,9 +117,12 @@ class Tresor {
     }
   }
 
-  static Future<void> _speichern(List<TresorEintrag> e) async =>
-      (await SharedPreferences.getInstance())
-          .setString(_key, jsonEncode([for (final x in e) x.toJson()]));
+  static Future<void> _speichern(List<TresorEintrag> e) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+        _key, jsonEncode([for (final x in e) x.toJson()]));
+    MitnahmeSignal.melde();
+  }
 
   static String neueId() =>
       '${DateTime.now().microsecondsSinceEpoch}${_zufall.nextInt(1 << 20)}';
@@ -165,8 +171,11 @@ class Tresor {
           if (x.id != id) x,
       ]);
 
-  static Future<void> loeschen() async =>
-      (await SharedPreferences.getInstance()).remove(_key);
+  static Future<void> loeschen() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_key);
+    MitnahmeSignal.melde();
+  }
 }
 
 /// A saved entry of another store, for the export.

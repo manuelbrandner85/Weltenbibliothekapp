@@ -350,22 +350,17 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
     final da = _markenAuf(_ort).toList();
     final List<BuchLesezeichen> neu;
     if (da.isNotEmpty) {
-      neu = _marken.where((m) => !da.contains(m)).toList();
+      neu = await _svc.aendereLesezeichen(_buch.id, weg: da);
     } else {
       final text = satz.seitentext(s).replaceAll(RegExp(r'\s+'), ' ').trim();
-      neu = [
-        ..._marken,
+      neu = await _svc.aendereLesezeichen(_buch.id, dazu: [
         BuchLesezeichen(
           BuchStelle(k, satz.seiten[s].start),
           text.length > 90 ? '${text.substring(0, 90)} …' : text,
         ),
-      ]..sort((a, b) {
-          final n = a.stelle.kapitel.compareTo(b.stelle.kapitel);
-          return n != 0 ? n : a.stelle.zeichen.compareTo(b.stelle.zeichen);
-        });
+      ]);
     }
-    setState(() => _marken = neu);
-    await _svc.speichereLesezeichen(_buch.id, neu);
+    if (mounted) setState(() => _marken = neu);
   }
 
   Future<T?> _blatt<T>(Widget seite) => Navigator.of(context).push<T>(
@@ -410,7 +405,7 @@ class _LeserState extends State<Leser> with SingleTickerProviderStateMixin {
         struktur: _struktur,
         onEntfernen: (m) {
           setState(() => _marken = _marken.where((x) => x != m).toList());
-          unawaited(_svc.speichereLesezeichen(_buch.id, _marken));
+          unawaited(_svc.aendereLesezeichen(_buch.id, weg: [m]));
         },
       ),
     );

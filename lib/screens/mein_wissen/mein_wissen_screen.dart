@@ -1,6 +1,7 @@
 // "Mein Wissen": the personal library. One door to the ten personal parts
 // of Weltenbibliothek 7.0 (points 38 to 47). Everything personal stays on
-// this phone unless the person shares it in a research room.
+// this phone unless the person shares it in a research room or lets it move
+// along with the account.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -130,7 +131,7 @@ class MeinWissenScreen extends StatelessWidget {
                       SizedBox(height: 4),
                       Text(
                           'Was du liest, merkst und lernst, an einem Ort. '
-                          'Es bleibt auf deinem Handy.',
+                          'Nur du siehst es.',
                           style: TextStyle(
                               color: Colors.white70,
                               fontSize: 14,

@@ -42,8 +42,12 @@ import 'easter_egg/geheimnisse_screen.dart';
 import 'easter_egg/time_capsule_screen.dart';
 import 'easter_egg/easter_egg_unlock.dart';
 import 'easter_egg/hidden_facts_screen.dart';
+import '../services/mitnahme/mitnahme_dienst.dart';
+import '../widgets/mitnahme/mitnahme_karte.dart';
+import 'gespeichert/gespeichert_screen.dart';
 import 'mein_wissen/mein_wissen_screen.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
 import '../services/storage_service.dart';
 import '../widgets/global_search_sheet.dart';
 import '../widgets/portal/today_for_you_panel.dart';
@@ -136,9 +140,34 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
       Future<void>.delayed(const Duration(seconds: 3), _checkTimeCapsules);
     });
     PointsService.instance.total.addListener(_checkEasterEggUnlock);
+    MitnahmeDienst.instance.addListener(_frageMitnahme);
   }
 
   bool _revealRunning = false;
+  bool _mitnahmeLaeuft = false;
+
+  /// Once: may the saved things move along with the account? Only for people
+  /// who saved something, and only while nothing else is open. Afterwards the
+  /// question stays on the page "Gespeichert".
+  Future<void> _frageMitnahme() async {
+    final d = MitnahmeDienst.instance;
+    if (_mitnahmeLaeuft || d.lage != MitnahmeLage.ungefragt) return;
+    _mitnahmeLaeuft = true;
+    const key = 'mitnahme_gefragt_v1';
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(key) ?? false) return;
+    final etwas = await d.hatEtwas();
+    if (!etwas ||
+        !mounted ||
+        _revealRunning ||
+        _showTutorial ||
+        !(ModalRoute.of(context)?.isCurrent ?? false)) {
+      _mitnahmeLaeuft = false;
+      return;
+    }
+    await prefs.setBool(key, true);
+    if (mounted) await zeigeMitnahmeFrage(context);
+  }
 
   /// A time capsule whose day has come opens with a note at the start, once.
   Future<void> _checkTimeCapsules() async {
@@ -280,6 +309,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   @override
   void dispose() {
     PointsService.instance.total.removeListener(_checkEasterEggUnlock);
+    MitnahmeDienst.instance.removeListener(_frageMitnahme);
     _tapPulseController.dispose();
     _progressRingController.dispose();
     _wordmarkController.dispose();
@@ -1046,6 +1076,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         color: const Color(0xFFEBBE3A),
         onTap: () => Navigator.of(context)
             .push(MaterialPageRoute(builder: (_) => const MeinWissenScreen())),
+      ),
+      _QuickAccessItem(
+        icon: Icons.bookmarks_rounded,
+        label: 'Gespeichert',
+        color: const Color(0xFF8FD3FF),
+        onTap: () => Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const GespeichertScreen())),
       ),
       _QuickAccessItem(
         icon: Icons.emoji_events_rounded,

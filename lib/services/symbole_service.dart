@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/api_config.dart';
+import 'mitnahme/mitnahme_signal.dart';
 import 'welten_wissen_service.dart' show QuelleInfo, WissenNetError;
 
 String _s(Object? v) => v == null ? '' : '$v';
@@ -218,6 +219,7 @@ class SymbolMerkliste {
       list.insert(0, name.isEmpty ? id : '$id|${name.replaceAll('|', ' ')}');
     }
     await prefs.setStringList(key, list);
+    MitnahmeSignal.melde();
     return neu;
   }
 }

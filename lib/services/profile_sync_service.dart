@@ -1,6 +1,6 @@
 import '../config/api_config.dart';
 import 'package:flutter/foundation.dart'
-    show kDebugMode, debugPrint, visibleForTesting;
+    show ValueNotifier, kDebugMode, debugPrint, visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'dart:convert';
@@ -100,6 +100,62 @@ class ProfileSyncService {
     try {
       await (await SharedPreferences.getInstance()).setBool(_clearKey, value);
     } catch (_) {/* the save itself is not affected */}
+    await _setzeWartet(value ? '' : null);
+  }
+
+  /// The profile saved last is only on this phone: '' while it waits for the
+  /// internet, the German reason when the server refused it later, otherwise
+  /// null.
+  static final ValueNotifier<String?> wartet = ValueNotifier(null);
+  static const _grundKey = 'wb_profile_refused_text';
+
+  static Future<void> _setzeWartet(String? v) async {
+    wartet.value = v;
+    try {
+      final p = await SharedPreferences.getInstance();
+      if (v == null || v.isEmpty) {
+        await p.remove(_grundKey);
+      } else {
+        await p.setString(_grundKey, v);
+      }
+    } catch (_) {/* only a hint */}
+  }
+
+  /// The same for a profile saved in Materie, which has no empty fields to
+  /// remember.
+  static const _materieKey = 'wb_profile_materie_pending';
+
+  static Future<void> merkeMaterieWartet() async {
+    try {
+      await (await SharedPreferences.getInstance()).setBool(_materieKey, true);
+    } catch (_) {/* only a hint */}
+    await _setzeWartet('');
+  }
+
+  static Future<bool> _materieWartet() async {
+    try {
+      return (await SharedPreferences.getInstance()).getBool(_materieKey) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<void> _materieAngekommen() async {
+    if (!await _materieWartet()) return;
+    await (await SharedPreferences.getInstance()).remove(_materieKey);
+    if (!await _clearPending()) await _setzeWartet(null);
+  }
+
+  /// Reads [wartet] again after the start of the app.
+  static Future<void> ladeWartet() async {
+    if (!await _clearPending() && !await _materieWartet()) return;
+    try {
+      wartet.value =
+          (await SharedPreferences.getInstance()).getString(_grundKey) ?? '';
+    } catch (_) {
+      wartet.value = '';
+    }
   }
 
   /// The name the account really has after the last save.
@@ -213,7 +269,7 @@ class ProfileSyncService {
         }
       }
 
-      return await HttpHelper.post<bool>(
+      final saved = await HttpHelper.post<bool>(
         uri: url,
         headers: {
           'Content-Type': 'application/json',
@@ -244,8 +300,16 @@ class ProfileSyncService {
           return true;
         },
       );
+      await _materieAngekommen();
+      return saved;
     } catch (e) {
       _noteSaveError(e);
+      if (e is HttpFailure &&
+          e.code != null &&
+          lastSyncNotice == null &&
+          await _materieWartet()) {
+        await _setzeWartet(e.message);
+      }
       if (kDebugMode) {
         debugPrint('❌ Netzwerk-Fehler beim Speichern: $e');
       }
@@ -436,6 +500,16 @@ class ProfileSyncService {
       // Not refused, only not arrived: the phone keeps the new data.
       if (clearEmpty && (lastSaveCode == null || lastSyncNotice != null)) {
         await _setClearPending(true);
+        // Waits for the team, not for the internet.
+        if (lastSyncNotice != null) await _setzeWartet(lastSyncNotice);
+      } else if (!clearEmpty &&
+          e is HttpFailure &&
+          e.code != null &&
+          lastSyncNotice == null &&
+          await _clearPending()) {
+        // Saved without internet and refused now, for example because the
+        // name was taken meanwhile.
+        await _setzeWartet(e.message);
       }
       if (kDebugMode) {
         debugPrint('❌ Netzwerk-Fehler beim Speichern: $e');

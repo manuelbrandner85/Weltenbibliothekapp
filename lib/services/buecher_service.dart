@@ -23,6 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/buecher/buch_katalog.dart';
 import '../widgets/cinematic/wb_remote_asset.dart';
 import 'achievement_service.dart';
+import 'mitnahme/mitnahme_signal.dart';
 
 /// One paragraph, heading, verse, quote or note.
 class BuchBlock {
@@ -648,6 +649,29 @@ class BuecherService {
         for (final z in liste) [z.stelle.kapitel, z.stelle.zeichen, z.text],
       ]),
     );
+    MitnahmeSignal.melde();
+  }
+
+  /// Takes bookmarks away and adds new ones, on top of what is stored now:
+  /// others may have arrived from another phone meanwhile. Returns the list.
+  Future<List<BuchLesezeichen>> aendereLesezeichen(
+    String id, {
+    List<BuchLesezeichen> dazu = const [],
+    List<BuchLesezeichen> weg = const [],
+  }) async {
+    bool gleich(BuchLesezeichen a, BuchLesezeichen b) =>
+        a.stelle.kapitel == b.stelle.kapitel &&
+        a.stelle.zeichen == b.stelle.zeichen;
+    final neu = [
+      for (final m in await lesezeichen(id))
+        if (![...weg, ...dazu].any((x) => gleich(x, m))) m,
+      ...dazu,
+    ]..sort((a, b) {
+        final n = a.stelle.kapitel.compareTo(b.stelle.kapitel);
+        return n != 0 ? n : a.stelle.zeichen.compareTo(b.stelle.zeichen);
+      });
+    await speichereLesezeichen(id, neu);
+    return neu;
   }
 
   Future<List<Buch>> gemerkt({String? welt}) async {
@@ -663,6 +687,7 @@ class BuecherService {
     final ids = [...?prefs.getStringList(_gemerktKey)]..remove(id);
     if (an) ids.insert(0, id);
     await prefs.setStringList(_gemerktKey, ids);
+    MitnahmeSignal.melde();
   }
 
   Future<LeseEinstellung> einstellung() async {

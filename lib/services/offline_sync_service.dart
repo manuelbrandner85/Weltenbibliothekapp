@@ -24,7 +24,71 @@ class OfflineActionResolved {
   final bool sent;
 }
 
-enum _ExecResult { done, dropped, retry, defer }
+/// refused = the server said no; broken = nobody knows whose entry it is.
+enum _ExecResult { done, refused, broken, retry, defer }
+
+/// Something written without internet, as the person sees it.
+class WartenderEintrag {
+  const WartenderEintrag({
+    required this.id,
+    required this.type,
+    required this.zeit,
+    this.text = '',
+    this.welt = '',
+    this.fehler,
+    this.fremd = false,
+  });
+
+  final String id;
+  final OfflineActionType type;
+  final DateTime zeit;
+  final String text;
+  final String welt;
+
+  /// Why it was given up; null while it still waits for the internet.
+  final String? fehler;
+
+  /// Written with another account on this phone. The text stays hidden.
+  final bool fremd;
+
+  /// Reads a row of the queue. [meins] tells whether the owner is the person
+  /// that is signed in now.
+  static WartenderEintrag? ausZeile(
+      Map<String, Object?> row, bool Function(String owner) meins) {
+    try {
+      final a = OfflineAction.fromJson({
+        'id': row['id'],
+        'type': row['type'],
+        'data': jsonDecode(row['data'] as String),
+        'timestamp': row['timestamp'],
+        'retryCount': row['retry_count'],
+        'userId': row['user_id'],
+      });
+      final besitzer = (a.userId ?? '').isNotEmpty
+          ? a.userId!
+          : '${a.data['userId'] ?? ''}';
+      final fremd = !meins(besitzer);
+      final text = a.data['message'] ??
+          a.data['newContent'] ??
+          a.data['newMessage'] ??
+          a.data['content'] ??
+          '';
+      return WartenderEintrag(
+        id: a.id,
+        type: a.type,
+        zeit: a.timestamp,
+        text: fremd ? '' : '$text',
+        welt: '${a.data['realm'] ?? ''}',
+        fehler: a.retryCount >= 0
+            ? null
+            : '${a.data[OfflineSyncService.grundKey] ?? ''}',
+        fremd: fremd,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+}
 
 /// Offline Action Type
 enum OfflineActionType {
@@ -125,6 +189,26 @@ class OfflineSyncService extends ChangeNotifier {
   DateTime? get lastSyncTime => _lastSyncTime;
   int get pendingActionsCount => _pendingActions;
 
+  /// Given up for good: they stay until the person sends them again or
+  /// throws them away.
+  int get failedActionsCount => _failedActions;
+  int _failedActions = 0;
+
+  /// Why an entry was given up, kept inside its data.
+  static const grundKey = '_grund';
+  static const _wartet = 'retry_count >= 0';
+
+  Future<void> _zaehle() async {
+    final db = await AppDatabase.instance.db;
+    Future<int> anzahl(String wo) async =>
+        ((await db.rawQuery(
+                'SELECT COUNT(*) as c FROM offline_actions WHERE $wo'))
+            .firstOrNull?['c'] as int?) ??
+        0;
+    _pendingActions = await anzahl(_wartet);
+    _failedActions = await anzahl('retry_count < 0');
+  }
+
   /// A queued action is kept this long when it just does not get through.
   static const Duration maxAge = Duration(days: 7);
   static const Duration _syncInterval = Duration(seconds: 30);
@@ -141,10 +225,9 @@ class OfflineSyncService extends ChangeNotifier {
       final db = await AppDatabase.instance.db;
 
       // Pending count
-      final countResult =
-          await db.rawQuery('SELECT COUNT(*) as c FROM offline_actions');
-      _pendingActions = (countResult.first['c'] as int?) ?? 0;
+      await _zaehle();
       _pendingActionsController.add(_pendingActions);
+      notifyListeners();
 
       // Last sync time
       final kv = await db
@@ -262,7 +345,8 @@ class OfflineSyncService extends ChangeNotifier {
       }
 
       final db = await AppDatabase.instance.db;
-      final rows = await db.query('offline_actions', orderBy: 'timestamp ASC');
+      final rows = await db.query('offline_actions',
+          where: _wartet, orderBy: 'timestamp ASC');
       int ok = 0, fail = 0;
 
       for (final row in rows) {
@@ -276,15 +360,19 @@ class OfflineSyncService extends ChangeNotifier {
             'userId': row['user_id'],
           });
           final result = await _executeAction(action);
-          if (result == _ExecResult.done || result == _ExecResult.dropped) {
+          if (result == _ExecResult.done || result == _ExecResult.broken) {
             await db.delete('offline_actions',
                 where: 'id = ?', whereArgs: [action.id]);
             ok++;
             _resolvedController.add(OfflineActionResolved(action.id,
                 sent: result == _ExecResult.done));
+          } else if (result == _ExecResult.refused) {
+            await _gibAuf(action, _grund);
+            fail++;
+            _resolvedController
+                .add(OfflineActionResolved(action.id, sent: false));
           } else if (isExpired(action.timestamp, DateTime.now())) {
-            await db.delete('offline_actions',
-                where: 'id = ?', whereArgs: [action.id]);
+            await _gibAuf(action, 'Das hat zu lange auf Internet gewartet.');
             fail++;
             _resolvedController
                 .add(OfflineActionResolved(action.id, sent: false));
@@ -307,9 +395,7 @@ class OfflineSyncService extends ChangeNotifier {
         }
       }
 
-      final countResult =
-          await db.rawQuery('SELECT COUNT(*) as c FROM offline_actions');
-      _pendingActions = (countResult.first['c'] as int?) ?? 0;
+      await _zaehle();
       _pendingActionsController.add(_pendingActions);
 
       _lastSyncTime = DateTime.now();
@@ -394,6 +480,66 @@ class OfflineSyncService extends ChangeNotifier {
     });
   }
 
+  String _grund = '';
+
+  /// Keeps an entry that cannot be sent, so that nothing written is lost.
+  Future<void> _gibAuf(OfflineAction action, String grund) async {
+    final db = await AppDatabase.instance.db;
+    await db.update(
+        'offline_actions',
+        {
+          'retry_count': -1,
+          'data': jsonEncode({...action.data, grundKey: grund}),
+        },
+        where: 'id = ?',
+        whereArgs: [action.id]);
+  }
+
+  /// Everything that has not been sent, oldest first.
+  Future<List<WartenderEintrag>> eintraege() async {
+    String? authUid;
+    String? appId;
+    try {
+      authUid = Supabase.instance.client.auth.currentUser?.id;
+      appId = InvisibleAuthService().userId;
+    } catch (_) {
+      // Not signed in: the texts stay hidden.
+    }
+    final db = await AppDatabase.instance.db;
+    final rows = await db.query('offline_actions', orderBy: 'timestamp ASC');
+    return [
+      for (final r in rows)
+        if (WartenderEintrag.ausZeile(
+                r,
+                (owner) => ownerMatches(
+                    owner: owner, authUid: authUid, appUserId: appId))
+            case final e?)
+          e,
+    ];
+  }
+
+  /// "Send again": the entry waits like a new one.
+  Future<void> nochmalSenden(String id) async {
+    final db = await AppDatabase.instance.db;
+    await db.update('offline_actions',
+        {'retry_count': 0, 'timestamp': DateTime.now().toIso8601String()},
+        where: 'id = ?', whereArgs: [id]);
+    await _zaehle();
+    _pendingActionsController.add(_pendingActions);
+    notifyListeners();
+    await syncPendingActions();
+  }
+
+  /// The person does not want to send it any more.
+  Future<void> verwerfen(String id) async {
+    final db = await AppDatabase.instance.db;
+    await db.delete('offline_actions', where: 'id = ?', whereArgs: [id]);
+    await _zaehle();
+    _pendingActionsController.add(_pendingActions);
+    _resolvedController.add(OfflineActionResolved(id, sent: false));
+    notifyListeners();
+  }
+
   Future<_ExecResult> _executeAction(OfflineAction action) async {
     final api = CloudflareApiService();
     // User-Revalidation: queued actions belong to the user who was logged in when
@@ -414,7 +560,7 @@ class OfflineSyncService extends ChangeNotifier {
       if (kDebugMode) {
         debugPrint('⚠️  OfflineSync: queued action ohne userId — drop');
       }
-      return _ExecResult.dropped;
+      return _ExecResult.broken;
     }
     if (currentUserId == null) {
       // Niemand eingeloggt → noch nicht ausführen, spaeter erneut.
@@ -503,7 +649,11 @@ class OfflineSyncService extends ChangeNotifier {
       }
     } catch (e) {
       if (kDebugMode) debugPrint('❌ OfflineSync: execute failed - $e');
-      return isFinalRefusal(e) ? _ExecResult.dropped : _ExecResult.retry;
+      if (!isFinalRefusal(e)) return _ExecResult.retry;
+      _grund = e is ChatSendRefused
+          ? e.message
+          : 'Das lässt sich nicht mehr ändern.';
+      return _ExecResult.refused;
     }
   }
 
@@ -586,7 +736,7 @@ class OfflineSyncService extends ChangeNotifier {
         }
       }
       if (removed > 0) {
-        _pendingActions = (_pendingActions - removed).clamp(0, 1 << 30);
+        await _zaehle();
         _pendingActionsController.add(_pendingActions);
         notifyListeners();
       }
@@ -603,6 +753,7 @@ class OfflineSyncService extends ChangeNotifier {
       await db.delete('offline_actions');
       await db.delete('kv_store', where: "key = 'last_sync_time'");
       _pendingActions = 0;
+      _failedActions = 0;
       _pendingActionsController.add(0);
       _lastSyncTime = null;
       notifyListeners();

@@ -31,6 +31,15 @@ import 'shared/profile_editor_screen.dart'; // 🆕 NEW EDITOR
 import 'onboarding/whats_new_screen.dart';
 import 'shared/update_history_screen.dart';
 import '../widgets/cross_world_overview_card.dart';
+import '../widgets/mitnahme/mitnahme_karte.dart';
+import '../widgets/wb/wb_tabs.dart';
+import 'gespeichert/gespeichert_screen.dart';
+import 'onboarding/konto_wahl_screen.dart';
+import 'settings/push_preferences_screen.dart';
+import 'shared/global_bookmarks_screen.dart';
+import 'shared/noch_nicht_gesendet_screen.dart';
+import 'shared/notification_center_screen.dart';
+import 'wissen/lernkarten_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../widgets/wb/wb_emoji_icon.dart';
@@ -40,15 +49,25 @@ import '../widgets/wb/wb_remote_picture.dart';
 import '../widgets/admin_dashboard_button.dart';
 import '../widgets/wb/wb_modul_intro.dart';
 
-/// **PROFIL-EINSTELLUNGEN**
-///
-/// Zentrale Verwaltung für beide Profile:
-/// - Materie-Profil anzeigen/bearbeiten
-/// - Energie-Profil anzeigen/bearbeiten
-/// - Profile löschen
-/// - Profile exportieren (geplant)
+/// The parts of the page, in the order of its tabs.
+enum EinstellungsTeil {
+  profil('Profil'),
+  nachrichten('Nachrichten'),
+  gemerktes('Gemerktes'),
+  app('App'),
+  konto('Konto');
+
+  const EinstellungsTeil(this.titel);
+  final String titel;
+}
+
+/// "Profil und Einstellungen": the one place for the own profile,
+/// notifications, saved things, the app itself and the account.
 class ProfileSettingsScreen extends StatefulWidget {
-  const ProfileSettingsScreen({super.key});
+  const ProfileSettingsScreen({super.key, this.teil = EinstellungsTeil.profil});
+
+  /// Part shown first.
+  final EinstellungsTeil teil;
 
   @override
   State<ProfileSettingsScreen> createState() => _ProfileSettingsScreenState();
@@ -63,6 +82,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   bool _isLoading = true;
   bool _isUploadingAvatar = false;
   String? _avatarUrl;
+  Future<String?> _anfrage = ProfileSyncService.openClaim();
 
   /// Mappt technische Avatar-Upload-Errors auf nutzerfreundliche deutsche Texte.
   String _avatarErrorMessage(Object e) {
@@ -91,6 +111,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
   }
 
   Future<void> _loadProfiles() async {
+    _anfrage = ProfileSyncService.openClaim();
     setState(() => _isLoading = true);
 
     try {
@@ -302,7 +323,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     return WBScaffold(
       backgroundColor: const Color(0xFF000004),
       appBar: const WBGlassAppBar(
-        title: 'Profil-Einstellungen',
+        title: 'Profil und Einstellungen',
         world: WBWorld.neutral,
       ),
       body: Stack(
@@ -325,166 +346,260 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           const Positioned.fill(child: IgnorePointer(child: WBVignette())),
           _isLoading
               ? const WBLoading()
-              : ResponsiveWebContainer(
-                  variant: WebContainerVariant.compact,
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Staff only: entry to the admin area.
-                        const AdminProfileEntry(),
-
-                        // UNIFIED PROFIL SEKTION (eine Karte für alle 4 Welten)
-                        _buildSectionHeader(
-                            'Mein Profil', const Color(0xFF7C4DFF)),
-                        const SizedBox(height: 12),
-
-                        if (_energieProfile != null && _energieProfile!.isValid)
-                          _buildUnifiedProfileCard()
-                        else if (_materieProfile != null &&
-                            _materieProfile!.isValid)
-                          _buildUnifiedProfileCard()
-                        else
-                          _buildEmptyProfileCard(
-                            worldName: 'Profil',
-                            worldColor: const Color(0xFF7C4DFF),
-                            onCreateTap: _editEnergieProfile,
-                          ),
-
-                        const SizedBox(height: 32),
-
-                        // Figur im Livestream passend zum Geschlecht
-                        _buildSectionHeader(
-                            'Figur im Livestream', const Color(0xFFFFB84A)),
-                        const SizedBox(height: 12),
-                        const _GenderCard(),
-
-                        const SizedBox(height: 32),
-
-                        // A2: CROSS-WORLD-UEBERSICHT
-                        _buildSectionHeader('Welten-Fortschritt', Colors.amber),
-                        const SizedBox(height: 12),
-                        const CrossWorldOverviewCard(),
-                        WBLinkRow(
-                          accent: Colors.amber,
-                          link: WBTodayLink(
-                            icon: Icons.emoji_events_outlined,
-                            label: 'Alle Welten zusammen',
-                            sub: 'Stufe, Erfolge und Gelesenes',
-                            onTap: () =>
-                                Navigator.pushNamed(context, '/global_profile'),
-                          ),
-                        ),
-                        for (final w in const [
-                          WBWorld.materie,
-                          WBWorld.energie,
-                          WBWorld.vorhang,
-                          WBWorld.ursprung,
-                        ])
-                          WBLinkRow(
-                            accent: context.wb.palette(w).primary,
-                            link: WBTodayLink(
-                              icon: Icons.insights_rounded,
-                              label:
-                                  w.name[0].toUpperCase() + w.name.substring(1),
-                              sub: 'Stufe, Beiträge und Tage in Folge',
-                              onTap: () => Navigator.push<void>(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) =>
-                                      StatsDashboardScreen(world: w.name),
-                                ),
-                              ),
-                            ),
-                          ),
-
-                        const SizedBox(height: 32),
-
-                        // NEUIGKEITEN: was das letzte Update gebracht hat
-                        _buildSectionHeader(
-                            'Neuigkeiten', const Color(0xFFEBBE3A)),
-                        const SizedBox(height: 12),
-                        WBLinkRow(
-                          accent: const Color(0xFFEBBE3A),
-                          link: WBTodayLink(
-                            icon: Icons.auto_awesome_rounded,
-                            label: 'Was ist neu',
-                            sub: 'Das letzte Update in einfachen Worten',
-                            onTap: () => Navigator.push<void>(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) => const WhatsNewScreen()),
-                            ),
-                          ),
-                        ),
-                        WBLinkRow(
-                          accent: const Color(0xFFEBBE3A),
-                          link: WBTodayLink(
-                            icon: Icons.history_rounded,
-                            label: 'Update-Verlauf',
-                            sub: 'Alle bisherigen Updates',
-                            onTap: () => Navigator.push<void>(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) => const UpdateHistoryScreen()),
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 32),
-
-                        // DATENSCHUTZ-HINWEIS
-                        _buildPrivacyNotice(),
-
-                        const SizedBox(height: 32),
-
-                        // 📳 HAPTIC FEEDBACK EINSTELLUNGEN (NEU)
-                        _buildSectionHeader('Vibration', Colors.orange),
-                        const SizedBox(height: 12),
-                        _buildHapticFeedbackCard(),
-
-                        const SizedBox(height: 32),
-
-                        // 🛡️ D3 Privacy-Mode für OSINT-Tools
-                        _buildSectionHeader(
-                            'Privatsphäre', const Color(0xFF00E9BB)),
-                        const SizedBox(height: 12),
-                        const _PrivacyModeCard(),
-
-                        const SizedBox(height: 32),
-
-                        // Achievements and a fresh start, moved here from
-                        // the hidden portal menu: they are about the user.
-                        _buildSectionHeader(
-                            'Deine Weltenbibliothek', const Color(0xFFE7C77A)),
-                        const SizedBox(height: 12),
-                        _buildJourneyCard(),
-
-                        const SizedBox(height: 32),
-
-                        // ⚠️ KONTO — Einspruch + Selbst-Loeschung (v117)
-                        _buildSectionHeader('Konto', Colors.redAccent),
-                        const SizedBox(height: 12),
-                        _buildAccountCard(),
-                      ],
-                    ),
-                  ),
+              : WBTabbedView(
+                  world: WBWorld.neutral,
+                  start: widget.teil.index,
+                  labels: [for (final t in EinstellungsTeil.values) t.titel],
+                  pages: [
+                    for (final t in EinstellungsTeil.values) _teil(t),
+                  ],
                 ),
         ],
       ),
     );
   }
 
-  Widget _buildJourneyCard() {
-    return Container(
-      decoration: WBBoxDecoration(
-        color: const Color(0xFF14110F),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0x40E7C77A)),
+  Widget _teil(EinstellungsTeil t) {
+    if (t == EinstellungsTeil.nachrichten) {
+      return ResponsiveWebContainer(
+        variant: WebContainerVariant.compact,
+        child: PushEinstellungen(oben: _nachrichten()),
+      );
+    }
+    return ResponsiveWebContainer(
+      variant: WebContainerVariant.compact,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+            16, 16, 16, 32 + MediaQuery.paddingOf(context).bottom),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: switch (t) {
+            EinstellungsTeil.gemerktes => _gemerktes(),
+            EinstellungsTeil.app => _app(),
+            EinstellungsTeil.konto => _konto(),
+            _ => _profil(),
+          },
+        ),
       ),
-      child: Column(children: [
-        ListTile(
+    );
+  }
+
+  Widget _weg(IconData icon, String label, String sub, Widget seite) =>
+      WBLinkRow(
+        accent: const Color(0xFFEBBE3A),
+        link: WBTodayLink(
+          icon: icon,
+          label: label,
+          sub: sub,
+          onTap: () => Navigator.push<void>(
+              context, MaterialPageRoute(builder: (_) => seite)),
+        ),
+      );
+
+  List<Widget> _nachrichten() => [
+        _weg(Icons.notifications_none_rounded, 'Nachrichten für dich',
+            'Alles, was bei dir angekommen ist',
+            const NotificationCenterScreen()),
+        _weg(Icons.schedule_rounded, 'Noch nicht gesendet',
+            'Was ohne Internet geschrieben wurde',
+            const NochNichtGesendetScreen()),
+        const SizedBox(height: 12),
+      ];
+
+  List<Widget> _gemerktes() => [
+        _buildSectionHeader('Gespeichert', const Color(0xFFEBBE3A)),
+        const SizedBox(height: 12),
+        _weg(Icons.bookmarks_rounded, 'Alles Gespeicherte',
+            'Aus allen vier Welten, mit Suche', const GespeichertScreen()),
+        _weg(Icons.school_outlined, 'Lernkarten',
+            'Fragen, die du dir gemerkt hast', const LernkartenScreen()),
+        _weg(Icons.history_rounded, 'Zuletzt gelesen',
+            'Bücher und Wissen, die du geöffnet hast',
+            const GlobalBookmarksScreen()),
+        const SizedBox(height: 32),
+        _buildSectionHeader('Neues Handy', const Color(0xFFEBBE3A)),
+        const SizedBox(height: 4),
+        const MitnahmeEinstellung(),
+      ];
+
+  List<Widget> _app() => [
+        _buildSectionHeader('Vibration', Colors.orange),
+        const SizedBox(height: 12),
+        _buildHapticFeedbackCard(),
+        const SizedBox(height: 32),
+        _buildSectionHeader('Einführungen', const Color(0xFFE7C77A)),
+        const SizedBox(height: 12),
+        _rahmen(const ModulIntrosResetTile()),
+        const SizedBox(height: 32),
+        _buildSectionHeader(
+            'Neuigkeiten', const Color(0xFFEBBE3A)),
+        const SizedBox(height: 12),
+        WBLinkRow(
+          accent: const Color(0xFFEBBE3A),
+          link: WBTodayLink(
+            icon: Icons.auto_awesome_rounded,
+            label: 'Was ist neu',
+            sub: 'Das letzte Update in einfachen Worten',
+            onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const WhatsNewScreen()),
+            ),
+          ),
+        ),
+        WBLinkRow(
+          accent: const Color(0xFFEBBE3A),
+          link: WBTodayLink(
+            icon: Icons.history_rounded,
+            label: 'Update-Verlauf',
+            sub: 'Alle bisherigen Updates',
+            onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const UpdateHistoryScreen()),
+            ),
+          ),
+        ),
+      ];
+
+  List<Widget> _konto() => [
+        _buildSectionHeader('Konto', Colors.redAccent),
+        const SizedBox(height: 12),
+        _buildAccountCard(),
+        const SizedBox(height: 32),
+        _buildSectionHeader(
+            'Privatsphäre', const Color(0xFF00E9BB)),
+        const SizedBox(height: 12),
+        const _PrivacyModeCard(),
+
+        const SizedBox(height: 32),
+        _buildSectionHeader('Neu beginnen', const Color(0xFFE7C77A)),
+        const SizedBox(height: 12),
+        _rahmen(_neuBeginnen()),
+        const SizedBox(height: 32),
+
+        // DATENSCHUTZ-HINWEIS
+        _buildPrivacyNotice(),
+      ];
+
+  List<Widget> _profil() => [
+        // Staff only: entry to the admin area.
+        const AdminProfileEntry(),
+
+        // UNIFIED PROFIL SEKTION (eine Karte für alle 4 Welten)
+        _buildSectionHeader(
+            'Mein Profil', const Color(0xFF7C4DFF)),
+        const SizedBox(height: 12),
+
+        if (_energieProfile != null && _energieProfile!.isValid)
+          _buildUnifiedProfileCard()
+        else if (_materieProfile != null &&
+            _materieProfile!.isValid)
+          _buildUnifiedProfileCard()
+        else
+          _buildEmptyProfileCard(
+            worldName: 'Profil',
+            worldColor: const Color(0xFF7C4DFF),
+            onCreateTap: _editEnergieProfile,
+          ),
+        if (_energieProfile == null && _materieProfile == null) _altesKonto(),
+
+        const SizedBox(height: 32),
+
+        // Figur im Livestream passend zum Geschlecht
+        _buildSectionHeader(
+            'Figur im Livestream', const Color(0xFFFFB84A)),
+        const SizedBox(height: 12),
+        const _GenderCard(),
+
+        const SizedBox(height: 32),
+
+        // A2: CROSS-WORLD-UEBERSICHT
+        _buildSectionHeader('Welten-Fortschritt', Colors.amber),
+        const SizedBox(height: 12),
+        const CrossWorldOverviewCard(),
+        WBLinkRow(
+          accent: Colors.amber,
+          link: WBTodayLink(
+            icon: Icons.emoji_events_outlined,
+            label: 'Alle Welten zusammen',
+            sub: 'Stufe, Erfolge und Gelesenes',
+            onTap: () =>
+                Navigator.pushNamed(context, '/global_profile'),
+          ),
+        ),
+        for (final w in const [
+          WBWorld.materie,
+          WBWorld.energie,
+          WBWorld.vorhang,
+          WBWorld.ursprung,
+        ])
+          WBLinkRow(
+            accent: context.wb.palette(w).primary,
+            link: WBTodayLink(
+              icon: Icons.insights_rounded,
+              label:
+                  w.name[0].toUpperCase() + w.name.substring(1),
+              sub: 'Stufe, Beiträge und Tage in Folge',
+              onTap: () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      StatsDashboardScreen(world: w.name),
+                ),
+              ),
+            ),
+          ),
+
+        const SizedBox(height: 32),
+        _buildSectionHeader('Erfolge', const Color(0xFFE7C77A)),
+        const SizedBox(height: 12),
+        _rahmen(_erfolge()),
+      ];
+
+  Widget _rahmen(Widget child) => Container(
+        decoration: WBBoxDecoration(
+          color: const Color(0xFF14110F),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0x40E7C77A)),
+        ),
+        child: Material(type: MaterialType.transparency, child: child),
+      );
+
+  /// The way back to an account of another phone, or the state of the request.
+  Widget _altesKonto() => FutureBuilder<String?>(
+        future: _anfrage,
+        builder: (context, snap) {
+          final name = snap.data;
+          return Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: WBLinkRow(
+              accent: const Color(0xFFEBBE3A),
+              link: WBTodayLink(
+                icon: name == null
+                    ? Icons.person_search_rounded
+                    : Icons.schedule_rounded,
+                label: name == null
+                    ? 'Ich habe schon ein Konto'
+                    : 'Deine Anfrage ist beim Team',
+                sub: name == null
+                    ? 'Von einem anderen Handy oder von früher'
+                    : 'Konto „$name“. Antippen, um nachzusehen',
+                onTap: () async {
+                  await Navigator.push<bool>(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => KontoFindenScreen(angefragt: name)),
+                  );
+                  if (mounted) await _loadProfiles();
+                },
+              ),
+            ),
+          );
+        },
+      );
+
+  Widget _erfolge() => ListTile(
           leading: const Icon(Icons.emoji_events, color: Color(0xFFE7C77A)),
           title: const Text('Erfolge',
               style: TextStyle(color: Colors.white, fontSize: 14)),
@@ -493,9 +608,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           trailing: const Icon(Icons.chevron_right, color: Colors.white38),
           onTap: () => Navigator.push<void>(context,
               MaterialPageRoute(builder: (_) => const AchievementsScreen())),
-        ),
-        const Divider(height: 1, color: Colors.white10),
-        ListTile(
+        );
+
+  Widget _neuBeginnen() => ListTile(
           leading:
               const Icon(Icons.restart_alt_rounded, color: Colors.orangeAccent),
           title: const Text('Neu beginnen',
@@ -508,12 +623,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
               context,
               MaterialPageRoute(
                   builder: (_) => const CosmicResetRitualScreen())),
-        ),
-        const Divider(height: 1, color: Colors.white10),
-        const ModulIntrosResetTile(),
-      ]),
-    );
-  }
+        );
 
   /// v117: Konto-Verwaltung -- Einspruch gegen Sperre + Selbst-Loeschung.
   Widget _buildAccountCard() {
@@ -640,7 +750,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       'Damit sich niemand mit denselben Daten neu anmeldet, '
                       'bleiben Benutzername, Name, Geburtsdatum und '
                       'Geburtsort auf einer Sperrliste, dazu ein Vermerk über '
-                      'die Löschung. Was auf diesem Gerät liegt, löschst du '
+                      'die Löschung. Die Kopie deiner gemerkten Sachen wird '
+                      'ebenfalls gelöscht. Was auf diesem Gerät liegt, löschst du '
                       'mit der App.',
                       style: TextStyle(
                           color: Colors.white70, fontSize: 14, height: 1.4),

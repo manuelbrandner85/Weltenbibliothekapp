@@ -215,7 +215,7 @@ class _UrsprungWorldScreenState extends ConsumerState<UrsprungWorldScreen>
             ref.read(adminStateProvider('ursprung').notifier).refresh();
           }
         },
-        tooltip: 'Profil-Einstellungen',
+        tooltip: 'Profil und Einstellungen',
       ),
     ];
   }
