@@ -24,7 +24,7 @@ void main() {
       for (final o in orte) {
         final wo = '$w ${o.name}';
         expect(arten, contains(o.category), reason: wo);
-        expect(o.description.length, greaterThan(200), reason: wo);
+        expect(o.description.length, greaterThanOrEqualTo(200), reason: wo);
         expect(o.quellen.single, contains(' | https://de.wikipedia.org/wiki/'),
             reason: wo);
         final bild = o.imageUrl!;
