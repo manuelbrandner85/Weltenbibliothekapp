@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20",
+      "titel": "Sechzehn neue Berechnungen und viele Verbesserungen",
+      "items": [
+        {
+          "titel": "Sechzehn neue Berechnungen",
+          "was": "Dein chinesisches Tierzeichen, dein Maya-Tag, dein Mondhaus, dein Jahreshoroskop, deine Feng-Shui-Richtungen, gute Tage für dein Vorhaben und mehr. Immer mit einer Sache, die du heute tun kannst.",
+          "wo": "Energie › Spirit › Geburtshoroskop, Numerologie, Planeten und Mondkalender",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Nichts geht mehr verloren",
+          "was": "Notizen, Prüfungen und angefangene Texte bleiben erhalten, auch ohne Internet. Dein Tagebuch zeigt jetzt die Einträge aus allen Spirit-Werkzeugen.",
+          "wo": "In allen Welten",
+          "foto": "materie_lesezeichen"
+        },
+        {
+          "titel": "Leichter zurück",
+          "was": "„Zurück“ führt jetzt erst zur Startseite der Welt, statt sie gleich zu verlassen.",
+          "wo": "In allen Welten",
+          "foto": "ursprung_entdecken"
+        }
+      ]
+    },
+    {
       "id": "2026-12-19",
       "titel": "Neue Karten, Wissensräume und ein neuer Chat",
       "items": [
