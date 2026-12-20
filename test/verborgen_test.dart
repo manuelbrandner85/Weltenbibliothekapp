@@ -452,7 +452,8 @@ void main() {
   });
 
   testWidgets('a wish for a reminder is kept', (tester) async {
-    await _zeige(tester, SperrfristScreen(jetzt: DateTime(2026, 12, 20)), hoehe: 8000);
+    await _zeige(tester, SperrfristScreen(jetzt: DateTime(2026, 12, 20)),
+        hoehe: 8000);
     final schalter = find.text('Erinnere mich').first;
     await tester.tap(schalter);
     await tester.pump(const Duration(milliseconds: 500));

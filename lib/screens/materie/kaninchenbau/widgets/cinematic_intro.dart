@@ -292,15 +292,15 @@ class _CinematicIntroState extends State<CinematicIntro>
             child: Material(
               type: MaterialType.transparency,
               child: SwitchListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-              value: _nurVerborgenes,
-              onChanged: (v) => setState(() => _nurVerborgenes = v),
-              title: const Text('Nur Verborgenes',
-                  style: TextStyle(color: Colors.white, fontSize: 16)),
-              subtitle: const Text(
-                  'Archive und Datenbanken, die Suchmaschinen kaum zeigen',
-                  style: TextStyle(color: Colors.white60, fontSize: 14)),
-            ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                value: _nurVerborgenes,
+                onChanged: (v) => setState(() => _nurVerborgenes = v),
+                title: const Text('Nur Verborgenes',
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                subtitle: const Text(
+                    'Archive und Datenbanken, die Suchmaschinen kaum zeigen',
+                    style: TextStyle(color: Colors.white60, fontSize: 14)),
+              ),
             ),
           ),
           const SizedBox(height: 16),
