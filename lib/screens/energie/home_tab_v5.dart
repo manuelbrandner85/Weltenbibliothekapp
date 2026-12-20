@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'verborgene_lehren/verborgene_lehren_screen.dart';
 import '../../data/akten/akten_katalog.dart';
 import '../../data/moon_day_advice.dart';
 import '../../data/raunaechte.dart';
@@ -126,6 +127,13 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           sub: 'Simulation, Höhle, Stimmen im Rauschen',
           onTap: () => _go(AktenBereichScreen(
               world: WBWorld.energie, bereich: aktenEnergie.first)),
+        ),
+        WBWay(
+          photo: 'assets/images/spirit/hermetik.webp',
+          icon: Icons.auto_stories,
+          label: 'Verborgene Lehren',
+          sub: 'Geheime Schriften, Mysterien, Nahtod, Träume',
+          onTap: () => _go(const VerborgeneLehrenScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),

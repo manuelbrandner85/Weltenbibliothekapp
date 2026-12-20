@@ -10,6 +10,12 @@ import '../../data/raunaechte.dart';
 import '../../data/sternnamen.dart';
 import '../../screens/achievements_screen.dart';
 import '../../screens/daily_challenges_screen.dart';
+import '../../screens/energie/verborgene_lehren/geheimlehren_screen.dart';
+import '../../screens/energie/verborgene_lehren/meister_screen.dart';
+import '../../screens/energie/verborgene_lehren/mysterien_screen.dart';
+import '../../screens/energie/verborgene_lehren/nahtod_screen.dart';
+import '../../screens/energie/verborgene_lehren/traumwissen_screen.dart';
+import '../../screens/energie/verborgene_lehren/verborgene_lehren_screen.dart';
 import '../../screens/energie/calculators/audio_meditation_screen.dart';
 import '../../screens/energie/chakra_hub_screen.dart';
 import '../../screens/energie/energie_day_screen.dart';
@@ -291,6 +297,21 @@ List<SuchTreffer> _materie() => [
     ];
 
 List<SuchTreffer> _energie() => [
+      _w('energie', 'Verborgene Lehren', 'Geheime Schriften im alten Druck',
+          () => const VerborgeneLehrenScreen(), 'Geheimwissen Mystik'),
+      _w('energie', 'Geheimlehren im Original', 'Mystiker, Sufis und Hermes erklärt',
+          () => const GeheimlehrenScreen(), 'Meister Eckhart Corpus Hermeticum Poimandres Mechthild Rumi Hafis Plotin Theologia deutsch Sefer Jezira Tabula Smaragdina Angelus Silesius'),
+      _w('energie', 'Mysterienschulen', 'Eleusis, Mithras und Isis Schritt für Schritt',
+          () => const MysterienScreen(), 'Einweihung Weihe Demeter Persephone Antike'),
+      _w('energie', 'Traumwissen der Völker', 'Was alte Traumbücher zu deinem Traum sagen',
+          () => const TraumwissenScreen(), 'Artemidor Ibn Sirin Somniale Danielis Talmud Traumdeutung'),
+      _w('energie', 'Nahtod-Archiv', 'Berichte von Platon bis heute',
+          () => const NahtodArchivScreen(), 'Nahtoderfahrung Jenseits Licht Tunnel van Lommel Parnia Heim'),
+      _w('energie', 'Vergessene Meister', 'Mystiker in eigenen Worten',
+          () => const MeisterListeScreen(), 'Marguerite Porete Rabia Hadewijch Sarmad Lalla Molinos Halladsch Kuhlmann Weigel Franck Guyon Leade Angela Foligno'),
+      _w('energie', 'Selbstversuch nach Geheimakte',
+          'Fernwahrnehmung blind testen',
+          () => const RvTrainerScreen(world: WBWorld.energie), 'CIA SRI Stargate Zufall'),
       _w('energie', 'Dein Tag', 'Tageskarte, Mantra, Mond und Sonne',
           () => const EnergieDayScreen()),
       _w('energie', 'Neues in Energie', 'Artikel, Themen und Gespräche',

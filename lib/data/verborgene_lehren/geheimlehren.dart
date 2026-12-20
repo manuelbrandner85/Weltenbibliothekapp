@@ -411,7 +411,7 @@ const geheimschriften = <Geheimschrift>[
 /// Works the app already explains elsewhere: here only the old print.
 const tabulaDruck = Fund('inhocvoluminede00garlgoog', 383,
     'De Alchemia, Nürnberg 1541, mit der Tabula Smaragdina');
-const silesiusDruck = Fund('bub_gb_YeI8AAAAcAAJ', 0,
+const silesiusDruck = Fund('bub_gb_YeI8AAAAcAAJ', 6,
     'Angelus Silesius, Cherubinischer Wandersmann, Ausgabe von 1737');
 
 const tabulaErklaerungen = <int, String>{

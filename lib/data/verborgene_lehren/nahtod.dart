@@ -85,7 +85,7 @@ const nahtodBerichte = <NahtodBericht>[
       AktenQuelle('Wikipedia: Politeia, mit dem Mythos des Er',
           'https://de.wikipedia.org/wiki/Politeia'),
     ],
-    weiter: 'buch:platon_staat',
+    weiter: 'lehre:platon_staat',
   ),
   NahtodBericht(
     id: 'gregor_soldat',

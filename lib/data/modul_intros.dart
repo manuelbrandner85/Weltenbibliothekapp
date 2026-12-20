@@ -212,6 +212,8 @@ const kModulIntros = <ModulIntro>[
       'Geführt zur Ruhe kommen.', 'energie/meditation.webp'),
   ModulIntro('energie', 'energie:bewusstsein', 'Bewusstsein',
       'Simulation, Höhle und Stimmen im Rauschen.', 'energie/bewusstsein.webp'),
+  ModulIntro('energie', 'energie:verborgene_lehren', 'Verborgene Lehren',
+      'Geheime Schriften im alten Druck.', 'energie/verborgene_lehren.webp'),
   ModulIntro('energie', 'energie:gespeichert', 'Gespeichert',
       'Deine Artikel, Beiträge und dein Wissen.', 'energie/gespeichert.webp'),
   ModulIntro('energie', 'energie:community', 'Community',

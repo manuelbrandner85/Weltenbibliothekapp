@@ -542,7 +542,7 @@ const bildTraumKoenig = AktenBild(
 
 const bildNahtodBosch = AktenBild(
   datei: 'verborgen/nahtod_bosch.webp',
-  breite: 1071,
+  breite: 831,
   hoehe: 1100,
   text: 'Hieronymus Bosch, Aufstieg der Seligen, oberer Teil.',
   herkunft: 'Hieronymus Bosch, gemeinfrei',
