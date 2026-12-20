@@ -159,8 +159,7 @@ class _TraumwissenScreenState extends State<TraumwissenScreen> {
                 materialTapTargetSize: MaterialTapTargetSize.padded,
                 backgroundColor: const Color(0xFF15161A),
                 side: const BorderSide(color: Colors.white24),
-                labelStyle:
-                    const TextStyle(color: Colors.white, fontSize: 14),
+                labelStyle: const TextStyle(color: Colors.white, fontSize: 14),
                 label: Text(b.name),
                 onPressed: () => Navigator.push<void>(
                   context,

@@ -18,8 +18,8 @@ class VerborgeneLehrenScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void go(Widget page) => Navigator.push<void>(
-        context, MaterialPageRoute(builder: (_) => page));
+    void go(Widget page) =>
+        Navigator.push<void>(context, MaterialPageRoute(builder: (_) => page));
     return WBSubPage(
       world: WBWorld.energie,
       title: 'Verborgene Lehren',

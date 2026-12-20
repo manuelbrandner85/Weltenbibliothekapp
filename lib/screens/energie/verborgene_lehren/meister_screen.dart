@@ -39,8 +39,7 @@ class MeisterListeScreen extends StatelessWidget {
                   bild: m.bild.datei,
                   onTap: () => Navigator.push<void>(
                     context,
-                    MaterialPageRoute(
-                        builder: (_) => MeisterScreen(mensch: m)),
+                    MaterialPageRoute(builder: (_) => MeisterScreen(mensch: m)),
                   ),
                 ),
           ],

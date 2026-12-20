@@ -60,8 +60,8 @@ class _NahtodArchivScreenState extends State<NahtodArchivScreen> {
                 selectedColor: accent,
                 backgroundColor: const Color(0xFF15161A),
                 side: const BorderSide(color: Colors.white24),
-                onSelected: (an) => setState(
-                    () => an ? _wahl.add(m.key) : _wahl.remove(m.key)),
+                onSelected: (an) =>
+                    setState(() => an ? _wahl.add(m.key) : _wahl.remove(m.key)),
               ),
           ],
         ),
@@ -85,7 +85,8 @@ class _NahtodArchivScreenState extends State<NahtodArchivScreen> {
             bild: b.bild?.datei,
             onTap: () => Navigator.push<void>(
               context,
-              MaterialPageRoute(builder: (_) => NahtodBerichtScreen(bericht: b)),
+              MaterialPageRoute(
+                  builder: (_) => NahtodBerichtScreen(bericht: b)),
             ),
           ),
         if (treffer.isEmpty)
@@ -189,8 +190,7 @@ class NahtodBerichtScreen extends StatelessWidget {
           Text('„${b.zitat}“', style: lehrOriginal),
         ],
         if (fund != null) OriginalKnopf.fund(fund, satz: b.zitat),
-        if (b.weiter.isNotEmpty)
-          LehrWeg('Das ganze Buch in der App', b.weiter),
+        if (b.weiter.isNotEmpty) LehrWeg('Das ganze Buch in der App', b.weiter),
         const SizedBox(height: 14),
         if (bild != null) AktenBildKarte(WBWorld.energie, bild),
         const WissenTitel('Was darin vorkommt'),

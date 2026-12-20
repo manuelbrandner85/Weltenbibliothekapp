@@ -104,8 +104,8 @@ const meister = <Meister>[
     ],
     bild: bildMeisterHadewijch,
     quellen: [
-      AktenQuelle('Wikipedia: Hadewijch',
-          'https://de.wikipedia.org/wiki/Hadewijch'),
+      AktenQuelle(
+          'Wikipedia: Hadewijch', 'https://de.wikipedia.org/wiki/Hadewijch'),
     ],
   ),
   Meister(
@@ -149,14 +149,16 @@ const meister = <Meister>[
       MeisterWort(
         'Also urteile nur immer den Gegensatz von allen Dingen',
         'Er rät: Denk immer auch das Gegenteil von dem, was alle sagen.',
-        Fund('paradoxa00franuoft', 75, 'Sebastian Franck, Paradoxa, Ausgabe von 1909'),
+        Fund('paradoxa00franuoft', 75,
+            'Sebastian Franck, Paradoxa, Ausgabe von 1909'),
       ),
       MeisterWort(
         'Ja, er überwindet uns nicht, sondern wir selbst laufen uns an ihm zu '
             'Tode',
         'Gott kämpft nicht gegen uns. Wir rennen gegen ihn an, bis wir müde '
             'sind.',
-        Fund('paradoxa00franuoft', 76, 'Sebastian Franck, Paradoxa, Ausgabe von 1909'),
+        Fund('paradoxa00franuoft', 76,
+            'Sebastian Franck, Paradoxa, Ausgabe von 1909'),
       ),
     ],
     bild: bildMeisterFranck,
@@ -183,13 +185,15 @@ const meister = <Meister>[
             'Menschen',
         'Den Menschen gab es vor allen Büchern. Die Bücher kommen aus dem '
             'Menschen.',
-        Fund('11236479bsb', 12, 'Valentin Weigel, Der güldene Griff, Druck von 1697',
+        Fund('11236479bsb', 12,
+            'Valentin Weigel, Der güldene Griff, Druck von 1697',
             herkunft: _bsb),
       ),
       MeisterWort(
         'alle Dinge kommen von innen herauß / und nicht von aussen hinein',
         'Alles kommt von innen heraus und nicht von außen hinein.',
-        Fund('11236479bsb', 13, 'Valentin Weigel, Der güldene Griff, Druck von 1697',
+        Fund('11236479bsb', 13,
+            'Valentin Weigel, Der güldene Griff, Druck von 1697',
             herkunft: _bsb),
       ),
     ],
@@ -249,7 +253,8 @@ const meister = <Meister>[
             'anbeginnt!',
         'Die Dunkelheit wird richtig dunkel, weil das Eigentliche so heimlich '
             'beginnt.',
-        Fund('bub_gb_524IAQAAIAAJ', 125, 'Quirin Kuhlmann, Der Kühlpsalter, Druck von 1684'),
+        Fund('bub_gb_524IAQAAIAAJ', 125,
+            'Quirin Kuhlmann, Der Kühlpsalter, Druck von 1684'),
       ),
     ],
     bild: bildMeisterKuhlmann,

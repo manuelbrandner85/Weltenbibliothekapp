@@ -17,7 +17,8 @@ import 'package:weltenbibliothek/screens/ursprung/tools/rv_trainer_screen.dart';
 import 'package:weltenbibliothek/services/rv_blindversuch.dart';
 
 /// Narrow phone with large letters.
-Future<void> _zeige(WidgetTester t, Widget seite, {double schrift = 1.6}) async {
+Future<void> _zeige(WidgetTester t, Widget seite,
+    {double schrift = 1.6}) async {
   t.view.physicalSize = const Size(720, 1480);
   t.view.devicePixelRatio = 2;
   addTearDown(t.view.reset);
@@ -95,8 +96,7 @@ void main() {
     expect(find.text(weg.danach), findsOneWidget);
   });
 
-  testWidgets('dream text leads to readings, diary fills the field',
-      (t) async {
+  testWidgets('dream text leads to readings, diary fills the field', (t) async {
     await _zeige(
         t,
         TraumwissenScreen(

@@ -62,7 +62,8 @@ class GeheimlehrenScreen extends StatelessWidget {
                 oeffneOriginal(context, WBWorld.energie, silesiusDruck.werk()),
           ),
           const WissenTitel('In der App schon erklärt'),
-          const LehrWeg('Tabula Smaragdina Satz für Satz', 'lehre:tabula_smaragdina'),
+          const LehrWeg(
+              'Tabula Smaragdina Satz für Satz', 'lehre:tabula_smaragdina'),
           const LehrWeg('Angelus Silesius', 'lehre:angelus_silesius'),
           const LehrWeg('Die Gesetze des Hermes', 'seite:hermetik'),
           const LehrWeg('Alte Texte der Völker', 'seite:alte_texte'),

@@ -407,8 +407,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
         ),
         child: Text(text,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-                fontWeight: FontWeight.w700, letterSpacing: 0)),
+            style:
+                const TextStyle(fontWeight: FontWeight.w700, letterSpacing: 0)),
       );
 
   Widget _kasten(Widget child) => Container(
@@ -567,8 +567,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                   fillColor: Colors.white.withValues(alpha: 0.04),
                   border: WBInsetBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide:
-                        BorderSide(color: _cyan.withValues(alpha: 0.4)),
+                    borderSide: BorderSide(color: _cyan.withValues(alpha: 0.4)),
                   ),
                 ),
               ),
@@ -587,8 +586,10 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             const Text('Schritt 4: Zeichnen',
                 style: TextStyle(color: Colors.white, fontSize: 20)),
             const SizedBox(height: 6),
-            const Text('Zeichne mit dem Finger, was du siehst. Ein paar '
-                'Striche reichen.', style: _text),
+            const Text(
+                'Zeichne mit dem Finger, was du siehst. Ein paar '
+                'Striche reichen.',
+                style: _text),
             const SizedBox(height: 14),
             Expanded(
               child: Semantics(
@@ -742,8 +743,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
             label: z.text,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: AspectRatio(
-                  aspectRatio: 4 / 3, child: PagesBild(z.datei)),
+              child: AspectRatio(aspectRatio: 4 / 3, child: PagesBild(z.datei)),
             ),
           ),
           const SizedBox(height: 6),
@@ -771,8 +771,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
               child: AspectRatio(
                 aspectRatio: 1,
                 child: CustomPaint(
-                    painter: _Skizze(_striche, _striche.length,
-                        einpassen: true)),
+                    painter:
+                        _Skizze(_striche, _striche.length, einpassen: true)),
               ),
             ),
           ),
@@ -856,8 +856,8 @@ class _Skizze extends CustomPainter {
           ? size.width / b.width
           : size.height / b.height;
       canvas
-        ..translate((size.width - b.width * f) / 2,
-            (size.height - b.height * f) / 2)
+        ..translate(
+            (size.width - b.width * f) / 2, (size.height - b.height * f) / 2)
         ..scale(f)
         ..translate(-b.left, -b.top);
     }

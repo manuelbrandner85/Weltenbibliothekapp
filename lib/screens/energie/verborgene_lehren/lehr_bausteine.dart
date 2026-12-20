@@ -46,9 +46,7 @@ class OriginalKnopf extends StatelessWidget {
       {super.key, this.text = 'Die alte Seite ansehen'});
 
   OriginalKnopf.fund(Fund fund,
-      {super.key,
-      String satz = '',
-      this.text = 'Die alte Seite ansehen'})
+      {super.key, String satz = '', this.text = 'Die alte Seite ansehen'})
       : werk = fund.werk(satz: satz);
 
   final OriginalWerk werk;

@@ -31,8 +31,7 @@ class RvRunde {
     const letters = 'abcdefghjkmnpqrstuvwxyz23456789';
     final salz =
         List.generate(16, (_) => letters[r.nextInt(letters.length)]).join();
-    return RvRunde(
-        bilder: bilder, ziel: r.nextInt(bilder.length), salz: salz);
+    return RvRunde(bilder: bilder, ziel: r.nextInt(bilder.length), salz: salz);
   }
 
   final List<RvZiel> bilder;

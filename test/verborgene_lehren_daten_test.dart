@@ -138,8 +138,7 @@ void main() {
       _einmalig(traumBilder.map((b) => b.id));
       for (final q in traumQuellen) {
         if (q.bild != null) _bild(q.bild!);
-        expect(
-            traumBilder.any((b) => b.deutungen.any((d) => d.quelle == q)),
+        expect(traumBilder.any((b) => b.deutungen.any((d) => d.quelle == q)),
             isTrue,
             reason: q.name);
       }
@@ -162,8 +161,7 @@ void main() {
     });
 
     test('a whole dream finds its pictures and nothing else', () {
-      List<String> ids(String t) =>
-          [for (final b in traumBilderIn(t)) b.id];
+      List<String> ids(String t) => [for (final b in traumBilderIn(t)) b.id];
       expect(
           ids('Ich stand am Meer, eine Schlange kam und mir fielen die Zähne '
               'aus.'),
