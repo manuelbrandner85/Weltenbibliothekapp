@@ -26,7 +26,11 @@ void main() {
       ServerStatusClient(MockClient((_) => a()));
 
   Future<void> gemerkt() async {
-    for (var i = 0; i < 50 && d.listSync().isEmpty; i++) {
+    // Finished files have no dot in their name, half written ones do.
+    bool fertig() => d
+        .listSync()
+        .any((f) => !f.path.split(Platform.pathSeparator).last.contains('.'));
+    for (var i = 0; i < 100 && !fertig(); i++) {
       await Future<void>.delayed(const Duration(milliseconds: 20));
     }
   }

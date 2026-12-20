@@ -304,7 +304,10 @@ void main() {
     expect(store.list.single.person, isTrue);
     expect(find.text('Olaf Scholz'), findsOneWidget);
     await tester.tap(find.byTooltip('Nicht mehr beobachten'));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(store.list, hasLength(1));
+    await tester.tap(find.text('Beenden'));
+    await tester.pumpAndSettle();
     expect(store.list, isEmpty);
   });
 
