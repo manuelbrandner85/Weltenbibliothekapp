@@ -88,6 +88,7 @@ import { handleRechercheRoutes } from './src/routes/recherche.js';
 import { handleRechercheTiefRoutes } from './src/routes/recherche_tief.js';
 import { handleStatisticsRoutes } from './src/routes/statistics.js';
 import { handleSymboleRoutes } from './src/routes/symbole.js';
+import { handleArchivarRoutes } from './src/routes/archivar.js';
 import { handleVorhangDetectorRoutes } from './src/routes/vorhang_detector.js';
 import { handleVorhangVerhandlungRoutes } from './src/routes/vorhang_verhandlung.js';
 import { handleUrsprungZieleRoutes } from './src/routes/ursprung_ziele.js';
@@ -321,6 +322,12 @@ async function routeRequest(request, env, ctx) {
     // "Lebendiger Planet": species, sky, APOD, natural events, quakes, volcanoes, languages.
     {
       const _r = await handlePlanetRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // The AI archivist: explains a scanned page in German.
+    {
+      const _r = await handleArchivarRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 
