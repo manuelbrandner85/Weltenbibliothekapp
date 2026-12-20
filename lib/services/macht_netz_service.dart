@@ -27,7 +27,8 @@ class MachtDetail {
 
 /// Current statements of [id]: label -> ids. The preferred ones win.
 Map<String, List<String>> parseMachtDetails(Object? data, String id) {
-  final entity = data is Map ? (data['entities'] as Map?)?[id] : null;
+  final entities = data is Map ? data['entities'] : null;
+  final entity = entities is Map ? entities[id] : null;
   final claims = entity is Map ? entity['claims'] : null;
   if (claims is! Map) return const {};
   final out = <String, List<String>>{};

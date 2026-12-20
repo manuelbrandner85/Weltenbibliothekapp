@@ -77,7 +77,7 @@ INSERT INTO guild_challenge_progress (challenge_id, user_id, current_value) VALU
 -- ── Helpers ───────────────────────────────────────────────────────────────
 CREATE FUNCTION gid(p_name text) RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER AS
   $$ SELECT id FROM public.guilds WHERE name = p_name $$;
-CREATE FUNCTION tid(p_title text) RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER AS
+CREATE FUNCTION task_named(p_title text) RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER AS
   $$ SELECT id FROM public.guild_challenges WHERE title = p_title $$;
 -- 'Anna leader, Ben member'; a wrong count or leader in the guild row shows.
 CREATE FUNCTION crew(p_name text) RETURNS text LANGUAGE sql STABLE SECURITY DEFINER AS $$
@@ -303,17 +303,17 @@ END $$;
 SET test.uid = '00000000-0000-0000-0000-0000000000c3';
 DO $$ BEGIN
   ASSERT refused($q$SELECT guild_task_create(gid('Offene Runde'), 'Meine', '', 'quiz', 5, 1)$q$, 'Leitung'), 'only the lead writes tasks';
-  ASSERT guild_task_report(tid('Kurz'), 1) = '{"value":1,"done":false,"points":0}', 'on the way';
-  ASSERT guild_task_report(tid('Kurz'), 99) = '{"value":2,"done":true,"points":15}', 'goal: five per day';
-  ASSERT guild_task_report(tid('Kurz'), 2) = '{"value":2,"done":true,"points":0}', 'only once';
-  PERFORM guild_task_report(tid('Kurz'), 0);
-  ASSERT guild_task_report(tid('Kurz'), 2) ->> 'points' = '0', 'going back does not pay again';
-  ASSERT guild_task_report(tid('Lang'), 1) ->> 'points' = '100', 'at most 100';
-  ASSERT guild_task_report(tid('Mittel'), 1) = '{"value":1,"done":true,"points":0}', 'two paid tasks a week';
+  ASSERT guild_task_report(task_named('Kurz'), 1) = '{"value":1,"done":false,"points":0}', 'on the way';
+  ASSERT guild_task_report(task_named('Kurz'), 99) = '{"value":2,"done":true,"points":15}', 'goal: five per day';
+  ASSERT guild_task_report(task_named('Kurz'), 2) = '{"value":2,"done":true,"points":0}', 'only once';
+  PERFORM guild_task_report(task_named('Kurz'), 0);
+  ASSERT guild_task_report(task_named('Kurz'), 2) ->> 'points' = '0', 'going back does not pay again';
+  ASSERT guild_task_report(task_named('Lang'), 1) ->> 'points' = '100', 'at most 100';
+  ASSERT guild_task_report(task_named('Mittel'), 1) = '{"value":1,"done":true,"points":0}', 'two paid tasks a week';
 END $$;
 SET test.uid = '00000000-0000-0000-0000-0000000000f1';
 DO $$ BEGIN
-  ASSERT refused($q$SELECT guild_task_report(tid('Lang'), 1)$q$, 'Tritt der Gilde bei'), 'members only';
+  ASSERT refused($q$SELECT guild_task_report(task_named('Lang'), 1)$q$, 'Tritt der Gilde bei'), 'members only';
 END $$;
 RESET ROLE;
 DO $$ BEGIN
@@ -327,11 +327,11 @@ UPDATE guild_challenges SET start_date = berlin_today() - 9, end_date = berlin_t
 SET ROLE authenticated;
 SET test.uid = '00000000-0000-0000-0000-0000000000d4';
 DO $$ BEGIN
-  ASSERT guild_task_report(tid('Lang'), 1) ->> 'points' = '10', 'daily limit';
-  ASSERT refused($q$SELECT guild_task_report(tid('Mittel'), 1)$q$, 'nicht mehr'), 'over is over';
-  PERFORM guild_task_remove(tid('Lang'));
+  ASSERT guild_task_report(task_named('Lang'), 1) ->> 'points' = '10', 'daily limit';
+  ASSERT refused($q$SELECT guild_task_report(task_named('Mittel'), 1)$q$, 'nicht mehr'), 'over is over';
+  PERFORM guild_task_remove(task_named('Lang'));
 END $$;
-DO $$ BEGIN ASSERT tid('Lang') IS NULL, 'task removed'; END $$;
+DO $$ BEGIN ASSERT task_named('Lang') IS NULL, 'task removed'; END $$;
 RESET ROLE;
 DO $$ BEGIN
   ASSERT (SELECT xp FROM profiles WHERE username = 'Dirk') = 10, 'points stay without the task';
