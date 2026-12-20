@@ -18,6 +18,7 @@ import 'tools/ursprung_tools.dart';
 import 'ursprung_research_tab.dart';
 import 'ursprung_timeline_screen.dart';
 import 'alte_texte_screen.dart';
+import 'vergessen/vergessen_screen.dart';
 import 'heilkunde/heilkunde_screen.dart';
 import 'draussen_screen.dart';
 import '../shared/lehre_screens.dart';
@@ -163,6 +164,20 @@ class UrsprungHomeTab extends StatelessWidget {
               onTap: () => go(const AlteTexteScreen()),
             ),
           ]),
+        ),
+        WBWay(
+          photo: 'assets/live/library.webp',
+          icon: Icons.auto_stories_outlined,
+          label: 'Vergessenes Wissen',
+          sub: 'Verbotene Bücher, Keilschrift, rätselhafte Geräte',
+          onTap: () => go(const VergessenesWissenScreen()),
+        ),
+        WBWay(
+          photo: 'assets/live/nature_meer.webp',
+          icon: Icons.waves,
+          label: 'Versunkene Zeiten',
+          sub: 'Versunkene Orte und der Himmel der Steinzeit',
+          onTap: () => go(const VersunkeneZeitenScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_uebungen'),
