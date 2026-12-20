@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint, kIsWeb;
 import 'dart:async';
 import '../../services/geplante_nachrichten.dart';
+import '../../widgets/chat/chat_room_space.dart';
 import '../../widgets/chat/nachricht_planen.dart';
 import '../../services/supabase_service.dart'; // 🔥 supabase Auth
 import 'package:supabase_flutter/supabase_flutter.dart' show RealtimeChannel;
@@ -932,8 +933,8 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                       }
                     }
                   },
-                  child: Column(
-                    children: [
+                  child: ChatRoomSpace(builder: (context, space) {
+                    final top = <Widget>[
                       // ✨ Batch-1: Status-Banner (Offline / Reconnecting / Pending-Queue)
                       ChatStatusBanner(
                         reconnecting: _reconnecting,
@@ -941,8 +942,10 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                       ),
                       if (!_isPreview)
                         LiveCard(
-                            world: _w, accent: _blue, compact: hideHeaders),
-                      if (!hideHeaders && !_isPreview)
+                            world: _w,
+                            accent: _blue,
+                            compact: hideHeaders || space.tight),
+                      if (!hideHeaders && !space.tight && !_isPreview)
                         LiveRueckblickLink(world: _w, accent: _blue),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.
                       if (FeatureFlags.instance
@@ -962,6 +965,48 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                             canUnpin: AppRoles.canPinMessages(_role),
                           ),
                         ),
+                      // 🔧 HIDE WHEN INPUT FOCUSED OR KEYBOARD OPEN
+                      if (!_showSearch && !hideHeaders) ...[
+                        // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
+                        _buildStoriesBar(),
+                        // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
+                        if (!_isPreview)
+                          LiveDeferred(
+                            child: PinnedMessageBanner(
+                              room: _room,
+                              onRefresh: () {
+                                _loadMessages(silent: true);
+                              },
+                              onTap: () {
+                                // ✅ Scroll to bottom (pinned message visible)
+                                _scrollToBottom();
+                              },
+                              worldColor: _red,
+                            ),
+                          ),
+                        // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
+                        // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
+                        // ✨ ROOM VIBE BANNER
+                        _buildRoomVibeBanner(),
+                        // ✨ v5.44 Phase 2: AI-Catchup wenn User > 24h weg war
+                        if (_unreadSeparatorTime != null)
+                          CatchupCard(
+                            world: _w,
+                            lastVisit: _unreadSeparatorTime!,
+                            recentMessages: _messages.take(50).toList(),
+                            onDismiss: () =>
+                                setState(() => _unreadSeparatorTime = null),
+                          ),
+                        // ✨ v5.44 Phase 2: Topic-Cloud aus letzten Nachrichten
+                        if (_messages.length >= 10)
+                          TopicCloud(
+                            world: _w,
+                            recentMessages: _messages.take(100).toList(),
+                          ),
+                      ], // End keyboard-hidden headers
+                    ];
+                    return Column(children: [
+                      ChatTopArea(maxHeight: space.topMax, children: top),
                       // 🔍 SEARCH MODE
                       if (_showSearch)
                         Expanded(
@@ -972,45 +1017,6 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                           ),
                         )
                       else ...[
-                        // 🔧 HIDE WHEN INPUT FOCUSED OR KEYBOARD OPEN
-                        if (!hideHeaders) ...[
-                          // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
-                          _buildStoriesBar(),
-                          // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
-                          if (!_isPreview)
-                            LiveDeferred(
-                              child: PinnedMessageBanner(
-                                room: _room,
-                                onRefresh: () {
-                                  _loadMessages(silent: true);
-                                },
-                                onTap: () {
-                                  // ✅ Scroll to bottom (pinned message visible)
-                                  _scrollToBottom();
-                                },
-                                worldColor: _red,
-                              ),
-                            ),
-                          // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
-                          // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
-                          // ✨ ROOM VIBE BANNER
-                          _buildRoomVibeBanner(),
-                          // ✨ v5.44 Phase 2: AI-Catchup wenn User > 24h weg war
-                          if (_unreadSeparatorTime != null)
-                            CatchupCard(
-                              world: _w,
-                              lastVisit: _unreadSeparatorTime!,
-                              recentMessages: _messages.take(50).toList(),
-                              onDismiss: () =>
-                                  setState(() => _unreadSeparatorTime = null),
-                            ),
-                          // ✨ v5.44 Phase 2: Topic-Cloud aus letzten Nachrichten
-                          if (_messages.length >= 10)
-                            TopicCloud(
-                              world: _w,
-                              recentMessages: _messages.take(100).toList(),
-                            ),
-                        ], // End keyboard-hidden headers
                         // Feature #21: swipe left/right between rooms
                         // The key keeps the scroll position when the parts
                         // around it come and go.
@@ -1030,9 +1036,9 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                             child: _buildTypingIndicators(),
                           ),
                         // 🗳️ ACTIVE POLLS
-                        if (_polls.isNotEmpty)
+                        if (_polls.isNotEmpty && !hideHeaders)
                           Container(
-                            height: 180,
+                            height: space.polls,
                             color: _dialogBg.withValues(alpha: 0.5),
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
@@ -1073,8 +1079,8 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                           style: _chatStyle,
                           child: _buildMessageInput(hideHeaders),
                         ),
-                    ], // End Column children
-                  ), // End Column
+                    ]);
+                  }),
                 ); // End GestureDetector
               }, // End Builder builder
             ), // End Builder

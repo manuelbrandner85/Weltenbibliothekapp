@@ -107,4 +107,24 @@ void main() {
       );
     });
   }
+
+  // Small phone with large writing: the messages must stay readable.
+  testWidgets('small phone, large writing', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await werkstattShot(
+      tester,
+      'chat_kleines_handy',
+      WeltLiveChatScreen(
+        world: WBWorld.materie,
+        preview: WeltLiveChatPreview(
+          messages: _messages(WBWorld.materie),
+          username: 'Ich',
+          userId: 'me',
+        ),
+      ),
+      height: 1650,
+      folder: 'chat',
+    );
+  });
 }

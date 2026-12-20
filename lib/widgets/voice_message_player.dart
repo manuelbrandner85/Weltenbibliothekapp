@@ -2,9 +2,12 @@ import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import 'dart:math' as math;
+
+import '../services/phone_sound.dart';
 
 /// Chat Voice Message Player Widget
 /// Displays and plays voice messages in chat
@@ -143,7 +146,20 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
     });
   }
 
+  /// The whole file first: some phones play nothing while it still loads.
+  Future<Source> _source() async {
+    try {
+      final file = await DefaultCacheManager()
+          .getSingleFile(widget.audioUrl)
+          .timeout(const Duration(seconds: 25));
+      return DeviceFileSource(file.path);
+    } catch (_) {
+      return UrlSource(widget.audioUrl);
+    }
+  }
+
   Future<void> _togglePlayPause() async {
+    if (_isLoading) return;
     try {
       if (_isPlaying) {
         await _audioPlayer.pause();
@@ -157,9 +173,11 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
 
         // Without a time limit a dead link would spin forever.
         if (_currentPosition == Duration.zero) {
-          await _audioPlayer
-              .play(UrlSource(widget.audioUrl))
-              .timeout(const Duration(seconds: 20));
+          final source = await _source();
+          if (!mounted || !identical(_active, this)) return;
+          // Loud through the loudspeaker, also after a call or livestream.
+          await _audioPlayer.setAudioContext(PhoneSound.voiceMessage());
+          await _audioPlayer.play(source).timeout(const Duration(seconds: 20));
         } else {
           await _audioPlayer.resume().timeout(const Duration(seconds: 20));
         }

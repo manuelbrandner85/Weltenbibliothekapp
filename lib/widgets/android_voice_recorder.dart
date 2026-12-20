@@ -6,6 +6,8 @@ import 'dart:async';
 import 'dart:io' if (dart.library.html) '../stubs/dart_io_stub.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../services/live_audio_state.dart';
+import '../services/phone_sound.dart';
 import '../services/voice_message_sender.dart' show VoiceRecording;
 
 export '../services/voice_message_sender.dart' show VoiceRecording;
@@ -44,6 +46,11 @@ class AndroidVoiceRecorder extends StatefulWidget {
   /// Shorter recordings are dropped (accidental taps).
   static const minDuration = Duration(seconds: 1);
 
+  /// True when the phone reported no sound at all for the whole recording.
+  /// Phones that report nothing are trusted.
+  static bool isSilent(List<double> decibels) =>
+      decibels.length >= 8 && decibels.every((d) => d <= 0);
+
   /// How far the finger must slide left to cancel.
   static const cancelDistance = 90.0;
 
@@ -68,6 +75,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
   double _slide = 0;
   Duration _elapsed = Duration.zero;
   final List<double> _levels = [];
+  final List<double> _loudness = [];
   String? _path;
   String? _hint;
 
@@ -113,6 +121,7 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
 
   void _onProgress(RecordingDisposition d) {
     if (!mounted || !_recording) return;
+    _loudness.add(d.decibels ?? 0);
     // Decibels are roughly 0..120; map to 0..1 for the level bars.
     final level = ((d.decibels ?? 0) / 100).clamp(0.05, 1.0);
     setState(() {
@@ -131,7 +140,11 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
 
   Future<void> _start({required bool holding}) async {
     if (!_ready || _recording || _finishing) return;
+    _loudness.clear();
     try {
+      // A call or livestream before can have left the microphone off.
+      await PhoneSound.openMicrophone();
+      if (!LiveAudioState.active) await PhoneSound.normal();
       final dir = await getTemporaryDirectory();
       _path = '${dir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.aac';
       await _recorder.startRecorder(
@@ -186,6 +199,19 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
         _elapsed = Duration.zero;
         _levels.clear();
         _hint = 'Zu kurz. Halte den Knopf gedrückt, solange du sprichst.';
+      });
+      return;
+    }
+    if (AndroidVoiceRecorder.isSilent(_loudness)) {
+      await _deleteFile();
+      if (!mounted) return;
+      setState(() {
+        _finishing = false;
+        _holding = false;
+        _elapsed = Duration.zero;
+        _levels.clear();
+        _hint = 'Dein Mikrofon hat nichts aufgenommen. Beende Anrufe und '
+            'andere Apps mit Mikrofon und versuche es nochmal.';
       });
       return;
     }

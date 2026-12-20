@@ -11,6 +11,24 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-8",
+      "titel": "Ton und Chat repariert",
+      "items": [
+        {
+          "titel": "Ihr hört euch wieder",
+          "was": "Sprachnachrichten von anderen lassen sich abspielen. Im Livestream holt die App den Ton von selbst zurück, wenn dein Handy ihn verliert.",
+          "wo": "Chat und Livestream in jeder Welt",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Nachrichten behalten ihren Platz",
+          "was": "Auf kleinen Handys und mit großer Schrift verdecken die Felder oben keine Nachrichten mehr. Antworten und Erwähnungen kommen zuverlässig an.",
+          "wo": "Chat in jeder Welt",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-7",
       "titel": "Live: alles auf einen Blick",
       "items": [
