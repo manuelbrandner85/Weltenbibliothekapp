@@ -257,49 +257,51 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
       {String title = 'So wird gerechnet'}) {
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-      child: Material(type: MaterialType.transparency, child: ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        childrenPadding: const EdgeInsets.only(top: 4, bottom: 8),
-        iconColor: color,
-        collapsedIconColor: color.withValues(alpha: 0.7),
-        title: Row(
-          children: [
-            Icon(Icons.calculate_outlined,
-                size: 16, color: color.withValues(alpha: 0.85)),
-            const SizedBox(width: 8),
-            Expanded(
+      child: Material(
+          type: MaterialType.transparency,
+          child: ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: const EdgeInsets.only(top: 4, bottom: 8),
+            iconColor: color,
+            collapsedIconColor: color.withValues(alpha: 0.7),
+            title: Row(
+              children: [
+                Icon(Icons.calculate_outlined,
+                    size: 16, color: color.withValues(alpha: 0.85)),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: color.withValues(alpha: 0.85),
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.5,
+                  ),
+                )),
+              ],
+            ),
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
+                  color: Colors.black.withValues(alpha: 0.35),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: color.withValues(alpha: 0.2)),
+                ),
                 child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 14,
-                color: color.withValues(alpha: 0.85),
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
+                  calculation,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    height: 1.5,
+                    color: Colors.white70,
+                  ),
+                ),
               ),
-            )),
-          ],
-        ),
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(12),
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              color: Colors.black.withValues(alpha: 0.35),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: color.withValues(alpha: 0.2)),
-            ),
-            child: Text(
-              calculation,
-              style: const TextStyle(
-                fontSize: 14,
-                height: 1.5,
-                color: Colors.white70,
-              ),
-            ),
-          ),
-        ],
-      )),
+            ],
+          )),
     );
   }
 

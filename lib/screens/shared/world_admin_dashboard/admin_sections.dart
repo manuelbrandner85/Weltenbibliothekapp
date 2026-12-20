@@ -427,9 +427,7 @@ List<_AdminSectionDef> _visibleSections(String? role, {String? group}) =>
 String _groupSubtitle(_AdminGroupDef g, String? role) {
   final open = _visibleSections(role, group: g.key);
   final all = _adminSectionRegistry.where((s) => s.group == g.key).length;
-  return open.length == all
-      ? g.subtitle
-      : open.map((s) => s.title).join(', ');
+  return open.length == all ? g.subtitle : open.map((s) => s.title).join(', ');
 }
 
 _AdminGroupDef? _findAdminGroup(String key) {

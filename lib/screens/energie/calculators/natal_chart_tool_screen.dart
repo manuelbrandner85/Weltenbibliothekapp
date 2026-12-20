@@ -431,21 +431,23 @@ class _NewChartTabState extends State<_NewChartTab> {
             ),
           ],
         ),
-        Material(type: MaterialType.transparency, child: CheckboxListTile(
-          value: _timeUnknown,
-          onChanged: (v) => setState(() {
-            _timeUnknown = v ?? false;
-            _result = null;
-          }),
-          title: const Text(
-            'Zeit unbekannt',
-            style: TextStyle(color: Colors.white70),
-          ),
-          checkColor: Colors.white,
-          activeColor: _kIndigo,
-          contentPadding: EdgeInsets.zero,
-          controlAffinity: ListTileControlAffinity.leading,
-        )),
+        Material(
+            type: MaterialType.transparency,
+            child: CheckboxListTile(
+              value: _timeUnknown,
+              onChanged: (v) => setState(() {
+                _timeUnknown = v ?? false;
+                _result = null;
+              }),
+              title: const Text(
+                'Zeit unbekannt',
+                style: TextStyle(color: Colors.white70),
+              ),
+              checkColor: Colors.white,
+              activeColor: _kIndigo,
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+            )),
         const SizedBox(height: 8),
         _section(
           _prefilled
