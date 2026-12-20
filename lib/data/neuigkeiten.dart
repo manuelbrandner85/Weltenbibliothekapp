@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-10",
+      "titel": "Vorhang: geheime Schriften",
+      "items": [
+        {
+          "titel": "Geheime Schriften",
+          "was": "Blättere im Voynich-Manuskript, knacke Kryptos und schicke Freunden Nachrichten in Geheimschrift, zum Beispiel mit der Freimaurer-Chiffre.",
+          "wo": "Vorhang, Start, Geheime Schriften",
+          "foto": "vorhang_symbole"
+        },
+        {
+          "titel": "Selbst durchschauen",
+          "was": "Finde Verstecktes in elf berühmten Gemälden, probiere fünf App-Tricks gefahrlos aus und teste, ob unterschwellige Bilder bei dir wirken.",
+          "wo": "Vorhang, Start, Selbst durchschauen",
+          "foto": "vorhang_detektor"
+        },
+        {
+          "titel": "Originale der Geheimbünde",
+          "was": "Lies die beschlagnahmten Papiere der Illuminaten und die Schriften der Rosenkreuzer. Dazu Protokolle aus Spukhäusern und Séancen.",
+          "wo": "Vorhang, Akten und Übernatürliches",
+          "foto": "vorhang_leaks"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-9",
       "titel": "Verborgene Akten und Darknet",
       "items": [

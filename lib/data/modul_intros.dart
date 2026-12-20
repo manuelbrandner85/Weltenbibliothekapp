@@ -369,6 +369,18 @@ const kModulIntros = <ModulIntro>[
       'Versteckte Botschaften',
       'Filme, Logen, Club 33 und Propaganda.',
       'vorhang/versteckte_botschaften.webp'),
+  ModulIntro(
+      'vorhang',
+      'vorhang:geheime_schriften',
+      'Geheime Schriften',
+      'Bücher, die niemand lesen kann, und alte Codes.',
+      'vorhang/geheime_schriften.webp'),
+  ModulIntro(
+      'vorhang',
+      'vorhang:selbst_durchschauen',
+      'Selbst durchschauen',
+      'Tricks und versteckte Zeichen selbst entdecken.',
+      'vorhang/selbst_durchschauen.webp'),
   ModulIntro('vorhang', 'vorhang:werkzeuge', 'Werkzeuge',
       'Texte, Quellen und Körpersprache prüfen.', 'vorhang/werkzeuge.webp'),
   ModulIntro('vorhang', 'vorhang:akten', 'Akten',

@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../data/akten/akten_katalog.dart';
 import '../../widgets/daily_practice_card.dart';
 import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../materie/claim_check_screen.dart';
-import '../shared/akten/akten_screen.dart';
 import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/world_learn_home.dart';
 import '../shared/world_news_screen.dart';
@@ -18,6 +16,7 @@ import 'vorhang_research_tab.dart';
 import 'vorhang_symbol_decoder_screen.dart';
 import 'unseen/unseen_screen.dart';
 import '../shared/lehre_screens.dart';
+import 'wissen/wissen_seiten.dart';
 
 /// Start page of the world Vorhang.
 class VorhangHomeTab extends StatelessWidget {
@@ -103,6 +102,20 @@ class VorhangHomeTab extends StatelessWidget {
           onTap: () => go(const BotschaftenScreen()),
         ),
         WBWay(
+          photo: wbToolPhoto('materie_krypto'),
+          icon: Icons.history_edu,
+          label: 'Geheime Schriften',
+          sub: 'Ungelöste Texte, alte Handschriften, Werkstatt',
+          onTap: () => go(const GeheimeSchriftenScreen()),
+        ),
+        WBWay(
+          photo: wbToolPhoto('vorhang_detektor'),
+          icon: Icons.touch_app,
+          label: 'Selbst durchschauen',
+          sub: 'Gemälde, App-Tricks, Unterschwelliges, Handbücher',
+          onTap: () => go(const SelbstDurchschauenScreen()),
+        ),
+        WBWay(
           photo: 'assets/live/scene_schuld.webp',
           icon: Icons.forum_outlined,
           label: 'Übungen',
@@ -121,8 +134,7 @@ class VorhangHomeTab extends StatelessWidget {
           icon: Icons.article_outlined,
           label: 'Akten',
           sub: 'Massenlenkung, Geheimbünde, Recht, Originale',
-          onTap: () => go(const AktenUebersichtScreen(
-              world: WBWorld.vorhang, title: 'Akten', bereiche: aktenVorhang)),
+          onTap: () => go(const VorhangAktenScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),
