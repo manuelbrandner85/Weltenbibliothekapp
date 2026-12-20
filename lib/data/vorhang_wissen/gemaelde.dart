@@ -802,7 +802,7 @@ const gemaelde = <Gemaelde>[
         'Skelette ziehen am Seil. Sie läuten der ganzen Welt das Ende '
             'ein.',
         0.01,
-        0.16,
+        0.04,
         0.085,
         0.3,
       ),
