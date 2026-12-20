@@ -3,6 +3,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/verborgene_lehren/bilder.dart';
+import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../shared/erklaert/erklaert_screen.dart' show BildZeile;
 import '../../ursprung/tools/rv_trainer_screen.dart';

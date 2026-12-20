@@ -5,6 +5,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/verborgene_lehren/mysterien.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../shared/akten/akten_screen.dart' show AktenBildKarte;
 import '../../shared/erklaert/erklaert_screen.dart' show BildZeile;

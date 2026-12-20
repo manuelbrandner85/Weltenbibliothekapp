@@ -8,6 +8,7 @@ import '../../../services/dream_symbol_matcher.dart';
 import '../../../services/group_tools_service.dart';
 import '../../../services/user_service.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../shared/erklaert/erklaert_screen.dart' show BildZeile;
