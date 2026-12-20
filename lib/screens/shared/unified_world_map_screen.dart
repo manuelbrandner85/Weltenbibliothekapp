@@ -1,13 +1,11 @@
 // Erweiterung 3: unified "Vier-Welten-Karte" with toggleable layers.
 //
 // Additive feature -- the four per-world maps stay intact. This screen shows
-// all 258+ markers on ONE map, organized into four toggleable layers
-// (Kraftorte, Geopolitik-Hotspots, Symbol-Orte, historische Orte). Each world
-// opens it with its own layer active by default; the others can be toggled on
-// to compare across worlds.
+// the places of all worlds on ONE map, organized into toggleable layers in
+// the menu on the left. Each world opens it with its own layer active by
+// default; the others can be toggled on to compare across worlds.
 
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_satellite_map.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -15,8 +13,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../data/unified_map_data.dart';
-import '../../utils/map_clustering_helper.dart';
 import '../../services/haptic_service.dart';
+import '../../widgets/karten/energie_ley_linien.dart';
+import '../../widgets/karten/karten_foto.dart';
+import '../../widgets/karten/karten_logik.dart';
+import '../../widgets/karten/karten_menue.dart';
+import '../../widgets/karten/karten_stile.dart';
+import '../../widgets/karten/karten_tab.dart';
+import '../../widgets/karten/karten_welten.dart';
+import '../../widgets/karten/karten_werkzeuge.dart';
 import '../../widgets/welten/wissenskarte_blatt.dart';
 
 class UnifiedWorldMapScreen extends StatefulWidget {
@@ -26,8 +31,15 @@ class UnifiedWorldMapScreen extends StatefulWidget {
   /// Place to show first, marked with a pin.
   final double? lat;
   final double? lon;
+
+  /// Map pictures from the tile servers. Off only in preview tests.
+  final bool kacheln;
   const UnifiedWorldMapScreen(
-      {super.key, required this.world, this.lat, this.lon});
+      {super.key,
+      required this.world,
+      this.lat,
+      this.lon,
+      this.kacheln = true});
 
   LatLng? get place => lat == null || lon == null ? null : LatLng(lat!, lon!);
 
@@ -40,6 +52,12 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
 
   late List<UnifiedMapMarker> _allMarkers;
   late Set<String> _activeLayers;
+  String _stil = 'satellit';
+  late bool _leyLinien = widget.world == 'energie';
+
+  /// Built once per choice of layers: 2,000 pins are not rebuilt on every
+  /// frame.
+  List<KartenPunkt>? _punkte;
 
   @override
   void initState() {
@@ -47,6 +65,8 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
     _allMarkers = buildUnifiedMarkers();
     _activeLayers = MapLayers.defaultsFor(widget.world);
   }
+
+  static const _flaeche = Color(0xFF12100D);
 
   Color get _accent {
     switch (widget.world) {
@@ -68,6 +88,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   void _toggleLayer(String id) {
     HapticService.selectionClick();
     setState(() {
+      _punkte = null;
       if (_activeLayers.contains(id)) {
         _activeLayers.remove(id);
       } else {
@@ -76,16 +97,46 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
     });
   }
 
-  List<Marker> _buildMarkers() {
-    return _visible.map((m) {
-      final layer = MapLayers.byId(m.layerId);
-      return MapClusteringHelper.createMarker(
-        point: m.position,
-        id: '${m.layerId}_${m.name}',
-        onTap: () => _openDetail(m, layer),
-        child: _MarkerPin(color: layer.color, icon: layer.icon),
-      );
-    }).toList();
+  List<KartenPunkt> _buildMarkers() => [
+        for (final m in _visible) _punkt(m, MapLayers.byId(m.layerId)),
+      ];
+
+  KartenPunkt _punkt(UnifiedMapMarker m, MapLayer layer) {
+    final o = m.ort;
+    final art = o == null ? null : kartenKategorie(layer.world, o.category);
+    final jahr = o == null ? null : kartenJahr(o);
+    return KartenPunkt(
+      point: m.position,
+      bild: o?.imageUrl,
+      child: Semantics(
+        button: true,
+        excludeSemantics: true,
+        label: '${m.name}, ${layer.label}',
+        child: GestureDetector(
+          onTap: () => _openDetail(m, layer),
+          child: KartenMarker(
+            farbe: art?.farbe ?? layer.color,
+            weltFarbe: layer.color,
+            icon: art?.icon ?? layer.icon,
+            bild: o?.imageUrl,
+            name: m.name,
+            zeile: [
+              if (jahr != null) kartenJahrText(jahr),
+              if (o != null && o.land.isNotEmpty)
+                o.land
+              else
+                art?.label ?? layer.label,
+            ].join(' · '),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _stilWaehlen() async {
+    final s = await kartenStilWaehlen(context,
+        aktuell: _stil, farbe: _accent, flaeche: _flaeche);
+    if (s != null && mounted) setState(() => _stil = s);
   }
 
   void _openDetail(UnifiedMapMarker marker, MapLayer layer) {
@@ -156,13 +207,11 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
               onLongPress: (_, p) => _onLongPress(p),
             ),
             children: [
-              ...wbSatelliteLayers(context),
-              MapClusteringHelper.createClusterLayer(
-                markers: _buildMarkers(),
-                clusterColor: _accent.withValues(alpha: 0.85),
-                maxClusterRadius: 80,
-                showPopup: false,
-              ),
+              if (widget.kacheln) ...kartenStilLagen(context, _stil),
+              if (_leyLinien)
+                LeyLinienLage(
+                    onLinie: (l) => leyLinieErklaeren(context, l, _flaeche)),
+              kartenMarkerLageBauen(_punkte ??= _buildMarkers(), _accent),
               if (widget.place case final LatLng p)
                 MarkerLayer(markers: [
                   Marker(
@@ -176,78 +225,55 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
                 ]),
             ],
           ),
-          _buildLayerBar(),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 12,
+            bottom: 12,
+            child: _menue(),
+          ),
           _buildCountBadge(),
         ],
       ),
     );
   }
 
-  Widget _buildLayerBar() {
-    return Positioned(
-      top: 8,
-      left: 0,
-      right: 0,
-      child: SizedBox(
-        height: 44,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          children: [
-            for (final layer in MapLayers.all) _layerChip(layer),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _layerChip(MapLayer layer) {
-    final active = _activeLayers.contains(layer.id);
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(22),
-          onTap: () => _toggleLayer(layer.id),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: WBBoxDecoration(
-              borderRadius: BorderRadius.circular(22),
-              color: active
-                  ? layer.color.withValues(alpha: 0.22)
-                  : Colors.black.withValues(alpha: 0.55),
-              border: Border.all(
-                color:
-                    active ? layer.color : Colors.white.withValues(alpha: 0.15),
-                width: active ? 1.5 : 1,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(layer.icon,
-                    size: 14,
-                    color: active
-                        ? layer.color
-                        : Colors.white.withValues(alpha: 0.6)),
-                const SizedBox(width: 6),
-                Text(
-                  layer.label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: active ? FontWeight.w700 : FontWeight.w400,
-                    color: active
-                        ? layer.color
-                        : Colors.white.withValues(alpha: 0.7),
-                  ),
-                ),
-              ],
-            ),
+  Widget _menue() {
+    final stil = kartenStil(_stil);
+    return KartenMenue(
+      farbe: _accent,
+      flaeche: _flaeche,
+      themenTitel: 'Welten',
+      mehrfach: true,
+      onThema: (id) {
+        if (id != null) _toggleLayer(id);
+      },
+      themen: [
+        for (final layer in MapLayers.all)
+          KartenThema(
+            id: layer.id,
+            label: layer.label,
+            icon: layer.icon,
+            farbe: layer.color,
+            anzahl: _allMarkers.where((m) => m.layerId == layer.id).length,
+            an: _activeLayers.contains(layer.id),
           ),
+      ],
+      werkzeuge: [
+        KartenWerkzeug(
+          icon: stil.icon,
+          label: 'Ansicht',
+          hilfe: 'Kartenansicht: ${stil.label}',
+          onTap: _stilWaehlen,
         ),
-      ),
+        KartenWerkzeug(
+          icon: _leyLinien ? Icons.visibility : Icons.visibility_off,
+          label: 'Ley-Lines',
+          hilfe: leyHinweis,
+          an: _leyLinien,
+          onTap: () => setState(() => _leyLinien = !_leyLinien),
+        ),
+      ],
     );
   }
 
@@ -275,30 +301,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   }
 }
 
-/// Colored circular pin with the layer's icon.
-class _MarkerPin extends StatelessWidget {
-  final Color color;
-  final IconData icon;
-  const _MarkerPin({required this.color, required this.icon});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color.withValues(alpha: 0.9),
-        border:
-            Border.all(color: Colors.white.withValues(alpha: 0.85), width: 1.5),
-        boxShadow: [
-          BoxShadow(color: color.withValues(alpha: 0.6), blurRadius: 8),
-        ],
-      ),
-      child: Icon(icon, color: Colors.white, size: 18),
-    );
-  }
-}
-
-/// Bottom sheet with the marker's details + which layer/world it belongs to.
+/// A place with photo, facts and sources, and which world it belongs to.
 class _MarkerDetailSheet extends StatelessWidget {
   final UnifiedMapMarker marker;
   final MapLayer layer;
@@ -308,108 +311,85 @@ class _MarkerDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const WBBoxDecoration(
-        color: Color(0xFF0F0D0B),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: WBBoxDecoration(
-                color: layer.color.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(2),
+    final ort = marker.ort;
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.72,
+      maxChildSize: 0.95,
+      builder: (context, scroll) => DecoratedBox(
+        decoration: const BoxDecoration(
+          color: Color(0xFF0F0D0B),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        ),
+        child: ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: layer.color.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
-                decoration: WBCoinDecoration(layer.color),
-                child: Icon(layer.icon, color: WBCoinDecoration.ink, size: 20),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      marker.name,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    Text(
-                      layer.label,
-                      style: TextStyle(
-                        color: layer.color,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          if (marker.subtitle != null && marker.subtitle!.isNotEmpty) ...[
             const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: WBBoxDecoration(
-                color: layer.color.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(8),
+            Text(
+              marker.name,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                height: 1.2,
+                fontWeight: FontWeight.w700,
               ),
-              child: Text(
-                marker.subtitle!,
-                style: TextStyle(
-                  color: layer.color,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+            ),
+            const SizedBox(height: 6),
+            Row(children: [
+              Icon(layer.icon, color: layer.color, size: 18),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  layer.label,
+                  style: TextStyle(
+                      color: layer.color,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600),
                 ),
               ),
+            ]),
+            const SizedBox(height: 14),
+            if (ort == null)
+              Text(
+                marker.description,
+                style: const TextStyle(
+                    color: Colors.white70, fontSize: 15, height: 1.5),
+              )
+            else
+              KartenOrtText(
+                ort: ort,
+                world: WBWorld.values.byName(layer.world),
+                farbe: layer.color,
+                kategorie: marker.subtitle ?? '',
+                punkteTitel: 'Was dazu bekannt ist',
+                leuteTitel: 'Personen',
+              ),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: onAlles,
+              icon: const Icon(Icons.layers_outlined),
+              label: const Text('Alles an diesem Ort, mit Zeitregler'),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Tipp: Im Menü links kannst du unter „Welten“ weitere Welten '
+              'einblenden. Lang drücken auf die Karte zeigt alles zu jedem Ort.',
+              style:
+                  TextStyle(color: Colors.white60, fontSize: 14, height: 1.5),
             ),
           ],
-          const SizedBox(height: 14),
-          Text(
-            marker.description,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.78),
-              fontSize: 14,
-              height: 1.6,
-            ),
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: onAlles,
-            icon: const Icon(Icons.layers_outlined),
-            label: const Text('Alles an diesem Ort, mit Zeitregler'),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Tipp: Im Layer-Menü oben kannst du weitere Welten einblenden und '
-            'dasselbe Gebiet aus mehreren Perspektiven sehen. Lang drücken '
-            'auf die Karte zeigt alles zu jedem Ort.',
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.6),
-              fontSize: 14,
-              height: 1.5,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

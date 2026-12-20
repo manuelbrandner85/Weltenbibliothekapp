@@ -342,7 +342,17 @@ class KartenFuehrerAntwort {
   final bool vonKi;
 }
 
-/// Instructions for the AI guide, with all names it may choose from.
+/// Places the AI may choose from. The server reads a limited length, so on
+/// large maps the places that fit the question come first.
+List<KartenOrt> kartenFuehrerAuswahl(List<KartenOrt> orte, String frage) {
+  const hoechstens = 220;
+  if (orte.length <= hoechstens) return orte;
+  return {...kartenStichwortSuche(orte, frage, max: 100), ...orte}
+      .take(hoechstens)
+      .toList();
+}
+
+/// Instructions for the AI guide, with the names it may choose from.
 String kartenFuehrerAnweisung(List<KartenOrt> orte, String frage) {
   final b = StringBuffer(
       'Du bist der Kartenführer der Weltenbibliothek. Antworte auf Deutsch in '
@@ -356,7 +366,7 @@ String kartenFuehrerAnweisung(List<KartenOrt> orte, String frage) {
         'Verschwörungserzählungen.');
   }
   b.write('\nOrte: ');
-  b.write(orte.map((o) => o.name).join('; '));
+  b.write(kartenFuehrerAuswahl(orte, frage).map((o) => o.name).join('; '));
   return b.toString();
 }
 

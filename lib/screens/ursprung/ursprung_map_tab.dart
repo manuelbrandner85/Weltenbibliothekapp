@@ -6,8 +6,8 @@ import 'package:latlong2/latlong.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/akten/versunkene_welten.dart';
-import '../../data/ursprung_research_sites.dart';
 import '../../widgets/karten/karten_tab.dart';
+import '../../widgets/karten/karten_welten.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../shared/akten/akten_screen.dart';
 import 'ursprung_timeline_screen.dart';
@@ -59,7 +59,7 @@ class UrsprungMapTab extends StatelessWidget {
       body: KartenTab(
         world: WBWorld.ursprung,
         titel: 'Orte des Ursprungs',
-        orte: allUrsprungSites,
+        orte: ursprungOrte,
         kategorien: ursprungKategorien,
         farbe: farbe,
         flaeche: flaeche,

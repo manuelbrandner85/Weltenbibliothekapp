@@ -1,18 +1,18 @@
 // Erweiterung 3: unified "Vier-Welten-Karte" data layer.
 //
-// Adapts the four existing hardcoded marker datasets (Materie, Energie,
-// Vorhang, Ursprung) into ONE list of [UnifiedMapMarker]s grouped into four
-// toggleable map layers -- WITHOUT touching or duplicating the source data.
+// Adapts the places of the four worlds (karten_welten.dart) into ONE list of
+// [UnifiedMapMarker]s grouped into toggleable map layers -- WITHOUT touching
+// or duplicating the source data.
 // The original per-world maps stay fully intact; this only re-projects their
 // data for the shared layered map.
 
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 
-import 'materie_locations.dart';
-import 'vorhang_power_centers.dart';
-import 'ursprung_research_sites.dart';
+import '../widgets/karten/karten_welten.dart';
 import 'energie_kraftorte.dart';
+import 'karten_modell.dart';
+import 'materie_locations.dart';
 
 /// A map layer definition (one per source world).
 class MapLayer {
@@ -112,6 +112,9 @@ class UnifiedMapMarker {
   final String description;
   final List<String> alteNamen;
 
+  /// The whole place with photo, facts and sources.
+  final KartenOrt? ort;
+
   const UnifiedMapMarker({
     required this.layerId,
     required this.name,
@@ -119,62 +122,34 @@ class UnifiedMapMarker {
     this.subtitle,
     required this.description,
     this.alteNamen = const [],
+    this.ort,
   });
 }
 
-/// Builds the full marker set across all four worlds. Pure transformation of
-/// the existing data lists -- safe and side-effect-free.
+/// Builds the full marker set across all four worlds.
 List<UnifiedMapMarker> buildUnifiedMarkers() {
   final out = <UnifiedMapMarker>[];
-
-  // Materie -> Geopolitik-Hotspots
-  for (final m in allMaterieLocations) {
-    out.add(UnifiedMapMarker(
-      layerId: MapLayers.geopolitik.id,
-      name: m.name,
-      position: m.position,
-      subtitle: m.category.name,
-      description: m.description,
-    ));
+  void welt(String welt, List<KartenOrt> orte, {int kurz = 0}) {
+    for (final (i, o) in orte.indexed) {
+      final layer = welt == 'ursprung' && o.category != 'archaeology'
+          ? MapLayers.forschung
+          : MapLayers.forWorld(welt);
+      out.add(UnifiedMapMarker(
+        layerId: layer.id,
+        name: o.name,
+        position: LatLng(o.lat, o.lng),
+        subtitle: kartenKategorie(welt, o.category).label,
+        description: i < kurz ? o.founded : o.description,
+        alteNamen: o.alteNamen,
+        ort: o,
+      ));
+    }
   }
 
-  // Energie -> Kraftorte
-  for (final e in allEnergieLocations) {
-    out.add(UnifiedMapMarker(
-      layerId: MapLayers.kraftorte.id,
-      name: e.name,
-      position: e.position,
-      subtitle: e.category.label,
-      description: e.description,
-      alteNamen: e.alteNamen,
-    ));
-  }
-
-  // Vorhang -> centres of power
-  for (final v in allVorhangCenters) {
-    out.add(UnifiedMapMarker(
-      layerId: MapLayers.symbolorte.id,
-      name: v.name,
-      position: LatLng(v.lat, v.lng),
-      subtitle: v.badge,
-      description: v.description,
-      alteNamen: v.alteNamen,
-    ));
-  }
-
-  // Ursprung -> old places, or labs and living traditions
-  for (final s in allUrsprungSites) {
-    out.add(UnifiedMapMarker(
-      layerId: s.category == 'archaeology'
-          ? MapLayers.historisch.id
-          : MapLayers.forschung.id,
-      name: s.name,
-      position: LatLng(s.lat, s.lng),
-      subtitle: s.badge,
-      description: s.description,
-      alteNamen: s.alteNamen,
-    ));
-  }
-
+  // Materie and Energie keep their short text in the first line.
+  welt('materie', materieOrte, kurz: allMaterieLocations.length);
+  welt('energie', energieOrte, kurz: allEnergieLocations.length);
+  welt('vorhang', vorhangOrte);
+  welt('ursprung', ursprungOrte);
   return out;
 }

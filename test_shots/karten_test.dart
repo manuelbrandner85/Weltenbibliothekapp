@@ -8,12 +8,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:weltenbibliothek/data/karten_orte_mehr.dart';
 import 'package:weltenbibliothek/data/karten_videos.dart';
 import 'package:weltenbibliothek/screens/shared/admin/karten_admin_section.dart';
 import 'package:weltenbibliothek/services/karten_daten_service.dart';
 import 'package:weltenbibliothek/widgets/karten/karten_tab.dart';
 import 'package:weltenbibliothek/widgets/karten/karten_welten.dart';
-import 'package:weltenbibliothek/data/vorhang_power_centers.dart';
+import 'package:weltenbibliothek/data/unified_map_data.dart';
+import 'package:weltenbibliothek/screens/energie/energie_karte_tab_pro.dart';
+import 'package:weltenbibliothek/screens/shared/unified_world_map_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/ursprung_map_tab.dart';
 import 'package:weltenbibliothek/theme/wb_cinematic_tokens.dart';
 
@@ -69,7 +72,7 @@ Widget _vorhangKarte() => Scaffold(
       body: KartenTab(
         world: WBWorld.vorhang,
         titel: 'Machtzentren',
-        orte: allVorhangCenters,
+        orte: vorhangOrte,
         farbe: const Color(0xFFFFDE66),
         flaeche: const Color(0xFF0F0809),
         punkteTitel: 'Zahlen und Eigentümer',
@@ -135,6 +138,63 @@ void main() {
           backgroundColor: Color(0xFF070606),
           body: UrsprungMapTab(vorschau: true),
         ));
+  });
+
+  testWidgets('Energie map with ley lines', (tester) async {
+    await _shot(tester, 'karte_energie',
+        const Scaffold(body: EnergieKarteTabPro(vorschau: true)));
+  });
+
+  testWidgets('menu with all topics', (tester) async {
+    await _shot(tester, 'karte_menue', _materieKarte(), vorher: (t) async {
+      await t.tap(find.text('Themen'));
+    });
+  });
+
+  testWidgets('map of all four worlds', (tester) async {
+    await _shot(tester, 'vier_welten',
+        const UnifiedWorldMapScreen(world: 'energie', kacheln: false),
+        vorher: (t) async {
+      await t.tap(find.text('Welten'));
+      await t.pump(const Duration(milliseconds: 400));
+      for (final l in [MapLayers.symbolorte, MapLayers.historisch]) {
+        await t.tap(find.text(l.label));
+        await t.pump(const Duration(milliseconds: 200));
+      }
+      await t.tap(find.byTooltip('Auswahl schließen'));
+    });
+  });
+
+  testWidgets('four worlds, close up', (tester) async {
+    await _shot(
+        tester,
+        'vier_welten_nah',
+        const UnifiedWorldMapScreen(
+            world: 'energie', lat: 51.2, lon: -1.9, kacheln: false));
+  });
+
+  testWidgets('additional place', (tester) async {
+    final ort = mehrOrte('energie').firstWhere((o) => o.punkte.length > 2);
+    await _shot(
+      tester,
+      'ort_neu',
+      Scaffold(
+        backgroundColor: const Color(0xFF070608),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: KartenOrtText(
+              ort: ort,
+              world: WBWorld.energie,
+              farbe: const Color(0xFFAD22C5),
+              punkteTitel: 'Was dazu bekannt ist',
+              leuteTitel: 'Personen',
+              kategorie: kartenKategorie('energie', ort.category).label,
+            ),
+          ),
+        ),
+      ),
+    );
   });
 
   testWidgets('time slider', (tester) async {
