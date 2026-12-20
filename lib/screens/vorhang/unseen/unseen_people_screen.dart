@@ -519,13 +519,14 @@ class _AskArchiveScreenState extends State<AskArchiveScreen> {
           '${e.title} (${e.sub}): ${e.told} '
               '${e.pro ?? ''} ${e.known}',
       ].join('\n')}',
-      systemPrompt: 'Beantworte die Frage in höchstens vier einfachen '
-          'deutschen Sätzen und nur mit den Einträgen. Erfinde nichts. '
-          'Sag, wer etwas erzählt und was man dazu weiß, aber fälle kein '
-          'Urteil und schreib nicht „belegt“ oder „widerlegt“. '
+      systemPrompt: 'Beantworte die Frage klar und direkt in höchstens fünf '
+          'einfachen deutschen Sätzen und nur mit den Einträgen. Weiche nicht '
+          'aus, auch wenn die Frage unbequem ist: Sag zuerst die Antwort, '
+          'dann was dafür spricht und was dagegen spricht. Trenne Belegtes '
+          'von Behauptetem und sag, wer etwas behauptet. Erfinde nichts. '
           'Passen die Einträge nicht zur Frage, antworte: Dazu steht nichts '
           'im Archiv.',
-      maxTokens: 300,
+      maxTokens: 380,
     );
     if (!mounted) return;
     setState(() {

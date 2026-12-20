@@ -98,11 +98,20 @@ void main() {
       (tester) async {
     await _zeig(tester, SymbolDetailScreen(symbol: symbolNachId('extrem_ss')!));
     expect(find.textContaining('§ 86a StGB'), findsWidgets);
-    expect(find.textContaining('dient allein der Aufklärung'), findsOneWidget);
+    expect(find.textContaining('dienen allein der Aufklärung'), findsOneWidget);
     expect(
         find.textContaining('Schreibmaschine im Kriegsmuseum'), findsWidgets);
     expect(find.text('Ursprung ansehen'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('neue verbotene Zeichen: Hamas und PKK mit Hinweis',
+      (tester) async {
+    for (final id in ['extrem_hamas', 'extrem_pkk']) {
+      await _zeig(tester, SymbolDetailScreen(symbol: symbolNachId(id)!));
+      expect(find.textContaining('§ 86a StGB'), findsWidgets, reason: id);
+      expect(tester.takeException(), isNull, reason: id);
+    }
   });
 
   testWidgets('Liste lässt sich nach Kultur filtern und umschalten',

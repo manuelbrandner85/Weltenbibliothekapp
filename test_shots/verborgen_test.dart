@@ -33,7 +33,7 @@ void main() {
   final seiten = <String, (Widget, double)>{
     'darknet': (const DarknetScreen(), 2340),
     'oberflaeche': (const OberflaecheScreen(), 2340),
-    'tueren': (const TuerenScreen(), 2800),
+    'tueren': (const TuerenScreen(), 7200),
     'darknet_akten': (const DarknetAktenScreen(), 2340),
     'silkroad': (VerborgenFallScreen(fall: darknetAkten.first), 4200),
     'cicada': (VerborgenFallScreen(fall: darknetLegenden.first), 4800),

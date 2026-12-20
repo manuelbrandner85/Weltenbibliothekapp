@@ -650,9 +650,13 @@ const grosseFragen = <GrosseFrage>[
             'Hologramm.\n\nTalbot erklärte damit auch Wunderheilungen, '
             'Nahtoderlebnisse und Gedankenübertragung. Wenn jeder Teil das Ganze '
             'enthält, so sein Gedanke, dann ist nichts wirklich getrennt. Er '
-            'starb schon 1992, mit 38 Jahren. Sein Buch ist noch geschützt, '
-            'darum liest du hier nur davon.',
+            'starb schon 1992, mit 38 Jahren. Sein Buch ist noch geschützt. Beim '
+            'Internet Archive kannst du es mit einem kostenlosen Konto '
+            'ausleihen, der Link steht unten.',
         quellen: [
+          AktenQuelle(
+              'Internet Archive: Das Buch ausleihen (englisch, Konto nötig)',
+              'https://archive.org/details/holographicunive0000mich'),
           AktenQuelle('Wikipedia, englisch: Michael Talbot',
               'https://en.wikipedia.org/wiki/Michael_Talbot_(author)'),
           AktenQuelle('Wikipedia, englisch: Holonomic brain theory',

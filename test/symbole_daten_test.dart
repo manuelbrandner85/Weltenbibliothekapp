@@ -113,16 +113,16 @@ void main() {
       for (final id in [
         'extrem_hakenkreuz', 'extrem_ss', 'extrem_sonne', 'extrem_odal', //
         'extrem_keltenkreuz', 'extrem_is', 'wolfsangel', 'extrem_zahlen',
-        'extrem_reichsflagge',
+        'extrem_reichsflagge', 'extrem_hamas', 'extrem_pkk',
       ]) {
         expect(symbolNachId(id)!.rechtshinweis, isTrue, reason: id);
       }
       for (final s in alleSymbole) {
-        // A photo of a real thing with its story, never the plain sign.
+        // A photo of a real thing with its story first; a clear drawing
+        // may stand next to it, never a bare font sign.
         if (!s.rechtshinweis && !s.id.startsWith('extrem_')) continue;
         expect(s.bild!.foto, isTrue, reason: s.id);
         expect(s.bild!.zeigt, isNotEmpty, reason: s.id);
-        expect(s.zeichnung, isNull, reason: s.id);
         expect(s.zeichen, isEmpty, reason: s.id);
         expect(s.asset, isEmpty, reason: s.id);
       }

@@ -576,6 +576,14 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     tab: 'Trommel',
     leader: 'Schamanen-Reise',
   ),
+  'Pflanzen der Visionen': SpiritToolInfo(
+    subtitle: 'Rituale, Wirkung, Gefahren',
+    help:
+        'Ayahuasca, Zauberpilze, Peyote und andere Pflanzen der Schamanen: Geschichte, Wirkung, Gefahren und was in Deutschland erlaubt ist. Ohne Rezepte.',
+    words: 'entheogen ayahuasca pilze peyote kaktus rausch pflanze schamane',
+    tab: 'Pflanzen',
+    leader: 'Schamanen-Reise',
+  ),
   'Geburtshoroskop 360°': SpiritToolInfo(
     subtitle: 'Dein Himmel bei der Geburt',
     help:

@@ -3,6 +3,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/heilkunde/alltag.dart';
+import '../../../data/heilkunde/entheogene.dart';
 import '../../../data/heilkunde/ernaehrung.dart';
 import '../../../data/heilkunde/hausmittel.dart';
 import '../../../data/heilkunde/heilkunde_modell.dart';
@@ -17,6 +18,7 @@ import 'heilkunde_teile.dart';
 import 'pflanzen_screen.dart';
 import 'studien_screen.dart';
 import 'tagesplan_screen.dart';
+import 'visionen_screen.dart';
 import 'wissen_screens.dart';
 
 class HeilkundeScreen extends StatelessWidget {
@@ -59,6 +61,13 @@ class HeilkundeScreen extends StatelessWidget {
             titel: 'Heilkunde der Völker',
             text: 'Vom alten Ägypten bis Australien',
             onTap: () => heilGeh(context, const TraditionenScreen()),
+          ),
+          JlBildZeile(
+            bild: visionsPflanzen.first.bild,
+            titel: 'Pflanzen der Visionen',
+            text: '${visionsPflanzen.length} Pflanzen der Schamanen: Rituale, '
+                'Wirkung, Gefahren',
+            onTap: () => heilGeh(context, const VisionenScreen()),
           ),
           JlBildZeile(
             bild: ernaehrungThemen.first.bild,

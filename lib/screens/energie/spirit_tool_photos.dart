@@ -53,6 +53,7 @@ const Map<String, String> kSpiritToolPhotos = {
   'Ahnenarbeit': 'ahnenarbeit',
   'Schamanen-Reise': 'schamanen_reise',
   'Trommel-Timer': 'trommel_timer',
+  'Pflanzen der Visionen': 'tools/ursprung_heilkunde',
   'Geburtshoroskop 360°': 'geburtshoroskop',
   'Human Design': 'human_design',
   'Runen-Orakel': 'runen_orakel',

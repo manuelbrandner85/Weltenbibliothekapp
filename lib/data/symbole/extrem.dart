@@ -38,6 +38,14 @@ const symboleExtrem = <Symbolzeichen>[
       foto: true,
       gross: true,
     ),
+    zeichnung: Symbolbild(
+      'Hakenkreuz.svg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Hakenkreuz.svg/500px-Hakenkreuz.svg.png',
+      urheber: 'RootOfAllLight',
+      lizenz: 'CC BY-SA 4.0',
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -67,6 +75,14 @@ const symboleExtrem = <Symbolzeichen>[
       zeigt:
           'Schreibmaschine im Kriegsmuseum der Lofoten in Norwegen. Die SS ließ sich eine eigene Taste mit ihrem Abzeichen einbauen',
       foto: true,
+      gross: true,
+    ),
+    zeichnung: Symbolbild(
+      'Schutzstaffel Abzeichen.svg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Schutzstaffel_Abzeichen.svg/500px-Schutzstaffel_Abzeichen.svg.png',
+      urheber: 'R-41',
+      lizenz: 'Public domain',
       gross: true,
     ),
     rechtshinweis: true,
@@ -99,6 +115,14 @@ const symboleExtrem = <Symbolzeichen>[
       zeigt:
           'Das Bodenornament im Nordturm der Wewelsburg, heute Teil der Gedenkstätte',
       foto: true,
+      gross: true,
+    ),
+    zeichnung: Symbolbild(
+      'Black Sun.svg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Black_Sun.svg/500px-Black_Sun.svg.png',
+      urheber: 'Ratatosk',
+      lizenz: 'CC BY-SA 2.0 de',
       gross: true,
     ),
     rechtshinweis: true,
@@ -195,6 +219,14 @@ const symboleExtrem = <Symbolzeichen>[
       zeigt: 'Alter Grenzstein im Deister bei Hannover',
       foto: true,
     ),
+    zeichnung: Symbolbild(
+      'Wolfsangel.svg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Wolfsangel.svg/500px-Wolfsangel.svg.png',
+      urheber: 'MesserWoland',
+      lizenz: 'CC BY-SA 3.0',
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -256,6 +288,91 @@ const symboleExtrem = <Symbolzeichen>[
       zeigt: 'Ein US-Soldat mit einer erbeuteten Fahne im Irak, März 2008',
       foto: true,
     ),
+    zeichnung: Symbolbild(
+      'Islamic State flag.svg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Islamic_State_flag.svg/500px-Islamic_State_flag.svg.png',
+      urheber: 'Yo',
+      lizenz: 'Public domain',
+      gross: true,
+    ),
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_hamas',
+    name: 'Fahne und Stirnband der Hamas',
+    weitere: ['Grüne Fahne mit Glaubensbekenntnis'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.orient,
+    herkunft: 'Islamistische Hamas, gegründet 1987 in Gaza',
+    bedeutung: 'Grüne Fahnen und Stirnbänder mit dem islamischen '
+        'Glaubensbekenntnis sind das Erkennungszeichen der Hamas und ihres '
+        'bewaffneten Arms, der Qassam-Brigaden. Die Organisation verübte am '
+        '7. Oktober 2023 den Überfall auf Israel mit rund 1200 Toten.',
+    heute: 'In Deutschland seit November 2023 verboten (Betätigungsverbot). '
+        'Ihre Kennzeichen fallen unter § 86a StGB. Die EU führt die Hamas als '
+        'Terrororganisation.',
+    wo: 'In Berichten über den Nahostkonflikt',
+    erzaehlt: 'Die Fahne sei nur ein Zeichen des Glaubens.',
+    bekannt: 'Das Glaubensbekenntnis selbst ist nicht verboten und steht auch '
+        'auf der Fahne Saudi-Arabiens. Strafbar ist es, die Zeichen der Hamas '
+        'zu zeigen, um für sie zu werben.',
+    aehnlich: ['schahada', 'extrem_is'],
+    such: ['terror', 'verboten', 'fahne', 'nahost', '86a'],
+    wiki: 'Hamas',
+    wikidata: 'Q38799',
+    bild: Symbolbild(
+      'Pro Hamas Rally in Damascus.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pro_Hamas_Rally_in_Damascus.jpg/500px-Pro_Hamas_Rally_in_Damascus.jpg',
+      urheber: 'Thephotostrand',
+      lizenz: 'CC BY 2.0',
+      zeigt: 'Kundgebung für die Hamas in Damaskus mit grünen Stirnbändern '
+          'und Fahnen',
+      foto: true,
+    ),
+    rechtshinweis: true,
+  ),
+  Symbolzeichen(
+    id: 'extrem_pkk',
+    name: 'Fahne der PKK',
+    weitere: ['Roter Stern im gelben Kreis'],
+    gruppe: 'extrem',
+    kultur: SymbolKultur.orient,
+    herkunft: 'Arbeiterpartei Kurdistans (PKK), gegründet 1978',
+    bedeutung: 'Ein roter Stern in einem gelben Kreis auf rotem Grund steht '
+        'für die PKK, die jahrzehntelang bewaffnet gegen den türkischen Staat '
+        'kämpfte. Oft ist auch ihr Gründer Abdullah Öcalan abgebildet.',
+    heute: 'In Deutschland seit 1993 verboten, ihre Kennzeichen fallen unter '
+        '§ 86a StGB. 2025 erklärte die PKK ihre Auflösung, das Verbot gilt '
+        'weiter.',
+    wo: 'Auf Demonstrationen, oft abgeklebt',
+    erzaehlt: 'Jedes kurdische Zeichen sei verboten.',
+    bekannt: 'Die kurdischen Farben Rot, Weiß, Grün mit gelber Sonne sind '
+        'erlaubt. Verboten sind nur die Zeichen der PKK und ihrer '
+        'Ableger.',
+    aehnlich: ['roter_stern', 'hammer_sichel'],
+    such: ['verboten', 'fahne', 'kurden', 'türkei', '86a'],
+    wiki: 'Arbeiterpartei Kurdistans',
+    wikidata: 'Q152220',
+    bild: Symbolbild(
+      'DSC00241 PKK Logo noch nicht überklebt Demo 2016 FFM ed01.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/DSC00241_PKK_Logo_noch_nicht_%C3%BCberklebt_Demo_2016_FFM_ed01.jpg/500px-DSC00241_PKK_Logo_noch_nicht_%C3%BCberklebt_Demo_2016_FFM_ed01.jpg',
+      urheber: 'X-angel',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Demonstration in Frankfurt 2016, im Kasten das noch nicht '
+          'abgeklebte Zeichen der PKK',
+      foto: true,
+    ),
+    zeichnung: Symbolbild(
+      "Flag of Kurdistan Workers' Party.svg",
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Flag_of_Kurdistan_Workers%27_Party.svg/500px-Flag_of_Kurdistan_Workers%27_Party.svg.png',
+      urheber: 'Herrn',
+      lizenz: 'CC BY-SA 3.0',
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -288,6 +405,14 @@ const symboleExtrem = <Symbolzeichen>[
       zeigt:
           'Fahne aus dem Kaiserreich, um 1917, im Braunschweigischen Landesmuseum',
       foto: true,
+      gross: true,
+    ),
+    zeichnung: Symbolbild(
+      'War ensign of Germany (1938–1945).svg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/War_ensign_of_Germany_%281938%E2%80%931945%29.svg/500px-War_ensign_of_Germany_%281938%E2%80%931945%29.svg.png',
+      urheber: 'Unbekannt',
+      lizenz: 'Public domain',
       gross: true,
     ),
     rechtshinweis: true,

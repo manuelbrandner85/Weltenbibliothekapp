@@ -19,6 +19,7 @@ class Fund {
   final String herkunft;
 
   /// The edition may still be protected here: quoted and linked, not shown.
+  /// The link opens the archive page, where it can be read or borrowed.
   final bool nurLink;
 
   String get url => 'https://archive.org/details/$id';

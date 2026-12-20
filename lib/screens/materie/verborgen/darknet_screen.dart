@@ -223,7 +223,20 @@ class _TuerenScreenState extends State<TuerenScreen> {
                       color: verborgenGold, fontSize: 16, height: 1.5)),
             ),
           const SizedBox(height: 8),
-          for (final t in gepruefteTueren) _tuer(t),
+          for (final t in gepruefteTueren)
+            if (!t.briefkasten) _tuer(t),
+          const SizedBox(height: 24),
+          const Text('Briefkästen für Hinweisgeber', style: verborgenName),
+          const SizedBox(height: 6),
+          const Text(
+              'Über SecureDrop erreichen Hinweisgeber Redaktionen, ohne Spuren '
+              'zu hinterlassen. Die Redaktion sieht weder Namen noch Adresse. '
+              'Am sichersten ist der Tor-Browser auf einem eigenen Gerät, nicht '
+              'das Handy der Arbeit.',
+              style: verborgenText),
+          const SizedBox(height: 8),
+          for (final t in gepruefteTueren)
+            if (t.briefkasten) _tuer(t),
         ],
       );
 

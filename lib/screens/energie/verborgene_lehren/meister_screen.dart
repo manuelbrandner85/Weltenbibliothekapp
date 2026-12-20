@@ -86,7 +86,7 @@ class MeisterScreen extends StatelessWidget {
                         'App übertragen.',
                         style: lehrSoft),
                     if (w.fund.nurLink)
-                      QuelleLink(w.fund.titel, w.fund.url)
+                      AusleiheKnopf(w.fund.id)
                     else
                       OriginalKnopf.fund(w.fund, satz: w.original),
                   ],

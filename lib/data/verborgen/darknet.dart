@@ -153,6 +153,7 @@ class VerborgenTuer {
     required this.beleg,
     this.belegText = 'Die Adresse schickt die offizielle Website selbst mit',
     this.moreHosts = const [],
+    this.briefkasten = false,
   });
 
   final String id;
@@ -167,9 +168,15 @@ class VerborgenTuer {
   final String beleg;
   final String belegText;
   final List<String> moreHosts;
+
+  /// A SecureDrop box where sources reach a newsroom unseen.
+  final bool briefkasten;
 }
 
 const _eigeneSeite = 'Die Adresse steht auf der eigenen Seite';
+
+const _secureDrop =
+    'Die Adresse steht im SecureDrop-Verzeichnis der Freedom of the Press Foundation und auf der Hinweisseite der Redaktion';
 
 const gepruefteTueren = <VerborgenTuer>[
   VerborgenTuer(
@@ -318,5 +325,148 @@ const gepruefteTueren = <VerborgenTuer>[
         'http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/',
     normal: 'https://www.torproject.org/',
     beleg: 'https://www.torproject.org/',
+  ),
+  VerborgenTuer(
+    id: 'archivetoday',
+    name: 'Archive Today',
+    satz:
+        'Speichert Webseiten so, wie sie in einem Moment aussahen, auch wenn sie später gelöscht werden.',
+    onion:
+        'http://archiveiya74codqgiixo33q62qlrqtkgmcitqx5u2oeqnmn5bpcbiyd.onion/',
+    normal: 'https://archive.ph/',
+    beleg: 'https://archive.ph/',
+  ),
+  VerborgenTuer(
+    id: 'onionshare',
+    name: 'OnionShare',
+    satz: 'Werkzeug, mit dem man Dateien anonym über das Tor-Netz weitergibt.',
+    onion:
+        'http://lldan5gahapx5k7iafb3s4ikijc4ni7gx5iywdflkba5y2ezyg6sjgyd.onion/',
+    normal: 'https://onionshare.org/',
+    beleg: 'https://onionshare.org/',
+  ),
+  VerborgenTuer(
+    id: 'whonix',
+    name: 'Whonix',
+    satz: 'Betriebssystem, das jede Verbindung durch das Tor-Netz zwingt.',
+    onion:
+        'http://www.dds6qkxpwdeubwucdiaord2xgbbeyds25rbsgr73tbfpqpt4a6vjwsyd.onion/',
+    normal: 'https://www.whonix.org/',
+    beleg: 'https://www.whonix.org/',
+  ),
+  VerborgenTuer(
+    id: 'sd_spiegel',
+    name: 'Der Spiegel',
+    satz:
+        'Briefkasten des Nachrichtenmagazins aus Hamburg für vertrauliche Hinweise.',
+    onion:
+        'http://q6vdlj2ukulrqk37piqgxucpcwtxzdjhvjzqrfbevuhrzimsgjltmpqd.onion/',
+    normal: 'https://www.spiegel.de/',
+    beleg:
+        'https://www.spiegel.de/extra/so-nehmen-informanten-sicheren-kontakt-zum-spiegel-auf-a-1030502.html',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_sz',
+    name: 'Süddeutsche Zeitung',
+    satz: 'Briefkasten der Zeitung, die mit den Panama Papers bekannt wurde.',
+    onion:
+        'http://udhauo3m3fh7v6yfiuornjzxn3fh6vlp4ooo3wogvghcnv5xik6mnayd.onion/',
+    normal: 'https://www.sueddeutsche.de/',
+    beleg: 'https://www.sueddeutsche.de/projekte/kontakt/',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_guardian',
+    name: 'The Guardian',
+    satz:
+        'Briefkasten der britischen Zeitung, die die Snowden-Akten veröffentlichte.',
+    onion:
+        'http://xp44cagis447k3lpb4wwhcqukix6cgqokbuys24vmxmbzmaq2gjvc2yd.onion/',
+    normal: 'https://www.theguardian.com/',
+    beleg: 'https://www.theguardian.com/securedrop',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_nyt',
+    name: 'The New York Times',
+    satz: 'Briefkasten der Zeitung aus New York.',
+    onion:
+        'http://ej3kv4ebuugcmuwxctx5ic7zxh73rnxt42soi3tdneu2c2em55thufqd.onion/',
+    normal: 'https://www.nytimes.com/',
+    beleg: 'https://www.nytimes.com/tips',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_wapo',
+    name: 'The Washington Post',
+    satz: 'Briefkasten der Zeitung, die einst den Watergate-Skandal aufdeckte.',
+    onion:
+        'http://vfnmxpa6fo4jdpyq3yneqhglluweax2uclvxkytfpmpkp5rsl75ir5qd.onion/',
+    normal: 'https://www.washingtonpost.com/',
+    beleg: 'https://www.washingtonpost.com/securedrop',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_propublica',
+    name: 'ProPublica',
+    satz: 'Briefkasten der gemeinnützigen Recherche-Redaktion aus New York.',
+    onion:
+        'http://33xu4yhum2eiisxm6fntaslayop76fvaqgt3ak5dakdm3t7cub25cead.onion/',
+    normal: 'https://www.propublica.org/',
+    beleg: 'https://www.propublica.org/tips',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_ft',
+    name: 'Financial Times',
+    satz: 'Briefkasten der Wirtschaftszeitung aus London.',
+    onion:
+        'http://nqu6crmtnzs2hs5abo2uqni53yqsnnwqnerdxuzyz5yxairxlzjzt6yd.onion/',
+    normal: 'https://www.ft.com/',
+    beleg: 'https://www.ft.com/news-tips/',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_bloomberg',
+    name: 'Bloomberg News',
+    satz: 'Briefkasten der Finanznachrichten-Agentur.',
+    onion:
+        'http://ogdwaroarq4p6rnfn2hl4crvldyruyc2g24435qtxmd3twhevg7dsqid.onion/',
+    normal: 'https://www.bloomberg.com/',
+    beleg: 'https://www.bloomberg.com/tips/',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_forbidden',
+    name: 'Forbidden Stories',
+    satz:
+        'Netzwerk, das die Recherchen bedrohter und ermordeter Journalisten weiterführt.',
+    onion:
+        'http://fg25fqpu2dnxp24xs3jlcley4hp2inshpzek44q3czkhq3zffoqk26id.onion/',
+    normal: 'https://forbiddenstories.org/',
+    beleg: 'https://forbiddenstories.org/safebox-network-tutorial/',
+    belegText: _secureDrop,
+    briefkasten: true,
+  ),
+  VerborgenTuer(
+    id: 'sd_whistleblower_aid',
+    name: 'Whistleblower Aid',
+    satz:
+        'Anwälte, die Hinweisgeber vertreten, etwa die Facebook-Hinweisgeberin Frances Haugen.',
+    onion:
+        'http://kogbxf4ysay2qzozmg7ar45ijqmj2vxrwqa4upzqq2i7sqj7wv7wcdqd.onion/',
+    normal: 'https://whistlebloweraid.org/',
+    beleg: 'https://whistlebloweraid.org/become-a-whistleblower/securedrop/',
+    belegText: _secureDrop,
+    briefkasten: true,
   ),
 ];
