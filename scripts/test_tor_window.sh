@@ -13,7 +13,7 @@ emulator -avd tor -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshad
 timeout 300 adb wait-for-device
 timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done'
 adb root; sleep 3; adb wait-for-device
-adb install -r build/app/outputs/flutter-apk/app-debug.apk
+adb install -r build/app/outputs/flutter-apk/app-release.apk
 PKG=com.myapp.mobile
 adb logcat -c
 
