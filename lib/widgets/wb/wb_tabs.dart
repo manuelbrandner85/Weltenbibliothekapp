@@ -47,9 +47,7 @@ class _WBTabsState extends State<WBTabs> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         final i = widget.selected;
-        final c = i >= 0 && i < _keys.length
-            ? _keys[i].currentContext
-            : null;
+        final c = i >= 0 && i < _keys.length ? _keys[i].currentContext : null;
         if (c == null) return;
         Scrollable.maybeOf(c)?.position.ensureVisible(
               c.findRenderObject()!,
