@@ -1482,8 +1482,8 @@ class _NoticeArea extends StatelessWidget {
           card = CallNoticeCard(
             icon: Icons.notes_rounded,
             text: '${d.firstName} möchte nach dem Anruf eine Zusammenfassung. '
-                'Dafür schreiben eure Handys das Gespräch im Hintergrund mit. '
-                'Auf keinem Server wird etwas davon gespeichert.',
+                'Dafür schreibt eine KI im Internet euer Gespräch mit. '
+                'Ton und Text speichern wir auf keinem Server.',
             action: 'Zustimmen',
             onAction: onAcceptSummary,
             secondary: 'Nein danke',
@@ -1867,8 +1867,8 @@ class _MoreSheet extends StatelessWidget {
               'Warte auf die Zustimmung von ${d.firstName}',
             SummaryConsentState.peerAsks =>
               '${d.firstName} hat gefragt. Tippe, um zuzustimmen.',
-            _ => 'Nur wenn ${d.firstName} auch zustimmt. Nichts wird '
-                'auf einem Server gespeichert.',
+            _ => 'Nur wenn ${d.firstName} auch zustimmt. Eine KI im '
+                'Internet schreibt mit, wir speichern nichts auf einem Server.',
           };
     const titleStyle = TextStyle(color: CallInk.parchment, fontSize: 16);
     const subStyle = TextStyle(color: CallInk.muted, fontSize: 13, height: 1.3);
