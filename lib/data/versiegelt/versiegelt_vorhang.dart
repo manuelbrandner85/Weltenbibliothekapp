@@ -83,7 +83,8 @@ const versiegeltVorhang = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/narrativeofvoyag00hast/manifest.json',
         start: 13,
-        satz: 'Ein Überlebender erzählt, wie sie ankamen und vergeblich nach der '
+        satz:
+            'Ein Überlebender erzählt, wie sie ankamen und vergeblich nach der '
             'Stadt suchten.',
       ),
       OriginalWerk(
