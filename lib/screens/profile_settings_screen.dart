@@ -1542,7 +1542,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Kein $worldName-Profil',
+            worldName == 'Profil'
+                ? 'Noch kein Profil'
+                : 'Kein $worldName-Profil',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -1551,7 +1553,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Erstelle ein Profil, um alle Features zu nutzen',
+            'Damit kannst du schreiben, anrufen und Punkte sammeln.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
@@ -1965,7 +1967,8 @@ class _GenderCardState extends State<_GenderCard> {
         border: Border.all(color: const Color(0x33FFB84A)),
       ),
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-      child: Column(
+      // The rows paint their ripples on this, not below the box.
+      child: Material(type: MaterialType.transparency, child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -2015,7 +2018,7 @@ class _GenderCardState extends State<_GenderCard> {
               },
             ),
         ],
-      ),
+      )),
     );
   }
 }

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'wb_box_decoration.dart';
 
 /// Row of tabs that scrolls sideways when the names need more room.
-class WBTabs extends StatelessWidget {
+class WBTabs extends StatefulWidget {
   const WBTabs({
     super.key,
     required this.world,
@@ -19,21 +19,62 @@ class WBTabs extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   @override
+  State<WBTabs> createState() => _WBTabsState();
+}
+
+class _WBTabsState extends State<WBTabs> {
+  late var _keys = _newKeys();
+
+  List<GlobalKey> _newKeys() => [for (final _ in widget.labels) GlobalKey()];
+
+  @override
+  void initState() {
+    super.initState();
+    _showSelected(Duration.zero);
+  }
+
+  @override
+  void didUpdateWidget(WBTabs old) {
+    super.didUpdateWidget(old);
+    if (_keys.length != widget.labels.length) _keys = _newKeys();
+    if (old.selected != widget.selected) {
+      _showSelected(const Duration(milliseconds: 220));
+    }
+  }
+
+  /// Brings the chosen name fully into view when the row is too wide.
+  void _showSelected(Duration time) =>
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final i = widget.selected;
+        final c = mounted && i >= 0 && i < _keys.length
+            ? _keys[i].currentContext
+            : null;
+        if (c == null) return;
+        Scrollable.maybeOf(c)?.position.ensureVisible(
+              c.findRenderObject()!,
+              alignment: 0.5,
+              duration: time,
+              curve: Curves.easeOut,
+            );
+      });
+
+  @override
   Widget build(BuildContext context) {
-    final accent = context.wb.palette(world).primary;
+    final accent = context.wb.palette(widget.world).primary;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
-          for (var i = 0; i < labels.length; i++)
+          for (var i = 0; i < widget.labels.length; i++)
             Semantics(
+              key: _keys[i],
               button: true,
               selected: i == selected,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () {
                   HapticFeedback.selectionClick();
-                  onSelected(i);
+                  widget.onSelected(i);
                 },
                 child: Container(
                   height: 44,
@@ -43,17 +84,17 @@ class WBTabs extends StatelessWidget {
                     border: Border(
                       bottom: BorderSide(
                         width: 2,
-                        color: i == selected ? accent : Colors.transparent,
+                        color: i == widget.selected ? accent : Colors.transparent,
                       ),
                     ),
                   ),
                   child: Text(
-                    labels[i],
+                    widget.labels[i],
                     style: TextStyle(
-                      color: i == selected ? Colors.white : Colors.white60,
+                      color: i == widget.selected ? Colors.white : Colors.white60,
                       fontSize: 16,
                       fontWeight:
-                          i == selected ? FontWeight.w600 : FontWeight.w400,
+                          i == widget.selected ? FontWeight.w600 : FontWeight.w400,
                     ),
                   ),
                 ),
