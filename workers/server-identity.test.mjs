@@ -434,6 +434,35 @@ test('the main account is connected with the device after its password', async (
   assert.equal((await run('falsch', { mine: { ...MY_PROFILE, ...main } })).res.status, 403);
 });
 
+test('an optional field the database does not know never stops the save', async () => {
+  const missing = new Set(['birth_first_name', 'birth_middle_names']);
+  const run = async (answer) => {
+    const f = stubFetch((url, init) => {
+      if (init?.method === 'PATCH') return answer(JSON.parse(init.body));
+      return new Response('[]', { status: 200 });
+    });
+    try {
+      const res = await call(handleProfileRoutes, '/api/profile/energie', 'POST',
+        { body: { bio: 'neu', birth_first_name: null, birth_middle_names: null, birth_place: 'Wien' } });
+      return { res, data: await res.json(), writes: f.seen.filter((s) => s.init.method === 'PATCH') };
+    } finally { f.restore(); }
+  };
+  const ok = await run((row) => {
+    const col = Object.keys(row).find((k) => missing.has(k));
+    return col
+      ? new Response(JSON.stringify({ code: 'PGRST204', message: `Could not find the '${col}' column of 'profiles' in the schema cache` }), { status: 400 })
+      : new Response(JSON.stringify([{ ...MY_PROFILE, bio: 'neu' }]), { status: 200 });
+  });
+  assert.equal(ok.res.status, 200);
+  assert.equal(ok.data.success, true);
+  assert.deepEqual(JSON.parse(ok.writes.at(-1).init.body), { bio: 'neu', birth_place: 'Wien' });
+  // Any other fault stays a fault, told in plain words.
+  const bad = await run(() => new Response(JSON.stringify({ code: '23514', message: 'violates check constraint' }), { status: 400 }));
+  assert.equal(bad.res.status, 400);
+  assert.equal(bad.writes.length, 1);
+  assert.match(bad.data.error, /konnte nicht gespeichert werden/);
+});
+
 test('a bound profile wins over the nameless device row', async () => {
   const real = globalThis.fetch;
   const auto = `user_${'0a1b2c3d'.repeat(4)}`;
