@@ -8,6 +8,7 @@ import '../../../data/hermetic_laws.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// ✨ Hermetischer Rechner – Die 7 Gesetze des Hermes Trismegistos (Kybalion)
 /// Cinema-Stil mit Metatron's Cube / Flower of Life Animation
@@ -102,7 +103,13 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

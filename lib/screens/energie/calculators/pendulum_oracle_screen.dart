@@ -7,6 +7,7 @@ import '../../../services/spirit_diary.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_craft.dart';
 import '../../../widgets/wb/wb_pictures.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// What relief or disappointment about an answer says, and a step for it.
 const _feelings = {
@@ -206,7 +207,13 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     // Oszillation: -1..1 abhaengig vom Controller-Wert.
     final phase = _running ? math.sin(_swing.value * math.pi * 2) : 0.0;
     const maxAngle = 0.5; // Radiant Auslenkung

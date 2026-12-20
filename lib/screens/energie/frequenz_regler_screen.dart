@@ -5,6 +5,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
 import '../../services/tone_wav.dart';
 import '../../widgets/lektion/lektion_quellen.dart';
+import '../../widgets/restriction_gate.dart';
 
 /// Frequenz-Generator: one tone, freely set with a slider.
 ///
@@ -136,7 +137,13 @@ class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bgDeep,

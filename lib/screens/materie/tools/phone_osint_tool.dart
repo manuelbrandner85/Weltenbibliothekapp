@@ -10,6 +10,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../utils/wb_error_text.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // E — Telefon-OSINT
@@ -123,7 +124,13 @@ class _PhoneOsintToolState extends State<PhoneOsintTool> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),

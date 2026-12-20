@@ -9,6 +9,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../utils/osint_result_share.dart';
 import '../../../utils/wb_network_image.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // M-X1 — Person / Entitäts-Recherche (öffentliche Wissensquellen)
@@ -153,7 +154,13 @@ class _PersonOsintToolState extends State<PersonOsintTool> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final s = _summary;
     final thumb = (s?['thumbnail']?['source'])?.toString();
     final pageUrl = (s?['content_urls']?['desktop']?['page'])?.toString();

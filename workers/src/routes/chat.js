@@ -1,9 +1,9 @@
 import { handleUpload, rateLimitKey } from '../../media.mjs';
 import { checkPreviewUrl, fetchPreview } from '../lib/link-preview.js';
-import { getActiveRestrictionScopes } from '../lib/admin-helpers.js';
+import { getActiveRestrictionScopes, logAudit, outOfReach } from '../lib/admin-helpers.js';
 import { chatMessageType } from '../lib/chat-media.js';
 import { verifyAdminCaller, verifyAnonJwt } from '../lib/auth.js';
-import { allowed, clampInt, pgValue, resolveActor } from '../lib/actor.js';
+import { allowed, clampInt, pgValue, profileForUid, resolveActor } from '../lib/actor.js';
 import { freeNameAllowed, isStaffRole, reservedName } from '../lib/names.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { isAutoName } from '../lib/person-name.js';
@@ -20,10 +20,16 @@ const LOGIN_AGAIN = 'Bitte melde dich neu an, dann klappt der Chat wieder.';
  * Otherwise the verified caller (Supabase token) must own the message: same
  * user_id, or for old rows without user_id the caller's profile name.
  */
-export async function chatModerationAccess(request, env, body, existing, actor, verify = verifyAdminCaller) {
+export async function chatModerationAccess(request, env, body, existing, actor, verify = verifyAdminCaller, profileOf = profileForUid) {
   if (body && body.isAdmin === true) {
     const caller = await verify(request, env).catch(() => null);
-    if (caller) return { allowed: true, asAdmin: true };
+    if (caller) {
+      const author = existing?.user_id ? await profileOf(env, String(existing.user_id)).catch(() => null) : null;
+      if (outOfReach(caller, author?.role, author?.id)) {
+        return { allowed: false, status: 403, message: 'Das geht bei dieser Person nicht: gleicher oder höherer Rang.' };
+      }
+      return { allowed: true, asAdmin: true, caller };
+    }
     return { allowed: false, status: 403, message: 'Nur Moderatoren dürfen fremde Nachrichten ändern.' };
   }
   if (!actor || !actor.uid) return { allowed: false, status: 401, message: LOGIN_AGAIN };
@@ -329,6 +335,13 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           const existingMsg = checkData[0];
           const access = await chatModerationAccess(request, env, body, existingMsg, actor);
           if (!access.allowed) return errorResponse(access.message, access.status);
+          if (access.asAdmin) {
+            logAudit({ apikey: svcKey, Authorization: `Bearer ${svcKey}` }, {
+              admin_username: access.caller?.username, action: 'chat_delete',
+              target_id: existingMsg.user_id, target_username: existingMsg.username,
+              details: { message_id: messageId },
+            });
+          }
         }
 
         // HARD-DELETE statt Soft-Delete:

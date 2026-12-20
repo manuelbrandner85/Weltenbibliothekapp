@@ -11,6 +11,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../data/erklaert/archiv_beispiel.dart';
 import '../shared/akten/akten_screen.dart';
+import '../../widgets/restriction_gate.dart';
 
 class _Source {
   final String title;
@@ -454,7 +455,13 @@ class _AdditionalSourcesScreenState extends State<AdditionalSourcesScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final filtered = _filtered;
     return WBScaffold(
       backgroundColor: _bg,

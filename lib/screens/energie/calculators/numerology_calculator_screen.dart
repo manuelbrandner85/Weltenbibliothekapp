@@ -35,6 +35,7 @@ import '../../../widgets/wb/wb_panel.dart';
 import '../pair_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/restriction_gate.dart';
 
 part 'numerology_calculator_screen/widgets_1.dart';
 part 'numerology_calculator_screen/widgets_2.dart';
@@ -127,7 +128,13 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     const primaryColor = Color(0xFF9E38FF);
     const secondaryColor = Color(0xFFBB85FF);
     const accentCyan = Color(0xFF40C4FF);

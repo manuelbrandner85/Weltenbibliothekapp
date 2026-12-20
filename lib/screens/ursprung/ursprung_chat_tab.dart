@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb_empty_text.dart';
+import '../../widgets/restriction_gate.dart';
 
 class UrsprungChatTab extends StatefulWidget {
   const UrsprungChatTab({super.key});
@@ -124,7 +125,13 @@ class _UrsprungChatTabState extends State<UrsprungChatTab> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'chat',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return Container(
       color: Colors.transparent,
       child: Column(

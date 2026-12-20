@@ -46,6 +46,7 @@ function view({ mine = 'accepted', status = 'active', createdBy = YOU, ago = 60_
 function database(answer, take = 'ok') {
   const seen = [];
   globalThis.fetch = async (url, init) => {
+    if (/\/(profiles|user_restrictions)\?/.test(String(url))) return new Response('[]');
     seen.push({ url: String(url), body: init?.body ? JSON.parse(init.body) : null });
     if (String(url).endsWith('/rest/v1/rpc/call_state')) {
       return new Response(JSON.stringify(answer), { status: 200 });

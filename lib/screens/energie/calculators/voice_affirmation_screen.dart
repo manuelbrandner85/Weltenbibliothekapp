@@ -20,6 +20,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
 import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class VoiceAffirmationScreen extends StatefulWidget {
   const VoiceAffirmationScreen({super.key});
@@ -263,7 +264,13 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,

@@ -17,6 +17,7 @@ import '../../utils/wb_toast.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_ambient.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/restriction_gate.dart';
 
 // ---------------------------------------------------------------------------
 // Datenbank-Helfer
@@ -558,7 +559,13 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

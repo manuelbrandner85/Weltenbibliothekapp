@@ -7,6 +7,7 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tabs.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'kaninchenbau/services/kb_history_service.dart';
+import '../../widgets/restriction_gate.dart';
 
 const _bg = Color(0xFF070808);
 const _title = TextStyle(
@@ -56,7 +57,13 @@ class _RechercheScreenState extends State<RechercheScreen> with _SafeSetState {
       });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return ColoredBox(
       color: _bg,
       child: Column(

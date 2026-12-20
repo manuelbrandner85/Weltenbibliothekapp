@@ -152,25 +152,25 @@ class AccountService {
   // ── Eigene Sperren ─────────────────────────────────────────────────────
 
   /// Liefert { scopes: [...], restrictions: [{scope, reason, expires_at}] }
-  /// der aktiven Sperren des Users. Leere Map bei Fehler.
-  Future<Map<String, dynamic>> getMyRestrictions(
+  /// der aktiven Sperren des Users. null, wenn keine Antwort kam.
+  Future<Map<String, dynamic>?> getMyRestrictions(
       {String? userId, String? username}) async {
+    final qp = <String, String>{
+      if (userId != null && userId.isNotEmpty) 'userId': userId,
+      if (username != null && username.isNotEmpty) 'username': username,
+    };
+    if (qp.isEmpty) return null;
     try {
-      final qp = <String, String>{};
-      if (userId != null && userId.isNotEmpty) qp['userId'] = userId;
-      if (username != null && username.isNotEmpty) qp['username'] = username;
-      if (qp.isEmpty) return {'scopes': [], 'restrictions': []};
       final res = await http
           .get(
-              _u('/api/account/restrictions?${Uri(queryParameters: qp).query}'))
+              _u('/api/account/restrictions?${Uri(queryParameters: qp).query}'),
+              headers: await identityHeaders())
           .timeout(_timeout);
-      if (res.statusCode == 200) {
-        return jsonDecode(res.body) as Map<String, dynamic>;
-      }
-      return {'scopes': [], 'restrictions': []};
+      if (res.statusCode != 200) return null;
+      return jsonDecode(res.body) as Map<String, dynamic>;
     } catch (e) {
       if (kDebugMode) debugPrint('❌ getMyRestrictions: $e');
-      return {'scopes': [], 'restrictions': []};
+      return null;
     }
   }
 

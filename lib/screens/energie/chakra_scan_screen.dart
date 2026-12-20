@@ -13,6 +13,7 @@ import 'chakra_history_screen.dart';
 import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
+import '../../widgets/restriction_gate.dart';
 
 /// 💎 Chakra-Assessment — Fragebogen-basierte Energieanalyse
 class ChakraScanScreen extends StatefulWidget {
@@ -226,7 +227,13 @@ class _ChakraScanScreenState extends State<ChakraScanScreen>
       });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     const accent = Color(0xFF7C4DFF);
     const bg = Color(0xFF0F0D11);
 

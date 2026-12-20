@@ -159,7 +159,7 @@ class LiveShowService extends ChangeNotifier {
   String? get localIdentity => _me;
   bool get attached => _room != null;
   String? get leader => leaderOf();
-  bool get isLeader => _me != null && leader == _me;
+  bool get isLeader => LiveToolsService.leadsWith(leader, _me);
 
   List<LiveQuestion> get questions =>
       _questions.values.toList()..sort((a, b) => a.atMs.compareTo(b.atMs));
@@ -217,7 +217,7 @@ class LiveShowService extends ChangeNotifier {
     }
   }
 
-  bool _fromLeader(String by) => by == leader;
+  bool _fromLeader(String by) => LiveToolsService.leadsWith(leader, by);
 
   bool _apply(Map data, String by, String byName, {int? nowMs}) {
     switch (data['kind']) {

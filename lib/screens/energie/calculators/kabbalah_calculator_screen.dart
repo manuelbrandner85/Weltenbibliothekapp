@@ -11,6 +11,7 @@ import '../../../services/storage_service.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// 🌳 Kabbala-Rechner – Interaktiver Lebensbaum mit 10 Sephiroth
 /// Cinema-Stil mit animiertem Tree of Life (CustomPainter)
@@ -69,7 +70,13 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

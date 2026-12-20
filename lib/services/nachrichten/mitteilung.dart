@@ -8,12 +8,14 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';
 import '../../screens/mein_wissen/forschungsraeume_screen.dart';
 import '../../screens/mein_wissen/themen_wache_screen.dart';
+import '../../screens/shared/private_rooms_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/wissen/wissen_ort.dart';
 import '../../widgets/user_quick_profile_sheet.dart';
 import '../../widgets/werkstatt/werkstatt_auftrag_ansicht.dart';
 import '../app_suche/app_suche_netz.dart';
 import '../app_suche/app_suche_quellen.dart';
+import '../chat/private_room_service.dart';
 import '../live_room.dart';
 import 'neues_im_bestand.dart';
 
@@ -69,7 +71,11 @@ class Mitteilung {
         'new_article' => 'Neuer Artikel',
         'research_watch' => 'Beobachtetes Thema',
         'research_room' => 'Forschungsraum',
-        'livekit_invite' || 'voice_join' || 'voice_started' => 'Livestream',
+        'livekit_invite' ||
+        'voice_join' ||
+        'voice_started' ||
+        'private_live' =>
+          'Livestream',
         'live_reminder' => 'Termin',
         'werkstatt' => 'Werkstatt',
         'neu_buch' => 'Neues Buch',
@@ -94,6 +100,7 @@ class Mitteilung {
         'livekit_invite' ||
         'voice_join' ||
         'voice_started' ||
+        'private_live' ||
         'live_reminder' =>
           Icons.sensors_rounded,
         'werkstatt' => Icons.construction_rounded,
@@ -147,6 +154,18 @@ Future<bool> oeffneMitteilung(
       if (welt.isEmpty) return false;
       await openLive(context, welt);
       return true;
+    case 'private_live':
+      final id = '${data['room_id'] ?? ''}';
+      return id.isEmpty
+          ? false
+          : seite(PrivateRoomChatScreen(
+              room: PrivateRoom(
+                id: id,
+                name: 'Privater Raum',
+                world: welt.isEmpty ? 'materie' : welt,
+                members: const [],
+              ),
+            ));
     case 'chat_message':
     case 'mention':
     case 'reply':

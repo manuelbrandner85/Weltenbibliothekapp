@@ -17,6 +17,7 @@ import '../../../widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../ursprung/mentor_session_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class SpiritProfileScreen extends StatefulWidget {
   const SpiritProfileScreen({super.key});
@@ -157,7 +158,13 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final p = _profile;
     final year = p == null
         ? null

@@ -18,6 +18,7 @@ import '../../../widgets/crystal_widgets.dart';
 import '../../../widgets/spirit_choice.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class MyCrystalsScreen extends StatefulWidget {
   const MyCrystalsScreen({super.key});
@@ -67,7 +68,13 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

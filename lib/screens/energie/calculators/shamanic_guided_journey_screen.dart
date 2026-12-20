@@ -39,6 +39,7 @@ import '../../../widgets/wb/wb_ambient.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../utils/wb_toast.dart';
 import '../krafttiere_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class ShamanicGuidedJourneyScreen extends StatefulWidget {
   const ShamanicGuidedJourneyScreen({super.key});
@@ -376,7 +377,13 @@ class _ShamanicGuidedJourneyScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg(context),

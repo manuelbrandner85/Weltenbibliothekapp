@@ -23,6 +23,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../kaninchenbau/widgets/kb_result_list.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class VersionWatcherScreen extends StatefulWidget {
   const VersionWatcherScreen({super.key, this.query});
@@ -225,7 +226,13 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final isWatched =
         _currentUrl.isNotEmpty && _watchlist.containsKey(_currentUrl);
     return WBScaffold(

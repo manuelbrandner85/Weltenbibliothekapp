@@ -14,6 +14,7 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb_empty_text.dart';
+import '../../../widgets/restriction_gate.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // AncestralWorkToolScreen – 4 Tabs
 //   Tab 0: Ahnen   (eingetragene Ahnen, hinzufügen/bearbeiten)
@@ -62,7 +63,13 @@ class _AncestralWorkToolScreenState extends State<AncestralWorkToolScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _kDarkBg,

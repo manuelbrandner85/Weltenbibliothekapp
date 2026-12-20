@@ -14,6 +14,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
 import '../../wissen/buecher/leser.dart';
+import '../../../widgets/restriction_gate.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // DreamInterpretationToolScreen – 4 Tabs
 //   Tab 0: Neuer Traum      (_NewDreamTab)
@@ -56,7 +57,13 @@ class _DreamInterpretationToolScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),

@@ -72,6 +72,7 @@ test('calls need a signed-in person', async () => {
 test('start asks the database and reports who rings', async () => {
   const calls = [];
   globalThis.fetch = async (url, init) => {
+    if (/\/(profiles|user_restrictions)\?/.test(String(url))) return new Response('[]');
     calls.push(String(url));
     assert.ok(String(url).endsWith('/rest/v1/rpc/call_start'), String(url));
     const args = JSON.parse(init.body);

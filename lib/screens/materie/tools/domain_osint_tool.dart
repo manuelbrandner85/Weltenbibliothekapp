@@ -10,6 +10,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../utils/wb_error_text.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // D — Domain-OSINT
@@ -162,7 +163,13 @@ class _DomainOsintToolState extends State<DomainOsintTool> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final whois = _result?['whois'] as Map<String, dynamic>?;
     final dns = _result?['dns'] as Map<String, dynamic>?;
 

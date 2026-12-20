@@ -1,11 +1,14 @@
-// Private chat rooms (migration v197): only members who accepted an
-// invitation read and write. Only the owner invites; nobody is added
-// without saying yes.
+// Private chat rooms (migrations v197, v214): only members who accepted an
+// invitation read and write, plus the main admin. Only the owner invites;
+// nobody is added without saying yes. The owner has full rights in the own
+// room, names moderators for it and may delete it; the main admin stands
+// above the owner. The database decides every one of these.
 // The worker checks who asks (Supabase token) and calls the database
 // functions with the service role; the tables are closed for direct writes.
-import { verifyAnonJwt } from '../lib/auth.js';
+import { resolveActor } from '../lib/actor.js';
 import { NO_MATCH } from '../lib/dispatch.js';
-import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
+import { errorResponse, jsonResponse } from '../lib/http.js';
+import { privateLiveCount, privateRpc as rpc, syncPrivateLive } from '../lib/private_live.js';
 import { cleanTargets } from './calls.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -17,6 +20,7 @@ export const PRIVATE_PATHS = [
   '/api/private/leave', '/api/private/remove', '/api/private/messages',
   '/api/private/send', '/api/private/delete',
   '/api/private/invitations', '/api/private/respond',
+  '/api/private/delete-room', '/api/private/moderator',
 ];
 
 /** Room name: trimmed, no control characters, 1 to 60 characters. */
@@ -55,18 +59,6 @@ export function ownMediaUrl(raw, origin, userId, type) {
   return u.toString();
 }
 
-async function rpc(env, name, args) {
-  const key = env.SUPABASE_SERVICE_ROLE_KEY;
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(args),
-    signal: AbortSignal.timeout(10000),
-  });
-  if (!r.ok) throw new Error(`supabase ${r.status}`);
-  return r.json();
-}
-
 function answer(result, status = 409) {
   if (result && typeof result === 'object' && !Array.isArray(result) && result.error) {
     return errorResponse(String(result.error), status);
@@ -81,8 +73,9 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
   if (method !== (isGet ? 'GET' : 'POST')) return errorResponse('Methode nicht erlaubt', 405);
   if (!env.SUPABASE_SERVICE_ROLE_KEY) return errorResponse(BUSY, 503);
 
-  const user = await verifyAnonJwt(request, env);
-  const me = user?.role === 'authenticated' ? user?.sub : null;
+  const actor = await resolveActor(request, env);
+  // The profile behind the sign-in: a person may be bound to an older one.
+  const me = actor ? (actor.profileId || actor.uid) : null;
   if (!me || !UUID_RE.test(me)) {
     return errorResponse('Bitte melde dich neu an, dann klappen private Räume.', 401);
   }
@@ -91,10 +84,27 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
     if (!ok.success) return errorResponse('Zu viele Nachrichten in kurzer Zeit. Bitte kurz warten.', 429);
   }
 
+  // A running livestream follows the change: removed people leave, new
+  // moderators get their rights. Never blocks the answer.
+  const follow = (roomId) => {
+    const p = syncPrivateLive(env, roomId).catch((e) => console.error('private live sync', e?.message));
+    if (ctx?.waitUntil) ctx.waitUntil(p);
+    return p;
+  };
+
   try {
     if (path === '/api/private/rooms') {
-      const rooms = await rpc(env, 'private_room_list', { p_me: me });
-      return jsonResponse({ rooms: Array.isArray(rooms) ? rooms : [] });
+      if (me !== actor.uid) await rpc(env, 'private_room_adopt', { p_uid: actor.uid, p_profile: me });
+      const isRoot = actor.profile?.role === 'root_admin';
+      const [rooms, all] = await Promise.all([
+        rpc(env, 'private_room_list', { p_me: me }),
+        isRoot ? rpc(env, 'private_room_all', { p_me: me }) : [],
+      ]);
+      return jsonResponse({
+        me,
+        rooms: Array.isArray(rooms) ? rooms : [],
+        ...(isRoot ? { all_rooms: Array.isArray(all) ? all : [] } : {}),
+      });
     }
     if (path === '/api/private/invitations') {
       const list = await rpc(env, 'private_room_invitations', { p_me: me });
@@ -105,7 +115,12 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
       if (!UUID_RE.test(room)) return errorResponse('Kein Raum.', 400);
       const lim = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '150', 10) || 150, 1), 300);
       const res = await rpc(env, 'private_room_messages_of', { p_me: me, p_room: room, p_limit: lim });
-      return answer(res, 404) || jsonResponse({ room: res.room, messages: Array.isArray(res.messages) ? res.messages : [] });
+      return answer(res, 404) || jsonResponse({
+        me,
+        room: res.room,
+        messages: Array.isArray(res.messages) ? res.messages : [],
+        live: await privateLiveCount(env, room),
+      });
     }
 
     const body = await request.json().catch(() => ({}));
@@ -135,13 +150,35 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
     }
     if (path === '/api/private/leave') {
       await rpc(env, 'private_room_leave', { p_me: me, p_room: room });
+      follow(room);
       return jsonResponse({ ok: true });
+    }
+    if (path === '/api/private/delete-room') {
+      const res = await rpc(env, 'private_room_delete', { p_me: me, p_room: room });
+      const no = answer(res, 403);
+      if (no) return no;
+      follow(room);
+      return jsonResponse({ ok: true });
+    }
+    if (path === '/api/private/moderator') {
+      const member = String(body?.member_id || '');
+      if (!UUID_RE.test(member)) return errorResponse('Keine Person.', 400);
+      const res = await rpc(env, 'private_room_set_moderator', {
+        p_me: me, p_room: room, p_member: member, p_on: body?.on === true,
+      });
+      const no = answer(res);
+      if (no) return no;
+      follow(room);
+      return jsonResponse({ room: res.room });
     }
     if (path === '/api/private/remove') {
       const member = String(body?.member_id || '');
       if (!UUID_RE.test(member)) return errorResponse('Keine Person.', 400);
       const res = await rpc(env, 'private_room_remove', { p_me: me, p_room: room, p_member: member });
-      return answer(res, 403) || jsonResponse({ room: res.room });
+      const no = answer(res, 403);
+      if (no) return no;
+      follow(room);
+      return jsonResponse({ room: res.room });
     }
     if (path === '/api/private/delete') {
       const id = String(body?.message_id || '');
@@ -154,7 +191,8 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
       const text = cleanMessageText(body?.text);
       let media = null;
       if (type !== 'text') {
-        media = ownMediaUrl(body?.media_url, url.origin, me, type);
+        // Uploads are stored under the sign-in id.
+        media = ownMediaUrl(body?.media_url, url.origin, actor.uid, type);
         if (!media) return errorResponse('Diese Datei kann nicht gesendet werden.', 400);
       } else if (!text) {
         return errorResponse('Die Nachricht ist leer.', 400);

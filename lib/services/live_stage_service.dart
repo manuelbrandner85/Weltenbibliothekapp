@@ -120,17 +120,21 @@ class LiveStageService extends ChangeNotifier {
   String? get localIdentity => _me;
   String get world => _world;
   bool get attached => _room != null;
-  bool get isLeader => _me != null && leaderOf() == _me;
+  bool get isLeader => LiveToolsService.leadsWith(leaderOf(), _me);
   bool get canLead => isLeader || isAdmin;
   bool get busy => _busy;
 
   /// May this phone speak now? Team members are allowed by the server.
-  bool get maySpeak => _stage.maySpeak(_me, leaderOf(), staff: isAdmin);
+  bool get maySpeak => isAdmin || mayDraw;
 
   /// Drawing follows the stage rule exactly, so every phone keeps the line.
-  bool get mayDraw => _stage.maySpeak(_me, leaderOf());
+  bool get mayDraw => _allowed(_me);
   bool isGuest(String identity) => _stage.guests.contains(identity);
-  bool maySpeakFor(String identity) => _stage.maySpeak(identity, leaderOf());
+  bool maySpeakFor(String identity) => _allowed(identity);
+
+  /// Open round, guest on the stage, or somebody who leads this live.
+  bool _allowed(String? identity) => _stage.maySpeak(identity, leaderOf(),
+      staff: LiveToolsService.leadsWith(leaderOf(), identity));
 
   /// Message for the microphone button when this phone may not speak.
   String? get micBlockedReason => maySpeak
@@ -209,8 +213,7 @@ class LiveStageService extends ChangeNotifier {
   }
 
   bool _apply(Map data, String by, int nowMs) {
-    final leader = leaderOf();
-    final fromLeader = by == leader;
+    final fromLeader = LiveToolsService.leadsWith(leaderOf(), by);
     switch (data['kind']) {
       case 'thanks':
         final g = thanksById(data['gesture']);
@@ -263,7 +266,7 @@ class LiveStageService extends ChangeNotifier {
         return true;
       case 'stroke':
         // Drawing is for the people who may speak.
-        if (!_stage.maySpeak(by, leader)) return false;
+        if (!_allowed(by)) return false;
         final s = BoardStroke.fromWire(data, by);
         if (s == null) return false;
         if (_strokes.any((x) => x.id == s.id && x.by == by)) return false;

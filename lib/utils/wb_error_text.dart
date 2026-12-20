@@ -16,6 +16,9 @@ String wbErrorText(Object? error) {
   ])) {
     return 'Keine Verbindung zum Server. Bitte prüfe dein Internet.';
   }
+  if (has(const ['für dich gesperrt'])) {
+    return 'Dieser Bereich ist gerade für dich gesperrt.';
+  }
   if (has(const ['timeout', 'timed out'])) {
     return 'Der Server antwortet gerade nicht. Bitte versuche es gleich noch einmal.';
   }

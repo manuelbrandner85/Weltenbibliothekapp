@@ -10,6 +10,7 @@ import '../../../config/api_config.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
+import '../../../widgets/restriction_gate.dart';
 
 const _ink = Colors.white;
 const _inkSoft = Color(0xFFC4BCBC);
@@ -195,7 +196,13 @@ class _PropagandaCompareScreenState extends State<PropagandaCompareScreen> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),

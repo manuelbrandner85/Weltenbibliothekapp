@@ -3,7 +3,7 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
 import { requireAdmin, verifyAnonJwt } from '../lib/auth.js';
 import { UUID_RE, allowed, clampInt, pgValue, resolveActor } from '../lib/actor.js';
-import { canonicalUserId, resolveProfileUuid } from '../lib/admin-helpers.js';
+import { canonicalUserId, logAudit, resolveProfileUuid } from '../lib/admin-helpers.js';
 import { rateLimitKey } from '../../media.mjs';
 import { chatFlagId, fileChatReport, listChatFlags, updateReportStatus } from '../lib/reports.js';
 
@@ -167,6 +167,37 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
           const saved = await fileChatReport(svcHeaders, body, reporter);
           if (saved.error) return errorResponse(saved.error, saved.status);
           return jsonResponse({ success: true, message: 'Content flagged', flag_id: saved.flag_id, already: saved.already === true });
+        }
+        // POST /api/moderation/pin { room_id, message_id, preview, off } --
+        // pins a chat message for everybody, or takes the pin away.
+        if (method === 'POST' && path === '/api/moderation/pin') {
+          const auth = await requireAdmin(request, env);
+          if (auth.response) return auth.response;
+          if (auth.caller.role === 'content_editor') return errorResponse('Das dürfen nur Moderatoren und Admins.', 403);
+          const body = await request.json().catch(() => ({}));
+          const room = String(body.room_id || '');
+          const messageId = String(body.message_id || '');
+          if (!/^[a-z0-9_-]{3,80}$/i.test(room) || !/^[\w-]{1,80}$/.test(messageId)) {
+            return errorResponse('Die Nachricht wurde nicht gefunden.', 400);
+          }
+          const off = body.off === true;
+          const r = off
+            ? await fetch(`${SUPABASE_URL}/rest/v1/pinned_messages?room_id=eq.${pgValue(room)}&message_id=eq.${pgValue(messageId)}`,
+              { method: 'DELETE', headers: svcHeaders })
+            : await fetch(`${SUPABASE_URL}/rest/v1/pinned_messages?on_conflict=room_id,message_id`, {
+              method: 'POST',
+              headers: { ...svcHeaders, Prefer: 'resolution=merge-duplicates,return=minimal' },
+              body: JSON.stringify({
+                room_id: room, message_id: messageId, preview: [...String(body.preview || '')].slice(0, 280).join(''),
+                pinned_by: auth.caller.username, pinned_by_role: auth.caller.role,
+              }),
+            });
+          if (!r.ok) return errorResponse('Das Anpinnen hat nicht geklappt. Bitte gleich noch einmal.', 502);
+          logAudit(svcHeaders, {
+            admin_username: auth.caller.username, action: off ? 'chat_unpin' : 'chat_pin',
+            room_name: room, details: { message_id: messageId },
+          });
+          return jsonResponse({ success: true, pinned: !off });
         }
         // POST /api/moderation/mute-user -- silences chat writing for a while
         // (profiles.muted_until, read by the chat). It never bans.

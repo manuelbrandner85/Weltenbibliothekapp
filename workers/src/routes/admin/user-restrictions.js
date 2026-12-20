@@ -2,6 +2,16 @@ import { checkOutranks, identityHash, logAudit, resolveProfileUuid } from '../..
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
 import { linkProfile } from '../../lib/profile-link.js';
+import { profileForUid } from '../../lib/actor.js';
+
+/**
+ * The person an action is about. With ?uid=1 the id comes from a chat message
+ * or a live room (the sign-in id) and leads to the profile bound to it.
+ */
+async function personId(env, url, rawId) {
+  if (url.searchParams.get('uid') !== '1') return rawId;
+  return (await profileForUid(env, rawId))?.id || rawId;
+}
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -17,10 +27,10 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
         'spirit_tools', 'research_tools', 'all',
       ];
       const SCOPE_LABELS = {
-        chat: 'Chat', livestream: 'Livestream', direct_messages: 'Direktnachrichten',
-        shadow_mute: 'Shadow-Mute', create_articles: 'Artikel erstellen',
-        create_pins: 'Pins erstellen', comment: 'Kommentieren',
-        earn_xp: 'XP verdienen',
+        chat: 'Chat', livestream: 'Livestream', direct_messages: 'Private Räume und Anrufe',
+        shadow_mute: 'Shadow-Mute', create_articles: 'Beiträge schreiben',
+        create_pins: 'Orte eintragen', comment: 'Kommentieren',
+        earn_xp: 'Punkte sammeln',
         spirit_tools: 'Spirit-Tools', research_tools: 'Recherche-Tools',
         all: 'Vollsperrung',
       };
@@ -28,7 +38,7 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
       // ── GET /api/admin/users/:userId/restrictions ───────────────────
       if (method === 'GET' && path.includes('/users/') && path.endsWith('/restrictions')) {
         try {
-          const rawUserId = path.split('/')[4];
+          const rawUserId = await personId(env, url, path.split('/')[4]);
           if (!rawUserId) return errorResponse('userId fehlt', 400);
           const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
           const res = await fetch(
@@ -45,7 +55,7 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
       // Body: { scopes: string[], reason?, duration_h? }  (duration_h null/0 = permanent)
       if (method === 'POST' && path.includes('/users/') && path.endsWith('/restrict')) {
         try {
-          const rawUserId = path.split('/')[4];
+          const rawUserId = await personId(env, url, path.split('/')[4]);
           if (!rawUserId) return errorResponse('userId fehlt', 400);
           const target = await checkOutranks(caller, rawUserId, svcHeaders);
           if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
@@ -95,11 +105,11 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
           // 'all' spiegelt sich zusaetzlich in profiles.is_banned + admin_bans
           // (Backwards-Compat mit bestehendem Ban-System / Admin-Gate).
           if (scopes.includes('all')) {
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
               method: 'PATCH', headers: svcHeaders,
               body: JSON.stringify({ is_banned: true }),
             }).catch(() => {});
-            fetch(`${SUPABASE_URL}/rest/v1/admin_bans?on_conflict=user_id`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans?on_conflict=user_id`, {
               method: 'POST',
               headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
               body: JSON.stringify({
@@ -130,7 +140,7 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
       // Body: { scopes: string[] }  -- leer/['all'] = alle Sperren aufheben
       if (method === 'POST' && path.includes('/users/') && path.endsWith('/unrestrict')) {
         try {
-          const rawUserId = path.split('/')[4];
+          const rawUserId = await personId(env, url, path.split('/')[4]);
           if (!rawUserId) return errorResponse('userId fehlt', 400);
           const userId = await resolveProfileUuid(rawUserId, svcHeaders) ?? rawUserId;
           let body = {};
@@ -143,10 +153,10 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
             await fetch(`${SUPABASE_URL}/rest/v1/user_restrictions?user_id=eq.${encodeURIComponent(userId)}`,
               { method: 'DELETE', headers: svcHeaders }).catch(() => {});
             // Vollsperre aufheben -> is_banned zuruecksetzen + admin_bans loeschen.
-            fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}`, {
               method: 'PATCH', headers: svcHeaders, body: JSON.stringify({ is_banned: false }),
             }).catch(() => {});
-            fetch(`${SUPABASE_URL}/rest/v1/admin_bans?user_id=eq.${encodeURIComponent(userId)}`,
+            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans?user_id=eq.${encodeURIComponent(userId)}`,
               { method: 'DELETE', headers: svcHeaders }).catch(() => {});
           } else {
             const inList = scopes.map((s) => encodeURIComponent(s)).join(',');
@@ -397,7 +407,7 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
                 body: JSON.stringify({ is_banned: true }),
               },
             ).catch(() => {});
-            fetch(`${SUPABASE_URL}/rest/v1/admin_bans`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/admin_bans`, {
               method: 'POST',
               headers: { ...svcHeaders, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
               body: JSON.stringify({

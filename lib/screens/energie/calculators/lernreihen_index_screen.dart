@@ -16,6 +16,7 @@ import '../../../widgets/learning_module_card.dart';
 import '../../../widgets/lesson_series_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class LernreihenIndexScreen extends StatefulWidget {
   const LernreihenIndexScreen({super.key});
@@ -66,7 +67,13 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final modules = _service.modules;
     return WBScaffold(
       world: WBWorld.energie,

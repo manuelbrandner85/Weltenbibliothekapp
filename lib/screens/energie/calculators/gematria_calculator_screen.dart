@@ -28,6 +28,7 @@ import '../../../services/cloudflare_api_service.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/restriction_gate.dart';
 
 part 'gematria_calculator_screen/widgets_1.dart';
 part 'gematria_calculator_screen/widgets_2.dart';
@@ -166,7 +167,13 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     const Color primaryColor = Color(0xFF4CAF50);
     const Color secondaryColor = Color(0xFFBB85FF);
 

@@ -15,6 +15,7 @@ import '../../services/live_community_service.dart';
 import '../../services/live_show_service.dart';
 import '../../services/live_stage_service.dart';
 import '../../widgets/live/live_assist_panel.dart';
+import '../../widgets/live/live_big_picture.dart';
 import '../../widgets/live/live_circle_stage.dart';
 import '../../widgets/live/live_stage_panels.dart';
 import '../../widgets/live/live_whiteboard.dart';
@@ -27,19 +28,26 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart' as m show Icon;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart' show ImageSource;
 import 'package:livekit_client/livekit_client.dart' as lk;
 
 import '../../config/wb_design.dart';
 import '../../core/responsive.dart';
 import '../../providers/livekit_call_provider.dart';
+import '../../services/chat/chat_image_pick.dart';
+import '../../services/cloudflare_api_service.dart';
 import '../../services/cowatch_service.dart';
 import '../../services/incall_chat_service.dart';
 import '../../services/livekit_call_service.dart';
 import '../../services/live_caption_service.dart';
 import '../../services/live_room.dart';
+import '../../services/live_tools.dart' show isPrivateLive;
 import '../../services/live_tools_service.dart';
+import '../../services/my_role.dart';
+import '../../widgets/moderation/moderation_sheet.dart';
 import '../../services/livekit_moderation_service.dart';
 import '../../services/pip_service.dart';
 import '../../services/soundscape_service.dart';
@@ -70,6 +78,7 @@ part 'livekit_group_call_screen/participants.dart';
 part 'livekit_group_call_screen/control_bar.dart';
 part 'livekit_group_call_screen/status.dart';
 part 'livekit_group_call_screen/circle.dart';
+part 'livekit_group_call_screen/own_picture.dart';
 
 // Per-Track-Info als Klasse statt Named-Record (dart2js-Bug-Workaround).
 class _StripEntry {
@@ -154,13 +163,39 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
   bool _isModerator = false;
   String _moderatorUsername = '';
 
+  void _onRole() {
+    if (mounted) setState(_resolveModeratorRole);
+  }
+
+  /// Own rights and everybody in the live; a tap opens the person.
+  void _openModeration() {
+    final tools = LiveToolsService.instance;
+    showModerationOverview(
+      context,
+      role: _liveTeamRole(),
+      live: true,
+      people: [
+        for (final p in tools.people)
+          if (p.identity != tools.localIdentity)
+            ModerationPerson(
+                identity: p.identity,
+                name: p.name,
+                note: p.handUp ? 'Hand oben' : ''),
+      ],
+      onPerson: (p) => _showLiveModeration(context, p),
+    );
+  }
+
   void _resolveModeratorRole() {
     final storage = StorageService();
     final m = storage.getMaterieProfile();
     final e = storage.getEnergieProfile();
-    final role = m?.role ?? e?.role;
-    // v103: AppRoles.canModerateVoice ist die Single Source of Truth.
-    _isModerator = AppRoles.canModerateVoice(role);
+    // Same source as the dashboard. In a private room the place in that
+    // room counts (LiveToolsService), not the team role.
+    _isModerator = AppRoles.canModerateVoice(MyRole.instance.role) &&
+        !isPrivateLive(widget.roomName);
+    LiveToolsService.instance.isAdmin = _isModerator;
+    LiveStageService.instance.isAdmin = _isModerator;
     _moderatorUsername = (m?.username ?? e?.username ?? '').trim();
   }
 
@@ -169,8 +204,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _resolveModeratorRole();
-    LiveToolsService.instance.isAdmin = _isModerator;
-    LiveStageService.instance.isAdmin = _isModerator;
+    MyRole.instance.addListener(_onRole);
+    unawaited(MyRole.instance.refresh());
     _bgController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
@@ -221,6 +256,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
 
   @override
   void dispose() {
+    MyRole.instance.removeListener(_onRole);
     WidgetsBinding.instance.removeObserver(this);
     _pipSub?.cancel();
     _coWatchSub?.cancel();
@@ -476,6 +512,10 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                     if (mounted) setState(() => _heilEnabled = nowOn);
                   },
                   onPeople: () => _openTool('people'),
+                  onModeration:
+                      _isModerator || LiveToolsService.instance.canLead
+                          ? _openModeration
+                          : null,
                   onTool: _openTool,
                   onQuanten: () => Navigator.of(context).push<void>(
                     MaterialPageRoute(
@@ -714,7 +754,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
             world: widget.world,
             transcript: LiveCaptionService.instance.transcript,
             localIdentity: LiveCaptionService.instance.localIdentity,
-            canLead: tools.canLead,
+            canLead: tools.canLead && !tools.isPrivate,
+            isPrivate: tools.isPrivate,
           ),
         ),
       'regie' => LivePanelFrame(
@@ -816,7 +857,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
         return _StatusView(
           icon: Icons.cell_tower_rounded,
           title: title,
-          subtitle: liveRoomLabel(widget.world),
+          subtitle: liveTitle(widget.roomName, widget.world),
           accent: accent,
           showSpinner: true,
         );
@@ -841,7 +882,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
           return _StatusView(
             icon: Icons.cell_tower_rounded,
             title: 'Verbinde …',
-            subtitle: liveRoomLabel(widget.world),
+            subtitle: liveTitle(widget.roomName, widget.world),
             accent: accent,
             showSpinner: true,
           );
@@ -868,73 +909,114 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
           onDoubleTap: () => svc.sendReaction('❤️'),
-          child: ValueListenableBuilder<Set<String>>(
-            valueListenable: svc.speakersNotifier,
-            builder: (_, speakers, __) {
-              if (svc.viewMode == LiveKitViewMode.circle) {
-                return _CircleView(
-                  svc: svc,
-                  world: widget.world,
-                  localName: widget.displayName,
-                  localAvatarUrl: widget.avatarUrl,
-                  speakers: speakers,
-                  accent: accent,
-                  isModerator: _isModerator,
-                  moderatorUsername: _moderatorUsername,
-                  roomName: widget.roomName,
-                );
-              }
-              if (svc.viewMode == LiveKitViewMode.speaker) {
-                return _SpeakerView(
-                  world: widget.world,
-                  localName: widget.displayName,
-                  localAvatarUrl: widget.avatarUrl,
-                  localIdentity: svc.room?.localParticipant?.identity,
-                  remoteNames: svc.remoteParticipantNames,
-                  micEnabled: svc.micEnabled,
-                  accent: accent,
-                  localVideoTrack: svc.localVideoTrack,
-                  remoteVideoTracks: svc.remoteVideoTracks,
-                  remoteMicActive: svc.isRemoteMicActive,
-                  localHandRaised: svc.handRaised,
-                  remoteHandRaised: svc.isRemoteHandRaised,
-                  remoteAvatarUrl: svc.remoteAvatarUrl,
-                  activeSpeakers: speakers,
-                  qualityFor: svc.connectionQualityFor,
-                  pinnedIdentity: svc.pinnedIdentity,
-                  onSpotlight: (id) => svc.sendSpotlight(id),
-                  roomName: widget.roomName,
-                  isModerator: _isModerator,
-                  moderatorUsername: _moderatorUsername,
-                );
-              }
-              return _ParticipantGrid(
-                world: widget.world,
-                localName: widget.displayName,
-                localAvatarUrl: widget.avatarUrl,
-                localIdentity: svc.room?.localParticipant?.identity,
-                remoteNames: svc.remoteParticipantNames,
-                micEnabled: svc.micEnabled,
-                cameraEnabled: svc.cameraEnabled,
-                accent: accent,
-                localVideoTrack: svc.localVideoTrack,
-                remoteVideoTracks: svc.remoteVideoTracks,
-                remoteMicActive: svc.isRemoteMicActive,
-                localHandRaised: svc.handRaised,
-                remoteHandRaised: svc.isRemoteHandRaised,
-                remoteAvatarUrl: svc.remoteAvatarUrl,
-                activeSpeakers: speakers,
-                qualityFor: svc.connectionQualityFor,
-                onSpotlight: (id) => svc.sendSpotlight(id),
-                roomName: widget.roomName,
-                isModerator: _isModerator,
-                moderatorUsername: _moderatorUsername,
-                cameraInFlight: svc.cameraToggleInFlight,
-              );
-            },
-          ),
+          child: _withBigPicture(
+              svc,
+              ValueListenableBuilder<Set<String>>(
+                valueListenable: svc.speakersNotifier,
+                builder: (_, speakers, __) {
+                  if (svc.viewMode == LiveKitViewMode.circle) {
+                    return _CircleView(
+                      svc: svc,
+                      world: widget.world,
+                      localName: widget.displayName,
+                      localAvatarUrl: widget.avatarUrl,
+                      speakers: speakers,
+                      accent: accent,
+                      isModerator: _isModerator,
+                      moderatorUsername: _moderatorUsername,
+                      roomName: widget.roomName,
+                    );
+                  }
+                  if (svc.viewMode == LiveKitViewMode.speaker) {
+                    return _SpeakerView(
+                      world: widget.world,
+                      localName: widget.displayName,
+                      localAvatarUrl: widget.avatarUrl,
+                      localIdentity: svc.room?.localParticipant?.identity,
+                      remoteNames: svc.remoteParticipantNames,
+                      micEnabled: svc.micEnabled,
+                      accent: accent,
+                      localVideoTrack: svc.localVideoTrack,
+                      remoteVideoTracks: svc.remoteVideoTracks,
+                      remoteMicActive: svc.isRemoteMicActive,
+                      localHandRaised: svc.handRaised,
+                      remoteHandRaised: svc.isRemoteHandRaised,
+                      remoteAvatarUrl: svc.remoteAvatarUrl,
+                      activeSpeakers: speakers,
+                      qualityFor: svc.connectionQualityFor,
+                      pinnedIdentity: svc.pinnedIdentity,
+                      onSpotlight: (id) => svc.sendSpotlight(id),
+                      roomName: widget.roomName,
+                      isModerator: _isModerator,
+                      moderatorUsername: _moderatorUsername,
+                    );
+                  }
+                  return _ParticipantGrid(
+                    world: widget.world,
+                    localName: widget.displayName,
+                    localAvatarUrl: widget.avatarUrl,
+                    localIdentity: svc.room?.localParticipant?.identity,
+                    remoteNames: svc.remoteParticipantNames,
+                    micEnabled: svc.micEnabled,
+                    cameraEnabled: svc.cameraEnabled,
+                    accent: accent,
+                    localVideoTrack: svc.localVideoTrack,
+                    remoteVideoTracks: svc.remoteVideoTracks,
+                    remoteMicActive: svc.isRemoteMicActive,
+                    localHandRaised: svc.handRaised,
+                    remoteHandRaised: svc.isRemoteHandRaised,
+                    remoteAvatarUrl: svc.remoteAvatarUrl,
+                    activeSpeakers: speakers,
+                    qualityFor: svc.connectionQualityFor,
+                    onSpotlight: (id) => svc.sendSpotlight(id),
+                    roomName: widget.roomName,
+                    isModerator: _isModerator,
+                    moderatorUsername: _moderatorUsername,
+                    cameraInFlight: svc.cameraToggleInFlight,
+                  );
+                },
+              )),
         );
     }
+  }
+
+  /// A picture somebody shows lies large over everybody. The people stay
+  /// mounted below, so their video does not restart afterwards.
+  Widget _withBigPicture(LiveKitCallService svc, Widget people) {
+    final pic = svc.bigPicture;
+    final me = svc.room?.localParticipant?.identity;
+    final tools = LiveToolsService.instance;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        people,
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 260),
+          child: pic == null
+              ? const SizedBox.shrink()
+              : LiveBigPicture(
+                  key: ValueKey(pic.id),
+                  url: pic.url,
+                  name: pic.name,
+                  own: pic.identity == me,
+                  onStop: svc.stopPicture,
+                  onShrink: tools.canShrinkPictures
+                      ? () => _shrinkPicture(pic.identity)
+                      : null,
+                ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _shrinkPicture(String identity) async {
+    final problem =
+        await LiveToolsService.instance.lead(LeadAction.pictureSmall, identity);
+    if (problem == null || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(problem),
+      behavior: SnackBarBehavior.floating,
+    ));
   }
 }
 

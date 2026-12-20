@@ -30,6 +30,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// Wellenwert [offset] Tage nach heute.
 double _wave(DateTime birth, int length, int offset) {
@@ -283,7 +284,13 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg(context),

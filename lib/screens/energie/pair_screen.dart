@@ -15,6 +15,7 @@ import 'calculators/biorhythm_compatibility_screen.dart';
 import 'calculators/relationship_numerology_screen.dart';
 import 'calculators/synastry_chart_screen.dart';
 import 'spirit_people_screen.dart';
+import '../../widgets/restriction_gate.dart';
 
 const _ink = Color(0xFFF3ECE0);
 const _inkSoft = Color(0xFFC9BFB0);
@@ -66,7 +67,13 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
       Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final me = _me;
     final other = _other;
     return WBSubPage(

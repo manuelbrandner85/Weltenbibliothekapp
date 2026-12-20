@@ -10,6 +10,7 @@ import '../../widgets/wb/wb_world_home.dart';
 import 'kaninchenbau/models/thread.dart' show FactCheck;
 import 'recherche_tief/rt_staerke.dart';
 import 'recherche_tief/tiefer_graben_screen.dart';
+import '../../widgets/restriction_gate.dart';
 
 Future<void> openSource(String url) async {
   final uri = Uri.tryParse(url);
@@ -282,7 +283,13 @@ class _ClaimCheckScreenState extends State<ClaimCheckScreen> {
   void _search() => setState(() => _claim = _input.text.trim());
 
   @override
-  Widget build(BuildContext context) => WBSubPage(
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) => WBSubPage(
         world: widget.world,
         title: 'Stimmt das?',
         children: [

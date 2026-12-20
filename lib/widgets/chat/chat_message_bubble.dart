@@ -39,6 +39,7 @@ class ChatMessageBubble extends StatelessWidget {
     this.onLongPress,
     this.onAvatarTap,
     this.onQuoteTap,
+    this.onModerate,
     this.timeText,
   });
 
@@ -62,6 +63,9 @@ class ChatMessageBubble extends StatelessWidget {
   final VoidCallback? onLongPress;
   final VoidCallback? onAvatarTap;
   final VoidCallback? onQuoteTap;
+
+  /// Shield next to the bubble, only for the team.
+  final VoidCallback? onModerate;
 
   /// Formatted time; null = HH:MM of the message.
   final String? timeText;
@@ -381,7 +385,7 @@ class ChatMessageBubble extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(
         left: own ? 48 : 6,
-        right: own ? ownInset : 40,
+        right: own ? ownInset : (onModerate != null ? 0 : 40),
         top: grouped ? 2 : groupGap,
       ),
       child: LayoutBuilder(builder: (context, box) {
@@ -405,6 +409,18 @@ class ChatMessageBubble extends StatelessWidget {
                 ),
               ),
             ),
+            if (!own && onModerate != null)
+              SizedBox(
+                width: 40,
+                height: 36,
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  tooltip: 'Moderation',
+                  onPressed: onModerate,
+                  icon: const Icon(Icons.shield_outlined,
+                      size: 18, color: Color(0xB3EBBE3A)),
+                ),
+              ),
           ],
         );
         if (own) return row;

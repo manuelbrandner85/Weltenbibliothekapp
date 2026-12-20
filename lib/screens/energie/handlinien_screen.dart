@@ -13,6 +13,7 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 import '../shared/akten/akten_screen.dart';
+import '../../widgets/restriction_gate.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
@@ -127,7 +128,13 @@ class _HandlinienScreenState extends State<HandlinienScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => WBScaffold(
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) => WBScaffold(
         world: WBWorld.energie,
         backgroundColor: const Color(0xFF080609),
         appBar:

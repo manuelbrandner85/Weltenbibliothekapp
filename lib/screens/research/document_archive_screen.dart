@@ -19,6 +19,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../utils/wb_error_text.dart';
 import '../../widgets/wb_empty_text.dart';
 import 'additional_sources_screen.dart';
+import '../../widgets/restriction_gate.dart';
 
 const _accent = Color(0xFF1970FF);
 const _bg = Color(0xFF0A0A0A);
@@ -48,7 +49,13 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       backgroundColor: _bg,
       appBar: AppBar(

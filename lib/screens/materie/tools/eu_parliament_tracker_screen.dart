@@ -23,6 +23,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
 import '../kaninchenbau/widgets/kb_result_list.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class EuParliamentTrackerScreen extends StatefulWidget {
   const EuParliamentTrackerScreen({super.key});
@@ -246,7 +247,13 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: _bg(context),

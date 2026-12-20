@@ -318,6 +318,7 @@ class LiveTranscriptPanel extends StatelessWidget {
     required this.transcript,
     required this.localIdentity,
     required this.canLead,
+    this.isPrivate = false,
     this.share,
   });
 
@@ -327,6 +328,9 @@ class LiveTranscriptPanel extends StatelessWidget {
 
   /// Leader of the room: may change every line and share them.
   final bool canLead;
+
+  /// Live of a private room: the text stays on this phone.
+  final bool isPrivate;
 
   /// Saves the text; null uses the server.
   final Future<void> Function(String title, String body)? share;
@@ -452,7 +456,11 @@ class LiveTranscriptPanel extends StatelessWidget {
                   ),
                 )
               else
-                Text('Teilen kann nur, wer den Raum leitet.', style: _soft(13)),
+                Text(
+                    isPrivate
+                        ? 'In privaten Räumen werden Untertitel nicht geteilt.'
+                        : 'Teilen kann nur, wer den Raum leitet.',
+                    style: _soft(13)),
               const SizedBox(height: 8),
               if (lines.isEmpty)
                 Text(

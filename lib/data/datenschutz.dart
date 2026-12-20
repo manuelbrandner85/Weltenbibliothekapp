@@ -22,7 +22,17 @@ const datenschutzAbsaetze = <(String, String)>[
     'Benutzername und Bild sehen andere bei deinen Nachrichten, Beiträgen '
         'und im Livestream. Nachrichten im Chat werden alle sechs Stunden '
         'vom Server gelöscht. Beiträge und Kommentare bleiben stehen, bis '
-        'sie gelöscht werden.',
+        'sie gelöscht werden. Ein eigenes Bild, das du im Livestream zeigst, '
+        'sehen alle im Livestream. Es wird auf unserem Server gespeichert.',
+  ),
+  (
+    'Private Räume',
+    'Einen privaten Raum sehen nur die Menschen, die die Einladung '
+        'angenommen haben, und der Haupt-Admin der Weltenbibliothek. Er kann '
+        'jeden Raum öffnen, dort mitlesen, in den Livestream kommen und den '
+        'Raum löschen. Öffnet er einen Raum, in dem er nicht Mitglied ist, '
+        'wird das festgehalten. Nachrichten verschwinden nach sechs Stunden. '
+        'Livestreams in privaten Räumen werden nicht aufgezeichnet.',
   ),
   (
     'Punkte und Nachrichten',

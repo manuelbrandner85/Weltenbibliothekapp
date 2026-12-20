@@ -17,6 +17,7 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/crystal_widgets.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class CrystalRitualScreen extends StatefulWidget {
   final CrystalEntry crystal;
@@ -112,7 +113,13 @@ class _CrystalRitualScreenState extends State<CrystalRitualScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final c = widget.crystal;
     return WBScaffold(
       world: WBWorld.energie,

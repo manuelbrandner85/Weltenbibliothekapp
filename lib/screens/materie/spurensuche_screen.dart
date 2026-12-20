@@ -9,6 +9,7 @@ import '../../services/spurensuche_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/restriction_gate.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _line = Color(0xFF6B5A33);
@@ -113,7 +114,13 @@ class _SpurensucheScreenState extends State<SpurensucheScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final r = _result;
     return WBSubPage(
       world: WBWorld.materie,

@@ -14,6 +14,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_remote_picture.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/wb/wb_world_home.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// Plays one guided session: recorded voice, silence, next step.
 /// Without the recordings the voice of the device reads the same text.
@@ -150,7 +151,13 @@ class _GuidedSessionScreenState extends State<GuidedSessionScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final step = _s.steps[_step];
     final last = _step == _s.steps.length - 1;
     final words = guidedWords[_s.key];

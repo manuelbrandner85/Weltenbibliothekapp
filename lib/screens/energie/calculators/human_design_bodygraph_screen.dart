@@ -33,6 +33,7 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'human_design_tool_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class HumanDesignBodyGraphScreen extends StatefulWidget {
   const HumanDesignBodyGraphScreen({super.key});
@@ -262,7 +263,13 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg(context),

@@ -9,6 +9,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../kaninchenbau/widgets/kb_result_list.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // R-X2 — GDELT Medien-Tonalität
@@ -191,7 +192,13 @@ class _GdeltToneScreenState extends State<GdeltToneScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.materie,
       backgroundColor: const Color(0xFF070808),

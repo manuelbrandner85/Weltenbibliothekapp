@@ -10,6 +10,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../utils/wb_error_text.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // C — Krypto-Verfolger
@@ -135,7 +136,13 @@ class _CryptoTrackerToolState extends State<CryptoTrackerTool> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final coin = _detectCoin(_addrCtrl.text.trim());
     final coinColor = coin == 'BTC'
         ? _kBtcOrange

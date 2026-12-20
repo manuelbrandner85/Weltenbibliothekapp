@@ -11,6 +11,7 @@ import '../../../services/spirit_pair.dart';
 import '../../../services/spirit_people.dart';
 import '../../../services/storage_service.dart';
 import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class RelationshipNumerologyScreen extends StatefulWidget {
   const RelationshipNumerologyScreen({super.key, this.other});
@@ -97,7 +98,13 @@ class _RelationshipNumerologyScreenState
       _bBirth != null;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,

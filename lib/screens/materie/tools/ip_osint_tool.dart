@@ -8,6 +8,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/materie/osint_source_banner.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // M-X2 — IP / ASN-Lookup (Geolocation, ISP, ASN)
@@ -118,7 +119,13 @@ class _IpOsintToolState extends State<IpOsintTool> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final r = _result;
     final conn = r?['connection'] as Map<String, dynamic>?;
     final tz = r?['timezone'] as Map<String, dynamic>?;

@@ -5,6 +5,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'guided_session_screen.dart';
+import '../../../widgets/restriction_gate.dart';
 
 /// The guided meditations.
 class AudioMeditationScreen extends StatelessWidget {
@@ -31,7 +32,13 @@ class AudioMeditationScreen extends StatelessWidget {
   };
 
   @override
-  Widget build(BuildContext context) => WBSubPage(
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) => WBSubPage(
         world: WBWorld.energie,
         title: 'Geführte Meditation',
         children: [

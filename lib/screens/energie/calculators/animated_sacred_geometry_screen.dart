@@ -11,6 +11,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../widgets/cinematic/wb_turntable.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../geometry_gaze.dart';
+import '../../../widgets/restriction_gate.dart';
 
 class AnimatedSacredGeometryScreen extends StatefulWidget {
   const AnimatedSacredGeometryScreen({super.key});
@@ -95,7 +96,13 @@ class _AnimatedSacredGeometryScreenState
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,

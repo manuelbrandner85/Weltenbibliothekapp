@@ -493,7 +493,7 @@ void _showParticipantSheet(
                       color: Colors.white, fontWeight: FontWeight.bold),
                 ),
                 subtitle: Text(
-                  'User muss ggf. selbst wieder publishen',
+                  'Die Person schaltet ihr Mikrofon selbst wieder ein',
                   style: TextStyle(color: Colors.white.withValues(alpha: 0.55)),
                 ),
                 onTap: () =>
@@ -757,6 +757,60 @@ class _VolumeRow extends ConsumerWidget {
   }
 }
 
+/// Own team role as far as it counts in this live: everywhere in the lives
+/// of the worlds, in a private room only for the main admin.
+String? _liveTeamRole() {
+  final me = MyRole.instance;
+  if (!me.isTeam) return null;
+  return !LiveToolsService.instance.isPrivate || me.isRoot ? me.role : null;
+}
+
+/// The card of a person in the live.
+void _showLiveModeration(BuildContext context, ModerationPerson person) {
+  final tools = LiveToolsService.instance;
+  final messenger = ScaffoldMessenger.of(context);
+  Future<void> run(LeadAction a, String done) async {
+    if (a == LeadAction.kick &&
+        await showLeadConfirm(context, person.name, a) == null) {
+      return;
+    }
+    final problem = await tools.lead(a, person.identity);
+    messenger.showSnackBar(SnackBar(
+      content: Text(problem ?? done),
+      behavior: SnackBarBehavior.floating,
+    ));
+  }
+
+  final role = _liveTeamRole();
+  showPersonModeration(
+    context,
+    role: role,
+    person: person,
+    mayBlock: role != null,
+    actions: [
+      ModerationAction(
+          icon: Icons.record_voice_over_rounded,
+          title: 'Du bist dran',
+          run: () => run(LeadAction.turn, '${person.name} ist jetzt dran.')),
+      ModerationAction(
+          icon: Icons.mic_off_rounded,
+          title: 'Stummschalten',
+          run: () =>
+              run(LeadAction.mute, '${person.name} ist stummgeschaltet.')),
+      ModerationAction(
+          icon: Icons.mic_rounded,
+          title: 'Stummschaltung aufheben',
+          run: () =>
+              run(LeadAction.unmute, '${person.name} darf wieder sprechen.')),
+      ModerationAction(
+          icon: Icons.person_remove_rounded,
+          title: 'Aus dem Live entfernen',
+          danger: true,
+          run: () => run(LeadAction.kick, '${person.name} wurde entfernt.')),
+    ],
+  );
+}
+
 /// "Your turn", mute, remove and report for whoever leads the live.
 class _LeadActions extends StatelessWidget {
   const _LeadActions({
@@ -773,6 +827,9 @@ class _LeadActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final tools = LiveToolsService.instance;
     if (!tools.canLead) return const SizedBox.shrink();
+    final pic = ProviderScope.containerOf(context, listen: false)
+        .read(livekitCallServiceProvider)
+        .pictureOf(identity);
     const gold = Color(0xFFEBBE3A);
     Future<void> run(LeadAction a, String done) async {
       final messenger = ScaffoldMessenger.of(context);
@@ -802,6 +859,12 @@ class _LeadActions extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const Divider(color: Colors.white12, height: 1),
+        if (tools.canShrinkPictures && pic != null)
+          pic.small
+              ? tile(Icons.zoom_in, 'Bild groß zeigen',
+                  () => run(LeadAction.pictureBig, 'Das Bild ist wieder groß.'))
+              : tile(Icons.zoom_out, 'Bild klein machen',
+                  () => run(LeadAction.pictureSmall, 'Das Bild ist klein.')),
         tile(Icons.record_voice_over_rounded, 'Du bist dran',
             () => run(LeadAction.turn, '$name ist jetzt dran.')),
         if (withModeration) ...[
@@ -812,6 +875,13 @@ class _LeadActions extends StatelessWidget {
           tile(Icons.person_remove_rounded, 'Aus dem Live entfernen',
               () => run(LeadAction.kick, '$name wurde entfernt.')),
         ],
+        if (_liveTeamRole() != null)
+          tile(Icons.shield_rounded, 'Person sperren', () {
+            final host = Navigator.of(context).context;
+            Navigator.pop(context);
+            _showLiveModeration(
+                host, ModerationPerson(identity: identity, name: name));
+          }),
         tile(Icons.flag_outlined, 'Melden',
             () => run(LeadAction.report, 'Danke, die Meldung ist angekommen.')),
         const Divider(color: Colors.white12, height: 1),

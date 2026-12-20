@@ -11,6 +11,7 @@ import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../utils/wb_error_text.dart';
 import '../kaninchenbau/services/kb_result.dart';
 import '../../../utils/osint_result_share.dart';
+import '../../../widgets/restriction_gate.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // F — KI-Content-Detektor
@@ -115,7 +116,13 @@ class _AiDetectorToolState extends State<AiDetectorTool> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final score = _result?['score'] as int? ?? 0;
     final indicators = (_result?['indicators'] as List?)?.cast<String>() ?? [];
     final verdict = _result?['verdict'] as String?;

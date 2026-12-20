@@ -28,6 +28,7 @@ import 'push_preferences_service.dart';
 import 'raunacht_tagebuch.dart';
 import 'storage_service.dart';
 import 'upload_auth.dart';
+import 'restriction_guard.dart';
 
 typedef DeepLinkHandler = void Function(Map<String, dynamic> data);
 
@@ -879,6 +880,9 @@ class PushNotificationManager with WidgetsBindingObserver {
       unawaited(handleCallPush(Map<String, dynamic>.from(message.data),
           foreground: true));
       return;
+    }
+    if (type0 == 'restricted' || type0 == 'unrestricted') {
+      unawaited(RestrictionGuard.instance.refresh());
     }
     // Bundle P-E2: Dedup gegen In-App-Polling — wenn dieselbe Notif via
     // FCM und 30s-Polling kommt, doppelt in der UI vermeiden.

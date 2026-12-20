@@ -12,6 +12,7 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_result_scene.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 import '../shared/akten/akten_screen.dart';
+import '../../widgets/restriction_gate.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
@@ -37,7 +38,13 @@ class RunenSchatzScreen extends StatelessWidget {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'spirit_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final namen = runeSentences.keys.toList();
     return WBScaffold(
       world: WBWorld.energie,

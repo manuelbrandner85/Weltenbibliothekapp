@@ -7,16 +7,16 @@ const Map<String, List<List<String>>> _kRestrictionCategories = {
   'Kommunikation': [
     ['chat', 'Chat', '💬'],
     ['livestream', 'Livestream', '🎥'],
-    ['direct_messages', 'Direktnachrichten', '✉️'],
-    ['shadow_mute', 'Shadow-Mute', '👻'],
+    ['direct_messages', 'Private Räume und Anrufe', '✉️'],
+    ['shadow_mute', 'Still stumm (Person merkt es nicht)', '👻'],
   ],
-  'Content': [
-    ['create_articles', 'Artikel erstellen', '📝'],
-    ['create_pins', 'Pins erstellen', '📍'],
+  'Inhalte': [
+    ['create_articles', 'Beiträge schreiben', '📝'],
+    ['create_pins', 'Orte eintragen', '📍'],
     ['comment', 'Kommentieren', '💭'],
   ],
-  'Gamification': [
-    ['earn_xp', 'XP verdienen', '⭐'],
+  'Punkte': [
+    ['earn_xp', 'Punkte sammeln', '⭐'],
   ],
   'Werkzeuge': [
     ['spirit_tools', 'Spirit-Tools (alle)', '🔮'],
