@@ -408,10 +408,10 @@ BEGIN
     EXECUTE format('DROP POLICY %I ON public.prediction_votes', r.policyname);
   END LOOP;
   CREATE POLICY prediction_votes_insert_own ON public.prediction_votes
-    FOR INSERT TO authenticated WITH CHECK (auth.uid() = user_id);
+    FOR INSERT TO authenticated WITH CHECK (user_id::text = auth.uid()::text);
   CREATE POLICY prediction_votes_update_own ON public.prediction_votes
     FOR UPDATE TO authenticated
-    USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+    USING (user_id::text = auth.uid()::text) WITH CHECK (user_id::text = auth.uid()::text);
   REVOKE INSERT, UPDATE, DELETE ON public.prediction_votes FROM anon;
 END $$;
 
@@ -480,21 +480,21 @@ BEGIN
     DROP POLICY IF EXISTS "notif_select_own_invisible" ON public.notification_queue;
     CREATE POLICY "notif_select_own_invisible" ON public.notification_queue
       FOR SELECT USING (
-        auth.uid() = user_id
+        user_id::text = auth.uid()::text
         OR (legacy_user_id IS NOT NULL AND legacy_user_id = public.my_legacy_user_id()));
   END IF;
   IF to_regclass('public.research_documents') IS NOT NULL THEN
     DROP POLICY IF EXISTS "documents_select_own" ON public.research_documents;
     CREATE POLICY "documents_select_own" ON public.research_documents
       FOR SELECT USING (
-        auth.uid() = user_id
+        user_id::text = auth.uid()::text
         OR (legacy_user_id IS NOT NULL AND legacy_user_id = public.my_legacy_user_id()));
   END IF;
   IF to_regclass('public.investigation_boards') IS NOT NULL THEN
     DROP POLICY IF EXISTS "boards_select_own" ON public.investigation_boards;
     CREATE POLICY "boards_select_own" ON public.investigation_boards
       FOR SELECT USING (
-        auth.uid() = user_id
+        user_id::text = auth.uid()::text
         OR (legacy_user_id IS NOT NULL AND legacy_user_id = public.my_legacy_user_id()));
   END IF;
 END $$;

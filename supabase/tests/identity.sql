@@ -27,7 +27,7 @@ CREATE POLICY chat_messages_select_all ON public.chat_messages FOR SELECT USING 
 CREATE POLICY chat_messages_update_own ON public.chat_messages FOR UPDATE USING (true);
 CREATE POLICY prediction_votes_dummy_name ON public.chat_messages FOR DELETE USING (true);
 CREATE TABLE public.prediction_votes (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), prediction_id text, user_id uuid,
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), prediction_id text, user_id text, -- text as in production
   legacy_user_id text, vote smallint DEFAULT 1);
 ALTER TABLE public.prediction_votes ENABLE ROW LEVEL SECURITY;
 CREATE TABLE public.notification_queue (

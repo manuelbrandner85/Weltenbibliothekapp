@@ -573,7 +573,9 @@ jobs:
           # Datei, die hier vergessen wurde, fehlte sonst unbemerkt.
           while read -r nr file; do
             [ "$nr" -ge 175 ] || continue
+            before="${FAILED_LIST:-}"
             run_sql "v$nr $(basename "$file" .sql)" "$file"
+            [ "${FAILED_LIST:-}" = "$before" ] || NEW_FAILED=1
           done < <(ls supabase/migrations/*_v[0-9]*_*.sql \
             | sed -E 's|^(.*_v0*([0-9]+)_.*)$|\2 \1|' | sort -k1,1n -k2)
 
@@ -585,4 +587,9 @@ jobs:
             echo "   Chat-kritische Migrationen (v50/v51) wurden trotzdem angewendet."
           fi
           PROJECT_REF="$PROJECT_REF" python3 scripts/check_db_tables.py || echo "::warning::Tabellen-Abgleich nicht moeglich"
+          # The app relies on these, so a failure must not look like success.
+          if [ "${NEW_FAILED:-0}" = "1" ]; then
+            echo "::error::Neue Migrationen fehlgeschlagen, siehe Warnung oben"
+            exit 1
+          fi
           echo "🎉 Alle Migrationen durchgelaufen"
