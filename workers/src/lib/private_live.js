@@ -82,6 +82,8 @@ export async function enterPrivateLive(env, roomName, identity) {
 export async function announcePrivateLive(env, entry, fromName) {
   const others = Array.isArray(entry?.others) ? entry.others : [];
   if (!entry?.started || others.length === 0) return 0;
+  // Long lives: somebody joining late does not announce it again.
+  if (await privateLiveCount(env, entry.room) > 0) return 0;
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   const auth = { apikey: key, Authorization: `Bearer ${key}` };
   const r = await fetch(`${SUPABASE_URL}/rest/v1/notification_queue`, {

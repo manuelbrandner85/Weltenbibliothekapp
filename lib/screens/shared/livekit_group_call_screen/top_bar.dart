@@ -259,8 +259,21 @@ class _TopBar extends StatelessWidget {
                             },
                           ),
                         const _MoreSectionHeader('Teilen'),
-                        // Einladen (Live-Call-Invite: Push + Link)
                         _MoreOptionTile(
+                          icon: Icons.image,
+                          title: 'Eigenes Bild zeigen',
+                          subtitle: 'Aus der Galerie oder als neues Foto, '
+                              'groß für alle',
+                          active: service.ownPicture != null,
+                          accent: accent,
+                          onTap: () {
+                            Navigator.pop(ctx);
+                            _showOwnPictureSheet(context, service, world);
+                          },
+                        ),
+                        // Einladen (Live-Call-Invite: Push + Link). Into a
+                        // private room the owner invites in the room itself.
+                        if (!isPrivateLive(roomName)) _MoreOptionTile(
                           icon: Icons.person_add_alt_1_rounded,
                           title: 'Einladen',
                           subtitle: 'Andere in dieses Gespräch holen',
@@ -852,7 +865,7 @@ class _TopBar extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            liveRoomLabel(world),
+                            liveTitle(roomName, world),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
@@ -878,7 +891,9 @@ class _TopBar extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            switch (world) {
+                            isPrivateLive(roomName)
+                                ? 'Privater Raum · ${worldNames[world] ?? ''}'
+                                : switch (world) {
                               'materie' => 'Weltenbibliothek · Materie',
                               'vorhang' => 'Weltenbibliothek · Vorhang',
                               'ursprung' => 'Weltenbibliothek · Ursprung',

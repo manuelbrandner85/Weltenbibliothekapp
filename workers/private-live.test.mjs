@@ -112,11 +112,14 @@ test('only members and the main admin get a pass', async () => {
 
 test('the first person live tells the other members', async () => {
   const { res, calls } = await withWorld(
-    () => post('/api/livekit/token', { roomName: LIVE, displayName: 'Anna' }, { Authorization: 'Bearer t' }), { uid: OWNER });
+    () => post('/api/livekit/token', { roomName: LIVE, displayName: 'Anna' }, { Authorization: 'Bearer t' }), { uid: OWNER, people: [] });
   assert.equal(res.status, 200);
   const note = calls.find((c) => c.url.includes('notification_queue') && c.method === 'POST');
   assert.deepEqual(note.body.map((n) => n.user_id), [MOD, MEMBER]);
   assert.equal(note.body[0].data.room_id, ROOM);
+  const late = await withWorld(
+    () => post('/api/livekit/token', { roomName: LIVE }, { Authorization: 'Bearer t' }), { uid: OWNER, people: [MEMBER] });
+  assert.ok(!late.calls.some((c) => c.url.includes('notification_queue')), 'a running live is not announced again');
 });
 
 test('rank decides in the live: main admin, owner, moderator', async () => {

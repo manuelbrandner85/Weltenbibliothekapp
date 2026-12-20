@@ -356,6 +356,26 @@ class _ReactionRow extends StatelessWidget {
             ),
           Semantics(
             button: true,
+            label: 'Eigenes Bild zeigen',
+            excludeSemantics: true,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(24),
+              onTap: () => _showOwnPictureSheet(context, service, world),
+              child: SizedBox(
+                width: 48,
+                height: 48,
+                child: Icon(
+                  Icons.image,
+                  color: service.ownPicture != null
+                      ? WbDesign.accent(world)
+                      : WbDesign.textSecondary,
+                  size: 24,
+                ),
+              ),
+            ),
+          ),
+          Semantics(
+            button: true,
             label: 'Weitere Reaktionen',
             excludeSemantics: true,
             child: InkWell(

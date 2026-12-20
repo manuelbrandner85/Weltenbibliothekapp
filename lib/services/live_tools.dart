@@ -288,6 +288,7 @@ class LivePerson {
     required this.joinedAtMs,
     this.handUp = false,
     this.handAtMs,
+    this.level = '',
   });
 
   final String identity;
@@ -297,6 +298,45 @@ class LivePerson {
 
   /// When the hand went up, as the person's phone says.
   final int? handAtMs;
+
+  /// Place in a private room: 'root', 'owner', 'moderator', 'member'.
+  final String level;
+}
+
+// ── Private rooms ──────────────────────────────────────────────────────────
+
+/// Name of the live of a private room (workers/src/lib/private_live.js).
+String privateLiveName(String roomId) =>
+    'private_${roomId.toLowerCase().replaceAll('-', '')}';
+
+bool isPrivateLive(String? roomName) =>
+    (roomName ?? '').toLowerCase().startsWith('private_');
+
+/// Main admin 4, owner 3, moderator 2, member 1, nobody 0.
+int privateRank(String? level) => switch (level) {
+      'root' => 4,
+      'owner' => 3,
+      'moderator' => 2,
+      'member' => 1,
+      _ => 0,
+    };
+
+String privateLevelName(String level) => switch (level) {
+      'root' => 'Haupt-Admin',
+      'owner' => 'Ersteller',
+      'moderator' => 'Moderator',
+      _ => '',
+    };
+
+/// Who is shown as leading a private live: the owner, else a moderator, else
+/// the main admin. All three may use the leading actions.
+String? privateLeader(Iterable<LivePerson> people) {
+  for (final level in const ['owner', 'moderator', 'root']) {
+    final here = people.where((p) => p.level == level).toList()
+      ..sort((a, b) => a.identity.compareTo(b.identity));
+    if (here.isNotEmpty) return here.first.identity;
+  }
+  return null;
 }
 
 /// Who leads the room: the longest present signed-in person. The worker uses the

@@ -5,6 +5,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/wb_design.dart';
 import '../../services/live_room.dart';
+import '../../services/live_tools.dart' show isPrivateLive;
 import '../../widgets/live/live_picture.dart';
 import 'livekit_group_call_screen.dart';
 
@@ -107,15 +108,19 @@ class _LiveKitPreJoinScreenState extends State<LiveKitPreJoinScreen> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              liveRoomLabel(widget.world),
+                              liveTitle(widget.roomName, widget.world),
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 26,
                                   fontWeight: FontWeight.w600),
                             ),
                             PlainText(
-                              'Live in ${worldNames[widget.world] ?? 'der Weltenbibliothek'}. '
-                              'Du heißt dort ${widget.displayName}.',
+                              isPrivateLive(widget.roomName)
+                                  ? 'Privater Livestream, nur für Mitglieder '
+                                      'dieses Raums und den Haupt-Admin. '
+                                      'Du heißt dort ${widget.displayName}.'
+                                  : 'Live in ${worldNames[widget.world] ?? 'der Weltenbibliothek'}. '
+                                      'Du heißt dort ${widget.displayName}.',
                               style: sub,
                             ),
                             const SizedBox(height: 12),

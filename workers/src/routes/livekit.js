@@ -1079,7 +1079,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         if (stage.mode !== 'open' && !stage.guests.includes(identity)) {
           const list = await rpc('ListParticipants', { room: roomName });
           const people = list.ok ? ((await list.json().catch(() => ({}))).participants || []) : [];
-          const leader = pickLeader(people);
+          const leader = isPrivateLive(roomName) ? null : pickLeader(people);
           if (!maySpeakOnStage(stage, identity, leader) && !(await alwaysSpeaks(env, roomName, identity))) {
             const r = await rpc('UpdateParticipant', {
               room: roomName,
@@ -1173,7 +1173,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           return jsonResponse({ success: true, action, identity: target });
         }
         if (action === 'stage') {
-          const leader = pickLeader(participants);
+          const leader = inPrivate ? null : pickLeader(participants);
           const current = await roomMetadataOf(
             (rpc, payload) => fetch(twirp(rpc), { method: 'POST', headers: lkHeaders, body: JSON.stringify(payload) }),
             roomName);

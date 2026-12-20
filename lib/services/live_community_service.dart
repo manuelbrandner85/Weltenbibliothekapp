@@ -96,7 +96,7 @@ class LiveCommunityService extends ChangeNotifier {
   bool _goalCheered = false;
 
   String? get localIdentity => _me;
-  bool get isLeader => _me != null && leaderOf() == _me;
+  bool get isLeader => LiveToolsService.leadsWith(leaderOf(), _me);
   LiveGoal? get goal => _goal;
 
   /// True once, right after the goal was reached (for a small thank-you).
@@ -213,7 +213,7 @@ class LiveCommunityService extends ChangeNotifier {
   bool _apply(Map data, String by) {
     switch (data['kind']) {
       case 'goal':
-        if (by != leaderOf()) return false;
+        if (!LiveToolsService.leadsWith(leaderOf(), by)) return false;
         final t = data['target'];
         final text = clipText(data['text'], maxGoalText);
         if (t is! int || t < 1 || t > 10000) return false;
@@ -226,7 +226,9 @@ class LiveCommunityService extends ChangeNotifier {
         _goalCheered = false;
         return true;
       case 'goal_clear':
-        if (by != leaderOf() || _goal == null) return false;
+        if (!LiveToolsService.leadsWith(leaderOf(), by) || _goal == null) {
+          return false;
+        }
         _goal = null;
         return true;
       case 'level':
