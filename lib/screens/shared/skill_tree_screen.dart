@@ -107,14 +107,7 @@ class _SkillTreeScreenState extends State<SkillTreeScreen>
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text(
-          'Skill-Baum · ${_worldLabel(widget.world)}',
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w700,
-            fontSize: 20,
-          ),
-        ),
+ title: Text('Skill-Baum · ${_worldLabel(widget.world)}', maxLines: 1, overflow: TextOverflow.ellipsis),
         leading: IconButton(
           tooltip: 'Zurück',
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white, size: 20),

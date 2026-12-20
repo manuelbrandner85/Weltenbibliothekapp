@@ -389,9 +389,6 @@ class _AncestorsTabState extends State<_AncestorsTab> {
                                       style: const TextStyle(
                                           color: Colors.white70, fontSize: 14)),
                                   backgroundColor: _kBorder,
-                                  materialTapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  visualDensity: VisualDensity.compact,
                                 ))
                             .toList(),
                       ),
@@ -1802,8 +1799,6 @@ class _RitualDetailSheet extends StatelessWidget {
                                         color: Colors.white70, fontSize: 14)),
                                 backgroundColor: _kCardBg,
                                 side: const BorderSide(color: _kBorder),
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
                               ))
                           .toList(),
                     ),

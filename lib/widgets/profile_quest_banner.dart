@@ -120,7 +120,7 @@ class _ProfileQuestBannerState extends State<ProfileQuestBanner> {
                   tooltip: 'Schließen',
                   padding: EdgeInsets.zero,
                   constraints:
-                      const BoxConstraints(minWidth: 28, minHeight: 28),
+                      const BoxConstraints(minWidth: 48, minHeight: 48),
                   visualDensity: VisualDensity.standard,
                   icon: const Icon(Icons.close_rounded,
                       color: Colors.white60, size: 16),

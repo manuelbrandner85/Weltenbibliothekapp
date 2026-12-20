@@ -62,12 +62,7 @@ class _DocumentArchiveScreenState extends State<DocumentArchiveScreen>
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
-        title: const Text('Archive und Quellen',
-            style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0)),
+ title: const Text('Archive und Quellen', maxLines: 1, overflow: TextOverflow.ellipsis),
         iconTheme: const IconThemeData(color: _accent),
         bottom: TabBar(
           controller: _tab,

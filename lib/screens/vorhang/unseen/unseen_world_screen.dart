@@ -1,6 +1,7 @@
 // Legends nearby, the same beings among distant peoples, haunted places of the
 // world and the state of the earth today.
 
+import 'package:weltenbibliothek/utils/map_clustering_helper.dart';
 import 'package:weltenbibliothek/widgets/loeschen.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -300,7 +301,10 @@ class _HauntedWorldScreenState extends State<HauntedWorldScreen> {
                 ),
                 children: [
                   ...wbSatelliteLayers(context),
-                  MarkerLayer(
+                  MapClusteringHelper.createClusterLayer(
+ clusterColor: const Color(0xFF5A4316),
+ maxClusterRadius: 60,
+ showPopup: false,
                     markers: [
                       if (_shown.contains('Spukorte'))
                         for (final p in hauntedPins)

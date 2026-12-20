@@ -26,15 +26,7 @@ class ResearchHubScreen extends StatelessWidget {
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(),
         backgroundColor: _surface,
-        title: const Text(
-          'Recherche-Tools',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0,
-          ),
-        ),
+ title: const Text('Recherche-Tools', maxLines: 1, overflow: TextOverflow.ellipsis),
         iconTheme: const IconThemeData(color: _accent),
       ),
       // v119: Recherche-Tools koennen vom Admin komplett gesperrt werden.

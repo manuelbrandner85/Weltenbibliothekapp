@@ -1874,7 +1874,7 @@ class ChatLoadFailed implements Exception {
 /// has to wait for (too long, blocked, too many at once, sign-in missing).
 /// [message] is the German text from the worker, ready to show.
 class ChatSendRefused implements Exception {
-  ChatSendRefused(this.message, this.statusCode);
+  const ChatSendRefused(this.message, this.statusCode);
 
   final String message;
   final int statusCode;

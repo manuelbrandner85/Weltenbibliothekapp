@@ -8,6 +8,7 @@ import { runWissenIndex } from '../lib/wissen.js';
 import { dispatchDailyNumerology } from './numerology.js';
 import { runResearchWatches } from './watch.js';
 import { enqueuePush, logAudit } from '../lib/admin-helpers.js';
+import { sendDuePlanned } from '../lib/chat-scheduled.js';
 import { SUPABASE_URL } from '../lib/http.js';
 import { DAILY_WISDOM, dispatchPushQueue, sendPushToTopic } from '../lib/push.js';
 
@@ -60,6 +61,11 @@ export async function runScheduled(event, env, ctx) {
       'apikey': serviceKey,
       'Authorization': `Bearer ${serviceKey}`,
     };
+    try {
+      await sendDuePlanned(pushAuth);
+    } catch (e) {
+      console.error('cron planned chat failed:', e.message);
+    }
     try {
       await queueLiveReminders(pushAuth);
     } catch (e) {

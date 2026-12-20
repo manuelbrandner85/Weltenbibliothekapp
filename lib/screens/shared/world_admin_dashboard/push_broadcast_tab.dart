@@ -100,7 +100,7 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
   Future<void> _loadStats() async {
     if (!mounted) return;
     setState(() => _loadingStats = true);
-    final stats = await WorldAdminServiceV162.getPushStats();
+    final stats = await AdminInhalteApi.getPushStats();
     if (mounted)
       setState(() {
         _pushStats = stats;

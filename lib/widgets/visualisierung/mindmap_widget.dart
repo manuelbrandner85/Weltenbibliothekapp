@@ -147,6 +147,7 @@ class _MindmapWidgetState extends State<MindmapWidget> {
           },
         ),
         IconButton(
+          tooltip: _expandedKnotenId == null ? 'Aufklappen' : 'Zuklappen',
           icon: Icon(
             _expandedKnotenId == null ? Icons.unfold_more : Icons.unfold_less,
             color: Colors.white,

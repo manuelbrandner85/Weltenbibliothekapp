@@ -9,6 +9,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { isAutoName } from '../lib/person-name.js';
 import { CORS_HEADERS, SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
+import { dropPlanned, listPlanned, plannedTime, planMessage } from '../lib/chat-scheduled.js';
 
 export const CHAT_MAX_CHARS = 4000;
 const LOGIN_AGAIN = 'Bitte melde dich neu an, dann klappt der Chat wieder.';
@@ -191,6 +192,20 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           const replyToSender  = body.replyToSenderName || body.reply_to_sender_name || null;
           const avatarUrl = actor.profile?.avatar_url || (typeof (body.avatarUrl || body.avatar_url) === 'string' ? String(body.avatarUrl || body.avatar_url).slice(0, 600) : null);
           const avatarEmoji = actor.profile?.avatar_emoji || (typeof (body.avatarEmoji || body.avatar_emoji) === 'string' ? String(body.avatarEmoji || body.avatar_emoji).slice(0, 16) : null);
+
+          // Planned for later: kept on the server, the cron sends it.
+          if (body.sendAt) {
+            const when = plannedTime(body.sendAt);
+            if (when.error) return errorResponse(when.error, 400);
+            if (!cleaned.text || mediaUrl) return errorResponse('Planen geht nur mit Text.', 400);
+            const kept = await planMessage(svc, {
+              user_id: actor.uid, room_id: roomId, username: uname,
+              avatar_url: avatarUrl, avatar_emoji: avatarEmoji,
+              message: cleaned.text, send_at: when.at,
+            });
+            if (kept.error) return errorResponse(kept.error, kept.status);
+            return jsonResponse({ success: true, planned: kept.planned });
+          }
 
           const insertBody = {
             room_id:      roomId,
@@ -377,6 +392,28 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
     }
 
     // ── Voice-Upload ──────────────────────────────────────────
+    // ── Planned messages of the caller ────────────────────────
+    if (path === '/api/chat/scheduled' || path.startsWith('/api/chat/scheduled/')) {
+      const key = env.SUPABASE_SERVICE_ROLE_KEY || '';
+      if (!key) return errorResponse('Der Chat ist gerade nicht erreichbar. Bitte gleich noch einmal.', 503);
+      const svc = { apikey: key, Authorization: `Bearer ${key}` };
+      const actor = await resolveActor(request, env);
+      if (!actor) return jsonResponse({ success: false, error: LOGIN_AGAIN, code: 'auth_required' }, 401);
+      try {
+        if (method === 'GET' && path === '/api/chat/scheduled') {
+          return jsonResponse({ success: true, planned: await listPlanned(svc, actor.uid, String(url.searchParams.get('roomId') || '').slice(0, 120)) });
+        }
+        if (method === 'DELETE') {
+          const gone = await dropPlanned(svc, actor.uid, path.split('/').pop());
+          return gone ? jsonResponse({ success: true }) : errorResponse('Diese Nachricht ist schon raus oder gelöscht.', 404);
+        }
+      } catch (e) {
+        console.error('planned chat:', e?.message);
+        return errorResponse('Das hat gerade nicht geklappt. Bitte gleich noch einmal.', 502);
+      }
+      return errorResponse('Das gibt es hier nicht.', 405);
+    }
+
     if (path === '/api/chat/voice-upload' && method === 'POST') {
       const user = await verifyAnonJwt(request, env);
       const result = await handleUpload(request, env.R2_BUCKET, user, 'voice', env.UPLOAD_LIMITER);

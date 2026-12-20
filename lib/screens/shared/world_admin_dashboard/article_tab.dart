@@ -520,7 +520,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
       _topics = const [];
     });
     final shown = _shown.putIfAbsent(world, () => {});
-    final res = await WorldAdminServiceV162.articleTopics(world: world, known: [
+    final res = await AdminInhalteApi.articleTopics(world: world, known: [
       ...shown,
       for (final e in UnifiedKnowledgeService.mitgelieferteArtikel)
         if (e.world == world) e.title,
@@ -561,7 +561,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
       _error = null;
     });
     final res =
-        await WorldAdminServiceV162.generateArticle(topic: text, world: _world);
+        await AdminInhalteApi.generateArticle(topic: text, world: _world);
     if (!mounted) return;
     setState(() {
       _generating = false;
@@ -582,7 +582,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
       _expanding = true;
       _error = null;
     });
-    final res = await WorldAdminServiceV162.expandArticle(
+    final res = await AdminInhalteApi.expandArticle(
       title: _titleCtrl.text.trim(),
       content: _contentCtrl.text.trim(),
       world: _world,
@@ -612,7 +612,7 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
       _saving = true;
       _error = null;
     });
-    final res = await WorldAdminServiceV162.saveArticle(
+    final res = await AdminInhalteApi.saveArticle(
       title: _titleCtrl.text.trim(),
       content: _contentCtrl.text.trim(),
       world: _world,

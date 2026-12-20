@@ -237,7 +237,7 @@ extension _Widgets2 on _WeltLiveChatScreenState {
                   onPressed: _isSending
                       ? null
                       : (_hasText ? _sendMessage : _openVoiceRecorder),
-                  onLongPress: _hasText ? _showScheduleMessageDialog : null,
+                  onLongPress: _showScheduleMessageDialog,
                   child: _isSending
                       ? const SizedBox(
                           width: 40,

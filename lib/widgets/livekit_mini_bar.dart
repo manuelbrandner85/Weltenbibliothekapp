@@ -224,7 +224,7 @@ class _MiniBarContent extends StatelessWidget {
                     ),
                     onPressed: () => svc.toggleMicrophone(),
                     constraints:
-                        const BoxConstraints(minWidth: 36, minHeight: 36),
+                        const BoxConstraints(minWidth: 48, minHeight: 48),
                     padding: EdgeInsets.zero,
                   ),
                   // Hangup-Button
@@ -239,7 +239,7 @@ class _MiniBarContent extends StatelessWidget {
                     style: IconButton.styleFrom(
                       backgroundColor: const Color(0xFFFF1744),
                       shape: const CircleBorder(),
-                      minimumSize: const Size(36, 36),
+                      minimumSize: const Size(48, 48),
                       padding: EdgeInsets.zero,
                     ),
                   ),

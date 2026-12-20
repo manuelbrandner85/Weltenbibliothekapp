@@ -1093,8 +1093,7 @@ class _EpisodeEditorState extends State<_EpisodeEditor> {
         appBar: AppBar(
           backgroundColor: _bg,
           foregroundColor: Colors.white,
-          title: Text('${_e.topic} · Folge ${_e.episodeNo}',
-              style: const TextStyle(fontSize: 16)),
+ title: Text('${_e.topic} · Folge ${_e.episodeNo}', maxLines: 1, overflow: TextOverflow.ellipsis),
           actions: [
             IconButton(
               tooltip: 'Folge löschen',

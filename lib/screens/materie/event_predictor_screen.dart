@@ -263,12 +263,7 @@ class _EventPredictorScreenState extends State<EventPredictorScreen>
         flexibleSpace: const WBAppBarWall(world: WBWorld.materie),
         backgroundColor: const Color(0xFF0549B4),
         elevation: 0,
-        title: const Text('Ereignisprognose',
-            style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0)),
+ title: const Text('Ereignisprognose', maxLines: 1, overflow: TextOverflow.ellipsis),
         bottom: TabBar(
           controller: _tab,
           isScrollable: true,

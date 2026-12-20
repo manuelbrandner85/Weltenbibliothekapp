@@ -1291,9 +1291,6 @@ class _PowerAnimalsSubTabState extends State<_PowerAnimalsSubTab> {
                                       style: const TextStyle(
                                           color: Colors.white70, fontSize: 14)),
                                   backgroundColor: _kBorder,
-                                  materialTapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  visualDensity: VisualDensity.compact,
                                 ))
                             .toList(),
                       ),

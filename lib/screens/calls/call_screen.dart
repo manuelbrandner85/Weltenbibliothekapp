@@ -1610,7 +1610,6 @@ class CallNoticeCard extends StatelessWidget {
                         IconButton(
                           tooltip: 'Schließen',
                           onPressed: onClose,
-                          visualDensity: VisualDensity.compact,
                           icon: const Icon(Icons.close_rounded,
                               size: 18, color: CallStageInk.faint),
                         )

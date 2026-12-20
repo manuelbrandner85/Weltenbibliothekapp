@@ -23,7 +23,7 @@ class ChatEmojiPickerButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
       icon: Icon(Icons.emoji_emotions_outlined,
           color: color ?? Colors.white70, size: size),
       tooltip: 'Emoji einfügen',
@@ -335,7 +335,6 @@ class _ChatEmojiSheetState extends State<_ChatEmojiSheet> {
                       labelStyle: TextStyle(
                         color: active ? Colors.white : Colors.white70,
                       ),
-                      visualDensity: VisualDensity.compact,
                     ),
                   );
                 }).toList(),

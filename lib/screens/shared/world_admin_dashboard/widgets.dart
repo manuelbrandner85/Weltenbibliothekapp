@@ -174,7 +174,7 @@ class _ErrorBanner extends StatelessWidget {
               backgroundColor: Colors.redAccent.withValues(alpha: 0.85),
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              minimumSize: const Size(0, 32),
+              minimumSize: const Size(0, 48),
               textStyle:
                   const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
@@ -756,7 +756,8 @@ class _ActionBtn extends StatelessWidget {
   Widget build(BuildContext context) => GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: WBBoxDecoration(
             color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
@@ -845,9 +846,8 @@ class _BulkActionBar extends StatelessWidget {
                 label: const Text('Alle wählen',
                     style: TextStyle(color: Colors.white70, fontSize: 12)),
                 style: TextButton.styleFrom(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  minimumSize: const Size(0, 28),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  minimumSize: const Size(0, 48),
                 ),
               ),
               const SizedBox(width: 4),
@@ -881,8 +881,6 @@ class _BulkActionBar extends StatelessWidget {
               tooltip: 'Auswahl aufheben',
               icon: const Icon(Icons.close, color: Colors.white60, size: 18),
               onPressed: onClear,
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             ),
           ]),
         ),

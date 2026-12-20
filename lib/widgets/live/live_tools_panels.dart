@@ -463,7 +463,6 @@ class _HandRow extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: _gold,
                 side: BorderSide(color: _gold.withValues(alpha: 0.6)),
-                visualDensity: VisualDensity.compact,
               ),
               child: const Text('Du bist dran'),
             ),

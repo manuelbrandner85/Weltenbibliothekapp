@@ -6,6 +6,8 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint, kIsWeb;
 import 'dart:async';
+import '../../services/geplante_nachrichten.dart';
+import '../../widgets/chat/nachricht_planen.dart';
 import '../../services/supabase_service.dart'; // 🔥 supabase Auth
 import 'package:supabase_flutter/supabase_flutter.dart' show RealtimeChannel;
 import '../../services/activity_log_service.dart';
@@ -339,9 +341,6 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   // Feature #17: Smart replies
   List<String> _smartReplies = [];
 
-  // Feature #16: Message scheduler
-  final List<_ScheduledChatMessage> _scheduledMessages = [];
-  final List<Timer> _scheduledTimers = [];
 
   // 🆕 FEATURE 3: SWIPE TO REPLY
   Map<String, dynamic>? _replyingTo;
@@ -647,10 +646,6 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
       PresenceService.instance.leave();
       ReadReceiptService.instance.leave();
     }
-    for (final t in _scheduledTimers) {
-      t.cancel();
-    }
-    _scheduledTimers.clear();
     super.dispose();
   }
 
@@ -2226,86 +2221,34 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   }
 
   // Feature #16: message scheduler — long-press send button
-  void _showScheduleMessageDialog() {
+  Future<void> _showScheduleMessageDialog() async {
     HapticFeedback.mediumImpact();
     final text = _messageController.text.trim();
-    if (text.isEmpty) return;
-    final delays = [
-      const Duration(minutes: 5),
-      const Duration(minutes: 15),
-      const Duration(minutes: 30),
-      const Duration(hours: 1),
-      const Duration(hours: 2),
-    ];
-    final labels = ['5 Min', '15 Min', '30 Min', '1 Std', '2 Std'];
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: _isEnergie ? _dialogBg : _panelBg,
-      shape: const WBSlabShape(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Nachricht planen',
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold)),
-              const SizedBox(height: 4),
-              Text('"${text.length > 50 ? '${text.substring(0, 47)}…' : text}"',
-                  style: TextStyle(color: Colors.grey[400], fontSize: 14)),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: List.generate(
-                    delays.length,
-                    (i) => GestureDetector(
-                          onTap: () {
-                            Navigator.pop(context);
-                            setState(() {
-                              _scheduledMessages.add(_ScheduledChatMessage(
-                                  DateTime.now().add(delays[i]), text));
-                              _messageController.clear();
-                            });
-                            final t = Timer(delays[i], () {
-                              if (mounted) {
-                                _messageController.text = text;
-                                _sendMessage();
-                              }
-                            });
-                            _scheduledTimers.add(t);
-                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                              content: Text('Geplant für ${labels[i]}'),
-                              backgroundColor: _hot,
-                              duration: const Duration(seconds: 2),
-                            ));
-                          },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 10),
-                            decoration: WBBoxDecoration(
-                              world: widget.world,
-                              color: _red.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                  color: _red.withValues(alpha: 0.4)),
-                            ),
-                            child: Text(labels[i],
-                                style: TextStyle(
-                                    color: _red, fontWeight: FontWeight.w600)),
-                          ),
-                        )),
-              ),
-            ],
-          ),
-        ),
+    if (text.isNotEmpty && _username.isEmpty) {
+      _showUsernameDialog();
+      return;
+    }
+    final geplant = await nachrichtPlanen(
+      context,
+      text: text,
+      farbe: _hot,
+      flaeche: _isEnergie ? _dialogBg : _panelBg,
+      laden: () => GeplanteNachrichten.liste(_fullRoomId),
+      loeschen: GeplanteNachrichten.loesche,
+      planen: (um) => GeplanteNachrichten.plane(
+        raum: _fullRoomId,
+        welt: _w,
+        name: _username,
+        text: text,
+        um: um,
+        avatarEmoji: _sendAvatarEmoji,
+        avatarUrl: _avatarUrl,
       ),
     );
+    if (geplant && mounted && _messageController.text.trim() == text) {
+      _messageController.clear();
+      ChatDraftService.instance.clear(_fullRoomId);
+    }
   }
 
   // Feature #17: smart reply suggestions based on last received message
@@ -2519,12 +2462,4 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
       ),
     );
   }
-}
-
-/// A message the user planned for later (long press on send).
-class _ScheduledChatMessage {
-  const _ScheduledChatMessage(this.sendAt, this.text);
-
-  final DateTime sendAt;
-  final String text;
 }

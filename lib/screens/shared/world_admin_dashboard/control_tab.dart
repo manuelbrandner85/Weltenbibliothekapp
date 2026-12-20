@@ -1426,6 +1426,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         child: FloatingActionButton.extended(
           onPressed: _processing ? null : () => _edit(),
           backgroundColor: widget.accent,
+          foregroundColor: const Color(0xFF15110C),
           label: const Text('Planen'),
           icon: const Icon(Icons.add_rounded),
         ),
@@ -1491,7 +1492,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
 
   Future<void> _confirm(String id) async {
     setState(() => _processing = true);
-    final ok = await WorldAdminServiceV162.confirmArchiveVideo(id);
+    final ok = await AdminInhalteApi.confirmArchiveVideo(id);
     if (mounted) setState(() => _processing = false);
     if (!mounted) return;
     if (ok) {
@@ -1510,7 +1511,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
 
   Future<void> _reject(String id) async {
     setState(() => _processing = true);
-    final ok = await WorldAdminServiceV162.rejectArchiveVideo(id);
+    final ok = await AdminInhalteApi.rejectArchiveVideo(id);
     if (mounted) setState(() => _processing = false);
     if (!mounted) return;
     if (ok) {

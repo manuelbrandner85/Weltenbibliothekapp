@@ -9,7 +9,6 @@ import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../data/unified_map_data.dart';
@@ -185,15 +184,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
         backgroundColor: const Color(0xFF070605),
         elevation: 0,
         iconTheme: IconThemeData(color: _accent),
-        title: Text(
-          'Vier-Welten-Karte',
-          style: GoogleFonts.inter(
-            fontWeight: FontWeight.w300,
-            fontSize: 16,
-            letterSpacing: 0,
-            color: Colors.white,
-          ),
-        ),
+ title: Text('Vier-Welten-Karte', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: Stack(
         children: [

@@ -472,7 +472,6 @@ class _KnowledgeGraphScreenState extends State<KnowledgeGraphScreen>
                     : Colors.white.withValues(alpha: 0.12),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
-              visualDensity: VisualDensity.compact,
             ),
           );
         },

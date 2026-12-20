@@ -92,7 +92,11 @@ part 'world_admin_dashboard/control_tab.dart';
 part 'world_admin_dashboard/search_sheet.dart';
 part 'world_admin_dashboard/sensitive_sheets.dart';
 part 'world_admin_dashboard/module_workshop_tab.dart';
+part 'world_admin_dashboard/module_preview_sheet.dart';
+part 'world_admin_dashboard/function_workshop.dart';
 part 'world_admin_dashboard/godmode_tab.dart';
+part 'world_admin_dashboard/godmode_ideas.dart';
+part 'world_admin_dashboard/godmode_repo.dart';
 part 'world_admin_dashboard/update_center_section.dart';
 part 'world_admin_dashboard/update_people_section.dart';
 
@@ -179,7 +183,7 @@ class _WorldAdminDashboardState extends ConsumerState<WorldAdminDashboard> {
       }(),
       () async {
         try {
-          final st = await WorldAdminServiceV162.getPushStats();
+          final st = await AdminInhalteApi.getPushStats();
           if (st != null) pushes = (st['total_failed'] as num?)?.toInt() ?? 0;
         } catch (_) {/* stays as before */}
       }(),

@@ -291,14 +291,7 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: const Color(0xFFAD1457),
-        title: const Row(
-          children: [
-            Text('🌈', style: TextStyle(fontSize: 20)),
-            SizedBox(width: 10),
-            Text('Aura-Quiz',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-          ],
-        ),
+ title: const Text('Aura-Quiz', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: _submitted ? _buildResult() : _buildQuiz(),
     );

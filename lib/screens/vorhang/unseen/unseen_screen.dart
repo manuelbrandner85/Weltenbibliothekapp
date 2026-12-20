@@ -2,6 +2,7 @@
 
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:weltenbibliothek/utils/map_clustering_helper.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/akten/akten_katalog.dart';
@@ -455,7 +456,10 @@ class UnseenMap extends StatelessWidget {
         ),
         children: [
           ...wbSatelliteLayers(context),
-          MarkerLayer(
+          MapClusteringHelper.createClusterLayer(
+ clusterColor: const Color(0xFF5A4316),
+ maxClusterRadius: 60,
+ showPopup: false,
             markers: [
               for (final e in entries)
                 Marker(

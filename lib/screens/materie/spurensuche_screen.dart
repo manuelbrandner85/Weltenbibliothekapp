@@ -374,7 +374,7 @@ class _EntityCard extends StatelessWidget {
                     style: TextButton.styleFrom(
                       foregroundColor: Colors.white54,
                       padding: EdgeInsets.zero,
-                      minimumSize: const Size(0, 36),
+                      minimumSize: const Size(0, 48),
                     ),
                     child: const Text('Bild: Wikimedia Commons',
                         style: TextStyle(fontSize: 12.5)),

@@ -711,7 +711,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     if (!mounted) return;
     setState(() => _loading = true);
     final q = _search.text.trim();
-    final rows = await WorldAdminServiceV162.getArchiveVideos(
+    final rows = await AdminInhalteApi.getArchiveVideos(
       world: _worldFilter == 'all' ? null : _worldFilter,
       status: _statusFilter,
       query: q,
@@ -747,7 +747,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
   Future<void> _confirm(Map<String, dynamic> v) async {
     final id = v['id'] as String? ?? '';
     if (id.isEmpty) return;
-    final ok = await WorldAdminServiceV162.confirmArchiveVideo(id);
+    final ok = await AdminInhalteApi.confirmArchiveVideo(id);
     _snack(ok ? 'Video bestätigt (sichtbar)' : 'Fehler beim Bestätigen',
         color: ok ? Colors.green : Colors.orange);
     if (ok) _load();
@@ -756,7 +756,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
   Future<void> _reject(Map<String, dynamic> v) async {
     final id = v['id'] as String? ?? '';
     if (id.isEmpty) return;
-    final ok = await WorldAdminServiceV162.rejectArchiveVideo(id);
+    final ok = await AdminInhalteApi.rejectArchiveVideo(id);
     _snack(ok ? 'Video ausgeblendet' : 'Fehler beim Ausblenden',
         color: ok ? Colors.teal : Colors.orange);
     if (ok) _load();
@@ -787,7 +787,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       ),
     );
     if (confirmed != true) return;
-    final ok = await WorldAdminServiceV162.deleteArchiveVideo(id);
+    final ok = await AdminInhalteApi.deleteArchiveVideo(id);
     _snack(ok ? 'Video gelöscht' : 'Fehler beim Löschen',
         color: ok ? Colors.green : Colors.orange);
     if (ok) _load();
@@ -988,7 +988,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       ),
     );
     if (saved != true) return;
-    final ok = await WorldAdminServiceV162.updateArchiveVideo(
+    final ok = await AdminInhalteApi.updateArchiveVideo(
       videoId: id,
       category:
           categoryCtrl.text.trim().isEmpty ? null : categoryCtrl.text.trim(),
@@ -1201,59 +1201,26 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
                                     ),
                                   ),
                                   // Actions
-                                  Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          if (status != 'confirmed')
-                                            IconButton(
-                                              icon: const Icon(
-                                                  Icons.check_circle_rounded,
-                                                  color: Colors.green,
-                                                  size: 18),
-                                              tooltip: 'Bestätigen',
-                                              onPressed: () => _confirm(v),
-                                              padding: EdgeInsets.zero,
-                                              constraints: const BoxConstraints(
-                                                  minWidth: 30, minHeight: 30),
-                                            ),
-                                          if (status == 'confirmed')
-                                            IconButton(
-                                              icon: const Icon(
-                                                  Icons.visibility_off_rounded,
-                                                  color: Colors.white60,
-                                                  size: 18),
-                                              tooltip: 'Ausblenden',
-                                              onPressed: () => _reject(v),
-                                              padding: EdgeInsets.zero,
-                                              constraints: const BoxConstraints(
-                                                  minWidth: 30, minHeight: 30),
-                                            ),
-                                          IconButton(
-                                            icon: Icon(Icons.edit_rounded,
-                                                color: widget.accent, size: 16),
-                                            tooltip:
-                                                'Kategorie/Welten bearbeiten',
-                                            onPressed: () => _editVideo(v),
-                                            padding: EdgeInsets.zero,
-                                            constraints: const BoxConstraints(
-                                                minWidth: 30, minHeight: 30),
-                                          ),
-                                          IconButton(
-                                            icon: const Icon(
-                                                Icons.delete_outline_rounded,
-                                                color: Colors.red,
-                                                size: 16),
-                                            tooltip: 'Löschen',
-                                            onPressed: () => _delete(v),
-                                            padding: EdgeInsets.zero,
-                                            constraints: const BoxConstraints(
-                                                minWidth: 30, minHeight: 30),
-                                          ),
-                                        ],
-                                      ),
+                                  PopupMenuButton<VoidCallback>(
+                                    tooltip: 'Was möchtest du tun?',
+                                    icon: const Icon(Icons.more_vert_rounded,
+                                        color: Colors.white70),
+                                    onSelected: (f) => f(),
+                                    itemBuilder: (_) => [
+                                      status == 'confirmed'
+                                          ? PopupMenuItem(
+                                              value: () => _reject(v),
+                                              child: const Text('Ausblenden'))
+                                          : PopupMenuItem(
+                                              value: () => _confirm(v),
+                                              child: const Text('Bestätigen')),
+                                      PopupMenuItem(
+                                          value: () => _editVideo(v),
+                                          child: const Text(
+                                              'Kategorie und Welten ändern')),
+                                      PopupMenuItem(
+                                          value: () => _delete(v),
+                                          child: const Text('Löschen')),
                                     ],
                                   ),
                                 ]),
@@ -1371,7 +1338,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     );
     if (confirmed != true) return;
     setState(() => _batchBusy = true);
-    final count = await WorldAdminServiceV162.batchVideos(
+    final count = await AdminInhalteApi.batchVideos(
         action: action, allPending: true);
     if (!mounted) return;
     setState(() => _batchBusy = false);
@@ -1410,7 +1377,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
     }
     setState(() => _suggestBusy = true);
     final candidates =
-        await WorldAdminServiceV162.aiSuggestVideos(world: world);
+        await AdminInhalteApi.aiSuggestVideos(world: world);
     if (!mounted) return;
     setState(() => _suggestBusy = false);
     if (candidates.isEmpty) {
@@ -1519,7 +1486,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
       });
       _runSuggest(q);
     } else {
-      final results = await WorldAdminServiceV162.searchYoutubeVideos(q);
+      final results = await AdminInhalteApi.searchYoutubeVideos(q);
       if (!mounted) return;
       if (results.isEmpty) {
         setState(() {
@@ -1550,7 +1517,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
 
   Future<void> _runSuggest(String urlOrId) async {
     setState(() => _suggesting = true);
-    final res = await WorldAdminServiceV162.suggestVideoClassification(urlOrId);
+    final res = await AdminInhalteApi.suggestVideoClassification(urlOrId);
     if (!mounted) return;
     setState(() {
       _suggesting = false;
@@ -1591,7 +1558,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
       _saving = true;
       _saveError = null;
     });
-    final video = await WorldAdminServiceV162.createArchiveVideo(
+    final video = await AdminInhalteApi.createArchiveVideo(
       youtubeUrl: sel.videoId,
       worlds: _selectedWorlds.toList(),
       category: _categoryCtrl.text.trim(),
@@ -2105,7 +2072,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
     final vid = v['video_id'] as String? ?? '';
     if (vid.isEmpty) return;
     setState(() => _busy.add(vid));
-    final res = await WorldAdminServiceV162.createArchiveVideo(
+    final res = await AdminInhalteApi.createArchiveVideo(
       youtubeUrl: 'https://www.youtube.com/watch?v=$vid',
       worlds: [widget.world],
       rawTitle: v['title'] as String?,
@@ -2128,7 +2095,7 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
     final vid = v['video_id'] as String? ?? '';
     if (vid.isEmpty) return;
     setState(() => _busy.add('q_$vid'));
-    final res = await WorldAdminServiceV162.checkVideoQuality(
+    final res = await AdminInhalteApi.checkVideoQuality(
       title: v['title']?.toString() ?? '',
       channel: v['channel_title']?.toString(),
     );
@@ -2298,7 +2265,6 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
                 label: Text('Hinzugefügt',
                     style: TextStyle(color: Colors.green, fontSize: 12)),
                 backgroundColor: Color(0x1A4CAF50),
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               )
             else
               ElevatedButton.icon(
@@ -2314,7 +2280,6 @@ class _VideoSuggestionsSheetState extends State<_VideoSuggestionsSheet> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green.shade700,
                   foregroundColor: Colors.white,
-                  visualDensity: VisualDensity.compact,
                 ),
               ),
           ]),

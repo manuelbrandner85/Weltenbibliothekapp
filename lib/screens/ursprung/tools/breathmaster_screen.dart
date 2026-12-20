@@ -305,10 +305,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
-        title: const Text(
-          'Atemmeister',
-          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
-        ),
+ title: const Text('Atemmeister', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: SafeArea(
         child: Padding(

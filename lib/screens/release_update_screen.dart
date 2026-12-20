@@ -991,7 +991,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
                     },
                     style: TextButton.styleFrom(
                         foregroundColor: _cyan,
-                        minimumSize: const Size(0, 32),
+                        minimumSize: const Size(0, 48),
                         padding: const EdgeInsets.symmetric(horizontal: 8)),
                     child: const Text('Sofort', style: TextStyle(fontSize: 14)),
                   ),
@@ -1069,7 +1069,7 @@ class _ReleaseUpdateScreenState extends State<ReleaseUpdateScreen>
           },
           style: TextButton.styleFrom(
               foregroundColor: Colors.white.withValues(alpha: 0.5),
-              minimumSize: const Size(0, 36)),
+              minimumSize: const Size(0, 48)),
           child: Text(
             canPop ? 'Später' : 'App beenden',
             style: const TextStyle(fontSize: 14),

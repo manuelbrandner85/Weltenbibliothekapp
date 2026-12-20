@@ -192,15 +192,7 @@ class _GematriaCalculatorScreenState extends State<GematriaCalculatorScreen>
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
-          'Gematria Lebens-Reading',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0,
-            fontSize: 16,
-          ),
-        ),
+ title: const Text('Gematria Lebens-Reading', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: AnimatedBuilder(
         animation: _bgCtrl,

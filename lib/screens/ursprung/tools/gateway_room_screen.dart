@@ -208,10 +208,7 @@ class _GatewayRoomScreenState extends State<GatewayRoomScreen>
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
-        title: const Text(
-          'Gateway-Kammer',
-          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
-        ),
+ title: const Text('Gateway-Kammer', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           // U2: Session-Verlauf
           IconButton(
@@ -672,10 +669,7 @@ class _GatewayHistoryScreenState extends State<_GatewayHistoryScreen> {
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
-        title: const Text(
-          'Gateway-Verlauf',
-          style: TextStyle(color: _cyan, letterSpacing: 0, fontSize: 16),
-        ),
+ title: const Text('Gateway-Verlauf', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.ursprung)

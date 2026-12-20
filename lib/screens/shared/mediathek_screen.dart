@@ -211,14 +211,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
             )),
           ),
         ],
-        title: Text(
-          'Mediathek',
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w700,
-            fontSize: 20,
-          ),
-        ),
+ title: Text('Mediathek', maxLines: 1, overflow: TextOverflow.ellipsis),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Container(height: 1, color: _primary.withValues(alpha: 0.2)),
@@ -599,13 +592,7 @@ class _VideoPlayerScreenState extends State<ArchivVideoScreen> {
             icon: Icon(Icons.arrow_back_ios_new_rounded, color: widget.primary),
             onPressed: () => Navigator.pop(context),
           ),
-          title: Text(
-            widget.video.title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
-          ),
+ title: Text(widget.video.title, maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
         body: Column(
           children: [

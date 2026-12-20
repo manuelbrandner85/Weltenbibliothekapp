@@ -227,8 +227,7 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: _gold),
-        title: const Text('Pendel-Orakel',
-            style: TextStyle(color: Colors.white, fontSize: 16)),
+ title: const Text('Pendel-Orakel', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: SafeArea(
         child: SingleChildScrollView(

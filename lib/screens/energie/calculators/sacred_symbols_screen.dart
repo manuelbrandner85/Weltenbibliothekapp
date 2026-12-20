@@ -200,8 +200,7 @@ class _SacredSymbolsScreenState extends State<SacredSymbolsScreen> {
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _accent.withValues(alpha: 0.9),
         foregroundColor: Colors.black,
-        title: const Text('Heilige Symbole',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+ title: const Text('Heilige Symbole', maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: WBTabbedView(
         world: WBWorld.energie,
