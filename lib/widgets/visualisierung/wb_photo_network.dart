@@ -228,11 +228,11 @@ class _WBPhotoNetworkState extends State<WBPhotoNetwork> {
     final main = widget.nodes.isEmpty
         ? null
         : widget.nodes.reduce((a, b) => b.weight > a.weight ? b : a);
-    final at = _pos[widget.selectedId ?? main?.id] ?? _canvas.center(Offset.zero);
+    final at =
+        _pos[widget.selectedId ?? main?.id] ?? _canvas.center(Offset.zero);
     // Centred when it fits, otherwise around [at] without empty edges.
-    double start(double view, double net, double p) => net <= view
-        ? (view - net) / 2
-        : (view / 2 - p).clamp(view - net, 0.0);
+    double start(double view, double net, double p) =>
+        net <= view ? (view - net) / 2 : (view / 2 - p).clamp(view - net, 0.0);
     final dx = start(viewport.width, _canvas.width * s, at.dx * s);
     final dy = start(viewport.height, _canvas.height * s, at.dy * s);
     _view.value = Matrix4.diagonal3Values(s, s, 1)
