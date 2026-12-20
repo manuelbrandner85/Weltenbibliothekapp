@@ -215,7 +215,8 @@ class ProfileSyncService {
     }
 
     // 2. Aktualisiertes Profil vom Backend holen
-    final updatedProfile = await getMaterieProfile(_savedName ?? profile.username);
+    final updatedProfile =
+        await getMaterieProfile(_savedName ?? profile.username);
 
     return updatedProfile;
   }
@@ -419,7 +420,8 @@ class ProfileSyncService {
     }
 
     // 2. Aktualisiertes Profil vom Backend holen
-    final updatedProfile = await getEnergieProfile(_savedName ?? profile.username);
+    final updatedProfile =
+        await getEnergieProfile(_savedName ?? profile.username);
 
     return updatedProfile;
   }

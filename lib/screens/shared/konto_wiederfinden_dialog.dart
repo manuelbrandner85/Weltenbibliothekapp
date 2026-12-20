@@ -56,8 +56,7 @@ class _KontoWiederfindenDialogState extends State<KontoWiederfindenDialog> {
     final typed = _birth.text.trim();
     final iso = KontoWiederfindenDialog.isoDate(typed);
     if (typed.isNotEmpty && iso == null) {
-      setState(
-          () => _message = 'Bitte das Datum so schreiben: 01.05.1990');
+      setState(() => _message = 'Bitte das Datum so schreiben: 01.05.1990');
       return;
     }
     if (_name.text.trim().isEmpty && iso == null) {
