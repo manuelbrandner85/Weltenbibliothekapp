@@ -144,6 +144,9 @@ class Setup {
   final FakePieces pieces;
   final FakeMedia media;
   final List<String> summarized;
+
+  /// While set, the AI answers only once it completes.
+  Completer<void>? slowAi;
   bool ended = false;
 
   static Future<Setup> talking() async {
@@ -155,10 +158,12 @@ class Setup {
       return http.Response(json.encode(body), 200,
           headers: {'content-type': 'application/json; charset=utf-8'});
     }));
+    late Setup setup;
     final summarized = <String>[];
     final ai = CallAiApi(
       auth: () => const {},
       client: MockClient((req) async {
+        await setup.slowAi?.future;
         final body = json.decode(req.body) as Map<String, dynamic>;
         if (req.url.path.endsWith('/transcribe')) {
           return http.Response(
@@ -187,7 +192,6 @@ class Setup {
     expect(s.phase, CallPhase.talking);
     final link = FakeLink();
     final pieces = FakePieces();
-    late Setup setup;
     final x = CallExtras(
       session: s,
       link: link,
@@ -296,6 +300,85 @@ void main() {
     final before = t.link.sent.length;
     await t.extras.toggleSummary();
     expect(t.link.sent.length, before);
+    t.dispose();
+  });
+
+  test('the other person hangs up: the agreed summary stays possible',
+      () async {
+    final t = await Setup.talking();
+    await t.bothAgree();
+    t.pieces.say();
+    await settle();
+    // The room is empty a moment before the server ends the call.
+    t.link.identities = [];
+    await Future<void>.delayed(const Duration(milliseconds: 1300));
+    expect(t.pieces.running, isFalse);
+    await t.hangUp();
+    expect(t.extras.summaryWanted, isTrue);
+    expect(await t.extras.finish(myName: 'Anna', peerName: 'Ben'), isNotNull);
+    t.dispose();
+  });
+
+  test('the other person leaves and the call goes on: text gone, no summary',
+      () async {
+    final t = await Setup.talking();
+    await t.bothAgree();
+    t.pieces.say();
+    await settle();
+    t.link.identities = [];
+    await Future<void>.delayed(
+        CallExtras.peerGoneLimit + const Duration(milliseconds: 2300));
+    expect(t.extras.consent.state, SummaryConsentState.off);
+    expect(t.extras.transcript.isEmpty, isTrue);
+    await t.hangUp();
+    expect(await t.extras.finish(myName: 'Anna', peerName: 'Ben'), isNull);
+    expect(t.summarized, isEmpty);
+    t.dispose();
+  });
+
+  test('the other person comes back: both have to agree again', () async {
+    final t = await Setup.talking();
+    await t.bothAgree();
+    t.pieces.say();
+    await settle();
+    t.link.identities = [];
+    await Future<void>.delayed(const Duration(milliseconds: 1300));
+    t.link.identities = [ben];
+    await Future<void>.delayed(const Duration(milliseconds: 1300));
+    expect(t.extras.consent.state, SummaryConsentState.off);
+    expect(t.extras.transcript.isEmpty, isTrue);
+    expect(t.pieces.running, isFalse);
+    expect(t.link.sent.last['k'],
+        const CallSignal(CallSignalKind.summaryStop).toJson()['k']);
+    t.dispose();
+  });
+
+  test('the other person leaves without having agreed: no summary', () async {
+    final t = await Setup.talking();
+    await t.extras.toggleSummary();
+    t.link.identities = [];
+    await Future<void>.delayed(const Duration(milliseconds: 1300));
+    expect(t.extras.consent.state, SummaryConsentState.off);
+    await t.hangUp();
+    expect(await t.extras.finish(myName: 'Anna', peerName: 'Ben'), isNull);
+    expect(t.summarized, isEmpty);
+    t.dispose();
+  });
+
+  test('a piece from before a revoke never lands in a new agreement',
+      () async {
+    final t = await Setup.talking();
+    await t.bothAgree();
+    final ai = t.slowAi = Completer<void>();
+    t.pieces.say();
+    await settle();
+    t.link.from(ben, CallSignalKind.summaryStop);
+    await settle();
+    await t.bothAgree();
+    ai.complete();
+    await settle();
+    expect(t.extras.consent.active, isTrue);
+    expect(t.extras.transcript.isEmpty, isTrue);
     t.dispose();
   });
 }

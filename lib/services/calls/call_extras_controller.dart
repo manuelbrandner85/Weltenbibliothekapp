@@ -193,6 +193,15 @@ class CallExtras extends ChangeNotifier {
   int get netBars => callNetBars(net.quality);
 
   DateTime? _recordStart;
+
+  /// Since when the other person is missing in the room while the summary
+  /// was agreed. Hanging up looks like this until the server ends the call.
+  DateTime? _peerGoneSince;
+  static const Duration peerGoneLimit = Duration(seconds: 6);
+
+  /// Counts up whenever the transcript is dropped, so that a piece still on
+  /// its way to the AI never lands in a later agreement.
+  int _epoch = 0;
   int _pending = 0;
 
   /// Starts watching. Call once the call screen is attached.
@@ -348,11 +357,7 @@ class CallExtras extends ChangeNotifier {
       if (changed) _notify();
       return;
     }
-    // A third person joined or the other one is gone: the summary ends.
-    if (consent.state != SummaryConsentState.off && peerIdentity == null) {
-      _endSummary();
-      changed = true;
-    }
+    if (_checkPeer(now)) changed = true;
     final before = netBars;
     switch (net.tick(now, cameraOn: session.media.cameraOn)) {
       case CallNetAction.videoOff:
@@ -390,13 +395,46 @@ class CallExtras extends ChangeNotifier {
     await link.send(CallSignal(k).toJson(), to: to);
   }
 
+  /// A third person joined or the other one left: the summary ends. Only a
+  /// hang-up (the call itself ends within [peerGoneLimit]) keeps what both
+  /// agreed to; nothing is recorded meanwhile. Somebody who comes back has
+  /// to agree again. Returns true when the summary ended.
+  bool _checkPeer(DateTime now) {
+    final goneSince = _peerGoneSince;
+    if (consent.state == SummaryConsentState.off) {
+      _peerGoneSince = null;
+      return false;
+    }
+    if (peerIdentity != null) {
+      if (goneSince == null) return false;
+      _endSummary();
+      unawaited(_sendKind(CallSignalKind.summaryStop));
+      return true;
+    }
+    if (consent.active && summaryPossible && link.remoteIdentities.isEmpty) {
+      if (goneSince == null) {
+        _peerGoneSince = now;
+        return false;
+      }
+      if (now.difference(goneSince) < peerGoneLimit) return false;
+    }
+    _endSummary();
+    return true;
+  }
+
+  void _dropTranscript() {
+    _epoch++;
+    transcript.clear();
+  }
+
   /// Consent is gone (taken back, declined, a third person, the other one
   /// left): nothing is recorded any more and what was written is dropped.
   void _endSummary() {
     // Both sides see the same room, so the other phone ends it too.
     consent.peerGone();
     if (consent.state == SummaryConsentState.on) consent.stop();
-    transcript.clear();
+    _peerGoneSince = null;
+    _dropTranscript();
     if (_notice == CallNotice.summaryAsk) _notice = CallNotice.none;
     unawaited(_stopPieces());
   }
@@ -407,7 +445,7 @@ class CallExtras extends ChangeNotifier {
     if (consent.state == SummaryConsentState.on ||
         consent.state == SummaryConsentState.waitingForPeer) {
       final k = consent.stop();
-      transcript.clear();
+      _dropTranscript();
       await _stopPieces();
       await _sendKind(k);
     } else {
@@ -436,7 +474,7 @@ class CallExtras extends ChangeNotifier {
     final k = consent.decline();
     _set(CallNotice.none);
     await _sendKind(k);
-    transcript.clear();
+    _dropTranscript();
     _notify();
   }
 
@@ -460,7 +498,7 @@ class CallExtras extends ChangeNotifier {
       _set(CallNotice.none);
     }
     if (!consent.active) {
-      transcript.clear();
+      _dropTranscript();
       unawaited(_stopPieces());
     }
     _syncPieces();
@@ -473,7 +511,7 @@ class CallExtras extends ChangeNotifier {
     final p = pieces;
     if (p == null || ai == null) return;
     final want = consent.active &&
-        summaryPossible &&
+        peerIdentity != null &&
         _talking &&
         session.media.micOn &&
         !hold.on &&
@@ -502,12 +540,14 @@ class CallExtras extends ChangeNotifier {
     final id = session.call?.id;
     if (api == null || id == null || !consent.active) return;
     final at = _sinceStart();
+    final epoch = _epoch;
     _pending++;
     unawaited(() async {
       try {
         final text = await api.transcribe(id, bytes);
         final to = peerIdentity;
-        if (text.isEmpty || !consent.active || to == null) return;
+        if (text.isEmpty || !consent.active || epoch != _epoch) return;
+        if (to == null) return;
         if (transcript.add(mine: true, atMs: at, text: text, allowed: true)) {
           final piece = text.length > callSignalMaxText
               ? text.substring(0, callSignalMaxText)
