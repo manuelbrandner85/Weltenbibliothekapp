@@ -77,8 +77,8 @@ void main() {
   test('star directions stay on the sphere', () {
     for (final s in urhimmelSterne.take(200)) {
       final v = s.richtung(-9999, praezession(-9999));
-      expect(math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]),
-          closeTo(1, 1e-6));
+      expect(
+          math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]), closeTo(1, 1e-6));
     }
   });
 

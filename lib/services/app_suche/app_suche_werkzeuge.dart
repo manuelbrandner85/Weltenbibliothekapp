@@ -424,7 +424,10 @@ List<SuchTreffer> _ursprung() => [
           () => const VergessenesWissenScreen(), 'verborgen geheim alt'),
       _w('ursprung', 'Versunkene Zeiten', 'Versunkene Orte und alter Himmel',
           () => const VersunkeneZeitenScreen(), 'Atlantis Meer Steinzeit'),
-      _w('ursprung', 'Verbotene Bücher', 'Zum Lesen im Original',
+      _w(
+          'ursprung',
+          'Verbotene Bücher',
+          'Zum Lesen im Original',
           () => const VerboteneBuecherScreen(),
           'Index Zensur Bücherverbrennung'),
       _w('ursprung', 'Verlorene Bibliotheken', 'Und was gerettet wurde',

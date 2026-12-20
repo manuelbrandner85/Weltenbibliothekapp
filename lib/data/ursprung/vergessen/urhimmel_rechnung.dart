@@ -116,8 +116,8 @@ double achsneigung(double jahr) =>
 
 /// One star of the catalogue.
 class UrStern {
-  UrStern(this.nr, double ra, double de, this.groesse, double pmRa,
-      double pmDe, this.farbe)
+  UrStern(this.nr, double ra, double de, this.groesse, double pmRa, double pmDe,
+      this.farbe)
       : _ort = [
           math.cos(de * _rad) * math.cos(ra * _rad),
           math.cos(de * _rad) * math.sin(ra * _rad),
@@ -207,16 +207,13 @@ double? aufgang(double breite, double dekl, {double hoehe = -0.833}) {
 
 /// Distance of a star from the celestial pole in degrees.
 double polAbstand(int nr, double jahr) =>
-    90 -
-    gradAus(urhimmelNachNr[nr]!.richtung(jahr, praezession(jahr)))[1];
+    90 - gradAus(urhimmelNachNr[nr]!.richtung(jahr, praezession(jahr)))[1];
 
 /// Star down to [bis] magnitude nearest to the pole in [jahr].
 UrStern naechsterPolstern(double jahr, {double bis = 3.8}) {
   final m = praezession(jahr);
-  return urhimmelSterne
-      .where((s) => s.groesse <= bis)
-      .reduce((a, b) =>
-          a.richtung(jahr, m)[2] >= b.richtung(jahr, m)[2] ? a : b);
+  return urhimmelSterne.where((s) => s.groesse <= bis).reduce(
+      (a, b) => a.richtung(jahr, m)[2] >= b.richtung(jahr, m)[2] ? a : b);
 }
 
 /// Astronomical year as people say it: 0 is 1 v. Chr.

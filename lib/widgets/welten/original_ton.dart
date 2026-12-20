@@ -65,9 +65,7 @@ class _OriginalTonState extends State<OriginalTon> {
     final player = known ?? AudioPlayer();
     _player = player;
     try {
-      await player
-          .setUrl(widget.ton)
-          .timeout(const Duration(seconds: 25));
+      await player.setUrl(widget.ton).timeout(const Duration(seconds: 25));
       if (!mounted) return;
       setState(() => _loading = false);
       await _start(player);

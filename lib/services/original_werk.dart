@@ -88,8 +88,7 @@ void _add(List<OriginalSeite> pages, Object? resource, Object? label) {
   pages.add(OriginalSeite(
     picture,
     label: _label(label),
-    dienst:
-        base.isEmpty ? null : base.replaceFirst(RegExp(r'/+$'), ''),
+    dienst: base.isEmpty ? null : base.replaceFirst(RegExp(r'/+$'), ''),
   ));
 }
 
@@ -97,7 +96,9 @@ String _label(Object? label) {
   if (label is String) return label;
   if (label is List) return label.isEmpty ? '' : _label(label.first);
   if (label is Map) {
-    final value = label['de'] ?? label['none'] ?? label['@value'] ??
+    final value = label['de'] ??
+        label['none'] ??
+        label['@value'] ??
         (label.isEmpty ? null : label.values.first);
     return _label(value);
   }
@@ -105,7 +106,8 @@ String _label(Object? label) {
 }
 
 class OriginalWerkService {
-  OriginalWerkService({http.Client? client}) : _client = client ?? http.Client();
+  OriginalWerkService({http.Client? client})
+      : _client = client ?? http.Client();
 
   final http.Client _client;
   static final Map<String, List<OriginalSeite>> _seen = {};

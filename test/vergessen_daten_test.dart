@@ -82,7 +82,8 @@ void main() {
     for (final f in raetselGeraete) {
       expect(f.deutungen.length, greaterThan(1), reason: f.id);
       for (final d in f.deutungen) {
-        expect([d.titel, d.dafuer, d.dagegen, d.stand], everyElement(isNotEmpty),
+        expect(
+            [d.titel, d.dafuer, d.dagegen, d.stand], everyElement(isNotEmpty),
             reason: f.id);
       }
     }
@@ -142,9 +143,14 @@ void main() {
         hasLength(sterbendeSprachen.length));
     for (final s in sterbendeSprachen) {
       _da(s.ton);
-      expect([s.name, s.ort, s.sprecher, s.text, s.tonText, s.urheber],
-          everyElement(isNotEmpty),
-          reason: s.id);
+      expect([
+        s.name,
+        s.ort,
+        s.sprecher,
+        s.text,
+        s.tonText,
+        s.urheber
+      ], everyElement(isNotEmpty), reason: s.id);
       expect(s.wort.isEmpty, s.bedeutung.isEmpty, reason: s.id);
       expect(s.lizenz, matches(RegExp('^(CC BY|CC0|gemeinfrei)')));
       [s.tonQuelle, s.wiki, s.glottolog].forEach(_https);

@@ -43,7 +43,8 @@ class VersunkeneOrteScreen extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                     builder: (_) => const AktenBereichScreen(
-                        world: WBWorld.ursprung, bereich: versunkeneWeltenBereich)),
+                        world: WBWorld.ursprung,
+                        bereich: versunkeneWeltenBereich)),
               ),
             ),
           ),

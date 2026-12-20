@@ -29,8 +29,8 @@ class TafelListeScreen extends StatelessWidget {
               titel: t.titel,
               zeit: t.zeit,
               kurz: t.kurz,
-              onTap: () => Navigator.push<void>(context,
-                  MaterialPageRoute(builder: (_) => TafelScreen(t))),
+              onTap: () => Navigator.push<void>(
+                  context, MaterialPageRoute(builder: (_) => TafelScreen(t))),
             ),
           const WissenTitel('Woher die Lesungen kommen'),
           const Text(
@@ -95,16 +95,14 @@ class _TafelScreenState extends State<TafelScreen> {
                       ? 'Tipp unten ein Wort an.'
                       : 'Tipp ein umrahmtes Zeichen oder unten ein Wort an.',
                   style: fundLeise)
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                      Text(w.laut,
-                          style: TextStyle(
-                              color: akzent,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w600)),
-                      Text(w.bedeutung, style: fundText),
-                    ]),
+              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(w.laut,
+                      style: TextStyle(
+                          color: akzent,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600)),
+                  Text(w.bedeutung, style: fundText),
+                ]),
         ),
         const SizedBox(height: 12),
         Row(children: [
@@ -193,9 +191,11 @@ class _TafelScreenState extends State<TafelScreen> {
         for (final x in z.worte)
           if (x.felder.contains(f)) x
       ];
-      _lies(_zeile, hier.firstWhere((x) => !_gelesen.contains(x),
-          orElse: () => hier[(hier.indexOf(_wort ?? hier.last) + 1) %
-              hier.length]));
+      _lies(
+          _zeile,
+          hier.firstWhere((x) => !_gelesen.contains(x),
+              orElse: () =>
+                  hier[(hier.indexOf(_wort ?? hier.last) + 1) % hier.length]));
     }
 
     final felder = {for (final x in z.worte) ...x.felder};
@@ -214,8 +214,8 @@ class _TafelScreenState extends State<TafelScreen> {
                     button: true,
                     label: '${_t.bild.text}. Antippen zeigt das Foto groß.',
                     child: GestureDetector(
-                      onTap: () => zeigeBildGross(
-                          context, _t.bild.pfad, _t.bild.text),
+                      onTap: () =>
+                          zeigeBildGross(context, _t.bild.pfad, _t.bild.text),
                       child: PagesBild(_t.bild.pfad),
                     ),
                   ),

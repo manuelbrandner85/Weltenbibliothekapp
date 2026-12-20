@@ -9,8 +9,7 @@
 // Figures: lines of d3-celestial, Copyright (c) 2015 Olaf Frohn, BSD 3-Clause
 // licence, joined to the catalogue numbers.
 
-const urhimmelSterneRoh =
-    '15,2.097,29.091,2.1,0.136,-0.163,-0.1;'
+const urhimmelSterneRoh = '15,2.097,29.091,2.1,0.136,-0.163,-0.1;'
     '21,2.295,59.150,2.3,0.525,-0.181,0.3;'
     '25,2.353,-45.748,3.9,0.124,-0.181,1.0;'
     '39,3.309,15.184,2.8,0.003,-0.012,-0.2;'

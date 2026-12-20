@@ -19,8 +19,8 @@ import 'sprachen_screen.dart';
 import 'tafel_screen.dart';
 import 'urhimmel_screen.dart';
 
-void _geh(BuildContext context, Widget seite) => Navigator.push<void>(
-    context, MaterialPageRoute(builder: (_) => seite));
+void _geh(BuildContext context, Widget seite) =>
+    Navigator.push<void>(context, MaterialPageRoute(builder: (_) => seite));
 
 class VergessenesWissenScreen extends StatelessWidget {
   const VergessenesWissenScreen({super.key});

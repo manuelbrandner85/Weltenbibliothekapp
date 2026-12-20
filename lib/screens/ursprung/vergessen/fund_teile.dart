@@ -15,8 +15,7 @@ import '../../shared/original/original_leser_screen.dart';
 import '../../wissen/buecher/buchseite.dart';
 
 const fundText = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
-const fundLeise =
-    TextStyle(color: Colors.white60, fontSize: 14, height: 1.45);
+const fundLeise = TextStyle(color: Colors.white60, fontSize: 14, height: 1.45);
 
 Color fundAkzent(BuildContext context) =>
     context.wb.palette(WBWorld.ursprung).primary;
@@ -187,8 +186,8 @@ void zeigeBildGross(BuildContext context, String pfad, String text) =>
             label: text,
             child: InteractiveViewer(
               maxScale: 6,
-              child: SizedBox.expand(
-                  child: PagesBild(pfad, fit: BoxFit.contain)),
+              child:
+                  SizedBox.expand(child: PagesBild(pfad, fit: BoxFit.contain)),
             ),
           ),
         ),
@@ -233,8 +232,8 @@ class _FundDrehBildState extends State<FundDrehBild> {
         label: d.text,
         child: LayoutBuilder(
           builder: (context, c) => GestureDetector(
-            onHorizontalDragUpdate: (e) => setState(() => _ort =
-                (_ort + e.delta.dx / c.maxWidth * d.bilder) % d.bilder),
+            onHorizontalDragUpdate: (e) => setState(() =>
+                _ort = (_ort + e.delta.dx / c.maxWidth * d.bilder) % d.bilder),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(14),
               child: AspectRatio(

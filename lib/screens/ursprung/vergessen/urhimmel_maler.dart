@@ -151,8 +151,7 @@ class UrhimmelMaler extends CustomPainter {
       for (final e in urSternNamen.entries) {
         final p = orte[e.key];
         if (p == null || hoehen[e.key]! < 1) continue;
-        _text(canvas, size, e.value, p + const Offset(6, -8), 12,
-            Colors.white);
+        _text(canvas, size, e.value, p + const Offset(6, -8), 12, Colors.white);
       }
     }
   }
@@ -193,8 +192,7 @@ class UrhimmelMaler extends CustomPainter {
       }
       final name = urBildNamen[kurz];
       if (name == null || punkte.length < 4) return;
-      final mitte =
-          punkte.reduce((a, b) => a + b) / punkte.length.toDouble();
+      final mitte = punkte.reduce((a, b) => a + b) / punkte.length.toDouble();
       if (!(Offset.zero & size).deflate(14).contains(mitte)) return;
       _text(canvas, size, name, mitte, 11, const Color(0xAA9DB4E0),
           mittig: true);

@@ -49,8 +49,7 @@ class _UrhimmelScreenState extends State<UrhimmelScreen> {
     _kuppel = a.kuppel;
     _blick = a.blick;
     _sonne = a.sonne;
-    _sternzeit =
-        sternzeitFuer(a.sonne, _jahr, _ort.breite) ?? a.sternzeit;
+    _sternzeit = sternzeitFuer(a.sonne, _jahr, _ort.breite) ?? a.sternzeit;
   }
 
   void _neuesJahr(double j) => setState(() {

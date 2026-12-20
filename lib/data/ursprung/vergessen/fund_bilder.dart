@@ -6,7 +6,7 @@ import 'fund.dart';
 const fbAntikytheraAVorn = FundBild(
   'antikythera_a_vorn',
   'Das größte Bruchstück von vorn. Das große Rad ist mit bloßem Auge '
-  'zu sehen.',
+      'zu sehen.',
   'Logg Tandy',
   'CC BY 4.0',
   'https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp',
@@ -28,7 +28,7 @@ const fbAntikytheraB = FundBild(
 const fbAntikytheraC = FundBild(
   'antikythera_c',
   'Bruchstück C mit zwei runden Skalen. Außen stehen die Monate des '
-  'ägyptischen Kalenders.',
+      'ägyptischen Kalenders.',
   'Logg Tandy',
   'CC BY 4.0',
   'https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_C_(Front).webp',
@@ -36,7 +36,7 @@ const fbAntikytheraC = FundBild(
 const fbAntikytheraSchrift = FundBild(
   'antikythera_schrift',
   'Die Inschriften, mit Röntgenstrahlen lesbar gemacht, auf einer '
-  'Zeichnung des Gehäuses.',
+      'Zeichnung des Gehäuses.',
   'Freeth, Higgon, Dacanalis und andere 2021',
   'CC BY 4.0',
   'https://commons.wikimedia.org/wiki/File:41598_2021_84310_Fig1_HTML.png',
@@ -44,7 +44,7 @@ const fbAntikytheraSchrift = FundBild(
 const fbBagdadZeichnung = FundBild(
   'bagdad_zeichnung',
   'Zeichnung nach Fotos des Museumsstücks: Krug, Kupferrohr und '
-  'Eisenstab.',
+      'Eisenstab.',
   'Ironie',
   'CC BY-SA 2.5',
   'https://commons.wikimedia.org/wiki/File:Ironie_pile_Bagdad.jpg',
@@ -80,7 +80,7 @@ const fbDodekaTongeren = FundBild(
 const fbDodekaBonn = FundBild(
   'dodeka_bonn',
   'Zwei Dodekaeder und rechts der seltene Zwanzigflächner, im '
-  'Landesmuseum Bonn.',
+      'Landesmuseum Bonn.',
   'Kleon3',
   'CC BY-SA 4.0',
   'https://commons.wikimedia.org/wiki/File:2018_Rheinisches_Landesmuseum_Bonn,_Dodekaeder_%26_Ikosaeder.jpg',
@@ -102,7 +102,7 @@ const fbSaqqaraVorn = FundBild(
 const fbSaqqaraSeite = FundBild(
   'saqqara_seite',
   'Der Vogel von der Seite. Das Heck steht senkrecht, anders als bei '
-  'echten Vögeln.',
+      'echten Vögeln.',
   'Dawoudk',
   'CC BY-SA 3.0',
   'https://commons.wikimedia.org/wiki/File:Photo_2-plane_side_view1.jpg',
@@ -110,7 +110,7 @@ const fbSaqqaraSeite = FundBild(
 const fbLykurgVorn = FundBild(
   'lykurg_vorn',
   'Der Becher im Britischen Museum. Die Figur ist König Lykurg, von '
-  'Weinreben gefangen.',
+      'Weinreben gefangen.',
   'Chappsnet',
   'CC BY 4.0',
   'https://commons.wikimedia.org/wiki/File:Front_of_4th_century_CE_Roman_Lycurgus_Cup,_British_Museum_(1958,1202.1).jpg',
@@ -132,7 +132,7 @@ const fbLykurgGruen = FundBild(
 const fbVisbyKugel = FundBild(
   'visby_kugel',
   'Geschliffener Bergkristall aus der Wikingerzeit, Historisches '
-  'Museum in Stockholm.',
+      'Museum in Stockholm.',
   'mararie',
   'CC BY-SA 2.0',
   'https://commons.wikimedia.org/wiki/File:Viking_crystal_ball.jpg',
@@ -189,7 +189,7 @@ const fbSeismoNachbau = FundBild(
 const fbSeismoInnen = FundBild(
   'seismo_innen',
   'Vorschlag von Akitsune Imamura, wie ein stehendes Pendel im '
-  'Inneren gearbeitet haben könnte.',
+      'Inneren gearbeitet haben könnte.',
   'Seismological Society of Japan',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Zhang_Heng%27s_seismometer_internal_reproduction_with_inverted_pendulum.png',
@@ -204,7 +204,7 @@ const fbAeolipileNachbau = FundBild(
 const fbAlexandriaInschrift = FundBild(
   'alexandria_inschrift',
   'Inschrift für Tiberius Claudius Balbillus. Sie nennt ein Amt an '
-  'der Bibliothek von Alexandria, ein seltener direkter Beleg.',
+      'der Bibliothek von Alexandria, ein seltener direkter Beleg.',
   'Tomisti',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Alexandria_Library_Inscription.jpg',
@@ -212,7 +212,7 @@ const fbAlexandriaInschrift = FundBild(
 const fbAlexandriaChronik = FundBild(
   'alexandria_chronik',
   'Ein Blatt der Alexandrinischen Weltchronik. Der Bischof Theophilos '
-  'steht auf dem zerstörten Tempel des Serapis.',
+      'steht auf dem zerstörten Tempel des Serapis.',
   'Wikimedia Commons',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Alexandrian_World_Chronicle_-_6v.jpg',
@@ -255,7 +255,7 @@ const fbTimbuktuSterne = FundBild(
 const fbTimbuktuTafeln = FundBild(
   'timbuktu_tafeln',
   'Tafeln des Astronomen Ibn Yunus, Handschrift 2163 des '
-  'Ahmed-Baba-Instituts.',
+      'Ahmed-Baba-Instituts.',
   'Wikimedia Commons',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Timbuktu-manuscripts-astronomy-tables.jpg',
@@ -277,7 +277,7 @@ const fbMayaDresden9 = FundBild(
 const fbMayaDresdenFinster = FundBild(
   'maya_dresden_finster',
   'Seiten des Dresdner Codex mit Finsternissen, Rechentafeln und der '
-  'großen Flut.',
+      'großen Flut.',
   'Wikimedia Commons',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Dresden_Codex_pp.58-62_78.jpg',
@@ -327,7 +327,7 @@ const fbHerculaneumRollen = FundBild(
 const fbHerculaneumMaschine = FundBild(
   'herculaneum_maschine',
   'Die Maschine des Antonio Piaggio. Sie rollte Papyrus Millimeter '
-  'für Millimeter ab.',
+      'für Millimeter ab.',
   'Giacomo Castrucci',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Abbot_Piaggios_machine_Device-to-unroll-papyri_1756_Vatican.jpg',
@@ -335,7 +335,7 @@ const fbHerculaneumMaschine = FundBild(
 const fbDunhuangHoehle = FundBild(
   'dunhuang_hoehle',
   'Höhle 16, fotografiert von Aurel Stein. Vorn liegen Rollen aus der '
-  'Bibliothekshöhle.',
+      'Bibliothekshöhle.',
   'Aurel Stein',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Dunhuang_Cave_16.jpg',
@@ -350,7 +350,7 @@ const fbDunhuangPelliot = FundBild(
 const fbDunhuangDiamant = FundBild(
   'dunhuang_diamant',
   'Titelbild der Diamant-Sutra von 868, dem ältesten erhaltenen Druck '
-  'mit festem Datum.',
+      'mit festem Datum.',
   'Höhle 17, Dunhuang',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Jingangjing.jpg',
@@ -358,7 +358,7 @@ const fbDunhuangDiamant = FundBild(
 const fbBagdadBibliothek = FundBild(
   'bagdad_bibliothek',
   'Eine Bibliothek, gemalt 1237 von Yahya al-Wasiti in einer '
-  'Handschrift der Makamen.',
+      'Handschrift der Makamen.',
   'Yahya al-Wasiti',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg',
@@ -373,7 +373,7 @@ const fbBagdadAlgebra = FundBild(
 const fbBagdadLampe = FundBild(
   'bagdad_lampe',
   'Eine Lampe, die ihren Docht selbst nachschiebt, von den Brüdern '
-  'Banu Musa.',
+      'Banu Musa.',
   'Banu Musa, um 850',
   'gemeinfrei',
   'https://commons.wikimedia.org/wiki/File:Banu_musa_mechanical.jpg',
@@ -395,7 +395,7 @@ const fbCorvinaPhilostrat = FundBild(
 const fbDoggerlandFunde = FundBild(
   'doggerland_funde',
   'Flüsse, Seen und Hügel unter der Nordsee, gefunden mit Messdaten '
-  'der Ölsuche.',
+      'der Ölsuche.',
   'GaffersMiddle',
   'CC BY-SA 4.0',
   'https://commons.wikimedia.org/wiki/File:Early_Holocene_landscape_features_mapped_by_the_North_Sea_Palaeolandscapes_Project.png',
@@ -424,7 +424,7 @@ const fbHeraklionStele = FundBild(
 const fbHeraklionNektanebos = FundBild(
   'heraklion_nektanebos',
   'Die Stele Nektanebos I. aus Naukratis. Ihr Zwilling lag unter '
-  'Wasser in Herakleion.',
+      'Wasser in Herakleion.',
   'Jon Bodsworth',
   'frei verwendbar',
   'https://commons.wikimedia.org/wiki/File:NectaneboI-Stele.png',
