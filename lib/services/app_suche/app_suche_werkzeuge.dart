@@ -127,7 +127,10 @@ List<SuchTreffer> suchWerkzeuge() => [
 List<SuchTreffer> _seitenDerApp() => [
       _w('', 'Frag die Bibliothek', 'Antworten mit Fundstellen',
           () => const WissenScreen(), 'KI Frage Antwort'),
-      _w('', 'Profil und Einstellungen', 'Dein Name, dein Bild, deine Angaben',
+      _w(
+          '',
+          'Profil und Einstellungen',
+          'Dein Name, dein Bild, deine Angaben',
           () => const ProfileSettingsScreen(),
           'Einstellungen Figur Livestream Fortschritt'),
       _w(
@@ -154,8 +157,12 @@ List<SuchTreffer> _seitenDerApp() => [
           () => const GlobalBookmarksScreen(), 'Verlauf Bibliothek'),
       _w('', 'Noch nicht gesendet', 'Was auf Internet wartet',
           () => const NochNichtGesendetScreen(), 'offline Nachricht wartet'),
-      _w('', 'Konto zurückholen', 'Dein Konto von einem anderen Handy',
-          () => const KontoFindenScreen(), 'neues Handy Anmeldung wiederfinden'),
+      _w(
+          '',
+          'Konto zurückholen',
+          'Dein Konto von einem anderen Handy',
+          () => const KontoFindenScreen(),
+          'neues Handy Anmeldung wiederfinden'),
       _w('', 'Nachrichten für dich', 'Alles, was bei dir angekommen ist',
           () => const NotificationCenterScreen(), 'Benachrichtigungen Glocke'),
       _w('', 'Benachrichtigungen einstellen', 'Worüber du Bescheid bekommst',

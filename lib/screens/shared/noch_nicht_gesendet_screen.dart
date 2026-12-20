@@ -119,10 +119,8 @@ class _NochNichtGesendetScreenState extends State<NochNichtGesendetScreen> {
         final mitnahme = MitnahmeDienst.instance;
         final mitnahmeWartet =
             mitnahme.lage == MitnahmeLage.wartet && mitnahme.offen > 0;
-        final leer = liste != null &&
-            liste.isEmpty &&
-            profil == null &&
-            !mitnahmeWartet;
+        final leer =
+            liste != null && liste.isEmpty && profil == null && !mitnahmeWartet;
         return WBSubPage(
           world: WBWorld.neutral,
           title: 'Noch nicht gesendet',

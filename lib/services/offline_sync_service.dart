@@ -64,9 +64,8 @@ class WartenderEintrag {
         'retryCount': row['retry_count'],
         'userId': row['user_id'],
       });
-      final besitzer = (a.userId ?? '').isNotEmpty
-          ? a.userId!
-          : '${a.data['userId'] ?? ''}';
+      final besitzer =
+          (a.userId ?? '').isNotEmpty ? a.userId! : '${a.data['userId'] ?? ''}';
       final fremd = !meins(besitzer);
       final text = a.data['message'] ??
           a.data['newContent'] ??

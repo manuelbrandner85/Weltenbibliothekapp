@@ -144,7 +144,8 @@ class _GespeichertScreenState extends State<GespeichertScreen> {
     final s = _suche.text;
     final inWelt = gespeichertFilter(alle, welt: _welt, suche: s);
     final jeArt = {
-      for (final a in GespeichertArt.values) a: gespeichertFilter(inWelt, art: a),
+      for (final a in GespeichertArt.values)
+        a: gespeichertFilter(inWelt, art: a),
     };
     final zeigen = _art == null ? inWelt : jeArt[_art]!;
     final zeilen = <Widget>[
@@ -166,8 +167,8 @@ class _GespeichertScreenState extends State<GespeichertScreen> {
         _chip('Alles (${inWelt.length})', _art == null, () => _art = null),
         for (final a in GespeichertArt.values)
           if (jeArt[a]!.isNotEmpty || _art == a)
-            _chip('${a.titel} (${jeArt[a]!.length})', _art == a,
-                () => _art = a),
+            _chip(
+                '${a.titel} (${jeArt[a]!.length})', _art == a, () => _art = a),
       ]),
       const SizedBox(height: 8),
       for (final q in _quellen)
@@ -181,8 +182,7 @@ class _GespeichertScreenState extends State<GespeichertScreen> {
         _leer(alle.isEmpty)
       else if (_art == null && s.trim().isEmpty)
         ..._jeArt(jeArt)
-      else
-        ...[for (final e in zeigen) _zeile(e)],
+      else ...[for (final e in zeigen) _zeile(e)],
       const SizedBox(height: 20),
       const Divider(height: 1, color: Color(0x1FFFFFFF)),
       if (_art == GespeichertArt.fall)
@@ -234,8 +234,7 @@ class _GespeichertScreenState extends State<GespeichertScreen> {
   }
 
   /// Every kind with its first entries.
-  List<Widget> _jeArt(
-          Map<GespeichertArt, List<GespeicherterEintrag>> jeArt) =>
+  List<Widget> _jeArt(Map<GespeichertArt, List<GespeicherterEintrag>> jeArt) =>
       [
         for (final a in GespeichertArt.values)
           if (jeArt[a]!.isNotEmpty) ...[
@@ -245,8 +244,7 @@ class _GespeichertScreenState extends State<GespeichertScreen> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(
-                  style:
-                      TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                  style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                   onPressed: () => setState(() => _art = a),
                   child: Text('Alle ${jeArt[a]!.length} zeigen'),
                 ),

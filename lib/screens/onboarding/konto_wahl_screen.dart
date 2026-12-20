@@ -17,7 +17,10 @@ const _gold = Color(0xFFEBBE3A);
 const _grund = Color(0xFF0B0A09);
 const _text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
 const _kopf = TextStyle(
-    color: Colors.white, fontSize: 26, height: 1.2, fontWeight: FontWeight.w600);
+    color: Colors.white,
+    fontSize: 26,
+    height: 1.2,
+    fontWeight: FontWeight.w600);
 
 /// The names of the team sign in with their password in the profile itself.
 bool _mitPasswort(String name) => const {

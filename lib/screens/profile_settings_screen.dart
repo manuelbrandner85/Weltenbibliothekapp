@@ -397,10 +397,14 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       );
 
   List<Widget> _nachrichten() => [
-        _weg(Icons.notifications_none_rounded, 'Nachrichten für dich',
+        _weg(
+            Icons.notifications_none_rounded,
+            'Nachrichten für dich',
             'Alles, was bei dir angekommen ist',
             const NotificationCenterScreen()),
-        _weg(Icons.schedule_rounded, 'Noch nicht gesendet',
+        _weg(
+            Icons.schedule_rounded,
+            'Noch nicht gesendet',
             'Was ohne Internet geschrieben wurde',
             const NochNichtGesendetScreen()),
         const SizedBox(height: 12),
@@ -413,7 +417,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             'Aus allen vier Welten, mit Suche', const GespeichertScreen()),
         _weg(Icons.school_outlined, 'Lernkarten',
             'Fragen, die du dir gemerkt hast', const LernkartenScreen()),
-        _weg(Icons.history_rounded, 'Zuletzt gelesen',
+        _weg(
+            Icons.history_rounded,
+            'Zuletzt gelesen',
             'Bücher und Wissen, die du geöffnet hast',
             const GlobalBookmarksScreen()),
         const SizedBox(height: 32),
@@ -431,8 +437,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         const SizedBox(height: 12),
         _rahmen(const ModulIntrosResetTile()),
         const SizedBox(height: 32),
-        _buildSectionHeader(
-            'Neuigkeiten', const Color(0xFFEBBE3A)),
+        _buildSectionHeader('Neuigkeiten', const Color(0xFFEBBE3A)),
         const SizedBox(height: 12),
         WBLinkRow(
           accent: const Color(0xFFEBBE3A),
@@ -442,8 +447,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             sub: 'Das letzte Update in einfachen Worten',
             onTap: () => Navigator.push<void>(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const WhatsNewScreen()),
+              MaterialPageRoute(builder: (_) => const WhatsNewScreen()),
             ),
           ),
         ),
@@ -455,8 +459,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             sub: 'Alle bisherigen Updates',
             onTap: () => Navigator.push<void>(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const UpdateHistoryScreen()),
+              MaterialPageRoute(builder: (_) => const UpdateHistoryScreen()),
             ),
           ),
         ),
@@ -467,8 +470,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         const SizedBox(height: 12),
         _buildAccountCard(),
         const SizedBox(height: 32),
-        _buildSectionHeader(
-            'Privatsphäre', const Color(0xFF00E9BB)),
+        _buildSectionHeader('Privatsphäre', const Color(0xFF00E9BB)),
         const SizedBox(height: 12),
         const _PrivacyModeCard(),
 
@@ -487,14 +489,12 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         const AdminProfileEntry(),
 
         // UNIFIED PROFIL SEKTION (eine Karte für alle 4 Welten)
-        _buildSectionHeader(
-            'Mein Profil', const Color(0xFF7C4DFF)),
+        _buildSectionHeader('Mein Profil', const Color(0xFF7C4DFF)),
         const SizedBox(height: 12),
 
         if (_energieProfile != null && _energieProfile!.isValid)
           _buildUnifiedProfileCard()
-        else if (_materieProfile != null &&
-            _materieProfile!.isValid)
+        else if (_materieProfile != null && _materieProfile!.isValid)
           _buildUnifiedProfileCard()
         else
           _buildEmptyProfileCard(
@@ -507,8 +507,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         const SizedBox(height: 32),
 
         // Figur im Livestream passend zum Geschlecht
-        _buildSectionHeader(
-            'Figur im Livestream', const Color(0xFFFFB84A)),
+        _buildSectionHeader('Figur im Livestream', const Color(0xFFFFB84A)),
         const SizedBox(height: 12),
         const _GenderCard(),
 
@@ -524,8 +523,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             icon: Icons.emoji_events_outlined,
             label: 'Alle Welten zusammen',
             sub: 'Stufe, Erfolge und Gelesenes',
-            onTap: () =>
-                Navigator.pushNamed(context, '/global_profile'),
+            onTap: () => Navigator.pushNamed(context, '/global_profile'),
           ),
         ),
         for (final w in const [
@@ -538,14 +536,12 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             accent: context.wb.palette(w).primary,
             link: WBTodayLink(
               icon: Icons.insights_rounded,
-              label:
-                  w.name[0].toUpperCase() + w.name.substring(1),
+              label: w.name[0].toUpperCase() + w.name.substring(1),
               sub: 'Stufe, Beiträge und Tage in Folge',
               onTap: () => Navigator.push<void>(
                 context,
                 MaterialPageRoute(
-                  builder: (_) =>
-                      StatsDashboardScreen(world: w.name),
+                  builder: (_) => StatsDashboardScreen(world: w.name),
                 ),
               ),
             ),
@@ -600,30 +596,28 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       );
 
   Widget _erfolge() => ListTile(
-          leading: const Icon(Icons.emoji_events, color: Color(0xFFE7C77A)),
-          title: const Text('Erfolge',
-              style: TextStyle(color: Colors.white, fontSize: 14)),
-          subtitle: const Text('Alle Erfolge und wie weit du bist.',
-              style: TextStyle(color: Colors.white60, fontSize: 14)),
-          trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-          onTap: () => Navigator.push<void>(context,
-              MaterialPageRoute(builder: (_) => const AchievementsScreen())),
-        );
+        leading: const Icon(Icons.emoji_events, color: Color(0xFFE7C77A)),
+        title: const Text('Erfolge',
+            style: TextStyle(color: Colors.white, fontSize: 14)),
+        subtitle: const Text('Alle Erfolge und wie weit du bist.',
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
+        trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+        onTap: () => Navigator.push<void>(context,
+            MaterialPageRoute(builder: (_) => const AchievementsScreen())),
+      );
 
   Widget _neuBeginnen() => ListTile(
-          leading:
-              const Icon(Icons.restart_alt_rounded, color: Colors.orangeAccent),
-          title: const Text('Neu beginnen',
-              style: TextStyle(color: Colors.white, fontSize: 14)),
-          subtitle: const Text(
-              'Deine Einträge in dieser App auf dem Gerät löschen.',
-              style: TextStyle(color: Colors.white60, fontSize: 14)),
-          trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-          onTap: () => Navigator.push<void>(
-              context,
-              MaterialPageRoute(
-                  builder: (_) => const CosmicResetRitualScreen())),
-        );
+        leading:
+            const Icon(Icons.restart_alt_rounded, color: Colors.orangeAccent),
+        title: const Text('Neu beginnen',
+            style: TextStyle(color: Colors.white, fontSize: 14)),
+        subtitle: const Text(
+            'Deine Einträge in dieser App auf dem Gerät löschen.',
+            style: TextStyle(color: Colors.white60, fontSize: 14)),
+        trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+        onTap: () => Navigator.push<void>(context,
+            MaterialPageRoute(builder: (_) => const CosmicResetRitualScreen())),
+      );
 
   /// v117: Konto-Verwaltung -- Einspruch gegen Sperre + Selbst-Loeschung.
   Widget _buildAccountCard() {

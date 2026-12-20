@@ -136,24 +136,24 @@ class _PushEinstellungenState extends State<PushEinstellungen> {
                     title: 'Neues Buch',
                     subtitle: 'Wenn ein ganzes Buch dazukommt',
                     value: _prefs.neues('neu_buch'),
-                    onChanged: (v) => _toggleAndRefresh(
-                        () => _prefs.setNeues('neu_buch', v)),
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setNeues('neu_buch', v)),
                   ),
                   _buildToggle(
                     icon: '🗂️',
                     title: 'Neue Akte',
                     subtitle: 'Wenn eine Akte dazukommt',
                     value: _prefs.neues('neu_akte'),
-                    onChanged: (v) => _toggleAndRefresh(
-                        () => _prefs.setNeues('neu_akte', v)),
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setNeues('neu_akte', v)),
                   ),
                   _buildToggle(
                     icon: '📍',
                     title: 'Neuer Ort',
                     subtitle: 'Wenn ein Ort auf der Karte dazukommt',
                     value: _prefs.neues('neu_ort'),
-                    onChanged: (v) => _toggleAndRefresh(
-                        () => _prefs.setNeues('neu_ort', v)),
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setNeues('neu_ort', v)),
                   ),
                   _buildToggle(
                     icon: '🎬',
@@ -172,8 +172,8 @@ class _PushEinstellungenState extends State<PushEinstellungen> {
                         : 'Aus: für jede Art von Neuem eine eigene '
                             'Meldung',
                     value: _prefs.neuesGesammelt,
-                    onChanged: (v) => _toggleAndRefresh(
-                        () => _prefs.setNeuesGesammelt(v)),
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setNeuesGesammelt(v)),
                   ),
                 ],
               ),

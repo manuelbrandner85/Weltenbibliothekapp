@@ -566,9 +566,11 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             // Clamp oversized OS font settings app-wide so huge accessibility
             // text sizes can't break layouts.
             // Closed accounts and areas (RestrictionGuard) cover everything.
-            return clampTextScale(context,
+            return clampTextScale(
+                context,
                 AccountBlockHost(
-                    child: WBOfflineBanner(child: SendeLeiste(child: content))));
+                    child:
+                        WBOfflineBanner(child: SendeLeiste(child: content))));
           },
           // Film, dann Web: Anmeldung, Handy: UpdateGate fuer OTA-Patches
           home: const _EntryGate(),
