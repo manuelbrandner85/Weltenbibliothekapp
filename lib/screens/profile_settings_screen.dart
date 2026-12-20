@@ -643,29 +643,30 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       child: Material(
         type: MaterialType.transparency,
         child: Column(children: [
-        ListTile(
-          leading: const Icon(Icons.gavel_rounded, color: Colors.orangeAccent),
-          title: const Text('Einspruch gegen Sperre',
-              style: TextStyle(color: Colors.white, fontSize: 14)),
-          subtitle: const Text(
-              'Wenn du gesperrt wurdest, kannst du hier Einspruch einlegen.',
-              style: TextStyle(color: Colors.white60, fontSize: 14)),
-          trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-          onTap: _showAppealDialog,
-        ),
-        const Divider(height: 1, color: Colors.white10),
-        ListTile(
-          leading:
-              const Icon(Icons.delete_forever_rounded, color: Colors.redAccent),
-          title: const Text('Konto-Löschung beantragen',
-              style: TextStyle(color: Colors.white, fontSize: 14)),
-          subtitle: const Text(
-              'Ein Admin prüft und löscht dein Konto endgültig.',
-              style: TextStyle(color: Colors.white60, fontSize: 14)),
-          trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-          onTap: _showSelfDeleteDialog,
-        ),
-      ]),
+          ListTile(
+            leading:
+                const Icon(Icons.gavel_rounded, color: Colors.orangeAccent),
+            title: const Text('Einspruch gegen Sperre',
+                style: TextStyle(color: Colors.white, fontSize: 14)),
+            subtitle: const Text(
+                'Wenn du gesperrt wurdest, kannst du hier Einspruch einlegen.',
+                style: TextStyle(color: Colors.white60, fontSize: 14)),
+            trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+            onTap: _showAppealDialog,
+          ),
+          const Divider(height: 1, color: Colors.white10),
+          ListTile(
+            leading: const Icon(Icons.delete_forever_rounded,
+                color: Colors.redAccent),
+            title: const Text('Konto-Löschung beantragen',
+                style: TextStyle(color: Colors.white, fontSize: 14)),
+            subtitle: const Text(
+                'Ein Admin prüft und löscht dein Konto endgültig.',
+                style: TextStyle(color: Colors.white60, fontSize: 14)),
+            trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+            onTap: _showSelfDeleteDialog,
+          ),
+        ]),
       ),
     );
   }
