@@ -86,36 +86,36 @@ const machtOrte = <MachtOrt>[
   MachtOrt(
       'Q219635', 'BlackRock', MachtArt.geld, 'Vermögensverwalter aus den USA'),
   MachtOrt('Q849363', 'Vanguard', MachtArt.geld, 'Fondsanbieter aus den USA'),
-  MachtOrt(
-      'Q2037125', 'State Street', MachtArt.geld, 'Finanzdienstleister aus den USA'),
+  MachtOrt('Q2037125', 'State Street', MachtArt.geld,
+      'Finanzdienstleister aus den USA'),
   MachtOrt('Q192314', 'JPMorgan Chase', MachtArt.geld, 'Bank aus den USA'),
   MachtOrt('Q193326', 'Goldman Sachs', MachtArt.geld, 'Bank aus den USA'),
   MachtOrt('Q334204', 'Morgan Stanley', MachtArt.geld, 'Bank aus den USA'),
-  MachtOrt(
-      'Q93355369', 'Citadel Securities', MachtArt.geld, 'Wertpapierhändler aus den USA'),
+  MachtOrt('Q93355369', 'Citadel Securities', MachtArt.geld,
+      'Wertpapierhändler aus den USA'),
   MachtOrt('Q190464', 'HSBC', MachtArt.geld, 'Großbank aus Großbritannien'),
   MachtOrt('Q66048', 'Deutsche Bank', MachtArt.geld, 'Bank aus Deutschland'),
   MachtOrt('Q1537151', 'Rothschild & Co', MachtArt.geld, 'Bank aus Frankreich'),
   MachtOrt('Q53536', 'Federal Reserve', MachtArt.geld, 'Zentralbank der USA'),
-  MachtOrt(
-      'Q8901', 'Europäische Zentralbank', MachtArt.geld, 'Zentralbank des Euroraums'),
-  MachtOrt(
-      'Q309195', 'Bank für Internationalen Zahlungsausgleich', MachtArt.geld, 'Bank der Zentralbanken in Basel'),
-  MachtOrt(
-      'Q7804', 'Internationaler Währungsfonds', MachtArt.geld, 'Sonderorganisation der Vereinten Nationen'),
+  MachtOrt('Q8901', 'Europäische Zentralbank', MachtArt.geld,
+      'Zentralbank des Euroraums'),
+  MachtOrt('Q309195', 'Bank für Internationalen Zahlungsausgleich',
+      MachtArt.geld, 'Bank der Zentralbanken in Basel'),
+  MachtOrt('Q7804', 'Internationaler Währungsfonds', MachtArt.geld,
+      'Sonderorganisation der Vereinten Nationen'),
   MachtOrt('Q7164', 'Weltbank', MachtArt.geld, 'Entwicklungsbank'),
-  MachtOrt(
-      'Q320863', 'Weltbankgruppe', MachtArt.geld, 'Dach mehrerer Entwicklungsbanken'),
+  MachtOrt('Q320863', 'Weltbankgruppe', MachtArt.geld,
+      'Dach mehrerer Entwicklungsbanken'),
   MachtOrt(
       'Q20800404', 'Alphabet', MachtArt.technik, 'Dachgesellschaft von Google'),
   MachtOrt('Q95', 'Google', MachtArt.technik, 'Technologiefirma aus den USA'),
-  MachtOrt(
-      'Q15733006', 'Google DeepMind', MachtArt.technik, 'Forschung an künstlicher Intelligenz'),
+  MachtOrt('Q15733006', 'Google DeepMind', MachtArt.technik,
+      'Forschung an künstlicher Intelligenz'),
   MachtOrt('Q866', 'YouTube', MachtArt.technik, 'Videoportal'),
-  MachtOrt(
-      'Q380', 'Meta', MachtArt.technik, 'Firma hinter Facebook, Instagram und WhatsApp'),
-  MachtOrt(
-      'Q209330', 'Instagram', MachtArt.technik, 'Netzwerk für Fotos und Videos'),
+  MachtOrt('Q380', 'Meta', MachtArt.technik,
+      'Firma hinter Facebook, Instagram und WhatsApp'),
+  MachtOrt('Q209330', 'Instagram', MachtArt.technik,
+      'Netzwerk für Fotos und Videos'),
   MachtOrt(
       'Q3884', 'Amazon', MachtArt.technik, 'Onlinehandel und Rechenzentren'),
   MachtOrt('Q2283', 'Microsoft', MachtArt.technik, 'Softwarefirma aus den USA'),
@@ -128,132 +128,134 @@ const machtOrte = <MachtOrt>[
       'Q117617480', 'X Corp.', MachtArt.technik, 'Firma hinter dem Netzwerk X'),
   MachtOrt(
       'Q2047336', 'Palantir', MachtArt.technik, 'Software zur Datenauswertung'),
-  MachtOrt(
-      'Q182477', 'Nvidia', MachtArt.technik, 'Hersteller von Grafikprozessoren'),
+  MachtOrt('Q182477', 'Nvidia', MachtArt.technik,
+      'Hersteller von Grafikprozessoren'),
   MachtOrt('Q21708200', 'OpenAI', MachtArt.technik, 'Entwickler von ChatGPT'),
   MachtOrt('Q860580', 'Tencent', MachtArt.technik, 'Internetfirma aus China'),
   MachtOrt('Q1359568', 'Alibaba', MachtArt.technik, 'Internethandel aus China'),
+  MachtOrt('Q81230', 'Siemens', MachtArt.technik,
+      'Technologiekonzern aus Deutschland'),
+  MachtOrt('Q206921', 'Pfizer', MachtArt.medizin,
+      'Arzneimittelhersteller aus den USA'),
+  MachtOrt('Q17081612', 'Moderna', MachtArt.medizin,
+      'Biotechnologiefirma aus den USA'),
+  MachtOrt('Q333718', 'Johnson & Johnson', MachtArt.medizin,
+      'Arzneimittel und Medizinprodukte'),
   MachtOrt(
-      'Q81230', 'Siemens', MachtArt.technik, 'Technologiekonzern aus Deutschland'),
-  MachtOrt(
-      'Q206921', 'Pfizer', MachtArt.medizin, 'Arzneimittelhersteller aus den USA'),
-  MachtOrt(
-      'Q17081612', 'Moderna', MachtArt.medizin, 'Biotechnologiefirma aus den USA'),
-  MachtOrt(
-      'Q333718', 'Johnson & Johnson', MachtArt.medizin, 'Arzneimittel und Medizinprodukte'),
-  MachtOrt('Q731938', 'AstraZeneca', MachtArt.medizin, 'Arzneimittelhersteller'),
+      'Q731938', 'AstraZeneca', MachtArt.medizin, 'Arzneimittelhersteller'),
   MachtOrt(
       'Q152051', 'Bayer', MachtArt.medizin, 'Chemie- und Arzneimittelkonzern'),
   MachtOrt(
       'Q207983', 'Monsanto', MachtArt.medizin, 'Früherer Saatguthersteller'),
+  MachtOrt('Q663596', 'Gilead Sciences', MachtArt.medizin,
+      'Arzneimittelhersteller aus den USA'),
+  MachtOrt('Q212322', 'GSK', MachtArt.medizin,
+      'Arzneimittelhersteller aus Großbritannien'),
+  MachtOrt('Q212646', 'Roche', MachtArt.medizin,
+      'Arzneimittelhersteller aus der Schweiz'),
+  MachtOrt('Q899140', 'Genentech', MachtArt.medizin,
+      'Biotechnologiefirma aus den USA'),
   MachtOrt(
-      'Q663596', 'Gilead Sciences', MachtArt.medizin, 'Arzneimittelhersteller aus den USA'),
-  MachtOrt(
-      'Q212322', 'GSK', MachtArt.medizin, 'Arzneimittelhersteller aus Großbritannien'),
-  MachtOrt(
-      'Q212646', 'Roche', MachtArt.medizin, 'Arzneimittelhersteller aus der Schweiz'),
-  MachtOrt(
-      'Q899140', 'Genentech', MachtArt.medizin, 'Biotechnologiefirma aus den USA'),
-  MachtOrt('Q7414', 'Walt Disney', MachtArt.medien, 'Medienkonzern aus den USA'),
-  MachtOrt(
-      'Q1113804', 'Comcast', MachtArt.medien, 'Kabel- und Medienkonzern aus den USA'),
+      'Q7414', 'Walt Disney', MachtArt.medien, 'Medienkonzern aus den USA'),
+  MachtOrt('Q1113804', 'Comcast', MachtArt.medien,
+      'Kabel- und Medienkonzern aus den USA'),
   MachtOrt(
       'Q724759', 'NBCUniversal', MachtArt.medien, 'Medienfirma aus den USA'),
   MachtOrt('Q35476', 'AT&T', MachtArt.medien, 'Telefonkonzern aus den USA'),
-  MachtOrt(
-      'Q107074885', 'Warner Bros. Discovery', MachtArt.medien, 'Medienfirma aus den USA'),
+  MachtOrt('Q107074885', 'Warner Bros. Discovery', MachtArt.medien,
+      'Medienfirma aus den USA'),
   MachtOrt('Q48340', 'CNN', MachtArt.medien, 'Nachrichtensender aus den USA'),
-  MachtOrt(
-      'Q135485147', 'Paramount Skydance', MachtArt.medien, 'Medienfirma aus den USA'),
+  MachtOrt('Q135485147', 'Paramount Skydance', MachtArt.medien,
+      'Medienfirma aus den USA'),
   MachtOrt(
       'Q14289857', 'News Corp', MachtArt.medien, 'Zeitungsverlag aus den USA'),
-  MachtOrt(
-      'Q60238941', 'Fox Corporation', MachtArt.medien, 'Medienfirma aus den USA'),
+  MachtOrt('Q60238941', 'Fox Corporation', MachtArt.medien,
+      'Medienfirma aus den USA'),
   MachtOrt(
       'Q186068', 'Fox News', MachtArt.medien, 'Nachrichtensender aus den USA'),
-  MachtOrt(
-      'Q1141267', 'Thomson Reuters', MachtArt.medien, 'Medienkonzern aus Kanada'),
+  MachtOrt('Q1141267', 'Thomson Reuters', MachtArt.medien,
+      'Medienkonzern aus Kanada'),
   MachtOrt('Q130879', 'Reuters', MachtArt.medien, 'Nachrichtenagentur'),
   MachtOrt('Q40469', 'Associated Press', MachtArt.medien, 'Nachrichtenagentur'),
-  MachtOrt(
-      'Q9531', 'BBC', MachtArt.medien, 'Öffentlicher Rundfunk in Großbritannien'),
-  MachtOrt(
-      'Q166400', 'Europäische Rundfunkunion', MachtArt.medien, 'Zusammenschluss von Rundfunkanstalten'),
-  MachtOrt(
-      'Q2529982', 'The New York Times Company', MachtArt.medien, 'Zeitungsverlag aus den USA'),
-  MachtOrt(
-      'Q1126244', 'Dow Jones & Company', MachtArt.medien, 'Verlag für Wirtschaftsnachrichten'),
-  MachtOrt(
-      'Q164746', 'The Wall Street Journal', MachtArt.medien, 'Wirtschaftszeitung aus den USA'),
-  MachtOrt(
-      'Q166032', 'The Washington Post', MachtArt.medien, 'Tageszeitung aus den USA'),
-  MachtOrt(
-      'Q156913', 'Bertelsmann', MachtArt.medien, 'Medienkonzern aus Deutschland'),
+  MachtOrt('Q9531', 'BBC', MachtArt.medien,
+      'Öffentlicher Rundfunk in Großbritannien'),
+  MachtOrt('Q166400', 'Europäische Rundfunkunion', MachtArt.medien,
+      'Zusammenschluss von Rundfunkanstalten'),
+  MachtOrt('Q2529982', 'The New York Times Company', MachtArt.medien,
+      'Zeitungsverlag aus den USA'),
+  MachtOrt('Q1126244', 'Dow Jones & Company', MachtArt.medien,
+      'Verlag für Wirtschaftsnachrichten'),
+  MachtOrt('Q164746', 'The Wall Street Journal', MachtArt.medien,
+      'Wirtschaftszeitung aus den USA'),
+  MachtOrt('Q166032', 'The Washington Post', MachtArt.medien,
+      'Tageszeitung aus den USA'),
+  MachtOrt('Q156913', 'Bertelsmann', MachtArt.medien,
+      'Medienkonzern aus Deutschland'),
   MachtOrt('Q921159', 'RTL Group', MachtArt.medien, 'Fernseh- und Medienfirma'),
-  MachtOrt(
-      'Q163560', 'Axel Springer', MachtArt.medien, 'Medienkonzern aus Deutschland'),
-  MachtOrt(
-      'Q7240', 'Lockheed Martin', MachtArt.ruestung, 'Rüstungskonzern aus den USA'),
-  MachtOrt(
-      'Q89368734', 'RTX', MachtArt.ruestung, 'Rüstungs- und Luftfahrtkonzern, früher Raytheon'),
-  MachtOrt(
-      'Q161544', 'Rheinmetall', MachtArt.ruestung, 'Rüstungskonzern aus Deutschland'),
+  MachtOrt('Q163560', 'Axel Springer', MachtArt.medien,
+      'Medienkonzern aus Deutschland'),
+  MachtOrt('Q7240', 'Lockheed Martin', MachtArt.ruestung,
+      'Rüstungskonzern aus den USA'),
+  MachtOrt('Q89368734', 'RTX', MachtArt.ruestung,
+      'Rüstungs- und Luftfahrtkonzern, früher Raytheon'),
+  MachtOrt('Q161544', 'Rheinmetall', MachtArt.ruestung,
+      'Rüstungskonzern aus Deutschland'),
   MachtOrt('Q154950', 'Shell', MachtArt.energie, 'Öl- und Gaskonzern'),
   MachtOrt('Q156238', 'ExxonMobil', MachtArt.energie, 'Ölkonzern aus den USA'),
   MachtOrt('Q152057', 'BP', MachtArt.energie, 'Ölkonzern aus Großbritannien'),
   MachtOrt('Q319642', 'Chevron', MachtArt.energie, 'Ölkonzern aus den USA'),
-  MachtOrt(
-      'Q679322', 'Saudi Aramco', MachtArt.energie, 'Ölkonzern aus Saudi-Arabien'),
-  MachtOrt(
-      'Q7795', 'OPEC', MachtArt.energie, 'Zusammenschluss Öl fördernder Länder'),
-  MachtOrt(
-      'Q1065', 'Vereinte Nationen', MachtArt.staat, 'Weltweiter Zusammenschluss von Staaten'),
-  MachtOrt(
-      'Q7817', 'Weltgesundheitsorganisation', MachtArt.staat, 'Sonderorganisation der Vereinten Nationen'),
-  MachtOrt(
-      'Q458', 'Europäische Union', MachtArt.staat, 'Verbund europäischer Staaten'),
-  MachtOrt(
-      'Q8880', 'Europäische Kommission', MachtArt.staat, 'Ausführendes Organ der Europäischen Union'),
-  MachtOrt(
-      'Q7825', 'Welthandelsorganisation', MachtArt.staat, 'Regeln für den Welthandel'),
+  MachtOrt('Q679322', 'Saudi Aramco', MachtArt.energie,
+      'Ölkonzern aus Saudi-Arabien'),
+  MachtOrt('Q7795', 'OPEC', MachtArt.energie,
+      'Zusammenschluss Öl fördernder Länder'),
+  MachtOrt('Q1065', 'Vereinte Nationen', MachtArt.staat,
+      'Weltweiter Zusammenschluss von Staaten'),
+  MachtOrt('Q7817', 'Weltgesundheitsorganisation', MachtArt.staat,
+      'Sonderorganisation der Vereinten Nationen'),
+  MachtOrt('Q458', 'Europäische Union', MachtArt.staat,
+      'Verbund europäischer Staaten'),
+  MachtOrt('Q8880', 'Europäische Kommission', MachtArt.staat,
+      'Ausführendes Organ der Europäischen Union'),
+  MachtOrt('Q7825', 'Welthandelsorganisation', MachtArt.staat,
+      'Regeln für den Welthandel'),
   MachtOrt('Q7184', 'NATO', MachtArt.staat, 'Militärbündnis'),
   MachtOrt('Q37230', 'CIA', MachtArt.staat, 'Auslandsgeheimdienst der USA'),
-  MachtOrt(
-      'Q48525', 'Regierung der USA', MachtArt.staat, 'Bundesregierung der Vereinigten Staaten'),
+  MachtOrt('Q48525', 'Regierung der USA', MachtArt.staat,
+      'Bundesregierung der Vereinigten Staaten'),
   MachtOrt(
       'Q184560', 'MI6', MachtArt.staat, 'Auslandsgeheimdienst Großbritanniens'),
-  MachtOrt(
-      'Q170418', 'Weltwirtschaftsforum', MachtArt.runden, 'Stiftung mit dem Jahrestreffen in Davos'),
-  MachtOrt(
-      'Q594712', 'Council on Foreign Relations', MachtArt.runden, 'Denkfabrik in den USA'),
-  MachtOrt(
-      'Q218868', 'Trilaterale Kommission', MachtArt.runden, 'Private Gesprächsrunde'),
-  MachtOrt(
-      'Q184937', 'Bilderberg-Konferenz', MachtArt.runden, 'Jährliches privates Treffen'),
-  MachtOrt(
-      'Q756504', 'Atlantik-Brücke', MachtArt.runden, 'Verein für deutsch-amerikanische Beziehungen'),
-  MachtOrt(
-      'Q104872529', 'Netzwerk für grüne Finanzen', MachtArt.runden, 'Zusammenschluss von Zentralbanken und Aufsehern'),
+  MachtOrt('Q170418', 'Weltwirtschaftsforum', MachtArt.runden,
+      'Stiftung mit dem Jahrestreffen in Davos'),
+  MachtOrt('Q594712', 'Council on Foreign Relations', MachtArt.runden,
+      'Denkfabrik in den USA'),
+  MachtOrt('Q218868', 'Trilaterale Kommission', MachtArt.runden,
+      'Private Gesprächsrunde'),
+  MachtOrt('Q184937', 'Bilderberg-Konferenz', MachtArt.runden,
+      'Jährliches privates Treffen'),
+  MachtOrt('Q756504', 'Atlantik-Brücke', MachtArt.runden,
+      'Verein für deutsch-amerikanische Beziehungen'),
+  MachtOrt('Q104872529', 'Netzwerk für grüne Finanzen', MachtArt.runden,
+      'Zusammenschluss von Zentralbanken und Aufsehern'),
   MachtOrt(
       'Q655286', 'Gates Foundation', MachtArt.runden, 'Stiftung aus den USA'),
-  MachtOrt(
-      'Q862034', 'Rockefeller Foundation', MachtArt.runden, 'Stiftung aus den USA'),
-  MachtOrt(
-      'Q326276', 'Wellcome Trust', MachtArt.runden, 'Stiftung aus Großbritannien'),
-  MachtOrt(
-      'Q688592', 'Gavi', MachtArt.runden, 'Impfallianz mit Sitz in der Schweiz'),
+  MachtOrt('Q862034', 'Rockefeller Foundation', MachtArt.runden,
+      'Stiftung aus den USA'),
+  MachtOrt('Q326276', 'Wellcome Trust', MachtArt.runden,
+      'Stiftung aus Großbritannien'),
+  MachtOrt('Q688592', 'Gavi', MachtArt.runden,
+      'Impfallianz mit Sitz in der Schweiz'),
   MachtOrt('Q317521', 'Elon Musk', MachtArt.menschen, 'Unternehmer'),
   MachtOrt('Q312556', 'Jeff Bezos', MachtArt.menschen, 'Gründer von Amazon'),
   MachtOrt(
       'Q36215', 'Mark Zuckerberg', MachtArt.menschen, 'Gründer von Facebook'),
   MachtOrt('Q5284', 'Bill Gates', MachtArt.menschen, 'Gründer von Microsoft'),
   MachtOrt('Q53944', 'Rupert Murdoch', MachtArt.menschen, 'Medienunternehmer'),
-  MachtOrt(
-      'Q11239', 'David Rockefeller', MachtArt.menschen, 'Bankier, gestorben 2017'),
-  MachtOrt(
-      'Q76793', 'Klaus Schwab', MachtArt.menschen, 'Gründer des Weltwirtschaftsforums'),
-  MachtOrt(
-      'Q160278', 'John D. Rockefeller', MachtArt.menschen, 'Unternehmer, gestorben 1937'),
+  MachtOrt('Q11239', 'David Rockefeller', MachtArt.menschen,
+      'Bankier, gestorben 2017'),
+  MachtOrt('Q76793', 'Klaus Schwab', MachtArt.menschen,
+      'Gründer des Weltwirtschaftsforums'),
+  MachtOrt('Q160278', 'John D. Rockefeller', MachtArt.menschen,
+      'Unternehmer, gestorben 1937'),
 ];
 
 const machtLinks = <MachtLink>[

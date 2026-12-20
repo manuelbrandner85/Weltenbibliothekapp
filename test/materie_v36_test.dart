@@ -145,7 +145,8 @@ void main() {
       home: DefaultTabController(
         length: 3,
         child: Scaffold(
-          appBar: TabBar(tabs: [Tab(text: 'A'), Tab(text: 'B'), Tab(text: 'C')]),
+          appBar:
+              TabBar(tabs: [Tab(text: 'A'), Tab(text: 'B'), Tab(text: 'C')]),
           body: TabBarView(children: [
             WBBehalten(child: TextField()),
             Text('b'),
@@ -188,7 +189,8 @@ void main() {
       ));
       await tester.tap(find.text('auf'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Es wird noch nichts gesendet'), findsOneWidget);
+      expect(
+          find.textContaining('Es wird noch nichts gesendet'), findsOneWidget);
       await tester.tap(find.text('Abbrechen'));
       await tester.pumpAndSettle();
       expect(wahl, [null]);
@@ -235,7 +237,11 @@ void main() {
     test('only forecast values count for the storm', () {
       final s = parseSturm([
         {'time_tag': '2026-12-19T00:00:00', 'kp': 8.0, 'observed': 'observed'},
-        {'time_tag': '2026-12-21T03:00:00', 'kp': 5.33, 'observed': 'predicted'},
+        {
+          'time_tag': '2026-12-21T03:00:00',
+          'kp': 5.33,
+          'observed': 'predicted'
+        },
         {'time_tag': '2026-12-21T06:00:00', 'kp': 2, 'observed': 'predicted'},
       ])!;
       expect(s.kp, 5.33);
@@ -385,8 +391,8 @@ void main() {
     testWidgets('search opens an entry with its links and leadership',
         (tester) async {
       _handy(tester);
-      await tester.pumpWidget(const MaterialApp(
-          home: PowerNetworkMapperScreen(service: _Netz())));
+      await tester.pumpWidget(
+          const MaterialApp(home: PowerNetworkMapperScreen(service: _Netz())));
       await tester.pump(const Duration(milliseconds: 400));
       await tester.enterText(find.byType(TextField), 'youtube');
       await tester.pump(const Duration(milliseconds: 400));
