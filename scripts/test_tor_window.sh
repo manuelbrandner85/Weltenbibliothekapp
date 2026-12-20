@@ -5,6 +5,7 @@ set -euo pipefail
 mkdir -p torbilder
 SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
 export PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH"
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 IMG='system-images;android-34;google_apis;x86_64'
 yes | sdkmanager --licenses >/dev/null 2>&1 || true
 sdkmanager 'emulator' 'platform-tools' "$IMG" >/dev/null
