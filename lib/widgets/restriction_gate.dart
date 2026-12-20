@@ -66,8 +66,8 @@ class RestrictionGate extends StatelessWidget {
           if (!page) return view;
           return Scaffold(
             backgroundColor: _page,
-            appBar: AppBar(
-                backgroundColor: _page, foregroundColor: Colors.white),
+            appBar:
+                AppBar(backgroundColor: _page, foregroundColor: Colors.white),
             body: view,
           );
         },

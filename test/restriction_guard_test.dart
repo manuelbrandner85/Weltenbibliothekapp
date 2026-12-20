@@ -25,7 +25,8 @@ void main() {
       'scopes': ['chat', 'comment'],
       'restrictions': [
         _row('chat', until: DateTime.now().add(const Duration(hours: 1))),
-        _row('comment', until: DateTime.now().subtract(const Duration(hours: 1))),
+        _row('comment',
+            until: DateTime.now().subtract(const Duration(hours: 1))),
       ],
     });
     expect(guard.isRestricted('chat'), isTrue);
@@ -45,7 +46,8 @@ void main() {
 
   test('broken answers close nothing', () {
     expect(parseRestrictions(const {}), isEmpty);
-    expect(parseRestrictions(const {'scopes': 'x', 'restrictions': 4}), isEmpty);
+    expect(
+        parseRestrictions(const {'scopes': 'x', 'restrictions': 4}), isEmpty);
   });
 
   test('private calls belong to the direct messages', () {
@@ -56,8 +58,7 @@ void main() {
 
   test('the refusal of the database becomes a clear sentence', () {
     expect(
-        wbErrorText(
-            Exception('Dieser Bereich ist gerade für dich gesperrt.')),
+        wbErrorText(Exception('Dieser Bereich ist gerade für dich gesperrt.')),
         contains('gesperrt'));
   });
 
@@ -85,8 +86,8 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       builder: (_, child) => AccountBlockCover(child: child!),
       home: Scaffold(
-          body: TextButton(
-              onPressed: () => taps++, child: const Text('Weiter'))),
+          body:
+              TextButton(onPressed: () => taps++, child: const Text('Weiter'))),
     ));
     await tester.tap(find.text('Weiter'));
     expect(taps, 1);

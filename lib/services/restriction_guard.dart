@@ -103,8 +103,8 @@ class RestrictionGuard extends ChangeNotifier {
   }
 
   void resume() {
-    _timer ??=
-        Timer.periodic(const Duration(seconds: 90), (_) => unawaited(refresh()));
+    _timer ??= Timer.periodic(
+        const Duration(seconds: 90), (_) => unawaited(refresh()));
     final last = _lastLoad;
     if (last == null ||
         DateTime.now().difference(last) > const Duration(seconds: 10)) {
