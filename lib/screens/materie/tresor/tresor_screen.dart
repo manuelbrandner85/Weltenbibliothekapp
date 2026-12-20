@@ -192,8 +192,7 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
       world: WBWorld.materie,
       title: e.rubrik,
       children: [
-        Text(e.titel,
-            style: verborgenName.copyWith(fontSize: 22, height: 1.3)),
+        Text(e.titel, style: verborgenName.copyWith(fontSize: 22, height: 1.3)),
         const SizedBox(height: 8),
         Wrap(spacing: 8, runSpacing: 6, children: [
           _marke(tresorBelege[e.beleg] ?? e.beleg, tresorBelegFarbe(e.beleg)),
@@ -201,7 +200,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
           if (e.zeit.isNotEmpty) _marke(e.zeit, Colors.white70),
         ]),
         const SizedBox(height: 10),
-        if (e.herkunft.isNotEmpty) Text('Quelle: ${e.herkunft}', style: verborgenSub),
+        if (e.herkunft.isNotEmpty)
+          Text('Quelle: ${e.herkunft}', style: verborgenSub),
         if (ort != null && ort.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -224,7 +224,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
             ),
           ),
         if (e.kurz.isNotEmpty) VerborgenSeite('Worum es geht', e.kurz),
-        if (e.analyse.isNotEmpty) VerborgenSeite('Was die Akten zeigen', e.analyse),
+        if (e.analyse.isNotEmpty)
+          VerborgenSeite('Was die Akten zeigen', e.analyse),
         if (e.gegen.isNotEmpty) VerborgenSeite('Was dagegen spricht', e.gegen),
         if (e.auszug.isNotEmpty) _auszug(e),
         const SizedBox(height: 6),
@@ -233,7 +234,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
             onPressed: () => oeffneQuelle(context, e.url),
             style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
             icon: const Icon(Icons.open_in_new_rounded, size: 18),
-            label: Text(e.art == 'archiv' ? 'Archiv öffnen' : 'Original öffnen'),
+            label:
+                Text(e.art == 'archiv' ? 'Archiv öffnen' : 'Original öffnen'),
           ),
           if (seiteDe != null)
             OutlinedButton.icon(
@@ -261,7 +263,9 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                      p.rolleHier.isEmpty ? p.name : '${p.name} · ${p.rolleHier}',
+                      p.rolleHier.isEmpty
+                          ? p.name
+                          : '${p.name} · ${p.rolleHier}',
                       style: verborgenName),
                   if (p.rolle.isNotEmpty) Text(p.rolle, style: verborgenSub),
                 ],
@@ -292,7 +296,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
         world: WBWorld.materie,
         child: SizedBox(
           width: double.infinity,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('Im Original',
                 style: verborgenName.copyWith(color: verborgenGold)),
             const SizedBox(height: 8),
@@ -310,9 +315,12 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
               const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: _uebersetzt ? null : () => unawaited(_uebersetzen()),
-                style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+                style:
+                    OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
                 icon: const Icon(Icons.translate_rounded, size: 18),
-                label: Text(_uebersetzt ? 'Wird übersetzt …' : 'Auf Deutsch übersetzen'),
+                label: Text(_uebersetzt
+                    ? 'Wird übersetzt …'
+                    : 'Auf Deutsch übersetzen'),
               ),
             ],
           ]),

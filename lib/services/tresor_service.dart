@@ -58,7 +58,8 @@ class TresorService {
     try {
       final rows = await _db
           .from('tresor_entries')
-          .select('id, world, section, kind, title, summary, analysis, counter, '
+          .select(
+              'id, world, section, kind, title, summary, analysis, counter, '
               'framing, excerpt, lang, url, origin, date_from, date_to, '
               'date_text, place_name, place_lat, place_lng, evidence, sources, '
               'versions, transcript, sort, '
@@ -157,7 +158,8 @@ class TresorService {
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/translate'),
             headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({'text': text, 'source': e.sprache, 'target': 'de'}),
+            body:
+                jsonEncode({'text': text, 'source': e.sprache, 'target': 'de'}),
           )
           .timeout(const Duration(seconds: 25));
       final body = jsonDecode(utf8.decode(res.bodyBytes));

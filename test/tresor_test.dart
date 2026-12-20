@@ -56,7 +56,11 @@ void main() {
           {'titel': 'kaputt', 'url': 'http://unsicher.example'},
         ],
         'versions': [
-          {'titel': 'Fassung 2020', 'url': 'https://a.example/1', 'datum': '2020'},
+          {
+            'titel': 'Fassung 2020',
+            'url': 'https://a.example/1',
+            'datum': '2020'
+          },
         ],
         'transcript': [
           {'t': 12.5, 'text': 'Erster Satz'},
@@ -64,7 +68,11 @@ void main() {
         'tresor_entry_people': [
           {
             'role': 'Staatsanwalt',
-            'tresor_people': {'id': 'acosta', 'name': 'Alexander Acosta', 'kind': 'person'},
+            'tresor_people': {
+              'id': 'acosta',
+              'name': 'Alexander Acosta',
+              'kind': 'person'
+            },
           },
         ],
         'sort': 60,
@@ -79,7 +87,8 @@ void main() {
     });
 
     test('unknown evidence falls back to backed', () {
-      final a = TresorAkte.aus({'id': 'x', 'evidence': 'egal', 'url': 'https://x'});
+      final a =
+          TresorAkte.aus({'id': 'x', 'evidence': 'egal', 'url': 'https://x'});
       expect(a.beleg, 'belegt');
       expect(a.hatOrt, isFalse);
     });
@@ -115,8 +124,8 @@ void main() {
 
   group('translated page', () {
     test('web pages in another language', () {
-      final u = tresorSeiteUebersetzt(
-          _akte('a', 'materie', 'r', 'archiv', 1, url: 'https://cryptome.org/'));
+      final u = tresorSeiteUebersetzt(_akte('a', 'materie', 'r', 'archiv', 1,
+          url: 'https://cryptome.org/'));
       expect(u, startsWith('https://translate.google.com/translate?'));
       expect(Uri.parse(u!).queryParameters['u'], 'https://cryptome.org/');
     });

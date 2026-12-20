@@ -61,8 +61,8 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
     }
   }
 
-  void _melde(String text) => ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(text)));
+  void _melde(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
   Future<void> _freischalten() async {
     final name = _name.text.trim();
@@ -128,7 +128,8 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
               color: _card, borderRadius: BorderRadius.circular(14)),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             TextField(
               controller: _name,
               enabled: !_arbeitet,

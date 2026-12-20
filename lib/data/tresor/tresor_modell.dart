@@ -145,12 +145,8 @@ class TresorVerbindung {
   final String beleg;
   final String belegUrl;
 
-  factory TresorVerbindung.aus(Map m) => TresorVerbindung(
-      _s(m['from_id']),
-      _s(m['to_id']),
-      _s(m['kind']),
-      _s(m['evidence']),
-      _s(m['evidence_url']));
+  factory TresorVerbindung.aus(Map m) => TresorVerbindung(_s(m['from_id']),
+      _s(m['to_id']), _s(m['kind']), _s(m['evidence']), _s(m['evidence_url']));
 }
 
 class TresorAkte {
@@ -219,7 +215,8 @@ class TresorAkte {
   /// True when the original is not German, so a translation helps.
   bool get fremdsprachig => sprache.isNotEmpty && sprache != 'de';
 
-  bool get istPdf => Uri.tryParse(url)?.path.toLowerCase().endsWith('.pdf') ?? false;
+  bool get istPdf =>
+      Uri.tryParse(url)?.path.toLowerCase().endsWith('.pdf') ?? false;
 
   /// Line under the title: kind, time and how well it is backed.
   String get kopfzeile => [
@@ -329,8 +326,7 @@ List<TresorGruppe> tresorGruppen(List<TresorAkte> eintraege) {
   liste.sort((a, b) {
     final w = platz(a.welt).compareTo(platz(b.welt));
     if (w != 0) return w;
-    return a.eintraege.first.sortierung
-        .compareTo(b.eintraege.first.sortierung);
+    return a.eintraege.first.sortierung.compareTo(b.eintraege.first.sortierung);
   });
   return liste;
 }
