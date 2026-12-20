@@ -185,8 +185,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     final ask = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
-        title: Text(
-            main
+        title: Text(main
             ? 'Nicht gespeichert'
             : blocked
                 ? 'Anmeldung gesperrt'
