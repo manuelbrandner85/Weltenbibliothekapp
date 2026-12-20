@@ -65,7 +65,8 @@ const _auditTexts = <String, String>{
   'module_access_remove': '{a} hat {zd} die Freischaltung „{t}“ genommen.',
   'module_access_grant': '{a} hat für {z} das Modul „{t}“ freigeschaltet.',
   'module_cover_generate': '{a} hat ein Bild für das Modul „{t}“ erstellt.',
-  'module_workshop_undo': '{a} hat eine Änderung am Modul „{t}“ zurückgenommen.',
+  'module_workshop_undo':
+      '{a} hat eine Änderung am Modul „{t}“ zurückgenommen.',
   'module_workshop_scan': '{a} hat nach neuen Modul-Ideen suchen lassen.',
   'module_workshop_reorder': '{a} hat die Reihenfolge der Module geändert.',
   'module_workshop_delete': '{a} hat das Modul „{t}“ gelöscht.',
@@ -144,7 +145,8 @@ String? _auditFirst(Map<String, dynamic> v, List<String> keys) {
   return null;
 }
 
-final _auditId = RegExp(r'^[0-9a-f]{8}-[0-9a-f-]{20,}$|^user_', caseSensitive: false);
+final _auditId =
+    RegExp(r'^[0-9a-f]{8}-[0-9a-f-]{20,}$|^user_', caseSensitive: false);
 
 /// One entry of the log as a sentence, without its reason.
 String auditSentence(Map<String, dynamic> l) {
@@ -177,8 +179,11 @@ String auditSentence(Map<String, dynamic> l) {
 
   return text
       .replaceAll(title == null ? ' „{t}“' : '{t}', title ?? '')
-      .replaceAll('{a}',
-          who == null || who == 'unknown' || who == 'system' ? 'Das System' : who)
+      .replaceAll(
+          '{a}',
+          who == null || who == 'unknown' || who == 'system'
+              ? 'Das System'
+              : who)
       .replaceAll('{zd}', target ?? 'einer Person')
       .replaceAll('{z}', target ?? 'eine Person')
       .replaceAll('{r}', _adminRoleName(v['new_role'] ?? v['role'] ?? ''))

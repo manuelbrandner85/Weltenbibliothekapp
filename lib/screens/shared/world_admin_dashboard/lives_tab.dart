@@ -31,8 +31,8 @@ class _LivesTabState extends State<_LivesTab> {
       return;
     }
     _load();
-    _timer = Timer.periodic(
-        const Duration(seconds: 20), (_) => _load(quiet: true));
+    _timer =
+        Timer.periodic(const Duration(seconds: 20), (_) => _load(quiet: true));
   }
 
   @override
@@ -134,9 +134,7 @@ class _LivesTabState extends State<_LivesTab> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Icon(
-              l['private'] == true
-                  ? Icons.lock_rounded
-                  : Icons.live_tv_rounded,
+              l['private'] == true ? Icons.lock_rounded : Icons.live_tv_rounded,
               color: widget.accentBright,
               size: 22),
           const SizedBox(width: 10),

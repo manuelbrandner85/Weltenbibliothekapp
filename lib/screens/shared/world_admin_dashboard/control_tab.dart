@@ -1119,9 +1119,8 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         ? planned
         : now.add(const Duration(hours: 1));
     bool push = item?['push'] == true;
-    String? world = _artikelWelten.containsKey(item?['world'])
-        ? '${item!['world']}'
-        : null;
+    String? world =
+        _artikelWelten.containsKey(item?['world']) ? '${item!['world']}' : null;
 
     final ok = await showDialog<bool>(
       context: context,
@@ -1129,8 +1128,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
         builder: (ctx2, setDs) => WBAlertDialog(
           backgroundColor: const Color(0xFF161311),
           shape: WBSlabShape(borderRadius: BorderRadius.circular(16)),
-          title: Text(
-              item == null ? 'Neue Ankündigung' : 'Ankündigung ändern',
+          title: Text(item == null ? 'Neue Ankündigung' : 'Ankündigung ändern',
               style: const TextStyle(color: Colors.white, fontSize: 18)),
           content: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -1243,8 +1241,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
       }, id: item == null ? null : '${item['id']}');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(
-            'Geplant für ${_adminWhen(runAt.toIso8601String())}.'),
+        content: Text('Geplant für ${_adminWhen(runAt.toIso8601String())}.'),
         backgroundColor: Colors.green.shade800,
       ));
     } catch (e) {

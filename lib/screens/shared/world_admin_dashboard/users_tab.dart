@@ -491,8 +491,7 @@ class _UsersTabState extends State<_UsersTab> {
       );
       _load();
     } else {
-      _snack('Das hat nicht geklappt: ${_lastAdminError()}',
-          color: Colors.red);
+      _snack('Das hat nicht geklappt: ${_lastAdminError()}', color: Colors.red);
     }
   }
 
@@ -1370,7 +1369,8 @@ class _UsersTabState extends State<_UsersTab> {
     if (!mounted) return;
     setState(() => _processing = false);
     if (result == null) {
-      _snack('Der Abgleich hat nicht geklappt: ${_lastAdminError()}', color: Colors.red);
+      _snack('Der Abgleich hat nicht geklappt: ${_lastAdminError()}',
+          color: Colors.red);
       return;
     }
     final inserted = result['profiles_inserted'] ?? 0;
@@ -2163,8 +2163,8 @@ class _UsersTabState extends State<_UsersTab> {
           const Text(
               'Jede Person bekommt eine Mitteilung mit dem Grund. Bei der '
               'dritten Verwarnung wird sie von selbst gesperrt.',
-              style: TextStyle(
-                  color: Colors.white70, fontSize: 15, height: 1.4)),
+              style:
+                  TextStyle(color: Colors.white70, fontSize: 15, height: 1.4)),
           const SizedBox(height: 14),
           TextField(
             controller: reasonCtrl,

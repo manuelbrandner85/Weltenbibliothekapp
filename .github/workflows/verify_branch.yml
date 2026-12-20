@@ -223,7 +223,9 @@ jobs:
           echo $rc > shots_rc.txt
           if [ $rc != 0 ]; then
             # Show the real reason, not only the headline.
-            grep -A 14 'EXCEPTION CAUGHT' shots.txt | grep -vE '^\s*$' | head -n 60 | sed 's/^ */::error::/'
+            # A compile error has no EXCEPTION block; grep must not end the step.
+            grep -E '\.dart:[0-9]+:[0-9]+: Error' shots.txt | sort -u | head -n 30 | sed 's/^ */::error::/' || true
+            grep -A 14 'EXCEPTION CAUGHT' shots.txt | grep -vE '^\s*$' | head -n 60 | sed 's/^ */::error::/' || true
           fi
       - name: Uebersicht der Hauptseiten (nur zum Ansehen)
         if: steps.v.outputs.run == 'true'

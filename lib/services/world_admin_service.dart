@@ -2258,20 +2258,19 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
-  /// Loescht ALLE Meldungen (optional gefiltert nach status). NUR root_admin.
-  static Future<bool> clearReports(
-      {String? status, String role = 'root_admin'}) async {
+  /// Loescht eine einzelne Meldung/Report. NUR root_admin (Worker prueft Rolle).
+  static Future<bool> deleteReport(String reportId,
+      {String role = 'root_admin'}) async {
     try {
-      final q = (status != null && status != 'all') ? '&status=$status' : '';
       await AdminApiClient.instance
-          .deleteJson('/api/admin/reports?all=true$q', role: role);
+          .deleteJson('/api/admin/reports/$reportId', role: role);
       return true;
     } on AdminApiException catch (e) {
       if (kDebugMode)
-        debugPrint('❌ clearReports: ${e.statusCode} ${e.bodySnippet}');
+        debugPrint('❌ deleteReport: ${e.statusCode} ${e.bodySnippet}');
       return false;
     } catch (e) {
-      if (kDebugMode) debugPrint('❌ clearReports: $e');
+      if (kDebugMode) debugPrint('❌ deleteReport: $e');
       return false;
     }
   }
@@ -2319,26 +2318,24 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
-  /// Aktualisiert app_config-Felder fuer eine Plattform.
-  /// [updates] darf latest_version, min_version, apk_download_url,
-  /// changelog, patch_changelog, release_notes_url enthalten.
-  static Future<bool> updateAppConfig({
-    required String platform,
-    required Map<String, dynamic> updates,
-  }) async {
+  /// Liest app_config (Update-Versionskonfiguration). Nur root_admin.
+  /// Returns Liste der Plattform-Zeilen (android, ios).
+  static Future<List<Map<String, dynamic>>?> getAppConfig() async {
     try {
-      final data = await AdminApiClient.instance.patchJson(
-        '/api/admin/app-config',
-        body: {'platform': platform, ...updates},
-      );
-      return data['success'] as bool? ?? false;
+      final data =
+          await AdminApiClient.instance.getJson('/api/admin/app-config');
+      final rows = data['rows'];
+      if (rows is List) {
+        return rows.cast<Map<String, dynamic>>();
+      }
+      return [];
     } on AdminApiException catch (e) {
       if (kDebugMode)
-        debugPrint('❌ updateAppConfig: ${e.statusCode} ${e.bodySnippet}');
-      return false;
+        debugPrint('❌ getAppConfig: ${e.statusCode} ${e.bodySnippet}');
+      return null;
     } catch (e) {
-      if (kDebugMode) debugPrint('❌ updateAppConfig: $e');
-      return false;
+      if (kDebugMode) debugPrint('❌ getAppConfig: $e');
+      return null;
     }
   }
 
@@ -2418,25 +2415,31 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
-  /// Aktualisiert Felder eines Artikels. [fields] darf
-  /// title, content, excerpt, is_published, is_featured enthalten.
-  static Future<bool> updateArticle({
-    required String articleId,
-    required Map<String, dynamic> fields,
+  /// Laedt alle Artikel (global, optional gefiltert nach [world] und [status]).
+  /// [status] ∈ 'all'|'published'|'unpublished'
+  static Future<List<Map<String, dynamic>>?> getArticles({
+    String? world,
+    String status = 'all',
+    String query = '',
+    int limit = 100,
   }) async {
     try {
-      final data = await AdminApiClient.instance.patchJson(
-        '/api/admin/articles/$articleId',
-        body: fields,
+      final qp = <String, String>{'status': status, 'limit': '$limit'};
+      if (world != null) qp['world'] = world;
+      if (query.isNotEmpty) qp['q'] = query;
+      final data = await AdminApiClient.instance.getJson(
+        '/api/admin/articles?${Uri(queryParameters: qp).query}',
       );
-      return data['success'] as bool? ?? false;
+      final articles = data['articles'];
+      if (articles is List) return articles.cast<Map<String, dynamic>>();
+      return [];
     } on AdminApiException catch (e) {
       if (kDebugMode)
-        debugPrint('❌ updateArticle: ${e.statusCode} ${e.bodySnippet}');
-      return false;
+        debugPrint('❌ getArticles: ${e.statusCode} ${e.bodySnippet}');
+      return null;
     } catch (e) {
-      if (kDebugMode) debugPrint('❌ updateArticle: $e');
-      return false;
+      if (kDebugMode) debugPrint('❌ getArticles: $e');
+      return null;
     }
   }
 
@@ -2561,6 +2564,7 @@ extension WorldAdminServiceV162 on WorldAdminService {
     try {
       final qp = <String, String>{'status': status, 'limit': '$limit'};
       if (world != null) qp['world'] = world;
+      if (query.isNotEmpty) qp['q'] = query;
       if (query.isNotEmpty) qp['q'] = query;
       final data = await AdminApiClient.instance.getJson(
         '/api/admin/videos?${Uri(queryParameters: qp).query}',
