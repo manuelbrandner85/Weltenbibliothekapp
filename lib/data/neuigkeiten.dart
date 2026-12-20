@@ -11,6 +11,36 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-21-01",
+      "titel": "Tiefer graben",
+      "items": [
+        {
+          "titel": "Zeichen im Original",
+          "was": "Verbotene Zeichen jetzt auch als klare Zeichnung, neu dazu Hamas und PKK. Immer mit Herkunft, Bedeutung und Verbot.",
+          "wo": "Vorhang, Symbole, Politische und verbotene Zeichen",
+          "foto": "vorhang_symbole"
+        },
+        {
+          "titel": "Pflanzen der Visionen",
+          "was": "Ayahuasca, Peyote, Iboga und sechs weitere: Geschichte, Rituale, Wirkung, Gefahren und was in Deutschland erlaubt ist.",
+          "wo": "Ursprung, Heilkunde, Pflanzen der Visionen",
+          "foto": "ursprung_heilkunde"
+        },
+        {
+          "titel": "28 Türen ins Darknet",
+          "was": "Dreizehn neue geprüfte Seiten, darunter sichere Briefkästen für Hinweise an Spiegel, SZ, Guardian und New York Times.",
+          "wo": "Materie, Start, Darknet und Deep Web",
+          "foto": "materie_seekabel"
+        },
+        {
+          "titel": "Gesperrte Bücher ausleihen",
+          "was": "Geschützte Bücher wie Bernays' Propaganda leihst du direkt beim Internet Archive aus. Gelöschte Videos öffnen als Archiv-Kopie, dazu Suche auf Odysee, Rumble und BitChute.",
+          "wo": "Materie, Bibliothek und Mediathek",
+          "foto": "materie_lesezeichen"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-12",
       "titel": "Version 5.82.0",
       "items": [
