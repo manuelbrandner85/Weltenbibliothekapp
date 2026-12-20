@@ -4,10 +4,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart' show debugNetworkImageHttpClientProvider;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:weltenbibliothek/config/enhanced_app_themes.dart';
 import 'package:weltenbibliothek/data/ursprung/vergessen/raetsel_geraete.dart';
 import 'package:weltenbibliothek/data/ursprung/vergessen/tafeln.dart';
 import 'package:weltenbibliothek/data/ursprung/vergessen/verbotene_buecher.dart';
+import 'package:weltenbibliothek/data/ursprung/vergessen/verlorene_bibliotheken.dart';
 import 'package:weltenbibliothek/data/ursprung/vergessen/versunkene_orte.dart';
+import 'package:weltenbibliothek/data/ursprung/vergessen/verworfene_entdeckungen.dart';
 import 'package:weltenbibliothek/screens/ursprung/vergessen/entdeckung_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/vergessen/fund_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/vergessen/kuesten_screen.dart';
@@ -17,13 +21,15 @@ import 'package:weltenbibliothek/screens/ursprung/vergessen/urhimmel_screen.dart
 import 'package:weltenbibliothek/screens/ursprung/vergessen/vergessen_screen.dart';
 
 import 'seiten_bilder.dart';
+import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
 Future<void> _shot(WidgetTester tester, String name, Widget seite,
     {Future<void> Function()? open}) async {
   debugNetworkImageHttpClientProvider = SeitenBilderClient.new;
   try {
-    await werkstattShot(tester, 'vergessen_$name', seite,
+    await werkstattShot(tester, 'vergessen_$name',
+        Theme(data: EnhancedAppThemes.darkTheme, child: seite),
         folder: '', height: 4200, open: open);
   } finally {
     debugNetworkImageHttpClientProvider = null;
@@ -31,7 +37,11 @@ Future<void> _shot(WidgetTester tester, String name, Widget seite,
 }
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    await werkstattSetUp();
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await interAlsAsset();
+  });
 
   Tafel tafel(String id) => keilschriftTafeln.firstWhere((t) => t.id == id);
 
@@ -45,9 +55,15 @@ void main() {
     'antikythera': FundScreen(raetselGeraete.first),
     'sprachen': const SterbendeSprachenScreen(),
     'raten': EntdeckungRatenScreen(zufall: math.Random(3)),
+    'tafeln': const TafelListeScreen(),
+    'entdeckung': FundScreen(verworfeneEntdeckungen.first),
+    'bagdad': FundScreen(raetselGeraete[1]),
+    'dresdner_codex': FundScreen(
+        verloreneBibliotheken.firstWhere((f) => f.titel.contains('Maya'))),
     'doggerland': VersunkeneOrteScreen.seite(
         versunkeneOrte.firstWhere((f) => f.id == 'doggerland')),
     'himmel_stonehenge': const UrhimmelScreen(),
+    'himmel_nabta': const UrhimmelScreen(ort: 'nabta'),
     'himmel_gizeh': const UrhimmelScreen(ort: 'gizeh', kuppel: true),
   };
   for (final e in seiten.entries) {

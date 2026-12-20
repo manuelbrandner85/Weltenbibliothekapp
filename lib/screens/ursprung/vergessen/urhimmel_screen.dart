@@ -129,6 +129,7 @@ class _UrhimmelScreenState extends State<UrhimmelScreen> {
                       sonne: _sonne,
                       bilder: _bilder,
                       akzent: akzent,
+                      schrift: DefaultTextStyle.of(context).style.fontFamily,
                     ),
                   ),
                 ),

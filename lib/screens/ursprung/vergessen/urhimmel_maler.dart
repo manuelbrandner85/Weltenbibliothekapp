@@ -43,6 +43,7 @@ class UrhimmelMaler extends CustomPainter {
     required this.sonne,
     required this.bilder,
     required this.akzent,
+    this.schrift,
   });
 
   final double jahr;
@@ -55,6 +56,10 @@ class UrhimmelMaler extends CustomPainter {
   /// Draw figures and names.
   final bool bilder;
   final Color akzent;
+  final String? schrift;
+
+  /// Space already taken by words in this picture.
+  final _belegt = <Rect>[];
 
   /// Width of the horizon view in degrees.
   static const weite = 80.0;
@@ -81,6 +86,7 @@ class UrhimmelMaler extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rahmen = Offset.zero & size;
     canvas.clipRect(rahmen);
+    _belegt.clear();
     final daemmerung = sonne != UrSonne.keine;
     if (kuppel) {
       canvas.drawRect(rahmen, Paint()..color = const Color(0xFF0B0C10));
@@ -120,7 +126,8 @@ class UrhimmelMaler extends CustomPainter {
         hoehen[s.nr] = ha[0];
       }
     }
-    if (bilder) _figuren(canvas, size, orte);
+    final namen =
+        bilder ? _figuren(canvas, size, orte) : const <(String, Offset)>[];
     for (final s in urhimmelSterne) {
       final p = orte[s.nr];
       if (p == null || hoehen[s.nr]! < 0) continue;
@@ -153,6 +160,9 @@ class UrhimmelMaler extends CustomPainter {
         if (p == null || hoehen[e.key]! < 1) continue;
         _text(canvas, size, e.value, p + const Offset(6, -8), 12, Colors.white);
       }
+      for (final (name, p) in namen) {
+        _text(canvas, size, name, p, 11, const Color(0xCC9DB4E0), mittig: true);
+      }
     }
   }
 
@@ -173,7 +183,10 @@ class UrhimmelMaler extends CustomPainter {
               ? const Color(0xFFFFE9C4)
               : const Color(0xFFFFC99A);
 
-  void _figuren(Canvas canvas, Size size, Map<int, Offset> orte) {
+  /// Draws the lines and returns the names with their places.
+  List<(String, Offset)> _figuren(
+      Canvas canvas, Size size, Map<int, Offset> orte) {
+    final namen = <(String, Offset)>[];
     final strich = Paint()
       ..color = const Color(0x5588A4D8)
       ..strokeWidth = 1;
@@ -194,9 +207,9 @@ class UrhimmelMaler extends CustomPainter {
       if (name == null || punkte.length < 4) return;
       final mitte = punkte.reduce((a, b) => a + b) / punkte.length.toDouble();
       if (!(Offset.zero & size).deflate(14).contains(mitte)) return;
-      _text(canvas, size, name, mitte, 11, const Color(0xAA9DB4E0),
-          mittig: true);
+      namen.add((name, mitte));
     });
+    return namen;
   }
 
   /// Line the pole draws among the stars from 10,000 BC to today.
@@ -305,7 +318,7 @@ class UrhimmelMaler extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
           text: t,
-          style: TextStyle(color: c, fontSize: gr, shadows: const [
+          style: TextStyle(fontFamily: schrift, color: c, fontSize: gr, shadows: const [
             Shadow(color: Colors.black, blurRadius: 4),
           ])),
       textDirection: TextDirection.ltr,
@@ -313,6 +326,10 @@ class UrhimmelMaler extends CustomPainter {
     var o = mittig ? p - Offset(tp.width / 2, tp.height / 2) : p;
     final rest = size.width - tp.width - 2;
     if (rest > 2) o = Offset(o.dx.clamp(2, rest), o.dy);
+    // A word that would cover another one is left out.
+    final platz = (o & tp.size).inflate(1);
+    if (_belegt.any(platz.overlaps)) return;
+    _belegt.add(platz);
     tp.paint(canvas, o);
   }
 

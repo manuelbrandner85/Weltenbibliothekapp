@@ -27,7 +27,7 @@ void _bild(FundBild b) {
   _da(b.pfad);
   expect(b.text, isNotEmpty);
   expect(b.urheber, isNotEmpty, reason: b.datei);
-  expect(b.lizenz, matches(RegExp('^(CC|gemeinfrei|Public domain)')),
+  expect(b.lizenz, matches(RegExp('^(CC|gemeinfrei|frei verwendbar)')),
       reason: b.datei);
   _https(b.url);
 }
@@ -120,7 +120,6 @@ void main() {
       _bild(t.bild);
       _https(t.quelle.url);
       expect(t.gesamt, isNotEmpty);
-      expect(t.worte.toSet(), hasLength(t.worte.length), reason: t.id);
       for (final z in t.zeilen) {
         expect(z.deutsch, isNotEmpty);
         expect(z.worte, isNotEmpty);

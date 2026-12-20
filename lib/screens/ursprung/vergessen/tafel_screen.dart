@@ -56,17 +56,33 @@ class TafelScreen extends StatefulWidget {
 
 class _TafelScreenState extends State<TafelScreen> {
   int _zeile = 0;
-  TafelWort? _wort;
-  final _gelesen = <TafelWort>{};
+
+  /// Index of the chosen word in its line.
+  int? _wort;
+
+  /// Read words as (line, word). Equal words are one const object, so the
+  /// word itself cannot be the key.
+  final _gelesen = <(int, int)>{};
 
   Tafel get _t => widget.tafel;
 
-  bool _fertig(TafelZeile z) => z.worte.every(_gelesen.contains);
+  bool _fertig(int zeile) => Iterable<int>.generate(
+          _t.zeilen[zeile].worte.length)
+      .every((i) => _gelesen.contains((zeile, i)));
 
-  void _lies(int zeile, TafelWort w) => setState(() {
-        _zeile = zeile;
-        _wort = w;
-        _gelesen.add(w);
+  bool _begonnen(int zeile) => _gelesen.any((g) => g.$1 == zeile);
+
+  void _lies(int wort) => setState(() {
+        _wort = wort;
+        _gelesen.add((_zeile, wort));
+      });
+
+  void _alles() => setState(() {
+        for (var i = 0; i < _t.zeilen.length; i++) {
+          for (var j = 0; j < _t.zeilen[i].worte.length; j++) {
+            _gelesen.add((i, j));
+          }
+        }
       });
 
   void _geheZu(int zeile) => setState(() {
@@ -78,9 +94,9 @@ class _TafelScreenState extends State<TafelScreen> {
   Widget build(BuildContext context) {
     final akzent = fundAkzent(context);
     final z = _t.zeilen[_zeile];
-    final fertig = _t.zeilen.where(_fertig).length;
-    final alles = fertig == _t.zeilen.length;
-    final w = _wort;
+    final alles =
+        Iterable<int>.generate(_t.zeilen.length).every(_fertig);
+    final w = _wort == null ? null : z.worte[_wort!];
     return WBSubPage(
       world: WBWorld.ursprung,
       title: _t.titel,
@@ -109,7 +125,7 @@ class _TafelScreenState extends State<TafelScreen> {
           IconButton(
             tooltip: 'Zeile davor',
             onPressed: _zeile == 0 ? null : () => _geheZu(_zeile - 1),
-            icon: const Icon(Icons.chevron_left_rounded, size: 19),
+            icon: const Icon(Icons.chevron_left, size: 19),
           ),
           Expanded(
             child: Text('Satzteil ${_zeile + 1} von ${_t.zeilen.length}',
@@ -124,34 +140,41 @@ class _TafelScreenState extends State<TafelScreen> {
           ),
         ]),
         Wrap(spacing: 8, runSpacing: 4, children: [
-          for (final x in z.worte)
+          for (final (i, x) in z.worte.indexed)
             ChoiceChip(
               label: Text(x.umschrift),
-              selected: x == w,
+              selected: i == _wort,
               showCheckmark: false,
               materialTapTargetSize: MaterialTapTargetSize.padded,
               side: BorderSide(
-                  color: _gelesen.contains(x) ? akzent : Colors.white24),
-              onSelected: (_) => _lies(_zeile, x),
+                  color: _gelesen.contains((_zeile, i)) ? akzent : Colors.white24),
+              onSelected: (_) => _lies(i),
             ),
         ]),
+        if (_fertig(_zeile) && _zeile < _t.zeilen.length - 1)
+          TextButton.icon(
+            onPressed: () => _geheZu(_zeile + 1),
+            icon: const Icon(Icons.chevron_right_rounded, size: 19),
+            label: const Text('Weiter zum nächsten Satzteil'),
+          ),
         const WissenTitel('Deine Übersetzung'),
         if (_gelesen.isEmpty)
           const Text('Hier wächst der Text, sobald du Wörter liest.',
               style: fundLeise),
         for (var i = 0; i < _t.zeilen.length; i++)
-          if (_t.zeilen[i].worte.any(_gelesen.contains))
+          if (_begonnen(i))
             InkWell(
               onTap: () => _geheZu(i),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Text(
-                  _fertig(_t.zeilen[i])
+                  _fertig(i)
                       ? _t.zeilen[i].deutsch
-                      : _t.zeilen[i].worte
-                          .map((x) => _gelesen.contains(x) ? x.laut : '…')
-                          .join(' '),
-                  style: _fertig(_t.zeilen[i])
+                      : [
+                          for (final (j, x) in _t.zeilen[i].worte.indexed)
+                            _gelesen.contains((i, j)) ? x.laut : '…'
+                        ].join(' '),
+                  style: _fertig(i)
                       ? const TextStyle(
                           color: Colors.white, fontSize: 18, height: 1.4)
                       : const TextStyle(
@@ -164,7 +187,7 @@ class _TafelScreenState extends State<TafelScreen> {
             ),
         if (!alles)
           TextButton(
-            onPressed: () => setState(() => _gelesen.addAll(_t.worte)),
+            onPressed: _alles,
             child: const Text('Ganze Übersetzung zeigen'),
           ),
         if (alles) ...[
@@ -188,16 +211,15 @@ class _TafelScreenState extends State<TafelScreen> {
     // Words that share one field: the next tap reads the next word.
     void tippe(TafelFeld f) {
       final hier = [
-        for (final x in z.worte)
-          if (x.felder.contains(f)) x
+        for (final (i, x) in z.worte.indexed)
+          if (x.felder.contains(f)) i
       ];
-      _lies(
-          _zeile,
-          hier.firstWhere((x) => !_gelesen.contains(x),
-              orElse: () =>
-                  hier[(hier.indexOf(_wort ?? hier.last) + 1) % hier.length]));
+      _lies(hier.firstWhere((i) => !_gelesen.contains((_zeile, i)),
+          orElse: () =>
+              hier[(hier.indexOf(_wort ?? hier.last) + 1) % hier.length]));
     }
 
+    final offen = _wort == null ? const <TafelFeld>[] : z.worte[_wort!].felder;
     final felder = {for (final x in z.worte) ...x.felder};
     return Center(
       child: ConstrainedBox(
@@ -235,7 +257,7 @@ class _TafelScreenState extends State<TafelScreen> {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(6),
-                            color: _wort?.felder.contains(f) ?? false
+                            color: offen.contains(f)
                                 ? akzent.withValues(alpha: 0.28)
                                 : null,
                             border: Border.all(color: akzent, width: 2),

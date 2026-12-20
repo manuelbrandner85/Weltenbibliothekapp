@@ -79,10 +79,28 @@ void main() {
       expect(find.text(w.bedeutung), findsOneWidget);
     }
     expect(find.text(z.deutsch), findsOneWidget);
+    await tester.tap(find.text('Weiter zum nächsten Satzteil'));
+    await tester.pump();
+    expect(find.text('Satzteil 2 von ${t.zeilen.length}'), findsOneWidget);
     expect(find.text(t.gesamt), findsNothing);
     await tester.tap(find.text('Ganze Übersetzung zeigen'));
     await tester.pump();
     expect(find.text(t.gesamt), findsOneWidget);
+  });
+
+  testWidgets('the same word in two lines counts for its own line only',
+      (tester) async {
+    final t = keilschriftTafeln.firstWhere((t) => t.id == 'kyros');
+    await _zeige(tester, TafelScreen(t));
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byTooltip('Nächste Zeile'));
+      await tester.pump();
+    }
+    await tester.tap(find.byTooltip('Zeile davor'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'lugal'));
+    await tester.pump();
+    expect(find.text('schar …'), findsOneWidget);
   });
 
   testWidgets('a sign on the photo can be tapped', (tester) async {
