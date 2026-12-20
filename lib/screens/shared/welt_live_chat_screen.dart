@@ -966,44 +966,44 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                           ),
                         ),
                       // 🔧 HIDE WHEN INPUT FOCUSED OR KEYBOARD OPEN
-                        if (!_showSearch && !hideHeaders) ...[
-                          // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
-                          _buildStoriesBar(),
-                          // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
-                          if (!_isPreview)
-                            LiveDeferred(
-                              child: PinnedMessageBanner(
-                                room: _room,
-                                onRefresh: () {
-                                  _loadMessages(silent: true);
-                                },
-                                onTap: () {
-                                  // ✅ Scroll to bottom (pinned message visible)
-                                  _scrollToBottom();
-                                },
-                                worldColor: _red,
-                              ),
+                      if (!_showSearch && !hideHeaders) ...[
+                        // ✨ STORIES BAR — Online-User als glühende Avatar-Kreise
+                        _buildStoriesBar(),
+                        // 📌 PINNED MESSAGE BANNER (shrinkt selbst auf 0 wenn leer)
+                        if (!_isPreview)
+                          LiveDeferred(
+                            child: PinnedMessageBanner(
+                              room: _room,
+                              onRefresh: () {
+                                _loadMessages(silent: true);
+                              },
+                              onTap: () {
+                                // ✅ Scroll to bottom (pinned message visible)
+                                _scrollToBottom();
+                              },
+                              worldColor: _red,
                             ),
-                          // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
-                          // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
-                          // ✨ ROOM VIBE BANNER
-                          _buildRoomVibeBanner(),
-                          // ✨ v5.44 Phase 2: AI-Catchup wenn User > 24h weg war
-                          if (_unreadSeparatorTime != null)
-                            CatchupCard(
-                              world: _w,
-                              lastVisit: _unreadSeparatorTime!,
-                              recentMessages: _messages.take(50).toList(),
-                              onDismiss: () =>
-                                  setState(() => _unreadSeparatorTime = null),
-                            ),
-                          // ✨ v5.44 Phase 2: Topic-Cloud aus letzten Nachrichten
-                          if (_messages.length >= 10)
-                            TopicCloud(
-                              world: _w,
-                              recentMessages: _messages.take(100).toList(),
-                            ),
-                        ], // End keyboard-hidden headers
+                          ),
+                        // ✅ REMOVED: VoiceChatBanner (redundant - use VoiceParticipantHeaderBar instead)
+                        // 🎥 Voice-Header-Bar entfernt — kommt im LiveKit-Folge-PR.
+                        // ✨ ROOM VIBE BANNER
+                        _buildRoomVibeBanner(),
+                        // ✨ v5.44 Phase 2: AI-Catchup wenn User > 24h weg war
+                        if (_unreadSeparatorTime != null)
+                          CatchupCard(
+                            world: _w,
+                            lastVisit: _unreadSeparatorTime!,
+                            recentMessages: _messages.take(50).toList(),
+                            onDismiss: () =>
+                                setState(() => _unreadSeparatorTime = null),
+                          ),
+                        // ✨ v5.44 Phase 2: Topic-Cloud aus letzten Nachrichten
+                        if (_messages.length >= 10)
+                          TopicCloud(
+                            world: _w,
+                            recentMessages: _messages.take(100).toList(),
+                          ),
+                      ], // End keyboard-hidden headers
                     ];
                     return Column(children: [
                       ChatTopArea(maxHeight: space.topMax, children: top),
