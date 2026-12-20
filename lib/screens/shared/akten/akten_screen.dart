@@ -4,6 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/akten/akten_modell.dart';
+import '../../../services/eine_ebene_tiefer.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_remote_asset.dart';
 import '../../../widgets/merk_knopf.dart';
@@ -13,6 +14,7 @@ import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/themen_videos.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../wissen/eine_ebene_tiefer_screen.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
@@ -165,6 +167,7 @@ class AktenThemaScreen extends StatelessWidget {
             const WissenTitel('Selbst nachlesen'),
             for (final q in thema.quellen) QuelleLink(q.name, q.url),
           ],
+          EbeneTieferKnopf(world: world, thema: tieferFuerAkte(thema)),
         ],
       );
 }
