@@ -1,6 +1,7 @@
-// Long press on a map sends a live pin. Whoever has the map open sees it for
-// five minutes.
-// Shared by the Materie and Energie maps.
+// Live pins: a long press on the map or "Mein Punkt" in the menu. Whoever has
+// the map open sees the pin for five minutes. Nothing is sent before the tap
+// on "Pin senden".
+// Shared by the Materie, Energie and Ursprung maps.
 
 import 'dart:ui' show FontFeature;
 
@@ -10,6 +11,83 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/live_map_pins_service.dart';
+
+/// Where the own live pin goes.
+enum LivePunktWahl { standort, mitte }
+
+/// The own position, rounded to two decimals (about one kilometre), so a pin
+/// never points at a front door.
+LatLng livePunktGerundet(double lat, double lng) => LatLng(
+    double.parse(lat.toStringAsFixed(2)), double.parse(lng.toStringAsFixed(2)));
+
+/// Explains who sees the pin and lets the user choose the place. Returns null
+/// when the sheet is closed without a choice.
+Future<LivePunktWahl?> kartenLivePunktWaehlen(BuildContext context,
+        {required Color farbe, required Color flaeche}) =>
+    showModalBottomSheet<LivePunktWahl>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: flaeche,
+      shape: const WBSlabShape(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: 20, bottom: 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Text(
+                  'Mein Live-Punkt',
+                  style: TextStyle(
+                      color: farbe, fontSize: 17, fontWeight: FontWeight.bold),
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(20, 6, 20, 8),
+                child: Text(
+                  'Alle, die diese Karte gerade offen haben, sehen den Punkt '
+                  'mit deinem Namen. Nach fünf Minuten ist er weg. Er wandert '
+                  'nicht mit dir mit.\n\n'
+                  'Es wird noch nichts gesendet. Erst wählst du die Stelle, '
+                  'dann bestätigst du.',
+                  style: TextStyle(
+                      color: Colors.white70, fontSize: 14, height: 1.45),
+                ),
+              ),
+              ListTile(
+                minVerticalPadding: 12,
+                leading: Icon(Icons.my_location, color: farbe),
+                title: const Text('Meinen Standort nehmen',
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                subtitle: const Text('Auf etwa einen Kilometer gerundet',
+                    style: TextStyle(color: Colors.white60, fontSize: 14)),
+                onTap: () => Navigator.pop(ctx, LivePunktWahl.standort),
+              ),
+              ListTile(
+                minVerticalPadding: 12,
+                leading: Icon(Icons.map, color: farbe),
+                title: const Text('Mitte der Karte nehmen',
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                subtitle: const Text('Ohne deinen Standort abzufragen',
+                    style: TextStyle(color: Colors.white60, fontSize: 14)),
+                onTap: () => Navigator.pop(ctx, LivePunktWahl.mitte),
+              ),
+              ListTile(
+                minVerticalPadding: 12,
+                leading: const Icon(Icons.close, color: Colors.white60),
+                title: const Text('Abbrechen',
+                    style: TextStyle(color: Colors.white70, fontSize: 16)),
+                onTap: () => Navigator.pop(ctx),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
 
 Future<void> kartenLivePinSenden(BuildContext context, LatLng latlng,
     {required WBWorld world,
@@ -21,7 +99,6 @@ Future<void> kartenLivePinSenden(BuildContext context, LatLng latlng,
   final userMeta = user?.userMetadata ?? const {};
   final authorName = (userMeta['username'] as String?) ??
       (userMeta['display_name'] as String?) ??
-      user?.email?.split('@').first ??
       'Anonym';
   final avatarUrl = userMeta['avatar_url'] as String?;
 

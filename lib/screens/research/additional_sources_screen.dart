@@ -146,6 +146,13 @@ const _sources = <_Source>[
     category: 'USA',
   ),
   _Source(
+    title: 'Epstein-Akten',
+    description: 'Veröffentlichungen des US-Justizministeriums',
+    url: 'https://www.justice.gov/epstein',
+    icon: Icons.folder_open,
+    category: 'USA',
+  ),
+  _Source(
     title: 'National Security Archive',
     description: 'Freigegebene US-Dokumente mit Erklärung',
     url: 'https://nsarchive.gwu.edu',

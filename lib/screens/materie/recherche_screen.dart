@@ -41,13 +41,19 @@ class RechercheScreen extends StatefulWidget {
 class _RechercheScreenState extends State<RechercheScreen> with _SafeSetState {
   int _index = 0;
 
+  /// Tabs opened so far; they keep their inputs while another one is open.
+  final _seen = {0};
+
   /// A new key starts the research anew with [_topic].
   int _run = 0;
   String? _topic;
 
   Future<void> _select(int i) async {
     if (i > 0) await KbHistoryService.load();
-    _safeSetState(() => _index = i);
+    _safeSetState(() {
+      _index = i;
+      _seen.add(i);
+    });
   }
 
   void _replay(String query) => setState(() {
@@ -94,8 +100,24 @@ class _RechercheScreenState extends State<RechercheScreen> with _SafeSetState {
                     ),
                   ),
                 ),
-                if (_index == 1) _HistoryTab(onReplay: _replay),
-                if (_index == 2) const _StatsTab(),
+                if (_seen.contains(1))
+                  Offstage(
+                    offstage: _index != 1,
+                    child: TickerMode(
+                      enabled: _index == 1,
+                      child: _HistoryTab(onReplay: _replay),
+                    ),
+                  ),
+                if (_seen.contains(2))
+                  Offstage(
+                    offstage: _index != 2,
+                    child: TickerMode(
+                      enabled: _index == 2,
+                      // Not const: new searches have to show up here.
+                      // ignore: prefer_const_constructors
+                      child: _StatsTab(),
+                    ),
+                  ),
               ],
             ),
           ),

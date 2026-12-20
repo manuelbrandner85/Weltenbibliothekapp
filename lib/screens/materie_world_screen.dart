@@ -43,7 +43,14 @@ class MaterieWorldScreen extends ConsumerStatefulWidget {
 class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
     with WidgetsBindingObserver {
   int _currentIndex = 0;
-  bool _researchOpened = false;
+
+  /// Pages that stay alive once opened, so typed words, filters, results and
+  /// the place on the map are still there after a look at another tab.
+  /// Not the community: an open chat marks messages as read and shows the
+  /// person as present, so it may only run while it is on screen. Its draft
+  /// is stored by the chat itself.
+  static const _kept = [1, 3, 4, 5];
+  final _opened = <int>{};
 
   @override
   void initState() {
@@ -79,18 +86,25 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
     }
   }
 
+  void _open(int index) {
+    // A field of the tab that goes away must not keep the keyboard open.
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _currentIndex = index);
+  }
+
   @override
   Widget build(BuildContext context) {
     WBMaterialImages.current = WBWorld.materie;
-    if (_currentIndex == 1) _researchOpened = true;
+    final kept = _kept.contains(_currentIndex);
+    if (kept) _opened.add(_currentIndex);
     final adminState = ref.watch(adminStateProvider('materie'));
 
     final tabs = [
       MaterieHomeTabV5(
         key: ValueKey('home_${adminState.username}_${adminState.role}'),
-        onSwitchTab: (idx) => setState(() => _currentIndex = idx),
+        onSwitchTab: _open,
       ),
-      const SizedBox.shrink(), // the research stays alive below
+      const RechercheScreen(),
       const MaterieCommunityTabModern(),
       const WorldMapTab(world: WBWorld.materie, child: MaterieKarteTabPro()),
       const UnifiedKnowledgeTab(world: 'materie'),
@@ -99,7 +113,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
 
     return WBBackHome(
       atHome: _currentIndex == 0,
-      onHome: () => setState(() => _currentIndex = 0),
+      onHome: () => _open(0),
       child: Theme(
         data: WbDesign.themeFor(context, 'materie'),
         child: WBScaffold(
@@ -138,25 +152,30 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
                       child: Stack(
                         fit: StackFit.expand,
                         children: [
-                          Offstage(
-                            offstage: _currentIndex != 1,
-                            child: TickerMode(
-                              enabled: _currentIndex == 1,
-                              child: _researchOpened
-                                  ? const WbColumn(child: RechercheScreen())
-                                  : const SizedBox.shrink(),
+                          for (final i in _kept)
+                            Offstage(
+                              key: ValueKey('tab_$i'),
+                              offstage: _currentIndex != i,
+                              child: TickerMode(
+                                enabled: _currentIndex == i,
+                                child: _opened.contains(i)
+                                    // The map uses the whole window.
+                                    ? WbColumn(
+                                        fullWidth: i == 3, child: tabs[i])
+                                    : const SizedBox.shrink(),
+                              ),
                             ),
-                          ),
                           IgnorePointer(
-                            ignoring: _currentIndex == 1,
+                            ignoring: kept,
                             child: WBTabSwitcher(
                               index: _currentIndex,
-                              child: WbColumn(
-                                // Start page and map use the whole window.
-                                fullWidth:
-                                    _currentIndex == 0 || _currentIndex == 3,
-                                child: tabs[_currentIndex],
-                              ),
+                              child: kept
+                                  ? const SizedBox.shrink()
+                                  : WbColumn(
+                                      // So does the start page.
+                                      fullWidth: _currentIndex == 0,
+                                      child: tabs[_currentIndex],
+                                    ),
                             ),
                           ),
                         ],
@@ -191,7 +210,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
                       label: 'Videos',
                     ),
                   ],
-                  onChanged: (i) => setState(() => _currentIndex = i),
+                  onChanged: _open,
                 ),
               ),
             ],

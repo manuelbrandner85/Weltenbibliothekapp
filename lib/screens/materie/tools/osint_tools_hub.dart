@@ -15,11 +15,14 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_modul_intro.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_tabs.dart';
+import '../../research/cross_reference_screen.dart';
 import '../../research/document_archive_screen.dart';
 import '../../shared/erklaert/verweis_zeile.dart';
 import '../conspiracy_network_screen.dart';
 import '../critical_health_screen.dart';
+import '../event_predictor_screen.dart';
 import '../kaninchenbau/screens/investigation_board_screen.dart';
+import '../power_network_mapper_screen.dart';
 import '../research_archive_screen.dart';
 import 'ai_detector_tool.dart';
 import 'conflict_database_screen.dart';
@@ -81,12 +84,61 @@ class MaterieToolTile {
   final List<MaterieTool> tools;
 }
 
+// Sorted by the question someone has, everyday questions first.
 final kMaterieTools = <MaterieToolTile>[
+  MaterieToolTile(
+    'manipulation',
+    Icons.image_search_rounded,
+    'Ist dieses Bild echt?',
+    'Bild prüfen: bearbeitet, alt oder woher?',
+    [
+      MaterieTool(
+        'manipulation',
+        'Bearbeitet?',
+        'Wähle ein Bild vom Gerät. Geprüft wird, ob Spuren von Bearbeitung '
+            'zu finden sind.',
+        (_) => const ManipulationAnalysisScreen(),
+      ),
+      MaterieTool(
+        'bild',
+        'Herkunft',
+        'Füge die Adresse eines Bildes aus dem Internet ein. Du siehst die '
+            'Bilddaten und kannst suchen, wo das Bild sonst noch vorkommt.',
+        (q) => ImageAnalysisTool(query: q),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'faelle',
+    Icons.fact_check,
+    'Stimmt diese Behauptung?',
+    'In zwölf Quellen zugleich suchen, Originale in Archiven lesen',
+    [
+      MaterieTool(
+        'quervergleich',
+        'Quervergleich',
+        'Sucht ein Thema gleichzeitig in zwölf offenen Quellen, zum Beispiel '
+            'in Wikipedia, Wikidata, Studien, Nachrichten und im Internet '
+            'Archive. So siehst du, wer darüber schreibt und wer nicht. '
+            'Viele Treffer sind noch kein Beweis.',
+        (q) => CrossReferenceScreen(query: q),
+      ),
+      MaterieTool(
+        'archive',
+        'Archive',
+        'Führt zu Archiven, in denen Originale liegen: Bundesarchiv, '
+            'Stasi-Unterlagen, FragDenStaat, CIA, FBI und viele mehr. Unter '
+            '„Dokumente“ liegen PDFs, die Leser hinzugefügt haben. Was du '
+            'dort hochlädst, können auch andere lesen.',
+        (_) => const DocumentArchiveScreen(),
+      ),
+    ],
+  ),
   MaterieToolTile(
     'netz',
     Icons.hub_rounded,
-    'Verflechtungen',
-    'Wer hängt mit wem zusammen?',
+    'Wer steckt dahinter?',
+    'Verflechtungen, Macht-Netz, Sanktionen, Leaks, Pinnwand',
     [
       MaterieTool(
         'netz',
@@ -95,6 +147,15 @@ final kMaterieTools = <MaterieToolTile>[
             'Gib einen Namen ein und tippe auf einen Punkt, um weiterzugehen. '
             'Die Daten kommen aus Wikidata.',
         (q) => ConspiracyNetworkScreen(roomId: 'materie-recherche', query: q),
+      ),
+      MaterieTool(
+        'machtnetz',
+        'Macht-Netz',
+        'Zeigt bekannte Firmen, Banken, Behörden und Bündnisse und was sie '
+            'verbindet: Eigentum, Mitgliedschaft, Leitung. Alle Verbindungen '
+            'kommen aus Wikidata. Fehlt eine Linie, steht sie dort nicht; das '
+            'heißt nicht, dass es keine Verbindung gibt.',
+        (_) => const PowerNetworkMapperScreen(),
       ),
       MaterieTool(
         'power_network',
@@ -115,10 +176,82 @@ final kMaterieTools = <MaterieToolTile>[
     ],
   ),
   MaterieToolTile(
+    'ereignisse',
+    Icons.public_rounded,
+    'Was passiert gerade?',
+    'Weltlage: Natur, Konflikte, Flüge, Ausfälle, Angriffe',
+    [
+      MaterieTool(
+        'ereignisse',
+        'Natur',
+        'Erdbeben, Unwetter, Vulkane und andere Ereignisse, die gerade '
+            'gemeldet werden.',
+        (_) => const WorldEventRadarScreen(),
+      ),
+      MaterieTool(
+        'konflikte',
+        'Konflikte',
+        'Aktuelle Meldungen zu Konflikten, nach Land sortiert. Die Quelle '
+            'steht über der Liste.',
+        (_) => const ConflictDatabaseScreen(),
+      ),
+      MaterieTool(
+        'fluege',
+        'Flüge',
+        'Zeigt Flugzeuge, die gerade in der Luft sind. Quelle: OpenSky.',
+        (_) => const FlightTrackerScreen(),
+      ),
+      MaterieTool(
+        'ausfaelle',
+        'Ausfälle',
+        'Zeigt, in welchen Ländern das Internet zuletzt gestört oder '
+            'gesperrt war.',
+        (_) => const InternetOutagesScreen(),
+      ),
+      MaterieTool(
+        'cyber',
+        'Angriffe',
+        'Firmen, die zuletzt erpresst wurden, und Server, die für Angriffe '
+            'genutzt werden.',
+        (_) => const CyberThreatFeedScreen(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
+    'medien',
+    Icons.newspaper,
+    'Kann ich diesem Text trauen?',
+    'Medien prüfen: Tonfall, Wortwahl, KI-Texte',
+    [
+      MaterieTool(
+        'medien',
+        'Tonfall',
+        'Zeigt, ob die Weltpresse über ein Thema eher freundlich oder eher '
+            'ablehnend schreibt, und listet die Artikel dazu. Quelle: GDELT.',
+        (q) => GdeltToneScreen(query: q),
+      ),
+      MaterieTool(
+        'propaganda',
+        'Texte vergleichen',
+        'Füge einen oder zwei Texte zum selben Thema ein. Die KI zeigt, mit '
+            'welchen sprachlichen Mitteln sie arbeiten, und belegt das mit '
+            'Stellen aus dem Text.',
+        (_) => const PropagandaCompareScreen(),
+      ),
+      MaterieTool(
+        'ki_detektor',
+        'KI-Text erkennen',
+        'Schätzt, ob ein Text von einer KI stammt. Das Ergebnis ist ein '
+            'Hinweis, kein Beweis.',
+        (_) => const AiDetectorTool(),
+      ),
+    ],
+  ),
+  MaterieToolTile(
     'studien',
     Icons.biotech_rounded,
-    'Studien',
-    'Forschung finden und verstehen',
+    'Was sagt die Forschung?',
+    'Studien und gemeldete Nebenwirkungen',
     [
       MaterieTool(
         'studien',
@@ -156,79 +289,31 @@ final kMaterieTools = <MaterieToolTile>[
     ],
   ),
   MaterieToolTile(
-    'faelle',
-    Icons.inventory_2_outlined,
-    'Archive und Quellen',
-    'Originale aus Deutschland und der Welt',
+    'personen',
+    Icons.person_search_rounded,
+    'Wer ist das?',
+    'Person oder Telefonnummer nachschlagen',
     [
       MaterieTool(
-        'archive',
-        'Archive',
-        'Führt zu Archiven, in denen Originale liegen: Bundesarchiv, '
-            'Stasi-Unterlagen, FragDenStaat, CIA, FBI und viele mehr. Unter '
-            '„Dokumente“ liegen PDFs, die Leser hinzugefügt haben. Was du '
-            'dort hochlädst, können auch andere lesen.',
-        (_) => const DocumentArchiveScreen(),
-      ),
-    ],
-  ),
-  MaterieToolTile(
-    'medien',
-    Icons.newspaper,
-    'Medien prüfen',
-    'Tonfall, Wortwahl, KI-Texte',
-    [
-      MaterieTool(
-        'medien',
-        'Tonfall',
-        'Zeigt, ob die Weltpresse über ein Thema eher freundlich oder eher '
-            'ablehnend schreibt, und listet die Artikel dazu. Quelle: GDELT.',
-        (q) => GdeltToneScreen(query: q),
+        'personen',
+        'Person',
+        'Sucht Menschen des öffentlichen Lebens in Wikipedia.',
+        (q) => PersonOsintTool(query: q),
       ),
       MaterieTool(
-        'propaganda',
-        'Texte vergleichen',
-        'Füge einen oder zwei Texte zum selben Thema ein. Die KI zeigt, mit '
-            'welchen sprachlichen Mitteln sie arbeiten, und belegt das mit '
-            'Stellen aus dem Text.',
-        (_) => const PropagandaCompareScreen(),
-      ),
-      MaterieTool(
-        'ki_detektor',
-        'KI-Text erkennen',
-        'Schätzt, ob ein Text von einer KI stammt. Das Ergebnis ist ein '
-            'Hinweis, kein Beweis.',
-        (_) => const AiDetectorTool(),
-      ),
-    ],
-  ),
-  MaterieToolTile(
-    'manipulation',
-    Icons.image_search_rounded,
-    'Bild prüfen',
-    'Echt, bearbeitet oder alt?',
-    [
-      MaterieTool(
-        'manipulation',
-        'Bearbeitet?',
-        'Wähle ein Bild vom Gerät. Geprüft wird, ob Spuren von Bearbeitung '
-            'zu finden sind.',
-        (_) => const ManipulationAnalysisScreen(),
-      ),
-      MaterieTool(
-        'bild',
-        'Herkunft',
-        'Füge die Adresse eines Bildes aus dem Internet ein. Du siehst die '
-            'Bilddaten und kannst suchen, wo das Bild sonst noch vorkommt.',
-        (q) => ImageAnalysisTool(query: q),
+        'telefon',
+        'Telefon',
+        'Zeigt zu einer Nummer das Land und die Art des Anschlusses. Wem sie '
+            'gehört, lässt sich nicht abfragen.',
+        (q) => PhoneOsintTool(query: q),
       ),
     ],
   ),
   MaterieToolTile(
     'domain',
     Icons.language_rounded,
-    'Webseiten',
-    'Inhaber, Standort, alte Fassungen',
+    'Was steckt hinter dieser Adresse?',
+    'Webseite, Server, frühere Fassungen, Krypto-Adresse',
     [
       MaterieTool(
         'domain',
@@ -251,19 +336,28 @@ final kMaterieTools = <MaterieToolTile>[
             'siehst du, was geändert oder gelöscht wurde.',
         (q) => VersionWatcherScreen(query: q),
       ),
+      MaterieTool(
+        'krypto',
+        'Krypto',
+        'Zeigt zu einer Bitcoin- oder Ethereum-Adresse das Guthaben und die '
+            'Bewegungen.',
+        (q) => CryptoTrackerTool(query: q),
+      ),
     ],
   ),
   MaterieToolTile(
-    'personen',
-    Icons.person_search_rounded,
-    'Personen & Kontakte',
-    'Person, E-Mail, Telefon',
+    'cyber',
+    Icons.security_rounded,
+    'Sind meine Daten sicher?',
+    'Passwort und E-Mail in Datenlecks suchen',
     [
       MaterieTool(
-        'personen',
-        'Person',
-        'Sucht Menschen des öffentlichen Lebens in Wikipedia.',
-        (q) => PersonOsintTool(query: q),
+        'passwort',
+        'Passwort',
+        'Prüft, ob ein Passwort in einem bekannten Datenleck steckt. Das '
+            'Passwort verlässt dein Handy nicht: Abgefragt werden nur fünf '
+            'Zeichen eines daraus berechneten Prüfwerts.',
+        (_) => const PasswortTool(),
       ),
       MaterieTool(
         'email',
@@ -271,20 +365,38 @@ final kMaterieTools = <MaterieToolTile>[
         'Prüft, ob eine E-Mail-Adresse in bekannten Datenlecks auftaucht.',
         (q) => EmailOsintTool(query: q),
       ),
+    ],
+  ),
+  MaterieToolTile(
+    'prognosen',
+    Icons.insights,
+    'Was könnte als Nächstes kommen?',
+    'Vorhersagen mit echten Zahlen, Prognosen',
+    [
       MaterieTool(
-        'telefon',
-        'Telefon',
-        'Zeigt zu einer Nummer das Land und die Art des Anschlusses. Wem sie '
-            'gehört, lässt sich nicht abfragen.',
-        (q) => PhoneOsintTool(query: q),
+        'vorhersage',
+        'Ereignis-Vorhersage',
+        'Rechnet aus echten Messreihen aus, wie wahrscheinlich starke '
+            'Erdbeben sind, und zeigt die Vorhersage für Sonnenstürme. Dazu '
+            'offene Fragen, bei denen du mittippen kannst. Niemand kann die '
+            'Zukunft sicher kennen; es sind Wahrscheinlichkeiten.',
+        (_) => const EventPredictorScreen(),
+      ),
+      MaterieTool(
+        'prognosen',
+        'Prognosen',
+        'Zeigt, für wie wahrscheinlich Menschen ein Ereignis halten, die Geld '
+            'darauf setzen. Quelle: Polymarket. Hier kannst du nur lesen, '
+            'nicht wetten.',
+        (_) => const PredictionMarketsScreen(),
       ),
     ],
   ),
   MaterieToolTile(
     'laender',
     Icons.flag_rounded,
-    'Länder',
-    'Vergleich, Wirtschaft, Reise',
+    'Was ist das für ein Land oder Ort?',
+    'Länder, Wirtschaft, Reise, Lage, Seekabel',
     [
       MaterieTool(
         'laender',
@@ -306,62 +418,12 @@ final kMaterieTools = <MaterieToolTile>[
         'Zeigt, wie sicher Reisen in ein Land gerade eingestuft werden.',
         (_) => const TravelAdvisoriesScreen(),
       ),
-    ],
-  ),
-  MaterieToolTile(
-    'ereignisse',
-    Icons.public_rounded,
-    'Weltlage',
-    'Natur, Konflikte, Flüge, Orte',
-    [
-      MaterieTool(
-        'ereignisse',
-        'Natur',
-        'Erdbeben, Unwetter, Vulkane und andere Ereignisse, die gerade '
-            'gemeldet werden.',
-        (_) => const WorldEventRadarScreen(),
-      ),
-      MaterieTool(
-        'konflikte',
-        'Konflikte',
-        'Aktuelle Meldungen zu Konflikten, nach Land sortiert. Die Quelle '
-            'steht über der Liste.',
-        (_) => const ConflictDatabaseScreen(),
-      ),
-      MaterieTool(
-        'fluege',
-        'Flüge',
-        'Zeigt Flugzeuge, die gerade in der Luft sind. Quelle: OpenSky.',
-        (_) => const FlightTrackerScreen(),
-      ),
       MaterieTool(
         'geo',
         'Ort prüfen',
         'Gib einen Ort oder Koordinaten ein. Du bekommst die Lage und kannst '
             'sie auf der Karte öffnen.',
         (q) => GeoAnalysisTool(query: q),
-      ),
-    ],
-  ),
-  MaterieToolTile(
-    'cyber',
-    Icons.security_rounded,
-    'Internet & Sicherheit',
-    'Ausfälle, Angriffe, Seekabel',
-    [
-      MaterieTool(
-        'ausfaelle',
-        'Ausfälle',
-        'Zeigt, in welchen Ländern das Internet zuletzt gestört oder '
-            'gesperrt war.',
-        (_) => const InternetOutagesScreen(),
-      ),
-      MaterieTool(
-        'cyber',
-        'Angriffe',
-        'Firmen, die zuletzt erpresst wurden, und Server, die für Angriffe '
-            'genutzt werden.',
-        (_) => const CyberThreatFeedScreen(),
       ),
       MaterieTool(
         'seekabel',
@@ -373,21 +435,13 @@ final kMaterieTools = <MaterieToolTile>[
           'https://www.submarinecablemap.com',
         ),
       ),
-      MaterieTool(
-        'passwort',
-        'Passwort',
-        'Prüft, ob ein Passwort in einem bekannten Datenleck steckt. Das '
-            'Passwort verlässt dein Handy nicht: Abgefragt werden nur fünf '
-            'Zeichen eines daraus berechneten Prüfwerts.',
-        (_) => const PasswortTool(),
-      ),
     ],
   ),
   MaterieToolTile(
     'eu_parlament',
     Icons.how_to_vote_rounded,
-    'EU-Parlament',
     'Wer hat wie abgestimmt?',
+    'Abstimmungen im EU-Parlament',
     [
       MaterieTool(
         'eu_parlament',
@@ -399,32 +453,9 @@ final kMaterieTools = <MaterieToolTile>[
     ],
   ),
   MaterieToolTile(
-    'krypto',
-    Icons.account_balance_wallet_rounded,
-    'Geld & Prognosen',
-    'Krypto-Adressen, Wetten auf Ereignisse',
-    [
-      MaterieTool(
-        'krypto',
-        'Krypto',
-        'Zeigt zu einer Bitcoin- oder Ethereum-Adresse das Guthaben und die '
-            'Bewegungen.',
-        (q) => CryptoTrackerTool(query: q),
-      ),
-      MaterieTool(
-        'prognosen',
-        'Prognosen',
-        'Zeigt, für wie wahrscheinlich Menschen ein Ereignis halten, die Geld '
-            'darauf setzen. Quelle: Polymarket. Hier kannst du nur lesen, '
-            'nicht wetten.',
-        (_) => const PredictionMarketsScreen(),
-      ),
-    ],
-  ),
-  MaterieToolTile(
     'frei_lesen',
     Icons.menu_book_rounded,
-    'Frei lesen',
+    'Wo kann ich das frei lesen?',
     'Bücher, Artikel und PDFs, legal und kostenlos',
     [
       MaterieTool(
@@ -455,8 +486,8 @@ final kMaterieTools = <MaterieToolTile>[
   MaterieToolTile(
     'freie_kultur',
     Icons.movie_filter_outlined,
-    'Freie Kultur',
-    'Archiv, Hörbücher und wo ein Film läuft',
+    'Wo kann ich das sehen oder hören?',
+    'Filme, Hörbücher und das Internet Archive',
     [
       MaterieTool(
         'filme',
@@ -484,8 +515,8 @@ final kMaterieTools = <MaterieToolTile>[
   MaterieToolTile(
     'rechnen',
     Icons.calculate_outlined,
-    'Rechnen',
-    'Aufgaben, Prozente, Einheiten',
+    'Wie viel ist das?',
+    'Rechnen: Aufgaben, Prozente, Einheiten',
     [
       MaterieTool(
         'rechner',
@@ -499,8 +530,8 @@ final kMaterieTools = <MaterieToolTile>[
   MaterieToolTile(
     'bildwerkstatt',
     Icons.tune_rounded,
-    'Bildwerkstatt',
-    'Bearbeiten, verkleinern, freistellen',
+    'Wie ändere ich dieses Bild?',
+    'Bearbeiten, verkleinern, freistellen, wegmalen',
     [
       MaterieTool(
         'bild_bearbeiten',
@@ -534,8 +565,8 @@ final kMaterieTools = <MaterieToolTile>[
   MaterieToolTile(
     'gestalten',
     Icons.image_outlined,
-    'Gestalten',
-    'Code als Bild, Mockups',
+    'Wie zeige ich etwas schön?',
+    'Gestalten: Code als Bild, Mockups',
     [
       MaterieTool(
         'code_bild',
@@ -555,8 +586,8 @@ final kMaterieTools = <MaterieToolTile>[
   MaterieToolTile(
     'programme',
     Icons.apps_rounded,
-    'Freie Programme',
-    'Kostenlose Alternativen zu bekannten Programmen',
+    'Gibt es das auch kostenlos?',
+    'Freie Programme statt bekannter mit Abo',
     [
       MaterieTool(
         'freie_programme',
@@ -639,11 +670,19 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
     (t) => t.id == widget.tool,
     orElse: () => widget.tile.tools.first,
   );
-  late Widget _screen = _tool.build(widget.query);
+
+  /// Pages opened so far. In Materie they stay alive, so a typed word and its
+  /// results are still there when someone comes back from a neighbouring tab.
+  /// The tools of Vorhang and Ursprung play sound that has to stop when they
+  /// are left, so there only the open page exists.
+  final _screens = <String, Widget>{};
+
+  bool get _keep => widget.world == WBWorld.materie;
 
   @override
   void initState() {
     super.initState();
+    _screens[_tool.id] = _tool.build(widget.query);
     WbModulIntro.showAfterFrame(
       context,
       modulIntroToolId(widget.world.name, widget.tile.tools.first.id),
@@ -655,8 +694,10 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
     FocusScope.of(context).unfocus();
     setState(() {
       _tool = tool;
+      if (!_keep) _screens.clear();
       // A topic also fits the neighbouring tools of the network tile.
-      _screen = tool.build(widget.tile.photo == 'netz' ? widget.query : null);
+      _screens[tool.id] ??=
+          tool.build(widget.tile.photo == 'netz' ? widget.query : null);
     });
   }
 
@@ -705,7 +746,20 @@ class _MaterieToolHostState extends State<MaterieToolHost> {
             child: MediaQuery.removePadding(
               context: context,
               removeBottom: bar,
-              child: KeyedSubtree(key: ValueKey(_tool.id), child: _screen),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  for (final e in _screens.entries)
+                    Offstage(
+                      key: ValueKey(e.key),
+                      offstage: e.key != _tool.id,
+                      child: TickerMode(
+                        enabled: e.key == _tool.id,
+                        child: e.value,
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
           if (bar)
@@ -776,7 +830,7 @@ class OsintToolsHub extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.fromLTRB(20, 12, 20, 4),
               child: Text(
-                'Hier prüfst du eine einzelne Sache selbst. Für alles zu einem '
+                'Such dir die Frage aus, die zu dir passt. Für alles zu einem '
                 'Thema auf einmal nimm die Recherche.',
                 style: TextStyle(color: _inkSoft, fontSize: 14, height: 1.4),
               ),

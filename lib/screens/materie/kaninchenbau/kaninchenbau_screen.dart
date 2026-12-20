@@ -1782,6 +1782,23 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                         failed: s.identityFailed,
                         onRetry: () => _retryIdentity(s),
                       )),
+                  // Right under the summary, so nobody has to scroll through
+                  // all sources to find it.
+                  WBLinkRow(
+                    accent: context.wb.palette(WBWorld.materie).primary,
+                    link: WBTodayLink(
+                      icon: Icons.travel_explore,
+                      label: 'Tiefer graben',
+                      sub:
+                          'Originalquellen, Widersprüche, Gegenseite, Geldgeber',
+                      onTap: () => Navigator.push<void>(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => TieferGrabenScreen(topic: s.topic),
+                        ),
+                      ),
+                    ),
+                  ),
                   for (var i = 0; i < groups.length; i++)
                     _stag(80 * (i + 1), groups[i]),
                   _buildLinks(groups),
@@ -1865,11 +1882,6 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text('Selbst nachprüfen', style: _groupTitle),
-          tool(
-              Icons.travel_explore,
-              'Tiefer graben',
-              'Originalquellen, Widersprüche, Gegenseite, Geldgeber',
-              TieferGrabenScreen(topic: s.topic)),
           tool(Icons.hub_outlined, 'Machtnetz', 'Verbindungen zu ${s.topic}',
               PowerNetworkExplorerScreen(query: s.topic)),
           tool(

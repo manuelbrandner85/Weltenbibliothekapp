@@ -3,7 +3,7 @@
 // argument, three next leads, owners and funders up to three levels, a watch
 // switch and the Recherche-Akte as PDF. Every line names its source.
 //
-// Entry points: Kaninchenbau ("Selbst nachprüfen" → "Tiefer graben") and the
+// Entry points: start page of Materie, Kaninchenbau ("Selbst nachprüfen" → "Tiefer graben") and the
 // "Stimmt das?" card in the world chats ("Mehr dazu").
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -11,6 +11,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../services/recherche_abo_service.dart';
 import '../../../services/recherche_tief_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
+import '../../../widgets/restriction_gate.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'akte_pdf.dart';
 import 'beobachten_screen.dart';
@@ -204,7 +205,13 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
       );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RestrictionGate(
+        scope: 'research_tools',
+        page: true,
+        child: _openPage(context),
+      );
+
+  Widget _openPage(BuildContext context) {
     final ev = _evidence;
     return WBSubPage(
       world: WBWorld.materie,
