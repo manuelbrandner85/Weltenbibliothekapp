@@ -13,6 +13,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../utils/chat_ownership.dart';
 import '../voice_message_player.dart' show ChatVoicePlayer;
 import '../wb/wb_role_badge.dart';
 import 'chat_avatar.dart';
@@ -252,7 +253,7 @@ class ChatMessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = msg['username']?.toString() ?? 'Unbekannt';
+    final name = chatSenderLabel(msg['username']);
     final senderId = (msg['user_id'] ?? msg['userId'])?.toString();
     final radius = style.bubbleRadius(own: own, grouped: grouped);
     final hasQuote = msg['reply_to_id']?.toString().isNotEmpty ?? false;
