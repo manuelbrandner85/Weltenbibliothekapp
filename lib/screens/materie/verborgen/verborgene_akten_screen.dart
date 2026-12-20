@@ -14,6 +14,7 @@ import '../../../services/original_werk.dart';
 import '../../../widgets/cinematic/wb_remote_asset.dart';
 import '../../../widgets/verborgen/schieber_vergleich.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
+import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/original/original_leser_screen.dart';
