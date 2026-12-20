@@ -3,6 +3,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../config/meldungsfarben.dart';
 import '../../services/cloudflare_api_service.dart';
 import '../../services/geplante_nachrichten.dart';
+import '../wb/wb_box_decoration.dart';
 
 /// "Heute, 18:30", "Morgen, 07:00" or "23.12., 18:00".
 String planZeit(DateTime t, [DateTime? jetzt]) {
