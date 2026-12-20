@@ -7,11 +7,12 @@ import { profileForUid } from '../../lib/actor.js';
 
 /** Ends area blocks ([scopes] or all of them, then also the ban). True when everything worked. */
 async function liftBlocks(svcHeaders, ids, scopes) {
-  const list = [...new Set(ids)].map((id) => encodeURIComponent(JSON.stringify(String(id)))).join(',');
+  const quoted = (values) => [...new Set(values)].map((v) => encodeURIComponent(JSON.stringify(String(v)))).join(',');
+  const list = quoted(ids);
   const call = (target, init) => fetch(`${SUPABASE_URL}/rest/v1/${target}`, { headers: svcHeaders, ...init })
     .then((r) => r.ok, () => false);
   if (scopes) {
-    return call(`user_restrictions?user_id=in.(${list})&scope=in.(${scopes.map(encodeURIComponent).join(',')})`, { method: 'DELETE' });
+    return call(`user_restrictions?user_id=in.(${list})&scope=in.(${quoted(scopes)})`, { method: 'DELETE' });
   }
   const done = await Promise.all([
     call(`user_restrictions?user_id=in.(${list})`, { method: 'DELETE' }),
@@ -269,6 +270,8 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
               }
             } else if (req.type === 'appeal' && req.user_id) {
               // Sperre aufheben (gezielter Scope oder alle).
+              // The area comes from the person: only one known area, nothing wider.
+              if (req.restriction_scope && !RESTRICTION_SCOPES.includes(req.restriction_scope)) return failed();
               const scope = req.restriction_scope && req.restriction_scope !== 'all' ? [req.restriction_scope] : null;
               if (!await liftBlocks(svcHeaders, [person.profileId, String(req.user_id)], scope)) return failed();
               await pushNotif(req.user_id, 'system', '✅ Einspruch angenommen',

@@ -202,6 +202,7 @@ export async function handleNotificationRoutes(request, env, ctx, url, path, met
         try { body = await request.json(); } catch (_) {}
         const { actor, response } = await requireActor(request, env);
         if (!actor) return response;
+        if (body?.scope && !/^[a-z_]{1,30}$/.test(String(body.scope))) return errorResponse('Dieser Bereich ist unbekannt.', 400);
         const userId = actor.profileId || actor.uid;
         const saved = await fetch(`${SUPABASE_URL}/rest/v1/account_requests`, {
           method: 'POST', headers: { ...pubHeaders, 'Prefer': 'return=minimal' },

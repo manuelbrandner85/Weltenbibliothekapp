@@ -121,3 +121,14 @@ test('practice entries belong to the signed-in person', async () => {
   assert.equal(w.body.user_id, ID(9));
   assert.equal((await member(null, '/api/ursprung/patterns?userId=x')).status, 401);
 });
+
+test('an objection lifts one known area and nothing wider', async () => {
+  const appeal = (scope) => server({ account_requests: [{ id: ID(8), type: 'appeal', status: 'pending', user_id: ID(4), username: 'Uli', restriction_scope: scope }] });
+  const path = `/api/admin/account-requests/${ID(8)}/resolve`;
+  let calls = appeal('chat,livestream');
+  assert.notEqual((await staff('Ada', path, { action: 'approve' })).status, 200);
+  assert.equal(calls.some((x) => x.method === 'DELETE'), false);
+  calls = appeal('chat');
+  await staff('Ada', path, { action: 'approve' });
+  assert.ok(calls.some((x) => x.method === 'DELETE' && x.url.includes('scope=in.("chat")')));
+});
