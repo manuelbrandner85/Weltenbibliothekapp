@@ -16,10 +16,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../providers/livekit_call_provider.dart';
+import '../screens/calls/call_sheets.dart' show startCall;
+import '../services/calls/call_api.dart' show CallMember;
+import '../services/chat/user_block_service.dart';
 import '../services/livestream_invite_service.dart';
 import '../services/role_lookup_service.dart';
 import '../services/user_service.dart';
 import 'xp_avatar_ring.dart';
+import 'community_safety.dart';
 import 'wb/wb_role_badge.dart';
 import '../utils/wb_network_image.dart';
 import '../screens/shared/private_rooms_screen.dart';
@@ -37,6 +41,8 @@ class UserQuickProfileSheet {
   }) {
     return showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: const Color(0xFF100E0C),
       shape: const WBSlabShape(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
@@ -92,6 +98,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
     super.initState();
     _avatarUrl = widget.initialAvatarUrl;
     _displayName = widget.initialDisplayName;
+    UserBlockService.instance.load().ignore();
     _load();
   }
 
@@ -162,6 +169,72 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
     }
   }
 
+  bool get _isMe {
+    final own = UserService.getCurrentUsername().trim().toLowerCase();
+    return _userId == Supabase.instance.client.auth.currentUser?.id ||
+        (own.isNotEmpty && own == widget.username.trim().toLowerCase());
+  }
+
+  void _call({required bool video}) {
+    final nav = Navigator.of(context);
+    final person = CallMember(
+      id: _userId!,
+      name:
+          (_displayName?.isNotEmpty ?? false) ? _displayName! : widget.username,
+      avatar: _avatarUrl,
+      state: '',
+    );
+    nav.pop();
+    startCall(nav.context, [person], video: video);
+  }
+
+  Widget _callButton(IconData icon, String label, {required bool video}) =>
+      Expanded(
+        child: FilledButton.icon(
+          onPressed: () => _call(video: video),
+          icon: Icon(icon, size: 20),
+          label: Text(label),
+          style: FilledButton.styleFrom(
+            backgroundColor: widget.accent,
+            foregroundColor: widget.accent.computeLuminance() > 0.4
+                ? Colors.black
+                : Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
+          ),
+        ),
+      );
+
+  Widget _blockButton() => ListenableBuilder(
+        listenable: UserBlockService.instance,
+        builder: (context, _) {
+          final blocks = UserBlockService.instance;
+          final on = blocks.isBlockedSync(widget.username) ||
+              blocks.isBlockedSync(_userId);
+          return TextButton.icon(
+            onPressed: () async {
+              if (!on) {
+                await confirmAndBlock(context,
+                    id: _userId, name: widget.username);
+                return;
+              }
+              final messenger = ScaffoldMessenger.of(context);
+              final problem =
+                  await blocks.unblock(id: _userId, name: widget.username);
+              messenger.showSnackBar(SnackBar(
+                  content: Text(problem ??
+                      '${widget.username} ist nicht mehr blockiert.')));
+            },
+            icon: Icon(on ? Icons.lock_open_rounded : Icons.block, size: 18),
+            label: Text(on ? 'Blockierung aufheben' : 'Blockieren'),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white70,
+              minimumSize: const Size.fromHeight(48),
+            ),
+          );
+        },
+      );
+
   Future<void> _inviteToCall({
     required String roomName,
     required String world,
@@ -217,7 +290,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
             ),
           );
 
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -321,6 +394,14 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
               ),
             ),
           // ── Actions ──────────────────────────────────────────
+          if (!hasActiveCall && _userId != null && !_isMe) ...[
+            const SizedBox(height: 18),
+            Row(children: [
+              _callButton(Icons.phone_rounded, 'Anrufen', video: false),
+              const SizedBox(width: 10),
+              _callButton(Icons.videocam_rounded, 'Videoanruf', video: true),
+            ]),
+          ],
           if (hasActiveCall) ...[
             const SizedBox(height: 18),
             SizedBox(
@@ -343,10 +424,8 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
               ),
             ),
           ],
-          if (widget.privateWorld != null &&
-              _userId != null &&
-              _userId != Supabase.instance.client.auth.currentUser?.id) ...[
-            SizedBox(height: hasActiveCall ? 10 : 18),
+          if (widget.privateWorld != null && _userId != null && !_isMe) ...[
+            const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -397,6 +476,10 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                 ),
               ),
             ),
+          ],
+          if (!_loading && !_isMe) ...[
+            const SizedBox(height: 6),
+            _blockButton(),
           ],
         ],
       ),

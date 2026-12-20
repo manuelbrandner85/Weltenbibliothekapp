@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_tabs.dart';
+import '../shared/private_rooms_screen.dart';
 import '../shared/world_posts_screen.dart';
 import 'ursprung_live_chat_screen.dart';
 
@@ -12,10 +13,11 @@ class UrsprungCommunityTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const WBTabbedView(
         world: WBWorld.ursprung,
-        labels: ['Chat', 'Beiträge'],
+        labels: ['Chat', 'Beiträge', 'Privat'],
         pages: [
           UrsprungLiveChatScreen(),
           WorldPostsScreen(world: WBWorld.ursprung),
+          PrivateRoomsScreen(world: 'ursprung', embedded: true),
         ],
       );
 }

@@ -131,7 +131,8 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
       if (!name) return errorResponse('Bitte gib dem Raum einen Namen.', 400);
       const world = WORLDS.includes(body?.world) ? body.world : 'materie';
       const res = await rpc(env, 'private_room_create', {
-        p_me: me, p_name: name, p_world: world, p_members: cleanTargets(body?.members, 19),
+        p_me: me, p_name: name, p_world: world,
+        p_members: cleanTargets(body?.members, 19),
       });
       return answer(res) || jsonResponse({ room: res.room });
     }
@@ -141,6 +142,7 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
     if (path === '/api/private/invite') {
       const members = cleanTargets(body?.members, 19);
       if (members.length === 0) return errorResponse('Wen möchtest du einladen?', 400);
+      // A blocked person's invitation stays open here and hidden there (v225).
       const res = await rpc(env, 'private_room_invite', { p_me: me, p_room: room, p_members: members });
       return answer(res) || jsonResponse({ room: res.room });
     }

@@ -154,6 +154,18 @@ class CommunityService {
         .ignore();
   }
 
+  /// Own comments only (RLS of v142).
+  Future<void> deleteComment(String commentId) async {
+    final user = userId;
+    if (user == null) throw Exception('Nicht eingeloggt');
+    await _db
+        .from('community_post_comments')
+        .delete()
+        .eq('id', commentId)
+        .eq('user_id', user)
+        .timeout(_timeout);
+  }
+
   /// Delete a post — nur eigene (RLS stellt das sicher)
   Future<void> deletePost(String postId, String username) async {
     final client = Supabase.instance.client;

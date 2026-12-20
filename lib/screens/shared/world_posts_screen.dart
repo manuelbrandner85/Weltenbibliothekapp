@@ -1,5 +1,7 @@
 // Posts of a world: read, write, like, comment, save, report.
 
+import 'dart:async';
+
 import 'package:weltenbibliothek/services/letzter_stand.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -7,19 +9,24 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/community_post.dart';
+import '../../services/chat/user_block_service.dart';
 import '../../services/cloudflare_api_service.dart';
+import '../../services/community_moderation.dart';
 import '../../services/community_service.dart';
 import '../../services/moderation_queue_service.dart';
+import '../../services/my_role.dart';
 import '../../services/user_service.dart';
 import '../../utils/wb_error_text.dart';
 import '../../utils/wb_toast.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../widgets/community_actions_bar.dart';
+import '../../widgets/community_safety.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_tabs.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import 'blocked_people_screen.dart';
 
 const _soft = TextStyle(color: Colors.white60, fontSize: 14);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
@@ -73,13 +80,12 @@ class WorldPostsScreen extends StatefulWidget {
 }
 
 class _WorldPostsScreenState extends State<WorldPostsScreen> {
-  static const _blockedKey = 'community_blocked_authors';
+  static final _blocks = UserBlockService.instance;
 
   final _service = CommunityService();
   List<CommunityPost> _posts = const [];
   Set<String> _liked = {};
   Set<String> _saved = {};
-  Set<String> _blocked = {};
   _View _view = _View.latest;
   String? _tag;
   late String? _only = widget.postId;
@@ -93,7 +99,18 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
   @override
   void initState() {
     super.initState();
+    _blocks.addListener(_onBlocks);
+    unawaited(_blocks.load());
+    MyRole.instance.addListener(_onBlocks);
+    unawaited(MyRole.instance.refresh());
     _load();
+  }
+
+  @override
+  void dispose() {
+    _blocks.removeListener(_onBlocks);
+    MyRole.instance.removeListener(_onBlocks);
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -102,7 +119,6 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
     // Before any post shows, also without a connection.
     setState(() {
       _saved = (prefs.getStringList(_savedKey) ?? const []).toSet();
-      _blocked = (prefs.getStringList(_blockedKey) ?? const []).toSet();
     });
     if (_loading && _posts.isEmpty) {
       final alt = await LetzterStand.sofort(
@@ -138,7 +154,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
   List<CommunityPost> get _shown {
     final list = [
       for (final p in _posts)
-        if (!_blocked.contains(p.authorUsername) &&
+        if (!_isBlocked(p) &&
             (_only == null || p.id == _only) &&
             (_tag == null || p.tags.contains(_tag)))
           p,
@@ -167,10 +183,30 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
     if (mounted) setState(() => _saved = ids);
   }
 
-  Future<void> _setBlocked(Set<String> names) async {
-    setState(() => _blocked = names);
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(_blockedKey, names.toList());
+  void _onBlocks() {
+    if (mounted) setState(() {});
+  }
+
+  bool _isBlocked(CommunityPost p) =>
+      _blocks.isBlockedSync(p.authorUsername) ||
+      _blocks.isBlockedSync(p.authorId);
+
+  Future<void> _block(CommunityPost post) =>
+      confirmAndBlock(context, id: post.authorId, name: post.authorUsername);
+
+  /// The team removes something of another person, with a reason.
+  Future<void> _remove(CommunityPost post) async {
+    final reason = await askRemoveReason(context, 'Beitrag');
+    if (reason == null || !mounted) return;
+    final problem =
+        await const CommunityModeration().remove('post', post.id, reason);
+    if (!mounted) return;
+    if (problem != null) {
+      WBToast.error(context, problem);
+      return;
+    }
+    WBToast.success(context, 'Beitrag entfernt');
+    await _load();
   }
 
   Future<void> _write([CommunityPost? post]) async {
@@ -217,34 +253,7 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
   }
 
   Future<void> _report(CommunityPost post) async {
-    const reasons = {
-      'spam': 'Werbung oder Spam',
-      'hate': 'Hass oder Beleidigung',
-      'misinfo': 'Falsche Information',
-      'other': 'Etwas anderes',
-    };
-    final reason = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: _sheetColor,
-      shape: _sheetShape,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(kWBMargin, 20, kWBMargin, 8),
-              child: Text('Warum meldest du den Beitrag?', style: _heading),
-            ),
-            for (final r in reasons.entries)
-              ListTile(
-                title: Text(r.value, style: _text),
-                onTap: () => Navigator.pop(context, r.key),
-              ),
-          ],
-        ),
-      ),
-    );
+    final reason = await askReportReason(context, 'den Beitrag');
     if (reason == null) return;
     final sent = await ModerationQueueService.instance.reportPost(
       postId: post.id,
@@ -288,10 +297,13 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
               ] else ...[
                 item(Icons.flag_outlined, 'Melden', () => _report(post)),
                 item(
-                  Icons.visibility_off_outlined,
-                  'Beiträge von ${post.authorUsername} ausblenden',
-                  () => _setBlocked({..._blocked, post.authorUsername}),
+                  Icons.block,
+                  '${post.authorUsername} blockieren',
+                  () => _block(post),
                 ),
+                if (MyRole.instance.isTeam)
+                  item(Icons.delete_outline, 'Als Team entfernen',
+                      () => _remove(post)),
               ],
             ],
           ),
@@ -372,11 +384,13 @@ class _WorldPostsScreenState extends State<WorldPostsScreen> {
               _Note(_emptyText, accent: _accent)
             else
               for (final p in shown) _card(p),
-            if (_blocked.isNotEmpty && !_loading)
+            if (_blocks.people.isNotEmpty && !_loading)
               TextButton(
-                onPressed: () => _setBlocked({}),
+                onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                        builder: (_) => const BlockedPeopleScreen())),
                 style: TextButton.styleFrom(foregroundColor: _accent),
-                child: const Text('Ausgeblendete Personen wieder zeigen'),
+                child: Text('Blockierte Personen (${_blocks.people.length})'),
               ),
           ],
         ),

@@ -69,6 +69,7 @@ import { handleIntelRoutes } from './src/routes/intel.js';
 import { handleKaninchenbauRoutes } from './src/routes/kaninchenbau.js';
 import { handleLivekitRoutes } from './src/routes/livekit.js';
 import { handleCallRoutes } from './src/routes/calls.js';
+import { handleBlockRoutes } from './src/routes/blocks.js';
 import { handleCallExtraRoutes } from './src/routes/call_extras.js';
 import { handlePrivateRoomRoutes } from './src/routes/private_rooms.js';
 import { handleUpdateReportRoutes } from './src/routes/update_reports.js';
@@ -171,6 +172,10 @@ async function routeRequest(request, env, ctx) {
       if (_r !== NO_MATCH) return _r;
     }
 
+    {
+      const _r = await handleBlockRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
     {
       const _r = await handleCallRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;

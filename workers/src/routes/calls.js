@@ -8,6 +8,7 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { sendDataToProfiles } from '../lib/push.js';
 import { roomAdminJwt } from '../lib/live_lead.js';
 import { profileForUid } from '../lib/actor.js';
+import { notBlocked } from '../lib/blocks.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const RING_SECONDS = 45;
@@ -229,7 +230,11 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       }
       if (!call || call.error) return errorResponse(call?.error || BUSY, 409);
       const added = Array.isArray(call.added) ? call.added : null;
-      let ring = ringingIds(call, added);
+      const all = ringingIds(call, added);
+      // The phone of somebody who blocked the caller stays silent. The
+      // caller sees a call nobody answers, never a hint at the block.
+      let ring = await notBlocked(env, me, all);
+      const silent = all.length - ring.length;
       if (env.CALL_RING_LIMITER && ring.length) {
         // Whoever rings: a phone rings at most ten times a minute.
         // Over that, the call stays open and the person sees it as missed.
@@ -249,7 +254,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       const reached = ring.length
         ? await sendDataToProfiles(env, pushAuthOf(env), ring, data, RING_SECONDS)
         : 0;
-      return jsonResponse({ call: out(call), rang: ring.length, reached });
+      return jsonResponse({ call: out(call), rang: ring.length + silent, reached: reached + silent });
     }
 
     if (!UUID_RE.test(callId)) return errorResponse('Kein Anruf.', 400);
@@ -268,7 +273,9 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
     if (path === '/api/call/leave') {
       const call = await rpc(env, 'call_leave', { p_me: me, p_call: callId });
       if (!call || call.error) return errorResponse(call?.error || 'Kein Anruf.', 404);
-      const stop = Array.isArray(call.stop) ? call.stop.filter((id) => UUID_RE.test(id)) : [];
+      // Phones that never rang because of a block get no "missed call" either.
+      const stop = await notBlocked(env, me,
+        Array.isArray(call.stop) ? call.stop.filter((id) => UUID_RE.test(id)) : []);
       if (stop.length) {
         // Ringing always stops. Only the visible "missed call" notice is
         // limited per person; over the limit the stop is sent silently.
