@@ -35,13 +35,24 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
 
   Future<void> _load() async {
     setState(() => _loading = true);
-    final list = await _service.listMyThreads();
-    if (!mounted) return;
-    setState(() {
-      _items = list;
-      _loading = false;
-    });
+    try {
+      final list = await _service.listMyThreads();
+      if (!mounted) return;
+      setState(() {
+        _items = list;
+        _loading = false;
+        _failed = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _failed = true;
+      });
+    }
   }
+
+  bool _failed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +62,12 @@ class _MyInvestigationsScreenState extends State<MyInvestigationsScreen> {
       child: _loading
           ? const WBLoading(world: WBWorld.materie)
           : _items.isEmpty
-              ? _buildEmpty()
+              ? (_failed
+                  ? WBErrorState(
+                      title: 'Deine Fälle laden gerade nicht',
+                      onRetry: _load,
+                      world: WBWorld.materie)
+                  : _buildEmpty())
               : ListView.builder(
                   padding: const EdgeInsets.all(16),
                   itemCount: _items.length,

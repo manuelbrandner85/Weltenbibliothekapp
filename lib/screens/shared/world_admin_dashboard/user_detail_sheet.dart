@@ -340,7 +340,7 @@ class _UserDetailSheetState extends State<_UserDetailSheet> {
           // Body
           Expanded(
             child: _loading
-                ? const WBLoading()
+                ? const WBListLoading()
                 : _error != null
                     ? Center(
                         child: Column(

@@ -6,6 +6,7 @@
 //   3. RESULT: Hexagramm + ggf. Wandlungs-Hexagramm + AI-Lesung
 //   4. JOURNAL: Verlaufs-Liste aller Befragungen (lokal SharedPreferences)
 
+import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -95,15 +96,7 @@ class _IChingOracleScreenState extends State<IChingOracleScreen>
 
   Future<void> _loadJournal() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_kvKey);
-    if (raw != null) {
-      try {
-        final list = jsonDecode(raw) as List;
-        _journal = list
-            .map((e) => _JournalEntry.fromJson(e as Map<String, dynamic>))
-            .toList();
-      } catch (_) {}
-    }
+    _journal = savedEntries(prefs, _kvKey, _JournalEntry.fromJson);
     if (mounted) setState(() {});
   }
 

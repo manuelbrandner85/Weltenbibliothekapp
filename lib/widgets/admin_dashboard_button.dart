@@ -359,7 +359,7 @@ class _CountBadge extends StatelessWidget {
         child: Text(label,
             style: const TextStyle(
                 color: Colors.white,
-                fontSize: 10.5,
+                fontSize: 12,
                 height: 1.1,
                 fontWeight: FontWeight.w700)),
       );

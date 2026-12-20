@@ -1,5 +1,6 @@
 // Real pictures, films, sounds, files and books of the area "Übernatürliches".
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -803,7 +804,7 @@ class _NearDeathStudiesScreenState extends State<NearDeathStudiesScreen> {
             builder: (context, s) {
               if (s.hasError) return const Text(_offline, style: _text);
               if (s.data == null) {
-                return const Center(child: CircularProgressIndicator());
+                return const WBListLoading();
               }
               return Column(
                 children: [

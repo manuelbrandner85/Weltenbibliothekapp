@@ -1088,7 +1088,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
   Widget _buildExistingTab() {
     if (_existingLoading) {
-      return const WBLoading();
+      return const WBListLoading();
     }
     if (_existingError != null) {
       return Center(
@@ -1388,7 +1388,7 @@ class _ModuleWorkshopTabState extends State<_ModuleWorkshopTab>
 
   Widget _buildSuggestionsList() {
     if (_suggestionsLoading) {
-      return const WBLoading();
+      return const WBListLoading();
     }
     if (_suggestionsError != null) {
       return Center(
@@ -2293,7 +2293,7 @@ class _FunctionWorkshopState extends State<_FunctionWorkshop>
   // ── Tab: Tools-Verzeichnis (T1) + bearbeiten/erweitern (T4) ──
   Widget _buildToolsTab() {
     if (_toolsLoading) {
-      return const WBLoading();
+      return const WBListLoading();
     }
     // B1: Filter nach Suchbegriff (Name/Kategorie/Beschreibung).
     final q = _toolSearch.trim().toLowerCase();

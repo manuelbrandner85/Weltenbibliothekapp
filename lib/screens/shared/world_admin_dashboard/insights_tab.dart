@@ -84,7 +84,7 @@ class _InsightsTabState extends State<_InsightsTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const WBLoading();
+      return const WBListLoading();
     }
     if (_error != null) {
       return _AdminLoadError(message: _error!, onRetry: _load);

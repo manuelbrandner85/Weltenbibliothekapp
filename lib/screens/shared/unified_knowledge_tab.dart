@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -230,7 +231,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const WBLoading();
+    if (_loading) return const WBListLoading();
     return Material(
       color: wbPageTone(_world),
       child: Column(

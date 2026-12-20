@@ -1,5 +1,6 @@
 // "Die Welt heute": the earth from space and five events with their source.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/erklaert/erklaert_modell.dart';
@@ -95,7 +96,7 @@ class _WorldTodayScreenState extends State<WorldTodayScreen> {
               'Die Meldungen laden gerade nicht. Zieh nach unten, um es noch einmal zu versuchen.',
               style: grey)
         else if (events == null)
-          const Center(child: CircularProgressIndicator())
+          const WBListLoading()
         else if (events.isEmpty)
           const Text('Heute gibt es keine neuen Meldungen.', style: grey),
         for (final e in events ?? const <WorldEvent>[])

@@ -995,7 +995,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
 
       Expanded(
         child: _loading
-            ? const WBLoading()
+            ? const WBListLoading()
             : _error != null
                 ? Center(
                     child: Padding(
@@ -1503,7 +1503,7 @@ class _AuditLogTabState extends State<_AuditLogTab> {
       const SizedBox(height: 6),
       Expanded(
         child: _loading
-            ? const WBLoading()
+            ? const WBListLoading()
             : _error != null
                 ? _AdminLoadError(message: _error!, onRetry: _load)
                 : RefreshIndicator(

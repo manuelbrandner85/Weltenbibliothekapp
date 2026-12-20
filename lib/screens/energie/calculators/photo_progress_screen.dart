@@ -1,5 +1,6 @@
 // Dated photos with notes, an own goal, the date of the next photo and a
 // comparison of two photos. Photos stay on the device.
+import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
@@ -84,15 +85,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     final prefs = await SharedPreferences.getInstance();
     _goal = prefs.getString(_kGoal) ?? '';
     _next = DateTime.tryParse(prefs.getString(_kNext) ?? '');
-    final raw = prefs.getString(_kvKey);
-    if (raw != null) {
-      try {
-        final list = jsonDecode(raw) as List;
-        _snaps =
-            list.map((e) => _Snap.fromJson(e as Map<String, dynamic>)).toList();
-        _snaps.sort((a, b) => b.date.compareTo(a.date));
-      } catch (_) {}
-    }
+    _snaps = savedEntries(prefs, _kvKey, _Snap.fromJson);
+    _snaps.sort((a, b) => b.date.compareTo(a.date));
     if (mounted) setState(() => _loading = false);
   }
 
@@ -349,7 +343,15 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     try {
       final f = File(s.path);
       if (await f.exists()) await f.delete();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('delete file: $e');
+      // Keep the entry: it is the only way to the file that still exists.
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das Foto lässt sich gerade nicht löschen. '
+              'Versuch es gleich noch einmal.')));
+      return;
+    }
     if (!mounted) return;
     setState(() {
       _snaps.removeAt(idx);

@@ -312,9 +312,12 @@ class CloudflareApiService {
         debugPrint(
             '✅ Local storage: ${messages.length} messages (last resort)');
       }
+      // Both servers failed and nothing is stored here: say so, otherwise
+      // the room looks as if nobody had ever written in it.
+      if (messages.isEmpty) throw const ChatLoadFailed();
       return messages;
     } catch (_) {
-      return [];
+      throw const ChatLoadFailed();
     }
   }
 
@@ -1856,6 +1859,15 @@ class CloudflareApiService {
       return false;
     }
   }
+}
+
+/// No way to the chat messages worked.
+class ChatLoadFailed implements Exception {
+  const ChatLoadFailed();
+  @override
+  String toString() =>
+      'Der Chat lädt gerade nicht. Prüfe dein Internet und versuche es '
+      'noch einmal.';
 }
 
 /// The worker refused a chat message for a reason the person can fix or

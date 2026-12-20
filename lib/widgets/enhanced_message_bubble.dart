@@ -604,7 +604,7 @@ class _EnhancedMessageBubbleState extends State<EnhancedMessageBubble> {
                         Text(
                           'Bild konnte nicht geladen werden',
                           style: TextStyle(
-                            color: Colors.grey[500],
+                            color: Colors.white60,
                             fontSize: 14,
                           ),
                           textAlign: TextAlign.center,

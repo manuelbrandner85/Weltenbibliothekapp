@@ -372,7 +372,7 @@ class _ChatModerationTabState extends State<_ChatModerationTab> {
       // ── Nachrichten ───────────────────────────────────────────────
       Expanded(
         child: _loadingMsgs && _messages.isEmpty
-            ? const WBLoading()
+            ? const WBListLoading()
             : RefreshIndicator(
                 onRefresh: _loadMessages,
                 color: widget.accent,

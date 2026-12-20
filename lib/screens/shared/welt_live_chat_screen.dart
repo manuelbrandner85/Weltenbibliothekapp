@@ -1442,7 +1442,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                       child: Text(
                         ChatAvatar.initialsOf(users[i]).characters.first,
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: Colors.white,
                           fontWeight: FontWeight.w600,
                         ),
@@ -2031,7 +2031,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
           autofocus: true,
           decoration: InputDecoration(
             hintText: 'Nachricht eingeben...',
-            hintStyle: TextStyle(color: Colors.grey[600]),
+            hintStyle: TextStyle(color: Colors.white60),
             border: const WBInsetBorder(),
             focusedBorder: WBInsetBorder(
               borderSide: BorderSide(color: _hot, width: 2),
@@ -2457,7 +2457,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
               style: const TextStyle(color: Colors.white),
               decoration: const InputDecoration(
                 hintText: 'Grund der Meldung (optional)',
-                hintStyle: TextStyle(color: Colors.white38),
+                hintStyle: TextStyle(color: Colors.white60),
                 border: WBInsetBorder(),
               ),
               maxLines: 3,

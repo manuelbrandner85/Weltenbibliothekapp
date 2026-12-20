@@ -49,7 +49,18 @@ class _WBSkeletonState extends State<WBSkeleton>
     _ctrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // No shimmer for people who switched animations off.
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _ctrl.stop();
+    } else if (!_ctrl.isAnimating) {
+      _ctrl.repeat();
+    }
   }
 
   @override
@@ -147,4 +158,39 @@ class WBSkeletonCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Placeholder for a page whose list is still loading: calm rows in the place
+/// of the entries instead of a lonely spinner. Takes the room it gets, in a
+/// column without a fixed height as many rows as [rows].
+class WBListLoading extends StatelessWidget {
+  final int rows;
+  final Color? accent;
+  final bool showAvatar;
+
+  const WBListLoading(
+      {super.key, this.rows = 7, this.accent, this.showAvatar = true});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        liveRegion: true,
+        label: 'Wird geladen',
+        child: ExcludeSemantics(
+          child: SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 8),
+                for (var i = 0; i < rows; i++)
+                  Opacity(
+                    opacity: (1 - i * 0.1).clamp(0.3, 1.0),
+                    child: WBSkeletonListTile(
+                        accent: accent, showAvatar: showAvatar),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
 }

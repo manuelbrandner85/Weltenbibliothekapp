@@ -27,62 +27,58 @@ class LivestreamInviteService {
   Future<List<InviteUser>> getOnlineUsers({
     String? excludeUserId,
   }) async {
-    try {
-      final uri = Uri.parse(
-        '${ApiConfig.workerUrl}/api/presence/online'
-        '${excludeUserId != null ? '?exclude=$excludeUserId' : ''}',
-      );
-      final res = await http.get(uri).timeout(const Duration(seconds: 10));
-      if (res.statusCode != 200) return [];
-      final data = json.decode(res.body) as Map<String, dynamic>;
-      final list = (data['users'] as List?) ?? const [];
-      return list
-          .map((e) {
-            final m = Map<String, dynamic>.from(e as Map);
-            return InviteUser(
-              userId: (m['user_id'] ?? '').toString(),
-              username: (m['username'] ?? '').toString(),
-              avatarUrl: (m['avatar_url'])?.toString(),
-              isOnline: true,
-            );
-          })
-          .where((u) => u.userId.isNotEmpty && u.username.isNotEmpty)
-          .toList();
-    } catch (_) {
-      return [];
+    final uri = Uri.parse(
+      '${ApiConfig.workerUrl}/api/presence/online'
+      '${excludeUserId != null ? '?exclude=$excludeUserId' : ''}',
+    );
+    final res = await http.get(uri).timeout(const Duration(seconds: 10));
+    if (res.statusCode != 200) {
+      throw Exception('HTTP ${res.statusCode}');
     }
+    final data = json.decode(res.body) as Map<String, dynamic>;
+    final list = (data['users'] as List?) ?? const [];
+    return list
+        .map((e) {
+          final m = Map<String, dynamic>.from(e as Map);
+          return InviteUser(
+            userId: (m['user_id'] ?? '').toString(),
+            username: (m['username'] ?? '').toString(),
+            avatarUrl: (m['avatar_url'])?.toString(),
+            isOnline: true,
+          );
+        })
+        .where((u) => u.userId.isNotEmpty && u.username.isNotEmpty)
+        .toList();
   }
 
   /// Search users by username prefix (case-insensitive).
   /// Returns up to 20 results with online status.
   Future<List<InviteUser>> searchUsers(String query,
       {String? excludeUserId}) async {
-    try {
-      final q = query.trim();
-      final uri = Uri.parse(
-          '${ApiConfig.workerUrl}/api/users/search?q=${Uri.encodeComponent(q)}&limit=20');
-      final res = await http.get(uri).timeout(const Duration(seconds: 10));
-      if (res.statusCode != 200) return [];
-      final data = json.decode(res.body) as Map<String, dynamic>;
-      final list = (data['users'] as List?) ?? const [];
-      return list
-          .map((e) {
-            final m = Map<String, dynamic>.from(e as Map);
-            return InviteUser(
-              userId: (m['user_id'] ?? '').toString(),
-              username: (m['username'] ?? '').toString(),
-              avatarUrl: (m['avatar_url'])?.toString(),
-              isOnline: m['is_online'] == true,
-            );
-          })
-          .where((u) =>
-              u.userId.isNotEmpty &&
-              u.username.isNotEmpty &&
-              u.userId != excludeUserId)
-          .toList();
-    } catch (_) {
-      return [];
+    final q = query.trim();
+    final uri = Uri.parse(
+        '${ApiConfig.workerUrl}/api/users/search?q=${Uri.encodeComponent(q)}&limit=20');
+    final res = await http.get(uri).timeout(const Duration(seconds: 10));
+    if (res.statusCode != 200) {
+      throw Exception('HTTP ${res.statusCode}');
     }
+    final data = json.decode(res.body) as Map<String, dynamic>;
+    final list = (data['users'] as List?) ?? const [];
+    return list
+        .map((e) {
+          final m = Map<String, dynamic>.from(e as Map);
+          return InviteUser(
+            userId: (m['user_id'] ?? '').toString(),
+            username: (m['username'] ?? '').toString(),
+            avatarUrl: (m['avatar_url'])?.toString(),
+            isOnline: m['is_online'] == true,
+          );
+        })
+        .where((u) =>
+            u.userId.isNotEmpty &&
+            u.username.isNotEmpty &&
+            u.userId != excludeUserId)
+        .toList();
   }
 
   /// Send push invites to [userIds] for [roomName] in [world].

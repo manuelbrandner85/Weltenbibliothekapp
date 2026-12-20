@@ -327,7 +327,7 @@ class _UsernameRequestsTabState extends ConsumerState<_UsernameRequestsTab> {
         ),
         Expanded(
           child: _loading
-              ? const WBLoading()
+              ? const WBListLoading()
               : _loadError != null
                   ? _AdminLoadError(message: _loadError!, onRetry: _load)
                   : _requests.isEmpty

@@ -2,6 +2,7 @@
 // place (swap the built-in video for a better one). All changes go through
 // the worker (/api/admin/karten), which checks the role and writes the log.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:flutter/material.dart';
 
 import '../../../data/karten_modell.dart';
@@ -238,7 +239,7 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
             ),
         ]),
         const SizedBox(height: 8),
-        if (_laedt) Center(child: CircularProgressIndicator(color: a)),
+        if (_laedt) WBListLoading(rows: 3),
         if (_fehler != null)
           Text(_fehler!, style: const TextStyle(color: Color(0xFFFF8A80))),
         if (!_laedt && _fehler == null && _vorschlaege.isEmpty)
@@ -374,7 +375,7 @@ class _KartenAdminSectionState extends State<KartenAdminSection> {
       Text('Getauschte Videos in ${_welten[_welt]}',
           style: const TextStyle(
               color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600)),
-      if (_laedt) Center(child: CircularProgressIndicator(color: a)),
+      if (_laedt) WBListLoading(rows: 3),
       if (_fehler != null)
         Text(_fehler!, style: const TextStyle(color: Color(0xFFFF8A80))),
       if (!_laedt && _videos.isEmpty)

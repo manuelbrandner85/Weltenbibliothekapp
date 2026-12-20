@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -283,7 +284,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
           // GIF Grid
           Expanded(
             child: _isLoading
-                ? const WBLoading()
+                ? const WBListLoading()
                 : _error != null
                     ? Center(
                         child: Padding(

@@ -275,6 +275,18 @@ class _InviteSheetState extends State<_InviteSheet> {
                         );
                       }
                       final users = snapshot.data ?? const <InviteUser>[];
+                      if (snapshot.hasError) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 24),
+                          child: TextButton(
+                            onPressed: _onSearchChanged,
+                            child: const Text(
+                                'Die Liste lädt gerade nicht. '
+                                'Noch einmal versuchen',
+                                textAlign: TextAlign.center),
+                          ),
+                        );
+                      }
                       if (users.isEmpty) {
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 32),

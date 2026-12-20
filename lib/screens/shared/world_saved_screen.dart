@@ -1,5 +1,6 @@
 // Everything a person has saved in a world, in one place.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -257,7 +258,7 @@ class _SavedListState extends State<_SavedList> {
   @override
   Widget build(BuildContext context) {
     final items = _items;
-    if (items == null) return const Center(child: CircularProgressIndicator());
+    if (items == null) return const WBListLoading();
     return RefreshIndicator(
       onRefresh: _load,
       child: ListView(

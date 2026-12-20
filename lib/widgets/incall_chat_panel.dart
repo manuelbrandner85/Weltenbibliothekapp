@@ -132,7 +132,8 @@ class _InCallChatPanelState extends State<InCallChatPanel> {
                           size: 18, color: Colors.white54),
                       onPressed: widget.onClose,
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
+                      constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
                     ),
                   ],
                 ),

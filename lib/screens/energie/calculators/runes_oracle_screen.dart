@@ -1,6 +1,7 @@
 // Runes of the Elder Futhark: cast, texts for every place, bind rune. Every
 // cast is saved by itself. The AI reading is an extra.
 
+import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_oracle_clip.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
@@ -96,13 +97,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
 
   Future<void> _loadHistory() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getStringList(_kvKey) ?? const [];
-    final out = <_RuneHistory>[];
-    for (final s in raw) {
-      try {
-        out.add(_RuneHistory.fromJson(jsonDecode(s) as Map<String, dynamic>));
-      } catch (_) {}
-    }
+    final out = savedEntries(prefs, _kvKey, _RuneHistory.fromJson);
     if (mounted) setState(() => _history = out);
   }
 

@@ -125,7 +125,8 @@ class _PinnedMessageBannerState extends State<PinnedMessageBanner> {
             icon: const Icon(Icons.close, color: Colors.white70),
             iconSize: utils.iconSizeMd,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(),
+            constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: _unpinMessage,
           ),
         ],

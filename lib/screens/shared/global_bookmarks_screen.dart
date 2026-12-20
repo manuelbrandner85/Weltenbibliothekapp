@@ -6,6 +6,7 @@
 //
 // Route: '/global_bookmarks'
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -105,7 +106,7 @@ class _GlobalBookmarksScreenState extends State<GlobalBookmarksScreen>
         ),
       ),
       body: _loading
-          ? const WBLoading()
+          ? const WBListLoading()
           : TabBarView(
               controller: _tabs,
               children: [

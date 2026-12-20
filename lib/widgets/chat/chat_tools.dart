@@ -1,6 +1,7 @@
 // Tools in the chat of each world. A tool sends a normal, readable message;
 // its first words say which card shows it.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/buecher/buch_katalog.dart';
@@ -647,7 +648,7 @@ class _AnswersViewState extends State<_AnswersView> {
           if (data == null) {
             return const Padding(
               padding: EdgeInsets.all(24),
-              child: Center(child: CircularProgressIndicator()),
+              child: WBListLoading(rows: 3),
             );
           }
           final (answers, ai) = data;

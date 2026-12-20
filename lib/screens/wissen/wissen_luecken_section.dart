@@ -2,6 +2,7 @@
 // counted without any user data, most asked first. Plus the size of the
 // library memory and a button to run the indexer once.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/wissen_service.dart';
@@ -126,7 +127,7 @@ class _WissenLueckenSectionState extends State<WissenLueckenSection> {
           else if (l == null)
             const Padding(
               padding: EdgeInsets.only(top: 24),
-              child: Center(child: CircularProgressIndicator()),
+              child: WBListLoading(),
             )
           else if (l.isEmpty)
             const Text('Noch keine offenen Fragen.', style: quiet)

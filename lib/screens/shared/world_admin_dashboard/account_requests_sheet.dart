@@ -169,7 +169,7 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
             const SizedBox(height: 8),
             Expanded(
               child: _loading
-                  ? const WBLoading()
+                  ? const WBListLoading()
                   : _error != null
                       ? _AdminLoadError(message: _error!, onRetry: _load)
                   : _tab == 0

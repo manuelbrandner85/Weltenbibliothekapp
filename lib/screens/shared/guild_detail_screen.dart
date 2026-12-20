@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import '../../utils/attach_profiles.dart';
@@ -879,7 +880,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   // ── Mitglieder-Tab ─────────────────────────────────────────────────────────
   Widget _buildMembersTab(Color accentColor) {
     if (_loadingMembers) {
-      return const WBLoading();
+      return const WBListLoading();
     }
     if (_members.isEmpty) {
       return const Center(
@@ -1013,7 +1014,7 @@ class _GuildDetailScreenState extends State<GuildDetailScreen>
   // ── Challenges-Tab ──────────────────────────────────────────────────────────
   Widget _buildChallengesTab(Color accentColor) {
     if (_loadingChallenges) {
-      return const WBLoading();
+      return const WBListLoading();
     }
     if (_challenges.isEmpty) {
       return Center(

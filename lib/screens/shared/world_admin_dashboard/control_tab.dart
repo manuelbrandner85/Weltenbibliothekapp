@@ -515,7 +515,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
                       fontWeight: FontWeight.w700,
                       fontSize: 15)),
               Text(key,
-                  style: const TextStyle(color: Colors.white38, fontSize: 13)),
+                  style: const TextStyle(color: Colors.white60, fontSize: 13)),
               const SizedBox(height: 6),
               ...lines,
             ]),
@@ -571,7 +571,7 @@ class _FeatureFlagsPanelState extends State<_FeatureFlagsPanel> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const WBLoading();
+    if (_loading) return const WBListLoading();
     if (_error != null) {
       return _AdminLoadError(message: _error!, onRetry: _load);
     }
@@ -1312,7 +1312,7 @@ class _AnnouncementsPanelState extends State<_AnnouncementsPanel> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const WBLoading();
+    if (_loading) return const WBListLoading();
     if (_error != null)
       return _AdminLoadError(message: _error!, onRetry: _load);
     return Stack(children: [
@@ -1532,7 +1532,7 @@ class _ContentQueuePanelState extends State<_ContentQueuePanel> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const WBLoading();
+    if (_loading) return const WBListLoading();
     if (_error != null)
       return _AdminLoadError(message: _error!, onRetry: _load);
     if (_pending.isEmpty) {

@@ -191,7 +191,7 @@ class _LivesTabState extends State<_LivesTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const WBLoading();
+    if (_loading) return const WBListLoading();
     if (_error != null && _lives.isEmpty) {
       return _AdminLoadError(message: _error!, onRetry: _load);
     }

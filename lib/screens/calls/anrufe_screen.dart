@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
@@ -557,7 +558,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
       return const [
         SliverFillRemaining(
           hasScrollBody: false,
-          child: Center(child: CircularProgressIndicator(color: CallInk.gold)),
+          child: WBListLoading(),
         ),
       ];
     }

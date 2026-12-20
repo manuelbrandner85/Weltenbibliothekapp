@@ -382,7 +382,7 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
       ),
       Expanded(
         child: _loading
-            ? const WBLoading()
+            ? const WBListLoading()
             : _articles == null
                 ? const _EmptyHint('Die Artikel ließen sich nicht laden. '
                     'Tippe oben auf Aktualisieren.')
@@ -1190,7 +1190,7 @@ class _PicturePickerState extends State<_PicturePicker> {
               ),
             Expanded(
               child: _loading
-                  ? const WBLoading()
+                  ? const WBListLoading()
                   : GridView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                       gridDelegate:

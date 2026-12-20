@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -98,20 +99,30 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
     _debounce = Timer(const Duration(milliseconds: 300), () => _load(q));
   }
 
+  /// The list could not be loaded at all.
+  bool _broken = false;
+
   Future<void> _load(String q) async {
     final ask = ++_ask;
     setState(() {
       _loading = true;
       _failed = false;
     });
-    final found = q.trim().isEmpty
-        ? await widget.people.getOnlineUsers()
-        : await widget.people.searchUsers(q);
+    var found = const <InviteUser>[];
+    var broken = false;
+    try {
+      found = q.trim().isEmpty
+          ? await widget.people.getOnlineUsers()
+          : await widget.people.searchUsers(q);
+    } catch (_) {
+      broken = true;
+    }
     if (!mounted || ask != _ask) return;
     setState(() {
       _loading = false;
       _list = found.where((u) => !widget.exclude.contains(u.userId)).toList();
       _failed = found.isEmpty && q.trim().isEmpty;
+      _broken = broken;
     });
   }
 
@@ -237,14 +248,15 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
     final favIds = favs.map((f) => f.userId).toSet();
     final rest = _list.where((u) => !favIds.contains(u.userId)).toList();
     if (_loading && favs.isEmpty) {
-      return const Center(
-          child: CircularProgressIndicator(color: Color(0xFFE8C98A)));
+      return const WBListLoading();
     }
     final empty = rest.isEmpty && !_loading
         ? Padding(
             padding: const EdgeInsets.all(28),
             child: Text(
-              searching
+              _broken
+                  ? 'Die Liste lädt gerade nicht. Prüfe dein Internet und tippe den Namen noch einmal.'
+                  : searching
                   ? 'Niemand mit diesem Namen gefunden.'
                   : _failed
                       ? 'Gerade ist niemand online. Suche oben nach einem Namen. Angerufen werden kann jeder, auch wenn die App zu ist.'

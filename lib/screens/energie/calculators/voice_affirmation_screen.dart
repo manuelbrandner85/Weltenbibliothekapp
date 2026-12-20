@@ -4,6 +4,7 @@
 // dauerhaft lokal und kann sie loopable abspielen. Selbstsuggestion-Praxis
 // nach Emile Coué. Nutzt flutter_sound (bereits installiert), nicht record.
 
+import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -86,16 +87,8 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
 
   Future<void> _loadAffirmations() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_kvKey);
-    if (raw != null) {
-      try {
-        final list = jsonDecode(raw) as List;
-        _affirmations = list
-            .map((e) => _Affirmation.fromJson(e as Map<String, dynamic>))
-            .toList();
-        _affirmations.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      } catch (_) {}
-    }
+    _affirmations = savedEntries(prefs, _kvKey, _Affirmation.fromJson);
+    _affirmations.sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
 
   Future<void> _save() async {
@@ -257,7 +250,15 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
     try {
       final f = File(a.path);
       if (await f.exists()) await f.delete();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('delete file: $e');
+      // Keep the entry: it is the only way to the file that still exists.
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Die Aufnahme lässt sich gerade nicht löschen. '
+              'Versuch es gleich noch einmal.')));
+      return;
+    }
     if (!mounted) return;
     setState(() => _affirmations.removeWhere((e) => e.id == a.id));
     await _save();

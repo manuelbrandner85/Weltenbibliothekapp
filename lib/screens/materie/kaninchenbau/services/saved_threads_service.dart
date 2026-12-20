@@ -134,7 +134,7 @@ class SavedThreadsService {
           .toList();
     } catch (e) {
       debugPrint('listMyThreads-Error: $e');
-      return [];
+      rethrow;
     }
   }
 

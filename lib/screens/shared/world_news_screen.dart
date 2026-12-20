@@ -1,5 +1,6 @@
 // What is new in a world: rooms, topics and articles.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -247,7 +248,7 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
         if (_loading)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 32),
-            child: Center(child: CircularProgressIndicator()),
+            child: WBListLoading(),
           )
         else if (_articles.isEmpty)
           const Padding(

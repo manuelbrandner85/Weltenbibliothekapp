@@ -1,5 +1,6 @@
 // Learning path of Vorhang and Ursprung: progress, next module, branches.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -177,7 +178,7 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
         else
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 60),
-            child: Center(child: CircularProgressIndicator()),
+            child: WBListLoading(),
           ),
         if (widget.footer != null) ...[
           const SizedBox(height: 32),

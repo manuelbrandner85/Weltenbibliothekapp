@@ -407,7 +407,7 @@ class _SystemTabState extends State<_SystemTab> {
   @override
   Widget build(BuildContext context) {
     if (!_ready) {
-      return const WBLoading();
+      return const WBListLoading();
     }
 
     final svcs = _health.serviceHealth;

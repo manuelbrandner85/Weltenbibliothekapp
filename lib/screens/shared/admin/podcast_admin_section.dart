@@ -2,6 +2,7 @@
 // script, let GitHub voice it (Hörprobe first), listen, release per topic,
 // withdraw or delete. Users only ever see released episodes.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
 
 import 'package:dio/dio.dart' show DioException;
@@ -384,8 +385,7 @@ class _PodcastAdminSectionState extends State<PodcastAdminSection> {
         if (_loading)
           Padding(
             padding: const EdgeInsets.all(40),
-            child: Center(
-                child: CircularProgressIndicator(color: _c, strokeWidth: 2)),
+            child: WBListLoading(),
           )
         else if (_error != null)
           Padding(

@@ -223,7 +223,8 @@ class _CoWatchPanelState extends State<CoWatchPanel> {
                         widget.onClose();
                       },
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
+                      constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
                     ),
                   ],
                 ),
@@ -557,7 +558,8 @@ class _CoWatchPickerDialogState extends State<_CoWatchPickerDialog> {
                           color: Colors.white54, size: 22),
                       onPressed: () => Navigator.pop(context),
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
+                      constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
                     ),
                   ],
                 ),

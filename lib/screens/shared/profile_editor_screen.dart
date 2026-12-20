@@ -1710,7 +1710,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   '✏️ "Weltenbibliothekedit" = Content-Editor (nur Content)',
                                   style: TextStyle(
                                     fontSize: 14,
-                                    color: Colors.grey.shade600,
+                                    color: Colors.white60,
                                   ),
                                 ),
                               ],

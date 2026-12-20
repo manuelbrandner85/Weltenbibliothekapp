@@ -1,6 +1,7 @@
 // Short German summaries of famous sources, with the way to the original.
 // Open to everyone.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -138,7 +139,7 @@ class _SecretLibraryScreenState extends State<SecretLibraryScreen> {
         ] else if (liste == null)
           const Padding(
             padding: EdgeInsets.only(top: 36),
-            child: Center(child: CircularProgressIndicator()),
+            child: WBListLoading(),
           )
         else if (liste.isEmpty)
           const Padding(

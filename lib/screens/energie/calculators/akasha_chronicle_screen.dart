@@ -7,6 +7,7 @@
 // Lokal + spirit_readings persistiert
 // Streak-Counter für tägliches Schreiben
 
+import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -85,13 +86,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getStringList(_kvKey) ?? const [];
-    final out = <_JournalEntry>[];
-    for (final s in raw) {
-      try {
-        out.add(_JournalEntry.fromJson(jsonDecode(s) as Map<String, dynamic>));
-      } catch (_) {}
-    }
+    final out = savedEntries(prefs, _kvKey, _JournalEntry.fromJson);
     if (mounted) {
       setState(() {
         _entries = out;
@@ -769,7 +764,8 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   icon: const Icon(Icons.more_horiz_rounded,
                       color: Colors.white60, size: 18),
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
+                  constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
                   onPressed: () => _showEntryActions(entry),
                 ),
               ]),

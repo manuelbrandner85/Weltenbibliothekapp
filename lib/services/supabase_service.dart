@@ -480,7 +480,7 @@ class SupabaseCommunityService {
       return List<Map<String, dynamic>>.from(response);
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ getComments failed: $e');
-      return [];
+      rethrow;
     }
   }
 

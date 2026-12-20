@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -150,7 +151,7 @@ class _ArtifactCollectionScreenState extends State<ArtifactCollectionScreen>
         ),
       ),
       body: _loading
-          ? const WBLoading()
+          ? const WBListLoading()
           : Column(
               children: [
                 // Rarity Filter Chips

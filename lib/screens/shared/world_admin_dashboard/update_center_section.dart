@@ -365,7 +365,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
             'bestätigte Konten, älter als ${verified['minAccountDays'] ?? 7} '
             'Tage, nicht gesperrt, mit Angebot in ihrer Rollout-Stufe, je '
             'Konto eine Meldung.',
-            style: const TextStyle(color: Colors.white38, fontSize: 13),
+            style: const TextStyle(color: Colors.white60, fontSize: 13),
           ),
         ],
         const SizedBox(height: 10),
@@ -423,7 +423,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
           'Anonym: nur Version und Ergebnis, ohne Nutzer- oder Gerätekennung. '
           'Diese Zahlen ändern die Verteilung nicht von selbst; anhalten '
           'können nur Meldungen angemeldeter Konten (siehe oben).',
-          style: TextStyle(color: Colors.white38, fontSize: 13),
+          style: TextStyle(color: Colors.white60, fontSize: 13),
         ),
       ),
       if (history.isNotEmpty) ...[
@@ -483,7 +483,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         const Text(
           'Anonym: ohne Nutzer- oder Gerätekennung, letzte 6 Stunden, '
           'alle 15 Sekunden neu.',
-          style: TextStyle(color: Colors.white38, fontSize: 13),
+          style: TextStyle(color: Colors.white60, fontSize: 13),
         ),
       ]),
     ];

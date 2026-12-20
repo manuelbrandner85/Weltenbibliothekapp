@@ -2352,7 +2352,7 @@ class _GodModeTabState extends State<_GodModeTab>
       backgroundColor: const Color(0xFF161311),
       onRefresh: _loadRequests,
       child: _loadingReqs
-          ? const WBLoading()
+          ? const WBListLoading()
           : _requests.isEmpty
               ? Center(
                   child: Text(
@@ -2392,7 +2392,7 @@ class _GodModeTabState extends State<_GodModeTab>
       backgroundColor: const Color(0xFF161311),
       onRefresh: _loadRepo,
       child: _loadingRepo
-          ? const WBLoading()
+          ? const WBListLoading()
           : ListView(
               padding: const EdgeInsets.all(14),
               children: [

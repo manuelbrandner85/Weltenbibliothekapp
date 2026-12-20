@@ -1956,7 +1956,7 @@ class _UsersTabState extends State<_UsersTab> {
           // ── User List ─────────────────────────────────────────────
           Expanded(
             child: _loading
-                ? const WBLoading()
+                ? const WBListLoading()
                 : RefreshIndicator(
                     onRefresh: _load,
                     color: widget.accent,

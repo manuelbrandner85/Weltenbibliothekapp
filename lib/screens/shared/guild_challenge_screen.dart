@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../utils/attach_profiles.dart';
@@ -313,7 +314,7 @@ class _GuildChallengeScreenState extends State<GuildChallengeScreen> {
         elevation: 0,
       ),
       body: _loading
-          ? const WBLoading()
+          ? const WBListLoading()
           : _error != null
               ? _buildError()
               : _challenge == null

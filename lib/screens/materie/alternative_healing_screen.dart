@@ -59,13 +59,20 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
         setState(() {
           _items = items;
           _loading = false;
+          _failed = false;
         });
       }
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ healing load: $e');
-      if (mounted) setState(() => _loading = false);
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _failed = true;
+      });
     }
   }
+
+  bool _failed = false;
 
   Future<void> _loadStudies([String? query]) async {
     final q = query ?? _pubmedQuery;
@@ -194,6 +201,12 @@ class _AlternativeHealingScreenState extends State<AlternativeHealingScreen>
   Widget _buildCommunityTab() {
     if (_loading) {
       return const WBLoading(world: WBWorld.materie);
+    }
+    if (_items.isEmpty && _failed) {
+      return WBErrorState(
+          title: 'Die Heilmethoden laden gerade nicht',
+          onRetry: _load,
+          world: WBWorld.materie);
     }
     if (_items.isEmpty) {
       return Center(

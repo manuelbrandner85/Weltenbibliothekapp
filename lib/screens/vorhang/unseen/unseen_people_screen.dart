@@ -1,5 +1,6 @@
 // Own experiences, the weekly "Geisterstunde" and questions to the archive.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -228,7 +229,7 @@ class _UnseenStoriesScreenState extends State<UnseenStoriesScreen> {
         if (_failed)
           const Text('Die Erlebnisse laden gerade nicht.', style: _text)
         else if (stories == null)
-          const Center(child: CircularProgressIndicator())
+          const WBListLoading()
         else if (stories.isEmpty)
           const Text('Noch hat niemand etwas geteilt.', style: _text)
         else

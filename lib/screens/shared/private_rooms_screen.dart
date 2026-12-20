@@ -3,6 +3,7 @@
 // is added without saying yes; only members and the main admin see a room;
 // messages disappear after 6 hours like in the live chat.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
@@ -339,7 +340,7 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
           'Bitte starte die App neu, damit dein Profil angemeldet ist.');
     }
     if (_loading && _rooms.isEmpty && _others.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const WBListLoading();
     }
     if (_error != null && _rooms.isEmpty && _others.isEmpty) {
       return _Notice(_error!, onRetry: _load);
@@ -1161,7 +1162,7 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
 
   Widget _list(ChatWorldStyle s, String me, ChatPersonalTheme theme) {
     if (_loading && _messages.isEmpty) {
-      return const Center(child: CircularProgressIndicator());
+      return const WBListLoading();
     }
     if (_error != null && _messages.isEmpty) {
       return _Notice(_error!, onRetry: _load);

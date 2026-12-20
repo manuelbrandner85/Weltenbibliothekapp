@@ -191,13 +191,13 @@ class ChatMessageBubble extends StatelessWidget {
     final children = <Widget>[];
     if (msg['edited'] == true || msg['edited_at'] != null) {
       children.add(Text('bearbeitet  ',
-          style: TextStyle(color: muted, fontSize: 11.5, height: 1.2)));
+          style: TextStyle(color: muted, fontSize: 12, height: 1.2)));
     }
     children.add(Text(
       timeText ?? clock(msg['timestamp'] ?? msg['created_at']),
       style: TextStyle(
         color: muted,
-        fontSize: 11.5,
+        fontSize: 12,
         height: 1.2,
         fontFeatures: const [FontFeature.tabularFigures()],
       ),

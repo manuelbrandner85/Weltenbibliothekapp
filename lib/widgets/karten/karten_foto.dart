@@ -261,7 +261,7 @@ class KartenMarker extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                      color: Color(0xFFD5CFC4), fontSize: 11, height: 1.2)),
+                      color: Color(0xFFD5CFC4), fontSize: 12, height: 1.2)),
           ]),
         ),
       );

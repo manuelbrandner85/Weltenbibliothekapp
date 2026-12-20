@@ -1,6 +1,7 @@
 // Journal for out-of-body experiences: own entries, ways that people describe,
 // and what many of them report. Entries stay in a database on the device.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart'
     if (dart.library.html) '../../stubs/sqflite_stub.dart';
@@ -301,7 +302,7 @@ class _AstralJournalScreenState extends State<AstralJournalScreen> {
       );
 
   Widget _liste() {
-    if (_laedt) return const Center(child: CircularProgressIndicator());
+    if (_laedt) return const WBListLoading();
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
       children: [

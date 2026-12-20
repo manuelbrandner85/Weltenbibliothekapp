@@ -12,6 +12,7 @@
 //
 // Safety: "Zurück ins Hier"-Button immer sichtbar.
 
+import 'package:weltenbibliothek/utils/saved_entries.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -123,14 +124,7 @@ class _ShamanicGuidedJourneyScreenState
 
   Future<void> _loadHistory() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getStringList(_kvKey) ?? const [];
-    final out = <_JourneyHistory>[];
-    for (final s in raw) {
-      try {
-        out.add(
-            _JourneyHistory.fromJson(jsonDecode(s) as Map<String, dynamic>));
-      } catch (_) {}
-    }
+    final out = savedEntries(prefs, _kvKey, _JourneyHistory.fromJson);
     if (mounted) setState(() => _history = out);
   }
 

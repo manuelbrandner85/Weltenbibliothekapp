@@ -27,6 +27,7 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
 
   List<Map<String, dynamic>> _dreams = [];
   bool _isLoading = false;
+  bool _failed = false;
   String _username = '';
   String _userId = '';
 
@@ -62,10 +63,15 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
         setState(() {
           _dreams = dreams;
           _isLoading = false;
+          _failed = false;
         });
       }
     } catch (_) {
-      if (mounted) setState(() => _isLoading = false);
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+        _failed = true;
+      });
     }
   }
 
@@ -202,6 +208,13 @@ class _DreamJournalScreenState extends State<DreamJournalScreen> {
           if (_isLoading)
             const SliverFillRemaining(
               child: WBLoading(world: WBWorld.energie),
+            )
+          else if (_dreams.isEmpty && _failed)
+            SliverFillRemaining(
+              child: WBErrorState(
+                  title: 'Deine Träume laden gerade nicht',
+                  onRetry: _loadDreams,
+                  world: WBWorld.energie),
             )
           else if (_dreams.isEmpty)
             SliverFillRemaining(

@@ -2,6 +2,7 @@
 // answers that only use texts of the app and open sources. Every sentence
 // names its passage; without a fitting passage the answer says so honestly.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/app_suche/app_suche_quellen.dart';
@@ -210,7 +211,7 @@ class _WissenScreenState extends State<WissenScreen> {
         if (_laeuft)
           const Padding(
             padding: EdgeInsets.only(top: 32),
-            child: Center(child: CircularProgressIndicator()),
+            child: WBListLoading(),
           ),
         if (_fehler != null)
           Padding(

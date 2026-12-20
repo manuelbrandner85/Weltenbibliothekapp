@@ -1,5 +1,6 @@
 // Like and comments below a post.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -190,13 +191,19 @@ class _CommentSheetState extends State<_CommentSheet> {
         setState(() {
           _comments = c;
           _loading = false;
+          _failed = false;
         });
     } catch (e) {
       if (!mounted) return;
-      setState(() => _loading = false);
-      WBToast.error(context, wbErrorText(e));
+      setState(() {
+        _loading = false;
+        _failed = true;
+      });
+      if (_comments.isNotEmpty) WBToast.error(context, wbErrorText(e));
     }
   }
+
+  bool _failed = false;
 
   Future<void> _send() async {
     final text = _ctrl.text.trim();
@@ -244,12 +251,19 @@ class _CommentSheetState extends State<_CommentSheet> {
             const SizedBox(height: 8),
             Expanded(
               child: _loading
-                  ? const WBLoading()
+                  ? const WBListLoading()
                   : _comments.isEmpty
-                      ? const Center(
-                          child: WBEmptyText('Noch keine Kommentare.',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.white60)))
+                      ? Center(
+                          child: _failed
+                              ? TextButton(
+                                  onPressed: _load,
+                                  child: const Text(
+                                      'Die Kommentare laden gerade nicht. '
+                                      'Noch einmal versuchen',
+                                      textAlign: TextAlign.center))
+                              : const WBEmptyText('Noch keine Kommentare.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(color: Colors.white60)))
                       : ListView.builder(
                           controller: scrollCtrl,
                           padding: const EdgeInsets.all(16),

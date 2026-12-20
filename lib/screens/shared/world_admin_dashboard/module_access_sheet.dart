@@ -573,7 +573,7 @@ class _ModuleAccessSheetState extends State<_ModuleAccessSheet>
             ),
           Expanded(
             child: _loading
-                ? const WBLoading()
+                ? const WBListLoading()
                 : TabBarView(
                     controller: _tabs,
                     children: [

@@ -1,6 +1,7 @@
 // Archives and sources: links to the great archives, the documents collected
 // in the app with full text search, and a form to add a PDF.
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
 
@@ -189,7 +190,7 @@ class _ArchiveTabState extends State<_ArchiveTab> {
         ),
         Expanded(
           child: _loading
-              ? const WBLoading()
+              ? const WBListLoading()
               : _docs.isEmpty
                   ? Center(
                       child: Padding(

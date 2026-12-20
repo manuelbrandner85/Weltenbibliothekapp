@@ -112,7 +112,8 @@ class _MessageEditWidgetState extends State<MessageEditWidget> {
                 onPressed: _isSaving ? null : widget.onCancel,
                 iconSize: 20,
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
+                constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
               ),
             ],
           ),

@@ -152,7 +152,7 @@ class _ImpersonationViewState extends State<_ImpersonationView> {
         const Divider(color: Colors.white10, height: 1),
         Expanded(
           child: _loading
-              ? const WBLoading()
+              ? const WBListLoading()
               : _error != null
                   ? Center(
                       child: Column(
@@ -504,7 +504,7 @@ class _LinkedAccountsViewState extends State<_LinkedAccountsView> {
       const SizedBox(height: 8),
       Expanded(
         child: _loading
-            ? const WBLoading()
+            ? const WBListLoading()
             : _error != null
                 ? Center(
                     child: Padding(

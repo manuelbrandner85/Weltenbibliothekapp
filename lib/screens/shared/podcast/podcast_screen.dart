@@ -2,6 +2,7 @@
 // player with resume, speed, download, share, shownotes and transcript.
 // Every episode is a "Podcast der Weltenbibliothek" (also spoken in it).
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -104,7 +105,7 @@ class _PodcastListeState extends State<PodcastListe> {
   Widget build(BuildContext context) {
     final p = widget.primary;
     if (_loading) {
-      return Center(child: CircularProgressIndicator(color: p, strokeWidth: 2));
+      return const WBListLoading();
     }
     if (_error != null) {
       return _Message(

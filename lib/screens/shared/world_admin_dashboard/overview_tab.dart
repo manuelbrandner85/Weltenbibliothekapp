@@ -118,7 +118,7 @@ class _OverviewTabState extends State<_OverviewTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const WBLoading();
+      return const WBListLoading();
     }
 
     return RefreshIndicator(

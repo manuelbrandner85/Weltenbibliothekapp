@@ -8,6 +8,7 @@
 /// - Detail-Infos (Version, Message)
 library;
 
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 // OpenClaw v2.0
@@ -89,7 +90,7 @@ class _BackendHealthMonitorScreenState
       ),
       extendBodyBehindAppBar: true,
       body: _isLoading && _healthStatuses.isEmpty
-          ? const WBLoading()
+          ? const WBListLoading()
           : Stack(
               children: [
                 const Positioned.fill(child: WBVignette()),

@@ -36,22 +36,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['sessions'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching meditation sessions: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -126,22 +126,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['entries'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching astral journal: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -222,22 +222,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['scans'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching chakra scans: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -306,7 +306,7 @@ class GroupToolsService {
     try {
       String url = '$_baseUrl/energie/crystals?room_id=$roomId&limit=$limit';
       if (search != null && search.isNotEmpty) {
-        url += '&search=$search';
+        url += '&search=${Uri.encodeQueryComponent(search)}';
       }
 
       final response = await http.get(Uri.parse(url)).timeout(
@@ -320,22 +320,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['crystals'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching crystals: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -416,22 +416,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['sessions'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching frequency sessions: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -506,22 +506,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['dreams'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching dreams: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -603,22 +603,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['sightings'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching UFO sightings: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -695,22 +695,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['events'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching history: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -789,22 +789,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['events'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error fetching geopolitics: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -876,22 +876,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['events'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error loading history events: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -912,22 +912,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['connections'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error loading conspiracy network: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -997,22 +997,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['documents'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error loading research archive: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 
@@ -1084,22 +1084,22 @@ class GroupToolsService {
         final data = json.decode(response.body);
         return List<Map<String, dynamic>>.from(data['methods'] ?? []);
       }
-      return [];
+      throw Exception('HTTP ${response.statusCode}');
     } on SocketException {
       if (kDebugMode) {
         debugPrint('❌ Network error: Keine Internetverbindung');
       }
-      return [];
+      rethrow;
     } on TimeoutException catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Timeout: $e');
       }
-      return [];
+      rethrow;
     } catch (e) {
       if (kDebugMode) {
         debugPrint('❌ Error loading healing methods: $e $e');
       }
-      return [];
+      rethrow;
     }
   }
 

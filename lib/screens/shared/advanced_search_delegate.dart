@@ -1,3 +1,4 @@
+import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,7 +63,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       inputDecorationTheme: InputDecorationTheme(
         border: InputBorder.none,
         hintStyle: TextStyle(
-          color: Colors.grey[600],
+          color: Colors.white60,
           fontSize: 16,
         ),
       ),
@@ -129,7 +130,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       future: _loadSearchHistory(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return const WBLoading();
+          return const WBListLoading();
         }
 
         final history = snapshot.data!;
@@ -194,7 +195,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       future: _performSearch(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const WBLoading();
+          return const WBListLoading();
         }
 
         if (snapshot.hasError) {
@@ -346,7 +347,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
       ),
       subtitle: Text(
         'Ganzes Buch von ${buch.autor}',
-        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+        style: TextStyle(fontSize: 14, color: Colors.white60),
       ),
       onTap: () => Navigator.push<void>(
         context,
@@ -389,7 +390,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey[600],
+              color: Colors.white60,
             ),
           ),
           const SizedBox(height: 4),
@@ -399,7 +400,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
               const SizedBox(width: 4),
               Text(
                 '${entry.readingTimeMinutes} min',
-                style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                style: TextStyle(fontSize: 14, color: Colors.white60),
               ),
               const SizedBox(width: 12),
               Container(
@@ -569,7 +570,7 @@ class AdvancedSearchDelegate extends SearchDelegate<KnowledgeEntry?> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 16,
-                color: Colors.grey[600],
+                color: Colors.white60,
               ),
             ),
           ],

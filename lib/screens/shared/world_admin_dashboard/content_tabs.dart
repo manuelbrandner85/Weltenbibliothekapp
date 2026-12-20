@@ -460,7 +460,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const WBLoading();
+      return const WBListLoading();
     }
     if (_error != null) {
       return Center(
@@ -1072,14 +1072,15 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
             onPressed: _load,
             tooltip: 'Aktualisieren',
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(),
+            constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
           ),
         ]),
       ),
       // Liste
       Expanded(
         child: _loading
-            ? const WBLoading()
+            ? const WBListLoading()
             : _videos == null
                 ? const _EmptyHint(
                     'Die Videos ließen sich nicht laden. Tippe oben auf '
@@ -1650,7 +1651,8 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
                 color: Colors.white54, size: 18),
             onPressed: _goBack,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(),
+            constraints:
+                          const BoxConstraints(minWidth: 48, minHeight: 48),
             tooltip: 'Zurück zur Suche',
           ),
       ]),
