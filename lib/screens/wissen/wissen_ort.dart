@@ -17,6 +17,7 @@ import '../../services/unified_knowledge_service.dart';
 import '../../services/wissen_service.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/wissen/artikel_text.dart';
 import '../../widgets/wissen/lese_begleiter.dart';
 import '../shared/book_detail_screen.dart';
 import '../shared/knowledge_reader_mode.dart';
@@ -190,10 +191,13 @@ class _WissenArtikelScreenState extends State<WissenArtikelScreen> {
             child: Center(child: CircularProgressIndicator()),
           )
         else ...[
-          SelectableText(
-            text,
-            style:
+          SelectableText.rich(
+            TextSpan(
+              children: artikelSpans(
+                text,
                 const TextStyle(color: Colors.white, fontSize: 16, height: 1.6),
+              ),
+            ),
           ),
           const SizedBox(height: 24),
           LeseBegleiter(

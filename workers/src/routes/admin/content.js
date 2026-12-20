@@ -1,5 +1,6 @@
+import { WELT_THEMEN, schlageThemenVor, titelListe } from '../../lib/artikel-themen.js';
 import { logAudit } from '../../lib/admin-helpers.js';
-import { aiJson } from '../../lib/ai.js';
+import { AI_BUSY_MSG, aiJson } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { getFcmAccessToken } from '../../lib/fcm.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -32,7 +33,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           if (status === 'published') filter += '&is_published=eq.true';
           else if (status === 'unpublished') filter += '&is_published=eq.false';
           const res = await fetch(
-            `${SUPABASE_URL}/rest/v1/articles?select=id,title,content,world,is_published,is_featured,created_at,updated_at,author_id,profiles(username)${filter}&order=created_at.desc&limit=${limit}`,
+            `${SUPABASE_URL}/rest/v1/articles?select=id,title,excerpt,content,world,category,tags,username,is_published,is_featured,published_at,created_at,updated_at${filter}&order=created_at.desc&limit=${limit}`,
             { headers: svcHeaders }
           );
           if (!res.ok) return errorResponse(`Supabase ${res.status}`, res.status);
@@ -55,6 +56,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             if (k in body) patch[k] = body[k];
           }
           if (Object.keys(patch).length === 0) return errorResponse('Keine Felder zum Aktualisieren', 400);
+          if (patch.is_published === true) patch.published_at = new Date().toISOString();
           patch.updated_at = new Date().toISOString();
           const res = await fetch(
             `${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(articleId)}`,
@@ -65,9 +67,10 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             }
           );
           if (!res.ok) {
-            const err = await res.text().catch(() => '');
-            return errorResponse(`Update fehlgeschlagen: ${err}`, res.status);
+            return errorResponse('Der Artikel ließ sich nicht ändern. Bitte nochmal versuchen.', res.status);
           }
+          const changed = await res.json().catch(() => []);
+          if (!Array.isArray(changed) || !changed.length) return errorResponse('Diesen Artikel gibt es nicht mehr.', 404);
           logAudit(svcHeaders, {
             admin_username: caller.username,
             action: 'article_edit',
@@ -80,6 +83,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
 
       // ════════════════════════════════════════════════════════════════
       // B3: KI-ARTIKEL-WERKSTATT (2026-06-07)
+      //   POST /api/admin/article-workshop/topics   { world, known? }
       //   POST /api/admin/article-workshop/generate { topic, world }
       //   POST /api/admin/article-workshop/expand   { title, content, world }
       //   POST /api/admin/article-workshop/save     { title, content, world, ... }
@@ -89,28 +93,42 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           return errorResponse('Content-Editor-Rolle erforderlich', 403);
         }
         const action = path.split('/').pop();
-        const worldList = ['materie', 'energie', 'vorhang', 'ursprung'];
-        const worldContextMap = {
-          materie: 'Recherche, Geopolitik, Wirtschaft, Aufklaerung, kritisches Denken',
-          energie: 'Spiritualitaet, Energiearbeit, Meditation, Bewusstsein, Heilung',
-          vorhang: 'Machtpsychologie, Manipulation, Strategie, Menschenkenntnis',
-          ursprung: 'Bewusstsein, Gateway-Erfahrungen, Manifestation, Remote Viewing',
-        };
+        const worldList = Object.keys(WELT_THEMEN);
         try {
           const body = await request.clone().json().catch(() => ({}));
           const world = worldList.includes(body?.world) ? body.world : 'materie';
+
+          if (action === 'topics') {
+            const rows = async (q) => {
+              const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: svcHeaders });
+              return r.ok ? r.json().catch(() => []) : [];
+            };
+            const [articles, questions] = await Promise.all([
+              rows('articles?select=title&order=created_at.desc&limit=200'),
+              rows(`wissen_luecken?select=frage,anzahl&welt=eq.${world}&order=anzahl.desc&limit=15`),
+            ]);
+            const themen = await schlageThemenVor(env, {
+              world,
+              vorhanden: [...articles.map((a) => a.title), ...titelListe(body?.known)],
+              fragen: questions.map((q) => q.frage),
+            });
+            if (!themen.length) return errorResponse('Gerade kam kein neues Thema. Bitte nochmal versuchen.', 502);
+            return jsonResponse({ success: true, world, topics: themen });
+          }
 
           if (action === 'generate') {
             const topic = String(body?.topic || '').trim();
             if (topic.length < 3) return errorResponse('topic fehlt', 400);
             const system = [
-              'Du bist Redakteur der Weltenbibliothek-App.',
-              `Thema-Welt: ${world} (${worldContextMap[world]}).`,
-              'Schreibe einen fundierten, sachlichen Artikel. Kein Clickbait, keine Floskeln.',
+              'Du bist Redakteur der App Weltenbibliothek.',
+              `Der Artikel erscheint in der Welt ${world}: ${WELT_THEMEN[world]}.`,
+              'Schreibe einen fundierten, gut lesbaren Artikel in einfacher Sprache mit richtigen Umlauten.',
+              'Keine reißerischen Überschriften, keine Floskeln. Trenne Belegtes von Vermutungen und nenne Zweifel.',
+              'Erfinde keine Zahlen, Zitate, Quellen oder Internetadressen.',
               'Antworte als JSON-Objekt:',
-              '{ "title" (max 90 Zeichen), "excerpt" (1-2 Saetze Teaser),',
-              '  "content" (600-1200 Worte, Markdown: ## Ueberschriften, **fett**, Listen),',
-              '  "category" (1 Wort), "tags" (Array aus 3-6 Schlagworten) }.',
+              '{ "title" (höchstens 90 Zeichen), "excerpt" (1 bis 2 Sätze, worum es geht),',
+              '  "content" (600 bis 1200 Wörter, Markdown: ## Überschriften, **fett**, Listen mit -, keine Tabellen),',
+              '  "category" (1 Wort), "tags" (Array aus 3 bis 6 Schlagworten) }.',
               'Alles auf Deutsch.',
             ].join('\n');
             const a = await aiJson(env, system, `Thema: ${topic}`, 2400);
@@ -132,8 +150,9 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             const content = String(body?.content || '').trim();
             if (!title && !content) return errorResponse('title/content noetig', 400);
             const system = [
-              'Du baust einen bestehenden Artikel der Weltenbibliothek substantiell aus.',
-              'Vertiefe Argumente, ergaenze Beispiele/Quellenhinweise, behalte Thema + Stil bei.',
+              'Du baust einen bestehenden Artikel der App Weltenbibliothek spürbar aus.',
+              'Vertiefe die Gedanken, ergänze Beispiele, behalte Thema und Stil bei. Richtige Umlaute.',
+              'Erfinde keine Zahlen, Zitate, Quellen oder Internetadressen. Keine Tabellen.',
               'Antworte als JSON-Objekt: { "title", "excerpt", "content" (Markdown), "category", "tags" (Array) }. Deutsch.',
             ].join('\n');
             const a = await aiJson(env, system, `Titel: ${title}\n\nInhalt:\n${content}`, 2600);
@@ -153,7 +172,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           if (action === 'save') {
             const title = String(body?.title || '').trim();
             const content = String(body?.content || '').trim();
-            if (!title) return errorResponse('title pflicht', 400);
+            if (!title || !content) return errorResponse('Titel und Text dürfen nicht leer sein.', 400);
             const editId = body?.edit_id ? String(body.edit_id) : null;
             const isPublished = body?.is_published !== false;
             const category = body?.category ? String(body.category).slice(0, 60) : null;
@@ -161,13 +180,22 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             const excerpt = body?.excerpt ? String(body.excerpt).slice(0, 400) : null;
 
             if (editId) {
-              const patch = { title, content, world, category, tags, updated_at: new Date().toISOString() };
+              const now = new Date().toISOString();
+              const patch = { title, content, world, updated_at: now };
+              if (category) patch.category = category;
+              if (tags.length) patch.tags = tags;
               if (excerpt) patch.excerpt = excerpt;
-              const r = await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(editId)}`,
-                { method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=minimal' }, body: JSON.stringify(patch) });
-              if (!r.ok) return errorResponse(`Artikel-Update ${r.status}`, r.status);
+              if (typeof body?.is_published === 'boolean') {
+                patch.is_published = isPublished;
+                if (isPublished && body?.was_published !== true) patch.published_at = now;
+              }
+              const r = await fetch(`${SUPABASE_URL}/rest/v1/articles?id=eq.${encodeURIComponent(editId)}&select=id,is_published`,
+                { method: 'PATCH', headers: { ...svcHeaders, 'Prefer': 'return=representation' }, body: JSON.stringify(patch) });
+              if (!r.ok) return errorResponse('Der Artikel ließ sich nicht speichern. Bitte nochmal versuchen.', 502);
+              const changed = await r.json().catch(() => []);
+              if (!changed?.[0]) return errorResponse('Diesen Artikel gibt es nicht mehr.', 404);
               logAudit(svcHeaders, { admin_username: caller.username, action: 'article_ai_update', target_id: editId, details: { world } });
-              return jsonResponse({ success: true, action: 'updated', id: editId });
+              return jsonResponse({ success: true, action: 'updated', id: editId, world, is_published: changed[0].is_published === true });
             }
 
             // Slug aus Titel + kurzer Zufallssuffix (Eindeutigkeit).
@@ -176,22 +204,25 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
               .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60)
               + '-' + Math.random().toString(36).slice(2, 7);
             const row = {
-              title, slug, content, world,
+              title, slug, content, excerpt, world,
               username: caller.username || 'Redaktion',
-              category, tags,
+              category: category || 'Wissen', tags,
               is_published: isPublished,
               published_at: isPublished ? new Date().toISOString() : null,
             };
             const r = await fetch(`${SUPABASE_URL}/rest/v1/articles`,
               { method: 'POST', headers: { ...svcHeaders, 'Prefer': 'return=representation' }, body: JSON.stringify(row) });
-            if (!r.ok) { const t = await r.text().catch(() => ''); return errorResponse(`Artikel-Insert ${r.status}: ${t.slice(0, 200)}`, r.status); }
-            const created = await r.json().catch(() => []);
+            const created = r.ok ? await r.json().catch(() => []) : [];
+            if (!created?.[0]?.id) return errorResponse('Der Artikel ließ sich nicht speichern. Bitte nochmal versuchen.', 502);
             logAudit(svcHeaders, { admin_username: caller.username, action: 'article_ai_create', target_id: created?.[0]?.id, details: { world, slug } });
-            return jsonResponse({ success: true, action: 'created', id: created?.[0]?.id, slug });
+            return jsonResponse({ success: true, action: 'created', id: created[0].id, slug, world, is_published: created[0].is_published === true });
           }
 
           return errorResponse('Unbekannte Aktion', 404);
-        } catch (e) { return errorResponse(`article-workshop ${action} Fehler: ${e.message}`); }
+        } catch (e) {
+          const busy = e?.message === AI_BUSY_MSG;
+          return errorResponse(busy ? AI_BUSY_MSG : 'Das hat nicht geklappt. Bitte nochmal versuchen.', busy ? 503 : 502);
+        }
       }
 
       // ── GET /api/admin/push/stats  (Zustellstatistiken notification_queue) ──
@@ -270,17 +301,17 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
           const world = path.split('/')[4];
           const limit = url.searchParams.get('limit') || '50';
           const status = url.searchParams.get('status');
-          let supaPath = `/rest/v1/articles?select=id,title,content,world,author_id,is_published,is_featured,created_at,updated_at,profiles(username)&world=eq.${world}&order=created_at.desc&limit=${limit}`;
+          let supaPath = `/rest/v1/articles?select=id,title,world,username,view_count,is_published,is_featured,created_at&world=eq.${world}&order=created_at.desc&limit=${limit}`;
           if (status === 'featured') supaPath += '&is_featured=eq.true';
           if (status === 'verified') supaPath += '&is_published=eq.true';
           const res = await fetch(`${SUPABASE_URL}${supaPath}`, { headers: svcHeaders });
           const data = await res.json().catch(() => []);
           const content = (Array.isArray(data) ? data : []).map(a => ({
             content_id: a.id, title: a.title || 'Unbekannt',
-            author_username: a.profiles?.username || 'Unbekannt',
+            author_username: a.username || 'Unbekannt',
             is_featured: a.is_featured ? 1 : 0,
             is_verified: a.is_published ? 1 : 0,
-            view_count: 0, world: a.world, created_at: a.created_at,
+            view_count: a.view_count || 0, world: a.world, created_at: a.created_at,
           }));
           return jsonResponse({ success: true, content });
         } catch (e) { return jsonResponse({ success: true, content: [] }); }

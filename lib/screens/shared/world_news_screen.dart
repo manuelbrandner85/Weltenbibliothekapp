@@ -12,6 +12,7 @@ import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb_section_header.dart';
 import '../../widgets/global_search_sheet.dart';
 import '../materie/kaninchenbau/kaninchenbau_screen.dart';
+import '../wissen/wissen_ort.dart' show WissenArtikelScreen;
 import '../wissen/wissen_screen.dart';
 import 'welt_live_chat_screen.dart';
 
@@ -142,6 +143,11 @@ class _WorldNewsScreenState extends State<WorldNewsScreen> {
       return;
     }
     final title = '${a['title'] ?? ''}'.trim();
+    if (a['id'] != null) {
+      _go(WissenArtikelScreen(
+          id: '${a['id']}', titel: title, welt: widget.world.name));
+      return;
+    }
     final text =
         '${a['content'] ?? a['summary'] ?? a['description'] ?? ''}'.trim();
     if (text.isEmpty) {

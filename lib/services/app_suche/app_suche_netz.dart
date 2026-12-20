@@ -158,7 +158,10 @@ List<SuchTreffer> _titelZuerst(List<SuchTreffer> alle, String q) {
 }
 
 Future<List<SuchTreffer>> _appArtikel(String q) async => _titelZuerst([
-      for (final e in (await UnifiedKnowledgeService().search(q)).take(30))
+      // Articles of the team come from [_artikel], not twice.
+      for (final e in (await UnifiedKnowledgeService().search(q))
+          .where((e) => !UnifiedKnowledgeService.istOnlineArtikel(e.id))
+          .take(30))
         SuchTreffer(
           id: e.id,
           titel: e.title,
