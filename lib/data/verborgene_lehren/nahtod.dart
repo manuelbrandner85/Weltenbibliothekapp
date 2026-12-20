@@ -65,14 +65,12 @@ const nahtodBerichte = <NahtodBericht>[
     wann: '4. Jahrhundert v. Chr.',
     titel: 'Er, der Soldat vom Scheiterhaufen',
     art: 'Erzählung',
-    text:
-        'Platon erzählt am Ende seines Buches über den Staat von Er. Er fiel '
+    text: 'Platon erzählt am Ende seines Buches über den Staat von Er. Er fiel '
         'in einer Schlacht. Am zwölften Tag lag er schon auf dem '
         'Scheiterhaufen, da wurde er wieder lebendig. Er erzählte von einem '
         'Ort mit zwei Öffnungen in der Erde und zwei im Himmel, von Richtern '
         'und von einer Wiese, auf der sich die Seelen trafen.',
-    zitat:
-        'er müsse den Menschen ein Verkündiger des Jenseits werden',
+    zitat: 'er müsse den Menschen ein Verkündiger des Jenseits werden',
     merkmale: {
       'koerper': 'Die Seele geht fort, der Leib liegt zwölf Tage da.',
       'licht': 'Er sieht eine Lichtsäule, die Himmel und Erde verbindet.',
@@ -124,15 +122,13 @@ const nahtodBerichte = <NahtodBericht>[
     wann: 'Um 700',
     titel: 'Drythelm steht wieder auf',
     art: 'Erzählung',
-    text:
-        'Der Mönch Beda berichtet von einem Familienvater in Northumberland. '
+    text: 'Der Mönch Beda berichtet von einem Familienvater in Northumberland. '
         'Er starb am Abend und setzte sich am frühen Morgen wieder auf. Alle '
         'liefen weg, nur seine Frau blieb. Ein Führer in leuchtendem Gewand '
         'hatte ihm ein Tal aus Feuer und Eis gezeigt, dann Dunkelheit, dann '
         'ein Feld voller Blumen in hellem Licht. Er teilte danach seinen '
         'Besitz und ging ins Kloster.',
-    zitat:
-        'Lichtvoll anzuschauen und leuchtenden Gewandes war der, welcher '
+    zitat: 'Lichtvoll anzuschauen und leuchtenden Gewandes war der, welcher '
         'mich führte',
     merkmale: {
       'koerper': 'Er gilt die ganze Nacht als tot.',
@@ -163,8 +159,7 @@ const nahtodBerichte = <NahtodBericht>[
     wann: 'Um 1500',
     titel: 'Der Tunnel des Hieronymus Bosch',
     art: 'Bild',
-    text:
-        'Engel tragen Menschen nach oben. Dort öffnet sich eine Röhre aus '
+    text: 'Engel tragen Menschen nach oben. Dort öffnet sich eine Röhre aus '
         'Ringen, am Ende steht helles Licht, und kleine Gestalten gehen '
         'hinein. Viele, die von einem Tunnel erzählen, erkennen sich in '
         'diesem Bild wieder.',
@@ -187,15 +182,13 @@ const nahtodBerichte = <NahtodBericht>[
     wann: 'Brief, gedruckt 1847',
     titel: 'Francis Beaufort ertrinkt beinahe',
     art: 'Bericht',
-    text:
-        'Beaufort wurde später Admiral, nach ihm heißt die Skala der '
+    text: 'Beaufort wurde später Admiral, nach ihm heißt die Skala der '
         'Windstärken. Als junger Mann fiel er im Hafen von Portsmouth ins '
         'Wasser und konnte nicht schwimmen. Ein Arzt bat ihn, das Erlebte '
         'aufzuschreiben. Die Angst wich völliger Ruhe. Dann lief sein Leben '
         'rückwärts an ihm vorbei, und bei jeder Tat spürte er, ob sie '
         'richtig war. Es dauerte keine zwei Minuten.',
-    zitat:
-        'every past incident of my life seemed to glance across my '
+    zitat: 'every past incident of my life seemed to glance across my '
         'recollection in retrograde succession',
     merkmale: {
       'ruhe': 'Nach dem Kampf kommt vollkommene Ruhe.',
@@ -222,8 +215,7 @@ const nahtodBerichte = <NahtodBericht>[
     wann: '1892',
     titel: 'Albert Heim fragt Abgestürzte',
     art: 'Studie',
-    text:
-        'Der Schweizer Geologe Albert Heim stürzte selbst ab und überlebte. '
+    text: 'Der Schweizer Geologe Albert Heim stürzte selbst ab und überlebte. '
         'Danach sammelte er 25 Jahre lang Berichte von Bergsteigern, denen es '
         'ebenso ging. Sie erzählten von Glück und einem Lebenspanorama. Am '
         '28. Februar 1892 trug er das vor. Damit beginnt die Forschung zu '
@@ -248,17 +240,15 @@ const nahtodBerichte = <NahtodBericht>[
     wann: '2001',
     titel: 'Studie in zehn holländischen Kliniken',
     art: 'Studie',
-    text:
-        'Der Kardiologe Pim van Lommel und sein Team sprachen mit 344 '
+    text: 'Der Kardiologe Pim van Lommel und sein Team sprachen mit 344 '
         'Menschen nach einem Herzstillstand. 62 von ihnen, also 18 Prozent, '
         'erinnerten sich an ein Nahtoderlebnis. Wie lange das Herz '
         'stillstand, welche Mittel sie bekamen und ob sie vorher Angst '
         'hatten, machte keinen Unterschied. Nach zwei und acht Jahren fragte '
         'man noch einmal nach.',
     merkmale: {
-      'danach':
-          'Die Veränderung dauerte Jahre und verlief anders als bei '
-              'Patienten ohne Erlebnis.',
+      'danach': 'Die Veränderung dauerte Jahre und verlief anders als bei '
+          'Patienten ohne Erlebnis.',
     },
     zurVorsicht:
         'Die Studie erschien im Fachblatt Lancet. Sie zeigt, wie oft so etwas '
@@ -280,9 +270,8 @@ const nahtodBerichte = <NahtodBericht>[
         'Befragten berichteten ein Nahtoderlebnis, 2 Prozent erinnerten sich '
         'bewusst an Sehen und Hören. Ein Fall ließ sich zeitlich prüfen.',
     merkmale: {
-      'koerper':
-          'Ein Patient beschrieb Vorgänge im Raum aus der Zeit des '
-              'Stillstands.',
+      'koerper': 'Ein Patient beschrieb Vorgänge im Raum aus der Zeit des '
+          'Stillstands.',
       'angst': 'Auch Angst gehörte zu den sieben häufigen Themen.',
     },
     zurVorsicht:
@@ -298,16 +287,14 @@ const nahtodBerichte = <NahtodBericht>[
     wann: '2023',
     titel: 'AWARE II: Hirnströme während der Wiederbelebung',
     art: 'Studie',
-    text:
-        'Bei 567 Herzstillständen liefen Messgeräte mit. 53 Menschen '
+    text: 'Bei 567 Herzstillständen liefen Messgeräte mit. 53 Menschen '
         'überlebten, 28 konnten befragt werden, 11 von ihnen hatten '
         'Erinnerungen. Bei einigen Patienten tauchten noch nach 35 bis 60 '
         'Minuten Wiederbelebung Hirnströme auf, wie man sie vom wachen '
         'Denken kennt.',
     merkmale: {
-      'koerper':
-          'Niemand erkannte das versteckte Bild. Einer erkannte den '
-              'versteckten Ton.',
+      'koerper': 'Niemand erkannte das versteckte Bild. Einer erkannte den '
+          'versteckten Ton.',
     },
     zurVorsicht:
         'Ein Treffer bei einem Ton kann Zufall sein. Die Messungen zeigen '

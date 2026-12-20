@@ -7,9 +7,11 @@ const bildEleusisHeiligtum = AktenBild(
   datei: 'verborgen/eleusis_heiligtum.webp',
   breite: 1100,
   hoehe: 733,
-  text: 'Das Heiligtum der Demeter in Eleusis heute, mit den Resten der Säulen.',
+  text:
+      'Das Heiligtum der Demeter in Eleusis heute, mit den Resten der Säulen.',
   herkunft: 'George E. Koronaios, CC BY-SA 4.0',
-  url: 'https://commons.wikimedia.org/wiki/File:At_the_archaeological_site_of_the_Sanctuary_of_Demeter_at_Eleusis.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:At_the_archaeological_site_of_the_Sanctuary_of_Demeter_at_Eleusis.jpg',
 );
 
 const bildEleusisWeg = AktenBild(
@@ -18,23 +20,27 @@ const bildEleusisWeg = AktenBild(
   hoehe: 733,
   text: 'Der Boden der großen Weihehalle, des Telesterions, in Eleusis.',
   herkunft: 'TimeTravelRome, CC BY 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Archaeological_Site_of_Eleusis_-_Telesterion_01.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Archaeological_Site_of_Eleusis_-_Telesterion_01.jpg',
 );
 
 const bildEleusisStufen = AktenBild(
   datei: 'verborgen/eleusis_stufen.webp',
   breite: 1100,
   hoehe: 733,
-  text: 'Die in den Fels gehauenen Sitzstufen des Telesterions. Hier saßen die Menschen bei der Feier.',
+  text:
+      'Die in den Fels gehauenen Sitzstufen des Telesterions. Hier saßen die Menschen bei der Feier.',
   herkunft: 'TimeTravelRome, CC BY 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Archaeological_Site_of_Eleusis_-_Telesterion_04.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Archaeological_Site_of_Eleusis_-_Telesterion_04.jpg',
 );
 
 const bildEleusisFerkel = AktenBild(
   datei: 'verborgen/eleusis_ferkel.webp',
   breite: 462,
   hoehe: 1100,
-  text: 'Kleine Tonfigur einer Frau mit einem Ferkel für Demeter und Persephone, heute im Louvre.',
+  text:
+      'Kleine Tonfigur einer Frau mit einem Ferkel für Demeter und Persephone, heute im Louvre.',
   herkunft: 'Wikimedia Commons, CC BY 3.0',
   url: 'https://commons.wikimedia.org/wiki/File:Piglet_carrier_Louvre_CA86.jpg',
 );
@@ -45,7 +51,8 @@ const bildEleusisFackeln = AktenBild(
   hoehe: 1100,
   text: 'Steinsockel mit gemeißelten Fackeln aus Eleusis.',
   herkunft: 'Furius, CC0',
-  url: 'https://commons.wikimedia.org/wiki/File:Stone_base_decorated_with_torches,_Eleusis1.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Stone_base_decorated_with_torches,_Eleusis1.jpg',
 );
 
 const bildEleusisAhren = AktenBild(
@@ -54,23 +61,27 @@ const bildEleusisAhren = AktenBild(
   hoehe: 1100,
   text: 'Persephone und Hades auf dem Thron, Tontafel aus Lokri in Süditalien.',
   herkunft: 'AlMare, CC BY-SA 4.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Locri_Pinax_Of_Persephone_And_Hades.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Locri_Pinax_Of_Persephone_And_Hades.jpg',
 );
 
 const bildEleusisKorb = AktenBild(
   datei: 'verborgen/eleusis_korb.webp',
   breite: 960,
   hoehe: 1040,
-  text: 'Persephone öffnet einen geheimnisvollen Behälter, Tontafel aus Lokri in Süditalien.',
+  text:
+      'Persephone öffnet einen geheimnisvollen Behälter, Tontafel aus Lokri in Süditalien.',
   herkunft: 'Wikimedia Commons, CC BY-SA 2.5',
-  url: 'https://commons.wikimedia.org/wiki/File:Locri_Pinax_Persephone_Opens_Liknon_Mystikon.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Locri_Pinax_Persephone_Opens_Liknon_Mystikon.jpg',
 );
 
 const bildEleusisUrneZeichnung = AktenBild(
   datei: 'verborgen/eleusis_urne_zeichnung.webp',
   breite: 1100,
   hoehe: 506,
-  text: 'Die ganze Bilderfolge der Lovatelli-Urne: Opfer des Ferkels, Verhüllung und Demeter mit der Schlange.',
+  text:
+      'Die ganze Bilderfolge der Lovatelli-Urne: Opfer des Ferkels, Verhüllung und Demeter mit der Schlange.',
   herkunft: 'Ersilia Caetani-Lovatelli (?), gemeinfrei',
   url: 'https://commons.wikimedia.org/wiki/File:Lovatelli_drawing_01.jpg',
 );
@@ -81,16 +92,19 @@ const bildEleusisVerhuellt = AktenBild(
   hoehe: 1100,
   text: 'Die Lovatelli-Urne in Rom, eine Marmorurne mit Bildern einer Weihe.',
   herkunft: 'Mark Landon, CC BY 4.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Lovatelli_urn_(Rome_Mus_Naz_11301)_01.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Lovatelli_urn_(Rome_Mus_Naz_11301)_01.jpg',
 );
 
 const bildMithrasEingang = AktenBild(
   datei: 'verborgen/mithras_eingang.webp',
   breite: 1100,
   hoehe: 733,
-  text: 'Das Mithräum von Carrawburgh am Hadrianswall, ein kleiner Raum für wenige Menschen.',
+  text:
+      'Das Mithräum von Carrawburgh am Hadrianswall, ein kleiner Raum für wenige Menschen.',
   herkunft: 'Tilman2007, CC BY-SA 4.0',
-  url: 'https://commons.wikimedia.org/wiki/File:1015914_wall_fort_at_Carrawburgh,_Mithraeum_Simonburn_20240525_0384.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:1015914_wall_fort_at_Carrawburgh,_Mithraeum_Simonburn_20240525_0384.jpg',
 );
 
 const bildMithrasAltar = AktenBild(
@@ -99,25 +113,30 @@ const bildMithrasAltar = AktenBild(
   hoehe: 733,
   text: 'Altarsteine im Mithräum von Carrawburgh.',
   herkunft: 'Tilman2007, CC BY-SA 4.0',
-  url: 'https://commons.wikimedia.org/wiki/File:1015914_wall_fort_at_Carrawburgh,_Mithraeum_Simonburn_20240525_0393.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:1015914_wall_fort_at_Carrawburgh,_Mithraeum_Simonburn_20240525_0393.jpg',
 );
 
 const bildMithrasBank = AktenBild(
   datei: 'verborgen/mithras_bank.webp',
   breite: 1100,
   hoehe: 730,
-  text: 'Mithräum der sieben Sphären in Ostia mit den langen Liegebänken an beiden Seiten.',
+  text:
+      'Mithräum der sieben Sphären in Ostia mit den langen Liegebänken an beiden Seiten.',
   herkunft: 'Dennis G. Jarvis, CC BY-SA 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Sette_Sfere_Mithraeum,_Ostia.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Sette_Sfere_Mithraeum,_Ostia.jpg',
 );
 
 const bildMithrasMosaik = AktenBild(
   datei: 'verborgen/mithras_mosaik.webp',
   breite: 825,
   hoehe: 1100,
-  text: 'Bodenmosaik im Mithräum des Felicissimus in Ostia. Jedes Feld zeigt Zeichen eines Grades.',
+  text:
+      'Bodenmosaik im Mithräum des Felicissimus in Ostia. Jedes Feld zeigt Zeichen eines Grades.',
   herkunft: 'Lalupa, CC BY-SA 3.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Ostia_Antica_-_mitreo_di_Felicissimo_1050498.JPG',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Ostia_Antica_-_mitreo_di_Felicissimo_1050498.JPG',
 );
 
 const bildMithrasMosaik2 = AktenBild(
@@ -126,14 +145,16 @@ const bildMithrasMosaik2 = AktenBild(
   hoehe: 1100,
   text: 'Einzelne Felder der sieben Grade im Mosaik von Ostia.',
   herkunft: 'MumblerJamie, CC BY-SA 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Mithraeum_of_Felicissimus_03.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Mithraeum_of_Felicissimus_03.jpg',
 );
 
 const bildMithrasKonjic = AktenBild(
   datei: 'verborgen/mithras_konjic.webp',
   breite: 960,
   hoehe: 474,
-  text: 'Relief aus Konjic in Bosnien: das Mahl, daneben Diener mit Rabenkopf und Löwenkopf.',
+  text:
+      'Relief aus Konjic in Bosnien: das Mahl, daneben Diener mit Rabenkopf und Löwenkopf.',
   herkunft: 'Franz Cumont, gemeinfrei',
   url: 'https://commons.wikimedia.org/wiki/File:Mithraic_communion.png',
 );
@@ -142,9 +163,11 @@ const bildMithrasMahl = AktenBild(
   datei: 'verborgen/mithras_mahl.webp',
   breite: 1100,
   hoehe: 990,
-  text: 'Mithras und der Sonnengott beim Mahl, Relief mit Resten der alten Farbe.',
+  text:
+      'Mithras und der Sonnengott beim Mahl, Relief mit Resten der alten Farbe.',
   herkunft: 'Carole Raddato, CC BY-SA 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Mithraic_banquet_scene_(with_traces_of_polychromy)_featuring_Mithras_and_the_Sun_god_banqueting_on_the_hide_of_the_slaughtered_bull,_dating_to_130_AD,_Lobdengau-Museum,_Ladenburg,_Germany_(9405149081).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Mithraic_banquet_scene_(with_traces_of_polychromy)_featuring_Mithras_and_the_Sun_god_banqueting_on_the_hide_of_the_slaughtered_bull,_dating_to_130_AD,_Lobdengau-Museum,_Ladenburg,_Germany_(9405149081).jpg',
 );
 
 const bildMithrasStier = AktenBild(
@@ -153,14 +176,16 @@ const bildMithrasStier = AktenBild(
   hoehe: 816,
   text: 'Mithras tötet den Stier, daneben die beiden Fackelträger.',
   herkunft: 'Carole Raddato, CC BY-SA 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Bas-relief_portraying_the_bull-slaying_scene_with_figures_of_the_two_torchbearers_on_either_side,_found_at_the_Sarrebourg_(Pons_Saravi)_mithraeum_in_1895,_Mus%C3%A9e_de_la_Cour_dOr,_Metz_(France)_(9409246800).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Bas-relief_portraying_the_bull-slaying_scene_with_figures_of_the_two_torchbearers_on_either_side,_found_at_the_Sarrebourg_(Pons_Saravi)_mithraeum_in_1895,_Mus%C3%A9e_de_la_Cour_dOr,_Metz_(France)_(9409246800).jpg',
 );
 
 const bildMithrasClemente = AktenBild(
   datei: 'verborgen/mithras_clemente.webp',
   breite: 1100,
   hoehe: 736,
-  text: 'Mithräum unter der Kirche San Clemente in Rom mit dem Altar in der Mitte.',
+  text:
+      'Mithräum unter der Kirche San Clemente in Rom mit dem Altar in der Mitte.',
   herkunft: 'kevingessner, CC BY 2.0',
   url: 'https://commons.wikimedia.org/wiki/File:San_Clemente_Mithraeum.jpg',
 );
@@ -178,9 +203,11 @@ const bildIsisKenchreai = AktenBild(
   datei: 'verborgen/isis_kenchreai.webp',
   breite: 1100,
   hoehe: 619,
-  text: 'Der alte Hafen von Kenchreai bei Korinth. Hier spielt die Weihe in dem Roman.',
+  text:
+      'Der alte Hafen von Kenchreai bei Korinth. Hier spielt die Weihe in dem Roman.',
   herkunft: 'George E. Koronaios, CC0',
-  url: 'https://commons.wikimedia.org/wiki/File:At_the_port_of_ancient_Kechries_on_January_10,_2020.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:At_the_port_of_ancient_Kechries_on_January_10,_2020.jpg',
 );
 
 const bildIsisStatue = AktenBild(
@@ -189,25 +216,30 @@ const bildIsisStatue = AktenBild(
   hoehe: 1100,
   text: 'Römische Statue der Isis aus dem 2. Jahrhundert.',
   herkunft: 'Laci3, CC0',
-  url: 'https://commons.wikimedia.org/wiki/File:Estatua_de_Isis_-_siglo_II_d._C._-_Museo_de_Valladolid_(1).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Estatua_de_Isis_-_siglo_II_d._C._-_Museo_de_Valladolid_(1).jpg',
 );
 
 const bildIsisTempel = AktenBild(
   datei: 'verborgen/isis_tempel.webp',
   breite: 1100,
   hoehe: 733,
-  text: 'Der Tempel der Isis in Pompeji, beim Ausbruch des Vesuvs im Jahr 79 verschüttet.',
+  text:
+      'Der Tempel der Isis in Pompeji, beim Ausbruch des Vesuvs im Jahr 79 verschüttet.',
   herkunft: 'Gary Todd, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Temple_of_Isis_(48442503982).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Temple_of_Isis_(48442503982).jpg',
 );
 
 const bildIsisBad = AktenBild(
   datei: 'verborgen/isis_bad.webp',
   breite: 1100,
   hoehe: 733,
-  text: 'Der Tempelhof in Pompeji mit dem kleinen Bau für das Reinigungswasser.',
+  text:
+      'Der Tempelhof in Pompeji mit dem kleinen Bau für das Reinigungswasser.',
   herkunft: 'Gary Todd, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Temple_of_Isis_(48442339386).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Temple_of_Isis_(48442339386).jpg',
 );
 
 const bildIsisFresko = AktenBild(
@@ -216,16 +248,19 @@ const bildIsisFresko = AktenBild(
   hoehe: 696,
   text: 'Wandbild im Isistempel von Pompeji.',
   herkunft: 'Richard Mortel, CC BY 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Fresco_at_Temple_of_Isis,_Pompeii_(48754547893).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Fresco_at_Temple_of_Isis,_Pompeii_(48754547893).jpg',
 );
 
 const bildIsisWeihe = AktenBild(
   datei: 'verborgen/isis_weihe.webp',
   breite: 728,
   hoehe: 1100,
-  text: 'Figur aus einem Mosaik aus Daphne bei Antiochia, 2. Jahrhundert. Man deutet es als Feier für Isis.',
+  text:
+      'Figur aus einem Mosaik aus Daphne bei Antiochia, 2. Jahrhundert. Man deutet es als Feier für Isis.',
   herkunft: 'Carole Raddato, CC BY-SA 2.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Mosaic_of_Isiac_Ceremony,_from_Daphne_near_Antioch,_2nd_century_AD,_Hatay_Archaeology_Museum,_Antakya,_Turkey_(36064149831).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Mosaic_of_Isiac_Ceremony,_from_Daphne_near_Antioch,_2nd_century_AD,_Hatay_Archaeology_Museum,_Antakya,_Turkey_(36064149831).jpg',
 );
 
 const bildIsisIo = AktenBild(
@@ -234,7 +269,8 @@ const bildIsisIo = AktenBild(
   hoehe: 891,
   text: 'Isis empfängt Io in Ägypten, Wandbild aus dem Isistempel in Pompeji.',
   herkunft: 'WolfgangRieger, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Pompeii_-_Temple_of_Isis_-_Io_and_Isis_-_MAN.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Pompeii_-_Temple_of_Isis_-_Io_and_Isis_-_MAN.jpg',
 );
 
 const bildIsisSistrum = AktenBild(
@@ -243,7 +279,8 @@ const bildIsisSistrum = AktenBild(
   hoehe: 730,
   text: 'Isis mit der Klapper, dem Sistrum, auf einem geschnittenen Stein.',
   herkunft: 'Sailko, CC BY 3.0',
-  url: 'https://commons.wikimedia.org/wiki/File:155_arte_romana,_iside_col_sistro,_calcedonio,_vi_sec_dc_ca..JPG',
+  url:
+      'https://commons.wikimedia.org/wiki/File:155_arte_romana,_iside_col_sistro,_calcedonio,_vi_sec_dc_ca..JPG',
 );
 
 const bildBuchEckhart = AktenBild(
@@ -252,14 +289,16 @@ const bildBuchEckhart = AktenBild(
   hoehe: 792,
   text: 'Ältestes bekanntes Bruchstück einer Predigt von Meister Eckhart.',
   herkunft: 'Georg-August-Universität Göttingen, CC BY 3.0',
-  url: 'https://commons.wikimedia.org/wiki/File:Meister_Eckhart_Fragment_1003.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Meister_Eckhart_Fragment_1003.jpg',
 );
 
 const bildBuchHermes = AktenBild(
   datei: 'verborgen/buch_hermes.webp',
   breite: 737,
   hoehe: 1100,
-  text: 'Der Anfang des Poimandres in einer griechischen Handschrift in Venedig.',
+  text:
+      'Der Anfang des Poimandres in einer griechischen Handschrift in Venedig.',
   herkunft: 'unknown medieval author, gemeinfrei',
   url: 'https://commons.wikimedia.org/wiki/File:Poimandres,_BNM_Gr._Z._263.jpg',
 );
@@ -279,7 +318,8 @@ const bildBuchRumi = AktenBild(
   hoehe: 1100,
   text: 'Geschmückter Anfang einer Mesnevi-Handschrift aus Schiras.',
   herkunft: 'Wikimedia Commons, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Illuminated_Heading._From_the_%27Al-Mathnawi_al-mana%27wi%27_of_Rumi_(CBL_Per_125,_f._1b).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Illuminated_Heading._From_the_%27Al-Mathnawi_al-mana%27wi%27_of_Rumi_(CBL_Per_125,_f._1b).jpg',
 );
 
 const bildBuchHafis = AktenBild(
@@ -288,7 +328,8 @@ const bildBuchHafis = AktenBild(
   hoehe: 1100,
   text: 'Blatt aus einem Diwan des Hafis, Herat, um 1524.',
   herkunft: '1523-24, Herat artist, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Divan_by_Hafiz._Feast_of_%27id._1524-1525,_Herat_(Freer_F1932.51).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Divan_by_Hafiz._Feast_of_%27id._1524-1525,_Herat_(Freer_F1932.51).jpg',
 );
 
 const bildBuchPlotin = AktenBild(
@@ -297,7 +338,8 @@ const bildBuchPlotin = AktenBild(
   hoehe: 1100,
   text: 'Anfang der lateinischen Enneaden von Marsilio Ficino.',
   herkunft: 'Marsilio Ficino, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Ficino,_Enneaden%C3%BCbersetzung,_Vorrede.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Ficino,_Enneaden%C3%BCbersetzung,_Vorrede.jpg',
 );
 
 const bildBuchJezira = AktenBild(
@@ -351,7 +393,8 @@ const bildMeisterHalladsch = AktenBild(
   hoehe: 1100,
   text: 'Die Hinrichtung des Halladsch in Bagdad, osmanische Buchmalerei.',
   herkunft: 'Darvish Mahmud Mesnevi Khan, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:The_execution_of_Husain_ibn_Mansur_al-Hallaj_outside_the_gates_of_Baghdad_in_922,_from_the_Tarjuma-i_Thawaqib-i_manaqib,_by_Darvish_Mahmud_Mesnevi_Khan._Baghdad,_circa_1590%27s.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:The_execution_of_Husain_ibn_Mansur_al-Hallaj_outside_the_gates_of_Baghdad_in_922,_from_the_Tarjuma-i_Thawaqib-i_manaqib,_by_Darvish_Mahmud_Mesnevi_Khan._Baghdad,_circa_1590%27s.jpg',
 );
 
 const bildMeisterLalla = AktenBild(
@@ -369,7 +412,8 @@ const bildMeisterHadewijch = AktenBild(
   hoehe: 1100,
   text: 'Das erste Lied der Hadewijch in einer Handschrift in Gent.',
   herkunft: 'Hadewijch (afschrift), gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Hadewijch_gedicht1_HsGent_f49r.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Hadewijch_gedicht1_HsGent_f49r.jpg',
 );
 
 const bildMeisterAngela = AktenBild(
@@ -387,16 +431,19 @@ const bildMeisterMolinos = AktenBild(
   hoehe: 1100,
   text: 'Miguel de Molinos, Stich von Guillaume Vallet.',
   herkunft: 'Guillaume Vallet, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Guillaume_Vallet_-_Miguel_de_Molinos.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Guillaume_Vallet_-_Miguel_de_Molinos.jpg',
 );
 
 const bildMeisterMolinosUrteil = AktenBild(
   datei: 'verborgen/meister_molinos_urteil.webp',
   breite: 1100,
   hoehe: 760,
-  text: 'Das öffentliche Abschwören des Molinos in Rom, zeitgenössischer Stich.',
+  text:
+      'Das öffentliche Abschwören des Molinos in Rom, zeitgenössischer Stich.',
   herkunft: 'Westerhout, Arnold van (1651-1725). Graveur, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Delineazione_della_solenne_abjura_fatta_da_Michele_Molinos_nella_chiesa_di_S.a_M.a_sopra_Minerva_il_di_3_7.bre_1687_-_estampe_-_btv1b55003990v.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Delineazione_della_solenne_abjura_fatta_da_Michele_Molinos_nella_chiesa_di_S.a_M.a_sopra_Minerva_il_di_3_7.bre_1687_-_estampe_-_btv1b55003990v.jpg',
 );
 
 const bildMeisterWeigel = AktenBild(
@@ -414,7 +461,8 @@ const bildMeisterFranck = AktenBild(
   hoehe: 1100,
   text: 'Titelblatt von Sebastian Francks versiegeltem Buch, Augsburg 1539.',
   herkunft: 'Sebastian Franck, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Sebastian_Franck,_The_Sealed_Book.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Sebastian_Franck,_The_Sealed_Book.jpg',
 );
 
 const bildMeisterKuhlmann = AktenBild(
@@ -432,7 +480,8 @@ const bildMeisterLeade = AktenBild(
   hoehe: 1100,
   text: 'Die Seite mit Jane Leades Vision der Weisheit, London 1697.',
   herkunft: 'Internet Archive, gemeinfrei',
-  url: 'https://archive.org/details/per_fountain-of-gardens_fountain-of-gardens_f-lead_1697',
+  url:
+      'https://archive.org/details/per_fountain-of-gardens_fountain-of-gardens_f-lead_1697',
 );
 
 const bildMeisterGuyon = AktenBild(
@@ -441,7 +490,8 @@ const bildMeisterGuyon = AktenBild(
   hoehe: 1100,
   text: 'Jeanne Guyon, Stich nach einem Bild von Élisabeth Sophie Chéron.',
   herkunft: 'Michel Aubert / Élisabeth Sophie Chéron, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Jeanne_Marie_Bouvier_de_la_Motte_Guyon_Gallica.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Jeanne_Marie_Bouvier_de_la_Motte_Guyon_Gallica.jpg',
 );
 
 const bildMeisterSarmad = AktenBild(
@@ -486,7 +536,8 @@ const bildTraumKoenig = AktenBild(
   hoehe: 796,
   text: 'Daniel erfährt die Deutung des Königstraums, alter Holzschnitt.',
   herkunft: 'Wikimedia Commons, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:Daniel_is_shown_the_interpretation_of_the_king%27s_dream.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Daniel_is_shown_the_interpretation_of_the_king%27s_dream.jpg',
 );
 
 const bildNahtodBosch = AktenBild(
@@ -504,7 +555,8 @@ const bildNahtodHeim = AktenBild(
   hoehe: 1100,
   text: 'Albert Heim, Geologe in Zürich.',
   herkunft: 'Zipfel, Ludwig, gemeinfrei',
-  url: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Heim,_Albert_(1849-1937)-Portr_16191-069-AL-FL.tif',
+  url:
+      'https://commons.wikimedia.org/wiki/File:ETH-BIB-Heim,_Albert_(1849-1937)-Portr_16191-069-AL-FL.tif',
 );
 
 const bildNahtodBeaufort = AktenBild(

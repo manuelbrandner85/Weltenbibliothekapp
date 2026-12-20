@@ -33,7 +33,9 @@ const geheimschriften = <Geheimschrift>[
           107,
           'Als ich in meiner ersten Ursache stand, da hatte ich keinen Gott und gehörte mir selbst',
           'Bevor etwas geschaffen war, gab es keine Trennung. Das Wort Gott braucht man erst, wenn einer dem anderen gegenübersteht.'),
-      LehrZeile(107, 'Deshalb bitten wir darum, dass wir Gottes entledigt werden',
+      LehrZeile(
+          107,
+          'Deshalb bitten wir darum, dass wir Gottes entledigt werden',
           'Eckhart meint das Bild, das wir uns von Gott machen. Dieses Bild soll weg, damit nichts mehr dazwischen steht.'),
       LehrZeile(108, 'der Mensch sollte so leben als ob er nicht lebte',
           'Tu, was zu tun ist, ohne es dir selbst anzurechnen.'),
@@ -53,8 +55,8 @@ const geheimschriften = <Geheimschrift>[
           'Er wusste, dass viele den Kopf schütteln. Niemand muss das auf Anhieb verstehen.'),
     ],
     quellen: [
-      AktenQuelle(
-          'Predigt im Scan, Seite 105 bis 113 der Bildfolge', 'https://archive.org/details/mystische-schriften'),
+      AktenQuelle('Predigt im Scan, Seite 105 bis 113 der Bildfolge',
+          'https://archive.org/details/mystische-schriften'),
       AktenQuelle('Wikipedia: Meister Eckhart',
           'https://de.wikipedia.org/wiki/Meister_Eckhart'),
     ],
@@ -140,9 +142,7 @@ const geheimschriften = <Geheimschrift>[
           55,
           'Wilt du das ich sere springe, So müst du selber voran singen',
           'Willst du, dass ich hoch springe, dann musst du selbst vorsingen. Sie wartet auf den ersten Ton von drüben.'),
-      LehrZeile(
-          55,
-          'So springe ich in die miñe, Von der miñe in bekantnisse',
+      LehrZeile(55, 'So springe ich in die miñe, Von der miñe in bekantnisse',
           'Dann springe ich in die Liebe und von der Liebe in das Erkennen. Das alte Wort Minne heißt Liebe.'),
       LehrZeile(
           55,
@@ -267,8 +267,7 @@ const geheimschriften = <Geheimschrift>[
     quellen: [
       AktenQuelle('Scan der Übersetzung von Rosenzweig-Schwannau',
           'https://archive.org/details/derdiwandesgros00goog'),
-      AktenQuelle(
-          'Wikipedia: Hafis', 'https://de.wikipedia.org/wiki/Hafis'),
+      AktenQuelle('Wikipedia: Hafis', 'https://de.wikipedia.org/wiki/Hafis'),
     ],
   ),
   Geheimschrift(
@@ -383,8 +382,7 @@ const geheimschriften = <Geheimschrift>[
           60,
           'er schuf seine Welt durch drei Zählprinzipien: Zahl, Zähler und Gezähltes.',
           'Es braucht etwas zum Zählen, jemanden, der zählt, und das, was gezählt wird. Erst zusammen entsteht eine Welt.'),
-      LehrZeile(60,
-          'Zehn Zahlen ohne etwas und zweiundzwanzig Grundbuchstaben',
+      LehrZeile(60, 'Zehn Zahlen ohne etwas und zweiundzwanzig Grundbuchstaben',
           'Die Zahlen stehen für sich allein, noch ohne Dinge. Die Buchstaben sind die des hebräischen Alphabets.'),
       LehrZeile(
           61,
