@@ -77,4 +77,32 @@ void main() {
             forced: false),
         isTrue);
   });
+
+  test('immediate rollout offers the release to every bucket at once', () {
+    final t0 = DateTime.utc(2026, 12, 20, 20);
+    final early = t0.add(const Duration(hours: 1));
+    bool ok(int bucket, {bool immediate = true, int max = 100}) =>
+        UpdateRollout.allowed(
+            bucket: bucket,
+            releasedAt: t0,
+            now: early,
+            maxPercent: max,
+            paused: false,
+            forced: false,
+            immediate: immediate);
+    expect(ok(99), isTrue);
+    expect(ok(99, immediate: false), isFalse);
+    // The cap still applies.
+    expect(ok(60, max: 50), isFalse);
+    expect(
+        UpdateRollout.allowed(
+            bucket: 1,
+            releasedAt: t0,
+            now: early,
+            maxPercent: 100,
+            paused: true,
+            forced: false,
+            immediate: true),
+        isFalse);
+  });
 }

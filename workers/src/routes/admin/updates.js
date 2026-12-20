@@ -8,7 +8,7 @@ import { AUTO_PAUSE, neededFails, shouldAutoPause } from '../update_reports.js';
 //   GET  /api/admin/updates          current release, rollout, reports
 //   GET  /api/admin/updates/live     downloads running right now
 //   GET  /api/admin/updates/people   who runs the newest update (root admin)
-//   POST /api/admin/updates/rollout  { paused?: bool, percent?: 0..100 }
+//   POST /api/admin/updates/rollout  { paused?: bool, percent?: 0..100, immediate?: bool }
 // Reports in update_reports are anonymous (versions + outcome only; live
 // steps carry a random run id that is made new for every update).
 // Item 26: reports of signed-in accounts (update_verified_reports, v203) can
@@ -163,6 +163,10 @@ export function rolloutPatch(body) {
     if (!Number.isInteger(n) || n < 0 || n > 100) return { error: 'percent muss 0 bis 100 sein' };
     patch.rollout_percent = n;
   }
+  if (body && 'immediate' in body) {
+    if (typeof body.immediate !== 'boolean') return { error: 'immediate muss true oder false sein' };
+    patch.rollout_immediate = body.immediate;
+  }
   if (Object.keys(patch).length === 0) return { error: 'Nichts zu ändern' };
   return { patch };
 }
@@ -249,6 +253,7 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
           releasedAt,
           rolloutPercent: cfg.rollout_percent ?? 100,
           rolloutPaused: cfg.rollout_paused === true,
+          rolloutImmediate: cfg.rollout_immediate === true,
           rolloutPausedReason: cfg.rollout_paused_reason || null,
           rolloutPausedAuto: cfg.rollout_paused === true && cfg.rollout_paused_by === 'auto',
           rolloutPausedBy: cfg.rollout_paused_by || null,
@@ -293,6 +298,7 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
       success: true,
       rolloutPercent: row.rollout_percent ?? patch.rollout_percent ?? null,
       rolloutPaused: row.rollout_paused ?? patch.rollout_paused ?? null,
+      rolloutImmediate: row.rollout_immediate ?? patch.rollout_immediate ?? null,
     });
   }
 

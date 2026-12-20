@@ -40,6 +40,9 @@ test('rollout changes are validated', () => {
     { rollout_paused: false, rollout_paused_reason: null });
   assert.deepEqual(rolloutPatch({ percent: 25 }).patch, { rollout_percent: 25 });
   assert.ok(rolloutPatch({ percent: 101 }).error);
+  assert.deepEqual(rolloutPatch({ immediate: true }).patch, { rollout_immediate: true });
+  assert.deepEqual(rolloutPatch({ immediate: false }).patch, { rollout_immediate: false });
+  assert.ok(rolloutPatch({ immediate: "ja" }).error);
   assert.ok(rolloutPatch({ percent: 2.5 }).error);
   assert.ok(rolloutPatch({ paused: 'ja' }).error);
   assert.ok(rolloutPatch({}).error);

@@ -105,18 +105,25 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     }
   }
 
-  Future<void> _setRollout({bool? paused, int? percent}) async {
+  Future<void> _setRollout({bool? paused, int? percent, bool? immediate}) async {
     setState(() => _saving = true);
     try {
       await AdminApiClient.instance
           .postJson('/api/admin/updates/rollout', body: {
         if (paused != null) 'paused': paused,
         if (percent != null) 'percent': percent,
+        if (immediate != null) 'immediate': immediate,
       });
       await _load();
-      _snack(paused == null
-          ? 'Höchstanteil auf $percent % gesetzt.'
-          : (paused ? 'Verteilung angehalten.' : 'Verteilung läuft wieder.'));
+      _snack(immediate != null
+          ? (immediate
+              ? 'Neue Versionen gehen sofort an alle.'
+              : 'Neue Versionen gehen wieder stufenweise raus.')
+          : paused == null
+              ? 'Höchstanteil auf $percent % gesetzt.'
+              : (paused
+                  ? 'Verteilung angehalten.'
+                  : 'Verteilung läuft wieder.'));
     } on AdminApiException catch (e) {
       _snack(e.statusCode == 403
           ? 'Dafür fehlen die Rechte (Admin oder Root-Admin).'
@@ -278,7 +285,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         : null;
     final cap = (cfg['rolloutPercent'] as num?)?.toInt() ?? 100;
     final released = DateTime.tryParse('${cfg['releasedAt'] ?? ''}');
-    final stage = released == null
+    final immediate = cfg['rolloutImmediate'] == true;
+    final stage = immediate || released == null
         ? 100
         : UpdateRollout.stagePercent(released, DateTime.now().toUtc());
     final effective = paused ? 0 : (stage < cap ? stage : cap);
@@ -337,8 +345,10 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
               ? (cfg['rolloutPausedReason'] as String? ??
                   'Neue Versionen werden gerade niemandem angeboten. '
                       'Pflicht-Updates gehen trotzdem an alle.')
-              : 'Stufen: 5 % in den ersten 6 Stunden, 25 % bis 24 Stunden, '
-                  '50 % bis 48 Stunden, danach alle. Höchstanteil: $cap %.',
+              : immediate
+                  ? 'Sofort an alle, ohne Stufen. Höchstanteil: $cap %.'
+                  : 'Stufen: 5 % in den ersten 6 Stunden, 25 % bis 24 Stunden, '
+                      '50 % bis 48 Stunden, danach alle. Höchstanteil: $cap %.',
           style: const TextStyle(color: Colors.white54, fontSize: 13),
         ),
         if (pausedAuto) ...[
@@ -368,7 +378,21 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
             style: const TextStyle(color: Colors.white60, fontSize: 13),
           ),
         ],
-        const SizedBox(height: 10),
+        const SizedBox(height: 6),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: immediate,
+          activeThumbColor: widget.accentBright,
+          title: const Text('Sofort an alle',
+              style: TextStyle(color: Colors.white, fontSize: 13)),
+          subtitle: const Text(
+              'Aus: neue Versionen gehen stufenweise an 5, 25, 50 und dann '
+              '100 % der Geräte.',
+              style: TextStyle(color: Colors.white54, fontSize: 12)),
+          onChanged:
+              _saving ? null : (v) => _setRollout(immediate: v),
+        ),
+        const SizedBox(height: 4),
         Row(children: [
           Expanded(
             child: OutlinedButton.icon(

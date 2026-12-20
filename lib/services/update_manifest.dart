@@ -126,10 +126,14 @@ class UpdateRollout {
     required int maxPercent,
     required bool paused,
     required bool forced,
+    bool immediate = false,
   }) {
     if (forced) return true;
     if (paused) return false;
-    final stage = releasedAt == null ? 100 : stagePercent(releasedAt, now);
+    // The admin can skip the staged rollout and offer it to everybody.
+    final stage = immediate || releasedAt == null
+        ? 100
+        : stagePercent(releasedAt, now);
     final limit = stage < maxPercent ? stage : maxPercent;
     return bucket < limit;
   }

@@ -222,6 +222,7 @@ class UpdateService {
         maxPercent: (row['rollout_percent'] as num?)?.toInt() ?? 100,
         paused: row['rollout_paused'] == true,
         forced: forced,
+        immediate: row['rollout_immediate'] == true,
       );
       if (!allowed) return UpdateCheckResult.empty;
 
