@@ -1,1115 +1,473 @@
-import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
-import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'dart:async';
+// Guilds of the members: find one, join, or start an own.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import './guild_detail_screen.dart';
-import '../../utils/wb_error_text.dart';
-import '../../widgets/wb_empty_text.dart';
-
-// ---------------------------------------------------------------------------
-// World helpers
-// ---------------------------------------------------------------------------
-
-Color _worldColor(String? world) {
-  switch (world) {
-    case 'materie':
-      return const Color(0xFFE53935);
-    case 'energie':
-      return const Color(0xFF7C4DFF);
-    case 'vorhang':
-      return const Color(0xFFEBBE3A);
-    case 'ursprung':
-      return const Color(0xFF00E9BB);
-    default:
-      return const Color(0xFF607D8B);
-  }
-}
-
-String _worldLabel(String? world) {
-  switch (world) {
-    case 'materie':
-      return 'Materie';
-    case 'energie':
-      return 'Energie';
-    case 'vorhang':
-      return 'Vorhang';
-    case 'ursprung':
-      return 'Ursprung';
-    default:
-      return world ?? '?';
-  }
-}
-
-IconData _emblemIcon(String? name) {
-  // Map common icon names to Flutter IconData.
-  // The DB stores the name without the 'Icons.' prefix.
-  const Map<String, IconData> iconMap = {
-    'shield': Icons.shield,
-    'star': Icons.star,
-    'flash_on': Icons.flash_on,
-    'local_fire_department': Icons.local_fire_department,
-    'bolt': Icons.bolt,
-    'auto_awesome': Icons.auto_awesome,
-    'diamond': Icons.diamond,
-    'water_drop': Icons.water_drop,
-    'wb_sunny': Icons.wb_sunny,
-    'nightlight_round': Icons.nightlight_round,
-    'eco': Icons.eco,
-    'psychology': Icons.psychology,
-    'science': Icons.science,
-    'biotech': Icons.biotech,
-    'public': Icons.public,
-    'search': Icons.search,
-    'explore': Icons.explore,
-    'visibility': Icons.visibility,
-    'lock': Icons.lock,
-    'favorite': Icons.favorite,
-    'group': Icons.group,
-    'people': Icons.people,
-    'emoji_events': Icons.emoji_events,
-    'military_tech': Icons.military_tech,
-    'all_inclusive': Icons.all_inclusive,
-    'verified': Icons.verified,
-  };
-  return iconMap[name] ?? Icons.shield;
-}
-
-// ---------------------------------------------------------------------------
-// GuildListScreen
-// ---------------------------------------------------------------------------
+import '../../services/guild_service.dart';
+import '../../utils/wb_toast.dart';
+import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/guild_parts.dart';
+import '../../widgets/wb/wb_box_decoration.dart';
+import '../../widgets/wb/wb_kit.dart';
+import '../../widgets/wb/wb_panel.dart';
+import '../../widgets/wb/wb_tabs.dart';
+import '../../widgets/wb/wb_world_home.dart';
+import '../../widgets/wb/wb_world_meta.dart';
+import 'guild_detail_screen.dart';
 
 class GuildListScreen extends StatefulWidget {
-  const GuildListScreen({super.key});
+  const GuildListScreen({
+    super.key,
+    this.world = WBWorld.materie,
+    this.ownPage = false,
+    this.service = const GuildService(),
+  });
+
+  /// World shown first; the others are one tap away.
+  final WBWorld world;
+
+  /// Opened on its own instead of inside the community tab.
+  final bool ownPage;
+  final GuildService service;
 
   @override
   State<GuildListScreen> createState() => _GuildListScreenState();
 }
 
-class _GuildListScreenState extends State<GuildListScreen>
-    with TickerProviderStateMixin {
-  final _supabase = Supabase.instance.client;
-
-  List<Map<String, dynamic>> _guilds = [];
+class _GuildListScreenState extends State<GuildListScreen> {
+  // The own world first, then the others, then everything.
+  late final List<String> _worlds = [
+    widget.world.name,
+    for (final w in wbWorldKeys)
+      if (w != widget.world.name) w,
+    '',
+  ];
+  int _tab = 0;
+  List<Guild> _guilds = const [];
   bool _loading = true;
   String? _error;
-  String _filterWorld = 'alle';
 
-  // Skeleton animation
-  late final AnimationController _skeletonController;
-  late final Animation<double> _skeletonAnim;
-
-  // Joining state: guild id -> loading
-  final Map<String, bool> _joiningMap = {};
+  Color get _accent => context.wb.palette(widget.world).primary;
 
   @override
   void initState() {
     super.initState();
-    _skeletonController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
-    _skeletonAnim = Tween<double>(begin: 0.3, end: 0.7).animate(
-      CurvedAnimation(parent: _skeletonController, curve: Curves.easeInOut),
-    );
-    _loadGuilds();
+    _load();
   }
 
-  @override
-  void dispose() {
-    _skeletonController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _loadGuilds() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
+  Future<void> _load() async {
     try {
-      var query = _supabase.from('guilds').select();
-      if (_filterWorld != 'alle') {
-        query = query.eq('world', _filterWorld);
-      }
-      final data = await query.order('created_at', ascending: false);
-      if (mounted) {
-        setState(() {
-          _guilds = List<Map<String, dynamic>>.from(data as List);
-          _loading = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = wbErrorText(e);
-          _loading = false;
-        });
-      }
-    }
-  }
-
-  Future<void> _joinGuild(Map<String, dynamic> guild) async {
-    final guildId = guild['id'] as String;
-    final user = _supabase.auth.currentUser;
-    if (user == null) {
-      _showSnack('Du musst eingeloggt sein, um einer Gilde beizutreten.');
-      return;
-    }
-    setState(() => _joiningMap[guildId] = true);
-    try {
-      await _supabase.from('guild_members').insert({
-        'guild_id': guildId,
-        'user_id': user.id,
-        'role': 'member',
+      final list = await widget.service.all();
+      if (!mounted) return;
+      setState(() {
+        _guilds = list;
+        _error = null;
+        _loading = false;
       });
-      if (mounted) {
-        _showSnack('Gilde erfolgreich beigetreten!');
-        unawaited(_loadGuilds());
-      }
     } catch (e) {
-      if (mounted) {
-        _showSnack('Fehler beim Beitreten: ${_friendlyError(e)}');
-      }
-    } finally {
-      if (mounted) setState(() => _joiningMap.remove(guildId));
+      if (!mounted) return;
+      setState(() {
+        _error = guildErrorText(e);
+        _loading = false;
+      });
+      // With a list on screen the note below stays away, so say it here.
+      if (_guilds.isNotEmpty) WBToast.error(context, _error!);
     }
   }
 
-  void _showSnack(String msg) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(msg),
-        backgroundColor: const Color(0xFF201B18),
-        behavior: SnackBarBehavior.floating,
+  Future<void> _open(String id) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => GuildDetailScreen(
+            guildId: id, world: widget.world, service: widget.service),
       ),
     );
+    if (mounted) await _load();
   }
 
-  String _friendlyError(dynamic e) {
-    final msg = e.toString();
-    if (msg.contains('duplicate') || msg.contains('unique')) {
-      return 'Du bist dieser Gilde bereits beigetreten.';
-    }
-    if (msg.contains('network') || msg.contains('socket')) {
-      return 'Keine Verbindung. Bitte Internetverbindung prüfen.';
-    }
-    return 'Unbekannter Fehler.';
-  }
-
-  void _openCreateDialog() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _CreateGuildSheet(
-        onCreated: _loadGuilds,
+  Future<void> _create() async {
+    final world = _worlds[_tab];
+    final id = await showGuildSheet<String>(
+      context,
+      GuildForm(
+        accent: _accent,
+        world: world.isEmpty ? widget.world.name : world,
+        service: widget.service,
       ),
     );
+    if (id == null || !mounted) return;
+    WBToast.success(context, 'Deine Gilde steht.');
+    await _open(id);
   }
 
   @override
   Widget build(BuildContext context) {
+    final world = _worlds[_tab];
+    final shown = [
+      for (final g in _guilds)
+        if (world.isEmpty || g.world == world) g
+    ];
+    final mine = [
+      for (final g in shown)
+        if (g.mine) g
+    ];
+    final others = [
+      for (final g in shown)
+        if (!g.mine) g
+    ];
     return WBScaffold(
-      backgroundColor: const Color(0xFF100E0C),
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(),
-        backgroundColor: const Color(0xFF100E0C),
-        elevation: 0,
-        title: const Row(
-          children: [
-            Icon(Icons.shield, color: Color(0xFF7C4DFF), size: 22),
-            SizedBox(width: 8),
-            Text(
-              'Gilden',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-        iconTheme: const IconThemeData(color: Colors.white),
-      ),
+      world: widget.world,
+      appBar: widget.ownPage
+          ? WBGlassAppBar(world: widget.world, title: 'Gilden')
+          : null,
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: _openCreateDialog,
-        backgroundColor: const Color(0xFF7C4DFF),
-        foregroundColor: Colors.white,
+        heroTag: 'guild_${widget.world.name}_${widget.ownPage}',
+        onPressed: _create,
+        backgroundColor: _accent,
+        foregroundColor: Colors.black,
         icon: const Icon(Icons.add),
-        label: const Text('Gilde erstellen'),
+        label: const Text('Gilde gründen'),
       ),
-      body: Column(
-        children: [
-          _buildFilterRow(),
-          Expanded(child: _buildBody()),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFilterRow() {
-    final filters = ['alle', 'materie', 'energie', 'vorhang', 'ursprung'];
-    final labels = {
-      'alle': 'Alle',
-      'materie': 'Materie',
-      'energie': 'Energie',
-      'vorhang': 'Vorhang',
-      'ursprung': 'Ursprung',
-    };
-    return SizedBox(
-      height: 52,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        itemCount: filters.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
-        itemBuilder: (context, i) {
-          final f = filters[i];
-          final selected = _filterWorld == f;
-          final color = f == 'alle' ? const Color(0xFF607D8B) : _worldColor(f);
-          return FilterChip(
-            label: Text(
-              labels[f]!,
-              style: TextStyle(
-                color: selected ? Colors.white : Colors.white70,
-                fontSize: 14,
-                fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-              ),
-            ),
-            selected: selected,
-            onSelected: (_) {
-              setState(() => _filterWorld = f);
-              _loadGuilds();
-            },
-            backgroundColor: const Color(0xFF201B18),
-            selectedColor: color.withOpacity(0.7),
-            checkmarkColor: Colors.white,
-            side: BorderSide(
-              color: selected ? color : Colors.white24,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildBody() {
-    if (_loading) return _buildSkeleton();
-    if (_error != null) return _buildError();
-    if (_guilds.isEmpty) return _buildEmpty();
-    return RefreshIndicator(
-      onRefresh: _loadGuilds,
-      color: const Color(0xFF7C4DFF),
-      backgroundColor: const Color(0xFF201B18),
-      child: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
-        itemCount: _guilds.length,
-        itemBuilder: (context, i) => _GuildCard(
-          guild: _guilds[i],
-          joining: _joiningMap[_guilds[i]['id']] == true,
-          onJoin: () => _joinGuild(_guilds[i]),
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  GuildDetailScreen(guildId: _guilds[i]['id'] as String),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSkeleton() {
-    return AnimatedBuilder(
-      animation: _skeletonAnim,
-      builder: (context, _) {
-        return ListView.builder(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-          itemCount: 3,
-          itemBuilder: (_, __) => _SkeletonCard(opacity: _skeletonAnim.value),
-        );
-      },
-    );
-  }
-
-  Widget _buildError() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      body: RefreshIndicator(
+        color: _accent,
+        onRefresh: _load,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(kWBMargin, 4, kWBMargin, 110),
           children: [
-            const Icon(Icons.cloud_off, color: Colors.white38, size: 56),
+            WBTabs(
+              world: widget.world,
+              labels: [
+                for (final w in _worlds) w.isEmpty ? 'Alle' : wbWorldName(w)
+              ],
+              selected: _tab,
+              onSelected: (i) => setState(() => _tab = i),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+                'Eine Gilde ist eine feste Gruppe mit gemeinsamen Aufgaben. '
+                'Mitglieder gründen und leiten sie selbst.',
+                style: guildSoft),
             const SizedBox(height: 16),
-            Text(
-              'Fehler beim Laden der Gilden',
-              style: const TextStyle(color: Colors.white70, fontSize: 16),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              _error!,
-              style: const TextStyle(color: Colors.white60, fontSize: 14),
-              textAlign: TextAlign.center,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: _loadGuilds,
-              icon: const Icon(Icons.refresh),
-              label: const Text('Erneut versuchen'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF7C4DFF),
-                foregroundColor: Colors.white,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmpty() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.shield_outlined, color: Colors.white24, size: 72),
-            const SizedBox(height: 16),
-            const WBEmptyText(
-              'Keine Gilden gefunden',
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            const WBEmptyText.hint(
-              'Sei der Erste und gründe eine Gilde!',
-              style: TextStyle(color: Colors.white60, fontSize: 14),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: _openCreateDialog,
-              icon: const Icon(Icons.add),
-              label: const Text('Gilde erstellen'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF7C4DFF),
-                foregroundColor: Colors.white,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Guild card
-// ---------------------------------------------------------------------------
-
-class _GuildCard extends StatelessWidget {
-  final Map<String, dynamic> guild;
-  final bool joining;
-  final VoidCallback onJoin;
-  final VoidCallback onTap;
-
-  const _GuildCard({
-    required this.guild,
-    required this.joining,
-    required this.onJoin,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final name = guild['name'] as String? ?? 'Unbenannte Gilde';
-    final description = guild['description'] as String? ?? '';
-    final world = guild['world'] as String?;
-    final memberCount = guild['member_count'] as int? ?? 0;
-    final maxMembers = guild['max_members'] as int? ?? 20;
-    final emblemIcon = guild['emblem_icon'] as String?;
-    final emblemColorHex = guild['emblem_color'] as String?;
-    final isPublic = guild['is_public'] as bool? ?? true;
-
-    final emblemColor = _parseColor(emblemColorHex) ?? _worldColor(world);
-    final wColor = _worldColor(world);
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        decoration: WBBoxDecoration(
-          color: const Color(0xFF181512),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: wColor.withOpacity(0.25)),
-          boxShadow: [
-            BoxShadow(
-              color: wColor.withOpacity(0.08),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Emblem
-              Container(
-                width: 52,
-                height: 52,
-                decoration: WBCoinDecoration(Color(0xFF8A6A2E)),
-                child: Icon(
-                  _emblemIcon(emblemIcon),
-                  color: WBCoinDecoration.ink,
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: 12),
-              // Content
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            name,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        if (!isPublic)
-                          const Padding(
-                            padding: EdgeInsets.only(left: 6),
-                            child: Icon(Icons.lock,
-                                size: 14, color: Colors.white38),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        // World chip
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: WBBoxDecoration(
-                            color: wColor.withOpacity(0.15),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: wColor.withOpacity(0.4)),
-                          ),
-                          child: Text(
-                            _worldLabel(world),
-                            style: TextStyle(
-                              color: wColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        // Member count
-                        Icon(Icons.group, size: 13, color: Colors.white54),
-                        const SizedBox(width: 3),
-                        Text(
-                          '$memberCount/$maxMembers',
-                          style: const TextStyle(
-                            color: Colors.white54,
-                            fontSize: 14,
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (description.isNotEmpty) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        description,
-                        style: const TextStyle(
-                          color: Colors.white60,
-                          fontSize: 14,
-                          height: 1.4,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: joining
-                          ? const SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Color(0xFF7C4DFF),
-                              ),
-                            )
-                          : TextButton(
-                              onPressed: onJoin,
-                              style: TextButton.styleFrom(
-                                foregroundColor: wColor,
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 14, vertical: 6),
-                                backgroundColor: wColor.withOpacity(0.1),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(20),
-                                  side: BorderSide(
-                                      color: wColor.withOpacity(0.4)),
-                                ),
-                                minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.padded,
-                              ),
-                              child: const Text(
-                                'Beitreten',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                    ),
-                  ],
-                ),
-              ),
+            if (_loading)
+              const Padding(
+                padding: EdgeInsets.only(top: 60),
+                child: WBLoading(),
+              )
+            else if (_error != null && _guilds.isEmpty)
+              GuildNote(
+                _error!,
+                accent: _accent,
+                action: 'Nochmal laden',
+                onTap: () {
+                  setState(() => _loading = true);
+                  _load();
+                },
+              )
+            else if (shown.isEmpty)
+              GuildNote(
+                  world.isEmpty
+                      ? 'Noch keine Gilde. Gründe die erste.'
+                      : 'In ${wbWorldName(world)} gibt es noch keine Gilde. '
+                          'Gründe die erste.',
+                  accent: _accent)
+            else ...[
+              if (mine.isNotEmpty) ...[
+                _title('Deine Gilden'),
+                for (final g in mine) _card(g, world.isEmpty),
+              ],
+              if (others.isNotEmpty) ...[
+                _title(mine.isEmpty ? 'Gilden' : 'Weitere Gilden'),
+                for (final g in others) _card(g, world.isEmpty),
+              ],
             ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Color? _parseColor(String? hex) {
-    if (hex == null || hex.isEmpty) return null;
-    final cleaned = hex.replaceAll('#', '');
-    if (cleaned.length == 6) {
-      try {
-        return Color(int.parse('FF$cleaned', radix: 16));
-      } catch (_) {
-        return null;
-      }
-    }
-    if (cleaned.length == 8) {
-      try {
-        return Color(int.parse(cleaned, radix: 16));
-      } catch (_) {
-        return null;
-      }
-    }
-    return null;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Skeleton card
-// ---------------------------------------------------------------------------
-
-class _SkeletonCard extends StatelessWidget {
-  final double opacity;
-  const _SkeletonCard({required this.opacity});
-
-  @override
-  Widget build(BuildContext context) {
-    return Opacity(
-      opacity: opacity,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(14),
-        decoration: WBBoxDecoration(
-          color: const Color(0xFF181512),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white12),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white12,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    height: 14,
-                    width: 140,
-                    decoration: WBBoxDecoration(
-                      color: Colors.white12,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    height: 10,
-                    width: 80,
-                    decoration: WBBoxDecoration(
-                      color: Colors.white12,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    height: 10,
-                    decoration: WBBoxDecoration(
-                      color: Colors.white12,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Container(
-                    height: 10,
-                    width: 180,
-                    decoration: WBBoxDecoration(
-                      color: Colors.white12,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ],
         ),
       ),
     );
   }
-}
 
-// ---------------------------------------------------------------------------
-// Create guild bottom sheet
-// ---------------------------------------------------------------------------
+  Widget _title(String text) => Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 10),
+        child: Semantics(header: true, child: Text(text, style: guildHeading)),
+      );
 
-class _CreateGuildSheet extends StatefulWidget {
-  final VoidCallback onCreated;
-  const _CreateGuildSheet({required this.onCreated});
-
-  @override
-  State<_CreateGuildSheet> createState() => _CreateGuildSheetState();
-}
-
-class _CreateGuildSheetState extends State<_CreateGuildSheet> {
-  final _supabase = Supabase.instance.client;
-  final _formKey = GlobalKey<FormState>();
-
-  final _nameController = TextEditingController();
-  final _descController = TextEditingController();
-
-  String _selectedWorld = 'materie';
-  double _maxMembers = 20;
-  Color _emblemColor = const Color(0xFF7C4DFF);
-  bool _isPublic = true;
-  bool _submitting = false;
-
-  // Simple color swatches
-  static const _swatches = [
-    Color(0xFFE53935), // materie red
-    Color(0xFF7C4DFF), // energie purple
-    Color(0xFFEBBE3A), // vorhang gold
-    Color(0xFF00E9BB), // ursprung cyan
-    Color(0xFF2196F3), // blue
-    Color(0xFF4CAF50), // green
-    Color(0xFFFF9800), // orange
-    Color(0xFFE91E63), // pink
-    Color(0xFFAD22C5), // deep purple
-    Color(0xFF00D3ED), // teal
-  ];
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _descController.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
-    final user = _supabase.auth.currentUser;
-    if (user == null) {
-      _showSnack('Du musst eingeloggt sein.');
-      return;
-    }
-
-    setState(() => _submitting = true);
-    try {
-      final colorHex =
-          '#${_emblemColor.value.toRadixString(16).substring(2).toUpperCase()}';
-      await _supabase.from('guilds').insert({
-        'name': _nameController.text.trim(),
-        'description': _descController.text.trim(),
-        'world': _selectedWorld,
-        'leader_id': user.id,
-        'max_members': _maxMembers.round(),
-        'emblem_color': colorHex,
-        'emblem_icon': 'shield',
-        'is_public': _isPublic,
-        'member_count': 1,
-      });
-      if (mounted) {
-        Navigator.pop(context);
-        widget.onCreated();
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Gilde erfolgreich erstellt!'),
-            backgroundColor: Color(0xFF201B18),
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) _showSnack('Fehler: ${wbErrorText(e)}');
-    } finally {
-      if (mounted) setState(() => _submitting = false);
-    }
-  }
-
-  void _showSnack(String msg) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(msg),
-        backgroundColor: const Color(0xFF201B18),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final bottomPadding = MediaQuery.of(context).viewInsets.bottom;
-    final wColor = _worldColor(_selectedWorld);
-
-    return Container(
-      margin: const EdgeInsets.fromLTRB(0, 60, 0, 0),
-      decoration: const WBBoxDecoration(
-        color: Color(0xFF181512),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Handle
-          Container(
-            margin: const EdgeInsets.only(top: 12),
-            width: 40,
-            height: 4,
-            decoration: WBBoxDecoration(
-              color: Colors.white24,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          // Title
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Row(
+  Widget _card(Guild g, bool withWorld) {
+    final state = g.iLead
+        ? 'Du leitest sie'
+        : g.mine
+            ? 'Du bist dabei'
+            : g.requested
+                ? 'Anfrage läuft'
+                : g.full
+                    ? 'Voll'
+                    : g.open
+                        ? 'Offen für alle'
+                        : 'Auf Anfrage';
+    return Padding(
+      key: ValueKey(g.id),
+      padding: const EdgeInsets.only(bottom: 12),
+      child: WBPanel(
+        world: widget.world,
+        padding: const EdgeInsets.all(14),
+        onTap: () => _open(g.id),
+        child: Row(children: [
+          GuildEmblem(icon: g.icon, color: g.color),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.shield, color: wColor, size: 22),
-                const SizedBox(width: 10),
-                const Text(
-                  'Neue Gilde gründen',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                PlainText(g.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: guildText.copyWith(
+                        fontSize: 17, fontWeight: FontWeight.w600)),
+                if (g.description.isNotEmpty)
+                  PlainText(g.description,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: guildSoft.copyWith(color: Colors.white70)),
+                const SizedBox(height: 4),
+                Text(
+                    [
+                      if (withWorld) wbWorldName(g.world),
+                      '${g.members} von ${g.places} Plätzen',
+                      state,
+                      if (g.running > 0)
+                        g.running == 1
+                            ? '1 Aufgabe läuft'
+                            : '${g.running} Aufgaben laufen',
+                    ].join(', '),
+                    style: guildSoft),
               ],
             ),
           ),
-          const Divider(color: Colors.white12, height: 1),
-          // Scrollable form
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, 16 + bottomPadding),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Name
-                    _sectionLabel('Name der Gilde'),
-                    const SizedBox(height: 6),
-                    TextFormField(
-                      controller: _nameController,
-                      style: const TextStyle(color: Colors.white),
-                      decoration: _inputDecoration('z.B. Lichtwächter'),
-                      validator: (v) {
-                        if (v == null || v.trim().isEmpty) {
-                          return 'Bitte einen Namen eingeben';
-                        }
-                        if (v.trim().length < 3) {
-                          return 'Mindestens 3 Zeichen';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 16),
+          const Icon(Icons.chevron_right_rounded, color: Colors.white60),
+        ]),
+      ),
+    );
+  }
+}
 
-                    // Description
-                    _sectionLabel('Beschreibung (optional)'),
-                    const SizedBox(height: 6),
-                    TextFormField(
-                      controller: _descController,
-                      style: const TextStyle(color: Colors.white),
-                      decoration:
-                          _inputDecoration('Worum geht es in eurer Gilde?'),
-                      maxLines: 3,
-                    ),
-                    const SizedBox(height: 16),
+/// Starts a guild or changes [guild]. Closes with the id once it is stored.
+class GuildForm extends StatefulWidget {
+  const GuildForm({
+    super.key,
+    required this.accent,
+    required this.world,
+    required this.service,
+    this.guild,
+  });
 
-                    // World
-                    _sectionLabel('Welt'),
-                    const SizedBox(height: 6),
-                    Container(
-                      decoration: WBBoxDecoration(
-                        color: const Color(0xFF100E0C),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.white24),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<String>(
-                          value: _selectedWorld,
-                          dropdownColor: const Color(0xFF181512),
-                          isExpanded: true,
-                          iconEnabledColor: Colors.white54,
-                          style: const TextStyle(color: Colors.white),
-                          items: const [
-                            DropdownMenuItem(
-                                value: 'materie', child: Text('Materie')),
-                            DropdownMenuItem(
-                                value: 'energie', child: Text('Energie')),
-                            DropdownMenuItem(
-                                value: 'vorhang', child: Text('Vorhang')),
-                            DropdownMenuItem(
-                                value: 'ursprung', child: Text('Ursprung')),
-                          ],
-                          onChanged: (v) {
-                            if (v != null) {
-                              setState(() => _selectedWorld = v);
-                            }
-                          },
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
+  final Color accent;
+  final String world;
+  final GuildService service;
+  final Guild? guild;
 
-                    // Max members
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        _sectionLabel('Max. Mitglieder'),
-                        Text(
-                          '${_maxMembers.round()}',
-                          style: TextStyle(
-                            color: wColor,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    SliderTheme(
-                      data: SliderTheme.of(context).copyWith(
-                        activeTrackColor: wColor,
-                        thumbColor: wColor,
-                        inactiveTrackColor: Colors.white12,
-                        overlayColor: wColor.withOpacity(0.2),
-                      ),
-                      child: Slider(
-                        value: _maxMembers,
-                        min: 6,
-                        max: 50,
-                        divisions: 44,
-                        onChanged: (v) => setState(() => _maxMembers = v),
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
-                        Text('6',
-                            style:
-                                TextStyle(color: Colors.white60, fontSize: 14)),
-                        Text('50',
-                            style:
-                                TextStyle(color: Colors.white60, fontSize: 14)),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
+  @override
+  State<GuildForm> createState() => _GuildFormState();
+}
 
-                    // Emblem color
-                    _sectionLabel('Gildenfarbe'),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: _swatches.map((c) {
-                        final selected = _emblemColor == c;
-                        return GestureDetector(
-                          onTap: () => setState(() => _emblemColor = c),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            width: 34,
-                            height: 34,
-                            decoration: BoxDecoration(
-                              color: c,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: selected
-                                    ? Colors.white
-                                    : Colors.transparent,
-                                width: selected ? 3 : 0,
-                              ),
-                              boxShadow: selected
-                                  ? [
-                                      BoxShadow(
-                                        color: c.withOpacity(0.6),
-                                        blurRadius: 8,
-                                      )
-                                    ]
-                                  : null,
-                            ),
-                            child: selected
-                                ? const Icon(Icons.check,
-                                    color: Colors.white, size: 18)
-                                : null,
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                    const SizedBox(height: 16),
+class _GuildFormState extends State<GuildForm> {
+  late final _name = TextEditingController(text: widget.guild?.name);
+  late final _about = TextEditingController(text: widget.guild?.description);
+  late String _world = widget.guild?.world ?? widget.world;
+  late int _places = (widget.guild?.places ?? 12).clamp(2, 50).toInt();
+  late bool _free = widget.guild?.open ?? true;
+  late String _icon = widget.guild?.icon ?? guildIconNames.keys.first;
+  late String _color = widget.guild?.color ?? guildColorNames.keys.first;
+  bool _busy = false;
+  String? _problem;
 
-                    // Public toggle
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _sectionLabel('Öffentliche Gilde'),
-                            const Text(
-                              'Jeder kann beitreten',
-                              style: TextStyle(
-                                  color: Colors.white60, fontSize: 14),
-                            ),
-                          ],
-                        ),
-                        Switch(
-                          value: _isPublic,
-                          onChanged: (v) => setState(() => _isPublic = v),
-                          activeColor: wColor,
-                          inactiveTrackColor: Colors.white12,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
+  @override
+  void dispose() {
+    _name.dispose();
+    _about.dispose();
+    super.dispose();
+  }
 
-                    // Submit
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: _submitting ? null : _submit,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: wColor,
-                          foregroundColor: Colors.white,
-                          disabledBackgroundColor: wColor.withOpacity(0.4),
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: WBSlabShape(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: _submitting
-                            ? const SizedBox(
-                                width: 22,
-                                height: 22,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : const Text(
-                                'Gilde gründen',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
-                ),
+  Future<void> _save() async {
+    if (_name.text.trim().length < 3) {
+      setState(() => _problem = 'Der Name braucht mindestens drei Zeichen.');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _problem = null;
+    });
+    final draft = GuildDraft(
+      name: _name.text,
+      description: _about.text,
+      places: _places,
+      open: _free,
+      icon: _icon,
+      color: _color,
+    );
+    try {
+      final old = widget.guild;
+      if (old == null) {
+        final id = await widget.service.create(_world, draft);
+        if (mounted) Navigator.pop(context, id);
+      } else {
+        await widget.service.edit(old.id, draft);
+        if (mounted) Navigator.pop(context, old.id);
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _problem = guildErrorText(e);
+      });
+    }
+  }
+
+  Widget _pick(
+          {required String label,
+          required bool on,
+          required VoidCallback tap,
+          required Widget child}) =>
+      Semantics(
+        button: true,
+        selected: on,
+        label: label,
+        onTap: _busy ? null : tap,
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: _busy ? null : tap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            width: 48,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                  color: on ? widget.accent : Colors.white12,
+                  width: on ? 2 : 1),
+            ),
+            child: child,
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final fresh = widget.guild == null;
+    // A sign or colour from before stays choosable.
+    final icons = {
+      ...guildIconNames.keys,
+      if (widget.guild != null) widget.guild!.icon,
+    };
+    final colors = {
+      ...guildColorNames.keys,
+      if (widget.guild != null) widget.guild!.color,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(fresh ? 'Gilde gründen' : 'Gilde ändern', style: guildHeading),
+        const SizedBox(height: 4),
+        const Text('Den Namen und die Beschreibung sehen alle.',
+            style: guildSoft),
+        const SizedBox(height: 14),
+        TextField(
+          controller: _name,
+          maxLength: 40,
+          enabled: !_busy,
+          style: guildText,
+          decoration: guildField('Name'),
+        ),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _about,
+          maxLength: 300,
+          minLines: 2,
+          maxLines: 5,
+          enabled: !_busy,
+          style: guildText,
+          decoration: guildField('Worum geht es?'),
+        ),
+        if (fresh) ...[
+          const GuildLabel('Welt'),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final w in wbWorldKeys)
+              GuildChoice(
+                label: wbWorldName(w),
+                selected: _world == w,
+                accent: widget.accent,
+                onTap: _busy ? null : () => setState(() => _world = w),
               ),
+          ]),
+        ],
+        GuildLabel('Platz für $_places Mitglieder'),
+        Slider(
+          value: _places.toDouble(),
+          min: 2,
+          max: 50,
+          divisions: 48,
+          activeColor: widget.accent,
+          semanticFormatterCallback: (v) => '${v.round()} Mitglieder',
+          onChanged:
+              _busy ? null : (v) => setState(() => _places = v.round()),
+        ),
+        Row(children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Offen für alle', style: guildText),
+                Text(
+                    _free
+                        ? 'Wer mitmachen will, ist sofort dabei.'
+                        : 'Du entscheidest bei jeder Anfrage. Wer dabei ist, '
+                            'sehen nur Mitglieder und das Team.',
+                    style: guildSoft),
+              ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _sectionLabel(String text) {
-    return Text(
-      text,
-      style: const TextStyle(
-        color: Colors.white70,
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-      ),
-    );
-  }
-
-  InputDecoration _inputDecoration(String hint) {
-    return InputDecoration(
-      hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white60),
-      filled: true,
-      fillColor: const Color(0x66000000),
-      border: WBInsetBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Colors.white24),
-      ),
-      enabledBorder: WBInsetBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Colors.white24),
-      ),
-      focusedBorder: WBInsetBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF7C4DFF)),
-      ),
-      errorBorder: WBInsetBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFE53935)),
-      ),
-      focusedErrorBorder: WBInsetBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFE53935)),
-      ),
-      errorStyle: const TextStyle(color: Color(0xFFE53935)),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          const SizedBox(width: 12),
+          Semantics(
+            label: 'Offen für alle',
+            child: Switch(
+              value: _free,
+              onChanged: _busy ? null : (v) => setState(() => _free = v),
+            ),
+          ),
+        ]),
+        const GuildLabel('Zeichen'),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final i in icons)
+            _pick(
+              label: guildIconNames[i] ?? 'Bisheriges Zeichen',
+              on: _icon == i,
+              tap: () => setState(() => _icon = i),
+              child: Icon(guildIcon(i),
+                  color: _icon == i ? guildColor(_color) : Colors.white60),
+            ),
+        ]),
+        const GuildLabel('Farbe'),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final c in colors)
+            _pick(
+              label: guildColorNames[c] ?? 'Bisherige Farbe',
+              on: _color == c,
+              tap: () => setState(() => _color = c),
+              child: CircleAvatar(radius: 12, backgroundColor: guildColor(c)),
+            ),
+        ]),
+        if (_problem != null) GuildProblem(_problem!),
+        const SizedBox(height: 18),
+        GuildButton(
+          _busy
+              ? 'Wird gespeichert'
+              : fresh
+                  ? 'Gründen'
+                  : 'Speichern',
+          accent: widget.accent,
+          onTap: _busy ? null : _save,
+        ),
+      ],
     );
   }
 }

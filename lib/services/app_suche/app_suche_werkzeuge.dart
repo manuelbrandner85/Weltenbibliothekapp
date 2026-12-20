@@ -30,6 +30,7 @@ import '../../screens/profile_settings_screen.dart';
 import '../../screens/settings/push_preferences_screen.dart';
 import '../../screens/shared/akten/akten_screen.dart';
 import '../../screens/shared/erklaert/erklaert_screen.dart';
+import '../../screens/shared/guild_list_screen.dart';
 import '../../screens/shared/lehre_screens.dart';
 import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/notification_center_screen.dart';
@@ -153,6 +154,8 @@ List<SuchTreffer> _seitenDerWelt(WBWorld w) {
         'Nachricht Gespräch'),
     _w(welt, 'Beiträge $name', 'Was andere teilen',
         () => WorldPostsScreen(world: w, ownPage: true), 'Community'),
+    _w(welt, 'Gilden $name', 'Feste Gruppen mit gemeinsamen Aufgaben',
+        () => GuildListScreen(world: w, ownPage: true), 'Gruppe Gemeinschaft'),
     _w(welt, 'Gespeichert $name', 'Was du dir gemerkt hast',
         () => WorldSavedScreen(world: w), 'Lesezeichen Merkliste'),
   ];

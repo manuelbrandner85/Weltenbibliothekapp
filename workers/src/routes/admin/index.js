@@ -2,10 +2,12 @@ import { requireAdmin } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { storeNotice } from '../../lib/notices.js';
 import { SUPABASE_URL, jsonResponse } from '../../lib/http.js';
+import { handleAdminBlockChange } from './block-change.js';
 import { handleAdminConfig } from './config.js';
 import { handleAdminContent } from './content.js';
 import { handleAdminDashboard } from './dashboard.js';
 import { handleAdminGodmode } from './godmode.js';
+import { handleAdminGuilds } from './guilds.js';
 import { handleAdminKarten } from './karten.js';
 import { handleAdminMisc } from './misc.js';
 import { handleAdminPodcast } from './podcast.js';
@@ -81,6 +83,16 @@ export async function handleAdminRoutes(request, env, ctx, url, path, method) {
         : Promise.resolve({ inApp: false, push: false }));
       {
         const _r = await handleAdminDashboard(request, env, ctx, url, path, method, caller, svcKey, svcHeaders, pushNotif);
+        if (_r !== NO_MATCH) return _r;
+      }
+
+      {
+        const _r = await handleAdminBlockChange(request, env, url, path, method, caller, svcHeaders, pushNotif);
+        if (_r !== NO_MATCH) return _r;
+      }
+
+      {
+        const _r = await handleAdminGuilds(request, path, method, caller, svcHeaders, pushNotif);
         if (_r !== NO_MATCH) return _r;
       }
 

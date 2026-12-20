@@ -79,7 +79,15 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
       _active.clear();
       for (final r in rows) {
         final scope = r['scope'] as String?;
-        if (scope != null) _active[scope] = r;
+        if (scope == null) continue;
+        // A block that is over counts as none.
+        if (ActiveBlock.parse({
+          'restrictions': [r]
+        }, DateTime.now())
+            .isEmpty) {
+          continue;
+        }
+        _active[scope] = r;
       }
       _all = _active.containsKey('all');
       _loading = false;
@@ -87,16 +95,9 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
   }
 
   String _expiryLabel(Map<String, dynamic> row) {
-    if (row['is_permanent'] == true || row['expires_at'] == null) {
-      return 'permanent';
-    }
-    final exp = DateTime.tryParse(row['expires_at'] as String? ?? '');
-    if (exp == null) return '';
-    final diff = exp.difference(DateTime.now());
-    if (diff.isNegative) return 'abgelaufen';
-    if (diff.inDays > 0) return 'noch ${diff.inDays}d';
-    if (diff.inHours > 0) return 'noch ${diff.inHours}h';
-    return 'noch ${diff.inMinutes}min';
+    if (row['is_permanent'] == true) return 'dauerhaft';
+    return blockUntilText(
+        DateTime.tryParse('${row['expires_at'] ?? ''}')?.toLocal());
   }
 
   Future<void> _applyNew() async {
@@ -140,6 +141,28 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
     } else {
       _toast('Aufheben fehlgeschlagen');
     }
+  }
+
+  Future<void> _change(String scope) async {
+    final row = _active[scope];
+    if (row == null) return;
+    final blocks = ActiveBlock.parse({
+      'restrictions': [row]
+    }, DateTime.now());
+    if (blocks.isEmpty) {
+      _toast('Diese Sperre ist schon vorbei.');
+      await _load();
+      return;
+    }
+    final changed = await showBlockChange(context,
+        name: widget.user.displayName ?? widget.user.username,
+        accountId: widget.user.userId,
+        block: blocks.first,
+        isProfileId: true);
+    if (!changed || !mounted) return;
+    _toast('Die Sperre ist geändert');
+    widget.onChanged();
+    await _load();
   }
 
   void _toast(String m) {
@@ -190,9 +213,8 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
                   ]),
                   const SizedBox(height: 4),
                   const Text(
-                    'Wähle einzelne Bereiche oder Vollsperrung. Bestehende '
-                    'Sperren werden mit Ablauf angezeigt und können aufgehoben '
-                    'werden.',
+                    'Wähle einzelne Bereiche oder Vollsperrung. Laufende '
+                    'Sperren kannst du ändern oder aufheben.',
                     style: TextStyle(color: Colors.white60, fontSize: 12),
                   ),
                   const SizedBox(height: 16),
@@ -300,23 +322,38 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
         border: Border.all(
             color: _all ? Colors.red.withValues(alpha: 0.5) : Colors.white12),
       ),
-      child: SwitchListTile(
-        value: _all,
-        onChanged: (v) => setState(() => _all = v),
-        activeColor: Colors.red,
-        title: const Text('🚫 Vollsperrung (alles)',
+      child: Column(children: [
+        SwitchListTile(
+          value: _all,
+          onChanged: (v) => setState(() => _all = v),
+          activeColor: Colors.red,
+          title: const Text('🚫 Vollsperrung (alles)',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14)),
+          subtitle: Text(
+            active
+                ? 'Gesperrt ${_expiryLabel(_active['all']!)}'
+                : 'Sperrt die ganze App',
             style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-                fontSize: 14)),
-        subtitle: Text(
-          active
-              ? 'Aktiv - ${_expiryLabel(_active['all']!)}'
-              : 'Sperrt die ganze App',
-          style: TextStyle(
-              color: active ? Colors.redAccent : Colors.white60, fontSize: 12),
+                color: active ? Colors.redAccent : Colors.white60,
+                fontSize: 12),
+          ),
         ),
-      ),
+        if (active)
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: TextButton(
+                onPressed: _busy ? null : () => _change('all'),
+                child: const Text('Sperre ändern',
+                    style: TextStyle(color: Colors.tealAccent, fontSize: 14)),
+              ),
+            ),
+          ),
+      ]),
     );
   }
 
@@ -343,16 +380,23 @@ class _RestrictionSheetState extends State<_RestrictionSheet> {
         title: Text(label,
             style: const TextStyle(color: Colors.white, fontSize: 13)),
         subtitle: active
-            ? Text('Aktiv - ${_expiryLabel(_active[key]!)}',
+            ? Text('Gesperrt ${_expiryLabel(_active[key]!)}',
                 style:
                     const TextStyle(color: Colors.orangeAccent, fontSize: 12))
             : null,
         trailing: active
-            ? TextButton(
-                onPressed: _busy ? null : () => _lift(key),
-                child: const Text('Aufheben',
-                    style: TextStyle(color: Colors.tealAccent, fontSize: 12)),
-              )
+            ? Row(mainAxisSize: MainAxisSize.min, children: [
+                TextButton(
+                  onPressed: _busy ? null : () => _change(key),
+                  child: const Text('Ändern',
+                      style: TextStyle(color: Colors.tealAccent, fontSize: 13)),
+                ),
+                TextButton(
+                  onPressed: _busy ? null : () => _lift(key),
+                  child: const Text('Aufheben',
+                      style: TextStyle(color: Colors.tealAccent, fontSize: 13)),
+                ),
+              ])
             : Checkbox(
                 value: checked,
                 onChanged: (v) => setState(() {

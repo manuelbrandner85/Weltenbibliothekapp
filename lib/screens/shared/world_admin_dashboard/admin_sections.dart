@@ -38,6 +38,9 @@ class _AdminBadges {
 
   /// Objections, deletions, returns and account links nobody answered yet.
   final int accountRequests;
+
+  /// False until the server has answered once: then 0 really means none.
+  final bool accountRequestsKnown;
   final bool maintenanceFlag;
   const _AdminBadges({
     this.openReports = 0,
@@ -45,6 +48,7 @@ class _AdminBadges {
     this.failedPushes = 0,
     this.pendingVideos = 0,
     this.accountRequests = 0,
+    this.accountRequestsKnown = false,
     this.maintenanceFlag = false,
   });
 }
@@ -78,6 +82,9 @@ class _AdminSectionCtx {
 
 class _AdminSectionDef {
   final String key;
+
+  /// Key from [_adminGroups], or 'start' for a tile of its own on the start
+  /// page.
   final String group;
   final IconData icon;
   final String title;
@@ -133,14 +140,14 @@ const List<_AdminGroupDef> _adminGroups = [
   _AdminGroupDef(
     key: 'kommunikation',
     title: 'Kommunikation',
-    subtitle: 'Mitteilungen aufs Handy und Ankündigungen',
+    subtitle: 'Mitteilungen aufs Handy und geplante Nachrichten',
     icon: Icons.notifications_active_rounded,
     image: 'assets/images/tools/materie_telefon.webp',
   ),
   _AdminGroupDef(
     key: 'system',
     title: 'System',
-    subtitle: 'Zustand, Updates, Schalter und Protokoll',
+    subtitle: 'Zustand, Updates, Infokarten und Protokoll',
     icon: Icons.monitor_heart_rounded,
     image: 'assets/images/tools/materie_werkzeuge.webp',
   ),
@@ -238,21 +245,37 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     build: (c) => WissenLueckenSection(accent: c.accentBright),
   ),
 
+  // ── Start page ─────────────────────────────────────────────────────────
+  _AdminSectionDef(
+    key: 'account_requests',
+    group: 'start',
+    icon: Icons.inbox_rounded,
+    title: 'Anträge',
+    subtitle: 'Einspruch gegen eine Sperre, Rückkehr, Konto löschen oder '
+        'verknüpfen, gesperrte Namen',
+    visible: AppRoles.canBanUsers,
+    badge: (b) => b.accountRequests,
+    build: (c) => _AccountRequestsSection(
+        accent: c.accent,
+        accentBright: c.accentBright,
+        onChanged: c.onBadgesChanged),
+  ),
+
   // ── Mitglieder ─────────────────────────────────────────────────────────
   _AdminSectionDef(
     key: 'users',
     group: 'mitglieder',
     icon: Icons.manage_accounts_rounded,
     title: 'Nutzer',
-    subtitle: 'Suchen, sperren, Rollen, Anträge und Notizen',
+    subtitle: 'Suchen, sperren, Rollen und Notizen',
     visible: AppRoles.canViewUserList,
-    badge: (b) => b.accountRequests,
     build: (c) => _UsersTab(
         key: ValueKey('users-${c.userQuery.isEmpty ? '_' : c.userQuery}'),
         world: 'all',
         admin: c.admin,
         accent: c.accent,
         accentBright: c.accentBright,
+        onOpenRequests: () => c.open('account_requests'),
         initialQuery: c.userQuery),
   ),
   _AdminSectionDef(
@@ -356,8 +379,8 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     key: 'announcements',
     group: 'kommunikation',
     icon: Icons.announcement_rounded,
-    title: 'Ankündigungen',
-    subtitle: 'Hinweise in der App planen und verwalten',
+    title: 'Geplante Nachrichten',
+    subtitle: 'Nachricht in die Glocke der App, zu einer festen Zeit',
     visible: AppRoles.canCreateAnnouncements,
     build: (c) => _AnnouncementsPanel(
         accent: c.accent, accentBright: c.accentBright, admin: c.admin),
@@ -379,8 +402,8 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     key: 'flags',
     group: 'system',
     icon: Icons.toggle_on_rounded,
-    title: 'Schalter',
-    subtitle: 'Gespeicherte Ein/Aus-Schalter mit Protokoll',
+    title: 'Infokarten und Wartung',
+    subtitle: 'Karte oben in einer Welt und die Wartung an- oder ausschalten',
     visible: AppRoles.canCreateAnnouncements,
     build: (c) => _FeatureFlagsPanel(
         accent: c.accent, accentBright: c.accentBright, admin: c.admin),
@@ -422,6 +445,31 @@ List<_AdminSectionDef> _visibleSections(String? role, {String? group}) =>
     _adminSectionRegistry
         .where((s) => s.visible(role) && (group == null || s.group == group))
         .toList();
+
+/// Other words people look for, so the search finds an area by them too.
+const Map<String, String> _adminSectionWords = {
+  'account_requests': 'Antrag Einspruch Reaktivierung Löschung Blacklist',
+  'users': 'Sperre Mitglieder Personen Bann',
+  'username_requests': 'Umbenennen Nutzername',
+  'push': 'Push Benachrichtigung',
+  'announcements': 'Ankündigung Hinweis Termin planen Glocke',
+  'flags': 'Schalter Hinweis Banner Wartungsarbeiten',
+  'system': 'Server Update Störung',
+  'audit': 'Verlauf Log',
+};
+
+/// Areas of this [role] whose name, line or other words fit [query].
+List<_AdminSectionDef> _searchSections(String query, String? role) => [
+      for (final s in _visibleSections(role))
+        if (sucheTrifft(query.toLowerCase(),
+            [s.title, s.subtitle, _adminSectionWords[s.key]]))
+          s,
+    ];
+
+/// Titles the admin search finds for [query] (tests).
+@visibleForTesting
+List<String> adminSectionTitles(String query, String? role) =>
+    [for (final s in _searchSections(query, role)) s.title];
 
 /// Names only what this role can open in the group.
 String _groupSubtitle(_AdminGroupDef g, String? role) {

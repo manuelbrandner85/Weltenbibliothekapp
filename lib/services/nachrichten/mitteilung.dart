@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';
 import '../../screens/mein_wissen/forschungsraeume_screen.dart';
 import '../../screens/mein_wissen/themen_wache_screen.dart';
+import '../../screens/shared/guild_detail_screen.dart';
 import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/private_rooms_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
@@ -241,6 +242,9 @@ Future<bool> oeffneMitteilung(
       return id.isEmpty
           ? false
           : seite(WissenArtikelScreen(id: id, welt: welt));
+    case 'guild':
+      final id = '${data['guild_id'] ?? ''}';
+      return id.isEmpty ? false : seite(GuildDetailScreen(guildId: id));
     case 'follow':
       final name = '${data['follower_name'] ?? ''}';
       if (name.isEmpty) return false;

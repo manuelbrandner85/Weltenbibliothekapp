@@ -42,3 +42,9 @@ Widget adminAppErrorsPreview(Map<String, dynamic> data) =>
       padding: const EdgeInsets.all(16),
       child: _AppErrorsSection(accent: _kAdminGold, loader: (_) async => data),
     ));
+
+Widget adminRequestsPreview(List<Map<String, dynamic>> requests) =>
+    _adminPreview(_AccountRequestsSection(
+        accent: _kAdminGold,
+        accentBright: _kAdminGoldBright,
+        sample: requests));

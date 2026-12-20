@@ -9,6 +9,7 @@ import '../../core/constants/roles.dart';
 import '../../services/moderation_actions.dart';
 import '../../services/role_lookup_service.dart';
 import '../wb/wb_role_badge.dart';
+import 'block_change_sheet.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _ground = Color(0xFF12100E);
@@ -350,13 +351,20 @@ class _PersonModerationState extends State<PersonModeration> {
   }
 
   static String _areaText(Iterable<String> scopes) =>
-      scopes.map((s) => moderationAreas[s] ?? 'Anderer Bereich').join(', ');
+      scopes.map((s) => blockAreaNames[s] ?? 'Anderer Bereich').join(', ');
 
-  static String _untilText(DateTime? t) {
-    if (t == null) return 'dauerhaft';
-    String two(int n) => n.toString().padLeft(2, '0');
-    return 'bis ${two(t.day)}.${two(t.month)}. um '
-        '${two(t.hour)}:${two(t.minute)} Uhr';
+  Future<void> _change(ActiveBlock b) async {
+    final changed = await showBlockChange(context,
+        name: widget.person.name,
+        accountId: _account!,
+        block: b,
+        service: widget.service);
+    if (!changed || !mounted) return;
+    setState(() {
+      _ok = true;
+      _message = 'Die Sperre ist geändert.';
+    });
+    await _load();
   }
 
   void _toggle(String scope) => setState(() {
@@ -472,23 +480,13 @@ class _PersonModerationState extends State<PersonModeration> {
   List<Widget> _blockPart() => [
         if (_blocks.isNotEmpty) const _Heading('Gerade gesperrt'),
         for (final b in _blocks)
-          Row(
-            children: [
-              const Icon(Icons.lock_outline, color: _red, size: 20),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text('${_areaText([b.scope])}, ${_untilText(b.until)}',
-                    style: const TextStyle(color: Colors.white, fontSize: 15)),
-              ),
-              TextButton(
-                onPressed: _busy
-                    ? null
-                    : () => _run(
-                        () => widget.service.unblock(_account!, b.scope),
-                        'Die Sperre ist aufgehoben.'),
-                child: const Text('Aufheben', style: TextStyle(color: _gold)),
-              ),
-            ],
+          BlockRow(
+            block: b,
+            onChange: _busy ? null : () => _change(b),
+            onLift: _busy
+                ? null
+                : () => _run(() => widget.service.unblock(_account!, b.scope),
+                    'Die Sperre ist aufgehoben.'),
           ),
         const _Heading('Bereich sperren'),
         Wrap(

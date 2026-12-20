@@ -102,13 +102,6 @@ class _AdminHubState extends State<_AdminHub> {
           'reports',
           warning: true));
     }
-    if (_has('users') && b.accountRequests > 0) {
-      out.add(_AdminTodo(
-          Icons.inbox_rounded,
-          '${b.accountRequests} ${_plural(b.accountRequests, 'Antrag wartet', 'Anträge warten')}',
-          'users',
-          warning: true));
-    }
     if (_has('username_requests') && b.pendingUsernameRequests > 0) {
       out.add(_AdminTodo(
           Icons.badge_rounded,
@@ -141,7 +134,7 @@ class _AdminHubState extends State<_AdminHub> {
     }
     if (_has('flags') && b.maintenanceFlag) {
       out.add(const _AdminTodo(
-          Icons.toggle_on_rounded, 'Der Wartungs-Hinweis ist an', 'flags'));
+          Icons.toggle_on_rounded, 'Die Wartungskarte ist an', 'flags'));
     }
     return out;
   }
@@ -163,6 +156,10 @@ class _AdminHubState extends State<_AdminHub> {
           _heading('Braucht dich jetzt'),
           const SizedBox(height: 10),
           _todoCard(),
+          if (_has('account_requests')) ...[
+            const SizedBox(height: 12),
+            _requestsTile(),
+          ],
           if (_has('system')) ...[
             const SizedBox(height: 22),
             _heading('Zustand'),
@@ -314,6 +311,10 @@ class _AdminHubState extends State<_AdminHub> {
   Widget _todoCard() {
     final todos = _todos();
     if (todos.isEmpty) {
+      // Open requests stand right below; "all done" would be wrong then.
+      if (_has('account_requests') && widget.badges.accountRequests > 0) {
+        return const SizedBox.shrink();
+      }
       return Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -344,6 +345,25 @@ class _AdminHubState extends State<_AdminHub> {
           _todoRow(todos[i]),
         ],
       ]),
+    );
+  }
+
+  /// Requests stand here on their own, with their number, even when none is
+  /// open: objections and locked names are looked up here.
+  Widget _requestsTile() {
+    final s = _findAdminSection('account_requests')!;
+    final n = widget.badges.accountRequests;
+    final state = !widget.badges.accountRequestsKnown
+        ? 'Einspruch, Rückkehr, Konto löschen oder verknüpfen'
+        : n == 0
+            ? 'Kein Antrag offen'
+            : '$n ${_plural(n, 'Antrag wartet', 'Anträge warten')} auf dich';
+    return _AdminSectionTile(
+      icon: s.icon,
+      title: s.title,
+      subtitle: state,
+      badge: n,
+      onTap: () => widget.onOpen(s.key),
     );
   }
 
@@ -673,26 +693,48 @@ class _AdminGroupPage extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           for (final s in sections) ...[
-            _sectionTile(s),
+            _AdminSectionTile(
+              icon: s.icon,
+              title: s.title,
+              subtitle: s.subtitle,
+              badge: s.badge?.call(badges) ?? 0,
+              onTap: () => onOpen(s.key),
+            ),
             const SizedBox(height: 10),
           ],
         ],
       ),
     );
   }
+}
 
-  Widget _sectionTile(_AdminSectionDef s) {
-    final badge = s.badge?.call(badges) ?? 0;
+/// One area as a large tile: icon, name, one line and the open number.
+class _AdminSectionTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final int badge;
+  final VoidCallback onTap;
+  const _AdminSectionTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.badge = 0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: '${s.title}. ${s.subtitle}',
+      label: '$title. $subtitle',
       excludeSemantics: true,
       child: Material(
         color: _kAdminCard,
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
-          onTap: () => onOpen(s.key),
+          onTap: onTap,
           child: Container(
             constraints: const BoxConstraints(minHeight: 76),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -708,20 +750,20 @@ class _AdminGroupPage extends StatelessWidget {
                   color: _kAdminGold.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(s.icon, color: _kAdminGoldBright, size: 24),
+                child: Icon(icon, color: _kAdminGoldBright, size: 24),
               ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(s.title,
+                    Text(title,
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 16,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 3),
-                    Text(s.subtitle,
+                    Text(subtitle,
                         style: const TextStyle(
                             color: Colors.white70, fontSize: 13.5)),
                   ],
@@ -743,11 +785,13 @@ Widget adminStartPreview({
   bool allDone = false,
 }) {
   final badges = allDone
-      ? const _AdminBadges()
+      ? const _AdminBadges(accountRequestsKnown: true)
       : const _AdminBadges(
           openReports: 3,
           pendingUsernameRequests: 1,
           pendingVideos: 4,
+          accountRequests: 2,
+          accountRequestsKnown: true,
           failedPushes: 2);
   return Scaffold(
     backgroundColor: _kAdminBg,

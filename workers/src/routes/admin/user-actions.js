@@ -637,10 +637,12 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           }
 
           // AUDIT-FIX A6: Ban auch in admin_bans entfernen.
-          fetch(`${SUPABASE_URL}/rest/v1/admin_bans?user_id=eq.${encodeURIComponent(userId)}`, {
-            method: 'DELETE',
-            headers: svcHeaders,
-          }).catch(() => {});
+          // A full block set with "Bereiche sperren" ends as well.
+          await Promise.all(['admin_bans?', 'user_restrictions?scope=eq.all&'].map((t) =>
+            fetch(`${SUPABASE_URL}/rest/v1/${t}user_id=eq.${encodeURIComponent(userId)}`, {
+              method: 'DELETE',
+              headers: svcHeaders,
+            }).catch(() => {})));
 
           await pushNotif(userId, 'system', '✅ Sperre aufgehoben',
             'Deine Kontosperre wurde von einem Administrator aufgehoben.',

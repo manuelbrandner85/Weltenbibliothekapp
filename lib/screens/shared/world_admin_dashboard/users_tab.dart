@@ -11,12 +11,16 @@ class _UsersTab extends StatefulWidget {
   final Color accent, accentBright;
   // v123 Priority 5: prefilled search query when hub forwards a global search.
   final String? initialQuery;
+
+  /// Opens the area "Anträge"; null hides the button.
+  final VoidCallback? onOpenRequests;
   const _UsersTab(
       {super.key,
       required this.world,
       required this.admin,
       required this.accent,
       required this.accentBright,
+      this.onOpenRequests,
       this.initialQuery});
   @override
   State<_UsersTab> createState() => _UsersTabState();
@@ -1911,42 +1915,19 @@ class _UsersTabState extends State<_UsersTab> {
             );
           }),
 
-          // ── Antrags-Inbox (Reaktivierung/Einspruch/Selbstloesch) ──────
-          if (AppRoles.canBanUsers(widget.admin.role))
+          // Requests have their own area on the start page.
+          if (widget.onOpenRequests != null &&
+              AppRoles.canBanUsers(widget.admin.role))
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-              child: GestureDetector(
-                onTap: () => showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (_) => _AccountRequestsSheet(
-                    accent: widget.accent,
-                    accentBright: widget.accentBright,
-                  ),
-                ),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: WBBoxDecoration(
-                    color: widget.accent.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                        color: widget.accent.withValues(alpha: 0.3), width: 1),
-                  ),
-                  child: Row(children: [
-                    Icon(Icons.inbox_rounded,
-                        color: widget.accentBright, size: 15),
-                    const SizedBox(width: 6),
-                    Text('Anträge (Reaktivierung / Einspruch / Löschung)',
-                        style: TextStyle(
-                            color: widget.accentBright,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600)),
-                    const Spacer(),
-                    const Icon(Icons.chevron_right,
-                        color: Colors.white38, size: 16),
-                  ]),
+              child: OutlinedButton.icon(
+                onPressed: widget.onOpenRequests,
+                icon: const Icon(Icons.inbox_rounded, size: 18),
+                label: const Text('Zu den Anträgen'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: widget.accentBright,
+                  side: BorderSide(color: widget.accent.withValues(alpha: 0.4)),
+                  minimumSize: const Size.fromHeight(48),
                 ),
               ),
             ),
