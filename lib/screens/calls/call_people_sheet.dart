@@ -257,10 +257,10 @@ class _CallPeopleSheetState extends State<CallPeopleSheet> {
               _broken
                   ? 'Die Liste lädt gerade nicht. Prüfe dein Internet und tippe den Namen noch einmal.'
                   : searching
-                  ? 'Niemand mit diesem Namen gefunden.'
-                  : _failed
-                      ? 'Gerade ist niemand online. Suche oben nach einem Namen. Angerufen werden kann jeder, auch wenn die App zu ist.'
-                      : 'Niemand gefunden.',
+                      ? 'Niemand mit diesem Namen gefunden.'
+                      : _failed
+                          ? 'Gerade ist niemand online. Suche oben nach einem Namen. Angerufen werden kann jeder, auch wenn die App zu ist.'
+                          : 'Niemand gefunden.',
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white70, height: 1.4),
             ),

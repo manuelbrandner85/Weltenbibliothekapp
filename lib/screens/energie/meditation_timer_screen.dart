@@ -1302,8 +1302,7 @@ class _PersonalCard extends StatelessWidget {
                   ),
                 ),
                 padding: EdgeInsets.zero,
-                constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               ),
             ],
           ),
