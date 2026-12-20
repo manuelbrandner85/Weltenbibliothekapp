@@ -144,15 +144,17 @@ void main() {
     }
 
     testWidgets('Cookies ablehnen kostet sechs Tipps', (t) async {
-      await _zeige(t, const AppTrickScreen(AppTrick(
-        id: 'cookies',
-        titel: 'x',
-        auftrag: 'x',
-        trick: 'x',
-        abwehr: 'x',
-        recht: 'x',
-        quellen: [],
-      )));
+      await _zeige(
+          t,
+          const AppTrickScreen(AppTrick(
+            id: 'cookies',
+            titel: 'x',
+            auftrag: 'x',
+            trick: 'x',
+            abwehr: 'x',
+            recht: 'x',
+            quellen: [],
+          )));
       await t.tap(find.text('Weitere Informationen und Einstellungen'));
       await t.pump();
       for (final name in const [
@@ -216,8 +218,8 @@ void main() {
     testWidgets('antippen, daneben, Tipp, alles gefunden', (t) async {
       final g = gemaelde.firstWhere((x) => x.id == 'arnolfini');
       await _zeige(t, GemaeldeSuche(g), hoehe: 2400, text: 1);
-      final feld = t.getRect(find.byWidgetPredicate(
-          (w) => w is WissenBild && w.bild == g.bild));
+      final feld = t.getRect(
+          find.byWidgetPredicate((w) => w is WissenBild && w.bild == g.bild));
       Future<void> tippe(double x, double y) async {
         await t.tapAt(feld.topLeft + Offset(feld.width * x, feld.height * y));
         await t.pump();
@@ -255,9 +257,8 @@ void main() {
     for (final blitz in [true, false]) {
       testWidgets('ganzer Durchlauf, Einblendung: $blitz', (t) async {
         await _zeige(t, SchwellenTestScreen(zufall: Random(3)));
-        await t.tap(find.text(blitz
-            ? 'Test mit kurzer Einblendung'
-            : 'Test ohne Einblendung'));
+        await t.tap(find.text(
+            blitz ? 'Test mit kurzer Einblendung' : 'Test ohne Einblendung'));
         await t.pump();
         for (var i = 0; i < 15; i++) {
           expect(find.text('Durchgang ${i + 1} von 15'), findsOneWidget);
@@ -279,8 +280,7 @@ void main() {
           await t.tap(find.text('Nein, nichts'));
           await t.pump();
           final wort = find.text(schwellenWoerter.first);
-          await t.tap(
-              wort.evaluate().isNotEmpty ? wort : find.text('Kreis'));
+          await t.tap(wort.evaluate().isNotEmpty ? wort : find.text('Kreis'));
           await t.pump();
         }
         expect(find.textContaining('schweren Bildern richtig'), findsOneWidget);

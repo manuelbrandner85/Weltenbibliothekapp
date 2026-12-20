@@ -170,8 +170,7 @@ class _SchwellenTestScreenState extends State<SchwellenTestScreen> {
           _Phase.reiz when _ruhig => [
               const Text('Nimm dir Zeit.', style: wissenText),
               const SizedBox(height: 12),
-              _Haupt('Weiter',
-                  () => setState(() => _phase = _Phase.bemerkt)),
+              _Haupt('Weiter', () => setState(() => _phase = _Phase.bemerkt)),
             ],
           _Phase.bemerkt => [
               const Text('Hast du etwas erkannt?', style: wissenText),
@@ -224,8 +223,9 @@ class _SchwellenTestScreenState extends State<SchwellenTestScreen> {
                         fontWeight: FontWeight.w600)),
           ),
         // The pattern covers the after-image, as in the laboratory.
-        _Phase.bemerkt || _Phase.wahl => const CustomPaint(
-            size: Size(230, 100), painter: _Muster()),
+        _Phase.bemerkt ||
+        _Phase.wahl =>
+          const CustomPaint(size: Size(230, 100), painter: _Muster()),
         _ => const CustomPaint(size: Size.square(24), painter: _Form(3)),
       };
 
@@ -234,8 +234,7 @@ class _SchwellenTestScreenState extends State<SchwellenTestScreen> {
     final prozent = (e.zufall * 100).round();
     final dauer = e.mittlereDauer;
     return [
-      Text(
-          '${e.trefferSchwer} von ${e.schwer.length} schweren Bildern richtig',
+      Text('${e.trefferSchwer} von ${e.schwer.length} schweren Bildern richtig',
           style: const TextStyle(
               color: wissenGold, fontSize: 22, fontWeight: FontWeight.w700)),
       const SizedBox(height: 8),
@@ -417,8 +416,7 @@ class _Muster extends CustomPainter {
     for (var i = 0; i < 110; i++) {
       final a =
           Offset(z.nextDouble() * size.width, z.nextDouble() * size.height);
-      canvas.drawLine(
-          a, a + Offset.fromDirection(z.nextDouble() * pi, 22), p);
+      canvas.drawLine(a, a + Offset.fromDirection(z.nextDouble() * pi, 22), p);
     }
   }
 

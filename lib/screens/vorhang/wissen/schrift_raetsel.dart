@@ -43,7 +43,8 @@ class RaetselKarte extends StatelessWidget {
         world: WBWorld.vorhang,
         child: SizedBox(
           width: double.infinity,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(titel,
                 style: const TextStyle(
                     color: wissenGold,
@@ -157,8 +158,7 @@ class _KryptosRaetselState extends State<KryptosRaetsel> {
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 12),
-        Semantics(
-            label: 'Ergebnis', child: Text(klar, style: _mono)),
+        Semantics(label: 'Ergebnis', child: Text(klar, style: _mono)),
         if (geloest) ...[
           const SizedBox(height: 12),
           const Text(
@@ -195,8 +195,8 @@ class _KryptosRaetselState extends State<KryptosRaetsel> {
             for (var i = 0; i < kryptos4.length; i++)
               TextSpan(
                 text: kryptos4[i],
-                style: kryptos4Hinweise.any((h) =>
-                        i + 1 >= h.$1 && i + 1 < h.$1 + h.$2.length)
+                style: kryptos4Hinweise
+                        .any((h) => i + 1 >= h.$1 && i + 1 < h.$1 + h.$2.length)
                     ? const TextStyle(
                         color: wissenGold, fontWeight: FontWeight.w700)
                     : null,
@@ -323,8 +323,8 @@ class _BealeRaetselState extends State<BealeRaetsel> {
                     if ((i + 1) % 10 == 0)
                       TextSpan(
                           text: ' (${i + 1})',
-                          style: const TextStyle(
-                              color: wissenGold, fontSize: 13)),
+                          style:
+                              const TextStyle(color: wissenGold, fontSize: 13)),
                   ])),
                 ),
               ),
@@ -447,7 +447,10 @@ class _ZahlenMaler extends CustomPainter {
       zahl ~/ 10 % 10,
       zahl % 10,
     ];
-    final used = [for (var i = 0; i < 4; i++) if (stellen[i] > 0) i];
+    final used = [
+      for (var i = 0; i < 4; i++)
+        if (stellen[i] > 0) i
+    ];
     final breite = min(size.width / used.length, 90.0);
     var x = (size.width - breite * used.length) / 2;
     for (final art in used) {
@@ -623,4 +626,3 @@ class _StrichlisteState extends State<Strichliste> {
     ]);
   }
 }
-

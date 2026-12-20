@@ -121,9 +121,8 @@ class FreimaurerTastatur extends StatelessWidget {
             child: const Text('Leerzeichen')),
         TextButton(
             style: stil,
-            onPressed: t.isEmpty
-                ? null
-                : () => _setze(t.substring(0, t.length - 1)),
+            onPressed:
+                t.isEmpty ? null : () => _setze(t.substring(0, t.length - 1)),
             child: const Text('Zurück')),
         TextButton(
             style: stil,

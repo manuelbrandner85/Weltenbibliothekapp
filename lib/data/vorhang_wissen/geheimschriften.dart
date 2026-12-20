@@ -164,10 +164,7 @@ const geheimschriften = <GeheimschriftInfo>[
     bildText: 'Weg des Stroms durch die Walzen',
     bildHerkunft: 'MesserWoland, Wikimedia Commons, CC BY-SA 3.0',
     quellen: [
-      (
-        'Wikipedia, Enigma',
-        'https://de.wikipedia.org/wiki/Enigma_(Maschine)'
-      ),
+      ('Wikipedia, Enigma', 'https://de.wikipedia.org/wiki/Enigma_(Maschine)'),
       (
         'Bild: MesserWoland, Wikimedia Commons, CC BY-SA 3.0',
         'https://commons.wikimedia.org/wiki/File:Enigma-action.svg'

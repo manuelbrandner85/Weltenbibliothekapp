@@ -32,10 +32,8 @@ const _dsa = (
   'EU-Verordnung 2022/2065 (Gesetz über digitale Dienste), Artikel 25',
   'https://eur-lex.europa.eu/eli/reg/2022/2065/oj/deu'
 );
-const _wiki = (
-  'Wikipedia, Dark Pattern',
-  'https://de.wikipedia.org/wiki/Dark_Pattern'
-);
+const _wiki =
+    ('Wikipedia, Dark Pattern', 'https://de.wikipedia.org/wiki/Dark_Pattern');
 const _wikiEn = (
   'Wikipedia, Dark pattern (englisch)',
   'https://en.wikipedia.org/wiki/Dark_pattern'
@@ -55,10 +53,7 @@ const appTricks = <AppTrick>[
         'dafür in der Regel deine Einwilligung (§ 25 TDDDG). Und ein Widerruf '
         'muss so einfach sein wie die Zustimmung (Artikel 7 Absatz 3 DSGVO).',
     quellen: [
-      (
-        '§ 25 TDDDG',
-        'https://www.gesetze-im-internet.de/ttdsg/__25.html'
-      ),
+      ('§ 25 TDDDG', 'https://www.gesetze-im-internet.de/ttdsg/__25.html'),
       ('Artikel 7 DSGVO', 'https://dsgvo-gesetz.de/art-7-dsgvo/'),
       _wiki,
     ],

@@ -35,23 +35,23 @@ class WissenBild extends StatelessWidget {
       ? Image.asset(bild,
           fit: fit, width: width, height: height, excludeFromSemantics: true)
       : bild.startsWith('https://')
-      ? Image.network(
-          bild,
-          fit: fit,
-          width: width,
-          height: height,
-          excludeFromSemantics: true,
-          errorBuilder: (_, __, ___) => SizedBox(
-            width: width,
-            height: height,
-            child: const ColoredBox(
-              color: Color(0xFF15161A),
-              child: Center(
-                  child: Icon(Icons.image_outlined, color: Colors.white38)),
-            ),
-          ),
-        )
-      : PagesBild(bild, fit: fit, width: width, height: height);
+          ? Image.network(
+              bild,
+              fit: fit,
+              width: width,
+              height: height,
+              excludeFromSemantics: true,
+              errorBuilder: (_, __, ___) => SizedBox(
+                width: width,
+                height: height,
+                child: const ColoredBox(
+                  color: Color(0xFF15161A),
+                  child: Center(
+                      child: Icon(Icons.image_outlined, color: Colors.white38)),
+                ),
+              ),
+            )
+          : PagesBild(bild, fit: fit, width: width, height: height);
 }
 
 /// Row of a list with a picture that is never cut to an icon.
@@ -171,8 +171,8 @@ class OriginalRegalScreen extends StatelessWidget {
               titel: e.titel,
               kurz: e.kurz,
               marke: extra?.call(e.id) == null ? '' : 'Zum Mitknobeln',
-              onTap: () => wissenSeite(context,
-                  OriginalEintragScreen(e, extra: extra?.call(e.id))),
+              onTap: () => wissenSeite(
+                  context, OriginalEintragScreen(e, extra: extra?.call(e.id))),
             ),
           if (verweise.isNotEmpty) ...[
             const WissenTitel('Dazu in der App'),
@@ -188,9 +188,8 @@ class OriginalEintragScreen extends StatelessWidget {
   final OriginalEintrag eintrag;
   final Widget? extra;
 
-  String _knopf(OriginalWerk w) => eintrag.werke.length == 1
-      ? 'Im Original blättern'
-      : w.titel;
+  String _knopf(OriginalWerk w) =>
+      eintrag.werke.length == 1 ? 'Im Original blättern' : w.titel;
 
   @override
   Widget build(BuildContext context) {

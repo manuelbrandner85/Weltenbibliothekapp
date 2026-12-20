@@ -155,8 +155,7 @@ class _GemaeldeSucheState extends State<GemaeldeSuche> {
         if (_meldung.isEmpty && letzter == null)
           Text(_g.kurz, style: wissenText),
         if (_meldung.isNotEmpty)
-          Semantics(
-              liveRegion: true, child: Text(_meldung, style: wissenText)),
+          Semantics(liveRegion: true, child: Text(_meldung, style: wissenText)),
         if (letzter != null) ...[
           const SizedBox(height: 10),
           _FundKarte(_g.funde[letzter]),
@@ -189,8 +188,8 @@ class _GemaeldeSucheState extends State<GemaeldeSuche> {
         Text('${_g.maler}. ${_g.ort}.', style: wissenText),
         const SizedBox(height: 8),
         for (final (name, url) in _g.quellen) QuelleLink(name, url),
-        QuelleLink('Bild in allen Größen, gemeinfrei, Wikimedia Commons',
-            _g.seite),
+        QuelleLink(
+            'Bild in allen Größen, gemeinfrei, Wikimedia Commons', _g.seite),
       ];
 
   static final _rand = OutlinedButton.styleFrom(
@@ -225,18 +224,18 @@ class _GemaeldeSucheState extends State<GemaeldeSuche> {
                         child: Stack(fit: StackFit.expand, children: [
                           WissenBild(_g.bild, fit: BoxFit.fill),
                           Image.network(
-                              _g.gross,
-                              fit: BoxFit.fill,
-                              excludeFromSemantics: true,
-                              frameBuilder: (_, bild, frame, sofort) =>
-                                  AnimatedOpacity(
-                                opacity: frame == null && !sofort ? 0 : 1,
-                                duration: const Duration(milliseconds: 250),
-                                child: bild,
-                              ),
-                              errorBuilder: (_, __, ___) =>
-                                  const SizedBox.shrink(),
+                            _g.gross,
+                            fit: BoxFit.fill,
+                            excludeFromSemantics: true,
+                            frameBuilder: (_, bild, frame, sofort) =>
+                                AnimatedOpacity(
+                              opacity: frame == null && !sofort ? 0 : 1,
+                              duration: const Duration(milliseconds: 250),
+                              child: bild,
                             ),
+                            errorBuilder: (_, __, ___) =>
+                                const SizedBox.shrink(),
+                          ),
                           for (final i in _gefunden)
                             _rahmen(_g.funde[i], feld, i == _letzter),
                         ]),

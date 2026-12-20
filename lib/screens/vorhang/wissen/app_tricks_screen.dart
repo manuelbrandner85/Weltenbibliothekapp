@@ -585,8 +585,7 @@ class _EndlosUebungState extends State<EndlosUebung> {
             for (final n in const [5, 10, 20, 40, 80])
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                    foregroundColor: _dunkel,
-                    minimumSize: const Size(60, 48)),
+                    foregroundColor: _dunkel, minimumSize: const Size(60, 48)),
                 onPressed: () => _ende(n),
                 child: Text('$n'),
               ),

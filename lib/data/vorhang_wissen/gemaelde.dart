@@ -83,8 +83,8 @@ const gemaelde = <Gemaelde>[
         'Der verzerrte Schädel',
         'Etwas schwebt schräg über dem Boden.',
         'Von vorn ist es nur ein Fleck. Schau das Handy flach von der '
-          'Seite an, dann wird ein Totenschädel daraus. Maler nennen das '
-          'Anamorphose. Er erinnert daran, dass jeder stirbt.',
+            'Seite an, dann wird ein Totenschädel daraus. Maler nennen das '
+            'Anamorphose. Er erinnert daran, dass jeder stirbt.',
         0.2,
         0.76,
         0.72,
@@ -94,7 +94,7 @@ const gemaelde = <Gemaelde>[
         'Das halb verdeckte Kreuz',
         'Schau ganz oben links hinter den Vorhang.',
         'Ein silbernes Kruzifix, fast vom grünen Vorhang verdeckt. Es '
-          'erinnert an den christlichen Glauben in einer Zeit des Streits.',
+            'erinnert an den christlichen Glauben in einer Zeit des Streits.',
         0.0,
         0.0,
         0.03,
@@ -104,7 +104,7 @@ const gemaelde = <Gemaelde>[
         'Die gerissene Saite',
         'Ein Instrument ist nicht ganz heil.',
         'An der Laute fehlt eine Saite. Sie gilt als Zeichen für '
-          'Zwietracht. Damals spaltete sich gerade die Kirche.',
+            'Zwietracht. Damals spaltete sich gerade die Kirche.',
         0.51,
         0.55,
         0.76,
@@ -114,7 +114,7 @@ const gemaelde = <Gemaelde>[
         'Das Gesangbuch',
         'Unten liegt ein offenes Buch mit Noten.',
         'Es zeigt deutsche Lieder von Martin Luther. Merkwürdig, denn '
-          'einer der beiden Männer ist katholischer Bischof.',
+            'einer der beiden Männer ist katholischer Bischof.',
         0.55,
         0.63,
         0.7,
@@ -124,7 +124,7 @@ const gemaelde = <Gemaelde>[
         'Die Erdkugel',
         'Suche die untere Ablage ab.',
         'Auf diesem Globus steht auch Polisy, das kleine Schloss des '
-          'Mannes links.',
+            'Mannes links.',
         0.4,
         0.54,
         0.5,
@@ -160,8 +160,8 @@ const gemaelde = <Gemaelde>[
         'Der Spiegel',
         'Er hängt genau in der Mitte.',
         'Im runden Spiegel siehst du das Paar von hinten und zwei weitere'
-          ' Personen in der Tür. Vielleicht ist eine davon der Maler. Rund '
-          'um den Rahmen sind Szenen aus dem Leiden Christi.',
+            ' Personen in der Tür. Vielleicht ist eine davon der Maler. Rund '
+            'um den Rahmen sind Szenen aus dem Leiden Christi.',
         0.42,
         0.24,
         0.59,
@@ -171,7 +171,7 @@ const gemaelde = <Gemaelde>[
         'Die Unterschrift',
         'Über dem Spiegel steht etwas an der Wand.',
         '„Johannes de eyck fuit hic 1434“: Jan van Eyck war hier. Das '
-          'klingt eher nach einem Zeugen als nach einem Maler.',
+            'klingt eher nach einem Zeugen als nach einem Maler.',
         0.42,
         0.185,
         0.56,
@@ -181,7 +181,7 @@ const gemaelde = <Gemaelde>[
         'Die einzelne Kerze',
         'Schau auf den Leuchter.',
         'Am hellen Tag brennt eine einzige Kerze, auf der Seite des '
-          'Mannes. Was sie bedeutet, ist umstritten.',
+            'Mannes. Was sie bedeutet, ist umstritten.',
         0.395,
         0.04,
         0.45,
@@ -191,7 +191,7 @@ const gemaelde = <Gemaelde>[
         'Die geschnitzte Heilige',
         'Suche rechts neben dem Kopf der Frau.',
         'Am Bett steht eine kleine Holzfigur, wohl die heilige Margareta.'
-          ' Sie ist die Patronin der Gebärenden.',
+            ' Sie ist die Patronin der Gebärenden.',
         0.62,
         0.165,
         0.68,
@@ -201,7 +201,7 @@ const gemaelde = <Gemaelde>[
         'Der kleine Hund',
         'Er steht ganz vorn zu ihren Füßen.',
         'Er sieht aus wie ein Vorläufer des Affenpinschers. Oft wird er '
-          'als Zeichen der Treue gedeutet.',
+            'als Zeichen der Treue gedeutet.',
         0.37,
         0.82,
         0.58,
@@ -237,7 +237,7 @@ const gemaelde = <Gemaelde>[
         'Die Eule im Brunnen',
         'Links im Paradies steht ein rosa Brunnen.',
         'Im Lebensbrunnen sitzt eine Eule im Dunkeln und schaut heraus. '
-          'Bosch malte sie in vielen Bildern.',
+            'Bosch malte sie in vielen Bildern.',
         0.1,
         0.45,
         0.145,
@@ -247,8 +247,8 @@ const gemaelde = <Gemaelde>[
         'Der Baummensch',
         'In der Hölle schaut dich jemand an.',
         'Halb Baum, halb Mensch, mit Booten als Schuhen. In seinem Bauch '
-          'sitzt eine Wirtshausrunde. Manche halten das Gesicht für Bosch '
-          'selbst. Belegt ist das nicht.',
+            'sitzt eine Wirtshausrunde. Manche halten das Gesicht für Bosch '
+            'selbst. Belegt ist das nicht.',
         0.8,
         0.27,
         0.93,
@@ -258,7 +258,7 @@ const gemaelde = <Gemaelde>[
         'Die Ohren mit dem Messer',
         'Oberhalb des Baummenschen.',
         'Zwei riesige Ohren, zwischen ihnen eine Klinge, von einem Pfeil '
-          'durchbohrt. Was das bedeutet, weiß niemand sicher.',
+            'durchbohrt. Was das bedeutet, weiß niemand sicher.',
         0.8,
         0.25,
         0.88,
@@ -268,8 +268,8 @@ const gemaelde = <Gemaelde>[
         'Die Musik auf dem Hintern',
         'In der Hölle liegt jemand unter einer Laute.',
         'Auf das Hinterteil sind Noten geschrieben. Ein Monster lässt die'
-          ' anderen danach singen. Die Melodie wurde im Internet '
-          'nachgespielt.',
+            ' anderen danach singen. Die Melodie wurde im Internet '
+            'nachgespielt.',
         0.765,
         0.71,
         0.825,
@@ -279,7 +279,7 @@ const gemaelde = <Gemaelde>[
         'Das Schwein mit dem Schleier',
         'Ganz unten rechts in der Ecke.',
         'Ein Schwein mit Nonnenschleier umarmt einen nackten Mann. Das '
-          'gilt als Spott über die Geistlichkeit.',
+            'gilt als Spott über die Geistlichkeit.',
         0.935,
         0.86,
         1.0,
@@ -290,7 +290,7 @@ const gemaelde = <Gemaelde>[
       (
         'Wikipedia, Der Garten der Lüste',
         'https://de.wikipedia.org/wiki/Der_Garten_der_L%C3%BCste_(Bos'
-          'ch)'
+            'ch)'
       ),
     ],
   ),
@@ -313,8 +313,8 @@ const gemaelde = <Gemaelde>[
         'Das magische Quadrat',
         'Suche die Tafel mit Zahlen.',
         'Jede Reihe, jede Spalte und beide Diagonalen ergeben 34. Auch '
-          'die vier Ecken zusammen. In der untersten Reihe stehen 15 und 14'
-          ' nebeneinander: 1514, das Jahr des Bildes.',
+            'die vier Ecken zusammen. In der untersten Reihe stehen 15 und 14'
+            ' nebeneinander: 1514, das Jahr des Bildes.',
         0.75,
         0.14,
         0.92,
@@ -324,7 +324,7 @@ const gemaelde = <Gemaelde>[
         'Das Vieleck',
         'Ein großer Stein mit seltsamer Form.',
         'Über die Form dieses Körpers streiten Mathematiker bis heute. '
-          'Manche sehen darin einen blassen Schädel.',
+            'Manche sehen darin einen blassen Schädel.',
         0.04,
         0.32,
         0.39,
@@ -334,7 +334,7 @@ const gemaelde = <Gemaelde>[
         'Die Fledermaus',
         'Sie trägt den Titel des Bildes.',
         'Auf ihren Flügeln steht MELENCOLIA I. Wofür die I steht, ist '
-          'nicht geklärt.',
+            'nicht geklärt.',
         0.03,
         0.13,
         0.29,
@@ -344,8 +344,8 @@ const gemaelde = <Gemaelde>[
         'Schlüssel und Beutel',
         'Sie hängen am Kleid.',
         'Hier hat Dürer selbst verraten, was er meint. Auf einer '
-          'Vorzeichnung notierte er, dass die Schlüssel für Macht und der '
-          'Beutel für Reichtum stehen.',
+            'Vorzeichnung notierte er, dass die Schlüssel für Macht und der '
+            'Beutel für Reichtum stehen.',
         0.59,
         0.64,
         0.9,
@@ -355,7 +355,7 @@ const gemaelde = <Gemaelde>[
         'Die Sanduhr',
         'Sie hängt an der Wand.',
         'Sie misst die Zeit, die bleibt. Im selben Jahr starb Dürers '
-          'Mutter.',
+            'Mutter.',
         0.62,
         0.04,
         0.74,
@@ -363,10 +363,7 @@ const gemaelde = <Gemaelde>[
       ),
     ],
     quellen: [
-      (
-        'Wikipedia, Melencolia I',
-        'https://de.wikipedia.org/wiki/Melencolia_I'
-      ),
+      ('Wikipedia, Melencolia I', 'https://de.wikipedia.org/wiki/Melencolia_I'),
       (
         'Wikipedia, Melencolia I (englisch)',
         'https://en.wikipedia.org/wiki/Melencolia_I'
@@ -392,7 +389,7 @@ const gemaelde = <Gemaelde>[
         'Mit dem Kopf durch die Wand',
         'Jemand versucht es links unten mit Gewalt.',
         'Das Sprichwort kennen wir noch heute: Er will mit dem Kopf durch'
-          ' die Wand.',
+            ' die Wand.',
         0.12,
         0.75,
         0.21,
@@ -402,7 +399,7 @@ const gemaelde = <Gemaelde>[
         'Der Katze die Schelle umhängen',
         'Ein Mann in Rüstung beschäftigt sich mit einem Tier.',
         'Er bindet der Katze eine Glocke um. Gemeint ist: etwas '
-          'Gefährliches wagen oder eine Sache laut bekannt machen.',
+            'Gefährliches wagen oder eine Sache laut bekannt machen.',
         0.21,
         0.62,
         0.3,
@@ -412,7 +409,7 @@ const gemaelde = <Gemaelde>[
         'Der blaue Mantel',
         'Eine Frau in Rot hilft einem Mann beim Anziehen.',
         'Sie hängt ihrem Mann den blauen Mantel um. Das hieß: Sie betrügt'
-          ' ihn. Nach dieser Szene wurde das Bild früher auch genannt.',
+            ' ihn. Nach dieser Szene wurde das Bild früher auch genannt.',
         0.4,
         0.64,
         0.51,
@@ -422,7 +419,7 @@ const gemaelde = <Gemaelde>[
         'Rosen vor die Säue',
         'Jemand wirft etwas Schönes auf den Boden.',
         'Wir sagen heute „Perlen vor die Säue werfen“: etwas Wertvolles '
-          'an jemanden geben, der es nicht zu schätzen weiß.',
+            'an jemanden geben, der es nicht zu schätzen weiß.',
         0.55,
         0.65,
         0.67,
@@ -432,7 +429,7 @@ const gemaelde = <Gemaelde>[
         'Die verkehrte Welt',
         'Schau links an die Hauswand.',
         'Eine Weltkugel hängt auf dem Kopf. Alles ist anders, als es sein'
-          ' sollte. Auch das war ein Name des Bildes.',
+            ' sollte. Auch das war ein Name des Bildes.',
         0.03,
         0.385,
         0.08,
@@ -442,7 +439,7 @@ const gemaelde = <Gemaelde>[
         'Die Welt auf dem Daumen',
         'Suche rechts unten einen eleganten Herrn.',
         'Er lässt die Welt auf seinem Daumen tanzen. Alles läuft nach '
-          'seinem Willen.',
+            'seinem Willen.',
         0.65,
         0.72,
         0.765,
@@ -453,7 +450,7 @@ const gemaelde = <Gemaelde>[
       (
         'Wikipedia, Die niederländischen Sprichwörter',
         'https://de.wikipedia.org/wiki/Die_niederl%C3%A4ndischen_Spri'
-          'chw%C3%B6rter'
+            'chw%C3%B6rter'
       ),
       (
         'Wikipedia, Netherlandish Proverbs (englisch)',
@@ -480,7 +477,7 @@ const gemaelde = <Gemaelde>[
         'Der Spiegel',
         'Suche an der Rückwand das hellste Rechteck neben der Tür.',
         'Er zeigt das Königspaar. Es steht also dort, wo du gerade '
-          'stehst.',
+            'stehst.',
         0.375,
         0.51,
         0.465,
@@ -490,7 +487,7 @@ const gemaelde = <Gemaelde>[
         'Das rote Kreuz',
         'Schau dem Maler auf die Brust.',
         'Das Kreuz des Santiago-Ordens. Velázquez bekam es erst 1659, '
-          'drei Jahre nach dem Bild. Es wurde später hinzugefügt.',
+            'drei Jahre nach dem Bild. Es wurde später hinzugefügt.',
         0.215,
         0.56,
         0.26,
@@ -500,7 +497,7 @@ const gemaelde = <Gemaelde>[
         'Der Mann in der Tür',
         'Jemand kommt oder geht.',
         'José Nieto, ein Hofbeamter. Ob er den Raum verlässt oder '
-          'betritt, lässt das Bild offen.',
+            'betritt, lässt das Bild offen.',
         0.545,
         0.52,
         0.62,
@@ -510,7 +507,7 @@ const gemaelde = <Gemaelde>[
         'Die große Leinwand',
         'Sie steht am linken Rand.',
         'Wir sehen nur die Rückseite. Was darauf entsteht, verrät '
-          'Velázquez nicht.',
+            'Velázquez nicht.',
         0.0,
         0.13,
         0.17,
@@ -518,10 +515,7 @@ const gemaelde = <Gemaelde>[
       ),
     ],
     quellen: [
-      (
-        'Wikipedia, Las Meninas',
-        'https://de.wikipedia.org/wiki/Las_Meninas'
-      ),
+      ('Wikipedia, Las Meninas', 'https://de.wikipedia.org/wiki/Las_Meninas'),
       (
         'Wikipedia, Las Meninas (englisch)',
         'https://en.wikipedia.org/wiki/Las_Meninas'
@@ -545,7 +539,7 @@ const gemaelde = <Gemaelde>[
         'Blumen aus dem Mund',
         'Schau auf die zweite Frau von rechts.',
         'Der Nymphe Chloris fallen Blumen aus dem Mund. Beim Dichter Ovid'
-          ' wird sie so zur Göttin Flora, die gleich neben ihr schon geht.',
+            ' wird sie so zur Göttin Flora, die gleich neben ihr schon geht.',
         0.715,
         0.32,
         0.79,
@@ -555,7 +549,7 @@ const gemaelde = <Gemaelde>[
         'Der blaue Windgott',
         'Ganz rechts greift jemand zu.',
         'Zephyr, der Westwind, mit aufgeblasenen Wangen. Er packt '
-          'Chloris.',
+            'Chloris.',
         0.76,
         0.18,
         1.0,
@@ -574,7 +568,7 @@ const gemaelde = <Gemaelde>[
         'Merkur vertreibt die Wolken',
         'Ganz links hebt jemand den Arm.',
         'Der Götterbote schiebt mit seinem Stab kleine Wolken weg. Den '
-          'anderen kehrt er den Rücken zu.',
+            'anderen kehrt er den Rücken zu.',
         0.0,
         0.0,
         0.12,
@@ -610,7 +604,7 @@ const gemaelde = <Gemaelde>[
         'Ikarus',
         'Nahe beim großen Schiff.',
         'Nur seine Beine ragen noch aus dem Wasser. Der Held der Sage ist'
-          ' eine Kleinigkeit am Rand.',
+            ' eine Kleinigkeit am Rand.',
         0.825,
         0.69,
         0.895,
@@ -620,7 +614,7 @@ const gemaelde = <Gemaelde>[
         'Die Sonne',
         'Sie steht am Horizont.',
         'Sie geht gerade unter oder auf. Dabei soll ihre Hitze das Wachs '
-          'der Flügel geschmolzen haben.',
+            'der Flügel geschmolzen haben.',
         0.63,
         0.2,
         0.685,
@@ -630,7 +624,7 @@ const gemaelde = <Gemaelde>[
         'Der Hirte',
         'Er schaut nach oben, aber in die falsche Richtung.',
         'In einer anderen Fassung fliegt dort noch Dädalus, der Vater. '
-          'Hier starrt der Hirte ins Leere.',
+            'Hier starrt der Hirte ins Leere.',
         0.485,
         0.48,
         0.55,
@@ -640,7 +634,7 @@ const gemaelde = <Gemaelde>[
         'Der Angler',
         'Unten rechts am Ufer.',
         'Auch er bemerkt nichts. Ein flämisches Sprichwort sagt: Und der '
-          'Bauer pflügte weiter.',
+            'Bauer pflügte weiter.',
         0.835,
         0.86,
         0.91,
@@ -651,7 +645,7 @@ const gemaelde = <Gemaelde>[
       (
         'Wikipedia, Landscape with the Fall of Icarus (englisch)',
         'https://en.wikipedia.org/wiki/Landscape_with_the_Fall_of_Ica'
-          'rus'
+            'rus'
       ),
     ],
   ),
@@ -683,7 +677,7 @@ const gemaelde = <Gemaelde>[
         'Die Nelken',
         'In der Glasvase.',
         'Nelken standen für eine Verlobung. Drei Jahre nach dem Bild '
-          'heiratete er.',
+            'heiratete er.',
         0.22,
         0.48,
         0.46,
@@ -711,7 +705,7 @@ const gemaelde = <Gemaelde>[
         'Die Briefe an der Wand',
         'Rechts klemmen viele Papiere.',
         'Post von Geschäftsfreunden. Sein Name ist darauf verschieden '
-          'geschrieben.',
+            'geschrieben.',
         0.79,
         0.34,
         0.97,
@@ -743,7 +737,7 @@ const gemaelde = <Gemaelde>[
         'Der doppelte Adler',
         'Schau dir den Leuchter genau an.',
         'Der Doppeladler der Habsburger. Er könnte auf das Kaiserreich '
-          'anspielen. Kerzen stecken keine im Leuchter.',
+            'anspielen. Kerzen stecken keine im Leuchter.',
         0.6,
         0.045,
         0.71,
@@ -753,8 +747,8 @@ const gemaelde = <Gemaelde>[
         'Die Falte in der Karte',
         'Die Landkarte ist nicht glatt.',
         'Die Karte zeigt die siebzehn Provinzen der Niederlande, so wie '
-          'sie vor der Teilung waren. Manche sehen in der Falte einen '
-          'Hinweis auf die Trennung.',
+            'sie vor der Teilung waren. Manche sehen in der Falte einen '
+            'Hinweis auf die Trennung.',
         0.64,
         0.25,
         0.71,
@@ -773,7 +767,7 @@ const gemaelde = <Gemaelde>[
         'Die Frau in Blau',
         'Sie steht am Fenster.',
         'Mit Trompete, Buch und Lorbeerkranz gilt sie meist als Clio, die'
-          ' Muse der Geschichte.',
+            ' Muse der Geschichte.',
         0.25,
         0.38,
         0.47,
@@ -781,10 +775,7 @@ const gemaelde = <Gemaelde>[
       ),
     ],
     quellen: [
-      (
-        'Wikipedia, Die Malkunst',
-        'https://de.wikipedia.org/wiki/Die_Malkunst'
-      ),
+      ('Wikipedia, Die Malkunst', 'https://de.wikipedia.org/wiki/Die_Malkunst'),
       (
         'Wikipedia, The Art of Painting (englisch)',
         'https://en.wikipedia.org/wiki/The_Art_of_Painting'
@@ -809,7 +800,7 @@ const gemaelde = <Gemaelde>[
         'Die Totenglocke',
         'Links oben wird geläutet.',
         'Skelette ziehen am Seil. Sie läuten der ganzen Welt das Ende '
-          'ein.',
+            'ein.',
         0.01,
         0.16,
         0.085,
@@ -819,7 +810,7 @@ const gemaelde = <Gemaelde>[
         'Der König und die leere Uhr',
         'Ganz unten links.',
         'Der König greift noch nach seinem Geld. Ein Skelett hält ihm das'
-          ' Stundenglas hin, seine Zeit ist um.',
+            ' Stundenglas hin, seine Zeit ist um.',
         0.0,
         0.76,
         0.14,
@@ -829,7 +820,7 @@ const gemaelde = <Gemaelde>[
         'Das Skelett mit dem roten Hut',
         'Es hilft jemandem.',
         'Es trägt zum Spott einen Kardinalshut und stützt einen Kardinal '
-          'auf seinem letzten Weg.',
+            'auf seinem letzten Weg.',
         0.165,
         0.78,
         0.295,
@@ -839,7 +830,7 @@ const gemaelde = <Gemaelde>[
         'Der Narr unter dem Tisch',
         'Er sucht rechts Schutz.',
         'Er kriecht unter das Tischtuch. Daneben liegen Spielbrett und '
-          'Karten am Boden.',
+            'Karten am Boden.',
         0.75,
         0.81,
         0.84,
@@ -849,7 +840,7 @@ const gemaelde = <Gemaelde>[
         'Das Liebespaar',
         'Rechts unten in der Ecke.',
         'Die beiden machen Musik und sehen nur einander. Das Skelett '
-          'hinter ihnen spielt schon mit.',
+            'hinter ihnen spielt schon mit.',
         0.87,
         0.81,
         1.0,

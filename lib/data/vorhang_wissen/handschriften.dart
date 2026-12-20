@@ -529,8 +529,8 @@ final handschriften = <OriginalEintrag>[
         titel: 'Uranometria',
         herkunft: 'Internet Archive, Augsburg 1603, gemeinfrei',
         url: archivSeite('uranometria-omnium-asterismorum-continens-schemata'),
-        manifest:
-            archivManifest('uranometria-omnium-asterismorum-continens-schemata'),
+        manifest: archivManifest(
+            'uranometria-omnium-asterismorum-continens-schemata'),
         start: 4,
         satz: 'Himmelsatlas von Johann Bayer.',
         erklaerungen: const {

@@ -230,9 +230,10 @@ class Enigma {
 
   /// Runs the letters of [text] through the machine. The same setting turns
   /// the result back.
-  String schreibe(String text) =>
-      [for (final c in nurBuchstaben(text).split('')) if (c != '') weg(c).last]
-          .join();
+  String schreibe(String text) => [
+        for (final c in nurBuchstaben(text).split(''))
+          if (c != '') weg(c).last
+      ].join();
 }
 
 /// How often every letter occurs, most frequent first.

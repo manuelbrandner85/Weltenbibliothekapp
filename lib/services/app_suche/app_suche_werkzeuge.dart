@@ -398,12 +398,8 @@ List<SuchTreffer> _vorhang() => [
           () => const UnseenScreen(), 'Gespenster'),
       _w('vorhang', 'Versteckte Botschaften', 'Filme, Logen, Propaganda',
           () => const BotschaftenScreen(), 'Disney'),
-      _w(
-          'vorhang',
-          'Akten Vorhang',
-          'Originaldokumente und was erzählt wird',
-          () => const VorhangAktenScreen(),
-          'Geheimakten'),
+      _w('vorhang', 'Akten Vorhang', 'Originaldokumente und was erzählt wird',
+          () => const VorhangAktenScreen(), 'Geheimakten'),
       _w(
           'vorhang',
           'Geheime Schriften',

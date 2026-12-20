@@ -78,8 +78,10 @@ class SchwellenErgebnis {
   int get trefferLeicht => leicht.where((v) => v.richtig).length;
 
   /// Hard trials in which nothing was noticed.
-  List<SchwellenVersuch> get unbemerkt =>
-      [for (final v in schwer) if (v.bemerkt == false) v];
+  List<SchwellenVersuch> get unbemerkt => [
+        for (final v in schwer)
+          if (v.bemerkt == false) v
+      ];
   int get trefferUnbemerkt => unbemerkt.where((v) => v.richtig).length;
 
   double get zufall => trefferDurchZufall(trefferSchwer, schwer.length);
@@ -91,7 +93,10 @@ class SchwellenErgebnis {
 
   /// Average time a hard picture really was on the screen, in milliseconds.
   double? get mittlereDauer {
-    final zeiten = [for (final v in schwer) if (v.gezeigt != null) v.gezeigt!];
+    final zeiten = [
+      for (final v in schwer)
+        if (v.gezeigt != null) v.gezeigt!
+    ];
     if (zeiten.isEmpty) return null;
     return zeiten.fold(0, (s, d) => s + d.inMicroseconds) /
         zeiten.length /

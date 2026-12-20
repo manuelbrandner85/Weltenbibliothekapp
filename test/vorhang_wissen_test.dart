@@ -124,8 +124,8 @@ void main() {
           expect(f.unten, lessThanOrEqualTo(1), reason: wo);
           expect(f.tipp, isNotEmpty, reason: wo);
           expect(f.text, isNotEmpty, reason: wo);
-          expect(
-              f.trifft((f.links + f.rechts) / 2, (f.oben + f.unten) / 2), isTrue,
+          expect(f.trifft((f.links + f.rechts) / 2, (f.oben + f.unten) / 2),
+              isTrue,
               reason: wo);
         }
       }
@@ -142,8 +142,8 @@ void main() {
 
   group('Geheimschriften', () {
     test('alle Verfahren sind beschrieben', () {
-      expect(geheimschriften.map((g) => g.art).toSet(),
-          Verfahren.values.toSet());
+      expect(
+          geheimschriften.map((g) => g.art).toSet(), Verfahren.values.toSet());
       for (final g in geheimschriften) {
         if (g.bild.isNotEmpty) {
           _bild(g.bild, g.titel);

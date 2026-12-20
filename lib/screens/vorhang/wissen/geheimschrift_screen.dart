@@ -181,8 +181,8 @@ class _WerkbankScreenState extends State<WerkbankScreen> {
     final kopf = 'Geheime Nachricht (${widget.info.titel})';
     try {
       if (_art == Verfahren.freimaurer) {
-        final box = _bild.currentContext?.findRenderObject()
-            as RenderRepaintBoundary?;
+        final box =
+            _bild.currentContext?.findRenderObject() as RenderRepaintBoundary?;
         if (box == null) return;
         final image = await box.toImage(pixelRatio: 3);
         final png = await image.toByteData(format: ui.ImageByteFormat.png);

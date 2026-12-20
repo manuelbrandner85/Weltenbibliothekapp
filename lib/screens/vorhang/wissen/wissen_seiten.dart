@@ -246,8 +246,8 @@ class VorhangAktenScreen extends StatelessWidget {
               icon: Icons.article_outlined,
               label: b.titel,
               sub: b.kurz,
-              onTap: () => wissenSeite(
-                  context, AktenBereichScreen(world: WBWorld.vorhang, bereich: b)),
+              onTap: () => wissenSeite(context,
+                  AktenBereichScreen(world: WBWorld.vorhang, bereich: b)),
             ),
             if (b.id == geheimbuendeBereich.id)
               WBPhotoRow(

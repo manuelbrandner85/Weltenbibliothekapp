@@ -105,7 +105,10 @@ final schriften = <OriginalEintrag>[
     ],
     quellen: const [
       ('Wikipedia, Voynich-Manuskript', '${_wiki}Voynich-Manuskript'),
-      ('Yale, Digitalisat', 'https://collections.library.yale.edu/catalog/2002046'),
+      (
+        'Yale, Digitalisat',
+        'https://collections.library.yale.edu/catalog/2002046'
+      ),
     ],
   ),
   OriginalEintrag(

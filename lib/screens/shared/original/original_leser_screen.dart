@@ -108,8 +108,7 @@ class _OriginalLeserScreenState extends State<OriginalLeserScreen> {
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          WissenFehler(
-                              'Das Archiv antwortet gerade nicht.',
+                          WissenFehler('Das Archiv antwortet gerade nicht.',
                               onRetry: _load),
                           const SizedBox(height: 12),
                           QuelleLink(widget.werk.herkunft, widget.werk.url),
@@ -209,8 +208,8 @@ class _BlattState extends State<_Blatt> {
             errorBuilder: (_, __, ___) => Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: WissenFehler('Diese Seite ließ sich nicht laden.', onRetry:
-                    () => setState(() => _try++)),
+                child: WissenFehler('Diese Seite ließ sich nicht laden.',
+                    onRetry: () => setState(() => _try++)),
               ),
             ),
           ),
@@ -348,8 +347,8 @@ class _ArchivarBlattState extends State<ArchivarBlatt> {
       padding: EdgeInsets.fromLTRB(
           20, 18, 20, 16 + MediaQuery.viewInsetsOf(context).bottom),
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.75),
+        constraints:
+            BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

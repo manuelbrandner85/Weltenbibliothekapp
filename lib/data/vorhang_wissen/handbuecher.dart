@@ -213,10 +213,7 @@ final handbuecher = <OriginalEintrag>[
       ),
     ],
     quellen: const [
-      (
-        'Wikipedia, Propaganda (englisch)',
-        '${_wikiEn}Propaganda_(book)'
-      ),
+      ('Wikipedia, Propaganda (englisch)', '${_wikiEn}Propaganda_(book)'),
     ],
   ),
   OriginalEintrag(
