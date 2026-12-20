@@ -42,6 +42,19 @@ class AppRoles {
   static bool _isModeratorOrAbove(String? r) =>
       _isAdminLike(r) || r == moderator;
 
+  /// Rank for "who may act on whom": 3 main admin, 2 admin, 1 moderator and
+  /// editor, 0 member. Same order as roleLevel() in the worker.
+  static int rank(String? r) {
+    if (_isRoot(r)) return 3;
+    if (r == admin) return 2;
+    return r == moderator || r == contentEditor ? 1 : 0;
+  }
+
+  /// Members are open to everybody who leads; team members only to a higher
+  /// rank.
+  static bool mayActOn(String? mine, String? theirs) =>
+      rank(theirs) == 0 || rank(mine) > rank(theirs);
+
   /// Kann auf Admin-Dashboard zugreifen
   static bool isModerator(String? role) => role == moderator;
 

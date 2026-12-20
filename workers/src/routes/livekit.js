@@ -1,5 +1,6 @@
 import { verifyAdminCaller } from '../lib/auth.js';
-import { allowed, clampInt, resolveActor } from '../lib/actor.js';
+import { allowed, clampInt, profileForUid, resolveActor } from '../lib/actor.js';
+import { outOfReach } from '../lib/admin-helpers.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { dispatchPushQueue } from '../lib/push.js';
@@ -823,6 +824,11 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         if (isPrivateLive(roomName) && modCaller.role !== 'root_admin') {
           return jsonResponse({ error: 'Keine Berechtigung' }, 403);
         }
+        // Nobody acts on a team member of the same or a higher rank.
+        const person = await profileForUid(env, accountIdOf(identity));
+        if (outOfReach(modCaller, person?.role, person?.id)) {
+          return jsonResponse({ error: 'Das geht bei dieser Person nicht: gleicher oder höherer Rang.' }, 403);
+        }
         const adminUsername = modCaller.username;
         const svcKey = env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY || '';
         const svcAuthHeaders = {
@@ -1205,6 +1211,12 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           const m = await liveMuteOf(env, roomName, target);
           if (m && m.by_staff) {
             return jsonResponse({ error: 'Diese Stummschaltung kann nur der Haupt-Admin aufheben.' }, 403);
+          }
+        }
+        if (mod && ['mute', 'unmute', 'kick'].includes(action)) {
+          const person = await profileForUid(env, accountIdOf(target));
+          if (outOfReach(mod, person?.role, person?.id)) {
+            return jsonResponse({ error: 'Das geht bei dieser Person nicht: gleicher oder höherer Rang.' }, 403);
           }
         }
         // A leader without a team role does not act on team members.

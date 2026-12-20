@@ -46,6 +46,34 @@ class _BlinkingDotState extends State<_BlinkingDot>
 // TOP BAR
 // ═══════════════════════════════════════════════════════════════════════════
 
+/// The bar at the top of a live, for previews and tests.
+@visibleForTesting
+Widget liveTopBarPreview(String world, {VoidCallback? onModeration}) => _TopBar(
+      roomName: 'wb-$world-live',
+      world: world,
+      state: LiveKitConnectionState.connected,
+      durationNotifier: ValueNotifier<int>(754),
+      participantCount: 12,
+      audioOnly: false,
+      onToggleAudioOnly: () {},
+      viewMode: LiveKitViewMode.values.first,
+      onToggleViewMode: () {},
+      captionsEnabled: false,
+      onToggleCaptions: () {},
+      soundscapeEnabled: false,
+      onToggleSoundscape: () async {},
+      heilEnabled: false,
+      heilHz: 432,
+      onToggleHeil: () async {},
+      onSelectHeilHz: (_) async {},
+      service: LiveKitCallService(),
+      onCoWatch: () {},
+      onPeople: () {},
+      onModeration: onModeration,
+      onTool: (_) {},
+      onQuanten: () {},
+    );
+
 class _TopBar extends StatelessWidget {
   final String roomName;
   final String world;
@@ -70,6 +98,8 @@ class _TopBar extends StatelessWidget {
   final Future<void> Function(int hz) onSelectHeilHz;
   // People, raised hands in order, volume per person.
   final VoidCallback onPeople;
+  // Shield for the team and whoever leads; null for everybody else.
+  final VoidCallback? onModeration;
   // Shared tools of this world: 'board' (Materie), 'check' (Vorhang),
   // 'read' (Ursprung). Null in worlds without one.
   final void Function(String tool) onTool;
@@ -100,6 +130,7 @@ class _TopBar extends StatelessWidget {
     required this.service,
     required this.onCoWatch,
     required this.onPeople,
+    this.onModeration,
     required this.onTool,
     required this.onQuanten,
   });
@@ -1035,6 +1066,15 @@ class _TopBar extends StatelessWidget {
                       ),
                     ),
                   ),
+                ),
+              if (onModeration != null)
+                _TopBarBtn(
+                  icon: Icons.shield_rounded,
+                  label: 'Rechte',
+                  semanticLabel: 'Moderation öffnen',
+                  active: false,
+                  accent: const Color(0xFFEBBE3A),
+                  onTap: onModeration!,
                 ),
               // ⋮ Alle sekundären Optionen (Ansicht, Hand, Bildschirm, Aufnahme,
               // Reaktion, Co-Watch, Untertitel, Atmosphäre, Heilfrequenz, etc.)

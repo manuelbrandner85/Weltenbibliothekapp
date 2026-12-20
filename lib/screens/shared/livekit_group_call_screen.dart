@@ -46,6 +46,8 @@ import '../../services/live_caption_service.dart';
 import '../../services/live_room.dart';
 import '../../services/live_tools.dart' show isPrivateLive;
 import '../../services/live_tools_service.dart';
+import '../../services/my_role.dart';
+import '../../widgets/moderation/moderation_sheet.dart';
 import '../../services/livekit_moderation_service.dart';
 import '../../services/pip_service.dart';
 import '../../services/soundscape_service.dart';
@@ -161,15 +163,39 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
   bool _isModerator = false;
   String _moderatorUsername = '';
 
+  void _onRole() {
+    if (mounted) setState(_resolveModeratorRole);
+  }
+
+  /// Own rights and everybody in the live; a tap opens the person.
+  void _openModeration() {
+    final tools = LiveToolsService.instance;
+    showModerationOverview(
+      context,
+      role: _liveTeamRole(),
+      live: true,
+      people: [
+        for (final p in tools.people)
+          if (p.identity != tools.localIdentity)
+            ModerationPerson(
+                identity: p.identity,
+                name: p.name,
+                note: p.handUp ? 'Hand oben' : ''),
+      ],
+      onPerson: (p) => _showLiveModeration(context, p),
+    );
+  }
+
   void _resolveModeratorRole() {
     final storage = StorageService();
     final m = storage.getMaterieProfile();
     final e = storage.getEnergieProfile();
-    final role = m?.role ?? e?.role;
-    // v103: AppRoles.canModerateVoice ist die Single Source of Truth.
-    // In a private room only the place in that room counts (wbRole).
-    _isModerator =
-        AppRoles.canModerateVoice(role) && !isPrivateLive(widget.roomName);
+    // Same source as the dashboard. In a private room the place in that
+    // room counts (LiveToolsService), not the team role.
+    _isModerator = AppRoles.canModerateVoice(MyRole.instance.role) &&
+        !isPrivateLive(widget.roomName);
+    LiveToolsService.instance.isAdmin = _isModerator;
+    LiveStageService.instance.isAdmin = _isModerator;
     _moderatorUsername = (m?.username ?? e?.username ?? '').trim();
   }
 
@@ -178,8 +204,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _resolveModeratorRole();
-    LiveToolsService.instance.isAdmin = _isModerator;
-    LiveStageService.instance.isAdmin = _isModerator;
+    MyRole.instance.addListener(_onRole);
+    unawaited(MyRole.instance.refresh());
     _bgController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
@@ -230,6 +256,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
 
   @override
   void dispose() {
+    MyRole.instance.removeListener(_onRole);
     WidgetsBinding.instance.removeObserver(this);
     _pipSub?.cancel();
     _coWatchSub?.cancel();
@@ -485,6 +512,10 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                     if (mounted) setState(() => _heilEnabled = nowOn);
                   },
                   onPeople: () => _openTool('people'),
+                  onModeration:
+                      _isModerator || LiveToolsService.instance.canLead
+                          ? _openModeration
+                          : null,
                   onTool: _openTool,
                   onQuanten: () => Navigator.of(context).push<void>(
                     MaterialPageRoute(

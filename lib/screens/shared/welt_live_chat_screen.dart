@@ -10,7 +10,9 @@ import '../../services/activity_log_service.dart';
 import '../../services/cloudflare_api_service.dart';
 import '../../services/chat_notification_service.dart'; // 🔔 NOTIFICATIONS
 import '../../services/user_service.dart'; // 🆕 User Service für Auth
-import '../../services/pinned_message_service.dart'; // 📌 E2 Pin-Service
+import '../../services/moderation_actions.dart';
+import '../../services/my_role.dart';
+import '../../widgets/moderation/moderation_sheet.dart';
 import '../../widgets/mention_autocomplete.dart'; // @ MENTIONS
 import '../../widgets/pinned_banner_v2.dart'; // 📌 E2 Sticky-Banner
 import '../../services/feature_flags.dart';
@@ -131,6 +133,7 @@ class WeltLiveChatPreview {
     this.unreadSince,
     this.typing = const [],
     this.draft = '',
+    this.role,
   });
 
   final List<Map<String, dynamic>> messages;
@@ -149,6 +152,9 @@ class WeltLiveChatPreview {
 
   /// Text already in the message field.
   final String draft;
+
+  /// Own team role; null = member.
+  final String? role;
 }
 
 /// One live chat for every world (Materie, Energie, Vorhang, Ursprung).
@@ -368,6 +374,8 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   void initState() {
     super.initState();
     ChatThemeService.instance.load(_w);
+    MyRole.instance.addListener(_onRole);
+    if (!_isPreview) unawaited(MyRole.instance.refresh());
 
     // ✨ Chat UX Redesign: Header-Animationen starten
     _headerAuraCtrl =
@@ -605,6 +613,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
 
   @override
   void dispose() {
+    MyRole.instance.removeListener(_onRole);
     _jump.dispose();
     _voiceSender.dispose();
     _headerAuraCtrl.dispose();
@@ -854,6 +863,13 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
               tooltip: 'Erwähnungen von dir ansehen',
               onPressed: _showMentionsInbox,
             ),
+          if (AppRoles.canViewModTools(_role))
+            ChatIconButton(
+              icon: Icons.shield_rounded,
+              color: const Color(0xFFEBBE3A),
+              tooltip: 'Moderation: deine Rechte und die Leute hier',
+              onPressed: _openModeration,
+            ),
           ChatIconButton(
             icon: Icons.explore,
             tooltip: 'Chat-Kompass: springen, Bilder, Sprache, Links',
@@ -927,6 +943,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                           child: PinnedBannerV2(
                             roomId: _fullRoomId,
                             accent: _blue,
+                            canUnpin: AppRoles.canPinMessages(_role),
                           ),
                         ),
                       // 🔍 SEARCH MODE
@@ -1636,23 +1653,79 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
     );
   }
 
+  // ── Moderation ───────────────────────────────────────────────────────────
+
+  /// Team role from the same source as the dashboard; the worker checks it
+  /// again at every action.
+  String get _role => widget.preview?.role ?? MyRole.instance.role;
+
+  void _onRole() {
+    if (mounted) setState(() {});
+  }
+
+  static ModerationPerson _personOf(Map<String, dynamic> msg) =>
+      ModerationPerson(
+        identity: (msg['user_id'] ?? msg['userId'] ?? '').toString(),
+        name: chatSenderLabel(msg['username']),
+        note: (msg['message'] ?? msg['content'] ?? '').toString(),
+      );
+
+  /// The card of the sender with this message.
+  void _moderateMessage(Map<String, dynamic> msg) {
+    showPersonModeration(
+      context,
+      role: _role,
+      person: _personOf(msg),
+      actions: [
+        ModerationAction(
+          icon: Icons.delete_forever,
+          title: 'Nachricht löschen',
+          danger: true,
+          run: () => _deleteMessage(msg, isAdmin: true),
+        ),
+        ModerationAction(
+          icon: Icons.push_pin_rounded,
+          title: 'Nachricht anpinnen',
+          run: () => _pinMessage(msg),
+        ),
+      ],
+    );
+  }
+
+  /// Own rights and everybody who wrote lately, newest first.
+  void _openModeration() {
+    FocusScope.of(context).unfocus();
+    final seen = <String>{};
+    final people = <ModerationPerson>[];
+    for (final m in _messages.reversed) {
+      if (_isOwn(m)) continue;
+      final p = _personOf(m);
+      if (p.identity.isEmpty || !seen.add(p.identity)) continue;
+      people.add(p);
+      if (people.length == 30) break;
+    }
+    showModerationOverview(
+      context,
+      role: _role,
+      people: people,
+      onPerson: (p) => showPersonModeration(context, role: _role, person: p),
+    );
+  }
+
+  Future<void> _pinMessage(Map<String, dynamic> msg) async {
+    final id = msg['id']?.toString() ?? '';
+    if (id.isEmpty) return;
+    final problem = await const ModerationActions().pin(
+        _fullRoomId, id, (msg['message'] ?? msg['content'] ?? '').toString());
+    if (mounted) _showSnackBar(problem ?? 'Angepinnt', _note);
+  }
+
   // 🛠️ MESSAGE OPTIONS
   Future<void> _showMessageOptions(
       BuildContext context, Map<String, dynamic> msg) async {
     final isOwnMessage = _isOwn(msg);
 
-    // ✅ SECURE: Check admin status from Backend Role (EXACT Dashboard Match!)
-    final storage = StorageService();
-    final backendRole = _isEnergie
-        ? storage.getEnergieProfile()?.role
-        : storage.getMaterieProfile()?.role; // 'root_admin', 'admin', 'user'
-
-    // v103: Migration weg von AdminPermissions zu AppRoles (Single
-    // Source of Truth in lib/core/constants/roles.dart).
-    final isAdmin = AppRoles.canViewModTools(backendRole);
-    final adminBadge = AppRoles.getBadgeEmoji(backendRole);
-    final canDeleteAny = AppRoles.canDeleteMessages(backendRole);
-    final canBan = AppRoles.canBanUsers(backendRole);
+    final isTeam = AppRoles.canViewModTools(_role);
 
     await showModalBottomSheet(
       context: context,
@@ -1742,75 +1815,42 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
               },
             ),
 
-            // 🔧 ADMIN MODERATION OPTIONS (Secure check via AdminPermissions)
-            if (isAdmin) ...[
-              Divider(color: _admin),
-
-              // ADMIN: Delete any message (if has permission)
-              if (canDeleteAny && !isOwnMessage)
-                ListTile(
-                  leading: const Icon(Icons.delete_forever, color: Colors.red),
-                  title: Text('Nachricht löschen $adminBadge',
-                      style: const TextStyle(color: Colors.red)),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _deleteMessage(msg, isAdmin: true);
-                  },
-                ),
-
-              // ADMIN: Flag Content
-              if (!isOwnMessage)
-                ListTile(
-                  leading: Icon(Icons.flag, color: _admin),
-                  title: Text('Inhalt melden', style: TextStyle(color: _admin)),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _showFlagDialog(msg);
-                  },
-                ),
-
-              // ADMIN: Ban/Mute User
-              if (canBan && !isOwnMessage)
-                ListTile(
-                  leading: Icon(Icons.volume_off, color: _admin),
-                  title: Text('Person sperren $adminBadge',
-                      style: TextStyle(color: _admin)),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _showMuteDialog(msg, canBan);
-                  },
-                ),
-
-              // ADMIN: Pin/Unpin Message (E2)
+            if (!isOwnMessage)
               ListTile(
-                leading: Icon(Icons.push_pin_rounded, color: _blue),
-                title: Text('Nachricht anpinnen $adminBadge',
-                    style: TextStyle(color: _blue)),
-                onTap: () async {
-                  final messenger = ScaffoldMessenger.of(context);
+                leading: const Icon(Icons.flag, color: Colors.white70),
+                title: const Text('Nachricht melden',
+                    style: TextStyle(color: Colors.white)),
+                onTap: () {
                   Navigator.pop(context);
-                  final messageId = msg['id']?.toString() ?? '';
-                  if (messageId.isEmpty) return;
-                  final ok = await PinnedMessageService.instance.pin(
-                    roomId: _fullRoomId,
-                    messageId: messageId,
-                    pinnedBy: _username.isNotEmpty ? _username : 'admin',
-                    pinnedByRole: backendRole,
-                    preview:
-                        (msg['message'] ?? msg['content'] ?? '').toString(),
-                  );
-                  if (!mounted) return;
-                  messenger.showSnackBar(SnackBar(
-                    content: Text(ok ? '📌 Angepinnt' : '❌ Pin fehlgeschlagen'),
-                    backgroundColor: ok
-                        ? (_isEnergie
-                            ? const Color(0xFF7C4DFF)
-                            : Colors.blue.shade700)
-                        : Colors.red.shade700,
-                    duration: const Duration(seconds: 2),
-                  ));
+                  _showFlagDialog(msg);
                 },
               ),
+
+            // The team: everything else stands behind the shield.
+            if (isTeam) ...[
+              Divider(color: _admin),
+              ListTile(
+                leading: Icon(Icons.push_pin_rounded, color: _blue),
+                title: const Text('Nachricht anpinnen',
+                    style: TextStyle(color: Colors.white)),
+                onTap: () {
+                  Navigator.pop(context);
+                  _pinMessage(msg);
+                },
+              ),
+              if (!isOwnMessage)
+                ListTile(
+                  leading: const Icon(Icons.shield_rounded,
+                      color: Color(0xFFEBBE3A)),
+                  title: const Text('Moderation',
+                      style: TextStyle(color: Colors.white)),
+                  subtitle: const Text('Löschen, sperren, Sperre aufheben',
+                      style: TextStyle(color: Colors.white54)),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _moderateMessage(msg);
+                  },
+                ),
             ],
           ],
         ),
@@ -2360,6 +2400,9 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
               _parseMessageTimestamp(msg['timestamp'] ?? msg['created_at'])),
           onLongPress: () => _showMessageOptions(context, msg),
           onAvatarTap: isOwn ? null : () => _openQuickProfile(msg),
+          onModerate: isOwn || !AppRoles.canViewModTools(_role)
+              ? null
+              : () => _moderateMessage(msg),
           onQuoteTap: () {
             final original = ChatNavigator.originalOf(_messages, msg);
             if (original != null) {
@@ -2469,192 +2512,6 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
             child: const Text('Melden'),
           ),
         ],
-      ),
-    );
-  }
-
-  /// 🗑️ ADMIN DELETE: Root admin can delete any message
-  // ignore: unused_element
-  Future<void> _adminDeleteMessage(Map<String, dynamic> msg) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => WBAlertDialog(
-        backgroundColor: _dialogBg,
-        title: const Text('Nachricht löschen (Admin)',
-            style: TextStyle(color: Colors.red)),
-        content: PlainText(
-          'Nachricht von ${msg['username']}: "${msg['message'] ?? ''}"',
-          style: const TextStyle(color: Colors.white),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Abbrechen',
-                style: TextStyle(color: Colors.white70)),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Löschen'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed == true) {
-      final messageId =
-          msg['id']?.toString() ?? msg['message_id']?.toString() ?? '';
-
-      // ✅ OPTIMISTIC UPDATE: Sofort lokal entfernen
-      if (mounted) {
-        setState(() {
-          _messages.removeWhere((m) =>
-              m['id']?.toString() == messageId ||
-              m['message_id']?.toString() == messageId);
-        });
-        _showSnackBar('✅ Nachricht wurde gelöscht', Colors.green);
-      }
-
-      // Server-Update im Hintergrund
-      if (messageId.isNotEmpty) {
-        _api
-            .deleteChatMessage(
-          roomId: _fullRoomId,
-          messageId: messageId,
-          userId: _userId,
-          username: _username,
-          realm: _w,
-          isAdmin: true,
-        )
-            .then((_) {
-          if (kDebugMode) debugPrint('✅ $_label Admin-Delete gespeichert');
-        }).catchError((e) {
-          if (kDebugMode) {
-            debugPrint('⚠️ $_label Admin-Delete server error: $e');
-          }
-        });
-      }
-    }
-  }
-
-  /// 🔇 MUTE DIALOG: Temporarily or permanently mute user
-  void _showMuteDialog(Map<String, dynamic> msg, bool isRootAdmin) {
-    final reasonController = TextEditingController();
-    String muteType = '24h'; // Default: 24h
-
-    showDialog(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setState) => WBAlertDialog(
-          backgroundColor: _dialogBg,
-          title: Text('Person sperren', style: TextStyle(color: _admin)),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Name: ${msg['username']}',
-                style: const TextStyle(
-                    color: Colors.white70, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-
-              // Mute Type Selector
-              const Text('Sperrdauer:', style: TextStyle(color: Colors.white)),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: RadioListTile<String>(
-                      title: const Text('24 Stunden',
-                          style: TextStyle(color: Colors.white, fontSize: 14)),
-                      value: '24h',
-                      groupValue: muteType,
-                      onChanged: (value) {
-                        if (mounted && value != null) {
-                          setState(() => muteType = value);
-                        }
-                      },
-                      activeColor: _admin,
-                    ),
-                  ),
-                  if (isRootAdmin)
-                    Expanded(
-                      child: RadioListTile<String>(
-                        title: const Text('Dauerhaft',
-                            style:
-                                TextStyle(color: Colors.white, fontSize: 14)),
-                        value: 'permanent',
-                        groupValue: muteType,
-                        onChanged: (value) {
-                          if (mounted && value != null) {
-                            setState(() => muteType = value);
-                          }
-                        },
-                        activeColor: Colors.red,
-                      ),
-                    ),
-                ],
-              ),
-
-              const SizedBox(height: 16),
-              TextField(
-                controller: reasonController,
-                style: const TextStyle(color: Colors.white),
-                decoration: const InputDecoration(
-                  hintText: 'Grund (optional)',
-                  hintStyle: TextStyle(color: Colors.white38),
-                  border: WBInsetBorder(),
-                ),
-                maxLines: 2,
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Abbrechen',
-                  style: TextStyle(color: Colors.white70)),
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                Navigator.pop(context);
-
-                try {
-                  final targetUserId =
-                      '${_w}_${msg['username']}'; // Construct user_id
-                  final moderation = ModerationService();
-
-                  await moderation.muteUser(
-                    world: _w,
-                    userId: targetUserId,
-                    username: msg['username'] ?? '',
-                    muteType: muteType,
-                    reason: reasonController.text.trim(),
-                    adminToken: _username,
-                  );
-
-                  if (mounted) {
-                    final durationText =
-                        muteType == '24h' ? 'für 24 Stunden' : 'dauerhaft';
-                    _showSnackBar(
-                        '${msg['username']} ist $durationText gesperrt',
-                        Colors.green);
-                  }
-                } catch (e) {
-                  if (mounted) {
-                    _showSnackBar(
-                        '❌ Fehler beim Sperren: ${wbErrorText(e)}', Colors.red);
-                  }
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: muteType == 'permanent' ? Colors.red : _admin,
-              ),
-              child: const Text('Sperren'),
-            ),
-          ],
-        ),
       ),
     );
   }

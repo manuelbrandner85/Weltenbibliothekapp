@@ -10,17 +10,22 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../services/moderation_actions.dart';
 import '../services/pinned_message_service.dart';
 
 class PinnedBannerV2 extends StatefulWidget {
   final String roomId;
   final Color accent;
   final void Function(PinnedMessage)? onTap;
+
+  /// The team may take a pin away.
+  final bool canUnpin;
   const PinnedBannerV2({
     super.key,
     required this.roomId,
     required this.accent,
     this.onTap,
+    this.canUnpin = false,
   });
 
   @override
@@ -79,6 +84,17 @@ class _PinnedBannerV2State extends State<PinnedBannerV2> {
       widget.roomId,
       onChange: _load,
     );
+  }
+
+  Future<void> _unpin(PinnedMessage pin) async {
+    final problem =
+        await const ModerationActions().unpin(pin.roomId, pin.messageId);
+    if (!mounted) return;
+    if (problem != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(problem)));
+    }
+    await _load();
   }
 
   void _cyclePin() {
@@ -175,6 +191,13 @@ class _PinnedBannerV2State extends State<PinnedBannerV2> {
               if (_pins.length > 1)
                 Icon(Icons.chevron_right_rounded,
                     color: widget.accent.withValues(alpha: 0.7), size: 18),
+              if (widget.canUnpin)
+                IconButton(
+                  tooltip: 'Nicht mehr anpinnen',
+                  onPressed: () => _unpin(pin),
+                  icon: const Icon(Icons.close_rounded,
+                      color: Colors.white70, size: 20),
+                ),
             ],
           ),
         ),

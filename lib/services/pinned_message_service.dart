@@ -56,44 +56,6 @@ class PinnedMessageService {
     }
   }
 
-  Future<bool> pin({
-    required String roomId,
-    required String messageId,
-    required String pinnedBy,
-    String? pinnedByRole,
-    String? preview,
-  }) async {
-    try {
-      await _s.from('pinned_messages').upsert({
-        'room_id': roomId,
-        'message_id': messageId,
-        'pinned_by': pinnedBy,
-        'pinned_by_role': pinnedByRole,
-        'preview':
-            (preview ?? '').substring(0, (preview ?? '').length.clamp(0, 280)),
-      }, onConflict: 'room_id,message_id');
-      return true;
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ Pin: $e');
-      return false;
-    }
-  }
-
-  Future<bool> unpin(
-      {required String roomId, required String messageId}) async {
-    try {
-      await _s
-          .from('pinned_messages')
-          .delete()
-          .eq('room_id', roomId)
-          .eq('message_id', messageId);
-      return true;
-    } catch (e) {
-      if (kDebugMode) debugPrint('⚠️ Unpin: $e');
-      return false;
-    }
-  }
-
   /// Realtime-Subscription für Pin-Änderungen pro Room.
   RealtimeChannel subscribe(
     String roomId, {

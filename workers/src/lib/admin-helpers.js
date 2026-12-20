@@ -264,6 +264,15 @@ export function canonicalUserId(raw) {
 }
 
 /**
+ * True when a person with [role] is out of reach for the caller: a team
+ * member of the same or a higher rank. Own things are always in reach.
+ */
+export function outOfReach(caller, role, profileId = null) {
+  if (profileId && caller?.userId && String(profileId) === String(caller.userId)) return false;
+  return roleLevel(role) > 0 && roleLevel(role) >= callerLevel(caller);
+}
+
+/**
  * Resolves the target to its profile and checks that the caller outranks it.
  * Returns { error: { status, message } } or { profileId, role }.
  * The returned profileId is the only ID a changing action may use; a target
