@@ -165,7 +165,9 @@ class Buchorakel {
       if (buchId != null) rethrow;
       // Without internet any book on the phone will do.
       final da = await BuecherService.instance.aufDemHandy();
-      final rest = orakelBuecher.where((b) => b != id && da.contains(b)).toList()
+      final rest = orakelBuecher
+          .where((b) => b != id && da.contains(b))
+          .toList()
         ..shuffle(_zufall);
       for (final b in rest) {
         try {

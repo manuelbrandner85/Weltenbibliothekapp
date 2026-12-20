@@ -51,8 +51,8 @@ class Wunsch {
 
   /// The full moon at which it is looked at next. A wish written on the day
   /// of a full moon waits for the following one.
-  DateTime get vollmond => nextMoonPhase(
-      (zuletzt ?? am).toUtc().add(const Duration(days: 2)), 180);
+  DateTime get vollmond =>
+      nextMoonPhase((zuletzt ?? am).toUtc().add(const Duration(days: 2)), 180);
 
   /// True from the day of that full moon on.
   bool faellig(DateTime jetzt) =>

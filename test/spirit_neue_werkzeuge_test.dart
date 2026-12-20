@@ -150,8 +150,8 @@ void main() {
       expect(fool.weg, '1984 → 22 → 4');
       final sun = TarotGeburtskarten(DateTime(1988, 1, 1));
       expect(sun.karten.map((k) => k.index), [19, 10, 1]);
-      expect(TarotGeburtskarten(DateTime(1997, 1, 1)).weg,
-          '1999 → 28 → 10 → 1');
+      expect(
+          TarotGeburtskarten(DateTime(1997, 1, 1)).weg, '1999 → 28 → 10 → 1');
     });
 
     test('every birthday of 130 years ends in one to three cards', () {
@@ -230,14 +230,17 @@ void main() {
     test('a wish comes back at the first full moon after it', () {
       // New moon 9 December 2026, full moon 24 December 2026, 01:28 UTC.
       final newMoon = nextMoonPhase(DateTime.utc(2026, 12, 1), 0);
-      expect(newMoon.difference(DateTime.utc(2026, 12, 9, 0, 52)).inMinutes.abs(),
+      expect(
+          newMoon.difference(DateTime.utc(2026, 12, 9, 0, 52)).inMinutes.abs(),
           lessThan(10));
-      final w = Wunsch(id: 'a', text: 'Ruhe', am: DateTime.utc(2026, 12, 9, 18));
+      final w =
+          Wunsch(id: 'a', text: 'Ruhe', am: DateTime.utc(2026, 12, 9, 18));
       final full = w.vollmond;
       expect(full.difference(DateTime.utc(2026, 12, 24, 1, 28)).inMinutes.abs(),
           lessThan(10));
       final day = full.toLocal();
-      expect(w.faellig(DateTime(day.year, day.month, day.day - 1, 23)), isFalse);
+      expect(
+          w.faellig(DateTime(day.year, day.month, day.day - 1, 23)), isFalse);
       expect(w.faellig(DateTime(day.year, day.month, day.day)), isTrue);
       expect(w.faellig(DateTime(day.year, day.month, day.day + 5)), isTrue);
     });
@@ -248,8 +251,8 @@ void main() {
           .mit(stand: WunschStand.unterwegs, zuletzt: seen);
       expect(w.faellig(DateTime(2026, 12, 26)), isFalse);
       expect(w.vollmond.difference(seen).inDays, inInclusiveRange(28, 30));
-      expect(
-          w.mit(stand: WunschStand.erfuellt).faellig(DateTime(2027, 6)), isFalse);
+      expect(w.mit(stand: WunschStand.erfuellt).faellig(DateTime(2027, 6)),
+          isFalse);
     });
 
     test('write, change, look back and delete survive a new start', () async {
@@ -258,8 +261,10 @@ void main() {
           await NeumondWuensche.neu('  Mehr Zeit  ',
               jetzt: DateTime(2026, 12, 9)),
           isTrue);
-      expect(await NeumondWuensche.neu('Neue Arbeit',
-          jetzt: DateTime(2026, 12, 10)), isTrue);
+      expect(
+          await NeumondWuensche.neu('Neue Arbeit',
+              jetzt: DateTime(2026, 12, 10)),
+          isTrue);
       var all = await NeumondWuensche.alle();
       expect(all.map((w) => w.text), ['Neue Arbeit', 'Mehr Zeit']);
       await NeumondWuensche.aendere(all.last.mit(
@@ -369,7 +374,9 @@ void main() {
           latitude: 50.9,
           longitude: 7);
       expect(
-          menschenUebernehmen([known], [
+          menschenUebernehmen([
+            known
+          ], [
             chart('2', 'Tom Beispiel', '2000-02-04',
                 time: '08:05', place: 'Ulm'),
           ], ich: me),
@@ -377,8 +384,7 @@ void main() {
     });
 
     test('rows without a name or a date are left alone', () {
-      expect(
-          AlteAngabe.ausPartner({'id': '1', 'name': '', 'birthDate': 'x'}),
+      expect(AlteAngabe.ausPartner({'id': '1', 'name': '', 'birthDate': 'x'}),
           isNull);
       expect(
           AlteAngabe.ausZeile('natal_charts',
