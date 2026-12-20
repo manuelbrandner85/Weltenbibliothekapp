@@ -40,7 +40,7 @@ INSERT INTO profiles (id, username, display_name, auth_uid, role) VALUES
 CREATE TABLE test_notices (user_id uuid, title text, body text);
 CREATE FUNCTION public.fn_insert_notification_both(p_user_id uuid, p_type text, p_title text, p_body text, p_data jsonb)
 RETURNS void LANGUAGE sql SECURITY DEFINER AS $$
-  INSERT INTO test_notices VALUES (p_user_id, p_title, p_body)
+  INSERT INTO public.test_notices VALUES (p_user_id, p_title, p_body)
 $$;
 
 \ir ../migrations/20261220_v231_tresor.sql
