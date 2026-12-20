@@ -131,9 +131,8 @@ class UpdateRollout {
     if (forced) return true;
     if (paused) return false;
     // The admin can skip the staged rollout and offer it to everybody.
-    final stage = immediate || releasedAt == null
-        ? 100
-        : stagePercent(releasedAt, now);
+    final stage =
+        immediate || releasedAt == null ? 100 : stagePercent(releasedAt, now);
     final limit = stage < maxPercent ? stage : maxPercent;
     return bucket < limit;
   }

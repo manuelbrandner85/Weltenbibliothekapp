@@ -105,7 +105,8 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
     }
   }
 
-  Future<void> _setRollout({bool? paused, int? percent, bool? immediate}) async {
+  Future<void> _setRollout(
+      {bool? paused, int? percent, bool? immediate}) async {
     setState(() => _saving = true);
     try {
       await AdminApiClient.instance
@@ -389,8 +390,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
               'Aus: neue Versionen gehen stufenweise an 5, 25, 50 und dann '
               '100 % der Geräte.',
               style: TextStyle(color: Colors.white54, fontSize: 12)),
-          onChanged:
-              _saving ? null : (v) => _setRollout(immediate: v),
+          onChanged: _saving ? null : (v) => _setRollout(immediate: v),
         ),
         const SizedBox(height: 4),
         Row(children: [
