@@ -22,7 +22,6 @@ class LetzterStand {
     'ursprung_modules',
     'ursprung_topics',
     'ursprung_timeline',
-    'ursprung_patterns',
     'unseen_stories',
     'karten_orte',
     'podcast_episodes',
