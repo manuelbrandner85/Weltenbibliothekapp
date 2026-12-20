@@ -4,6 +4,7 @@
 
 import 'dart:async';
 
+import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/tresor/tresor_modell.dart';
