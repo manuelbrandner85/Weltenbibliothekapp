@@ -219,6 +219,9 @@ export async function handleAdminUserRestrictions(request, env, ctx, url, path, 
               details: { auth_uid: req.user_id, result: done.result, request_id: reqId },
             });
             if (done.result !== 'linked') return errorResponse(done.text, done.status, done.result);
+            await pushNotif(req.user_id, 'system', 'Dein Konto ist wieder da',
+              'Das Team hat dein früheres Konto mit diesem Gerät verbunden. Schließe die App einmal und öffne sie neu.',
+              { type: 'profile_link_approved' });
           }
 
           if (action === 'approve') {

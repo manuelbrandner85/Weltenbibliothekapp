@@ -1205,6 +1205,7 @@ class _UsersTabState extends State<_UsersTab> {
     final confirmCtrl = TextEditingController();
     // AUDIT-FIX B13: Reason-Feld bei Endgültig löschen fuer Audit-Trail.
     final reasonCtrl = TextEditingController();
+    bool keepOut = false;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) {
@@ -1224,8 +1225,8 @@ class _UsersTabState extends State<_UsersTab> {
                 children: [
                   Text(
                     '@${u.username} wird unwiderruflich gelöscht.\n\n'
-                    'Profile-Zeile + auth.users (falls vorhanden) werden gelöscht. '
-                    'XP, Chat-Einträge und alle abhängigen Daten gehen verloren.',
+                    'Profil, Punkte, Chat-Nachrichten und alles, was dazugehört, '
+                    'gehen verloren.',
                     style: const TextStyle(color: Colors.white70, fontSize: 13),
                   ),
                   const SizedBox(height: 14),
@@ -1272,6 +1273,23 @@ class _UsersTabState extends State<_UsersTab> {
                     ),
                   ),
                   const SizedBox(height: 8),
+                  CheckboxListTile(
+                    title: const Text(
+                      'Person auch aussperren',
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                    ),
+                    subtitle: const Text(
+                      'Sie kann sich dann mit diesen Daten nicht neu anmelden. '
+                      'Bei doppelten Einträgen nicht ankreuzen.',
+                      style: TextStyle(color: Colors.white60, fontSize: 13),
+                    ),
+                    value: keepOut,
+                    activeColor: Colors.redAccent,
+                    onChanged: (v) =>
+                        setDialogState(() => keepOut = v ?? false),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    dense: true,
+                  ),
                   CheckboxListTile(
                     title: const Text(
                       'Ich verstehe, dies ist unwiderruflich',
@@ -1324,6 +1342,7 @@ class _UsersTabState extends State<_UsersTab> {
       userId: u.userId,
       adminUsername: widget.admin.username,
       reason: reasonCtrl.text.trim(),
+      keepOut: keepOut,
     );
     if (!mounted) return;
     setState(() => _processing = false);
@@ -2229,7 +2248,9 @@ class _UsersTabState extends State<_UsersTab> {
     final confirmed = await _confirm(
       'Nutzer löschen',
       '${targets.length} Nutzer werden unwiderruflich gelöscht.\n\n'
-          'Profil, Fortschritt und alle zugehörigen Daten gehen verloren.',
+          'Profil, Fortschritt und alle zugehörigen Daten gehen verloren. '
+          'Die Personen dürfen sich neu anmelden. Wen du aussperren willst, '
+          'löschst du bitte einzeln.',
       confirmColor: Colors.red,
     );
     if (!confirmed) return;

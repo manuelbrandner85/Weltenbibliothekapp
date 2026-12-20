@@ -291,6 +291,8 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           if (target.error) return errorResponse(target.error.message, target.error.status, 'insufficient_privilege');
           const userId = target.profileId;
           const delReason = url.searchParams.get('reason') || null;
+          // block=0: only remove the account, the person may sign up again.
+          const keepOut = url.searchParams.get('block') !== '0';
 
           // v117: Vor dem Loeschen Identitaet auf die Blacklist (deleted_identities)
           // schreiben -- verhindert Neuanmeldung mit gleichem Username/Name/
@@ -304,7 +306,7 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
             const profRows = prof.ok ? await prof.json().catch(() => []) : [];
             blProfile = profRows[0] || null;
           } catch (_) {}
-          if (blProfile) {
+          if (blProfile && keepOut) {
             const norm = (s) => String(s || '').trim().toLowerCase() || null;
             const ih = await identityHash({
               username: blProfile.username, fullName: blProfile.full_name,
@@ -360,7 +362,7 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
                 auth_deleted: authDeleted,
                 looks_like_uuid: looksLikeUuid,
                 reason: delReason,
-                blacklisted: !!blProfile,
+                blacklisted: !!blProfile && keepOut,
               },
             });
           }
