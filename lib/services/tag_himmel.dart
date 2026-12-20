@@ -157,6 +157,39 @@ Planetenstunde? planetenstunde(DateTime now, double lat, double lng) {
   );
 }
 
+/// All 24 planetary hours of the day that begins with the sunrise of [day]
+/// (local date) at [lat]/[lng]: twelve of the day, then twelve of the night.
+/// Empty where the sun does not rise or set.
+List<Planetenstunde> planetenstundenAm(DateTime day, double lat, double lng) {
+  SonnenZeiten? at(DateTime d) =>
+      sonnenZeiten(DateTime.utc(d.year, d.month, d.day, 12), lat, lng);
+  final today = at(day);
+  final next = at(DateTime(day.year, day.month, day.day + 1));
+  if (today == null || next == null) return const [];
+  final ruler = tagesHerrscher(day.weekday);
+  final first = chaldaeisch.indexOf(ruler);
+  final out = <Planetenstunde>[];
+  for (final night in const [false, true]) {
+    final from = night ? today.untergang : today.aufgang;
+    final to = night ? next.aufgang : today.untergang;
+    final span = to.difference(from).inMilliseconds / 12;
+    if (span <= 0) return const [];
+    DateTime at12(int i) =>
+        from.add(Duration(milliseconds: (span * i).round())).toLocal();
+    for (var i = 0; i < 12; i++) {
+      out.add(Planetenstunde(
+        planet: chaldaeisch[(first + i + (night ? 12 : 0)) % 7],
+        start: at12(i),
+        ende: at12(i + 1),
+        nacht: night,
+        nummer: i + 1,
+        tagesHerrscher: ruler,
+      ));
+    }
+  }
+  return out;
+}
+
 /// Moon phase in four groups for the exercises.
 enum MondGruppe { neu, zunehmend, voll, abnehmend }
 

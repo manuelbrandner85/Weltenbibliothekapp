@@ -270,6 +270,25 @@ class NatalAstrology {
         _nutation(t);
   }
 
+  /// Geocentric tropical longitude of a body whose heliocentric J2000 ecliptic
+  /// position (au) at a Julian day comes from [heliocentric]. Same light time
+  /// and precession as for the planets.
+  static double geocentricLongitude(
+      double jd, List<double> Function(double jd) heliocentric) {
+    double t(double day) => (day - 2451545.0) / 36525.0;
+    final now = heliocentric(jd);
+    final earthNow = _heliocentric('earth', t(jd));
+    final dx = now[0] - earthNow[0];
+    final dy = now[1] - earthNow[1];
+    final dz = now[2] - earthNow[2];
+    final back = jd - math.sqrt(dx * dx + dy * dy + dz * dz) * 0.0057755183;
+    final p = heliocentric(back);
+    final e = _heliocentric('earth', t(back));
+    return _normalizeDeg(_deg(math.atan2(p[1] - e[1], p[0] - e[0])) +
+        _precession(t(jd)) +
+        _nutation(t(jd)));
+  }
+
   /// Allgemeine Präzession in Länge seit J2000 (Grad).
   static double _precession(double t) => 1.3969713 * t + 0.0003086 * t * t;
 

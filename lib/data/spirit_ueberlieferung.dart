@@ -174,6 +174,99 @@ const ueberlieferungen = <String, Ueberlieferung>{
     url: 'https://de.wikipedia.org/wiki/Planetenstunde',
     beleg: Beleg.belegt,
   ),
+  'jahreshoroskop': Ueberlieferung(
+    tradition: 'Jedes Jahr kehrt die Sonne an ihren Platz bei der Geburt '
+        'zurück. Das Horoskop dieses Moments, Solar genannt, soll zeigen, '
+        'worum es bis zum nächsten Geburtstag geht.',
+    herkunft: 'Horoskope für den Jahrestag der Geburt kennt schon die Antike. '
+        'Besonders ausführlich wurden sie im Mittelalter in der arabischen '
+        'Astrologie beschrieben.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Astrologie',
+    url: 'https://de.wikipedia.org/wiki/Astrologie',
+  ),
+  'chinesisch': Ueberlieferung(
+    tradition: 'Zehn Himmelsstämme und zwölf Erdzweige bilden eine Runde von '
+        '60. Mit ihr zählt man Jahre, Monate, Tage und Stunden. Die zwölf '
+        'Tiere gehören zu den Erdzweigen. Vier solche Paare heißen vier '
+        'Säulen oder Ba Zi, acht Zeichen.',
+    herkunft: 'Die Tage zählt man in China schon seit der Shang-Zeit so, vor '
+        'über 3000 Jahren. Die Deutung von Geburtsdaten mit Säulen entstand '
+        'vor allem in der Tang- und Song-Zeit.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Chinesische Astrologie',
+    url: 'https://de.wikipedia.org/wiki/Chinesische_Astrologie',
+  ),
+  'maya': Ueberlieferung(
+    tradition: 'Der Tzolkin verbindet 13 Zahlen mit 20 Zeichen zu 260 Tagen. '
+        'Der Tag der Geburt soll einen Menschen prägen. Im Hochland von '
+        'Guatemala zählen Tageshüter bis heute so.',
+    herkunft: 'Der Kalender ist in Mittelamerika seit über 2000 Jahren belegt. '
+        'Für die Umrechnung nehmen wir die Zahl 584283, die am besten zu '
+        'alten Inschriften und zur heutigen Zählung passt.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Tzolkin',
+    url: 'https://de.wikipedia.org/wiki/Tzolkin',
+    beleg: Beleg.belegt,
+  ),
+  'baumkreis': Ueberlieferung(
+    tradition: 'Jedem Geburtstag gehört einer von 21 Bäumen. Er soll zeigen, '
+        'was einen Menschen ausmacht.',
+    herkunft: 'Oft heißt es, der Baumkreis sei keltisch. Das stimmt nicht. '
+        'Robert Graves dachte sich 1948 einen Baumkalender aus. Die heutige '
+        'Liste erschien um 1971 in Frankreich und kam in den 1980er-Jahren '
+        'als Buch nach Deutschland.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Baumhoroskop',
+    url: 'https://de.wikipedia.org/wiki/Baumhoroskop',
+    beleg: Beleg.belegt,
+  ),
+  'vedisch': Ueberlieferung(
+    tradition: 'Der Mond wandert durch 27 Häuser, die Nakshatras. Jedes hat '
+        'einen Herrscher. Vom Haus bei der Geburt aus laufen neun '
+        'Lebensphasen, zusammen 120 Jahre. Das heißt Vimshottari Dasha.',
+    herkunft: 'Die Mondhäuser stehen schon in den alten Veden. Die Deutung '
+        'von Geburtshoroskopen kam später dazu, auch mit Ideen aus '
+        'Griechenland. Den Wert nach Lahiri legte Indien in den 1950er-Jahren '
+        'für seinen Kalender fest.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Nakshatra',
+    url: 'https://de.wikipedia.org/wiki/Nakshatra',
+  ),
+  'feng_shui': Ueberlieferung(
+    tradition: 'Jeder Mensch hat nach der Lehre der acht Häuser eine Zahl, '
+        'Kua genannt. Vier Himmelsrichtungen sollen ihn stärken. Das '
+        'Neun-Sterne-Ki gibt jedem Jahr und Monat eine Zahl von 1 bis 9.',
+    herkunft: 'Feng Shui ist in China über 1000 Jahre alt und half zuerst bei '
+        'Gräbern und Häusern. Das Neun-Sterne-Ki in seiner heutigen Form '
+        'stammt aus Japan, aus dem frühen 20. Jahrhundert.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Feng Shui',
+    url: 'https://de.wikipedia.org/wiki/Feng_Shui',
+  ),
+  'lo_shu': Ueberlieferung(
+    tradition: 'Im Lo-Shu hat jede Zahl von 1 bis 9 ihren Platz. Alle Linien '
+        'ergeben 15. Die Ziffern des Geburtstags sollen zeigen, was stark ist '
+        'und was man üben kann.',
+    herkunft: 'Das Quadrat kennt man in China seit über 2000 Jahren. Nach der '
+        'Sage trug es eine Schildkröte aus dem Fluss Luo auf dem Rücken. Die '
+        'Deutung von Geburtstagen damit ist jung und kommt aus Büchern des '
+        '20. Jahrhunderts.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Magisches Quadrat',
+    url: 'https://de.wikipedia.org/wiki/Magisches_Quadrat',
+  ),
+  'guter_tag': Ueberlieferung(
+    tradition: 'Zunehmender Mond soll stärken, was wachsen soll, abnehmender '
+        'Mond hilft beim Loslassen. Dazu kommen das Zeichen, in dem der Mond '
+        'steht, und der Planet des Wochentags.',
+    herkunft: 'Gute und schlechte Tage suchte man schon im alten Ägypten und '
+        'in Mesopotamien. Mondregeln standen später in vielen Bauern- und '
+        'Hauskalendern.',
+    wirkung: _keineWirkung,
+    quelle: 'Wikipedia: Tagewählkalender',
+    url: 'https://de.wikipedia.org/wiki/Hemerologie',
+  ),
   // Origin of the tools without a calculation.
   'tarot': Ueberlieferung(
     tradition:

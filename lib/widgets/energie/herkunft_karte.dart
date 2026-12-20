@@ -63,6 +63,15 @@ const werkzeugHerkunft = <String, String>{
   'Handlinien': 'handlinien',
   'Heilige Geometrie': 'geometrie',
   'Astralreisen': 'astralreise',
+  'Jahreshoroskop': 'jahreshoroskop',
+  'Chinesisches Horoskop': 'chinesisch',
+  'Maya und Baumkreis': 'maya',
+  'Vedisches Horoskop': 'vedisch',
+  'Feng Shui': 'feng_shui',
+  'Lo-Shu-Quadrat': 'lo_shu',
+  'Namen vergleichen': 'numerologie',
+  'Planetenstunden': 'planetenstunden',
+  'Guter Tag': 'guter_tag',
 };
 
 /// Old pictures by key.
