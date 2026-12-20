@@ -512,6 +512,12 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     );
   }
 
+  /// The two team accounts prove themselves with a password on every save.
+  static bool _isTeamAccount(String name) => const {
+        'Weltenbibliothek',
+        'Weltenbibliothekedit',
+      }.contains(name.trim());
+
   Future<void> _loadProfile() async {
     setState(() => _isLoading = true);
 
@@ -524,6 +530,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
         _materieProfile = profile;
         if (profile != null) {
           _usernameController.text = profile.username;
+          _isWeltenbibliothek = _isTeamAccount(profile.username);
           _nameController.text = profile.name ?? '';
           _bioController.text = profile.bio ?? '';
           _selectedEmoji = profile.avatarEmoji;
@@ -558,6 +565,8 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           // ✨ v92: Username-Immutability-Tracking
           _originalUsername =
               profile.username.isEmpty ? null : profile.username;
+          // The name is locked then, so typing it never shows the field.
+          _isWeltenbibliothek = _isTeamAccount(profile.username);
           _userIsRootAdmin = profile.isRootAdmin();
           // Check for pending change request (async, fire-and-forget)
           if (_originalUsername != null && profile.userId != null) {
@@ -1460,10 +1469,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                             ),
                             onChanged: (value) {
                               setState(() {
-                                final username = value.trim();
-                                _isWeltenbibliothek =
-                                    (username == 'Weltenbibliothek' ||
-                                        username == 'Weltenbibliothekedit');
+                                _isWeltenbibliothek = _isTeamAccount(value);
                               });
                               _scheduleUsernameCheck(value);
                             },
@@ -1549,7 +1555,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     filled: true,
-                                    fillColor: Colors.white,
+                                    fillColor: isDark
+                                        ? Colors.white.withValues(alpha: 0.05)
+                                        : Colors.white,
                                   ),
                                   validator: (value) {
                                     if (_isWeltenbibliothek) {
