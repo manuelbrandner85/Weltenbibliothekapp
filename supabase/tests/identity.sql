@@ -422,3 +422,34 @@ BEGIN
   ASSERT public.my_profile() ->> 'username' = 'Eigen', 'a named own row stays first';
   RAISE NOTICE 'own profile order ok';
 END $$;
+
+-- v220: reconnect after a new installation.
+\ir ../migrations/20261220_v220_link_after_reinstall.sql
+\ir ../migrations/20261220_v220_link_after_reinstall.sql
+INSERT INTO auth.users (id) VALUES
+  ('00000000-0000-0000-0000-000000000f01'), ('00000000-0000-0000-0000-000000000f02'),
+  ('00000000-0000-0000-0000-000000000f03');
+INSERT INTO public.profiles (id, username, display_name, role) VALUES
+  ('00000000-0000-0000-0000-000000000f01', 'user_00000000000000000000000000000f01', 'Wieder', 'user'),
+  ('00000000-0000-0000-0000-000000000f02', 'user_00000000000000000000000000000f02', NULL, 'user'),
+  ('00000000-0000-0000-0000-000000000f03', 'Anders', 'Anders', 'user'),
+  ('00000000-0000-0000-0000-000000000f11', 'Wieder', 'Wieder', 'user'),
+  ('00000000-0000-0000-0000-000000000f12', 'Leitung', 'Leitung', 'admin');
+DO $$
+DECLARE old_row uuid := '00000000-0000-0000-0000-000000000f11'; r text;
+BEGIN
+  ASSERT NOT has_function_privilege('authenticated', 'public.link_profile_auth_uid(uuid,uuid)', 'EXECUTE'), 'still server only';
+  r := public.link_profile_auth_uid(old_row, '00000000-0000-0000-0000-000000000f01');
+  ASSERT r = 'linked', 'the nameless device row is no obstacle: ' || r;
+  ASSERT (SELECT display_name FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000f01') LIKE 'user_%', 'name shown once';
+  PERFORM set_config('test.uid', '00000000-0000-0000-0000-000000000f01', true);
+  ASSERT public.my_profile() ->> 'username' = 'Wieder', 'the new installation has the old account';
+  r := public.link_profile_auth_uid(old_row, '00000000-0000-0000-0000-000000000f02');
+  ASSERT r = 'linked', 'again after the next installation: ' || r;
+  r := public.link_profile_auth_uid(old_row, '00000000-0000-0000-0000-000000000f03');
+  ASSERT r = 'uid_has_profile', 'a named account is not replaced: ' || r;
+  r := public.link_profile_auth_uid('00000000-0000-0000-0000-000000000f12', '00000000-0000-0000-0000-000000000f01');
+  ASSERT r = 'team_account', 'team accounts stay closed: ' || r;
+  ASSERT (SELECT auth_uid FROM public.profiles WHERE id = '00000000-0000-0000-0000-000000000f12') IS NULL, 'nothing changed';
+  RAISE NOTICE 'link after reinstall ok';
+END $$;

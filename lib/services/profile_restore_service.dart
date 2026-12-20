@@ -4,6 +4,7 @@ import '../models/materie_profile.dart';
 import '../models/energie_profile.dart';
 import '../services/storage_service.dart';
 import '../services/profile_sync_service.dart';
+import '../services/username_availability_service.dart';
 
 /// 🔄 PROFIL-WIEDERHERSTELLUNGS-SERVICE
 ///
@@ -85,6 +86,22 @@ class ProfileRestoreService {
         final lastUser = prefs.getString(_keyEnergieUsername);
         if (lastUser != null && lastUser.isNotEmpty) {
           energieRestored = await _restoreEnergie(lastUser);
+        }
+      }
+
+      // This sign-in already has an account (connected by the team, or a save
+      // that was cut off): bring it back to the phone.
+      if (!hasMaterieLocal &&
+          !hasEnergieLocal &&
+          !materieRestored &&
+          !energieRestored) {
+        final own = await UsernameAvailabilityService.instance.ownChosenName();
+        if (own != null) {
+          energieRestored = await _restoreEnergie(own);
+          if (energieRestored) {
+            await registerProfileForRestore('energie', own);
+            await registerProfileForRestore('materie', own);
+          }
         }
       }
 

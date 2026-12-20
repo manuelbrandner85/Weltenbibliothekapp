@@ -19,7 +19,8 @@
 ///   - keine führenden/abschließenden Sonderzeichen
 library;
 
-import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
+import 'package:flutter/foundation.dart'
+    show kDebugMode, debugPrint, visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 enum UsernameStatus {
@@ -59,6 +60,60 @@ class UsernameCheckResult {
 class UsernameAvailabilityService {
   UsernameAvailabilityService._();
   static final instance = UsernameAvailabilityService._();
+
+  /// Usernames that look like [name] (a pattern search, so it is compared
+  /// again below). Replaced in tests.
+  @visibleForTesting
+  Future<List<String>> Function(String name) findNames = (name) async {
+    // "_" stands for any letter in a pattern: without the backslash "max_1"
+    // counted as taken as soon as there was a "maxa1".
+    final rows = await Supabase.instance.client
+        .from('profiles')
+        .select('username')
+        .ilike('username', name.replaceAll('_', r'\_'))
+        .limit(5)
+        .timeout(const Duration(seconds: 5));
+    return [for (final r in rows) '${r['username'] ?? ''}'];
+  };
+
+  /// The name of the account this device is signed in to; null without a
+  /// sign-in. Replaced in tests.
+  @visibleForTesting
+  Future<String?> Function() ownName = () async {
+    if (Supabase.instance.client.auth.currentUser == null) return null;
+    final row = await Supabase.instance.client
+        .rpc('my_profile')
+        .timeout(const Duration(seconds: 5));
+    return row is Map ? (row['username'] as String? ?? '') : '';
+  };
+
+  static bool _same(String a, String b) =>
+      a.trim().toLowerCase() == b.trim().toLowerCase();
+
+  /// The name of the own account if somebody chose one, else null.
+  Future<String?> ownChosenName() async {
+    try {
+      final own = await ownName();
+      if (own == null || own.isEmpty) return null;
+      return RegExp(r'^user_[0-9a-f_]{8,}$', caseSensitive: false).hasMatch(own)
+          ? null
+          : own;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// True only when [name] surely belongs to another account than the one
+  /// this device is signed in to. Unknown counts as false.
+  Future<bool> belongsToSomebodyElse(String name) async {
+    try {
+      final own = await ownName();
+      if (own == null || _same(own, name)) return false;
+      return (await findNames(name)).any((n) => _same(n, name));
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// Cache für Performance — gleicher Username innerhalb 30s nicht erneut
   /// gegen Supabase prüfen (z.B. bei Live-Check während Typing).
@@ -132,14 +187,18 @@ class UsernameAvailabilityService {
 
     // 3. Supabase-Query
     try {
-      final response = await Supabase.instance.client
-          .from('profiles')
-          .select('username')
-          .ilike('username', username)
-          .limit(1)
-          .timeout(const Duration(seconds: 5));
-
-      final taken = response.isNotEmpty;
+      final taken = (await findNames(username)).any((n) => _same(n, username));
+      // The own name is not "taken", even if this phone has not stored the
+      // profile yet (a save that was cut off).
+      if (taken) {
+        final own = await ownChosenName();
+        if (own != null && _same(own, username)) {
+          return const UsernameCheckResult(
+            status: UsernameStatus.available,
+            message: 'Das ist dein eigener Name.',
+          );
+        }
+      }
       final result = taken
           ? UsernameCheckResult(
               status: UsernameStatus.taken,

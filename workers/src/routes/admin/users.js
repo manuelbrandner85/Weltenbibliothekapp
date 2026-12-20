@@ -2,7 +2,7 @@ import { logAudit } from '../../lib/admin-helpers.js';
 import { aiJson } from '../../lib/ai.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
-import { chatMessageTotals, fetchNamedProfiles, interactionCount, joinedWithinDays, statWorld } from '../../lib/admin-stats.js';
+import { chatMessageTotals, fetchNamedProfiles, interactionCount, joinedWithinDays, statWorld, withoutOwnDevices } from '../../lib/admin-stats.js';
 import { clearReports, deleteReport, loadReportInbox, updateReportStatus } from '../../lib/reports.js';
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
@@ -38,7 +38,7 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // xp existiert ab v128. Restliche optionalCols bleiben fuer den
           // 42703-Fallback-Loop defensiv erhalten.
           // v123: shadow_banned + muted_until fuer Moderation-Features.
-          const optionalCols = ['world','last_seen_at','legacy_user_id','xp','full_name','shadow_banned','muted_until'];
+          const optionalCols = ['world','last_seen_at','legacy_user_id','xp','full_name','shadow_banned','muted_until','auth_uid'];
           // Versuche zuerst mit allen Spalten, droppe optional bei 42703.
           let cols = [...baseCols, ...optionalCols];
           let res;
@@ -108,7 +108,7 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // Pages are read by offset; a sign-up during the read shifts rows,
           // so the same person could come twice. One row per profile id.
           const seenIds = new Set();
-          const filtered = list
+          const filtered = withoutOwnDevices(list)
             .filter(u => !seenIds.has(u.id) && seenIds.add(u.id))
             .filter(u => !(u.id || '').startsWith('00000000-'))
             // Angemeldete Geraete ohne eigenes Profil sind keine Nutzer.
@@ -163,7 +163,7 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           // (Frueher zweiter Request gegen world_preference schlug bei jedem
           //  Dashboard-Load mit 42703 fehl und kostete einen Worker-Subrequest.)
           const res1 = await fetch(
-            `${SUPABASE_URL}/rest/v1/profiles?select=id,username,display_name,full_name,role,is_banned,avatar_url,avatar_emoji,created_at,legacy_user_id,last_seen_at&world=eq.${world}&order=created_at.desc&limit=5000`,  // avatar_emoji now exists after migration v14
+            `${SUPABASE_URL}/rest/v1/profiles?select=id,username,display_name,full_name,role,is_banned,avatar_url,avatar_emoji,created_at,legacy_user_id,last_seen_at,auth_uid&world=eq.${world}&order=created_at.desc&limit=5000`,  // avatar_emoji now exists after migration v14
             { headers: { 'Content-Type': 'application/json', 'apikey': serviceKey, 'Authorization': `Bearer ${serviceKey}` } }
           );
           const data1 = await res1.json().catch(() => []);
@@ -171,7 +171,7 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           const allProfiles = [...(Array.isArray(data1) ? data1 : [])];
           const seen = new Set();
           const unique = allProfiles.filter(u => { if (seen.has(u.id)) return false; seen.add(u.id); return true; });
-          const users = unique.map(u => ({
+          const users = withoutOwnDevices(unique).map(u => ({
             profile_id: u.id, user_id: u.id,
             legacy_user_id: u.legacy_user_id || null,
             username: u.username || '(ohne Username)',

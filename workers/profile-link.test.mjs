@@ -172,3 +172,78 @@ test('saving onto an older profile files one link request and says so', async ()
     assert.equal(calls.filter((c) => c.url.includes('/rest/v1/profiles') && (c.method === 'PATCH' || c.method === 'POST')).length, 0);
   } finally { globalThis.fetch = real; }
 });
+
+// Saving and "that is my account" for a device without a name of its own.
+const DEVICE = { id: UID, username: `user_${'0a1b2c3d'.repeat(4)}`, role: 'user' };
+const OLD = { id: ROW, username: 'Stern_1', role: 'user', full_name: 'Mia Muster', birth_date: '1990-05-01', birth_place: 'Wien' };
+
+async function profileCall(path, body, { own = DEVICE, rows = [OLD], open = [], patch = () => new Response('[]') } = {}) {
+  const real = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (u, init = {}) => {
+    const url = String(u);
+    const method = init.method || 'GET';
+    calls.push({ url, method, body: init.body ? String(init.body) : '' });
+    if (url.includes('/rest/v1/profiles?or=(id.eq.')) return new Response(JSON.stringify(own ? [own] : []));
+    if (url.includes('/rest/v1/profiles?username=ilike.')) return new Response(JSON.stringify(rows));
+    if (url.includes('/rest/v1/account_requests?')) return new Response(JSON.stringify(open));
+    if (url.includes('/rest/v1/profiles') && method === 'PATCH') return patch(JSON.parse(String(init.body)));
+    return new Response('[]');
+  };
+  try {
+    const req = new Request(`https://w.example${path}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Supabase-Token': await jwt(UID) },
+      body: JSON.stringify(body),
+    });
+    const res = await handleProfileRoutes(req, ENV, { waitUntil() {} }, new URL(req.url), path, 'POST');
+    return { res, data: await res.json(), calls };
+  } finally { globalThis.fetch = real; }
+}
+
+test('a taken name is refused and never becomes a second display name', async () => {
+  const r = await profileCall('/api/profile/materie', { username: 'Mia', name: 'Mia', bio: 'hallo' }, {
+    patch: (b) => (b.username ? new Response('{"code":"23505"}', { status: 409 }) : new Response(JSON.stringify([DEVICE]))),
+  });
+  assert.equal(r.res.status, 409);
+  assert.equal(r.data.code, 'name_taken');
+  const writes = r.calls.filter((c) => c.method === 'PATCH').map((c) => JSON.parse(c.body));
+  const kept = writes.at(-1);
+  assert.equal(kept.bio, 'hallo', 'the rest is saved');
+  assert.ok(!('display_name' in kept) && !('username' in kept));
+});
+
+test('claiming files one request that shows what matches', async () => {
+  const body = { username: 'stern_1', full_name: 'mia  muster', birth_date: '1990-05-01', birth_place: 'Graz' };
+  const r = await profileCall('/api/profile/claim', body);
+  assert.equal(r.res.status, 200);
+  assert.equal(r.data.code, 'filed');
+  assert.ok(r.calls.some((c) => c.url.includes('ilike.stern%5C_1')), 'underscore is no wildcard');
+  const filed = r.calls.filter((c) => c.url.endsWith('/rest/v1/account_requests') && c.method === 'POST');
+  assert.equal(filed.length, 1);
+  const row = JSON.parse(filed[0].body);
+  assert.equal(row.user_id, UID);
+  assert.equal(row.target_profile_id, ROW);
+  assert.match(row.message, /Nachname: stimmt, Geburtsdatum: stimmt, Geburtsort: stimmt NICHT/);
+  assert.ok(!JSON.stringify(r.data).includes('stimmt'), 'the asker learns nothing about the account');
+  assert.ok(!r.calls.some((c) => c.url.includes('/rest/v1/profiles') && c.method === 'PATCH'), 'nothing handed over');
+});
+
+test('claiming is refused for team accounts, similar names and named accounts', async () => {
+  const team = await profileCall('/api/profile/claim', { username: 'Stern_1' }, { rows: [{ ...OLD, role: 'admin' }] });
+  assert.equal(team.res.status, 403);
+  const similar = await profileCall('/api/profile/claim', { username: 'Stern_1' }, { rows: [{ ...OLD, username: 'SternX1' }] });
+  assert.equal(similar.res.status, 404);
+  const named = await profileCall('/api/profile/claim', { username: 'Stern_1' }, { own: { ...DEVICE, username: 'Neu' } });
+  assert.equal(named.res.status, 409);
+  const twice = await profileCall('/api/profile/claim', { username: 'Stern_1' }, { open: [{ id: REQ, target_profile_id: ROW }] });
+  assert.equal(twice.data.code, 'pending');
+  for (const r of [team, similar, named, twice]) {
+    assert.ok(!r.calls.some((c) => c.url.endsWith('/rest/v1/account_requests') && c.method === 'POST'));
+  }
+});
+
+test('claiming needs a sign-in', async () => {
+  const req = new Request('https://w.example/api/profile/claim', { method: 'POST', body: '{"username":"Alt"}' });
+  const res = await handleProfileRoutes(req, ENV, { waitUntil() {} }, new URL(req.url), '/api/profile/claim', 'POST');
+  assert.equal(res.status, 401);
+});
