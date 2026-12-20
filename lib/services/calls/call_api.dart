@@ -205,11 +205,11 @@ class CallApi {
       _call(await _send((h) => _client.post(_uri('leave'),
           headers: h, body: json.encode({'call_id': callId}))));
 
-  Future<CallInfo> state(String callId) async => _call(await _send((h) => _client.get(_uri('state', {'id': callId}), headers: h)));
+  Future<CallInfo> state(String callId) async => _call(await _send(
+      (h) => _client.get(_uri('state', {'id': callId}), headers: h)));
 
   Future<List<CallLogEntry>> history() async {
-    final body =
-        await _send((h) => _client.get(_uri('history'), headers: h));
+    final body = await _send((h) => _client.get(_uri('history'), headers: h));
     return ((body['calls'] as List?) ?? const [])
         .whereType<Map>()
         .map((m) => CallLogEntry.fromJson(Map<String, dynamic>.from(m)))
@@ -222,8 +222,7 @@ class CallApi {
   Future<String> reach(String personId) async {
     try {
       final res = await _headers()
-          .then((h) =>
-              _client.get(_uri('reach', {'id': personId}), headers: h))
+          .then((h) => _client.get(_uri('reach', {'id': personId}), headers: h))
           .timeout(const Duration(seconds: 3));
       if (res.statusCode != 200) return 'free';
       final d = json.decode(res.body);
