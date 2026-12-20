@@ -1,5 +1,6 @@
 // Search entries of the area Heilkunde.
 
+import '../../data/heilkunde/entheogene.dart';
 import '../../data/heilkunde/ernaehrung.dart';
 import '../../data/heilkunde/hausmittel.dart';
 import '../../data/heilkunde/heilkunde_modell.dart';
@@ -7,6 +8,7 @@ import '../../data/heilkunde/pflanzen.dart';
 import '../../data/heilkunde/traditionen.dart';
 import '../../screens/ursprung/heilkunde/hausmittel_screen.dart';
 import '../../screens/ursprung/heilkunde/pflanzen_screen.dart';
+import '../../screens/ursprung/heilkunde/visionen_screen.dart';
 import '../../screens/ursprung/heilkunde/wissen_screens.dart';
 import 'app_suche.dart';
 import 'app_suche_quellen.dart';
@@ -49,5 +51,15 @@ List<SuchTreffer> heilkundeTreffer() => [
           welt: 'ursprung',
           worte: '${e.kurz} ${e.text.join(' ')}',
           oeffnen: suchSeite(() => ErnaehrungThemaScreen(thema: e)),
+        ),
+      for (final v in visionsPflanzen)
+        SuchTreffer(
+          id: 'vision/${v.id}',
+          titel: v.name,
+          untertitel: 'Ursprung · Pflanzen der Visionen, ${v.lat}',
+          welt: 'ursprung',
+          worte: 'entheogen rauschpflanze schamane ritual ${v.kurz} '
+              '${v.herkunft} ${v.geschichte.join(' ')}',
+          oeffnen: suchSeite(() => VisionsPflanzeScreen(pflanze: v)),
         ),
     ];

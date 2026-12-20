@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/data/akten/akten_modell.dart';
 import 'package:weltenbibliothek/data/heilkunde/alltag.dart';
+import 'package:weltenbibliothek/data/heilkunde/entheogene.dart';
 import 'package:weltenbibliothek/data/heilkunde/ernaehrung.dart';
 import 'package:weltenbibliothek/data/heilkunde/hausmittel.dart';
 import 'package:weltenbibliothek/data/heilkunde/heilkunde_modell.dart';
@@ -18,6 +19,7 @@ import 'package:weltenbibliothek/screens/ursprung/heilkunde/heilkunde_screen.dar
 import 'package:weltenbibliothek/screens/ursprung/heilkunde/pflanzen_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/heilkunde/studien_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/heilkunde/tagesplan_screen.dart';
+import 'package:weltenbibliothek/screens/ursprung/heilkunde/visionen_screen.dart';
 import 'package:weltenbibliothek/screens/ursprung/heilkunde/wissen_screens.dart';
 
 Future<void> _show(WidgetTester tester, Widget page) async {
@@ -92,6 +94,7 @@ void main() {
       apothekeBild,
       tagesplanBild,
       studienBild,
+      for (final v in visionsPflanzen) v.bild,
     ];
     for (final b in bilder) {
       final datei = File('pages_extra/${b.datei}');
@@ -100,6 +103,34 @@ void main() {
       expect(b.herkunft, matches(RegExp('CC|gemeinfrei')), reason: b.datei);
       expect(b.url, startsWith('https://commons.wikimedia.org/'));
     }
+  });
+
+  test('Pflanzen der Visionen: vollständig und ohne Rezept', () {
+    expect(visionsPflanzen.map((v) => v.id).toSet(),
+        hasLength(visionsPflanzen.length));
+    // No dose, no preparation, no extraction anywhere.
+    final rezept = RegExp(
+        r'\d+\s*(mg|g\b|gramm|ml|milligramm)|extrahier|extrakt|aufkoch|'
+        r'zubereit|dosis|dosier|einweich|kochen sie|man nehme',
+        caseSensitive: false);
+    for (final v in visionsPflanzen) {
+      final alles = [
+        v.kurz,
+        v.herkunft,
+        ...v.geschichte,
+        v.wirkung,
+        v.risiken,
+      ].join(' ');
+      expect(rezept.hasMatch(alles), isFalse, reason: v.id);
+      expect(v.risiken.length, greaterThan(60), reason: v.id);
+      expect(v.recht, isNotEmpty, reason: v.id);
+      expect(v.quellen.any((q) => q.url.contains('psychonautwiki.org')),
+          isTrue,
+          reason: v.id);
+      expect(v.quellen.any((q) => q.url.contains('erowid.org')), isTrue,
+          reason: v.id);
+    }
+    expect(visionsGrundregeln.join(' '), contains('112'));
   });
 
   test('jedes Hausmittel nennt den Arzt und passende Pflanzen', () {
@@ -150,6 +181,8 @@ void main() {
       const HausapothekeScreen(),
       const TagesplanScreen(),
       const StudienScreen(),
+      const VisionenScreen(),
+      for (final v in visionsPflanzen) VisionsPflanzeScreen(pflanze: v),
     ]) {
       await _show(tester, seite);
       expect(tester.takeException(), isNull, reason: '${seite.runtimeType}');

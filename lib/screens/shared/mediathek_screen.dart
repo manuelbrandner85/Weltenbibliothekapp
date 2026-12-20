@@ -15,6 +15,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../widgets/wb_empty_text.dart';
 import '../../utils/suche.dart';
+import '../../widgets/andere_videoquellen_leiste.dart';
 // ── Category chip definition (no Record types) ──────────────────────────────
 
 class _CategoryChip {
@@ -176,6 +177,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
                 child: PodcastListe(world: widget.world, primary: _primary))
           else ...[
             _buildSearchBar(),
+            _buildAndereQuellen(),
             if (_chips.isNotEmpty) _buildCategoryChips(),
             Expanded(child: _isLoading ? _buildSpinner() : _buildGrid()),
           ],
@@ -219,6 +221,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
       body: Column(
         children: [
           _buildSearchBar(),
+          _buildAndereQuellen(),
           if (_chips.isNotEmpty) _buildCategoryChips(),
           Expanded(child: _isLoading ? _buildSpinner() : _buildGrid()),
         ],
@@ -323,6 +326,16 @@ class _MediathekScreenState extends State<MediathekScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  // Item 8: the same search on Odysee, Rumble and BitChute.
+  Widget _buildAndereQuellen() {
+    final q = _searchCtrl.text.trim();
+    if (q.length < 2) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: AndereVideoquellenLeiste(suche: q, farbe: _primarySoft),
     );
   }
 
@@ -600,14 +613,26 @@ class _VideoPlayerScreenState extends State<ArchivVideoScreen> {
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
-                child: Text(
-                  widget.video.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    height: 1.4,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.video.title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        height: 1.4,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    // A video YouTube deleted: saved copies and re-uploads.
+                    AndereVideoquellenLeiste(
+                      suche: widget.video.title,
+                      youtubeId: widget.video.youtubeVideoId,
+                      farbe: widget.primary,
+                    ),
+                  ],
                 ),
               ),
             ),

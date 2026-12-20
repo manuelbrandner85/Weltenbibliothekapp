@@ -89,3 +89,14 @@ test('answers are kept per title, page and question', async () => {
     delete globalThis.caches;
   }
 });
+
+test('uncomfortable questions get a plain answer with both sides', async () => {
+  const p = archivarPrompt({ titel: 'A', seite: 1, frage: 'War das Folter?' });
+  assert.match(p, /ohne auszuweichen/);
+  assert.match(p, /dagegen spricht/);
+  const { ASK_MODES } = await import('./src/routes/ai.js');
+  assert.match(ASK_MODES.archiv, /Weiche nicht aus/);
+  assert.match(ASK_MODES.archiv, /dafür spricht und was dagegen spricht/);
+  assert.doesNotMatch(ASK_MODES.archiv, /kein Urteil/);
+  assert.match(ASK_MODES.archiv, /Erfinde nichts/);
+});

@@ -235,6 +235,10 @@ class OriginalEintragScreen extends StatelessWidget {
           if (w.erklaerungen.length > 2) _Seiten(w),
           const SizedBox(height: 10),
         ],
+        if (e.ausleihe.isNotEmpty) ...[
+          AusleiheKnopf(e.ausleihe),
+          const SizedBox(height: 10),
+        ],
         if (e.erzaehlt.isNotEmpty) ...[
           const WissenTitel('Was erzählt wird'),
           Text(e.erzaehlt, style: wissenText),

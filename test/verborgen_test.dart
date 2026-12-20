@@ -171,6 +171,20 @@ void main() {
       }
     });
 
+    test('drop boxes for whistleblowers come from SecureDrop, no markets', () {
+      final boxen = gepruefteTueren.where((t) => t.briefkasten).toList();
+      expect(boxen.length, greaterThanOrEqualTo(10));
+      for (final t in boxen) {
+        expect(t.belegText, contains('SecureDrop'), reason: t.name);
+      }
+      final verboten = RegExp(r'market|shop|drug|carding|search|suche',
+          caseSensitive: false);
+      for (final t in gepruefteTueren) {
+        expect(verboten.hasMatch('${t.name} ${t.onion}'), isFalse,
+            reason: t.name);
+      }
+    });
+
     test('both releases of every page are there', () {
       for (final p in schwaerzungsPaare) {
         for (final d in [p.alt, p.neu]) {

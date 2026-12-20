@@ -13,12 +13,15 @@ export const ASK_MODES = {
     + 'Gesagte und sag offen, wenn das Gespräch etwas nicht hergibt. Trenne '
     + 'Belege von Vermutungen und nenne bei strittigen Aussagen auch die '
     + 'Gegenbelege. Erfinde keine Quellen.',
-  archiv: 'Beantworte die Frage in höchstens vier einfachen '
-    + 'deutschen Sätzen und nur mit den Einträgen. Erfinde nichts. '
-    + 'Sag, wer etwas erzählt und was man dazu weiß, aber fälle kein '
-    + 'Urteil und schreib nicht „belegt“ oder „widerlegt“. '
-    + 'Passen die Einträge nicht zur Frage, antworte: Dazu steht nichts '
-    + 'im Archiv.',
+  // Owner decision 20.12.2026: answer uncomfortable questions plainly, with
+  // evidence and counter-evidence, no evasion. The Freemason rule still
+  // applies on top (ki-kette adds it).
+  archiv: 'Beantworte die Frage klar und direkt in höchstens fünf einfachen '
+    + 'deutschen Sätzen und nur mit den Einträgen. Weiche nicht aus, auch '
+    + 'wenn die Frage unbequem ist: Sag zuerst die Antwort, dann was dafür '
+    + 'spricht und was dagegen spricht. Trenne Belegtes von Behauptetem und '
+    + 'sag, wer etwas behauptet. Erfinde nichts. Passen die Einträge nicht '
+    + 'zur Frage, antworte: Dazu steht nichts im Archiv.',
   ruhig: 'Jemand beschreibt eine schwierige Situation im Alltag. Gib genau '
     + 'drei kurze, ruhige, freundliche Antworten auf Deutsch, die die '
     + 'Person laut sagen kann. Klar, ohne Vorwurf, ohne Drohung. Jede '

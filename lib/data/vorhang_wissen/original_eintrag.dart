@@ -25,10 +25,15 @@ class OriginalEintrag {
     this.punkteTitel = '',
     this.hinweis = '',
     this.bildText = '',
+    this.ausleihe = '',
   });
 
   final String id;
   final String titel;
+
+  /// Internet Archive item of a book still protected here: the reader
+  /// opens it there and borrows it with an own account.
+  final String ausleihe;
 
   /// One sentence for the list.
   final String kurz;

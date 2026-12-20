@@ -163,8 +163,9 @@ class Symbolzeichen {
 const symbolRechtshinweis =
     'Dieses Zeichen öffentlich zu zeigen, kann in Deutschland nach § 86a StGB '
     'strafbar sein. Ausgenommen sind unter anderem Aufklärung, Kunst und '
-    'Wissenschaft. Das Foto dient allein der Aufklärung: Es zeigt, wo das '
-    'Zeichen vorkam, und wirbt nicht dafür.';
+    'Wissenschaft. Foto und Zeichnung dienen allein der Aufklärung: Sie '
+    'zeigen, wie das Zeichen aussieht und wo es vorkam, und werben nicht '
+    'dafür.';
 
 /// For the old religious sign, shown on a piece thousands of years old.
 const symbolRechtshinweisAlt =

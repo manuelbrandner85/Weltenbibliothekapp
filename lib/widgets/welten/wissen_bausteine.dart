@@ -37,6 +37,39 @@ Future<void> oeffneQuelle(BuildContext context, String url) async {
   }
 }
 
+/// Opens a book at the Internet Archive inside the app. Protected books are
+/// borrowed there for an hour or two weeks; the reader signs in himself.
+class AusleiheKnopf extends StatelessWidget {
+  const AusleiheKnopf(this.archivId, {super.key});
+  final String archivId;
+
+  String get url => 'https://archive.org/details/$archivId';
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      OutlinedButton.icon(
+        onPressed: () => oeffneQuelle(context, url),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(52),
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: Colors.white38),
+        ),
+        icon: const Icon(Icons.menu_book_rounded, size: 20),
+        label: const Text('Ganzes Buch beim Internet Archive lesen',
+            textAlign: TextAlign.center),
+      ),
+      const Padding(
+        padding: EdgeInsets.only(top: 6),
+        child: Text(
+            'Öffnet sich in der App. Ist das Buch gesperrt, leihst du es dort '
+            'mit einem kostenlosen Konto aus. Anmelden musst du dich selbst.',
+            style: TextStyle(color: Colors.white60, fontSize: 13)),
+      ),
+    ]);
+  }
+}
+
 /// "Quelle: Wikipedia" that opens the page.
 class QuelleLink extends StatelessWidget {
   const QuelleLink(this.name, this.url, {super.key, this.lizenz = ''});

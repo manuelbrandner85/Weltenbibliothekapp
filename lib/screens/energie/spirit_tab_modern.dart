@@ -80,6 +80,7 @@ import 'calculators/dream_interpretation_tool_screen.dart'; // 💭 v20 Traumdeu
 import 'calculators/body_scan_tool_screen.dart'; // 🧘 v21 Körperscan
 import 'calculators/ancestral_work_tool_screen.dart'; // 🕯️ v23 Ahnenarbeit
 import 'calculators/shamanic_journey_tool_screen.dart'; // 🥁 v24 Schamanische Reise (Timer)
+import '../ursprung/heilkunde/visionen_screen.dart';
 import 'calculators/shamanic_guided_journey_screen.dart'; // 🥁 AI-Guided cinematic
 import 'frequency_generator_screen.dart'; // 🎵 FREQUENCY GENERATOR
 import 'frequenz_regler_screen.dart';
@@ -621,6 +622,15 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF8E5AE2),
     'category': 'meditation',
     'screen': const ShamanicJourneyToolScreen(),
+  },
+  // 🌿 Plants of visions, the same pages as in Ursprung > Heilkunde
+  {
+    'icon': Icons.spa_rounded,
+    'iconEmoji': '🌿',
+    'title': 'Pflanzen der Visionen',
+    'color': const Color(0xFF5E8C4A),
+    'category': 'wissen',
+    'screen': const VisionenScreen(),
   },
 
   // ♓ Geburtshoroskop 360° — Cinematic Visual-Chart

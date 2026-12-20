@@ -173,8 +173,10 @@ final handbuecher = <OriginalEintrag>[
     // Bernays died in 1995: protected here until the end of 2065, so the
     // book is explained in our own words and only linked.
     werke: const [],
+    ausleihe: 'propaganda00bern_0',
     hinweis: 'In Deutschland ist das Buch noch geschützt. Deshalb zeigen wir '
-        'nur das Titelblatt.',
+        'hier nur das Titelblatt. Den Scan der Boston Public Library öffnest '
+        'du beim Internet Archive.',
     punkteTitel: 'Die Tricks und woran du sie erkennst',
     punkte: const [
       (
