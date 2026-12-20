@@ -20,7 +20,20 @@ import 'admin_auth_service.dart';
 import 'live_tools.dart';
 
 /// What the leader can do; checked again by the worker.
-enum LeadAction { mute, unmute, kick, report, turn }
+enum LeadAction {
+  mute('mute'),
+  unmute('unmute'),
+  kick('kick'),
+  report('report'),
+  turn('turn'),
+  pictureSmall('picture_small'),
+  pictureBig('picture_big');
+
+  const LeadAction(this.wire);
+
+  /// Name in the request to the worker.
+  final String wire;
+}
 
 class LiveToolsService extends ChangeNotifier {
   LiveToolsService._();
@@ -34,6 +47,11 @@ class LiveToolsService extends ChangeNotifier {
   String? _localIdentity;
   String Function()? _token;
   bool _isAdmin = false;
+  String _roomName = '';
+
+  /// The live of a private room: the place in that room decides, not a team
+  /// role and not who came first.
+  bool get isPrivate => isPrivateLive(_roomName);
 
   String? get localIdentity => _localIdentity;
   bool get attached => _room != null;
@@ -64,8 +82,10 @@ class LiveToolsService extends ChangeNotifier {
     lk.Room room,
     String identity, {
     required String Function() token,
+    String roomName = '',
   }) {
     _room = room;
+    _roomName = roomName;
     _localIdentity = identity;
     _token = token;
     _turn = turnFromMetadata(room.metadata);
@@ -74,6 +94,7 @@ class LiveToolsService extends ChangeNotifier {
 
   void detachRoom() {
     _room = null;
+    _roomName = '';
     _localIdentity = null;
     _token = null;
     _sources.clear();
@@ -106,14 +127,42 @@ class LiveToolsService extends ChangeNotifier {
         joinedAtMs: p.joinedAt.millisecondsSinceEpoch,
         handUp: p.attributes['handRaised'] == 'true',
         handAtMs: int.tryParse(p.attributes['handAt'] ?? ''),
+        // Set by the server in the signed token; the server checks again.
+        level: p.attributes['wbRole'] ?? '',
       );
 
-  String? get leader => liveLeader(people);
+  String? get leader => isPrivate ? privateLeader(people) : liveLeader(people);
 
-  bool get isLeader => leader != null && leader == _localIdentity;
+  int _rankOf(String identity) {
+    for (final p in people) {
+      if (p.identity == identity) return privateRank(p.level);
+    }
+    return 0;
+  }
+
+  /// Leads this live. In a private room several people may.
+  bool leads(String identity) =>
+      isPrivate ? _rankOf(identity) >= 2 : identity == leader;
+
+  /// Same rule for the services next to this one, with their own [leader].
+  static bool leadsWith(String? leader, String? identity) =>
+      identity != null &&
+      (instance.isPrivate ? instance.leads(identity) : identity == leader);
+
+  bool get isLeader {
+    final me = _localIdentity;
+    return me != null && leads(me);
+  }
 
   /// May use the leading actions: leader of the room, or admin/moderator.
-  bool get canLead => isLeader || _isAdmin;
+  bool get canLead => isLeader || (_isAdmin && !isPrivate);
+
+  /// May make shown pictures small: the team, in a private room its leaders.
+  bool get canShrinkPictures => isPrivate ? isLeader : _isAdmin;
+
+  /// For previews and tests.
+  @visibleForTesting
+  void previewRoom(String roomName) => _roomName = roomName;
 
   List<LivePerson> get hands =>
       handQueue(people, DateTime.now().millisecondsSinceEpoch);
@@ -163,7 +212,7 @@ class LiveToolsService extends ChangeNotifier {
         final id = cleanId(data['id']);
         if (id == null) return false;
         // Own sources, or everything when the leader tidies up.
-        if (by == leader && data['of'] is String) {
+        if (leads(by) && data['of'] is String) {
           return _sources.remove('${data['of']}|$id') != null;
         }
         return _sources.remove('$by|$id') != null;
@@ -201,7 +250,7 @@ class LiveToolsService extends ChangeNotifier {
         return true;
       case 'check_clear':
         final c = _check;
-        if (c == null || (c.byIdentity != by && by != leader)) return false;
+        if (c == null || (c.byIdentity != by && !leads(by))) return false;
         _check = null;
         return true;
       case 'reading':
@@ -209,12 +258,12 @@ class LiveToolsService extends ChangeNotifier {
         if (r == null) return false;
         final cur = _reading;
         // One reader at a time; the leader may take over.
-        if (cur != null && cur.byIdentity != by && by != leader) return false;
+        if (cur != null && cur.byIdentity != by && !leads(by)) return false;
         _reading = r;
         return true;
       case 'reading_stop':
         final cur = _reading;
-        if (cur == null || (cur.byIdentity != by && by != leader)) {
+        if (cur == null || (cur.byIdentity != by && !leads(by))) {
           return false;
         }
         _reading = null;
@@ -462,7 +511,7 @@ class LiveToolsService extends ChangeNotifier {
             },
             body: jsonEncode({
               'token': token,
-              'action': action.name,
+              'action': action.wire,
               'identity': identity,
               if (reason.isNotEmpty) 'reason': clipText(reason, maxReason),
             }),

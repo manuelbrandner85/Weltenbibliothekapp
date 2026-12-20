@@ -261,6 +261,18 @@ class _ParticipantTileState extends State<_ParticipantTile>
         : wbCallAvatarAsset(widget.world, widget.avatarKey);
   }
 
+  /// Picture this person shows instead of the profile picture.
+  String? get _shownPicture {
+    try {
+      return ProviderScope.containerOf(context, listen: false)
+          .read(livekitCallServiceProvider)
+          .pictureOf(widget.identity)
+          ?.url;
+    } catch (_) {
+      return null;
+    }
+  }
+
   late final AnimationController _pulseCtrl;
   late final Animation<double> _pulseAnim;
 
@@ -314,10 +326,12 @@ class _ParticipantTileState extends State<_ParticipantTile>
     final avatarSize = widget.isSolo ? 110.0 : 64.0;
     final fontSize = widget.isSolo ? 40.0 : 24.0;
     final isMaterie = widget.world == 'materie';
-    final hasVideo = widget.videoTrack != null;
+    final shown = _shownPicture;
+    // A shown picture fills the tile like a video does.
+    final hasVideo = widget.videoTrack != null || shown != null;
 
     Widget tileBody = _buildTileBody(
-        context, initials, avatarSize, fontSize, isMaterie, hasVideo);
+        context, initials, avatarSize, fontSize, isMaterie, hasVideo, shown);
 
     // Bug 3: spinner overlay while local camera is turning on (no video yet)
     if (widget.isLocal && widget.cameraInFlight && !hasVideo) {
@@ -404,8 +418,14 @@ class _ParticipantTileState extends State<_ParticipantTile>
     return result;
   }
 
-  Widget _buildTileBody(BuildContext context, String initials,
-      double avatarSize, double fontSize, bool isMaterie, bool hasVideo) {
+  Widget _buildTileBody(
+      BuildContext context,
+      String initials,
+      double avatarSize,
+      double fontSize,
+      bool isMaterie,
+      bool hasVideo,
+      String? shown) {
     // B1 Glassmorphism: ClipRRect + BackdropFilter für echten Glaseffekt
     // (nur ohne Video — Video füllt sowieso die ganze Tile).
     final inner = Container(
@@ -438,7 +458,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
             : null,
       ),
       child: hasVideo
-          ? _buildVideoView()
+          ? _buildVideoView(shown)
           : Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -673,7 +693,7 @@ class _ParticipantTileState extends State<_ParticipantTile>
   }
 
   /// Video-View Layout -- cinema-style with vignette, accent ring, DU badge.
-  Widget _buildVideoView() {
+  Widget _buildVideoView(String? shown) {
     final nameLabel = () {
       final n = widget.name.trim();
       if (widget.isLocal) return n.isEmpty ? 'Du' : '$n (Du)';
@@ -687,13 +707,15 @@ class _ParticipantTileState extends State<_ParticipantTile>
         children: [
           // Video track isolated from surrounding repaints.
           RepaintBoundary(
-            child: lk.VideoTrackRenderer(
-              widget.videoTrack!,
-              fit: lk.VideoViewFit.cover,
-              mirrorMode: widget.isLocal
-                  ? lk.VideoViewMirrorMode.mirror
-                  : lk.VideoViewMirrorMode.off,
-            ),
+            child: shown != null
+                ? WbCachedImage(shown, fit: BoxFit.cover)
+                : lk.VideoTrackRenderer(
+                    widget.videoTrack!,
+                    fit: lk.VideoViewFit.cover,
+                    mirrorMode: widget.isLocal
+                        ? lk.VideoViewMirrorMode.mirror
+                        : lk.VideoViewMirrorMode.off,
+                  ),
           ),
           // Cinematic vignette (dark corners, film-like depth).
           IgnorePointer(

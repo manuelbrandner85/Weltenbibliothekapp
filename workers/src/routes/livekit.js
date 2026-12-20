@@ -10,10 +10,11 @@ import {
 import { rateLimitKey } from '../../media.mjs';
 import {
   changeStage, cleanMomentLabel, egressReady, highlightsFrom, maySpeakOnStage, recordingRowFromEgress,
-  stageOf, streamTarget, withStage, withTurn,
+  shownPictureId, stageOf, streamTarget, withPictureSize, withStage, withTurn,
 } from '../lib/live_stage.js';
 import { isCallRoom, mayJoinCall } from './calls.js';
 import { hasOwnName, personLabel } from '../lib/person-name.js';
+import { announcePrivateLive, enterPrivateLive, isPrivateLive, privateRank, rankOf } from '../lib/private_live.js';
 
 // A mute in a live room holds this long (also across leaving and joining).
 const MUTE_HOURS = 2;
@@ -317,6 +318,8 @@ async function leadContext(request, env, token) {
   if (!caller) return { error: 'Bitte verlasse das Live und tritt neu bei.', status: 401 };
   const roomName = caller.room;
   if (isCallRoom(roomName)) return { error: 'Das geht nur im Live einer Welt.', status: 403 };
+  // Private rooms are never recorded or sent elsewhere.
+  if (isPrivateLive(roomName)) return { error: 'In privaten Räumen wird nicht aufgenommen.', status: 403 };
   const adminJwt = await roomAdminJwt(apiKey, apiSecret, roomName, 'lead-service');
   const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminJwt}` };
   const room = (rpc, payload) => fetch(`${livekitUrl}/twirp/livekit.RoomService/${rpc}`, {
@@ -353,6 +356,14 @@ async function roomMetadataOf(rpc, roomName) {
   }
 }
 
+/// People who may always speak: the team in a world, owner, moderators and
+/// the main admin in a private room (team roles do not count there).
+async function alwaysSpeaks(env, roomName, identity) {
+  return isPrivateLive(roomName)
+    ? (await privateRank(env, roomName, identity)) >= 2
+    : isStaffRole(await profileRole(env, identity));
+}
+
 /// Gives or takes the right to speak after a stage change: only the
 /// leader and the guests speak in talk and event mode. Team members and
 /// people muted on purpose are left as they are.
@@ -363,7 +374,7 @@ async function applyStageRights(env, rpc, roomName, stage, participants, leader)
     const perm = p.permission || {};
     const now = perm.can_publish ?? perm.canPublish ?? true;
     let want = maySpeakOnStage(stage, p.identity, leader);
-    if (!want && isStaffRole(await profileRole(env, p.identity))) want = true;
+    if (!want && await alwaysSpeaks(env, roomName, p.identity)) want = true;
     if (want && await liveMuteOf(env, roomName, p.identity)) want = false;
     if (want === now) continue;
     const r = await rpc('UpdateParticipant', {
@@ -512,7 +523,17 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
             return jsonResponse({ error: 'Dieser Anruf ist schon beendet.' }, 403);
           }
         }
-        const untrusted = isGuest || isAnonymous;
+        // The livestream of a private room: members and the main admin. The
+        // database decides again on every renewal.
+        let privateEntry = null;
+        if (isPrivateLive(roomName)) {
+          privateEntry = isGuest
+            ? { error: 'Bitte melde dich neu an, dann klappt der Livestream.' }
+            : await enterPrivateLive(env, roomName, identity);
+          if (privateEntry.error) return jsonResponse({ error: privateEntry.error }, 403);
+        }
+        // People invited into a private room are known there.
+        const untrusted = (isGuest || isAnonymous) && !privateEntry;
         if (untrusted) {
           // New cheap identities cost: a few tokens per address and minute.
           if (!env.LIVE_GUEST_LIMITER) {
@@ -569,6 +590,7 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           iss: apiKey,
           sub: identity,
           name: displayName,
+          ...(privateEntry ? { attributes: { wbRole: privateEntry.level } } : {}),
           nbf: now,
           // Short; the app renews it while it stays (and a removed person
           // gets no new one).
@@ -607,6 +629,11 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         // (das würde durch UTF-8-Encoding Bytes >127 zu Multi-Byte expandieren).
         const signature = b64urlBytes(new Uint8Array(sigBytes));
 
+        if (privateEntry?.started) {
+          const told = announcePrivateLive(env, privateEntry, cleanText(displayName, 60))
+            .catch((e) => console.error('private live notice', e?.message));
+          if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
+        }
         return jsonResponse({
           token: `${header}.${payload}.${signature}`,
           url: env.LIVEKIT_URL || '',
@@ -790,6 +817,10 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const modCaller = await verifyAdminCaller(request, env);
         const allowedRoles = ['root_admin', 'admin', 'moderator'];
         if (!modCaller || !allowedRoles.includes(modCaller.role)) {
+          return jsonResponse({ error: 'Keine Berechtigung' }, 403);
+        }
+        // Team roles do not count in private rooms, only the main admin does.
+        if (isPrivateLive(roomName) && modCaller.role !== 'root_admin') {
           return jsonResponse({ error: 'Keine Berechtigung' }, 403);
         }
         const adminUsername = modCaller.username;
@@ -1020,10 +1051,15 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminJwt}` },
           body: JSON.stringify(payload),
         });
+        // Somebody whose place in the private room ended in the meantime.
+        if (isPrivateLive(roomName) && (await privateRank(env, roomName, identity)) === 0) {
+          const r = await rpc('RemoveParticipant', { room: roomName, identity });
+          return jsonResponse({ success: r.ok, action: 'removed' }, r.ok ? 200 : 502);
+        }
         // Same decision as the token route, with what that route stored.
         const join = await liveJoinOf(env, roomName, identity);
         const access = await liveAccess(env, roomName, identity, {
-          untrusted: isGuestIdentity(identity),
+          untrusted: isGuestIdentity(identity) && !isPrivateLive(roomName),
           ipHash: join?.ip_hash || '',
         });
         if (access.banned) {
@@ -1043,8 +1079,8 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         if (stage.mode !== 'open' && !stage.guests.includes(identity)) {
           const list = await rpc('ListParticipants', { room: roomName });
           const people = list.ok ? ((await list.json().catch(() => ({}))).participants || []) : [];
-          const leader = pickLeader(people);
-          if (!maySpeakOnStage(stage, identity, leader) && !isStaffRole(await profileRole(env, identity))) {
+          const leader = isPrivateLive(roomName) ? null : pickLeader(people);
+          if (!maySpeakOnStage(stage, identity, leader) && !(await alwaysSpeaks(env, roomName, identity))) {
             const r = await rpc('UpdateParticipant', {
               room: roomName,
               identity,
@@ -1101,17 +1137,43 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         if (!participants.some((p) => p.identity === caller.identity)) {
           return jsonResponse({ error: 'Du bist nicht in diesem Live.' }, 403);
         }
-        const isLeader = !isGuestIdentity(caller.identity)
+        // Private rooms: the rank in this room counts (main admin, owner,
+        // moderator), not a team role and not who came first.
+        const inPrivate = isPrivateLive(roomName);
+        const rank = inPrivate ? await privateRank(env, roomName, caller.identity) : 0;
+        const isLeader = !inPrivate && !isGuestIdentity(caller.identity)
           && pickLeader(participants) === caller.identity;
-        const mod = await verifyAdminCaller(request, env);
-        const isAdmin = !!mod && isStaffRole(mod.role);
-        if (!isLeader && !isAdmin) {
+        const mod = inPrivate ? null : await verifyAdminCaller(request, env);
+        const isAdmin = inPrivate ? rank >= 2 : (!!mod && isStaffRole(mod.role));
+        const pictureAction = action === 'picture_small' || action === 'picture_big';
+        if (inPrivate && rank < 2 && !(rank === 1 && action === 'report')) {
+          return jsonResponse({ error: 'Das dürfen nur Ersteller und Moderatoren dieses Raums.' }, 403);
+        }
+        if (!inPrivate && pictureAction && !isAdmin) {
+          return jsonResponse({ error: 'Das dürfen nur Admins und Moderatoren.' }, 403);
+        }
+        if (!inPrivate && !isLeader && !isAdmin) {
           return jsonResponse({ error: 'Das darf nur, wer das Live leitet.' }, 403);
         }
 
         const targetP = participants.find((p) => p.identity === target);
+        // A picture somebody shows: small for everybody, or big again.
+        if (pictureAction) {
+          if (!targetP) return jsonResponse({ error: 'Diese Person ist nicht mehr im Live.' }, 404);
+          const pictureId = shownPictureId(targetP.attributes?.showPic);
+          if (!pictureId) return jsonResponse({ error: 'Diese Person zeigt gerade kein Bild.' }, 404);
+          const call = (rpc, payload) => fetch(twirp(rpc), {
+            method: 'POST', headers: lkHeaders, body: JSON.stringify(payload),
+          });
+          const current = await roomMetadataOf(call, roomName);
+          const r = await call('UpdateRoomMetadata', {
+            room: roomName, metadata: withPictureSize(current, pictureId, action === 'picture_small'),
+          });
+          if (!r.ok) return jsonResponse({ error: 'Das hat nicht geklappt. Bitte noch einmal.' }, 502);
+          return jsonResponse({ success: true, action, identity: target });
+        }
         if (action === 'stage') {
-          const leader = pickLeader(participants);
+          const leader = inPrivate ? null : pickLeader(participants);
           const current = await roomMetadataOf(
             (rpc, payload) => fetch(twirp(rpc), { method: 'POST', headers: lkHeaders, body: JSON.stringify(payload) }),
             roomName);
@@ -1132,6 +1194,17 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           if (!targetP) return jsonResponse({ error: 'Diese Person ist nicht mehr im Live.' }, 404);
           if (target === caller.identity && action !== 'turn') {
             return jsonResponse({ error: 'Das geht nicht bei dir selbst.' }, 400);
+          }
+        }
+        // Nobody acts on somebody of the same or a higher rank.
+        if (inPrivate && ['mute', 'unmute', 'kick'].includes(action)
+            && (await privateRank(env, roomName, target)) >= rank) {
+          return jsonResponse({ error: 'Das geht bei dieser Person nicht.' }, 403);
+        }
+        if (inPrivate && action === 'unmute' && rank < rankOf('root')) {
+          const m = await liveMuteOf(env, roomName, target);
+          if (m && m.by_staff) {
+            return jsonResponse({ error: 'Diese Stummschaltung kann nur der Haupt-Admin aufheben.' }, 403);
           }
         }
         // A leader without a team role does not act on team members.
@@ -1240,7 +1313,8 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
           }),
         });
         if (!upd.ok) return jsonResponse({ error: 'Stummschalten hat nicht geklappt.' }, 502);
-        await storeLiveMute(env, roomName, target, muting, caller.identity, isAdmin);
+        await storeLiveMute(env, roomName, target, muting, caller.identity,
+          inPrivate ? rank === rankOf('root') : isAdmin);
         await storeLiveJoin(env, roomName, target, speakFields(!muting));
         await audit(muting ? 'livekit_mute' : 'livekit_unmute', {});
         return jsonResponse({ success: true, action, identity: target });
@@ -1259,6 +1333,8 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const body = await request.json().catch(() => ({}));
         const { roomName, world, userId, username, displayName } = body;
         if (!roomName || !world) return errorResponse('roomName + world erforderlich', 400);
+        // Who is live in a private room is nobody else's business.
+        if (isPrivateLive(roomName)) return jsonResponse({ status: 'private' });
 
         const anonKey = env.SUPABASE_ANON_KEY || '';
         const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || anonKey;
@@ -1398,6 +1474,9 @@ export async function handleLivekitRoutes(request, env, ctx, url, path, method) 
         const targetIds = [...new Set((Array.isArray(body?.target_user_ids) ? body.target_user_ids : [])
           .map((id) => String(id || '').trim())
           .filter((id) => UUID_RE.test(id) || /^user_[0-9a-z_]{4,80}$/i.test(id)))];
+        if (isPrivateLive(roomName)) {
+          return errorResponse('In einen privaten Raum lädst du im Raum selbst ein.', 403);
+        }
         if (!roomName || targetIds.length === 0) {
           return errorResponse('room_name and target_user_ids required', 400);
         }

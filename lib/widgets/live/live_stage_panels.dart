@@ -14,6 +14,7 @@ import '../../services/live_room.dart' show liveRoomLabel, worldNames;
 import '../../services/live_stage.dart';
 import '../../services/live_stage_service.dart';
 import '../../services/live_tools.dart' show LivePerson;
+import '../../services/live_tools_service.dart';
 import '../wb/wb_remote_picture.dart';
 import '../wb/wb_role_badge.dart';
 import '../wb/wb_wiki_picture.dart';
@@ -767,6 +768,8 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
           final s = stage.stage;
           final accent = WbDesign.accent(widget.world);
           final lead = stage.canLead;
+          // Private rooms: nothing leaves the room, nothing is recorded.
+          final out = lead && !LiveToolsService.instance.isPrivate;
           final busy = stage.busy;
           final me = stage.localIdentity;
           final guests = [
@@ -898,7 +901,7 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                   ),
                 ]),
               ]),
-              if (lead)
+              if (out)
                 _section('Alle mitnehmen', Icons.travel_explore_rounded, [
                   Text(
                       'Schickt allen eine Einladung in das Live einer '
@@ -923,7 +926,7 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                       child: const Text('Einladung zurücknehmen'),
                     ),
                 ]),
-              if (lead)
+              if (out)
                 _section('Moment merken', Icons.bookmark_add, [
                   Text(
                       'Gemerkte Momente erscheinen in der Aufzeichnung als '
@@ -959,7 +962,7 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                   for (final m in stage.moments.reversed.take(5))
                     Text('• $m', style: _soft(13)),
                 ]),
-              if (lead)
+              if (out)
                 _section('Aufnahme und Mitsenden', Icons.live_tv_rounded, [
                   if (egress == null)
                     Text('Wird geprüft …', style: _soft(13))

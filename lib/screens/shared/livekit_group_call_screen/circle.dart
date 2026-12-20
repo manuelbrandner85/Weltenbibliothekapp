@@ -67,6 +67,9 @@ class _CircleViewState extends State<_CircleView> {
 
   Widget _face(String identity, lk.VideoTrack? video, String? avatar,
       {bool local = false}) {
+    // A shown picture stands in for camera and profile picture.
+    final shown = widget.svc.pictureOf(identity);
+    if (shown != null) return WbCachedImage(shown.url, fit: BoxFit.cover);
     if (video != null) {
       return lk.VideoTrackRenderer(
         video,

@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../../config/api_config.dart';
+import '../live_tools.dart' show privateRank;
 import '../upload_auth.dart';
 
 class PrivateRoomError implements Exception {
@@ -27,6 +28,7 @@ class PrivateRoomMember {
     this.avatar,
     this.role = 'member',
     this.status = 'accepted',
+    this.level = '',
   });
   final String id;
   final String name;
@@ -36,8 +38,14 @@ class PrivateRoomMember {
   /// 'invited' until the person accepts, then 'accepted'.
   final String status;
 
+  /// Place in this room as the server sees it: 'root' (main admin), 'owner',
+  /// 'moderator' or 'member'.
+  final String level;
+
   bool get isOwner => role == 'owner';
   bool get isPending => status == 'invited';
+  bool get isModerator => level == 'moderator';
+  int get rank => privateRank(level.isEmpty ? role : level);
 
   factory PrivateRoomMember.fromJson(Map<String, dynamic> j) =>
       PrivateRoomMember(
@@ -46,6 +54,7 @@ class PrivateRoomMember {
         avatar: j['avatar']?.toString(),
         role: '${j['role'] ?? 'member'}',
         status: '${j['status'] ?? 'accepted'}',
+        level: '${j['level'] ?? ''}',
       );
 }
 
@@ -60,6 +69,9 @@ class PrivateRoom {
     this.lastType,
     this.lastAt,
     this.unread = 0,
+    this.myLevel = '',
+    this.isMember = true,
+    this.active = true,
   });
 
   final String id;
@@ -72,7 +84,33 @@ class PrivateRoom {
   final DateTime? lastAt;
   final int unread;
 
+  /// My place in this room, decided by the server.
+  final String myLevel;
+
+  /// False when the main admin looks into a room without being a member.
+  final bool isMember;
+
+  /// Somebody wrote in the last hours. Only then moderators can be named.
+  final bool active;
+
   bool get iAmOwner => myRole == 'owner';
+
+  int get myRank => privateRank(myLevel.isEmpty ? myRole : myLevel);
+
+  /// Owner and main admin: invite, name moderators, delete the room.
+  bool get canManage => myRank >= 3;
+
+  /// Also moderators: remove messages and people below them.
+  bool get canModerate => myRank >= 2;
+
+  /// May I remove a message of this person?
+  bool mayDeleteOf(String userId) {
+    if (!canModerate) return false;
+    for (final m in members) {
+      if (m.id == userId) return m.rank < myRank;
+    }
+    return true;
+  }
 
   /// Members who accepted (invited people are not in the room yet).
   List<PrivateRoomMember> get joined =>
@@ -103,6 +141,9 @@ class PrivateRoom {
       lastType: last['type']?.toString(),
       lastAt: DateTime.tryParse('${last['at'] ?? ''}')?.toLocal(),
       unread: (j['unread'] as num?)?.toInt() ?? 0,
+      myLevel: '${j['my_level'] ?? ''}',
+      isMember: j['is_member'] != false,
+      active: j['active'] != false,
     );
   }
 }
@@ -137,9 +178,28 @@ class PrivateRoomInvitation {
 
 /// A room with its messages (oldest first).
 class PrivateRoomPage {
-  const PrivateRoomPage(this.room, this.messages);
+  const PrivateRoomPage(this.room, this.messages, {this.live = 0, this.me});
   final PrivateRoom? room;
   final List<Map<String, dynamic>> messages;
+
+  /// People in the livestream of this room right now.
+  final int live;
+
+  /// My id as the server knows it.
+  final String? me;
+}
+
+/// My rooms, and for the main admin also all the others.
+class PrivateRoomOverview {
+  const PrivateRoomOverview(this.mine, {this.others = const [], this.me});
+  final List<PrivateRoom> mine;
+  final List<PrivateRoom> others;
+  final String? me;
+}
+
+String? _idOf(Object? v) {
+  final s = v?.toString() ?? '';
+  return s.isEmpty ? null : s;
 }
 
 class PrivateRoomService {
@@ -194,13 +254,23 @@ class PrivateRoomService {
     return PrivateRoom.fromJson(Map<String, dynamic>.from(r));
   }
 
-  Future<List<PrivateRoom>> rooms() async {
+  Future<List<PrivateRoom>> rooms() async => (await overview()).mine;
+
+  Future<PrivateRoomOverview> overview() async {
     final body =
         await _send(() => _client.get(_uri('rooms'), headers: _headers));
-    return ((body['rooms'] as List?) ?? const [])
+    List<PrivateRoom> list(Object? v) => (v is List ? v : const [])
         .whereType<Map>()
         .map((m) => PrivateRoom.fromJson(Map<String, dynamic>.from(m)))
         .toList();
+    final mine = list(body['rooms']);
+    final ids = mine.map((r) => r.id).toSet();
+    return PrivateRoomOverview(
+      mine,
+      others:
+          list(body['all_rooms']).where((r) => !ids.contains(r.id)).toList(),
+      me: _idOf(body['me']),
+    );
   }
 
   Future<List<PrivateRoomInvitation>> invitations() async {
@@ -233,6 +303,15 @@ class PrivateRoomService {
 
   Future<void> leave(String roomId) => _post('leave', {'room_id': roomId});
 
+  /// Deletes the room with everything in it, for all members.
+  Future<void> deleteRoom(String roomId) =>
+      _post('delete-room', {'room_id': roomId});
+
+  Future<PrivateRoom> setModerator(String roomId, String memberId,
+          {required bool on}) async =>
+      _room(await _post(
+          'moderator', {'room_id': roomId, 'member_id': memberId, 'on': on}));
+
   Future<PrivateRoomPage> messages(String roomId) async {
     final body = await _send(() => _client.get(
         _uri('messages', {'room': roomId, 'limit': '200'}),
@@ -244,7 +323,8 @@ class PrivateRoomService {
         .whereType<Map>()
         .map((m) => Map<String, dynamic>.from(m))
         .toList();
-    return PrivateRoomPage(room, list);
+    return PrivateRoomPage(room, list,
+        live: (body['live'] as num?)?.toInt() ?? 0, me: _idOf(body['me']));
   }
 
   Future<Map<String, dynamic>> send(

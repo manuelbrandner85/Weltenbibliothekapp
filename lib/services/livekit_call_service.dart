@@ -43,6 +43,7 @@ import 'live_audio_state.dart';
 import 'live_foreground.dart';
 import 'live_tools.dart';
 import 'live_community_service.dart';
+import 'live_picture_show.dart';
 import 'live_show_service.dart';
 import 'live_tools_service.dart';
 import 'live_stage.dart';
@@ -918,6 +919,7 @@ class LiveKitCallService extends ChangeNotifier {
           room,
           lp2.identity,
           token: () => _currentToken,
+          roomName: roomName,
         );
         // Questions, question of the show, pin, quiz and welcome.
         LiveShowService.instance.attachRoom(room, lp2.identity, world);
@@ -943,15 +945,22 @@ class LiveKitCallService extends ChangeNotifier {
 
       // 🎤 Voice-Session registrieren (Live-Banner + Push-Notification)
       final lp3 = room.localParticipant;
-      VoiceSessionService.instance
-          .joinSession(
-            roomName: roomName,
-            world: world,
-            userId: lp3?.identity,
-            username: lp3?.identity ?? displayName,
-            displayName: displayName ?? lp3?.identity,
-          )
-          .ignore();
+      // Never for private rooms: who is live there is only for its members.
+      if (!isPrivateLive(roomName)) {
+        VoiceSessionService.instance
+            .joinSession(
+              roomName: roomName,
+              world: world,
+              userId: lp3?.identity,
+              username: lp3?.identity ?? displayName,
+              displayName: displayName ?? lp3?.identity,
+            )
+            .ignore();
+      }
+      // After a reconnect the picture I was showing comes back.
+      if (_ownPictureUrl.isNotEmpty && _ownPictureRoom == roomName) {
+        _sendOwnPicture();
+      }
     } catch (e) {
       _errorMessage = _friendlyError(e);
       _setState(LiveKitConnectionState.error);
@@ -1274,6 +1283,7 @@ class LiveKitCallService extends ChangeNotifier {
   Future<void> leaveRoom() async {
     _userInitiatedLeave =
         true; // L3: User-initiierter Leave → kein Auto-Reconnect
+    _ownPictureUrl = '';
     _cancelAutoReconnect();
     _stopDurationTimer();
     _cancelTokenRefresh();
@@ -1811,6 +1821,95 @@ class LiveKitCallService extends ChangeNotifier {
       if (p.identity == identity) return p.audioLevel;
     }
     return 0;
+  }
+
+  // ── Own picture for everybody ────────────────────────────────────────────
+
+  String _ownPictureUrl = '';
+  String _ownPictureRoom = '';
+  int _ownPictureAt = 0;
+
+  ShownPicture? _pictureFrom(Participant p, Set<String> small) {
+    final url = p.attributes[attrShowPic];
+    final id = livePictureId(url);
+    if (url == null || id.isEmpty) return null;
+    // Talk show or event: the audience does not take over the room.
+    if (!LiveStageService.instance.maySpeakFor(p.identity)) return null;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final at = int.tryParse(p.attributes[attrShowPicAt] ?? '') ?? 0;
+    return ShownPicture(
+      identity: p.identity,
+      name: p.name,
+      url: url,
+      id: id,
+      atMs: at > now ? now : at,
+      small: small.contains(id),
+    );
+  }
+
+  /// The picture this person shows instead of the profile picture.
+  ShownPicture? pictureOf(String identity) {
+    final r = _room;
+    if (r == null || identity.isEmpty) return null;
+    final lp = r.localParticipant;
+    final all = <Participant>[
+      if (lp != null) lp,
+      ...r.remoteParticipants.values,
+    ];
+    for (final p in all) {
+      if (p.identity == identity) {
+        return _pictureFrom(p, smallPictures(r.metadata));
+      }
+    }
+    return null;
+  }
+
+  ShownPicture? get ownPicture =>
+      pictureOf(_room?.localParticipant?.identity ?? '');
+
+  /// The picture that fills the room right now.
+  ShownPicture? get bigPicture {
+    final r = _room;
+    if (r == null) return null;
+    final small = smallPictures(r.metadata);
+    final lp = r.localParticipant;
+    return biggestPicture([
+      if (lp != null) _pictureFrom(lp, small),
+      for (final p in r.remoteParticipants.values) _pictureFrom(p, small),
+    ].nonNulls);
+  }
+
+  /// Shows an uploaded picture to everybody. Null when it worked.
+  String? showPicture(String url) {
+    if (livePictureId(url).isEmpty) {
+      return 'Das Bild konnte nicht geladen werden. Bitte versuche es noch einmal.';
+    }
+    if (!isConnected) return 'Du bist gerade nicht im Live.';
+    _ownPictureUrl = url;
+    _ownPictureRoom = _roomName ?? '';
+    _ownPictureAt = DateTime.now().millisecondsSinceEpoch;
+    _sendOwnPicture();
+    return null;
+  }
+
+  void stopPicture() {
+    _ownPictureUrl = '';
+    _sendOwnPicture();
+  }
+
+  void _sendOwnPicture() {
+    final lp = _room?.localParticipant;
+    if (lp == null) return;
+    try {
+      lp.setAttributes({
+        ...lp.attributes,
+        attrShowPic: _ownPictureUrl,
+        attrShowPicAt: _ownPictureUrl.isEmpty ? '' : '$_ownPictureAt',
+      });
+    } catch (e) {
+      if (kDebugMode) debugPrint('⚠️ [LiveKit] showPic: $e');
+    }
+    notifyListeners();
   }
 
   String? remoteAvatarUrl(String identity) {

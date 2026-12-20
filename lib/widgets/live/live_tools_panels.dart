@@ -389,8 +389,13 @@ class LivePeopleList extends StatelessWidget {
               ),
             const SizedBox(height: 10),
             Text(
-              'Geleitet wird das Live von der angemeldeten Person, die am '
-              'längsten da ist. Lautstärke gilt nur auf deinem Handy.',
+              tools.isPrivate
+                  ? 'Leiten dürfen der Ersteller des Raums, seine Moderatoren '
+                      'und der Haupt-Admin. Lautstärke gilt nur auf deinem '
+                      'Handy.'
+                  : 'Geleitet wird das Live von der angemeldeten Person, die '
+                      'am längsten da ist. Lautstärke gilt nur auf deinem '
+                      'Handy.',
               style: _soft(13),
             ),
           ],
@@ -493,7 +498,10 @@ class _PersonRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tags = [
-      if (isLeader) 'leitet',
+      if (tools.isPrivate)
+        privateLevelName(person.level)
+      else if (isLeader)
+        'leitet',
       if (person.handUp) 'Hand oben',
       if (weak) 'schwache Verbindung',
     ];
@@ -524,9 +532,9 @@ class _PersonRow extends StatelessWidget {
                         ),
                       ],
                     ),
-                    if (tags.isNotEmpty)
+                    if (tags.any((t) => t.isNotEmpty))
                       Text(
-                        tags.join(' · '),
+                        tags.where((t) => t.isNotEmpty).join(' · '),
                         style: _soft(
                           13,
                         ).copyWith(color: isLeader ? _gold : null),
@@ -620,6 +628,8 @@ class _PersonRow extends StatelessWidget {
             LeadAction.unmute => '${person.name} darf wieder sprechen.',
             LeadAction.kick => '${person.name} wurde entfernt.',
             LeadAction.report => 'Danke, die Meldung ist angekommen.',
+            LeadAction.pictureSmall => 'Das Bild ist klein.',
+            LeadAction.pictureBig => 'Das Bild ist wieder groß.',
           },
     );
   }

@@ -773,6 +773,9 @@ class _LeadActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final tools = LiveToolsService.instance;
     if (!tools.canLead) return const SizedBox.shrink();
+    final pic = ProviderScope.containerOf(context, listen: false)
+        .read(livekitCallServiceProvider)
+        .pictureOf(identity);
     const gold = Color(0xFFEBBE3A);
     Future<void> run(LeadAction a, String done) async {
       final messenger = ScaffoldMessenger.of(context);
@@ -802,6 +805,12 @@ class _LeadActions extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         const Divider(color: Colors.white12, height: 1),
+        if (tools.canShrinkPictures && pic != null)
+          pic.small
+              ? tile(Icons.zoom_in, 'Bild groß zeigen',
+                  () => run(LeadAction.pictureBig, 'Das Bild ist wieder groß.'))
+              : tile(Icons.zoom_out, 'Bild klein machen',
+                  () => run(LeadAction.pictureSmall, 'Das Bild ist klein.')),
         tile(Icons.record_voice_over_rounded, 'Du bist dran',
             () => run(LeadAction.turn, '$name ist jetzt dran.')),
         if (withModeration) ...[
