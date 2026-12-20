@@ -204,8 +204,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Dein Geburtstag in neun Feldern',
     help:
         'Die Ziffern deines Geburtstags wandern in ein altes Zahlenquadrat. Helle Felder sind deine Stärken, dunkle darfst du üben.',
-    words:
-        'china magisches quadrat zahlen geburtstag stärken loshu',
+    words: 'china magisches quadrat zahlen geburtstag stärken loshu',
     tab: 'Lo-Shu',
     leader: 'Numerologie',
   ),
@@ -213,8 +212,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Bis zu vier Namen nebeneinander',
     help:
         'Schreib zwei bis vier Namen auf, zum Beispiel deinen Geburtsnamen und deinen neuen Namen. Du liest, wie jeder nach der Zahlenlehre klingt.',
-    words:
-        'vorname nachname ehename künstlername babyname taufe hochzeit',
+    words: 'vorname nachname ehename künstlername babyname taufe hochzeit',
     tab: 'Namen',
     leader: 'Numerologie',
   ),
@@ -568,8 +566,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Was dein neues Lebensjahr bringt',
     help:
         'Die Seite sucht den Moment, in dem die Sonne an ihren Platz bei deiner Geburt zurückkehrt. Sein Himmel steht für dein Lebensjahr. Mit Geburtszeit und Ort liest du mehr.',
-    words:
-        'solar geburtstag lebensjahr rückkehr aszendent astrologie',
+    words: 'solar geburtstag lebensjahr rückkehr aszendent astrologie',
     tab: 'Dein Jahr',
     leader: 'Geburtshoroskop 360°',
   ),
@@ -595,8 +592,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Dein Mondhaus und deine Lebensphasen',
     help:
         'In Indien zählt der Mond. Du siehst sein Haus bei deiner Geburt. Mit Geburtszeit liest du auch, welche Phase deines Lebens gerade läuft.',
-    words:
-        'indien indisch jyotish nakshatra mondhaus dasha lebensphase sterne',
+    words: 'indien indisch jyotish nakshatra mondhaus dasha lebensphase sterne',
     tab: 'Indien',
     leader: 'Geburtshoroskop 360°',
   ),
@@ -670,8 +666,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Welcher Planet gerade dran ist',
     help:
         'Jede Stunde gehört nach alter Vorstellung einem Planeten. Die Liste gilt für heute und deinen Standort.',
-    words:
-        'stunde uhrzeit zeitpunkt sonne venus mars jupiter saturn merkur',
+    words: 'stunde uhrzeit zeitpunkt sonne venus mars jupiter saturn merkur',
     tab: 'Stunden',
     leader: 'Planeten & Transite',
   ),

@@ -28,8 +28,7 @@ const tierTexte = [
       'Du hast ein feines Gespür und schaffst Orte, an denen sich andere '
           'wohlfühlen.',
       'Mach dir heute einen Platz schön und setz dich zehn Minuten hin.'),
-  ZeichenText(
-      'Du denkst groß und steckst andere mit deiner Begeisterung an.',
+  ZeichenText('Du denkst groß und steckst andere mit deiner Begeisterung an.',
       'Erzähl heute einem Menschen von einem Plan, der dir viel bedeutet.'),
   ZeichenText(
       'Du beobachtest genau, denkst nach und triffst dann oft den Kern.',
@@ -47,8 +46,7 @@ const tierTexte = [
       'Du lernst schnell, bringst andere gern zum Lachen und findest '
           'Lösungen, an die keiner dachte.',
       'Lös heute ein kleines Problem auf einem ganz neuen Weg.'),
-  ZeichenText(
-      'Du bist ehrlich und genau und stehst zu dem, was du sagst.',
+  ZeichenText('Du bist ehrlich und genau und stehst zu dem, was du sagst.',
       'Lob heute jemanden für eine Sache, die sonst keiner bemerkt.'),
   ZeichenText(
       'Du bist treu und merkst schnell, wenn etwas ungerecht ist.',
@@ -333,9 +331,8 @@ const baumkreis = [
 
 BaumZeichen baumFuer(DateTime birth) {
   final day = birth.month * 100 + birth.day;
-  return baumkreis.firstWhere((b) => b.tage.any((t) => t[0] <= t[1]
-      ? day >= t[0] && day <= t[1]
-      : day >= t[0] || day <= t[1]));
+  return baumkreis.firstWhere((b) => b.tage.any((t) =>
+      t[0] <= t[1] ? day >= t[0] && day <= t[1] : day >= t[0] || day <= t[1]));
 }
 
 class NakshatraText {
@@ -363,8 +360,8 @@ const nakshatraTexte = [
       'Du findest immer wieder zurück und fängst neu an.'),
   NakshatraText(
       'Pushya', 'eine Blüte', 'Du nährst andere und gibst ihnen Halt.'),
-  NakshatraText('Ashlesha', 'eine Schlange',
-      'Du spürst, was zwischen den Zeilen steht.'),
+  NakshatraText(
+      'Ashlesha', 'eine Schlange', 'Du spürst, was zwischen den Zeilen steht.'),
   NakshatraText('Magha', 'ein Thron',
       'Du ehrst, woher du kommst, und trägst Verantwortung.'),
   NakshatraText('Purva Phalguni', 'eine Hängematte',
@@ -379,12 +376,12 @@ const nakshatraTexte = [
       'Du brauchst Freiheit und bleibst biegsam.'),
   NakshatraText('Vishakha', 'ein Torbogen',
       'Du hast ein Ziel und gehst durch viele Türen dorthin.'),
-  NakshatraText('Anuradha', 'ein Lotos',
-      'Du schließt Freundschaften, die lange halten.'),
+  NakshatraText(
+      'Anuradha', 'ein Lotos', 'Du schließt Freundschaften, die lange halten.'),
   NakshatraText('Jyeshtha', 'ein Ohrring',
       'Du schützt andere und gibst deine Erfahrung weiter.'),
-  NakshatraText('Mula', 'ein Bündel Wurzeln',
-      'Du gehst den Dingen auf den Grund.'),
+  NakshatraText(
+      'Mula', 'ein Bündel Wurzeln', 'Du gehst den Dingen auf den Grund.'),
   NakshatraText('Purva Ashadha', 'ein Fächer',
       'Du gibst nicht schnell auf und steckst andere an.'),
   NakshatraText('Uttara Ashadha', 'ein Stoßzahn',

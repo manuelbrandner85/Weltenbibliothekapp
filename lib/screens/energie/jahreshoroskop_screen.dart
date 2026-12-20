@@ -61,8 +61,7 @@ class JahreshoroskopScreen extends StatelessWidget {
           titel: 'Die Stimmung deines Jahres',
           wert: zeichen.map((s) => kZodiacSigns[s]).join(' oder '),
           children: [
-            for (final s in zeichen)
-              Text(jahrAszendent[s], style: geburtText),
+            for (final s in zeichen) Text(jahrAszendent[s], style: geburtText),
             const Text(
                 'Das ist der Aszendent deines Jahres: das Zeichen, das in '
                 'diesem Moment am Geburtsort aufging.',
@@ -109,8 +108,7 @@ class JahreshoroskopScreen extends StatelessWidget {
           if (zeichen.length == 1) jahrAszendent[zeichen.first],
           if (haus != null)
             'Schau in diesem Jahr besonders hin ${jahrSonnenhaus[haus - 1]}.',
-          if (zeichen.length != 1)
-            'Gönn dir in diesem Jahr $wohltat.',
+          if (zeichen.length != 1) 'Gönn dir in diesem Jahr $wohltat.',
         ].join(' '),
         today: jahrSchritt[(haus ?? 5) - 1],
         question: 'Was soll am Ende dieses Jahres anders sein als jetzt?',

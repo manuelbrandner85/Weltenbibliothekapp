@@ -76,11 +76,7 @@ void main() {
       expect(pillars(DateTime.utc(2024, 2, 4, 10, 30), 1).take(2),
           ['Jia-Chen', 'Bing-Yin']);
       final lichun = sonneBei(315, day(2024, 2, 4));
-      expect(
-          lichun
-              .difference(DateTime.utc(2024, 2, 4, 8, 27))
-              .inMinutes
-              .abs(),
+      expect(lichun.difference(DateTime.utc(2024, 2, 4, 8, 27)).inMinutes.abs(),
           lessThan(15));
     });
 
@@ -189,8 +185,8 @@ void main() {
 
     test('moon house', () {
       // JPL Horizons moon minus ayanamsa.
-      expect(siderischerMond(DateTime.utc(2000, 1, 1, 12)),
-          closeTo(199.47, 0.06));
+      expect(
+          siderischerMond(DateTime.utc(2000, 1, 1, 12)), closeTo(199.47, 0.06));
       expect(nakshatra(199.47), 14);
       expect(nakshatraTexte[14].name, 'Svati');
       final utc = DateTime.utc(1990, 6, 15, 10, 30);

@@ -162,8 +162,8 @@ class ChinesischScreen extends StatelessWidget {
               rechnung: 'Das neue Jahr beginnt mit dem Neumond im zweiten '
                   'Monat nach der Wintersonnenwende, nach der Zeit in China. '
                   'Das war am ${datumLang(jahr.beginn)}.'),
-          RechenSchritt('Jahr und Monat der Säulen',
-              '${s.jahr.name}, ${s.monat.name}',
+          RechenSchritt(
+              'Jahr und Monat der Säulen', '${s.jahr.name}, ${s.monat.name}',
               merken: false,
               rechnung: 'Das Jahr beginnt, wenn die Sonne bei 315 Grad steht. '
                   'Danach beginnt alle 30 Grad ein neuer Monat. Der Wechsel '
@@ -476,8 +476,7 @@ class _FengShuiScreenState extends State<FengShuiScreen> {
     final monatsSinn = _klein(sternTexte[stern.monat - 1].sinn);
     final frau = _frau(d);
     final kua = frau == null ? null : kuaZahl(sonnenjahr(d.utc), frau: frau);
-    final gruppe =
-        kua == null || ostgruppe(kua) ? 'Ostgruppe' : 'Westgruppe';
+    final gruppe = kua == null || ostgruppe(kua) ? 'Ostgruppe' : 'Westgruppe';
     final richtungen = kua == null ? null : kuaRichtungen[kua]!;
     final beste =
         richtungen == null ? null : himmelsrichtungen[richtungen.first]!;
