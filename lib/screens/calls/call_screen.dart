@@ -14,6 +14,7 @@ import '../../services/calls/call_controller.dart';
 import '../../services/calls/call_extras.dart';
 import '../../services/calls/call_extras_controller.dart';
 import '../../services/calls/call_mic_pieces.dart';
+import '../../services/calls/call_line.dart';
 import '../../services/calls/call_ringer.dart';
 import '../../services/calls/call_session.dart';
 import '../../services/calls/call_waiting_tone.dart';
@@ -242,6 +243,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       return;
     }
     if (ctl.current != null && ctl.current!.phase != CallPhase.ended) {
+      _turnAway('busy');
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
           content: Text('Du bist schon in einem Anruf. Lege zuerst auf.')));
       Navigator.of(context).maybePop();
@@ -249,6 +251,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     }
     final me = ctl.me;
     if (me == null) {
+      _turnAway('decline');
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(const SnackBar(
           content: Text('Bitte warte kurz, bis die App verbunden ist.')));
       Navigator.of(context).maybePop();
@@ -267,6 +270,7 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       myAvatar: myAvatar,
     );
     ctl.current = s;
+    CallLine(s, incomingCallId: req.incomingCallId);
     _attach(s);
     unawaited(CallController.askForRingingScreen());
     if (req.incomingCallId != null) {
@@ -276,6 +280,14 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       CallWaitingTone(s);
       await s.startOutgoing(req.targets, video: req.video);
     }
+  }
+
+  /// An answered call that cannot start here must not keep the phone busy.
+  void _turnAway(String answer) {
+    final id = widget.request.incomingCallId;
+    if (id == null) return;
+    unawaited(CallRinger.ended(id));
+    unawaited(CallController.instance.answerQuietly(id, answer));
   }
 
   void _attach(CallSession s) {
@@ -307,13 +319,8 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     final s = _session;
     if (!mounted || s == null) return;
     setState(() {});
-    final id = s.call?.id;
-    if (s.phase == CallPhase.talking && id != null) {
-      unawaited(CallRinger.connected(id));
-    }
     if (s.phase == CallPhase.ended && !_closing) {
       _closing = true;
-      if (id != null) unawaited(CallRinger.ended(id));
       HapticFeedback.mediumImpact();
       Timer(const Duration(milliseconds: 1600), () {
         if (CallController.instance.current == s) {

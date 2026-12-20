@@ -28,6 +28,15 @@ class CallRinger {
     return video ? 'Videoanruf' : 'Sprachanruf';
   }
 
+  /// When this phone began to ring, kept with the call.
+  static const _shownAt = 'shown_at';
+
+  /// Android needs a moment to register a call. Ended before that, the
+  /// registration would stay for good and block the phone's sound.
+  static Duration settle = const Duration(milliseconds: 1500);
+
+  static final Map<String, DateTime> _rung = {};
+
   static CallKitParams paramsFor(Map<String, dynamic> data, {int? ringMillis}) {
     final callId = '${data['call_id'] ?? ''}';
     final name = '${data['caller_name'] ?? 'Mitglied'}';
@@ -52,7 +61,10 @@ class CallRinger {
         subtitle: 'Anruf läuft',
         callbackText: 'Auflegen',
       ),
-      extra: Map<String, dynamic>.from(data),
+      extra: {
+        ...data,
+        _shownAt: '${DateTime.now().millisecondsSinceEpoch}',
+      },
       android: const AndroidParams(
         textAccept: 'Annehmen',
         textDecline: 'Ablehnen',
@@ -86,6 +98,15 @@ class CallRinger {
           : (ringSeconds * 1000 -
                   (DateTime.now().millisecondsSinceEpoch - sent))
               .clamp(5000, ringSeconds * 1000);
+      // The same push twice would register the call twice, and only one of
+      // the two could be ended again.
+      final now = DateTime.now();
+      final before = _rung[id];
+      if (before != null && now.difference(before).inSeconds < ringSeconds) {
+        return;
+      }
+      _rung[id] = now;
+      if ((await activeCalls()).any((c) => c.id == id)) return;
       await FlutterCallkitIncoming.showCallkitIncoming(
           paramsFor(data, ringMillis: left));
     } catch (e) {
@@ -100,7 +121,7 @@ class CallRinger {
     if (id.isEmpty) return;
     try {
       if (await isAcceptedHere(id)) return;
-      await FlutterCallkitIncoming.endCall(id);
+      await _release(id, unlessAccepted: true);
       if ('${data['reason']}' == 'missed') {
         await FlutterCallkitIncoming.showMissCallNotification(paramsFor(data));
       }
@@ -136,8 +157,48 @@ class CallRinger {
   /// The ongoing call notification goes away when the call ends.
   static Future<void> ended(String callId) async {
     try {
-      await FlutterCallkitIncoming.endCall(callId);
+      await _release(callId);
     } catch (_) {/* nothing rang on this phone */}
+  }
+
+  /// Takes the call off this phone: the sound at once, the registration with
+  /// Android as soon as it is safe to end it.
+  static Future<void> _release(String id, {bool unlessAccepted = false}) async {
+    CallKitParams? find(List<CallKitParams> all) {
+      for (final c in all) {
+        if (c.id == id) return c;
+      }
+      return null;
+    }
+
+    _rung.remove(id); // invited again later: rings again
+    final c = find(await activeCalls());
+    if (c == null) return;
+    if (!c.isAccepted) await FlutterCallkitIncoming.hideCallkitIncoming(c);
+    final wait = settle - age(c, DateTime.now());
+    if (wait > Duration.zero) {
+      await Future<void>.delayed(wait > settle ? settle : wait);
+      if (unlessAccepted && await isAcceptedHere(id)) return;
+    }
+    await FlutterCallkitIncoming.endCall(id);
+  }
+
+  /// How long ago this phone began to ring for [c].
+  static Duration age(CallKitParams c, DateTime now) {
+    final at = int.tryParse('${c.extra?[_shownAt] ?? c.extra?['sent_at']}');
+    if (at == null) return const Duration(days: 1);
+    return Duration(milliseconds: now.millisecondsSinceEpoch - at);
+  }
+
+  /// Calls Android still holds although they are long over, for example
+  /// because the app was closed during a call. Only for a phone that is in
+  /// no call right now.
+  static Future<void> releaseLeftovers() async {
+    for (final c in await activeCalls()) {
+      if (age(c, DateTime.now()) > const Duration(seconds: ringSeconds * 2)) {
+        await ended(c.id);
+      }
+    }
   }
 
   static Future<void> connected(String callId) async {

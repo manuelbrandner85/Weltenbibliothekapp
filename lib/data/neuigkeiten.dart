@@ -19,6 +19,12 @@ const neuigkeitenJson = r'''
           "was": "Wenn du jemanden anrufst, hörst du eine ruhige Melodie, bis die Person rangeht.",
           "wo": "Profil einer Person › Anrufen",
           "foto": "intro_halle"
+        },
+        {
+          "titel": "Nach dem Anruf ist dein Handy wieder frei",
+          "was": "Sprachnachrichten in anderen Apps, normale Telefonate und die Lautstärketasten gehen nach einem Anruf wieder sofort.",
+          "wo": "Bei jedem Anruf, von allein",
+          "foto": "intro_halle"
         }
       ]
     },

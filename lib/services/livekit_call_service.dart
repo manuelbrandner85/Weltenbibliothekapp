@@ -1344,7 +1344,8 @@ class LiveKitCallService extends ChangeNotifier {
         .ignore();
 
     try {
-      await _room?.disconnect();
+      // A dead network must not keep the phone in call mode.
+      await _room?.disconnect().timeout(const Duration(seconds: 5));
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ [LiveKit] Room disconnect: $e');
     }

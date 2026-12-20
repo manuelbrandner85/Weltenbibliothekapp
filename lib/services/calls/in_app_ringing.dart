@@ -6,7 +6,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 
 import '../../core/app_navigator_key.dart';
 import 'call_ringer.dart';
@@ -111,8 +110,6 @@ class InAppRinging extends ChangeNotifier {
 
   /// Stops the phone's own ringing for this call (sound and notice).
   static Future<void> stopPhoneRinging(String callId) async {
-    try {
-      await FlutterCallkitIncoming.endCall(callId);
-    } catch (_) {/* nothing rang */}
+    await CallRinger.ended(callId);
   }
 }

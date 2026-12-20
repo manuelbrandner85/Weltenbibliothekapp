@@ -193,6 +193,7 @@ class CallController {
   CallScreenBuilder? screenBuilder;
 
   StreamSubscription<CallEvent?>? _sub;
+  AppLifecycleListener? _life;
   final Set<String> _opened = {};
   bool _started = false;
 
@@ -214,6 +215,14 @@ class CallController {
     }
     // A call taken on the ringing screen while the app was closed.
     Timer(const Duration(milliseconds: 600), resumeAccepted);
+    _life = AppLifecycleListener(onResume: releaseLeftovers);
+    Timer(const Duration(seconds: 8), releaseLeftovers);
+  }
+
+  /// Gives the phone back when a finished call still holds it.
+  Future<void> releaseLeftovers() async {
+    if (activeCallId != null) return;
+    await CallRinger.releaseLeftovers();
   }
 
   Future<void> resumeAccepted() async {
@@ -228,7 +237,14 @@ class CallController {
         unawaited(_accepted(callKitParams));
       case CallEventActionCallDecline(:final callKitParams):
         InAppRinging.instance.dismiss(callKitParams.id);
+        // Taken on the app's own screen: that only silences the phone's.
+        if (_opened.contains(callKitParams.id)) break;
         unawaited(answerQuietly(callKitParams.id, 'decline'));
+      case CallEventActionCallEnded(:final callKitParams):
+        // "Auflegen" in the notice of the running call.
+        if (callKitParams.id.isNotEmpty && activeCallId == callKitParams.id) {
+          unawaited(current?.hangUp());
+        }
       case CallEventActionCallCallback(:final id):
         unawaited(callBack(id));
       default:
