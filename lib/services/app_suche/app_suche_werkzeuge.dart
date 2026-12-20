@@ -42,6 +42,7 @@ import '../../screens/shared/mediathek_screen.dart';
 import '../../screens/shared/noch_nicht_gesendet_screen.dart';
 import '../../screens/shared/notification_center_screen.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
+import '../../screens/shared/versiegelt/versiegelte_akte_screen.dart';
 import '../../screens/shared/welt_live_chat_screen.dart';
 import '../../screens/shared/world_learn_screen.dart';
 import '../../screens/shared/world_news_screen.dart';
@@ -132,6 +133,12 @@ List<SuchTreffer> suchWerkzeuge() => [
 List<SuchTreffer> _seitenDerApp() => [
       _w('', 'Frag die Bibliothek', 'Antworten mit Fundstellen',
           () => const WissenScreen(), 'KI Frage Antwort'),
+      _w(
+          '',
+          'Die versiegelte Akte',
+          'Jede Woche ein echter Fall hinter einem Rätsel',
+          () => const VersiegelteAkteScreen(world: WBWorld.neutral),
+          'Rätsel Geheimschrift Fälschung Siegel Wochenrätsel'),
       _w(
           '',
           'Profil und Einstellungen',
