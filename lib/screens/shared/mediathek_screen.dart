@@ -134,8 +134,7 @@ class _MediathekScreenState extends State<MediathekScreen> {
       _filtered = _videos.where((v) {
         final matchCat =
             _activeCategory == null || v.category == _activeCategory;
-        final matchSearch = q.isEmpty ||
-            sucheTrifft(q, [v.title, v.rawTitle]);
+        final matchSearch = q.isEmpty || sucheTrifft(q, [v.title, v.rawTitle]);
         return matchCat && matchSearch;
       }).toList();
     });

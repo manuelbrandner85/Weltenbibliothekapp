@@ -67,8 +67,8 @@ class _PodcastListeState extends State<PodcastListe> {
       _error = null;
     });
     if (_all.isEmpty) {
-      final alt = await LetzterStand.sofort(
-          () => _svc.fetchReleased(widget.world));
+      final alt =
+          await LetzterStand.sofort(() => _svc.fetchReleased(widget.world));
       if (!mounted) return;
       if (alt != null && alt.isNotEmpty) {
         setState(() {

@@ -140,8 +140,7 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
     final users = await WorldAdminService.getAllUsers();
     return [
       for (final u in users
-          .where((u) =>
-              sucheTrifft(lower, [u.username, u.displayName]))
+          .where((u) => sucheTrifft(lower, [u.username, u.displayName]))
           .take(5))
         _GlobalSearchResult(
           group: 'users',

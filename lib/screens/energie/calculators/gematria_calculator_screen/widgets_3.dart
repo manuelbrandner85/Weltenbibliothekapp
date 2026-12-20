@@ -65,8 +65,8 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
       await _loadCalculationHistory();
 
       if (mounted) {
-        zeigeRueckgaengig(
-            ScaffoldMessenger.of(context), 'Berechnung gelöscht.', () async {
+        zeigeRueckgaengig(ScaffoldMessenger.of(context), 'Berechnung gelöscht.',
+            () async {
           await box.put(id, weg);
           if (mounted) await _loadCalculationHistory();
         });

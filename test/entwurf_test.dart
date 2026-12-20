@@ -51,10 +51,8 @@ void main() {
               child: const Text('A'),
             ),
             TextButton(
-              onPressed: () => zeigeRueckgaengig(
-                  ScaffoldMessenger.of(context),
-                  'Gelöscht.',
-                  () => zurueck = true),
+              onPressed: () => zeigeRueckgaengig(ScaffoldMessenger.of(context),
+                  'Gelöscht.', () => zurueck = true),
               child: const Text('B'),
             ),
           ]),

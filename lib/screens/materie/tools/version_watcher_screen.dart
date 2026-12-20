@@ -785,8 +785,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                             icon: const Icon(Icons.delete_outline_rounded,
                                 color: Colors.redAccent, size: 16),
                             onPressed: () async {
-                              final messenger =
-                                  ScaffoldMessenger.of(context);
+                              final messenger = ScaffoldMessenger.of(context);
                               setState(() => _watchlist.remove(e.key));
                               await _persistWatchlist();
                               if (!ctx.mounted) return;
@@ -795,8 +794,7 @@ class _VersionWatcherScreenState extends State<VersionWatcherScreen> {
                               zeigeRueckgaengig(
                                   messenger, 'Aus der Liste entfernt.', () {
                                 if (!mounted) return;
-                                setState(
-                                    () => _watchlist[e.key] = e.value);
+                                setState(() => _watchlist[e.key] = e.value);
                                 _persistWatchlist();
                               });
                             },

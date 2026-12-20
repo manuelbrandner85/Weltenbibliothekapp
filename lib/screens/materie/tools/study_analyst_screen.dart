@@ -954,8 +954,8 @@ class _StudyAnalystScreenState extends State<StudyAnalystScreen>
                         if (!ctx.mounted) return;
                         Navigator.pop(ctx);
                         _showBibliography();
-                        zeigeRueckgaengig(
-                            messenger, 'Aus der Liste entfernt.', () {
+                        zeigeRueckgaengig(messenger, 'Aus der Liste entfernt.',
+                            () {
                           if (!mounted) return;
                           setState(() => _bibliography.add(k));
                           _persistBib();
