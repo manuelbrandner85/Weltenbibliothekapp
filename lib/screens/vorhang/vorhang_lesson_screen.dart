@@ -335,8 +335,9 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             ),
             SizedBox(height: 8),
             Text(
-              'Das Team hat sie für dich geschlossen. Andere Lektionen '
-              'findest du unter „Lernen“.',
+              'Was fehlt, ist die Freigabe vom Team. Punkte oder andere '
+              'Lektionen öffnen sie nicht. Offene Lektionen findest du unter '
+              '„Lernen“.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white70,

@@ -405,7 +405,6 @@ void main() {
     'unseen_being': () => UnseenEntryScreen(entry: unseenBeings.first),
     'unseen_case': () => UnseenEntryScreen(entry: unseenCases.first),
     'unseen_checker': () => const UnseenCheckerScreen(),
-    'unseen_archive': () => const UnseenArchiveScreen(),
     'unseen_pictures': () => ArchivePicturesScreen(title: 'Alte Aufnahmen', pictures: archivePictures),
     'unseen_picture': () => ArchivePictureScreen(picture: archivePictures[11]),
     'unseen_quiz': () => const ArchiveQuizScreen(),

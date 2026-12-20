@@ -1,8 +1,11 @@
-// All tools of Vorhang on one page, grouped like the Materie tools.
+// The tools of Vorhang, grouped like the Materie tools: what checks something
+// stands on the page "Werkzeuge", what one practises on the page "Übungen".
+// Each tool is on one of the two pages only, and each page links the other.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../widgets/wb/wb_box_decoration.dart';
+import '../../../widgets/wb/wb_world_home.dart';
 import '../../materie/tools/osint_tools_hub.dart';
 import '../../shared/world_tools_screen.dart';
 import '../bilder_luegen_screen.dart';
@@ -14,7 +17,8 @@ import '../verhandlung_screen.dart';
 import '../versuche_screen.dart';
 import 'koerpersprache_decoder_screen.dart';
 
-final kVorhangTools = <MaterieToolTile>[
+/// Page "Werkzeuge": checking texts, people and pictures.
+final kVorhangPruefen = <MaterieToolTile>[
   MaterieToolTile(
     'detektor',
     Icons.manage_search_rounded,
@@ -43,7 +47,7 @@ final kVorhangTools = <MaterieToolTile>[
     'koerpersprache',
     Icons.accessibility_new_rounded,
     'Menschen lesen',
-    'Körpersprache und Tricks aus dem Alltag',
+    'Körpersprache mit Bild und Quiz',
     [
       MaterieTool(
         'vorhang_koerpersprache',
@@ -53,20 +57,17 @@ final kVorhangTools = <MaterieToolTile>[
             'kleines Bilderquiz.',
         (_) => const KoerperspracheDecoderScreen(),
       ),
-      MaterieTool(
-        'vorhang_durchschaut',
-        'Durchschaut?',
-        'Kurze Szenen aus dem Alltag. Du findest den Trick, der darin '
-            'steckt, und bekommst danach eine gute Antwort darauf.',
-        (_) => const SeeThroughScreen(),
-      ),
     ],
   ),
+];
+
+/// Page "Übungen": try it yourself.
+final kVorhangUebungen = <MaterieToolTile>[
   MaterieToolTile(
     'assets/live/scene_schuld.webp',
     Icons.forum_outlined,
     'Gespräche üben',
-    'Antworten ausprobieren und Folgen sehen',
+    'Antworten, Verhandeln und Tricks im Alltag',
     [
       MaterieTool(
         'vorhang_gespraeche',
@@ -80,8 +81,16 @@ final kVorhangTools = <MaterieToolTile>[
         'vorhang_verhandeln',
         'Verhandeln üben',
         'Übe eine Verhandlung Runde für Runde, etwa um Gehalt, Miete oder ein '
-            'gebrauchtes Auto. Du legst Ziel, Grenze und Plan B fest.',
+            'gebrauchtes Auto. Du kannst auch gleich frei mit der KI '
+            'verhandeln.',
         (_) => const VerhandlungenScreen(),
+      ),
+      MaterieTool(
+        'vorhang_durchschaut',
+        'Durchschaut?',
+        'Kurze Szenen aus dem Alltag. Du findest den Trick, der darin '
+            'steckt, und bekommst danach eine gute Antwort darauf.',
+        (_) => const SeeThroughScreen(),
       ),
     ],
   ),
@@ -118,6 +127,12 @@ final kVorhangTools = <MaterieToolTile>[
   ),
 ];
 
+/// Everything of both pages, each tool once.
+final kVorhangTools = <MaterieToolTile>[
+  ...kVorhangPruefen,
+  ...kVorhangUebungen,
+];
+
 /// The tool page of Vorhang.
 class VorhangToolsScreen extends StatelessWidget {
   const VorhangToolsScreen({super.key});
@@ -125,8 +140,47 @@ class VorhangToolsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => WorldToolsScreen(
         world: WBWorld.vorhang,
+        intro: 'Prüfe Texte, Quellen und Körpersprache. Verwandte Werkzeuge '
+            'liegen unten als Reiter.',
+        tiles: kVorhangPruefen,
+        footer: WBLinkRow(
+          accent: const Color(0xFFEBBE3A),
+          link: WBTodayLink(
+            icon: Icons.forum_outlined,
+            label: 'Zu den Übungen',
+            sub: 'Gespräche, Verhandeln, Versuche und Bilder',
+            onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(builder: (_) => const VorhangUebungenScreen()),
+            ),
+          ),
+        ),
+      );
+}
+
+/// All exercises of Vorhang on one page, with an own tile on the start page.
+class VorhangUebungenScreen extends StatelessWidget {
+  const VorhangUebungenScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => WorldToolsScreen(
+        world: WBWorld.vorhang,
+        title: 'Übungen',
+        einheit: 'Übungen',
         intro: 'Hier probierst du selbst aus, wie Tricks und Druckmittel '
-            'wirken. Verwandte Werkzeuge liegen unten als Reiter.',
-        tiles: kVorhangTools,
+            'wirken. Du kannst nichts falsch machen.',
+        tiles: kVorhangUebungen,
+        footer: WBLinkRow(
+          accent: const Color(0xFFEBBE3A),
+          link: WBTodayLink(
+            icon: Icons.manage_search_rounded,
+            label: 'Zu den Werkzeugen',
+            sub: 'Texte, Quellen und Körpersprache prüfen',
+            onTap: () => Navigator.push<void>(
+              context,
+              MaterialPageRoute(builder: (_) => const VorhangToolsScreen()),
+            ),
+          ),
+        ),
       );
 }

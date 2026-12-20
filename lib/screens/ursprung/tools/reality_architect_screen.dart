@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../services/manifestation_service.dart'; // 🌀 J4 Tracker
 import '../../../services/storage_service.dart';
+import '../../../widgets/loeschen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -457,22 +458,31 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
 extension _ManifestationsLauncher on _RealityArchitectScreenState {
   void _openManifestationsTracker() {
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const _ManifestationsTracker()),
+      MaterialPageRoute(builder: (_) => const MeineZieleScreen()),
     );
   }
 }
 
-class _ManifestationsTracker extends StatefulWidget {
-  const _ManifestationsTracker();
+/// "Meine Ziele": look back, change and delete the own goals.
+class MeineZieleScreen extends StatefulWidget {
+  const MeineZieleScreen({super.key, this.dienst});
+
+  /// Only set in tests.
+  final ManifestationService? dienst;
+
   @override
-  State<_ManifestationsTracker> createState() => _ManifestationsTrackerState();
+  State<MeineZieleScreen> createState() => _MeineZieleScreenState();
 }
 
-class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
+class _MeineZieleScreenState extends State<MeineZieleScreen> {
   static const _cyan = Color(0xFF00E9BB);
   static const _bgDeep = Color(0xFF090705);
   List<ManifestationGoal> _goals = const [];
   bool _loading = true;
+  bool _fehler = false;
+
+  ManifestationService get _dienst =>
+      widget.dienst ?? ManifestationService.instance;
 
   @override
   void initState() {
@@ -481,23 +491,54 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
   }
 
   Future<void> _load() async {
-    final userId = Supabase.instance.client.auth.currentUser?.id;
-    final list = [
-      ...await ManifestationService.instance.muster(),
-      if (userId != null)
-        ...await ManifestationService.instance.listFor(userId),
-    ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    if (!mounted) return;
-    setState(() {
-      _goals = list;
-      _loading = false;
-    });
+    try {
+      final list = await _dienst.alle();
+      if (!mounted) return;
+      setState(() {
+        _goals = list;
+        _loading = false;
+        _fehler = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _fehler = true;
+      });
+    }
   }
 
-  Future<void> _addGoal() async {
-    final titleCtrl = TextEditingController();
-    final descCtrl = TextEditingController();
-    DateTime? targetDate;
+  void _meldung(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<void> _delete(ManifestationGoal g) async {
+    final ja = await fragLoeschen(
+      context,
+      titel: 'Ziel löschen?',
+      text: '„${g.title}“ wird für immer gelöscht.',
+    );
+    if (!ja || !mounted) return;
+    final ok = await _dienst.loesche(g);
+    if (ok && mounted) {
+      setState(() => _goals = [
+            for (final z in _goals)
+              if (z.id != g.id) z
+          ]);
+    }
+    _meldung(ok
+        ? 'Ziel gelöscht.'
+        : 'Das ließ sich nicht löschen. Prüfe dein Internet und versuch es '
+            'nochmal.');
+    await _load();
+  }
+
+  /// Sheet for a new goal, or to change [alt].
+  Future<void> _zielBlatt([ManifestationGoal? alt]) async {
+    final titleCtrl = TextEditingController(text: alt?.title);
+    final descCtrl = TextEditingController(text: alt?.description);
+    DateTime? targetDate = alt?.targetDate;
     var speichert = false;
     var fehler = false;
 
@@ -516,7 +557,8 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
             top: 14,
             bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
           ),
-          child: Column(
+          child: SingleChildScrollView(
+              child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -532,15 +574,15 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 ),
               ),
               const SizedBox(height: 14),
-              const Text('Neues Ziel',
-                  style: TextStyle(
+              Text(alt == null ? 'Neues Ziel' : 'Ziel bearbeiten',
+                  style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 14),
               TextField(
                 controller: titleCtrl,
-                autofocus: true,
+                autofocus: alt == null,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
                   labelText: 'Was möchtest du erreichen?',
@@ -560,7 +602,9 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 maxLines: 3,
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(
-                  labelText: 'Genauer (freiwillig)',
+                  labelText: alt?.ausSchritten == true
+                      ? 'In der Gegenwart, als wäre es schon so'
+                      : 'Genauer (freiwillig)',
                   labelStyle:
                       TextStyle(color: Colors.white.withValues(alpha: 0.6)),
                   filled: true,
@@ -574,11 +618,18 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
               const SizedBox(height: 10),
               OutlinedButton.icon(
                 onPressed: () async {
+                  final heute = DateTime.now();
+                  final alter = targetDate;
+                  final spaet = heute.add(const Duration(days: 365 * 5));
+                  // A date that has passed or lies far off stays selectable.
                   final picked = await showDatePicker(
                     context: ctx,
-                    initialDate: DateTime.now().add(const Duration(days: 30)),
-                    firstDate: DateTime.now(),
-                    lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+                    initialDate: alter ?? heute.add(const Duration(days: 30)),
+                    firstDate: alter != null && alter.isBefore(heute)
+                        ? alter
+                        : heute,
+                    lastDate:
+                        alter != null && alter.isAfter(spaet) ? alter : spaet,
                   );
                   if (picked != null) setSheet(() => targetDate = picked);
                 },
@@ -593,6 +644,12 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                   side: BorderSide(color: _cyan.withValues(alpha: 0.4)),
                 ),
               ),
+              if (targetDate != null)
+                TextButton(
+                  onPressed: () => setSheet(() => targetDate = null),
+                  child: const Text('Ohne Termin',
+                      style: TextStyle(color: Colors.white70)),
+                ),
               const SizedBox(height: 14),
               if (fehler)
                 const Padding(
@@ -607,23 +664,19 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                 onPressed: () async {
                   if (speichert || titleCtrl.text.trim().isEmpty) return;
                   speichert = true;
-                  final storage = StorageService();
-                  final userId = Supabase.instance.client.auth.currentUser?.id;
-                  final ziel = userId == null
-                      ? null
-                      : await ManifestationService.instance.create(
-                          userId: userId,
-                          username: storage.getMaterieProfile()?.username ??
-                              storage.getEnergieProfile()?.username,
-                          title: titleCtrl.text.trim(),
-                          description: descCtrl.text.trim().isEmpty
-                              ? null
-                              : descCtrl.text.trim(),
+                  final titel = titleCtrl.text.trim();
+                  final mehr = descCtrl.text.trim();
+                  final ok = alt == null
+                      ? await _neu(titel, mehr.isEmpty ? null : mehr, targetDate)
+                      : await _dienst.aendern(
+                          alt,
+                          title: titel,
+                          description: mehr.isEmpty ? null : mehr,
                           targetDate: targetDate,
                         );
                   speichert = false;
                   if (!ctx.mounted) return;
-                  if (ziel == null) {
+                  if (!ok) {
                     setSheet(() => fehler = true);
                   } else {
                     Navigator.pop(ctx, true);
@@ -638,25 +691,33 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                     style: TextStyle(fontWeight: FontWeight.w700)),
               ),
             ],
-          ),
+          )),
         ),
       ),
     );
     if (saved == true) _load();
   }
 
+  Future<bool> _neu(String titel, String? mehr, DateTime? termin) async {
+    final userId = Supabase.instance.client.auth.currentUser?.id;
+    if (userId == null) return false;
+    final storage = StorageService();
+    final ziel = await _dienst.create(
+      userId: userId,
+      username: storage.getMaterieProfile()?.username ??
+          storage.getEnergieProfile()?.username,
+      title: titel,
+      description: mehr,
+      targetDate: termin,
+    );
+    return ziel != null;
+  }
+
   Future<void> _review(ManifestationGoal g, bool manifested) async {
-    final dienst = ManifestationService.instance;
     final ok = g.ausSchritten
-        ? await dienst.musterRueckblick(g.id, erreicht: manifested)
-        : await dienst.review(goalId: g.id, manifested: manifested);
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content:
-                Text('Das ließ sich nicht speichern. Versuch es nochmal.')),
-      );
-    }
+        ? await _dienst.musterRueckblick(g.id, erreicht: manifested)
+        : await _dienst.review(goalId: g.id, manifested: manifested);
+    if (!ok) _meldung('Das ließ sich nicht speichern. Versuch es nochmal.');
     await _load();
   }
 
@@ -674,7 +735,7 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
             maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: _addGoal,
+        onPressed: () => _zielBlatt(),
         backgroundColor: _cyan,
         foregroundColor: Colors.black,
         icon: const Icon(Icons.add),
@@ -682,7 +743,16 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
       ),
       body: _loading
           ? const WBLoading(world: WBWorld.ursprung)
-          : _goals.isEmpty
+          : _fehler && _goals.isEmpty
+              ? WBErrorState(
+                  world: WBWorld.ursprung,
+                  title: 'Deine Ziele konnten nicht geladen werden',
+                  onRetry: () {
+                    setState(() => _loading = true);
+                    _load();
+                  },
+                )
+              : _goals.isEmpty
               ? Center(
                   child: Padding(
                     padding: const EdgeInsets.all(32),
@@ -744,6 +814,18 @@ class _ManifestationsTrackerState extends State<_ManifestationsTracker> {
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.w700)),
+              ),
+              IconButton(
+                tooltip: 'Ziel bearbeiten',
+                icon: const Icon(Icons.edit_rounded,
+                    color: Colors.white70, size: 20),
+                onPressed: () => _zielBlatt(g),
+              ),
+              IconButton(
+                tooltip: 'Ziel löschen',
+                icon: const Icon(Icons.delete_outline_rounded,
+                    color: Colors.white70, size: 20),
+                onPressed: () => _delete(g),
               ),
             ],
           ),

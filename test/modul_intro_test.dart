@@ -172,6 +172,8 @@ void main() {
       expect(modulIntroWayId('vorhang', 'Versteckte Botschaften'),
           'vorhang:versteckte_botschaften');
       expect(modulIntroById(modulIntroWayId('energie', 'Spirit')), isNotNull);
+      // Renamed way: the old id stays.
+      expect(modulIntroWayId('ursprung', 'Lehren'), 'ursprung:bibliothek');
     });
 
     test('every tool group and Spirit tile has an intro', () {

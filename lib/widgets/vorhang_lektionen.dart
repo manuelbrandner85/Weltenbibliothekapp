@@ -5,6 +5,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../screens/shared/abschluss_pruefung_screen.dart';
 import '../services/vorhang_module_overview.dart';
 import '../theme/wb_cinematic_tokens.dart' show WBWorld;
+import 'lektion/lektion_sperre.dart';
 import 'wb/wb_world_home.dart';
 import 'wb_section_header.dart';
 
@@ -57,10 +58,14 @@ class _VorhangLektionenState extends State<VorhangLektionen> {
   String _suche = '';
   bool _alphabet = false;
 
-  bool _fertig(Map<String, dynamic> m) => m['is_completed'] == true;
+  bool _fertig(Map<String, dynamic> m) => lektionFertig(m);
+
+  /// All lessons in the order of the areas.
+  Iterable<Map<String, dynamic>> get _alle =>
+      vorhangBereiche.expand((b) => widget.lektionen[b.id] ?? const []);
 
   Widget _zeile(Map<String, dynamic> m) {
-    final gesperrt = m['is_unlocked'] == false && !_fertig(m);
+    final gesperrt = lektionGesperrt(m);
     final punkte = (m['xp_reward'] as num?)?.toInt() ?? 50;
     final sub = '${m['subtitle'] ?? ''}';
     return WBLinkRow(
@@ -72,14 +77,17 @@ class _VorhangLektionenState extends State<VorhangLektionen> {
                 ? Icons.lock_outline_rounded
                 : Icons.play_circle_outline_rounded,
         label: '${m['title'] ?? ''}',
-        sub: [
-          if (_fertig(m)) 'Geschafft' else '$punkte Punkte',
-          if (m['is_boss_module'] == true) 'Abschluss des Bereichs',
-          if (sub.isNotEmpty) sub,
-        ].join(' · '),
-        onTap: () {
-          if (!gesperrt) widget.oeffnen(m);
-        },
+        sub: gesperrt
+            ? sperrZeile(m, _alle)
+            : [
+                if (_fertig(m)) 'Geschafft' else '$punkte Punkte',
+                if (m['is_boss_module'] == true) 'Abschluss des Bereichs',
+                if (sub.isNotEmpty) sub,
+              ].join(' · '),
+        onTap: () => gesperrt
+            ? zeigeLektionSperre(context,
+                m: m, alle: _alle, oeffnen: widget.oeffnen)
+            : widget.oeffnen(m),
       ),
     );
   }
@@ -162,13 +170,14 @@ class _VorhangLektionenState extends State<VorhangLektionen> {
             style: const TextStyle(color: Colors.white60, fontSize: 14)),
         children: [
           for (final m in liste) _zeile(m),
-          // Final test once every lesson of the area is done.
-          if (liste.isNotEmpty && fertig == liste.length)
-            AbschlussKarte(
+          // Final test: open once every lesson of the area is done.
+          if (liste.isNotEmpty)
+            AbschlussKarte.fuer(
               world: WBWorld.vorhang,
               branch: b.id,
               titel: b.titel,
-              lektionen: liste.length,
+              module: liste,
+              oeffnen: widget.oeffnen,
             ),
         ],
       ),

@@ -1,5 +1,5 @@
 // Research tab of Vorhang: search through the whole app and free sources,
-// folders with examples and experiments, conversations, games and terms.
+// folders with examples, the way to the exercises and terms.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -13,11 +13,7 @@ import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wb_section_header.dart';
 import '../materie/tools/osint_tools_hub.dart';
 import '../shared/akten/akten_screen.dart';
-import 'bilder_luegen_screen.dart';
-import 'gespraech_screen.dart';
-import 'versuche_screen.dart';
-import 'see_through_screen.dart';
-import 'verhandlung_screen.dart';
+import 'tools/vorhang_tools.dart';
 import 'vorhang_lesson_screen.dart';
 
 const _gold = Color(0xFFEBBE3A);
@@ -101,37 +97,9 @@ class _VorhangResearchTabState extends State<VorhangResearchTab> {
             WBPhotoRow(
               photo: 'assets/live/scene_schuld.webp',
               icon: Icons.forum_outlined,
-              label: 'Gespräche durchspielen',
-              sub: 'Was antwortest du, und was passiert dann?',
-              onTap: () => _geh(const GespraecheScreen()),
-            ),
-            WBPhotoRow(
-              photo: 'assets/live/scene_falschewahl.webp',
-              icon: Icons.handshake_outlined,
-              label: 'Verhandeln üben',
-              sub: 'Ziel, Grenze, Plan B: Runde für Runde zur Einigung',
-              onTap: () => _geh(const VerhandlungenScreen()),
-            ),
-            WBPhotoRow(
-              photo: 'assets/live/scene_gruppe.webp',
-              icon: Icons.groups,
-              label: 'Versuche zum Mitmachen',
-              sub: 'Milgram, Asch und andere: Wie hättest du gehandelt?',
-              onTap: () => _geh(const VersucheScreen()),
-            ),
-            WBPhotoRow(
-              photo: 'assets/live/scene_zeitdruck.webp',
-              icon: Icons.quiz,
-              label: 'Durchschaut?',
-              sub: 'Tricks aus dem Alltag erkennen',
-              onTap: () => _geh(const SeeThroughScreen()),
-            ),
-            WBPhotoRow(
-              photo: wbToolPhoto('vorhang_decoder'),
-              icon: Icons.photo_library_outlined,
-              label: 'Wenn Bilder lügen',
-              sub: 'Zwei Fassungen eines Fotos: Wer ist verschwunden?',
-              onTap: () => _geh(const BilderLuegenScreen()),
+              label: 'Übungen',
+              sub: 'Gespräche, Verhandeln, Versuche, Tricks und Bilder',
+              onTap: () => _geh(const VorhangUebungenScreen()),
             ),
             WBPhotoRow(
               photo: wbToolPhoto('vorhang_netzwerke'),

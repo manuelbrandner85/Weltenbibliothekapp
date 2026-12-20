@@ -43,6 +43,15 @@ test('broken, empty and oversized requests are refused', async () => {
   assert.equal((await post({ ...BODY, text: 'x'.repeat(20000) }, env)).status, 413);
 });
 
+test('the AI answers the very first sentence without a played round', async () => {
+  const env = { DETECTOR_LIMITER: limiter(), AI: fakeAi('{"antwort":"Hm, das ist wenig.","angebot":9500}') };
+  for (const verlauf of [[], undefined]) {
+    const r = await post({ ...BODY, verlauf }, env);
+    assert.equal(r.status, 200);
+    assert.match(JSON.stringify(r.body), /das ist wenig/);
+  }
+});
+
 test('request is trimmed and the history capped', () => {
   const r = cleanRequest({
     ...BODY,

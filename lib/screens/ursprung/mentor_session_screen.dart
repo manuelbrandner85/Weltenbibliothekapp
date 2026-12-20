@@ -1,4 +1,4 @@
-/// 🌐 MENTOR SESSION SCREEN — 3D-Avatar + LiveKit-Modus
+/// 🌐 MENTOR SESSION SCREEN — 3D-Avatar + Gespräch
 ///
 /// Immersive Vollbild-Erfahrung fuer Mentor-Sessions.
 /// Zeigt einen perspektiv-projizierten 3D-Avatar ([MentorAvatar3d]) mit:
@@ -9,9 +9,8 @@
 ///
 /// Technischer Stack:
 ///   - flutter_tts  fuer Text-to-Speech
-///   - speech_to_text fuer Voice-Input (Classic-Modus)
-///   - MentorLiveKitService fuer Audio-Verbindung (LiveKit-Modus)
-///   - MentorService  fuer KI-Antworten + Session-Tracking
+///   - speech_to_text fuer Voice-Input
+///   - MentorService  fuer KI-Antworten
 ///   - MentorSessionModel  fuer Avatar-Zustand
 library;
 
@@ -24,7 +23,6 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../../models/mentor_session_model.dart';
-import '../../services/mentor_livekit_service.dart';
 import '../../services/mentor_kontext.dart';
 import '../../services/wissensraum/mentor_weg.dart';
 import '../wissensraum/rat_der_vier_screen.dart';
@@ -69,11 +67,6 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
   final _mentorService = MentorService();
   final FlutterTts _tts = FlutterTts();
   final stt.SpeechToText _speech = stt.SpeechToText();
-  late final MentorLiveKitService _liveKitService;
-
-  // ── LiveKit / session state ──
-  bool _liveKitModeEnabled = false;
-  String? _sessionId;
 
   // ── UI state ──
   final _textCtrl = TextEditingController();
@@ -119,8 +112,6 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
       world: widget.world,
       personality: widget.personality,
     );
-    _liveKitService = MentorLiveKitService();
-    _liveKitService.addListener(_onLiveKitStateChanged);
 
     _messages = _mentorService.loadHistory(widget.world);
     final erste = widget.ersteFrage?.trim() ?? '';
@@ -346,61 +337,6 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
     });
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // LIVEKIT MODE
-  // ═══════════════════════════════════════════════════════════
-
-  void _onLiveKitStateChanged() {
-    if (!mounted) return;
-    setState(() {});
-    if (_liveKitService.state == MentorLiveKitState.error) {
-      final msg = _liveKitService.errorMessage ?? 'Verbindungsfehler';
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('LiveKit: $msg')));
-      setState(() => _liveKitModeEnabled = false);
-    }
-  }
-
-  Future<void> _toggleLiveKitMode() async {
-    if (_liveKitModeEnabled) {
-      await _liveKitService.disconnect();
-      if (_sessionId != null) {
-        await _mentorService.endLiveSession(
-          _sessionId!,
-          messageCount: _messages.length,
-        );
-        _sessionId = null;
-      }
-      if (!mounted) return;
-      setState(() => _liveKitModeEnabled = false);
-      return;
-    }
-    try {
-      await _liveKitService.connect(widget.world);
-      _sessionId = await _mentorService.startLiveSession(
-        world: widget.world,
-        personality: widget.personality,
-        livekitRoom: _liveKitService.currentRoomName,
-      );
-      if (!mounted) return;
-      setState(() => _liveKitModeEnabled = true);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Live-Verbindung aktiv'),
-            duration: Duration(seconds: 2),
-          ),
-        );
-      }
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
-      );
-    }
-  }
-
   Future<void> _toggleTts() async {
     if (_session.isTtsEnabled &&
         _session.avatarState == MentorAvatarState.speaking) {
@@ -414,14 +350,6 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
   void dispose() {
     _tts.stop();
     _speech.stop();
-    _liveKitService.removeListener(_onLiveKitStateChanged);
-    _liveKitService.disconnect().ignore();
-    _liveKitService.dispose();
-    if (_sessionId != null) {
-      _mentorService
-          .endLiveSession(_sessionId!, messageCount: _messages.length)
-          .ignore();
-    }
     _pulseCtrl.dispose();
     _ringsCtrl.dispose();
     _thinkCtrl.dispose();
@@ -527,14 +455,6 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
   // ── Top Bar ──────────────────────────────────────────────────────────────
 
   Widget _buildTopBar() {
-    final lkColor =
-        _liveKitModeEnabled ? _accent : Colors.white.withValues(alpha: 0.35);
-    final lkIcon = switch (_liveKitService.state) {
-      MentorLiveKitState.connecting => Icons.sync,
-      MentorLiveKitState.connected => Icons.sensors,
-      MentorLiveKitState.error => Icons.sensors_off,
-      MentorLiveKitState.disconnected => Icons.sensors_off,
-    };
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
@@ -559,16 +479,6 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
               ),
               textAlign: TextAlign.center,
             ),
-          ),
-          // LiveKit mode toggle
-          IconButton(
-            icon: Icon(lkIcon, color: lkColor, size: 22),
-            onPressed: _liveKitService.state == MentorLiveKitState.connecting
-                ? null
-                : _toggleLiveKitMode,
-            tooltip: _liveKitModeEnabled
-                ? 'Live-Verbindung trennen'
-                : 'Live-Verbindung starten',
           ),
           // TTS toggle
           IconButton(
@@ -684,36 +594,6 @@ class _MentorSessionScreenState extends State<MentorSessionScreen>
             ),
           ),
         ),
-        // LiveKit connection indicator
-        if (_liveKitModeEnabled) ...[
-          const SizedBox(height: 4),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: _liveKitService.state == MentorLiveKitState.connected
-                      ? Colors.greenAccent
-                      : Colors.orangeAccent,
-                  shape: BoxShape.circle,
-                ),
-              ),
-              const SizedBox(width: 5),
-              Text(
-                _liveKitService.state == MentorLiveKitState.connected
-                    ? 'Live-Verbindung aktiv'
-                    : 'Verbinde ...',
-                style: const TextStyle(
-                  color: Colors.white60,
-                  fontSize: 14,
-                  letterSpacing: 0.5,
-                ),
-              ),
-            ],
-          ),
-        ],
         const SizedBox(height: 8),
         // Last response preview (max 2 lines)
         if (_lastResponse.isNotEmpty)

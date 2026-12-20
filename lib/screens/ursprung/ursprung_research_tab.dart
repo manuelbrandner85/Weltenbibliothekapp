@@ -171,7 +171,7 @@ class _UrsprungResearchTabState extends State<UrsprungResearchTab> {
             ],
             const WissenTitel('Lernen und üben'),
             WegZeile(
-              titel: 'Lernwege von Ursprung',
+              titel: 'Alle Lektionen von Ursprung',
               unter: 'Lektionen mit Übungen',
               icon: Icons.school_outlined,
               onTap: () => _auf(const UrsprungModulesScreen()),

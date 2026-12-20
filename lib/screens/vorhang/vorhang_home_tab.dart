@@ -101,10 +101,17 @@ class VorhangHomeTab extends StatelessWidget {
           onTap: () => go(const BotschaftenScreen()),
         ),
         WBWay(
+          photo: 'assets/live/scene_schuld.webp',
+          icon: Icons.forum_outlined,
+          label: 'Übungen',
+          sub: 'Gespräche, Verhandeln, Versuche',
+          onTap: () => go(const VorhangUebungenScreen()),
+        ),
+        WBWay(
           photo: wbToolPhoto('vorhang_werkzeuge'),
           icon: Icons.manage_search_rounded,
           label: 'Werkzeuge',
-          sub: 'Detektor, Körpersprache, Gespräche üben',
+          sub: 'Texte, Quellen und Körpersprache prüfen',
           onTap: () => go(const VorhangToolsScreen()),
         ),
         WBWay(

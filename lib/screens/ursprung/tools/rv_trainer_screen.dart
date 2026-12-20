@@ -63,7 +63,7 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
       final res =
           await client.from('rv_targets').select('id,target_number').limit(200);
       final list = (res as List).cast<Map<String, dynamic>>();
-      if (list.isEmpty) throw 'Keine RV-Targets in der Datenbank';
+      if (list.isEmpty) throw 'Keine Ziele zum Üben in der Datenbank';
       list.shuffle();
       if (!mounted) return;
       setState(() {

@@ -11,7 +11,6 @@ import '../../../data/unseen.dart';
 import '../../../data/unseen_world.dart';
 import '../../../data/vorhang/raetsel.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
-import '../../../widgets/karten/karten_ort_seite.dart';
 import '../../../widgets/live/live_picture.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_satellite_map.dart';
@@ -21,12 +20,8 @@ import '../../../widgets/welten/ki_bild.dart';
 import '../../../widgets/welten/pages_bild.dart';
 import '../../../widgets/welten/themen_videos.dart';
 import '../../../widgets/welten/wissen_bausteine.dart' show QuelleLink;
-import '../../materie/ufo_sightings_screen.dart';
 import '../../shared/akten/akten_screen.dart';
-import 'unseen_archive_screen.dart';
-import 'unseen_checker_screen.dart';
-import 'unseen_people_screen.dart';
-import 'unseen_world_screen.dart';
+import 'unseen_groups.dart';
 import '../../../utils/suche.dart';
 
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.45);
@@ -106,37 +101,23 @@ class UnseenScreen extends StatefulWidget {
 class _UnseenScreenState extends State<UnseenScreen> {
   String _words = '';
 
+  /// Title of the chosen group, or null for all.
+  String? _gruppe;
+
   @override
   Widget build(BuildContext context) {
-    Widget way(
-      String photo,
-      IconData icon,
-      String label,
-      String sub,
-      Widget screen,
-    ) =>
-        WBPhotoRow(
-          photo: 'assets/ghosts/$photo.webp',
-          icon: icon,
-          label: label,
-          sub: sub,
-          onTap: () => _go(context, screen),
-        );
-    Widget list(
-      String photo,
-      IconData icon,
-      String label,
-      String sub,
-      List<UnseenEntry> entries, {
-      Map<String, List<String>> arten = const {},
-    }) =>
-        way(photo, icon, label, sub,
-            UnseenListScreen(title: label, entries: entries, arten: arten));
+    final gruppen = unseenGruppen();
     Widget head(String title) => Padding(
-          padding: const EdgeInsets.only(top: 16, bottom: 4),
-          child: Text(
-            title,
-            style: const TextStyle(color: Color(0xFFE8D6A0), fontSize: 16),
+          padding: const EdgeInsets.only(top: 20, bottom: 2),
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: const TextStyle(
+                  color: Color(0xFFE8D6A0),
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600),
+            ),
           ),
         );
     return WBSubPage(
@@ -165,127 +146,74 @@ class _UnseenScreenState extends State<UnseenScreen> {
         if (_words.trim().length > 1)
           ...unseenRows(context, findUnseen(_words))
         else ...[
-          head('Fall der Woche'),
-          switch (caseOfTheWeek(DateTime.now())) {
-            final AktenThema t => _AktenZeile(t),
-            final UnseenEntry e => Column(children: unseenRows(context, [e])),
-            _ => const SizedBox.shrink(),
-          },
-          head('Rätsel der Welt'),
-          for (final b in raetselBereiche)
-            WBPhotoRow(
-              photo: b.foto,
-              icon: Icons.article_outlined,
-              label: b.titel,
-              sub: b.kurz,
-              onTap: () => _go(context,
-                  AktenBereichScreen(world: WBWorld.vorhang, bereich: b)),
-            ),
-          for (final (name, label, sub) in _materieFaelle)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.location_on, color: Color(0xFFE8D6A0)),
-              title: Text(label, style: _text),
-              subtitle: Text(sub, style: _quiet),
-              trailing: const Icon(Icons.chevron_right, color: Colors.white38),
-              onTap: () => kartenOrtOeffnen(context, 'materie', name),
-            ),
-          head('Nachschlagen'),
-          list('yurei', Icons.public, 'Lexikon der Wesen',
-              '${unseenBeings.length} Wesen aus aller Welt', unseenBeings,
-              arten: unseenArten),
-          WBPhotoRow(
-            photo: aktenUebernatuerlich.first.foto,
-            icon: Icons.article_outlined,
-            label: 'Fabelwesen',
-            sub: 'Meerjungfrau, Drache, Einhorn und ihre Funde',
-            onTap: () => _go(
-                context,
-                AktenBereichScreen(
-                    world: WBWorld.vorhang,
-                    bereich: aktenUebernatuerlich.first)),
+          // Shortcut to one group; without a choice all stand below each other.
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final g in gruppen)
+                ChoiceChip(
+                  label: Text(g.titel),
+                  selected: _gruppe == g.titel,
+                  onSelected: (on) =>
+                      setState(() => _gruppe = on ? g.titel : null),
+                ),
+            ],
           ),
-          way('banshee', Icons.hub, 'Wesen im Vergleich',
-              'Ferne Völker, dieselbe Gestalt', const SameBeingsScreen()),
-          list('poltergeist', Icons.history_edu, 'Berühmte Fälle',
-              'Was geschah, was dafür und dagegen spricht', unseenCases,
-              arten: unseenFallArten),
-          list('irrlicht', Icons.nights_stay, 'Nahtod',
-              'Berichte und große Studien', unseenNearDeath),
-          list('lemuren', Icons.explore, 'Sind wir mehr?',
-              'Energie des Menschen und starke Hinweise', unseenMore),
-          way('greyfriar', Icons.forum, 'Frag das Archiv',
-              'Antworten nur aus dieser Sammlung', const AskArchiveScreen()),
-          head('Mehr dazu in den Akten'),
-          for (final id in const [
-            'bewusstsein_tonband',
-            'bewusstsein_radiaesthesie',
-            'bewusstsein_mandela',
-          ])
-            if (aktenThema(id) case final AktenThema t) _AktenZeile(t),
-          head('Originale'),
-          way('gespensterschiff', Icons.photo_library, 'Bilder, Filme, Akten',
-              'Echte Aufnahmen mit Herkunft', const UnseenArchiveScreen()),
-          head('Orte'),
-          list('weissefrau', Icons.place, 'Spukorte',
-              '${unseenPlaces.length} Orte mit Geschichte', unseenPlaces),
-          way('wildejagd', Icons.map, 'Sagen aus deiner Gegend',
-              'Mit Karte und Entfernung', const LegendsScreen()),
-          way(
-              'llorona',
-              Icons.public,
-              'Weltkarte',
-              'Spukorte, Sagen und Rätsel auf einer Karte',
-              const HauntedWorldScreen()),
-          head('Selbst prüfen'),
-          way(
-              'kopfloser',
-              Icons.help_outline,
-              'Spuk-Prüfer',
-              'Etwas erlebt? Mögliche Ursachen finden',
-              const UnseenCheckerScreen()),
-          WBPhotoRow(
-            photo: 'assets/images/tools/materie_fluege.webp',
-            icon: Icons.radar,
-            label: 'Etwas am Himmel gesehen?',
-            sub: 'Melden und mit Flugzeugen und Feuerbällen vergleichen',
-            onTap: () => _go(context, const UfoSightingsScreen()),
-          ),
-          way('blackdog', Icons.sensors, 'Magnetfeld messen',
-              'Mit dem Sensor im Handy', const MagnetScreen()),
-          way('rusalka', Icons.brightness_3, 'Energie der Erde heute',
-              'Magnetfeld, Mond und Tagebuch', const EarthTodayScreen()),
-          list('domovoi', Icons.shield, 'Schutz und Ruhe',
-              'Bräuche und Hilfe bei Angst in der Nacht', unseenCalm),
-          head('Gemeinsam'),
-          way('zashiki', Icons.forum, 'Eigene Erlebnisse',
-              'Erzählen, auch ohne Namen', const UnseenStoriesScreen()),
-          way('klabautermann', Icons.nights_stay, 'Geisterstunde',
-              'Jeden Freitag um 22 Uhr live', const GhostHourScreen()),
+          if (_gruppe == null) ...[
+            head('Fall der Woche'),
+            switch (caseOfTheWeek(DateTime.now())) {
+              final AktenThema t => _AktenZeile(t),
+              final UnseenEntry e => Column(children: unseenRows(context, [e])),
+              _ => const SizedBox.shrink(),
+            },
+          ],
+          for (final g in gruppen)
+            if (_gruppe == null || _gruppe == g.titel) ...[
+              head(g.titel),
+              Text(g.satz, style: _quiet),
+              const SizedBox(height: 4),
+              for (final w in g.wege) _WegZeile(w),
+            ],
         ],
       ],
     );
   }
 }
 
-/// Cases that have their page on the map of Materie: name, title, line.
-const _materieFaelle = [
-  (
-    'Roswell UFO Crash - New Mexico',
-    'Roswell',
-    'Der bekannteste Fall steht in der Welt Materie',
-  ),
-  (
-    'Betty & Barney Hill UFO-Entführung - New Hampshire',
-    'Betty und Barney Hill',
-    'Zwei verlorene Stunden, ebenfalls in Materie',
-  ),
-  (
-    'Area 51 Gründung - Nevada',
-    'Area 51',
-    'Das geheime Gelände in der Wüste, ebenfalls in Materie',
-  ),
-];
+/// One way of a group.
+class _WegZeile extends StatelessWidget {
+  const _WegZeile(this.weg);
+
+  final UnseenWeg weg;
+
+  @override
+  Widget build(BuildContext context) {
+    final thema = weg.thema;
+    if (thema != null) return _AktenZeile(thema);
+    final foto = weg.foto;
+    if (foto != null) {
+      return WBPhotoRow(
+        photo: foto,
+        icon: weg.icon,
+        label: weg.label,
+        sub: weg.sub,
+        onTap: () => weg.oeffnen(context),
+      );
+    }
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: SizedBox(
+        width: 48,
+        child: Icon(weg.icon, color: const Color(0xFFE8D6A0)),
+      ),
+      title: Text(weg.label, style: _text),
+      subtitle: Text(weg.sub, style: _quiet),
+      trailing: const Icon(Icons.chevron_right, color: Colors.white38),
+      onTap: () => weg.oeffnen(context),
+    );
+  }
+}
 
 /// A dossier as a row.
 class _AktenZeile extends StatelessWidget {

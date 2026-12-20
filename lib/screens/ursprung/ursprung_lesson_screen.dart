@@ -298,8 +298,9 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
             ),
             SizedBox(height: 8),
             Text(
-              'Das Team hat sie für dich geschlossen. Andere Lektionen '
-              'findest du unter „Lernen“.',
+              'Was fehlt, ist die Freigabe vom Team. Punkte oder andere '
+              'Lektionen öffnen sie nicht. Offene Lektionen findest du unter '
+              '„Lernen“.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Colors.white70,
@@ -474,7 +475,7 @@ class _UrsprungLessonScreenState extends State<UrsprungLessonScreen> {
         );
       case 'remote_viewing':
         return _ToolLink(
-          label: 'Im RV-Trainer üben',
+          label: 'Fernwahrnehmung üben',
           icon: Icons.remove_red_eye,
           build: () => const RvTrainerScreen(),
         );

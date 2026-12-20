@@ -33,8 +33,13 @@ String modulIntroSlug(String label) {
 }
 
 /// Id of a link, way or tab with [label] in the world [world].
-String modulIntroWayId(String world, String label) =>
-    '$world:${modulIntroSlug(label)}';
+String modulIntroWayId(String world, String label) {
+  final id = '$world:${modulIntroSlug(label)}';
+  return _umbenannt[id] ?? id;
+}
+
+/// Renamed ways keep their id, so a seen intro is not shown again.
+const _umbenannt = {'ursprung:lehren': 'ursprung:bibliothek'};
 
 /// Id of the tool group whose first tool is [firstToolId].
 String modulIntroToolId(String world, String firstToolId) =>
@@ -331,7 +336,7 @@ const kModulIntros = <ModulIntro>[
       'Filme, Logen, Club 33 und Propaganda.',
       'vorhang/versteckte_botschaften.webp'),
   ModulIntro('vorhang', 'vorhang:werkzeuge', 'Werkzeuge',
-      'Detektor, Körpersprache und Gespräche üben.', 'vorhang/werkzeuge.webp'),
+      'Texte, Quellen und Körpersprache prüfen.', 'vorhang/werkzeuge.webp'),
   ModulIntro('vorhang', 'vorhang:akten', 'Akten',
       'Massenlenkung, Geheimbünde, Recht und Originale.', 'vorhang/akten.webp'),
   ModulIntro('vorhang', 'vorhang:gespeichert', 'Gespeichert',
@@ -354,13 +359,13 @@ const kModulIntros = <ModulIntro>[
       'vorhang',
       'vorhang:tool:vorhang_koerpersprache',
       'Menschen lesen',
-      'Körpersprache und Tricks aus dem Alltag.',
+      'Körpersprache mit Bild und Quiz.',
       'vorhang/tool_vorhang_koerpersprache.webp'),
   ModulIntro(
       'vorhang',
       'vorhang:tool:vorhang_gespraeche',
       'Gespräche üben',
-      'Antworten ausprobieren und Folgen sehen.',
+      'Antworten, Verhandeln und Tricks im Alltag.',
       'vorhang/tool_vorhang_gespraeche.webp'),
   ModulIntro(
       'vorhang',
@@ -377,7 +382,7 @@ const kModulIntros = <ModulIntro>[
       'Wetter, Himmel und Arten bei dir.', 'ursprung/draussen_jetzt.webp'),
   ModulIntro('ursprung', 'ursprung:neues', 'Neues',
       'Artikel, Themen und Gespräche aus dem Ursprung.', 'ursprung/neues.webp'),
-  ModulIntro('ursprung', 'ursprung:bibliothek', 'Bibliothek',
+  ModulIntro('ursprung', 'ursprung:bibliothek', 'Lehren',
       'Verborgenes Wissen als Lehre.', 'ursprung/bibliothek.webp'),
   ModulIntro('ursprung', 'ursprung:recherche', 'Recherche',
       'Große Fragen und deine eigene Frage.', 'ursprung/recherche.webp'),

@@ -24,8 +24,9 @@ void main() {
     ]) {
       final l = _labels(f);
       final order = [
-        for (final n in const [
-          'Bibliothek',
+        for (final n in [
+          // Ursprung calls its page what it shows.
+          f.contains('ursprung') ? 'Lehren' : 'Bibliothek',
           'Recherche',
           'Werkzeuge',
           'Akten',
