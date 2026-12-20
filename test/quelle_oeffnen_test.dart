@@ -8,8 +8,8 @@ void main() {
     expect(mode('https://vault.fbi.gov/nikola-tesla'),
         LaunchMode.inAppBrowserView);
     expect(mode('https://notyoutube.com/x'), LaunchMode.inAppBrowserView);
-    expect(mode('https://example.org/akte.PDF'),
-        LaunchMode.externalApplication);
+    expect(
+        mode('https://example.org/akte.PDF'), LaunchMode.externalApplication);
     expect(mode('https://www.youtube.com/watch?v=x'),
         LaunchMode.externalApplication);
     expect(mode('https://t.me/kanal'), LaunchMode.externalApplication);

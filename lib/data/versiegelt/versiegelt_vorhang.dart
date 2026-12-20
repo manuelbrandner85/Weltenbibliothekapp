@@ -10,7 +10,8 @@ const versiegeltVorhang = <VersiegelteAkte>[
     id: 'poyais',
     welt: 'vorhang',
     zeichen: 'V 1',
-    andeutung: 'Ein Geldschein aus einem Land mit Hauptstadt, Oper und Bank. Wer '
+    andeutung:
+        'Ein Geldschein aus einem Land mit Hauptstadt, Oper und Bank. Wer '
         'dort ankam, fand nur Wald.',
     raetsel: 'Unten auf dem Geldschein steht „Gregor“ und darunter sein Titel. '
         'Wie nannte er sich? Gesucht ist das Wort vor „of Poyais“.',
@@ -25,8 +26,13 @@ const versiegeltVorhang = <VersiegelteAkte>[
             'https://commons.wikimedia.org/wiki/File:Bank_of_Poyais-1_Hard_Dollar_(1820s)_SCAM.jpg',
       ),
     ],
-    loesungen: ['cazique', 'kazike', 'cazique of poyais', 'kazike von poyais',
-        'cacique'],
+    loesungen: [
+      'cazique',
+      'kazike',
+      'cazique of poyais',
+      'kazike von poyais',
+      'cacique'
+    ],
     tipps: [
       'Vergrößere den Schein links unten, unter „By order of his Highness“.',
       'So nannte man in Mittelamerika einen Häuptling. Das Wort beginnt mit C '
@@ -37,9 +43,11 @@ const versiegeltVorhang = <VersiegelteAkte>[
     zeit: '1821 bis 1837',
     kurz: 'Ein Schotte verkaufte Grundstücke, Anleihen und Uniformen für einen '
         'Staat, den es nicht gab.',
-    erzaehlt: 'Poyais liege in Mittelamerika, habe fruchtbaren Boden, freundliche '
+    erzaehlt:
+        'Poyais liege in Mittelamerika, habe fruchtbaren Boden, freundliche '
         'Einwohner und eine Hauptstadt mit Theater, Dom und königlichem Palast.',
-    belegt: 'Gregor MacGregor hatte alles erfunden. Rund 250 Menschen wanderten '
+    belegt:
+        'Gregor MacGregor hatte alles erfunden. Rund 250 Menschen wanderten '
         '1822 und 1823 aus. Mehr als die Hälfte von ihnen starb.',
     abschnitte: [
       AktenAbschnitt(
@@ -98,24 +106,34 @@ const versiegeltVorhang = <VersiegelteAkte>[
     id: 'mary_toft',
     welt: 'vorhang',
     zeichen: 'V 2',
-    andeutung: 'Der Leibarzt des Königs beschwört, was er gesehen hat. Ganz London '
+    andeutung:
+        'Der Leibarzt des Königs beschwört, was er gesehen hat. Ganz London '
         'spricht darüber, und ein Maler lacht.',
-    raetsel: 'Auf diesem Ausschnitt eines Spottbildes von 1726 laufen Tiere über '
+    raetsel:
+        'Auf diesem Ausschnitt eines Spottbildes von 1726 laufen Tiere über '
         'den Boden. Welche sind es?',
     raetselBilder: [
       AktenBild(
         datei: 'versiegelt/toft_boden.webp',
         breite: 985,
         hoehe: 289,
-        text: 'Ausschnitt aus einem Kupferstich von 1726: viele kleine Tiere auf '
+        text:
+            'Ausschnitt aus einem Kupferstich von 1726: viele kleine Tiere auf '
             'dem Boden',
         herkunft: 'Wikimedia Commons, William Hogarth, gemeinfrei',
         url:
             'https://commons.wikimedia.org/wiki/File:Cunicularii_or_The_Wise_Men_of_Godliman_in_Consultation.jpg',
       ),
     ],
-    loesungen: ['kaninchen', 'hase', 'hasen', 'haeschen', 'karnickel', 'rabbits',
-        'rabbit'],
+    loesungen: [
+      'kaninchen',
+      'hase',
+      'hasen',
+      'haeschen',
+      'karnickel',
+      'rabbits',
+      'rabbit'
+    ],
     tipps: [
       'Vergrößere das Bild und achte auf die Ohren.',
       'Sie leben in Bauten unter der Erde und werden oft mit Hasen verwechselt.',
@@ -127,7 +145,8 @@ const versiegeltVorhang = <VersiegelteAkte>[
     kurz: 'Eine Frau vom Land täuschte die Ärzte des englischen Königs.',
     erzaehlt: 'Mary Toft aus Godalming sei beim Arbeiten über ein Kaninchen '
         'erschrocken. Seitdem bringe sie Kaninchen zur Welt.',
-    belegt: 'Die Teile toter Tiere hatte man ihr vorher eingeführt. Am 7. Dezember '
+    belegt:
+        'Die Teile toter Tiere hatte man ihr vorher eingeführt. Am 7. Dezember '
         '1726 gestand sie es vor mehreren Zeugen.',
     abschnitte: [
       AktenAbschnitt(
@@ -192,9 +211,11 @@ const versiegeltVorhang = <VersiegelteAkte>[
     id: 'psalmanazar',
     welt: 'vorhang',
     zeichen: 'V 3',
-    andeutung: 'Ein Fremder erzählt Europa von seiner fernen Heimat. Er hat sogar '
+    andeutung:
+        'Ein Fremder erzählt Europa von seiner fernen Heimat. Er hat sogar '
         'ihr Alphabet dabei.',
-    raetsel: 'Dieses Wort ist in der Schrift des Fremden geschrieben, von rechts '
+    raetsel:
+        'Dieses Wort ist in der Schrift des Fremden geschrieben, von rechts '
         'nach links. Nimm die großen Zeichen der Spalte „Figure“. Welche Stadt '
         'steht da?',
     raetselBilder: [
@@ -210,7 +231,8 @@ const versiegeltVorhang = <VersiegelteAkte>[
         datei: 'versiegelt/formosa_tafel.webp',
         breite: 1150,
         hoehe: 1684,
-        text: 'Das Alphabet aus dem Buch: links der Buchstabe, rechts das Zeichen',
+        text:
+            'Das Alphabet aus dem Buch: links der Buchstabe, rechts das Zeichen',
         herkunft: 'archive.org, Psalmanazar 1705, gemeinfrei',
         url: 'https://archive.org/details/historicalgeogra00psal',
       ),
@@ -298,9 +320,11 @@ const versiegeltVorhang = <VersiegelteAkte>[
         'Taufnamen.',
     titel: 'Die Halsbandaffäre',
     zeit: '1785 und 1786',
-    kurz: 'Eine Betrügerin, ein eitler Kardinal und ein Halsband für 1,6 Millionen '
+    kurz:
+        'Eine Betrügerin, ein eitler Kardinal und ein Halsband für 1,6 Millionen '
         'Livres.',
-    erzaehlt: 'Königin Marie-Antoinette habe den Schmuck heimlich bestellt und dann '
+    erzaehlt:
+        'Königin Marie-Antoinette habe den Schmuck heimlich bestellt und dann '
         'nicht bezahlt. So glaubten es viele in Paris.',
     belegt: 'Die Königin hatte den Kauf abgelehnt und wusste nichts davon. Die '
         'Gräfin de La Motte hatte ihre Briefe fälschen lassen. Die Steine wurden '
@@ -347,7 +371,8 @@ const versiegeltVorhang = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/storyofdiamondne00vizerich/manifest.json',
         start: 195,
-        satz: 'Der König stellt den Kardinal zur Rede und erklärt ihm den Fehler '
+        satz:
+            'Der König stellt den Kardinal zur Rede und erklärt ihm den Fehler '
             'in der Unterschrift.',
       ),
     ],

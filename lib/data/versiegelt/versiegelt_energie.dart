@@ -10,9 +10,11 @@ const versiegeltEnergie = <VersiegelteAkte>[
     id: 'marsschrift',
     welt: 'energie',
     zeichen: 'E 1',
-    andeutung: 'Eine Frau aus Genf schreibt in einer Schrift, die es auf der Erde '
+    andeutung:
+        'Eine Frau aus Genf schreibt in einer Schrift, die es auf der Erde '
         'nicht gibt. Ein Professor sieht ihr fünf Jahre lang zu.',
-    raetsel: 'Übersetze das Wort mit dem Alphabet. Es ist Französisch. Was steht '
+    raetsel:
+        'Übersetze das Wort mit dem Alphabet. Es ist Französisch. Was steht '
         'da?',
     raetselBilder: [
       AktenBild(
@@ -42,11 +44,14 @@ const versiegeltEnergie = <VersiegelteAkte>[
     aufloesung: 'Die Zeichen ergeben LUMIÈRE, also „Licht“.',
     titel: 'Die Marsschrift der Hélène Smith',
     zeit: '1894 bis 1900',
-    kurz: 'Ein Medium aus Genf sprach und schrieb „Marsianisch“. Ein Psychologe '
+    kurz:
+        'Ein Medium aus Genf sprach und schrieb „Marsianisch“. Ein Psychologe '
         'fand heraus, welche Sprache darin steckte.',
-    erzaehlt: 'Hélène Smith reise in Trance zum Mars. Sie sehe dort Menschen und '
+    erzaehlt:
+        'Hélène Smith reise in Trance zum Mars. Sie sehe dort Menschen und '
         'Häuser und lerne ihre Sprache und Schrift.',
-    belegt: 'Théodore Flournoy, Professor in Genf, schrieb alles mit. Er zeigte: '
+    belegt:
+        'Théodore Flournoy, Professor in Genf, schrieb alles mit. Er zeigte: '
         'Laute, Satzbau und Eigenheiten waren die des Französischen. Einen Betrug '
         'sah er darin nicht. Er hielt es für ein Werk ihres eigenen Inneren.',
     abschnitte: [
@@ -80,7 +85,8 @@ const versiegeltEnergie = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/fromindiatoplane00flou/manifest.json',
         start: 239,
-        satz: 'Auf dieser Seite steht das Wort aus dem Rätsel. Zwei Seiten weiter '
+        satz:
+            'Auf dieser Seite steht das Wort aus dem Rätsel. Zwei Seiten weiter '
             'folgt das ganze Alphabet.',
       ),
     ],
@@ -200,9 +206,11 @@ const versiegeltEnergie = <VersiegelteAkte>[
     id: 'mesmer_kommission',
     welt: 'energie',
     zeichen: 'E 3',
-    andeutung: 'Ein Garten bei Paris, ein Junge mit verbundenen Augen und ein Baum '
+    andeutung:
+        'Ein Garten bei Paris, ein Junge mit verbundenen Augen und ein Baum '
         'mit einer unsichtbaren Kraft.',
-    raetsel: 'Der Junge wird nacheinander zu Bäumen geführt. Am wievielten Baum '
+    raetsel:
+        'Der Junge wird nacheinander zu Bäumen geführt. Am wievielten Baum '
         'fällt er in Ohnmacht? Die Seite ist Englisch, das lange ſ ist ein s.',
     raetselBilder: [
       AktenBild(
@@ -214,23 +222,37 @@ const versiegeltEnergie = <VersiegelteAkte>[
         url: 'https://archive.org/details/b22393857',
       ),
     ],
-    loesungen: ['4', 'vier', 'vierten', 'am vierten', 'vierter', 'fourth', 'four',
-        '4 baum', 'am vierten baum', 'beim vierten'],
+    loesungen: [
+      '4',
+      'vier',
+      'vierten',
+      'am vierten',
+      'vierter',
+      'fourth',
+      'four',
+      '4 baum',
+      'am vierten baum',
+      'beim vierten'
+    ],
     tipps: [
       'Der erste Absatz erzählt vom dritten Baum. Lies beim zweiten Absatz '
           'weiter.',
       '„He fainted away“ heißt: Er wurde ohnmächtig. Das geschah „at the fourth '
           'tree“.',
     ],
-    aufloesung: 'Er fiel am vierten Baum um. Magnetisiert war ein ganz anderer.',
+    aufloesung:
+        'Er fiel am vierten Baum um. Magnetisiert war ein ganz anderer.',
     titel: 'Der magnetisierte Aprikosenbaum',
     zeit: '1784',
-    kurz: 'Frankreichs König ließ eine Heilkraft prüfen. Dabei entstand einer der '
+    kurz:
+        'Frankreichs König ließ eine Heilkraft prüfen. Dabei entstand einer der '
         'ersten Blindversuche der Geschichte.',
-    erzaehlt: 'Franz Anton Mesmer lehrte, ein unsichtbarer Stoff durchströme alles. '
+    erzaehlt:
+        'Franz Anton Mesmer lehrte, ein unsichtbarer Stoff durchströme alles. '
         'Man könne ihn lenken und damit heilen. Viele Kranke in Paris fühlten '
         'starke Wirkungen.',
-    belegt: 'Die Wirkungen gab es wirklich, aber nur, wenn die Menschen glaubten, '
+    belegt:
+        'Die Wirkungen gab es wirklich, aber nur, wenn die Menschen glaubten, '
         'behandelt zu werden. Wussten sie nichts davon, geschah nichts. Die '
         'Kommission nannte als Ursache die Vorstellungskraft.',
     abschnitte: [
@@ -280,7 +302,8 @@ const versiegeltEnergie = <VersiegelteAkte>[
     id: 'clelia',
     welt: 'energie',
     zeichen: 'E 4',
-    andeutung: 'Ein Mann nimmt an Ostern einen Stift in die Hand und stellt Fragen. '
+    andeutung:
+        'Ein Mann nimmt an Ostern einen Stift in die Hand und stellt Fragen. '
         'Der Stift antwortet in Rätseln.',
     raetsel: 'Auf die Frage „Was ist der Mensch?“ schrieb der Stift: TEFI HASL '
         'ESBLE LIES. Die Buchstaben sind verdreht und ergeben fünf englische '
@@ -301,16 +324,20 @@ const versiegeltEnergie = <VersiegelteAkte>[
           'Vier bleiben übrig.',
       'Übrig bleiben E, F, I und L. Auf Deutsch heißt das Wort „Leben“.',
     ],
-    aufloesung: 'Es bleiben vier Buchstaben für LIFE: „Das Leben ist das weniger '
+    aufloesung:
+        'Es bleiben vier Buchstaben für LIFE: „Das Leben ist das weniger '
         'Fähige“.',
     titel: 'Clelia, der Geist, der sich selbst verneinte',
     zeit: 'Ostern 1883',
-    kurz: 'Ein Mann schrieb vier Tage lang automatisch. Am Ende fragte er, wer da '
+    kurz:
+        'Ein Mann schrieb vier Tage lang automatisch. Am Ende fragte er, wer da '
         'antwortet.',
-    erzaehlt: 'Beim automatischen Schreiben führe ein Geist die Hand. Dieser nannte '
+    erzaehlt:
+        'Beim automatischen Schreiben führe ein Geist die Hand. Dieser nannte '
         'sich Clelia und gab Antworten, die der Schreiber erst selbst enträtseln '
         'musste.',
-    belegt: 'Am vierten Tag fragte der Mann: „Wer ist es?“ Die Antwort: „Niemand.“ '
+    belegt:
+        'Am vierten Tag fragte der Mann: „Wer ist es?“ Die Antwort: „Niemand.“ '
         'Frederic Myers nahm den Fall in seine Sammlung auf. Er trägt dort den '
         'Titel „Unbewusste Hirntätigkeit“.',
     abschnitte: [
@@ -344,7 +371,8 @@ const versiegeltEnergie = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/humanpersonality02myeruoft/manifest.json',
         start: 438,
-        satz: 'Der zweite und dritte Tag mit allen Fragen und Antworten. Auf der '
+        satz:
+            'Der zweite und dritte Tag mit allen Fragen und Antworten. Auf der '
             'nächsten Seite verneint Clelia sich selbst.',
       ),
     ],

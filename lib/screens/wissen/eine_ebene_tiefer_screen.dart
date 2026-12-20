@@ -285,7 +285,8 @@ class _OriginalKarteState extends State<OriginalKarte> {
           world: widget.world,
           padding: EdgeInsets.zero,
           onTap: () => oeffneOriginal(context, widget.world, werk),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             ClipRRect(
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(16)),

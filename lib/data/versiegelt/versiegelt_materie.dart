@@ -9,7 +9,8 @@ const versiegeltMaterie = <VersiegelteAkte>[
     id: 'cornflakes',
     welt: 'materie',
     zeichen: 'M 1',
-    andeutung: 'Eine Briefmarke, die jeder im Land kannte. Nur ein Wort und ein '
+    andeutung:
+        'Eine Briefmarke, die jeder im Land kannte. Nur ein Wort und ein '
         'Gesicht stimmen nicht.',
     raetsel: 'Auf echten Marken dieser Zeit steht unten „Deutsches Reich“. '
         'Welches Wort steht hier an der Stelle von „Deutsches“?',
@@ -37,7 +38,8 @@ const versiegeltMaterie = <VersiegelteAkte>[
         'austragen.',
     erzaehlt: 'In manchen Erzählungen klingt es, als hätten die gefälschten '
         'Briefe die Stimmung in Deutschland gekippt.',
-    belegt: 'Belegt sind die Marken, die Briefe und der Plan dahinter. Wie viele '
+    belegt:
+        'Belegt sind die Marken, die Briefe und der Plan dahinter. Wie viele '
         'Menschen die Briefe lasen und was sie bewirkten, lässt sich kaum '
         'messen.',
     abschnitte: [
@@ -72,9 +74,11 @@ const versiegeltMaterie = <VersiegelteAkte>[
         titel: 'OSS-Handbuch „Morale Operations“, 1943',
         herkunft: 'archive.org, amtliches Dokument',
         url: 'https://archive.org/details/MoraleOperations',
-        manifest: 'https://iiif.archive.org/iiif/3/MoraleOperations/manifest.json',
+        manifest:
+            'https://iiif.archive.org/iiif/3/MoraleOperations/manifest.json',
         start: 33,
-        satz: 'Auf dieser Seite geht es um gefälschte Briefe. Sie sollen klingen '
+        satz:
+            'Auf dieser Seite geht es um gefälschte Briefe. Sie sollen klingen '
             'wie der angebliche Absender.',
       ),
     ],
@@ -87,7 +91,8 @@ const versiegeltMaterie = <VersiegelteAkte>[
     id: 'lusitania_medaille',
     welt: 'materie',
     zeichen: 'M 2',
-    andeutung: 'Ein Stück Bronze, 55 Millimeter breit. Ein einziger Fehler darauf '
+    andeutung:
+        'Ein Stück Bronze, 55 Millimeter breit. Ein einziger Fehler darauf '
         'wurde zur Waffe des Gegners.',
     raetsel: 'Das Schiff auf dieser Medaille sank am 7. Mai 1915. Um wie viele '
         'Tage zu früh ist das Datum auf der Medaille?',
@@ -107,15 +112,18 @@ const versiegeltMaterie = <VersiegelteAkte>[
       'Das Datum steht ganz unten, in der letzten Zeile unter den Wellen.',
       'Dort liest du „5 MAI 1915“. Rechne bis zum 7. Mai.',
     ],
-    aufloesung: 'Auf der Medaille steht der 5. Mai. Das sind zwei Tage zu früh.',
+    aufloesung:
+        'Auf der Medaille steht der 5. Mai. Das sind zwei Tage zu früh.',
     titel: 'Die Lusitania-Medaille: ein Fehler geht um die Welt',
     zeit: '1915 bis 1917',
-    kurz: 'Ein deutscher Künstler irrte sich im Datum. London machte daraus einen '
+    kurz:
+        'Ein deutscher Künstler irrte sich im Datum. London machte daraus einen '
         'Beweis für einen Plan.',
     erzaehlt: 'Das falsche Datum beweise, dass Deutschland den Untergang des '
         'Passagierschiffs schon vorher geplant und gefeiert habe. So stand es in '
         'der Werbung der Kriegsgegner.',
-    belegt: 'Karl Goetz gab die Medaille auf eigene Rechnung heraus, erst nach dem '
+    belegt:
+        'Karl Goetz gab die Medaille auf eigene Rechnung heraus, erst nach dem '
         'Untergang und in kleiner Zahl. Das Datum war ein Irrtum. Eine spätere '
         'Fassung trägt den 7. Mai. Die Versenkung selbst war echt: 1.198 Menschen '
         'starben.',
@@ -149,9 +157,11 @@ const versiegeltMaterie = <VersiegelteAkte>[
         titel: 'Ein Buch über die Lusitania, 1915',
         herkunft: 'archive.org, gemeinfrei',
         url: 'https://archive.org/details/cu31924006692796',
-        manifest: 'https://iiif.archive.org/iiif/3/cu31924006692796/manifest.json',
+        manifest:
+            'https://iiif.archive.org/iiif/3/cu31924006692796/manifest.json',
         start: 0,
-        satz: 'Gedruckt noch im Jahr des Untergangs, auf Englisch. Achte darauf, '
+        satz:
+            'Gedruckt noch im Jahr des Untergangs, auf Englisch. Achte darauf, '
             'welche Worte es für die Gegner findet.',
       ),
     ],
@@ -164,9 +174,11 @@ const versiegeltMaterie = <VersiegelteAkte>[
     id: 'babington',
     welt: 'materie',
     zeichen: 'M 3',
-    andeutung: 'Ein Brief in Geheimschrift. Der letzte Absatz stammt nicht von der '
+    andeutung:
+        'Ein Brief in Geheimschrift. Der letzte Absatz stammt nicht von der '
         'Frau, die ihn geschrieben haben soll.',
-    raetsel: 'Entziffere die fünf Zeichen mit dem Schlüssel. Es ist ein englisches '
+    raetsel:
+        'Entziffere die fünf Zeichen mit dem Schlüssel. Es ist ein englisches '
         'Wort: das, was der Fälscher unbedingt erfahren wollte.',
     raetselBilder: [
       AktenBild(
@@ -175,8 +187,7 @@ const versiegeltMaterie = <VersiegelteAkte>[
         hoehe: 422,
         text: 'Der Schlüssel: oben der Buchstabe, darunter das geheime Zeichen',
         herkunft: 'Wikimedia Commons, Nationalarchiv London, gemeinfrei',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Babington_postscript.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Babington_postscript.jpg',
       ),
       AktenBild(
         datei: 'versiegelt/babington_wort.webp',
@@ -184,8 +195,7 @@ const versiegeltMaterie = <VersiegelteAkte>[
         hoehe: 250,
         text: 'Die fünf Zeichen aus dem Brief, vergrößert',
         herkunft: 'Wikimedia Commons, Nationalarchiv London, gemeinfrei',
-        url:
-            'https://commons.wikimedia.org/wiki/File:Babington_postscript.jpg',
+        url: 'https://commons.wikimedia.org/wiki/File:Babington_postscript.jpg',
       ),
     ],
     loesungen: ['names', 'name', 'namen', 'die namen'],
@@ -198,9 +208,11 @@ const versiegeltMaterie = <VersiegelteAkte>[
     aufloesung: 'Die fünf Zeichen ergeben NAMES, also „Namen“.',
     titel: 'Der gefälschte Nachsatz an Anthony Babington',
     zeit: '1586',
-    kurz: 'Ein Geheimschreiber hängte an einen Brief der schottischen Königin ein '
+    kurz:
+        'Ein Geheimschreiber hängte an einen Brief der schottischen Königin ein '
         'paar Zeilen an. Sie sollten Verschwörer verraten.',
-    erzaehlt: 'Oft heißt es, der ganze Brief Maria Stuarts sei gefälscht gewesen '
+    erzaehlt:
+        'Oft heißt es, der ganze Brief Maria Stuarts sei gefälscht gewesen '
         'und sie sei unschuldig gestorben.',
     belegt: 'Der Entwurf des Nachsatzes ist erhalten, geschrieben von Thomas '
         'Phelippes, dem Entzifferer des Geheimdienstes. Dass der übrige Brief '
@@ -333,7 +345,8 @@ const versiegeltMaterie = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/diaryofparnellco00macdrich/manifest.json',
         start: 198,
-        satz: 'Der 22. Februar 1889: Der Anwalt fragt Pigott, wie er einen Brief '
+        satz:
+            'Der 22. Februar 1889: Der Anwalt fragt Pigott, wie er einen Brief '
             'fälschen würde.',
       ),
       OriginalWerk(

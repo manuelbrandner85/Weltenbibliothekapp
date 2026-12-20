@@ -10,9 +10,11 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     id: 'kensington',
     welt: 'ursprung',
     zeichen: 'U 1',
-    andeutung: 'Ein Bauer fällt einen Baum. Zwischen den Wurzeln steckt ein Stein, '
+    andeutung:
+        'Ein Bauer fällt einen Baum. Zwischen den Wurzeln steckt ein Stein, '
         'der die Geschichte Amerikas ändern könnte.',
-    raetsel: 'Die letzten vier Zeichen im Bild sind eine Jahreszahl. Jeder kurze '
+    raetsel:
+        'Die letzten vier Zeichen im Bild sind eine Jahreszahl. Jeder kurze '
         'Strich am Stab zählt eins, ein geschlossener Bogen zählt fünf. Welches '
         'Jahr steht da?',
     raetselBilder: [
@@ -20,7 +22,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         datei: 'versiegelt/kensington_jahr.webp',
         breite: 1350,
         hoehe: 378,
-        text: 'Das Ende der Inschrift, vergrößert. Die vier Zeichen rechts sind '
+        text:
+            'Das Ende der Inschrift, vergrößert. Die vier Zeichen rechts sind '
             'die Zahl',
         herkunft: 'Wikimedia Commons, Foto aus Flom 1910, gemeinfrei',
         url:
@@ -30,7 +33,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         datei: 'versiegelt/kensington_kante.webp',
         breite: 1125,
         hoehe: 336,
-        text: 'Die ganze Schmalseite des Steins. Die Zahl steht in der untersten '
+        text:
+            'Die ganze Schmalseite des Steins. Die Zahl steht in der untersten '
             'Zeile rechts',
         herkunft: 'Wikimedia Commons, Foto aus Flom 1910, gemeinfrei',
         url:
@@ -44,7 +48,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
       'Die dritte Zahl ist ein Bogen mit einem Strich: fünf und eins. Die letzte '
           'hat zwei Striche.',
     ],
-    aufloesung: 'Ein Strich, drei Striche, Bogen und Strich, zwei Striche: 1362.',
+    aufloesung:
+        'Ein Strich, drei Striche, Bogen und Strich, zwei Striche: 1362.',
     titel: 'Der Runenstein von Kensington',
     zeit: 'Gefunden 1898',
     kurz: 'Waren Nordleute 130 Jahre vor Kolumbus mitten in Amerika? Ein Stein '
@@ -52,7 +57,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     erzaehlt: 'Der Stein berichtet von acht Goten und 22 Norwegern auf einer '
         'Erkundungsfahrt nach Westen und von zehn toten Männern. Am Ende steht '
         'das Jahr 1362.',
-    belegt: 'Der Stein ist echt, aber seine Sprache gehört nach Ansicht fast aller '
+    belegt:
+        'Der Stein ist echt, aber seine Sprache gehört nach Ansicht fast aller '
         'Fachleute ins 19. Jahrhundert. Wer ihn beschrieben hat, ist nicht '
         'bewiesen.',
     abschnitte: [
@@ -99,7 +105,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/kensingtonrunest00minn/manifest.json',
         start: 26,
-        satz: 'Hier steht die Übersetzung der Inschrift. Ab Seite 34 folgen die '
+        satz:
+            'Hier steht die Übersetzung der Inschrift. Ab Seite 34 folgen die '
             'Einwände der Sprachforscher.',
       ),
     ],
@@ -112,9 +119,11 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     id: 'sequoyah',
     welt: 'ursprung',
     zeichen: 'U 2',
-    andeutung: 'Ein Mann, der keine Schrift lesen kann, will „sprechende Blätter“ '
+    andeutung:
+        'Ein Mann, der keine Schrift lesen kann, will „sprechende Blätter“ '
         'für sein Volk machen. Man lacht ihn aus.',
-    raetsel: 'Jedes Zeichen dieser Schrift ist eine Silbe. Lies die drei Zeichen '
+    raetsel:
+        'Jedes Zeichen dieser Schrift ist eine Silbe. Lies die drei Zeichen '
         'mit der Tafel. So heißt das Volk in seiner eigenen Sprache.',
     raetselBilder: [
       AktenBild(
@@ -144,11 +153,13 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     aufloesung: 'Tsa, la, gi: TSALAGI. So nennen sich die Cherokee.',
     titel: 'Sequoyah und die sprechenden Blätter',
     zeit: 'Um 1809 bis 1828',
-    kurz: 'Ein einzelner Mann erfand eine Schrift für seine Sprache. Wenige Jahre '
+    kurz:
+        'Ein einzelner Mann erfand eine Schrift für seine Sprache. Wenige Jahre '
         'später konnte fast das ganze Volk lesen.',
     erzaehlt: 'Manche Zeitgenossen hielten es für Zauberei oder für unmöglich. '
         'Schriften, so dachte man, brauchen Jahrhunderte.',
-    belegt: 'Sequoyah konnte vorher weder lesen noch schreiben. Um 1821 war seine '
+    belegt:
+        'Sequoyah konnte vorher weder lesen noch schreiben. Um 1821 war seine '
         'Silbenschrift fertig, 1825 nahm das Volk sie amtlich an. Es ist einer '
         'der seltenen Fälle, in denen ein Mensch allein eine Schrift schuf.',
     abschnitte: [
@@ -190,7 +201,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/storyofcherokeeb00fost/manifest.json',
         start: 45,
-        satz: 'Ein Bildnis von Sequoyah. Das Buch erzählt aus Sicht der Mission.',
+        satz:
+            'Ein Bildnis von Sequoyah. Das Buch erzählt aus Sicht der Mission.',
       ),
     ],
     quellen: [
@@ -204,9 +216,11 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     id: 'runamo',
     welt: 'ursprung',
     zeichen: 'U 3',
-    andeutung: 'Seit 800 Jahren rätseln Könige und Gelehrte über eine Inschrift im '
+    andeutung:
+        'Seit 800 Jahren rätseln Könige und Gelehrte über eine Inschrift im '
         'Fels. Einer liest darin ein ganzes Gedicht.',
-    raetsel: 'Der Gelehrte fand die Lösung, als er rückwärts las. Lies die Zeile '
+    raetsel:
+        'Der Gelehrte fand die Lösung, als er rückwärts las. Lies die Zeile '
         'von rechts nach links: MAN IKIR NIKETLLIH. Wie lautet das erste Wort, '
         'der Name eines Königs?',
     raetselBilder: [
@@ -219,8 +233,14 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         url: 'https://en.wikipedia.org/wiki/Runamo',
       ),
     ],
-    loesungen: ['hilltekin', 'hiltekin', 'hildekin', 'hildekind', 'hildekinn',
-        'hilltekin riki nam'],
+    loesungen: [
+      'hilltekin',
+      'hiltekin',
+      'hildekin',
+      'hildekind',
+      'hildekinn',
+      'hilltekin riki nam'
+    ],
     tipps: [
       'Fang mit dem letzten Buchstaben der Zeile an: H, I, L, L …',
       'Das Wort hat neun Buchstaben. Dreh NIKETLLIH einfach um.',
@@ -229,12 +249,15 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         'Reich“.',
     titel: 'Runamo: das Gedicht, das der Frost schrieb',
     zeit: '12. Jahrhundert bis 1844',
-    kurz: 'Ein Runentext in Schweden beschäftigte Forscher über Jahrhunderte. Es '
+    kurz:
+        'Ein Runentext in Schweden beschäftigte Forscher über Jahrhunderte. Es '
         'waren nie Runen.',
-    erzaehlt: 'Der dänische Geschichtsschreiber Saxo berichtet, König Harald habe '
+    erzaehlt:
+        'Der dänische Geschichtsschreiber Saxo berichtet, König Harald habe '
         'die Taten seines Vaters in den Fels hauen lassen. Schon die Boten von '
         'König Waldemar konnten die Schrift nicht mehr lesen.',
-    belegt: 'Die Zeichen sind natürliche Risse in einem Band aus dunklem Gestein. '
+    belegt:
+        'Die Zeichen sind natürliche Risse in einem Band aus dunklem Gestein. '
         'Das zeigten 1836 der Chemiker Berzelius und 1844 der Archäologe '
         'Worsaae.',
     abschnitte: [
@@ -288,7 +311,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/blekingskeminde00worsgoog/manifest.json',
         start: 35,
-        satz: 'Auf Dänisch: Die Zeichen von Runamo seien ohne Zweifel natürliche '
+        satz:
+            'Auf Dänisch: Die Zeichen von Runamo seien ohne Zweifel natürliche '
             'Risse.',
       ),
     ],
@@ -301,9 +325,11 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     id: 'oera_linda',
     welt: 'ursprung',
     zeichen: 'U 4',
-    andeutung: 'Ein Familienbuch aus Friesland erzählt von einem versunkenen Land. '
+    andeutung:
+        'Ein Familienbuch aus Friesland erzählt von einem versunkenen Land. '
         'Es will älter sein als die Bibel.',
-    raetsel: 'Aus diesem Rad soll die älteste Schrift der Welt entstanden sein. '
+    raetsel:
+        'Aus diesem Rad soll die älteste Schrift der Welt entstanden sein. '
         'Lies die sechs großen Buchstaben am Rand im Uhrzeigersinn und fang beim '
         'W oben rechts an. Wie heißt das höchste Wesen dieses Buches?',
     raetselBilder: [
@@ -328,10 +354,12 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     zeit: '1860 bis heute',
     kurz: 'Eine Chronik vom friesischen Atlantis. Wohl ein Scherz, den niemand '
         'rechtzeitig aufklärte.',
-    erzaehlt: 'Die Handschrift sei 1256 von älteren Vorlagen abgeschrieben. Sie '
+    erzaehlt:
+        'Die Handschrift sei 1256 von älteren Vorlagen abgeschrieben. Sie '
         'berichte vom untergegangenen Altland, von weisen Frauen und davon, dass '
         'alle Schriften vom Rad der Friesen abstammen.',
-    belegt: 'Die Sprache enthält viele neue Wörter. Seit den 1870er-Jahren gilt das '
+    belegt:
+        'Die Sprache enthält viele neue Wörter. Seit den 1870er-Jahren gilt das '
         'Buch als Fälschung. Der Historiker Goffe Jensma führte es 2004 auf den '
         'Schriftsteller François Haverschmidt und zwei Bekannte zurück.',
     abschnitte: [
@@ -346,7 +374,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
             datei: 'versiegelt/oera_seite.webp',
             breite: 928,
             hoehe: 1280,
-            text: 'Seite 48 der Handschrift mit den drei Rädern und dem Alphabet',
+            text:
+                'Seite 48 der Handschrift mit den drei Rädern und dem Alphabet',
             herkunft: 'Wikimedia Commons, gemeinfrei',
             url:
                 'https://commons.wikimedia.org/wiki/File:Manuscript_Thet_Oera_Linda_Bok,_pagina_48.jpg',
@@ -372,9 +401,11 @@ const versiegeltUrsprung = <VersiegelteAkte>[
         titel: 'Das Oera-Linda-Buch, friesisch und englisch, 1876',
         herkunft: 'archive.org, gemeinfrei',
         url: 'https://archive.org/details/cu31924026591820',
-        manifest: 'https://iiif.archive.org/iiif/3/cu31924026591820/manifest.json',
+        manifest:
+            'https://iiif.archive.org/iiif/3/cu31924026591820/manifest.json',
         start: 172,
-        satz: 'Auf dieser Seite wird Wr-alda beschrieben: das älteste und einzige '
+        satz:
+            'Auf dieser Seite wird Wr-alda beschrieben: das älteste und einzige '
             'allmächtige Wesen.',
       ),
     ],
