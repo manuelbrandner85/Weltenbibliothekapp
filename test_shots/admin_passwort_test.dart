@@ -29,10 +29,9 @@ void main() {
           prefs: {'sp_energie_profile': _profile('Weltenbibliothek')});
       await werkstattShot(tester, 'admin_passwort_$world',
           ProviderScope(child: ProfileEditorScreen(world: world)),
-          height: 2600, folder: '');
+          height: 2600, folder: '', check: () {
       expect(find.text('🔐 Root-Admin Passwort'), findsOneWidget);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 5));
+    });
     });
   }
 
@@ -40,10 +39,9 @@ void main() {
     await werkstattSetUp(prefs: {'sp_energie_profile': _profile('Sternenkind')});
     await werkstattShot(tester, 'admin_passwort_andere',
         const ProviderScope(child: ProfileEditorScreen(world: 'energie')),
-        folder: '');
-    expect(find.text('@Sternenkind'), findsOneWidget);
-    expect(find.text('🔐 Root-Admin Passwort'), findsNothing);
-    await tester.pumpWidget(const SizedBox());
-    await tester.pump(const Duration(seconds: 5));
+        folder: '', check: () {
+      expect(find.text('@Sternenkind'), findsOneWidget);
+      expect(find.text('🔐 Root-Admin Passwort'), findsNothing);
+    });
   });
 }
