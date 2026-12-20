@@ -89,6 +89,11 @@ class UpdateService {
   static const String currentAppVersion =
       String.fromEnvironment('APP_VERSION', defaultValue: '0.0.0');
 
+  /// Build time of the running code in UTC seconds (0 = unknown), set by the
+  /// release workflows. The newest update carries the same number on the
+  /// server, so it is certain whether this device already runs it.
+  static const int buildStamp = int.fromEnvironment('BUILD_STAMP');
+
   /// true wenn APP_VERSION nicht gesetzt wurde (lokaler Debug-Build).
   /// In diesem Fall werden Release-Checks übersprungen, damit nicht
   /// fälschlich ein Force-Update-Screen erscheint.

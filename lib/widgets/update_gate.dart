@@ -21,6 +21,7 @@ import '../services/patch_restart_reminder.dart';
 import '../services/update_confirmation_service.dart';
 import '../services/update_report_service.dart';
 import '../services/update_service.dart';
+import '../services/update_status_service.dart';
 import 'patch_download_indicator.dart';
 import 'patch_ready_dialog.dart';
 import 'update_success_banner.dart';
@@ -69,6 +70,7 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
     // Stream-Listener: sobald ein Patch heruntergeladen ist, zeigt der
     // UpdateService ein Event hier. Der Dialog erscheint dann sofort.
     _patchSub = UpdateService.instance.onPatchReady.listen((result) {
+      UpdateStatusService.instance.send(result);
       if (!mounted || _patchDialogShown) return;
       _showPatchDialog(result);
     });
@@ -117,6 +119,7 @@ class _UpdateGateState extends State<UpdateGate> with WidgetsBindingObserver {
   Future<void> _checkPatchReady() async {
     if (!mounted || _patchDialogShown) return;
     final result = await UpdateService.instance.checkPatchReady();
+    UpdateStatusService.instance.send(result);
     if (mounted && result.patchReady && !_patchDialogShown) {
       _showPatchDialog(result);
     }

@@ -642,6 +642,9 @@ class _SystemTabState extends State<_SystemTab> {
           // Changelog-Felder (Release + OTA-Patch). Persistiert in
           // app_config pro Plattform via Worker.
           if (widget.admin.isRootAdmin) ...[
+            _UpdatePeopleSection(
+                accent: widget.accent, accentBright: widget.accentBright),
+            const SizedBox(height: 16),
             _UpdateCenterSection(
                 accent: widget.accent, accentBright: widget.accentBright),
             const SizedBox(height: 16),

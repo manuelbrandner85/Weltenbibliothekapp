@@ -1,11 +1,13 @@
 import { logAudit } from '../../lib/admin-helpers.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
+import { newestUpdate, summarizePeople } from '../../lib/update-people.js';
 import { AUTO_PAUSE, neededFails, shouldAutoPause } from '../update_reports.js';
 
 // Update control centre (Weltenbibliothek 7.0, item 25).
 //   GET  /api/admin/updates          current release, rollout, reports
 //   GET  /api/admin/updates/live     downloads running right now
+//   GET  /api/admin/updates/people   who runs the newest update (root admin)
 //   POST /api/admin/updates/rollout  { paused?: bool, percent?: 0..100 }
 // Reports in update_reports are anonymous (versions + outcome only; live
 // steps carry a random run id that is made new for every update).
@@ -175,6 +177,40 @@ export async function handleAdminUpdates(request, env, ctx, url, path, method, c
       return jsonResponse({ success: true, available: true, ...live, at: new Date().toISOString() });
     } catch (e) {
       return errorResponse(`Live-Daten nicht lesbar: ${e.message}`);
+    }
+  }
+
+  if (method === 'GET' && path === '/api/admin/updates/people') {
+    if (!caller.isRootAdmin) return errorResponse('Nur für den Haupt-Admin.', 403, 'root_admin_required');
+    try {
+      const get = async (q) => {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: svcHeaders });
+        if (!r.ok) throw new Error(`${q.split('?')[0]} ${r.status}`);
+        return r.json();
+      };
+      const cols = 'id,auth_uid,username,display_name,avatar_url,last_seen_at';
+      const since = encodeURIComponent(new Date(Date.now() - 30 * 864e5).toISOString());
+      const [history, status, recent] = await Promise.all([
+        get('update_history?select=type,version,build_stamp,published_at&order=published_at.desc&limit=20'),
+        get('update_status?select=*&order=seen_at.desc&limit=1000'),
+        get(`profiles?select=${cols}&last_seen_at=gte.${since}&order=last_seen_at.desc&limit=1000`),
+      ]);
+      // Profiles of reporting devices that were not seen lately.
+      const known = new Set(recent.flatMap((p) => [p.id, p.auth_uid]));
+      const missing = status.map((r) => r.user_id).filter((u) => !known.has(u));
+      const more = [];
+      for (let i = 0; i < missing.length; i += 80) {
+        const ids = missing.slice(i, i + 80).join(',');
+        more.push(...await get(`profiles?select=${cols}&or=(id.in.(${ids}),auth_uid.in.(${ids}))`));
+      }
+      const newest = newestUpdate(history);
+      return jsonResponse({
+        success: true,
+        newest: newest && { type: newest.type, version: newest.version, publishedAt: newest.published_at },
+        ...summarizePeople(status, [...recent, ...more], newest),
+      });
+    } catch (e) {
+      return errorResponse(`Update-Stand nicht lesbar: ${e.message}`, 502);
     }
   }
 

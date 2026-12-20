@@ -84,6 +84,8 @@ jobs:
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: //' | sed 's/+.*//')
           FULL_VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: //' | tr -d '[:space:]')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
+          # Build time, the same number in the app and in update_history.
+          echo "stamp=$(date +%s)" >> $GITHUB_OUTPUT
           echo "full_version=$FULL_VERSION" >> $GITHUB_OUTPUT
           echo "APP_VERSION = $VERSION"
           echo "FULL = $FULL_VERSION"
@@ -191,6 +193,7 @@ jobs:
             $ARCH_FLAG \
             -- \
             "--dart-define=APP_VERSION=${{ steps.version.outputs.version }}" \
+            "--dart-define=BUILD_STAMP=${{ steps.version.outputs.stamp }}" \
             "--dart-define=SUPABASE_URL=$SUPABASE_URL" \
             "--dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
             "--dart-define=CLOUDFLARE_WORKER_URL=https://weltenbibliothek-api.brandy13062.workers.dev" \
@@ -233,10 +236,11 @@ jobs:
 
           RUN_URL="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           BODY=$(jq -n \
+            --argjson st "${{ steps.version.outputs.stamp }}" \
             --arg v "$VERSION" \
             --arg cl "$CL" \
             --arg url "$RUN_URL" \
-            '{"type":"release","version":$v,"changelog":$cl,"github_run_url":$url}')
+            '{"type":"release","version":$v,"changelog":$cl,"github_run_url":$url,"build_stamp":$st}')
 
           HTTP_CODE=$(curl -sS -o /dev/null -w "%{http_code}" \
             -X POST "${SUPABASE_URL}/rest/v1/update_history" \
