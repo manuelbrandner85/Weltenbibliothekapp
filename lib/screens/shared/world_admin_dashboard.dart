@@ -60,6 +60,7 @@ import '../wissen/wissen_luecken_section.dart';
 import '../wissen/wissen_ort.dart' show WissenArtikelScreen;
 import 'admin/karten_admin_section.dart';
 import 'admin/podcast_admin_section.dart';
+import 'admin/tresor_admin_section.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';

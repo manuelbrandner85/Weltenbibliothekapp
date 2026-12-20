@@ -236,6 +236,16 @@ final List<_AdminSectionDef> _adminSectionRegistry = [
     build: (c) => KartenAdminSection(accent: c.accentBright),
   ),
   _AdminSectionDef(
+    key: 'tresor',
+    group: 'inhalte',
+    icon: Icons.lock_outline_rounded,
+    title: 'Tresor',
+    subtitle: 'Wer die tiefen Akten sehen darf',
+    // Root admin only; the database checks it again.
+    visible: AppRoles.isRootAdmin,
+    build: (c) => TresorAdminSection(accent: c.accentBright),
+  ),
+  _AdminSectionDef(
     key: 'wissen_luecken',
     group: 'inhalte',
     icon: Icons.help_outline_rounded,
