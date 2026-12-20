@@ -11,6 +11,42 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-2",
+      "titel": "Blockieren, Gilden und fünf neue Spirit-Seiten",
+      "items": [
+        {
+          "titel": "Du entscheidest, wen du siehst",
+          "was": "Blockierte Personen verschwinden überall: im Chat, bei Beiträgen, Kommentaren, Anrufen und Einladungen. Eigene Kommentare kannst du löschen, fremde melden. Du erfährst, was aus deiner Meldung wurde.",
+          "wo": "Community in jeder Welt, Menü mit den drei Punkten",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Gilden und private Räume",
+          "was": "Gründe eine Gilde oder tritt einer bei und schafft Aufgaben zusammen. Private Räume haben jetzt einen eigenen Reiter.",
+          "wo": "Community › Privat und Gilden",
+          "foto": "ursprung_entdecken"
+        },
+        {
+          "titel": "Fünf neue Spirit-Seiten",
+          "was": "Dein Jahresherrscher, deine Tarot-Geburtskarte, das Buchorakel, Neumond-Wünsche und Meine Menschen: Geburtsdaten nur noch einmal eintragen.",
+          "wo": "Energie › Spirit",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Werkzeuge nach deiner Frage",
+          "was": "Zum Beispiel „Ist dieses Bild echt?“. Dazu Aussichten aus echten Erdbeben- und Sonnendaten und ein Macht-Netz mit Quellen.",
+          "wo": "Materie › Werkzeuge",
+          "foto": "materie_spurensuche"
+        },
+        {
+          "titel": "Alles Gespeicherte zieht mit um",
+          "was": "Merkliste, Tresor und Lernkarten kommen mit auf ein neues Handy. Alles Gespeicherte steht an einem Ort, und du siehst, was noch auf Internet wartet.",
+          "wo": "Profil und Gespeichert",
+          "foto": "materie_lesezeichen"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20",
       "titel": "Sechzehn neue Berechnungen und viele Verbesserungen",
       "items": [
