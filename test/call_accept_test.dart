@@ -80,8 +80,8 @@ void main() {
   testWidgets('answered here: no ringing page is left under the call',
       (tester) async {
     await ring(tester, 'here');
-    await tester.tap(find.byWidgetPredicate(
-        (w) => w is Icon && w.icon == Icons.phone_rounded));
+    await tester.tap(find
+        .byWidgetPredicate((w) => w is Icon && w.icon == Icons.phone_rounded));
     await settle(tester);
     await hangUpLandsAtHome(tester);
   });
