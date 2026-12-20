@@ -138,13 +138,20 @@ class CallRinger {
     return false;
   }
 
-  /// The call this phone has taken (from the ringing screen), if any.
+  /// The call this phone has just taken (from the ringing screen), if any.
+  /// The newest one: a leftover of an earlier call must not get in its way.
   static Future<CallKitParams?> acceptedCall() async {
+    final now = DateTime.now();
+    CallKitParams? newest;
     for (final c in await activeCalls()) {
-      if (c.isAccepted && c.id.isNotEmpty) return c;
+      if (!c.isAccepted || c.id.isEmpty || age(c, now) > _longOver) continue;
+      if (newest == null || age(c, now) < age(newest, now)) newest = c;
     }
-    return null;
+    return newest;
   }
+
+  /// After this a call that nobody talks in is a leftover.
+  static const _longOver = Duration(seconds: ringSeconds * 2);
 
   static Future<List<CallKitParams>> activeCalls() async {
     try {
@@ -195,7 +202,7 @@ class CallRinger {
   /// no call right now.
   static Future<void> releaseLeftovers() async {
     for (final c in await activeCalls()) {
-      if (age(c, DateTime.now()) > const Duration(seconds: ringSeconds * 2)) {
+      if (age(c, DateTime.now()) > _longOver) {
         await ended(c.id);
       }
     }

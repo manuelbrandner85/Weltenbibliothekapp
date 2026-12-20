@@ -129,8 +129,14 @@ class CallStarted {
 
 /// Talks to the worker routes of private calls.
 class CallApi {
-  CallApi({http.Client? client}) : _client = client ?? http.Client();
+  CallApi({http.Client? client, Future<Map<String, String>> Function()? auth})
+      : _client = client ?? http.Client(),
+        _auth = auth ?? identityHeaders;
   final http.Client _client;
+
+  /// The sign-in, renewed when it ran out. A phone that rings after the app
+  /// slept for an hour holds an old one, and the server refuses that.
+  final Future<Map<String, String>> Function() _auth;
 
   static const _timeout = Duration(seconds: 12);
 
@@ -138,16 +144,17 @@ class CallApi {
       Uri.parse('${ApiConfig.workerUrl}/api/call/$path')
           .replace(queryParameters: query);
 
-  Map<String, String> get _headers => {
+  Future<Map<String, String>> _headers() async => {
         'Content-Type': 'application/json',
-        ...uploadAuthHeaders(),
+        ...await _auth(),
       };
 
   Future<Map<String, dynamic>> _send(
-      Future<http.Response> Function() request) async {
+      Future<http.Response> Function(Map<String, String> headers)
+          request) async {
     final http.Response res;
     try {
-      res = await request().timeout(_timeout);
+      res = await request(await _headers()).timeout(_timeout);
     } catch (_) {
       throw const CallError(
           'Keine Verbindung. Bitte prüfe dein Internet und versuche es noch einmal.');
@@ -173,15 +180,15 @@ class CallApi {
   }
 
   Future<CallStarted> start(List<String> to, {required bool video}) async {
-    final body = await _send(() => _client.post(_uri('start'),
-        headers: _headers, body: json.encode({'to': to, 'video': video})));
+    final body = await _send((h) => _client.post(_uri('start'),
+        headers: h, body: json.encode({'to': to, 'video': video})));
     return CallStarted(
         _call(body), _count(body['rang']), _count(body['reached']));
   }
 
   Future<CallStarted> invite(String callId, List<String> to) async {
-    final body = await _send(() => _client.post(_uri('invite'),
-        headers: _headers, body: json.encode({'call_id': callId, 'to': to})));
+    final body = await _send((h) => _client.post(_uri('invite'),
+        headers: h, body: json.encode({'call_id': callId, 'to': to})));
     return CallStarted(
         _call(body), _count(body['rang']), _count(body['reached']));
   }
@@ -190,20 +197,19 @@ class CallApi {
 
   /// [action]: accept, decline or busy.
   Future<CallInfo> answer(String callId, String action) async =>
-      _call(await _send(() => _client.post(_uri('answer'),
-          headers: _headers,
+      _call(await _send((h) => _client.post(_uri('answer'),
+          headers: h,
           body: json.encode({'call_id': callId, 'action': action}))));
 
   Future<CallInfo> leave(String callId) async =>
-      _call(await _send(() => _client.post(_uri('leave'),
-          headers: _headers, body: json.encode({'call_id': callId}))));
+      _call(await _send((h) => _client.post(_uri('leave'),
+          headers: h, body: json.encode({'call_id': callId}))));
 
-  Future<CallInfo> state(String callId) async => _call(await _send(
-      () => _client.get(_uri('state', {'id': callId}), headers: _headers)));
+  Future<CallInfo> state(String callId) async => _call(await _send((h) => _client.get(_uri('state', {'id': callId}), headers: h)));
 
   Future<List<CallLogEntry>> history() async {
     final body =
-        await _send(() => _client.get(_uri('history'), headers: _headers));
+        await _send((h) => _client.get(_uri('history'), headers: h));
     return ((body['calls'] as List?) ?? const [])
         .whereType<Map>()
         .map((m) => CallLogEntry.fromJson(Map<String, dynamic>.from(m)))
@@ -215,8 +221,9 @@ class CallApi {
   /// must not stop a call, so it reads as 'free'.
   Future<String> reach(String personId) async {
     try {
-      final res = await _client
-          .get(_uri('reach', {'id': personId}), headers: _headers)
+      final res = await _headers()
+          .then((h) =>
+              _client.get(_uri('reach', {'id': personId}), headers: h))
           .timeout(const Duration(seconds: 3));
       if (res.statusCode != 200) return 'free';
       final d = json.decode(res.body);
@@ -228,15 +235,15 @@ class CallApi {
   }
 
   Future<bool> forget(String callId) async {
-    final body = await _send(() => _client.post(_uri('forget'),
-        headers: _headers, body: json.encode({'call_id': callId})));
+    final body = await _send((h) => _client.post(_uri('forget'),
+        headers: h, body: json.encode({'call_id': callId})));
     return body['removed'] == true;
   }
 
   /// Empties my own call log (finished calls); returns how many left it.
   Future<int> forgetAll() async {
-    final body = await _send(() => _client.post(_uri('forget-all'),
-        headers: _headers, body: json.encode(const <String, dynamic>{})));
+    final body = await _send((h) => _client.post(_uri('forget-all'),
+        headers: h, body: json.encode(const <String, dynamic>{})));
     final n = body['removed'];
     return n is int ? n : 0;
   }

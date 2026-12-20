@@ -120,6 +120,19 @@ void main() {
     expect(phone.held, hasLength(1));
   });
 
+  test('the call just taken wins over a leftover of an earlier one', () async {
+    phone.held.add(
+        {'id': 'old', 'isAccepted': true, 'extra': push('old', ago: 600000)});
+    phone.held.add(
+        {'id': 'older', 'isAccepted': true, 'extra': push('x', ago: 60000)});
+    await CallRinger.ring(push('new'));
+    expect((await CallRinger.acceptedCall())?.id, 'older');
+    phone.accept('new');
+    expect((await CallRinger.acceptedCall())?.id, 'new');
+    phone.held.removeWhere((c) => c['id'] != 'old');
+    expect(await CallRinger.acceptedCall(), isNull);
+  });
+
   test('leftovers go, a ringing call stays', () async {
     phone.held.add(
         {'id': 'old', 'isAccepted': true, 'extra': push('old', ago: 600000)});

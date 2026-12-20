@@ -21,6 +21,7 @@ import '../../services/calls/call_waiting_tone.dart';
 import '../../services/calls/livekit_call_media.dart';
 import '../../services/livekit_call_service.dart';
 import '../../services/storage_service.dart';
+import '../../services/upload_auth.dart';
 import '../../widgets/livekit_mini_bar.dart';
 import '../../widgets/wb/wb_role_badge.dart';
 import 'call_people_sheet.dart';
@@ -249,6 +250,12 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       Navigator.of(context).maybePop();
       return;
     }
+    // Started by the call itself: the sign-in may still be on its way.
+    if (ctl.me == null) await identityHeaders();
+    if (!mounted) {
+      _turnAway('decline');
+      return;
+    }
     final me = ctl.me;
     if (me == null) {
       _turnAway('decline');
@@ -259,7 +266,9 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     }
     final myAvatar = mp?.avatarUrl ?? ep?.avatarUrl;
     final svc = ref.read(livekitCallServiceProvider);
-    if (svc.isConnected && svc.world != callWorld) {
+    // A live room, or the last call that is not quite gone yet: while it is
+    // there, joining does nothing and the new call would never connect.
+    if (svc.connectionState != LiveKitConnectionState.disconnected) {
       await svc.leaveRoom();
     }
     final s = CallSession(
@@ -322,7 +331,9 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     if (s.phase == CallPhase.ended && !_closing) {
       _closing = true;
       HapticFeedback.mediumImpact();
-      Timer(const Duration(milliseconds: 1600), () {
+      // Why it did not work needs time to read.
+      final ms = s.talkingSince == null ? 3500 : 1600;
+      Timer(Duration(milliseconds: ms), () {
         if (CallController.instance.current == s) {
           CallController.instance.current = null;
         }

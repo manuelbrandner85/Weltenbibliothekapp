@@ -40,14 +40,26 @@ class _IncomingCallScreenState extends State<IncomingCallScreen> {
     if (_done) return;
     if (InAppRinging.instance.current?.callId != widget.call.callId) {
       _done = true;
-      if (mounted) Navigator.of(context).maybePop();
+      _leave();
     }
+  }
+
+  /// Takes this page away at once. Not with maybePop: that waits a moment,
+  /// and when the call page opens in between it keeps this page below it,
+  /// ringing for ever with buttons that do nothing.
+  void _leave() {
+    if (!mounted) return;
+    final route = ModalRoute.of(context);
+    if (route == null || !route.isActive) return;
+    Navigator.of(context)
+      ..popUntil((r) => r == route) // an open "Mit Nachricht" sheet
+      ..pop();
   }
 
   void _close() {
     _done = true;
     InAppRinging.instance.dismiss(widget.call.callId);
-    if (mounted) Navigator.of(context).maybePop();
+    _leave();
   }
 
   Future<void> _accept() async {

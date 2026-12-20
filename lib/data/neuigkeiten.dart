@@ -11,6 +11,18 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-5",
+      "titel": "Anrufe annehmen klappt wieder",
+      "items": [
+        {
+          "titel": "Annehmen verbindet",
+          "was": "Auch wenn die App lange zu war oder erst starten muss, kommst du nach dem Annehmen ins Gespräch. Klappt es einmal nicht, steht der Grund länger da.",
+          "wo": "Überall, sobald dich jemand anruft",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-4",
       "titel": "Chat: Nachrichten sind sofort da",
       "items": [

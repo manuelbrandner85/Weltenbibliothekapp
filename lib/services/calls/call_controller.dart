@@ -215,7 +215,11 @@ class CallController {
     }
     // A call taken on the ringing screen while the app was closed.
     Timer(const Duration(milliseconds: 600), resumeAccepted);
-    _life = AppLifecycleListener(onResume: releaseLeftovers);
+    _life = AppLifecycleListener(onResume: () {
+      // The press on "Annehmen" may have been missed while the app slept.
+      unawaited(resumeAccepted());
+      unawaited(releaseLeftovers());
+    });
     Timer(const Duration(seconds: 8), releaseLeftovers);
   }
 
@@ -307,7 +311,8 @@ class CallController {
           .doneWith(request.targets.map((m) => m.id))
           .catchError((Object _) {}));
     }
-    for (var i = 0; i < 50; i++) {
+    // A cold start on a slow phone takes a while until pages can open.
+    for (var i = 0; i < 200; i++) {
       final nav = appNavigatorKey.currentState;
       if (nav != null) {
         await nav.push(MaterialPageRoute<void>(

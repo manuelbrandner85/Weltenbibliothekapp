@@ -49,6 +49,7 @@ import 'live_tools_service.dart';
 import 'live_stage.dart';
 import 'live_stage_service.dart';
 import 'restriction_guard.dart';
+import 'upload_auth.dart';
 
 /// Verbindungs-Phasen — granular damit die UI passende Indicator zeigen kann.
 enum LiveKitConnectionState {
@@ -597,6 +598,7 @@ class LiveKitCallService extends ChangeNotifier {
       //   2. Sonst: Bearer = Anon-Key (Edge-Function-Auth über apikey-Header)
       // Damit funktioniert LiveKit auch ohne Supabase-Account und es wird
       // KEIN automatischer Anonymous-Signup erzwungen.
+      await _freshSignIn();
       final session = supabase.auth.currentSession;
       final bearerToken = session?.accessToken ?? ApiConfig.supabaseAnonKey;
       if (kDebugMode) {
@@ -1277,6 +1279,14 @@ class LiveKitCallService extends ChangeNotifier {
       ];
       _refocus();
     });
+  }
+
+  /// After an hour in the background the sign-in has run out; with the old
+  /// one the server sees a guest and keeps a private call closed.
+  Future<void> _freshSignIn() async {
+    if (Supabase.instance.client.auth.currentSession?.isExpired ?? false) {
+      await identityHeaders();
+    }
   }
 
   /// Verlässt den Raum und räumt alle Ressourcen auf.
@@ -2353,6 +2363,7 @@ class LiveKitCallService extends ChangeNotifier {
     if (kDebugMode) debugPrint('🔁 Token-Refresh: starte …');
     try {
       final supabase = Supabase.instance.client;
+      await _freshSignIn();
       final session = supabase.auth.currentSession;
       final bearerToken = session?.accessToken ?? ApiConfig.supabaseAnonKey;
       final guestId = await _getOrCreateClientGuestId();
