@@ -1,14 +1,16 @@
 // One admin queue for every kind of report.
 //
-// Reports live in three tables:
+// Reports live in four tables:
 //   user_reports      -- bug, content, feedback, voice (generic inbox)
 //   reported_posts    -- community posts reported by members
 //   reported_messages -- chat messages reported in the live chats
-// The admin inbox (/api/admin/reports) shows all three in the shape of a
+//   reported_comments -- comments below posts (migration v225)
+// The admin inbox (/api/admin/reports) shows all of them in the shape of a
 // user_reports row. Post and chat reports get an id prefix so PATCH and
 // DELETE know which table to change.
 
 import { SUPABASE_URL } from './http.js';
+import { storeNotice } from './notices.js';
 
 export const REPORT_STATUSES = ['open', 'reviewing', 'resolved', 'dismissed'];
 export const REPORT_TYPES = ['bug', 'content', 'feedback', 'voice'];
@@ -24,6 +26,7 @@ const MESSAGE_ID = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{1
 export const EXTRA_SOURCES = {
   post: { table: 'reported_posts', prefix: 'post_', kind: 'community_post' },
   chat: { table: 'reported_messages', prefix: 'chat_', kind: 'chat_message' },
+  comment: { table: 'reported_comments', prefix: 'comment_', kind: 'community_comment' },
 };
 
 // reported_posts / reported_messages use older status words.
@@ -125,6 +128,28 @@ export function chatReportToInbox(r) {
   };
 }
 
+/** A reported_comments row in the shape of a user_reports row. */
+export function commentReportToInbox(r) {
+  return {
+    ...chatReportToInbox(r),
+    id: EXTRA_SOURCES.comment.prefix + r.id,
+    source: 'comment',
+    title: `Kommentar gemeldet${r.target_user ? ` (von @${r.target_user})` : ''}`,
+    body: [r.content_snapshot ? `Kommentar: "${r.content_snapshot}"` : 'Kommentar: (kein Text gespeichert)',
+      r.reason && r.reason !== 'other' ? `Grund: ${REASON_TEXT[r.reason] || r.reason}` : null,
+      r.notes ? `Notiz: ${r.notes}` : null].filter(Boolean).join('\n\n'),
+    target_id: r.comment_id || null,
+    context: {
+      kind: EXTRA_SOURCES.comment.kind,
+      world: r.world || null,
+      post_id: r.post_id || null,
+      author: r.target_user || null,
+      author_id: r.author_id || null,
+      reason: r.reason || 'other',
+    },
+  };
+}
+
 /** A reported_posts row in the shape of a user_reports row. */
 export function postReportToInbox(r, post) {
   const text = post ? (post.content || '') : '';
@@ -155,15 +180,15 @@ export function postReportToInbox(r, post) {
   };
 }
 
-/** Counts per inbox status and per type over all three tables. */
-export function countReports(userRows, postRows, chatRows) {
+/** Counts per inbox status and per type over all tables. */
+export function countReports(userRows, postRows, chatRows, commentRows) {
   const counts = { open: 0, reviewing: 0, resolved: 0, dismissed: 0 };
   const byType = { bug: 0, content: 0, feedback: 0, voice: 0 };
   for (const x of userRows || []) {
     if (counts[x.status] != null) counts[x.status]++;
     if (byType[x.type] != null) byType[x.type]++;
   }
-  for (const x of [...(postRows || []), ...(chatRows || [])]) {
+  for (const x of [...(postRows || []), ...(chatRows || []), ...(commentRows || [])]) {
     counts[inboxStatus(x.status)]++;
     byType.content++;
   }
@@ -185,7 +210,7 @@ async function readRows(path, svcHeaders) {
 }
 
 /**
- * The whole inbox: reports of all three tables, filtered by status/type,
+ * The whole inbox: reports of all tables, filtered by status/type,
  * plus counts that match the list. A missing extra table only drops that
  * source; user_reports failing is an error.
  */
@@ -199,11 +224,12 @@ export async function loadReportInbox(svcHeaders, { status, type, limit = 50 } =
   if (wantType) userQ += `&type=eq.${encodeURIComponent(wantType)}`;
   const legacy = wantStatus ? legacyStatus(wantStatus) : null;
 
-  const [userList, userAll, postAll, chatAll] = await Promise.all([
+  const [userList, userAll, postAll, chatAll, commentAll] = await Promise.all([
     readRows(userQ, svcHeaders),
     readRows('user_reports?select=status,type&limit=5000', svcHeaders),
     readRows('reported_posts?select=*&order=created_at.desc&limit=2000', svcHeaders),
     readRows('reported_messages?select=*&order=created_at.desc&limit=2000', svcHeaders),
+    readRows('reported_comments?select=*&order=created_at.desc&limit=2000', svcHeaders),
   ]);
   if (!userList.ok) {
     return { error: `Supabase ${userList.status}: ${String(userList.text).slice(0, 200)}` };
@@ -212,6 +238,7 @@ export async function loadReportInbox(svcHeaders, { status, type, limit = 50 } =
   const pick = (rows) => (legacy ? rows.filter((r) => r.status === legacy) : rows);
   let posts = [];
   let chats = [];
+  let comments = [];
   if (withExtras && (!wantStatus || legacy)) {
     const postRows = pick(postAll.rows).slice(0, limit);
     const chatRows = pick(chatAll.rows).slice(0, limit);
@@ -224,15 +251,16 @@ export async function loadReportInbox(svcHeaders, { status, type, limit = 50 } =
     }
     posts = postRows.map((r) => postReportToInbox(r, postsById[r.post_id] || null));
     chats = chatRows.map(chatReportToInbox);
+    comments = pick(commentAll.rows).slice(0, limit).map(commentReportToInbox);
   }
 
-  const reports = mergeReports([userList.rows, posts, chats], limit);
-  const { counts, by_type } = countReports(userAll.rows, postAll.rows, chatAll.rows);
+  const reports = mergeReports([userList.rows, posts, chats, comments], limit);
+  const { counts, by_type } = countReports(userAll.rows, postAll.rows, chatAll.rows, commentAll.rows);
   return {
     reports,
     counts,
     by_type,
-    sources: { user_reports: userAll.ok, reported_posts: postAll.ok, reported_messages: chatAll.ok },
+    sources: { user_reports: userAll.ok, reported_posts: postAll.ok, reported_messages: chatAll.ok, reported_comments: commentAll.ok },
   };
 }
 
@@ -261,7 +289,32 @@ export async function updateReportStatus(svcHeaders, rawId, newStatus, reviewer,
   }
   const rows = await r.json().catch(() => []);
   if (Array.isArray(rows) && rows.length === 0) return { error: 'Meldung nicht gefunden', status: 404 };
+  // Whoever reported hears how it ended, once and without names.
+  if (Array.isArray(rows) && rows[0]) await tellReporter(svcHeaders, ref, rows[0], newStatus);
   return { ok: true, ref };
+}
+
+const REPORTED = {
+  post: 'den Beitrag', chat: 'die Nachricht', comment: 'den Kommentar', user: 'deine Meldung',
+};
+
+/** The notice for the person who reported, or null for other states. */
+export function reporterNotice(source, newStatus) {
+  if (newStatus !== 'resolved' && newStatus !== 'dismissed') return null;
+  const what = REPORTED[source] || REPORTED.user;
+  return {
+    title: 'Deine Meldung wurde bearbeitet',
+    body: newStatus === 'resolved'
+      ? `Danke für den Hinweis. Das Team hat ${what} geprüft und etwas unternommen.`
+      : `Danke für den Hinweis. Das Team hat ${what} geprüft und keinen Verstoß gefunden.`,
+  };
+}
+
+async function tellReporter(svcHeaders, ref, row, newStatus) {
+  const notice = reporterNotice(ref.source, newStatus);
+  const who = String(row.reporter_id || row.user_id || '');
+  if (!notice || !(UUID.test(who) || /^user_[0-9a-z_]{4,80}$/i.test(who))) return;
+  await storeNotice(svcHeaders, who, 'system', notice.title, notice.body, { type: 'report_result' });
 }
 
 /** Deletes one report in whichever table it lives. */
@@ -292,7 +345,7 @@ export async function clearReports(svcHeaders, status, type) {
   const extras = !kind || kind === 'content';
   const targets = [
     ['user_reports', [wanted ? `status=eq.${wanted}` : 'id=not.is.null', kind ? `type=eq.${kind}` : ''].filter(Boolean).join('&')],
-    ...(extras ? ['reported_posts', 'reported_messages'].map((t) =>
+    ...(extras ? ['reported_posts', 'reported_messages', 'reported_comments'].map((t) =>
       [t, wanted ? `status=eq.${legacyStatus(wanted)}` : 'id=not.is.null']) : []),
   ];
   const results = await Promise.all(targets.map(async ([table, filter]) => {
@@ -391,4 +444,78 @@ export async function listChatFlags(svcHeaders, { world, status = 'pending', lim
       resolution_notes: m.resolution_note || null,
     })),
   };
+}
+
+/** Stores one report of a comment; the text is read from the database. */
+export async function fileCommentReport(svcHeaders, body, reporter) {
+  const id = String(body?.comment_id || '').trim();
+  if (!UUID.test(id)) return { error: 'Welcher Kommentar? Die Kennung fehlt.', status: 400 };
+  const found = await readRows(
+    `community_post_comments?id=eq.${id}&select=id,post_id,user_id,username,content,community_posts(world)&limit=1`,
+    svcHeaders);
+  if (!found.ok) return { error: 'Das geht gerade nicht. Bitte gleich noch einmal.', status: 502 };
+  const c = found.rows[0];
+  if (!c) return { error: 'Den Kommentar gibt es nicht mehr.', status: 404 };
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/reported_comments`, {
+    method: 'POST',
+    headers: { ...svcHeaders, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+    body: JSON.stringify({
+      comment_id: id,
+      post_id: c.post_id,
+      world: c.community_posts?.world || null,
+      reporter_id: clip(reporter.id, 80),
+      reporter_name: clip(reporter.name, 80) || null,
+      target_user: clip(c.username, 80) || null,
+      author_id: c.user_id || null,
+      content_snapshot: clip(c.content, 4000),
+      reason: REASON_CODES.includes(body.reason) ? body.reason : 'other',
+      notes: clip(body.notes, 500) || null,
+    }),
+  });
+  // 409: the same person has an open report of this comment already.
+  if (r.status === 409) return { ok: true, already: true };
+  if (!r.ok) {
+    console.error('fileCommentReport failed:', r.status);
+    return { error: 'Die Meldung konnte nicht gespeichert werden. Bitte versuch es gleich noch einmal.', status: 502 };
+  }
+  return { ok: true };
+}
+
+const COMMUNITY = {
+  post: { table: 'community_posts', report: 'reported_posts', column: 'post_id', what: 'Beitrag' },
+  comment: { table: 'community_post_comments', report: 'reported_comments', column: 'comment_id', what: 'Kommentar' },
+};
+
+/** The post or comment the team wants to remove, or { error, status }. */
+export async function findCommunityItem(svcHeaders, kind, id) {
+  const cfg = COMMUNITY[kind];
+  if (!cfg || !UUID.test(String(id || ''))) return { error: 'Was soll entfernt werden?', status: 400 };
+  const r = await readRows(`${cfg.table}?id=eq.${id}&select=*&limit=1`, svcHeaders);
+  if (!r.ok) return { error: 'Das geht gerade nicht. Bitte gleich noch einmal.', status: 502 };
+  if (!r.rows[0]) return { error: `Der ${cfg.what} ist schon weg.`, status: 404 };
+  return { row: r.rows[0], what: cfg.what };
+}
+
+/**
+ * Removes a post or comment for everybody, tells the author why and closes
+ * the open reports about it. Rights are checked by the caller.
+ */
+export async function removeCommunityItem(svcHeaders, kind, row, { reason, reviewer }) {
+  const cfg = COMMUNITY[kind];
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${cfg.table}?id=eq.${row.id}`, {
+    method: 'DELETE', headers: { ...svcHeaders, 'Prefer': 'return=representation' },
+  });
+  const gone = r.ok ? await r.json().catch(() => []) : [];
+  if (!Array.isArray(gone) || gone.length === 0) {
+    return { error: 'Das Entfernen hat nicht geklappt. Bitte gleich noch einmal.', status: 502 };
+  }
+  if (row.user_id) {
+    await storeNotice(svcHeaders, String(row.user_id), 'system', `Dein ${cfg.what} wurde entfernt`,
+      `Grund: ${reason}`, { type: 'content_removed' });
+  }
+  const open = await readRows(`${cfg.report}?${cfg.column}=eq.${row.id}&status=in.(open,reviewed)&select=id`, svcHeaders);
+  const prefix = EXTRA_SOURCES[kind].prefix;
+  await Promise.all(open.rows.map((x) =>
+    updateReportStatus(svcHeaders, prefix + x.id, 'resolved', reviewer, `Entfernt: ${reason}`)));
+  return { ok: true, closed: open.rows.length };
 }

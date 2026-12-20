@@ -321,6 +321,23 @@ extension _Widgets2 on _WeltLiveChatScreenState {
                 ],
               ),
               const SizedBox(height: 8),
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                leading: Icon(Icons.schedule_send, color: _hot),
+                title: const Text('Später senden',
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
+                subtitle: Text(
+                    _messageController.text.trim().isEmpty
+                        ? 'Geplante Nachrichten ansehen. Zum Planen zuerst '
+                            'eine Nachricht schreiben.'
+                        : 'Deine Nachricht geht zur gewählten Zeit raus.',
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 14)),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  _showScheduleMessageDialog();
+                },
+              ),
             ],
           ),
         ),

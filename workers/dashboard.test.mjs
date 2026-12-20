@@ -104,8 +104,8 @@ test('clearing reports only touches what the filter shows', async () => {
   assert.equal(bugs.calls.length, 1);
   assert.match(bugs.calls[0].url, /user_reports\?status=eq\.open&type=eq\.bug/);
   const content = await withFetch(() => json([{ id: 1 }]), () => clearReports({}, 'open', 'content'));
-  assert.equal(content.calls.length, 3);
-  assert.equal(content.result.deleted, 3);
+  assert.equal(content.calls.length, 4);
+  assert.equal(content.result.deleted, 4);
   const half = await withFetch((c) => (c.url.includes('reported_posts') ? new Response('', { status: 500 }) : json([{ id: 1 }])),
     () => clearReports({}, 'all', 'all'));
   assert.equal(half.result.status, 502);

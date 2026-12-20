@@ -16,6 +16,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/chat/chat_image_pick.dart';
 import '../../services/chat/chat_theme_service.dart';
 import '../../services/chat/private_room_service.dart';
+import '../../services/chat/user_block_service.dart';
 import '../../services/cloudflare_api_service.dart';
 import '../../services/live_room.dart' show openPrivateLive;
 import '../../services/live_tools.dart' show privateLevelName;
@@ -63,11 +64,15 @@ class PrivateRoomsScreen extends StatefulWidget {
     required this.world,
     this.startWith,
     this.service,
+    this.embedded = false,
   });
 
   final String world;
   final PrivateRoomMember? startWith;
   final PrivateRoomService? service;
+
+  /// Shown as a tab of the community page: no own title bar.
+  final bool embedded;
 
   @override
   State<PrivateRoomsScreen> createState() => _PrivateRoomsScreenState();
@@ -91,6 +96,7 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
   @override
   void initState() {
     super.initState();
+    UserBlockService.instance.load().ignore();
     _load();
     if (widget.startWith != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -300,7 +306,7 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
   @override
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'direct_messages',
-        page: true,
+        page: !widget.embedded,
         child: _openPage(context),
       );
 
@@ -308,12 +314,15 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
     final s = _style;
     return Scaffold(
       backgroundColor: s.pageTone,
-      appBar: AppBar(
-        backgroundColor: s.pageTone,
-        foregroundColor: Colors.white,
-        title: const Text('Private Räume'),
-      ),
+      appBar: widget.embedded
+          ? null
+          : AppBar(
+              backgroundColor: s.pageTone,
+              foregroundColor: Colors.white,
+              title: const Text('Private Räume'),
+            ),
       floatingActionButton: FloatingActionButton.extended(
+        heroTag: 'private_${widget.world}',
         backgroundColor: s.ownBubble.first,
         foregroundColor: Colors.white,
         onPressed: _me == null ? null : () => _create(),
@@ -1104,7 +1113,12 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
         ),
         Column(children: [
           if (_live > 0) _liveBanner(s),
-          Expanded(child: _list(s, me, theme)),
+          Expanded(
+            child: ListenableBuilder(
+              listenable: UserBlockService.instance,
+              builder: (_, __) => _list(s, me, theme),
+            ),
+          ),
           VoiceSendStatusBar(sender: _voice),
           ChatFloatingBar(
             style: s,
@@ -1175,14 +1189,17 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
           'Mitglieder und der Haupt-Admin. Nachrichten verschwinden nach '
           '6 Stunden.');
     }
+    final shown = UserBlockService.instance
+        .filterMessages(_messages)
+        .toList(growable: false);
     return ListView.builder(
       controller: _scroll,
       padding: const EdgeInsets.fromLTRB(4, 12, 4, 12),
-      itemCount: _messages.length,
+      itemCount: shown.length,
       itemBuilder: (_, i) {
-        final m = _messages[i];
-        final prev = i > 0 ? _messages[i - 1] : null;
-        final next = i + 1 < _messages.length ? _messages[i + 1] : null;
+        final m = shown[i];
+        final prev = i > 0 ? shown[i - 1] : null;
+        final next = i + 1 < shown.length ? shown[i + 1] : null;
         final grouped = prev != null &&
             prev['user_id']?.toString() == m['user_id']?.toString();
         return ChatMessageBubble(

@@ -5,11 +5,15 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../models/community_post.dart';
+import '../services/chat/user_block_service.dart';
+import '../services/community_moderation.dart';
 import '../services/community_service.dart';
+import '../services/my_role.dart';
 import '../utils/wb_error_text.dart';
 import '../utils/wb_toast.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
+import 'community_safety.dart';
 import 'wb_empty_text.dart';
 import '../services/achievement_service.dart';
 
@@ -85,8 +89,10 @@ class _CommunityActionsBarState extends State<CommunityActionsBar> {
       builder: (_) => _CommentSheet(
         post: widget.post,
         accent: widget.accent,
-        onCommentAdded: () {
-          if (mounted) setState(() => _comments++);
+        onCountChanged: (by) {
+          if (mounted) {
+            setState(() => _comments = (_comments + by).clamp(0, 1 << 31));
+          }
         },
       ),
     );
@@ -153,12 +159,12 @@ class _ActionButton extends StatelessWidget {
 class _CommentSheet extends StatefulWidget {
   final CommunityPost post;
   final Color accent;
-  final VoidCallback onCommentAdded;
+  final ValueChanged<int> onCountChanged;
 
   const _CommentSheet({
     required this.post,
     required this.accent,
-    required this.onCommentAdded,
+    required this.onCountChanged,
   });
 
   @override
@@ -169,17 +175,123 @@ class _CommentSheetState extends State<_CommentSheet> {
   final _service = CommunityService();
   final _ctrl = TextEditingController();
   List<Map<String, dynamic>> _comments = [];
+  static final _blocks = UserBlockService.instance;
   bool _loading = true;
   bool _sending = false;
 
   @override
   void initState() {
     super.initState();
+    _blocks.addListener(_onBlocks);
+    _blocks.load().ignore();
     _load();
+  }
+
+  void _onBlocks() {
+    if (mounted) setState(() {});
+  }
+
+  static String _nameOf(Map<String, dynamic> c) =>
+      (c['username'] ?? c['profiles']?['username'] ?? 'Anonym').toString();
+
+  void _menu(Map<String, dynamic> c) {
+    final id = '${c['id'] ?? ''}';
+    final author = c['user_id']?.toString();
+    final mine = author != null && author == _service.userId;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: const Color(0xFF15161A),
+      shape: const WBSlabShape(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheet) {
+        Widget item(IconData icon, String label, VoidCallback run) => ListTile(
+              leading: Icon(icon, color: Colors.white70),
+              title: Text(label,
+                  style: const TextStyle(color: Colors.white, fontSize: 16)),
+              onTap: () {
+                Navigator.pop(sheet);
+                run();
+              },
+            );
+        return SafeArea(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            if (mine)
+              item(Icons.delete_outline, 'Löschen', () => _delete(id))
+            else ...[
+              item(Icons.flag_outlined, 'Melden', () => _report(id)),
+              item(Icons.block, '${_nameOf(c)} blockieren',
+                  () => confirmAndBlock(context, id: author, name: _nameOf(c))),
+              if (MyRole.instance.isTeam)
+                item(Icons.delete_outline, 'Als Team entfernen',
+                    () => _remove(id)),
+            ],
+          ]),
+        );
+      },
+    );
+  }
+
+  Future<void> _delete(String id) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (c) => WBAlertDialog(
+        title: const Text('Kommentar löschen?'),
+        content: const Text('Der Kommentar wird für alle dauerhaft gelöscht.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Abbrechen')),
+          TextButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('Löschen')),
+        ],
+      ),
+    );
+    if (yes != true) return;
+    try {
+      await _service.deleteComment(id);
+      _gone(id);
+    } catch (e) {
+      if (mounted) WBToast.error(context, wbErrorText(e));
+    }
+  }
+
+  void _gone(String id) {
+    widget.onCountChanged(-1);
+    if (!mounted) return;
+    setState(() =>
+        _comments = _comments.where((c) => '${c['id']}' != id).toList());
+    WBToast.success(context, 'Kommentar entfernt');
+  }
+
+  Future<void> _report(String id) async {
+    final reason = await askReportReason(context, 'den Kommentar');
+    if (reason == null) return;
+    final problem = await const CommunityModeration().reportComment(id, reason);
+    if (!mounted) return;
+    if (problem == null) {
+      WBToast.success(context, 'Danke, die Meldung ist angekommen.');
+    } else {
+      WBToast.error(context, problem);
+    }
+  }
+
+  Future<void> _remove(String id) async {
+    final reason = await askRemoveReason(context, 'Kommentar');
+    if (reason == null) return;
+    final problem =
+        await const CommunityModeration().remove('comment', id, reason);
+    if (problem == null) {
+      _gone(id);
+    } else if (mounted) {
+      WBToast.error(context, problem);
+    }
   }
 
   @override
   void dispose() {
+    _blocks.removeListener(_onBlocks);
     _ctrl.dispose();
     super.dispose();
   }
@@ -212,7 +324,7 @@ class _CommentSheetState extends State<_CommentSheet> {
     try {
       await _service.commentOnPost(widget.post.id, text);
       _ctrl.clear();
-      widget.onCommentAdded();
+      widget.onCountChanged(1);
       await _load();
     } catch (e) {
       if (mounted) WBToast.error(context, wbErrorText(e));
@@ -224,6 +336,7 @@ class _CommentSheetState extends State<_CommentSheet> {
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+    final shown = _blocks.filterMessages(_comments).toList(growable: false);
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: DraggableScrollableSheet(
@@ -252,7 +365,7 @@ class _CommentSheetState extends State<_CommentSheet> {
             Expanded(
               child: _loading
                   ? const WBListLoading()
-                  : _comments.isEmpty
+                  : shown.isEmpty
                       ? Center(
                           child: _failed
                               ? TextButton(
@@ -267,29 +380,44 @@ class _CommentSheetState extends State<_CommentSheet> {
                       : ListView.builder(
                           controller: scrollCtrl,
                           padding: const EdgeInsets.all(16),
-                          itemCount: _comments.length,
+                          itemCount: shown.length,
                           itemBuilder: (_, i) {
-                            final c = _comments[i];
-                            final user = (c['username'] ??
-                                    c['profiles']?['username'] ??
-                                    'Anonym')
-                                .toString();
+                            final c = shown[i];
+                            final user = _nameOf(c);
                             final body =
                                 (c['content'] ?? c['comment'] ?? '').toString();
                             return Padding(
-                              padding: const EdgeInsets.only(bottom: 14),
-                              child: Column(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(user,
-                                      style: TextStyle(
-                                          color: widget.accent,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 14)),
-                                  const SizedBox(height: 2),
-                                  Text(body,
-                                      style: const TextStyle(
-                                          color: Colors.white70, fontSize: 14)),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 12),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(user,
+                                              style: TextStyle(
+                                                  color: widget.accent,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 14)),
+                                          const SizedBox(height: 2),
+                                          Text(body,
+                                              style: const TextStyle(
+                                                  color: Colors.white70,
+                                                  fontSize: 14)),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Mehr',
+                                    icon: const Icon(Icons.more_vert,
+                                        color: Colors.white60, size: 20),
+                                    onPressed: () => _menu(c),
+                                  ),
                                 ],
                               ),
                             );

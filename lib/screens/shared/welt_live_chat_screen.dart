@@ -375,6 +375,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
   void initState() {
     super.initState();
     ChatThemeService.instance.load(_w);
+    if (!_isPreview) unawaited(UserBlockService.instance.load());
     MyRole.instance.addListener(_onRole);
     if (!_isPreview) unawaited(MyRole.instance.refresh());
 

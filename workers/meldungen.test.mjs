@@ -161,6 +161,7 @@ test('done and dismiss change the right table with its own words', async () => {
   const fake = fakeSupabase({
     reported_posts: () => new Response(JSON.stringify([{ id: U2 }])),
     reported_messages: () => new Response('[]'),
+    reported_comments: () => new Response('[]'),
     user_reports: () => new Response(JSON.stringify([{ id: U1 }])),
   });
   await withFetch(fake, async () => {

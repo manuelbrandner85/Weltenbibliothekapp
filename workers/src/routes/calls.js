@@ -8,6 +8,7 @@ import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { sendDataToProfiles } from '../lib/push.js';
 import { roomAdminJwt } from '../lib/live_lead.js';
 import { profileForUid } from '../lib/actor.js';
+import { notBlocked } from '../lib/blocks.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const RING_SECONDS = 45;
@@ -220,12 +221,16 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
           if (!ok.success) return errorResponse('Zu viele Anrufe in kurzer Zeit. Bitte warte eine Minute.', 429);
         }
       }
+      // People who blocked the caller are left out. The answer is the same as
+      // for anybody else who cannot be reached.
+      const free = await notBlocked(env, me, targets);
+      if (free.length === 0) return errorResponse('Diese Person ist gerade nicht erreichbar.', 409);
       let call;
       if (path === '/api/call/start') {
-        call = await rpc(env, 'call_start', { p_me: me, p_targets: targets, p_video: body?.video === true });
+        call = await rpc(env, 'call_start', { p_me: me, p_targets: free, p_video: body?.video === true });
       } else {
         if (!UUID_RE.test(callId)) return errorResponse('Kein Anruf.', 400);
-        call = await rpc(env, 'call_invite', { p_me: me, p_call: callId, p_targets: targets });
+        call = await rpc(env, 'call_invite', { p_me: me, p_call: callId, p_targets: free });
       }
       if (!call || call.error) return errorResponse(call?.error || BUSY, 409);
       const added = Array.isArray(call.added) ? call.added : null;

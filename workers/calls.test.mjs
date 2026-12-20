@@ -73,6 +73,7 @@ test('start asks the database and reports who rings', async () => {
   const calls = [];
   globalThis.fetch = async (url, init) => {
     if (/\/(profiles|user_restrictions)\?/.test(String(url))) return new Response('[]');
+    if (String(url).endsWith('/rpc/not_blocked_by')) return Response.json([YOU]);
     calls.push(String(url));
     assert.ok(String(url).endsWith('/rest/v1/rpc/call_start'), String(url));
     const args = JSON.parse(init.body);
@@ -91,6 +92,23 @@ test('start asks the database and reports who rings', async () => {
   // Without the push secret nobody is reached, and nothing pretends so.
   assert.equal(body.reached, 0);
   assert.equal(calls.length, 1);
+});
+
+test('who blocked the caller does not ring, and nobody learns why', async () => {
+  const calls = [];
+  globalThis.fetch = async (url) => {
+    if (/\/(profiles|user_restrictions)\?/.test(String(url))) return new Response('[]');
+    calls.push(String(url));
+    return Response.json([]);
+  };
+  const res = await worker.fetch(new Request('https://w.test/api/call/start', {
+    method: 'POST',
+    headers: { 'X-Supabase-Token': await token(ME) },
+    body: JSON.stringify({ to: [YOU] }),
+  }), env(), ctx);
+  assert.equal(res.status, 409);
+  assert.doesNotMatch((await res.json()).error, /blockier/i);
+  assert.equal(calls.some((u) => u.includes('call_start')), false);
 });
 
 test('a refused start comes back as a clear message', async () => {

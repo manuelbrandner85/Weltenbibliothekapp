@@ -39,6 +39,7 @@ import '../../services/activity_heatmap_service.dart'; // 🔥 M2
 import '../../services/admin_access.dart';
 import '../../services/admin_work_counter.dart';
 import '../../services/cloudflare_api_service.dart';
+import '../../services/community_moderation.dart';
 import '../../services/health_check_service.dart';
 import '../../services/push_notification_helper.dart';
 import '../../services/storage_service.dart';
@@ -50,6 +51,7 @@ import '../../services/remote_switches.dart';
 import '../../widgets/wb/wb_remote_notice.dart';
 import '../../services/update_manifest.dart' show UpdateRollout;
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/community_safety.dart' show askRemoveReason;
 import '../../widgets/responsive_web_container.dart';
 import '../../services/unified_knowledge_service.dart';
 import '../wissen/wissen_luecken_section.dart';

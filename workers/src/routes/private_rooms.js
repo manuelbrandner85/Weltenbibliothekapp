@@ -10,6 +10,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 import { privateLiveCount, privateRpc as rpc, syncPrivateLive } from '../lib/private_live.js';
 import { cleanTargets } from './calls.js';
+import { notBlocked } from '../lib/blocks.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const BUSY = 'Private Räume sind gerade nicht erreichbar. Bitte gleich noch einmal.';
@@ -131,7 +132,8 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
       if (!name) return errorResponse('Bitte gib dem Raum einen Namen.', 400);
       const world = WORLDS.includes(body?.world) ? body.world : 'materie';
       const res = await rpc(env, 'private_room_create', {
-        p_me: me, p_name: name, p_world: world, p_members: cleanTargets(body?.members, 19),
+        p_me: me, p_name: name, p_world: world,
+        p_members: await notBlocked(env, me, cleanTargets(body?.members, 19)),
       });
       return answer(res) || jsonResponse({ room: res.room });
     }
@@ -141,7 +143,8 @@ export async function handlePrivateRoomRoutes(request, env, ctx, url, path, meth
     if (path === '/api/private/invite') {
       const members = cleanTargets(body?.members, 19);
       if (members.length === 0) return errorResponse('Wen möchtest du einladen?', 400);
-      const res = await rpc(env, 'private_room_invite', { p_me: me, p_room: room, p_members: members });
+      // Same answer as for anybody who cannot be reached: a block stays private.
+      const res = await rpc(env, 'private_room_invite', { p_me: me, p_room: room, p_members: await notBlocked(env, me, members) });
       return answer(res) || jsonResponse({ room: res.room });
     }
     if (path === '/api/private/respond') {

@@ -458,6 +458,28 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     }
   }
 
+  /// Reports whose author id is the sign-in, not the profile.
+  static const _bySignIn = {
+    'chat_message',
+    'community_post',
+    'community_comment',
+  };
+
+  /// Removes a reported post or comment; the worker checks the rank, tells
+  /// the author and closes the reports about it.
+  Future<void> _removeReported(Map<String, dynamic> r) async {
+    final post = _contextOf(r)['kind'] == 'community_post';
+    final reason =
+        await askRemoveReason(context, post ? 'Beitrag' : 'Kommentar');
+    if (reason == null || !mounted) return;
+    final problem = await const CommunityModeration()
+        .remove(post ? 'post' : 'comment', '${r['target_id']}', reason);
+    if (!mounted) return;
+    _say(problem ?? 'Entfernt. Die Meldung ist abgeschlossen.',
+        ok: problem == null);
+    if (problem == null) _load();
+  }
+
   Future<void> _muteReported(Map<String, dynamic> r) async {
     final c = _contextOf(r);
     final name = '${c['author'] ?? 'Diese Person'}';
@@ -471,7 +493,7 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
     if (reason == null || !mounted) return;
     try {
       await AdminDashboardApi.mute('${c['author_id']}',
-          reason: reason, signInId: c['kind'] == 'chat_message');
+          reason: reason, signInId: _bySignIn.contains(c['kind']));
       _say('$name ist für 24 Stunden stumm.');
     } catch (e) {
       _say(_adminErr(e, what: 'Das Stummschalten'), ok: false);
@@ -541,6 +563,14 @@ class _ReportsInboxTabState extends State<_ReportsInboxTab> {
       if (c['kind'] == 'chat_message' && '${r['target_id'] ?? ''}'.isNotEmpty)
         _actBtn(Icons.delete_rounded, 'Nachricht löschen',
             () => run(() => _deleteReported(r))),
+      if ((c['kind'] == 'community_post' || c['kind'] == 'community_comment') &&
+          '${r['target_id'] ?? ''}'.isNotEmpty)
+        _actBtn(
+            Icons.delete_rounded,
+            c['kind'] == 'community_post'
+                ? 'Beitrag entfernen'
+                : 'Kommentar entfernen',
+            () => run(() => _removeReported(r))),
       if (hasId)
         _actBtn(Icons.volume_off_rounded, '24 Stunden stummschalten',
             () => run(() => _muteReported(r))),

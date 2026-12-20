@@ -2,10 +2,12 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 import { proxyToSupabase } from '../lib/supabase.js';
 import { requireAdmin, verifyAnonJwt } from '../lib/auth.js';
-import { UUID_RE, allowed, clampInt, pgValue, resolveActor } from '../lib/actor.js';
-import { canonicalUserId, checkOutranks, logAudit } from '../lib/admin-helpers.js';
+import { UUID_RE, allowed, clampInt, pgValue, profileForUid, resolveActor } from '../lib/actor.js';
+import { canonicalUserId, checkOutranks, logAudit, outOfReach } from '../lib/admin-helpers.js';
 import { rateLimitKey } from '../../media.mjs';
-import { chatFlagId, fileChatReport, listChatFlags, updateReportStatus } from '../lib/reports.js';
+import {
+  chatFlagId, fileChatReport, fileCommentReport, findCommunityItem, listChatFlags, removeCommunityItem, updateReportStatus,
+} from '../lib/reports.js';
 
 // AI gateway functions the app may call (POST /api/ai/<name>).
 const GATEWAY_AI_PATHS = new Set(['auto-tag', 'recommendations', 'suggestions', 'similar', 'trending', 'autocomplete']);
@@ -167,6 +169,44 @@ export async function handleMiscRoutes(request, env, ctx, url, path, method) {
           const saved = await fileChatReport(svcHeaders, body, reporter);
           if (saved.error) return errorResponse(saved.error, saved.status);
           return jsonResponse({ success: true, message: 'Content flagged', flag_id: saved.flag_id, already: saved.already === true });
+        }
+        // POST /api/moderation/report-comment { comment_id, reason } -- a
+        // signed-in member reports a comment.
+        if (method === 'POST' && path === '/api/moderation/report-comment') {
+          const actor = await resolveActor(request, env);
+          if (!actor) return errorResponse('Bitte melde dich an, um etwas zu melden.', 401);
+          const saved = await fileCommentReport(svcHeaders, await request.json().catch(() => ({})),
+            { id: actor.uid, name: actor.username });
+          if (saved.error) return errorResponse(saved.error, saved.status);
+          return jsonResponse({ success: true, already: saved.already === true });
+        }
+        // POST /api/moderation/remove-content { kind: post|comment, id, reason }
+        // -- the team removes something of a person below its own rank.
+        if (method === 'POST' && path === '/api/moderation/remove-content') {
+          const auth = await requireAdmin(request, env);
+          if (auth.response) return auth.response;
+          if (auth.caller.role === 'content_editor') return errorResponse('Das dürfen nur Moderatoren und Admins.', 403);
+          const body = await request.json().catch(() => ({}));
+          const reason = String(body.reason || '').trim().slice(0, 300);
+          if (reason.length < 3) return errorResponse('Bitte gib einen Grund an.', 400);
+          const item = await findCommunityItem(svcHeaders, body.kind, body.id);
+          if (item.error) return errorResponse(item.error, item.status);
+          const author = item.row.user_id ? await profileForUid(env, String(item.row.user_id)) : null;
+          if (item.row.user_id && !author?.id && !auth.caller.isRootAdmin) {
+            return errorResponse('Der Rang der Person ließ sich nicht prüfen. Bitte gleich noch einmal.', 503);
+          }
+          if (author && outOfReach(auth.caller, author.role, author.id)) {
+            return errorResponse('Das darf nur jemand mit höherem Rang entfernen.', 403);
+          }
+          const done = await removeCommunityItem(svcHeaders, body.kind, item.row, { reason, reviewer: auth.caller.username });
+          if (done.error) return errorResponse(done.error, done.status);
+          logAudit(svcHeaders, {
+            admin_username: auth.caller.username, action: `community_${body.kind}_remove`,
+            target_id: author?.id || item.row.user_id || null,
+            target_username: item.row.username || item.row.author || null, world: item.row.world || null,
+            details: { reason, id: item.row.id, text: String(item.row.content || '').slice(0, 500) },
+          });
+          return jsonResponse({ success: true, closed_reports: done.closed });
         }
         // POST /api/moderation/pin { room_id, message_id, preview, off } --
         // pins a chat message for everybody, or takes the pin away.
