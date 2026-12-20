@@ -207,7 +207,8 @@ final protokolle = <OriginalEintrag>[
     kurz: 'Ein Augenzeuge berichtet 1698 von einem Spuk in Neuengland',
     bild: 'wissen_vorhang/lithobolia.webp',
     bildText: 'Titelblatt der Schrift Lithobolia',
-    erzaehlt: 'Ein Vierteljahr lang flogen Steine auf ein Haus, von einer unsichtbaren '
+    erzaehlt:
+        'Ein Vierteljahr lang flogen Steine auf ein Haus, von einer unsichtbaren '
         'Hand geworfen.',
     belegt: 'Richard Chamberlain wohnte selbst in dem Haus in New Hampshire '
         'und schrieb auf, was er sah. Die Schrift erschien 1698 in London. '
