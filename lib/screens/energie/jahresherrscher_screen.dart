@@ -87,11 +87,11 @@ class JahresherrscherScreen extends StatelessWidget {
             for (final j in profektionsjahre(geburt, alter, aszendent: asc))
               ZeichenZeile(
                 'ab ${j.beginn.day}.${j.beginn.month}.${j.beginn.year}\n'
-                'mit ${j.alter} ${j.alter == 1 ? 'Jahr' : 'Jahren'}',
+                    'mit ${j.alter} ${j.alter == 1 ? 'Jahr' : 'Jahren'}',
                 '${j.haus}. Haus'
-                '${j.herrscher == null ? '' : ', ${jahresherrscherNamen[j.herrscher!]}'}'
-                '${j.alter == alter ? ' (jetzt)' : ''}\n'
-                '${houseFor(j.haus)!.keyTopic}',
+                    '${j.herrscher == null ? '' : ', ${jahresherrscherNamen[j.herrscher!]}'}'
+                    '${j.alter == alter ? ' (jetzt)' : ''}\n'
+                    '${houseFor(j.haus)!.keyTopic}',
                 stark: j.alter == alter,
               ),
           ]),
