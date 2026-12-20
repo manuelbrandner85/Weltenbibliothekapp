@@ -92,7 +92,10 @@ class _RechenwegBoxState extends State<RechenwegBox> {
       ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
+        // Own Material: the box colour would hide the touch effect.
+        child: Material(
+          type: MaterialType.transparency,
+          child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 14),
           childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
           iconColor: accent,
@@ -145,6 +148,7 @@ class _RechenwegBoxState extends State<RechenwegBox> {
               style: TextStyle(color: Colors.white60, fontSize: 13),
             ),
           ],
+        ),
         ),
       ),
     );
