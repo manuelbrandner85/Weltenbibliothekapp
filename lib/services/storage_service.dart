@@ -614,7 +614,7 @@ class StorageService {
     if (newStreak < 1) newStreak = 1;
     final newLongestStreak =
         newStreak > progress.longestStreak ? newStreak : progress.longestStreak;
-    await saveSpiritProgress(SpiritProgress(
+    final next = SpiritProgress(
       totalPoints: newTotalPoints,
       currentLevel: newLevel,
       pointsToNextLevel: pointsToNext,
@@ -623,7 +623,15 @@ class StorageService {
       currentStreak: newStreak,
       longestStreak: newLongestStreak,
       lastActivityDate: now,
-    ));
+    );
+    // Points are added in passing, mostly without anybody waiting: when the
+    // phone's storage is not ready, the page must go on. The new total already
+    // counts for this session and is written with the next points.
+    try {
+      await saveSpiritProgress(next);
+    } catch (e) {
+      if (kDebugMode) debugPrint('Points not stored yet: $e');
+    }
   }
 
   // ═══════════════════════════════════════════════════════════
