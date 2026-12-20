@@ -118,9 +118,9 @@ class SymbolDetailScreen extends StatelessWidget {
             const SizedBox(height: 16),
             SymbolHinweis(!s.rechtshinweis
                 ? symbolOhneBild
-                : s.ohneBild
-                    ? symbolRechtshinweis
-                    : symbolRechtshinweisAlt),
+                : s.id == 'swastika'
+                    ? symbolRechtshinweisAlt
+                    : symbolRechtshinweis),
           ],
           SymbolAbschnitt('Bedeutung', s.bedeutung),
           SymbolAbschnitt('Herkunft', s.herkunft),
@@ -143,8 +143,8 @@ class SymbolDetailScreen extends StatelessWidget {
               ]);
             }),
           ],
-          // The page of origins shows pictures, so it stays closed for signs
-          // that are described without one.
+          // The page of origins finds pictures by itself, so it stays closed
+          // for signs that need a chosen one.
           if (!s.ohneBild && !s.rechtshinweis) ...[
             const SizedBox(height: 14),
             SymbolUrsprungKnopf(s.name),

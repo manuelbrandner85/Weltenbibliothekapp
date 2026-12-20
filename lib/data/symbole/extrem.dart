@@ -27,7 +27,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['verboten', 'nationalsozialismus', '86a'],
     wiki: 'Swastika',
     wikidata: 'Q45513',
-    ohneBild: true,
+    bild: Symbolbild(
+      'U-505 Reichskriegsflagge handover.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/U-505_Reichskriegsflagge_handover.jpg/500px-U-505_Reichskriegsflagge_handover.jpg',
+      urheber: 'U.S. Navy',
+      lizenz: 'Public domain',
+      zeigt: 'Die erbeutete Kriegsfahne des U-Boots U 505 wird im Mai 1945 in den USA übergeben',
+      foto: true,
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -48,7 +57,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['verboten', 'runen', '86a'],
     wiki: 'Schutzstaffel',
     wikidata: 'Q44687',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Torpedo Schreibmaschine German typewriter with Nazi Germany doppelte Siegrunen SS bolts sign symbol key Ikke rør pga koronavirus Lofoten Krigsminnemuseum WWII Museum Norway 2022IMG 8114.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Torpedo_Schreibmaschine_German_typewriter_with_Nazi_Germany_doppelte_Siegrunen_SS_bolts_sign_symbol_key_Ikke_r%C3%B8r_pga_koronavirus_Lofoten_Krigsminnemuseum_WWII_Museum_Norway_2022IMG_8114.jpg/500px-thumbnail.jpg',
+      urheber: 'Wolfmann',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Schreibmaschine im Kriegsmuseum der Lofoten in Norwegen. Die SS ließ sich eine eigene Taste mit ihrem Abzeichen einbauen',
+      foto: true,
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -70,7 +88,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['wewelsburg', 'sigrune', '86a'],
     wiki: 'Schwarze Sonne',
     wikidata: 'Q69264',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Schwarze Sonne Obergruppenführersaal (SS Generals\' Hall).jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Schwarze_Sonne_Obergruppenf%C3%BChrersaal_%28SS_Generals%27_Hall%29.jpg/500px-Schwarze_Sonne_Obergruppenf%C3%BChrersaal_%28SS_Generals%27_Hall%29.jpg',
+      urheber: 'Sunnydog',
+      lizenz: 'Public domain',
+      zeigt: 'Das Bodenornament im Nordturm der Wewelsburg, heute Teil der Gedenkstätte',
+      foto: true,
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -92,7 +119,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['rune', 'verboten', '86a'],
     wiki: 'Wiking-Jugend',
     wikidata: 'Q883437',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Book cover with the Odal rune.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Book_cover_with_the_Odal_rune.jpg/500px-Book_cover_with_the_Odal_rune.jpg',
+      urheber: 'Schaij',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Buch aus der NS-Zeit von 1938, herausgegeben vom Amt des Reichsbauernführers',
+      foto: true,
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -115,7 +151,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['verboten', 'rassismus', '86a'],
     wiki: 'White Power',
     wikidata: 'Q27204840',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Aryan Guard 2009-03-21.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Aryan_Guard_2009-03-21.jpg/500px-Aryan_Guard_2009-03-21.jpg',
+      urheber: 'Robert Thivierge',
+      lizenz: 'CC BY-SA 3.0',
+      zeigt: 'Neonazis marschieren 2009 mit schwarzen Fahnen durch Calgary in Kanada',
+      foto: true,
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -136,7 +181,15 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['wolf', 'jagd', '86a'],
     wiki: 'Wolfsangel',
     wikidata: 'Q1753856',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Wolfsangel Grenzstein.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/7/76/Wolfsangel_Grenzstein.jpg',
+      urheber: 'Axel Hindemith',
+      lizenz: 'Public domain',
+      zeigt: 'Alter Grenzstein im Deister bei Hannover',
+      foto: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -160,7 +213,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['88', '18', 'code'],
     wiki: 'Rechtsextreme Symbole und Zeichen',
     wikidata: 'Q4481602',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Elektrostal. Parking No 19. img 046.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Elektrostal._Parking_No_19._img_046.jpg/500px-Elektrostal._Parking_No_19._img_046.jpg',
+      urheber: 'Dmitry Makeev',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Schmiererei an einer Garage in Russland, 2020',
+      foto: true,
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -180,7 +242,15 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['terror', 'verboten', 'fahne'],
     wiki: 'Islamischer Staat (Terrororganisation)',
     wikidata: 'Q2429253',
-    ohneBild: true,
+    bild: Symbolbild(
+      'LTC Rod Coffey, 2nd Cavalry Regiment, with captured ISIS flag in Iraq, March 2008.jpg',
+      klein:
+          'https://upload.wikimedia.org/wikipedia/commons/0/04/LTC_Rod_Coffey%2C_2nd_Cavalry_Regiment%2C_with_captured_ISIS_flag_in_Iraq%2C_March_2008.jpg',
+      urheber: 'U.S. Army',
+      lizenz: 'Public domain',
+      zeigt: 'Ein US-Soldat mit einer erbeuteten Fahne im Irak, März 2008',
+      foto: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -204,7 +274,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['reichsbürger', 'kaiserreich', 'fahne'],
     wiki: 'Reichskriegsflagge',
     wikidata: 'Q527072',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Reichskriegsflagge (Imperial War Flag), Germany, c. 1917 - Braunschweigisches Landesmuseum - DSC04749.JPG',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Reichskriegsflagge_%28Imperial_War_Flag%29%2C_Germany%2C_c._1917_-_Braunschweigisches_Landesmuseum_-_DSC04749.JPG/500px-Reichskriegsflagge_%28Imperial_War_Flag%29%2C_Germany%2C_c._1917_-_Braunschweigisches_Landesmuseum_-_DSC04749.JPG',
+      urheber: 'Daderot',
+      lizenz: 'Public domain',
+      zeigt: 'Fahne aus dem Kaiserreich, um 1917, im Braunschweigischen Landesmuseum',
+      foto: true,
+      gross: true,
+    ),
     rechtshinweis: true,
   ),
   Symbolzeichen(
@@ -227,7 +306,16 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['südstaaten', 'sklaverei', 'rassismus'],
     wiki: 'Kriegsflaggen der Konföderierten Staaten von Amerika',
     wikidata: 'Q1788743',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Fort McAllister battle flag, GA, US.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fort_McAllister_battle_flag%2C_GA%2C_US.jpg/500px-Fort_McAllister_battle_flag%2C_GA%2C_US.jpg',
+      urheber: 'Jud McCranie',
+      lizenz: 'CC BY-SA 4.0',
+      zeigt: 'Fahne einer Einheit aus Georgia von 1863, ausgestellt in Fort McAllister',
+      foto: true,
+      gross: true,
+    ),
   ),
   Symbolzeichen(
     id: 'extrem_graue_woelfe',
@@ -248,7 +336,15 @@ const symboleExtrem = <Symbolzeichen>[
     such: ['türkei', 'nationalismus', 'leisefuchs'],
     wiki: 'Graue Wölfe',
     wikidata: 'Q116467884',
-    ohneBild: true,
+    bild: Symbolbild(
+      'Wolfsgruß Graue Woelfe.jpg',
+      klein:
+          'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Wolfsgru%C3%9F_Graue_Woelfe.jpg/500px-Wolfsgru%C3%9F_Graue_Woelfe.jpg',
+      urheber: 'Canlanma',
+      lizenz: 'CC BY-SA 3.0',
+      zeigt: 'Die Handhaltung, aufgenommen 2010',
+      foto: true,
+    ),
   ),
   Symbolzeichen(
     id: 'anarchie',

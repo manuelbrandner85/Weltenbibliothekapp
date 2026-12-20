@@ -108,6 +108,30 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('slim line keeps the button while writing', (tester) async {
+      var joined = 0;
+      Widget head({required bool compact}) => LiveStreamHeader(
+            world: 'energie',
+            accent: const Color(0xFFEBBE3A),
+            present: const [],
+            next: null,
+            now: now,
+            compact: compact,
+            onJoin: () => joined++,
+            onDates: () {},
+          );
+      await pump(tester, head(compact: false));
+      final full = tester.getSize(find.byType(LiveStreamHeader)).height;
+      await pump(tester, head(compact: true));
+      final slim = tester.getSize(find.byType(LiveStreamHeader)).height;
+      expect(slim, lessThan(full * 0.6));
+      expect(tester.getSize(find.byType(FilledButton)).height,
+          greaterThanOrEqualTo(48));
+      await tester.tap(find.text('Live starten'));
+      expect(joined, 1);
+      expect(find.text('Termin planen'), findsNothing);
+    });
+
     testWidgets('LIVE sign when people are there', (tester) async {
       final handle = tester.ensureSemantics();
       await pump(

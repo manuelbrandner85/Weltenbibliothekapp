@@ -109,22 +109,19 @@ void main() {
       }
     });
 
-    test('verbotene Kennzeichen stehen ohne Bild und Zeichen da', () {
+    test('verbotene Kennzeichen nur als Foto mit Beschreibung und Hinweis', () {
       for (final id in [
         'extrem_hakenkreuz', 'extrem_ss', 'extrem_sonne', 'extrem_odal', //
-        'extrem_keltenkreuz', 'extrem_is', 'wolfsangel',
+        'extrem_keltenkreuz', 'extrem_is', 'wolfsangel', 'extrem_zahlen',
+        'extrem_reichsflagge',
       ]) {
-        final s = symbolNachId(id)!;
-        expect(s.ohneBild, isTrue, reason: id);
-        expect(s.rechtshinweis, isTrue, reason: id);
+        expect(symbolNachId(id)!.rechtshinweis, isTrue, reason: id);
       }
       for (final s in alleSymbole) {
-        // Only the old religious sign may show a piece from antiquity.
-        if (s.rechtshinweis && s.id != 'swastika') {
-          expect(s.ohneBild, isTrue, reason: s.id);
-        }
-        if (!s.ohneBild) continue;
-        expect(s.bild, isNull, reason: s.id);
+        // A photo of a real thing with its story, never the plain sign.
+        if (!s.rechtshinweis && !s.id.startsWith('extrem_')) continue;
+        expect(s.bild!.foto, isTrue, reason: s.id);
+        expect(s.bild!.zeigt, isNotEmpty, reason: s.id);
         expect(s.zeichnung, isNull, reason: s.id);
         expect(s.zeichen, isEmpty, reason: s.id);
         expect(s.asset, isEmpty, reason: s.id);

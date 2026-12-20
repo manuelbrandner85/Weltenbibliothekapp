@@ -94,10 +94,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('verbotenes Zeichen mit Hinweis und ohne Weg zu Bildern',
+  testWidgets('verbotenes Zeichen mit Foto, Hinweis und ohne Bildersuche',
       (tester) async {
     await _zeig(tester, SymbolDetailScreen(symbol: symbolNachId('extrem_ss')!));
     expect(find.textContaining('§ 86a StGB'), findsWidgets);
+    expect(find.textContaining('dient allein der Aufklärung'), findsOneWidget);
+    expect(find.textContaining('Schreibmaschine im Kriegsmuseum'), findsWidgets);
     expect(find.text('Ursprung ansehen'), findsNothing);
     expect(tester.takeException(), isNull);
   });

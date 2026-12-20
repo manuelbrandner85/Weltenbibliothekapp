@@ -66,7 +66,7 @@ class _LiveCaptionOverlayState extends State<LiveCaptionOverlay> {
     return Positioned(
       left: 16,
       right: 16,
-      bottom: 156, // above the control bar and its reactions
+      bottom: 176, // above the control bar and its hint
       child: IgnorePointer(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

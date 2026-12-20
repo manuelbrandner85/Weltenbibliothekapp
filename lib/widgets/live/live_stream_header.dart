@@ -38,6 +38,7 @@ class LiveStreamHeader extends StatelessWidget {
     required this.onJoin,
     required this.onDates,
     this.onReplays,
+    this.compact = false,
   });
 
   final String world;
@@ -56,10 +57,62 @@ class LiveStreamHeader extends StatelessWidget {
   /// until real recordings exist for this world.
   final VoidCallback? onReplays;
 
+  /// One slim line while somebody writes, so the chat keeps its room.
+  final bool compact;
+
   bool get live => present.isNotEmpty;
+
+  Widget _joinButton() => LiveTooltip(
+        world: world,
+        excludeFromSemantics: true,
+        message: live
+            ? 'Dem laufenden Gespräch beitreten'
+            : 'Selbst ein Live-Gespräch beginnen',
+        child: FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: accent,
+            foregroundColor: Colors.black,
+            // 36 px visible, padded to a 48 px touch target.
+            minimumSize: Size(64, compact ? 32 : LiveControlSizes.visual),
+            padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 14),
+            tapTargetSize: MaterialTapTargetSize.padded,
+            visualDensity: VisualDensity.standard,
+            textStyle: compact
+                ? const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)
+                : null,
+          ),
+          onPressed: onJoin,
+          child: Semantics(
+            label: live ? 'Live beitreten' : 'Live starten',
+            excludeSemantics: true,
+            child: Text(live ? 'Beitreten' : 'Live starten'),
+          ),
+        ),
+      );
+
+  Widget _slim() => Container(
+        color: Colors.black.withValues(alpha: 0.55),
+        padding: const EdgeInsets.only(left: 16, right: 12),
+        child: Row(
+          children: [
+            if (live) ...[const LiveSign(), const SizedBox(width: 8)],
+            Expanded(
+              child: PlainText(
+                live ? present.join(', ') : liveRoomLabel(world),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
+              ),
+            ),
+            const SizedBox(width: 8),
+            _joinButton(),
+          ],
+        ),
+      );
 
   @override
   Widget build(BuildContext context) {
+    if (compact) return _slim();
     const small = TextStyle(color: Colors.white, fontSize: 14);
     final link = TextButton.styleFrom(
       foregroundColor: Colors.white,
@@ -164,30 +217,7 @@ class LiveStreamHeader extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    LiveTooltip(
-                      world: world,
-                      excludeFromSemantics: true,
-                      message: live
-                          ? 'Dem laufenden Gespräch beitreten'
-                          : 'Selbst ein Live-Gespräch beginnen',
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: accent,
-                          foregroundColor: Colors.black,
-                          // 36 px visible, padded to a 48 px touch target.
-                          minimumSize: const Size(64, LiveControlSizes.visual),
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          tapTargetSize: MaterialTapTargetSize.padded,
-                          visualDensity: VisualDensity.standard,
-                        ),
-                        onPressed: onJoin,
-                        child: Semantics(
-                          label: live ? 'Live beitreten' : 'Live starten',
-                          excludeSemantics: true,
-                          child: Text(live ? 'Beitreten' : 'Live starten'),
-                        ),
-                      ),
-                    ),
+                    _joinButton(),
                   ],
                 ),
                 Wrap(

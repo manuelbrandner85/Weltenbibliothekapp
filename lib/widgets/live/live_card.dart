@@ -14,10 +14,18 @@ import '../../services/world_today.dart' show dayAndTime;
 import 'live_stream_header.dart';
 
 class LiveCard extends StatefulWidget {
-  const LiveCard({super.key, required this.world, required this.accent});
+  const LiveCard({
+    super.key,
+    required this.world,
+    required this.accent,
+    this.compact = false,
+  });
 
   final String world;
   final Color accent;
+
+  /// Slim line while somebody writes.
+  final bool compact;
 
   @override
   State<LiveCard> createState() => _LiveCardState();
@@ -113,7 +121,12 @@ class _LiveCardState extends State<LiveCard> {
         present: _present,
         next: _dates.isEmpty ? null : _dates.first,
         now: DateTime.now(),
-        onJoin: () => openLive(context, widget.world),
+        compact: widget.compact,
+        onJoin: () {
+          // The keyboard would stay open over the next screen.
+          FocusManager.instance.primaryFocus?.unfocus();
+          openLive(context, widget.world);
+        },
         onDates: _openDates,
         onReplays: !_hasReplays
             ? null

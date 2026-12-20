@@ -17,6 +17,7 @@ import '../../services/live_stage_service.dart';
 import '../../widgets/live/live_assist_panel.dart';
 import '../../widgets/live/live_big_picture.dart';
 import '../../widgets/live/live_circle_stage.dart';
+import '../../widgets/live/live_more_sheet.dart';
 import '../../widgets/live/live_stage_panels.dart';
 import '../../widgets/live/live_whiteboard.dart';
 import '../../widgets/live/live_community_panels.dart';
@@ -151,6 +152,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
   // Open shared tool panel: 'people', 'board', 'poll', 'fakten', 'check',
   // 'breath', 'read', 'captions' or null. Built only while open.
   String? _toolPanel;
+  // Hints put away in this live.
+  final Set<String> _hintsAway = {};
   // 📺 B10.3: PiP
   bool _pipActive = false;
   StreamSubscription<bool>? _pipSub;
@@ -397,6 +400,85 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       );
     }
 
+    final topBar = _TopBar(
+      roomName: widget.roomName,
+      world: widget.world,
+      state: state,
+      // Bundle 4.5: Notifier statt Wert übergeben — TopBar
+      // rebuildet nur die Sekunden-Zelle, nicht den ganzen
+      // Screen pro Sekunde.
+      durationNotifier: svc.durationNotifier,
+      participantCount: svc.totalParticipantCount,
+      audioOnly: svc.audioOnlyMode,
+      onToggleAudioOnly: () => svc.toggleAudioOnlyMode(),
+      viewMode: svc.viewMode,
+      onToggleViewMode: () => svc.toggleViewMode(),
+      captionsEnabled: _captionsEnabled,
+      onToggleCaptions: () async {
+        final nowOn = await LiveCaptionService.instance.toggle();
+        if (mounted) setState(() => _captionsEnabled = nowOn);
+      },
+      // 🎵 B10.1: Soundscape-Atmosphäre
+      soundscapeEnabled: _soundscapeEnabled,
+      onToggleSoundscape: () async {
+        final nowOn = await SoundscapeService.instance
+            .toggleSoundscape(widget.world);
+        if (mounted) setState(() => _soundscapeEnabled = nowOn);
+      },
+      // 🎵 B10.2: Heilfrequenz (nur Energie)
+      heilEnabled: _heilEnabled,
+      heilHz: _heilHz,
+      onToggleHeil: () async {
+        final nowOn =
+            await SoundscapeService.instance.toggleHeilfrequenz();
+        if (mounted) setState(() => _heilEnabled = nowOn);
+      },
+      onPeople: () => _openTool('people'),
+      onModeration:
+          _isModerator || LiveToolsService.instance.canLead
+              ? _openModeration
+              : null,
+      onTool: _openTool,
+      onQuanten: () => Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => const QuantenphysikScreen(),
+        ),
+      ),
+      onSelectHeilHz: (hz) async {
+        setState(() => _heilHz = hz);
+        await SoundscapeService.instance.toggleHeilfrequenz(hz: hz);
+        if (mounted) setState(() => _heilEnabled = true);
+      },
+      service: svc,
+      onCoWatch: () async {
+        final url = await showCoWatchInputDialog(
+          context,
+          widget.world,
+        );
+        if (url == null || !mounted) return;
+        await CoWatchService.instance.loadVideo(url);
+        final vid = CoWatchService.instance.currentVideoId;
+        if (vid == null) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'Video konnte nicht erkannt werden. Bitte gültigen YouTube-Link verwenden.',
+                ),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          }
+          return;
+        }
+        setState(() {
+          _coWatchVideoId = vid;
+          _coWatchVisible = true;
+          _coWatchIsHost = true;
+        });
+      },
+    );
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
@@ -438,7 +520,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                 Positioned(
                   left: 12,
                   right: 12,
-                  bottom: 156,
+                  bottom: 112 + MediaQuery.paddingOf(context).bottom,
                   height: MediaQuery.of(context).size.height * 0.55,
                   child: CoWatchPanel(
                     videoId: _coWatchVideoId!,
@@ -455,7 +537,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                 Positioned(
                   left: 12,
                   right: 12,
-                  bottom: 156,
+                  bottom: 112 + MediaQuery.paddingOf(context).bottom,
                   height: MediaQuery.of(context).size.height * 0.52,
                   child: InCallChatPanel(
                     world: widget.world,
@@ -469,7 +551,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                 Positioned(
                   left: 12,
                   right: 12,
-                  bottom: 156,
+                  bottom: 112 + MediaQuery.paddingOf(context).bottom,
                   height: MediaQuery.of(context).size.height * 0.62,
                   child: _buildToolPanel(svc),
                 ),
@@ -478,84 +560,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
           child: SafeArea(
             child: Column(
               children: [
-                _TopBar(
-                  roomName: widget.roomName,
-                  world: widget.world,
-                  state: state,
-                  // Bundle 4.5: Notifier statt Wert übergeben — TopBar
-                  // rebuildet nur die Sekunden-Zelle, nicht den ganzen
-                  // Screen pro Sekunde.
-                  durationNotifier: svc.durationNotifier,
-                  participantCount: svc.totalParticipantCount,
-                  audioOnly: svc.audioOnlyMode,
-                  onToggleAudioOnly: () => svc.toggleAudioOnlyMode(),
-                  viewMode: svc.viewMode,
-                  onToggleViewMode: () => svc.toggleViewMode(),
-                  captionsEnabled: _captionsEnabled,
-                  onToggleCaptions: () async {
-                    final nowOn = await LiveCaptionService.instance.toggle();
-                    if (mounted) setState(() => _captionsEnabled = nowOn);
-                  },
-                  // 🎵 B10.1: Soundscape-Atmosphäre
-                  soundscapeEnabled: _soundscapeEnabled,
-                  onToggleSoundscape: () async {
-                    final nowOn = await SoundscapeService.instance
-                        .toggleSoundscape(widget.world);
-                    if (mounted) setState(() => _soundscapeEnabled = nowOn);
-                  },
-                  // 🎵 B10.2: Heilfrequenz (nur Energie)
-                  heilEnabled: _heilEnabled,
-                  heilHz: _heilHz,
-                  onToggleHeil: () async {
-                    final nowOn =
-                        await SoundscapeService.instance.toggleHeilfrequenz();
-                    if (mounted) setState(() => _heilEnabled = nowOn);
-                  },
-                  onPeople: () => _openTool('people'),
-                  onModeration:
-                      _isModerator || LiveToolsService.instance.canLead
-                          ? _openModeration
-                          : null,
-                  onTool: _openTool,
-                  onQuanten: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute(
-                      builder: (_) => const QuantenphysikScreen(),
-                    ),
-                  ),
-                  onSelectHeilHz: (hz) async {
-                    setState(() => _heilHz = hz);
-                    await SoundscapeService.instance.toggleHeilfrequenz(hz: hz);
-                    if (mounted) setState(() => _heilEnabled = true);
-                  },
-                  service: svc,
-                  onCoWatch: () async {
-                    final url = await showCoWatchInputDialog(
-                      context,
-                      widget.world,
-                    );
-                    if (url == null || !mounted) return;
-                    await CoWatchService.instance.loadVideo(url);
-                    final vid = CoWatchService.instance.currentVideoId;
-                    if (vid == null) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Video konnte nicht erkannt werden. Bitte gültigen YouTube-Link verwenden.',
-                            ),
-                            behavior: SnackBarBehavior.floating,
-                          ),
-                        );
-                      }
-                      return;
-                    }
-                    setState(() {
-                      _coWatchVideoId = vid;
-                      _coWatchVisible = true;
-                      _coWatchIsHost = true;
-                    });
-                  },
-                ),
+                topBar,
                 if (state == LiveKitConnectionState.connected) ...[
                   LiveNetNotice(
                     weak: svc.netWeak,
@@ -591,6 +596,11 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                   ),
                 ],
                 Expanded(child: _buildBody(state, svc, accent)),
+                if (state == LiveKitConnectionState.connected &&
+                    !_chatVisible &&
+                    !_coWatchVisible &&
+                    _toolPanel == null)
+                  _hint(svc, topBar),
                 _ControlBar(
                   world: widget.world,
                   roomName: widget.roomName,
@@ -604,8 +614,8 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
                     });
                   },
                   chatVisible: _chatVisible,
-                  pollsVisible: _toolPanel == 'poll',
-                  onPolls: () => _openTool('poll'),
+                  moreActive: topBar.moreActive,
+                  onMore: () => unawaited(topBar.openMore(context)),
                   onLeave: () async {
                     if (await _confirmLeave()) await _leaveAndPop();
                   },
@@ -617,6 +627,45 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       ),
     );
   }
+
+  /// The one thing that helps most right now, above the buttons.
+  Widget _hint(LiveKitCallService svc, _TopBar bar) => ListenableBuilder(
+        listenable: LiveToolsService.instance,
+        builder: (context, _) {
+          final tools = LiveToolsService.instance;
+          var question = '';
+          for (final p in tools.polls) {
+            if (!p.closed &&
+                p.byIdentity != tools.localIdentity &&
+                tools.myVote(p) == null) {
+              question = p.question;
+              break;
+            }
+          }
+          final hint = liveHint(
+            people: svc.totalParticipantCount,
+            handRaised: svc.handRaised,
+            micOn: svc.micEnabled,
+            leads: tools.isLeader,
+            mayInvite: !isPrivateLive(widget.roomName),
+            openPoll: question,
+            putAway: _hintsAway,
+          );
+          if (hint == null) return const SizedBox.shrink();
+          return LiveHintBar(
+            hint: hint,
+            world: widget.world,
+            onPutAway: () => setState(() => _hintsAway.add(hint.key)),
+            onTap: () => switch (hint.kind) {
+              LiveHintKind.poll => _openTool('poll'),
+              LiveHintKind.alone => bar.invite(context),
+              LiveHintKind.handUp ||
+              LiveHintKind.raiseHand =>
+                svc.toggleHandRaised(),
+            },
+          );
+        },
+      );
 
   /// Leaves this live and opens the live of [world] (forward card).
   Future<void> _followTo(String world) async {
@@ -1027,6 +1076,28 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
 /// Control bar alone, for the preview pictures in test_shots (no room, so
 /// every button shows its "not connected" state).
 @visibleForTesting
+class LiveMorePreview extends StatelessWidget {
+  const LiveMorePreview({super.key, this.world = 'energie'});
+  final String world;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: Colors.black,
+        body: Align(
+          alignment: Alignment.bottomCenter,
+          child: LiveMoreSheet(
+            world: world,
+            actions: (liveTopBarPreview(world) as _TopBar)._actions(context),
+            reactions: liveReactions[world] ?? kMaterieReactions,
+            onReaction: (_) {},
+            recent: const ['quiz', 'klang'],
+          ),
+        ),
+      );
+}
+
+/// The control bar alone, for pictures and tests.
+@visibleForTesting
 class LiveControlBarPreview extends StatelessWidget {
   const LiveControlBarPreview({super.key, this.world = 'energie'});
   final String world;
@@ -1040,8 +1111,8 @@ class LiveControlBarPreview extends StatelessWidget {
           service: LiveKitCallService(),
           onToggleChat: () {},
           chatVisible: false,
-          onPolls: () {},
-          pollsVisible: false,
+          onMore: () {},
+          moreActive: false,
           onLeave: () {},
         ),
       );

@@ -173,348 +173,270 @@ class _TopBar extends StatelessWidget {
     }
   }
 
-  void _showMoreOptions(BuildContext context) {
-    final accent = WbDesign.accent(world);
-    showModalBottomSheet<void>(
+  /// Opens everything a live can do, sorted into a few groups.
+  Future<void> openMore(BuildContext context) async {
+    final recent = await loadRecentLiveActions();
+    if (!context.mounted) return;
+    await showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (ctx) => ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: Container(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.of(context).size.height * 0.85,
-            ),
-            decoration: WBBoxDecoration(
-              color: WbDesign.surface(world).withValues(alpha: 0.96),
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(20),
-              ),
-              border: Border(
-                top: BorderSide(
-                  color: accent.withValues(alpha: 0.25),
-                  width: 1,
-                ),
-              ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(height: 12),
-                Container(
-                  width: 40,
-                  height: 4,
-                  decoration: WBBoxDecoration(
-                    color: WbDesign.textTertiary.withValues(alpha: 0.4),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    children: [
-                      Icon(Icons.tune_rounded, color: accent, size: 20),
-                      const SizedBox(width: 10),
-                      Text(
-                        'Mehr',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 8),
-                // ── Aktionen während des Anrufs ──────────────────────────────
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // ── Teilen ────────────────────────────────────────
-                        // ── Gemeinsam (per world) ─────────────────────────
-                        const _MoreSectionHeader('Gemeinsam'),
-                        for (final tool in _showTools)
-                          _MoreOptionTile(
-                            icon: tool.$2,
-                            title: tool.$3,
-                            subtitle: tool.$4,
-                            active: false,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              onTool(tool.$1);
-                            },
-                          ),
-                        for (final tool in _worldTools())
-                          _MoreOptionTile(
-                            icon: tool.$2,
-                            title: tool.$3,
-                            subtitle: tool.$4,
-                            active: false,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              onTool(tool.$1);
-                            },
-                          ),
-                        if (world == 'ursprung')
-                          _MoreOptionTile(
-                            icon: Icons.science_outlined,
-                            title: 'Quantenphysik ansehen',
-                            subtitle: 'Bilder und Versuche zum Mitdenken, '
-                                'das Gespräch läuft weiter',
-                            active: false,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              onQuanten();
-                            },
-                          ),
-                        if (world != 'ursprung')
-                          _MoreOptionTile(
-                            icon: Icons.menu_book_rounded,
-                            title: 'Gemeinsam lesen',
-                            subtitle: 'Ein ganzes Buch aus dem Regal, alle '
-                                'sehen dieselbe Stelle',
-                            active: false,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              onTool('read');
-                            },
-                          ),
-                        const _MoreSectionHeader('Teilen'),
-                        _MoreOptionTile(
-                          icon: Icons.image,
-                          title: 'Eigenes Bild zeigen',
-                          subtitle: 'Aus der Galerie oder als neues Foto, '
-                              'groß für alle',
-                          active: service.ownPicture != null,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            _showOwnPictureSheet(context, service, world);
-                          },
-                        ),
-                        // Einladen (Live-Call-Invite: Push + Link). Into a
-                        // private room the owner invites in the room itself.
-                        if (!isPrivateLive(roomName))
-                          _MoreOptionTile(
-                            icon: Icons.person_add_alt_1_rounded,
-                            title: 'Einladen',
-                            subtitle: 'Andere in dieses Gespräch holen',
-                            active: false,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              showLivekitInviteSheet(
-                                context,
-                                roomName: roomName,
-                                world: world,
-                                fromName: service.localDisplayName ?? 'Jemand',
-                                accent: accent,
-                              );
-                            },
-                          ),
-                        // People and raised hands
-                        _MoreOptionTile(
-                          icon: Icons.people_rounded,
-                          title: 'Leute und Handzeichen',
-                          subtitle:
-                              'Reihenfolge, Lautstärke je Person, Leitung',
-                          active: false,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            onPeople();
-                          },
-                        ),
-                        // Reaktion senden
-                        _MoreOptionTile(
-                          icon: Icons.emoji_emotions_outlined,
-                          title: 'Reaktion',
-                          subtitle: 'Emoji-Reaktion an alle senden',
-                          active: false,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            _showReactionsPicker(context, world, service);
-                          },
-                        ),
-                        // Hand heben entfernt — jetzt eigener Direkt-Button in
-                        // der Control-Bar (kein Duplikat im Sheet).
-                        // Bildschirm teilen
-                        _MoreOptionTile(
-                          icon: service.screenShareEnabled
-                              ? Icons.stop_screen_share_rounded
-                              : Icons.present_to_all_rounded,
-                          title: service.screenShareEnabled
-                              ? 'Teilen stoppen'
-                              : 'Bildschirm teilen',
-                          subtitle: service.screenShareEnabled
-                              ? 'Bildschirmübertragung beenden'
-                              : 'Deinen Bildschirm für alle sichtbar machen',
-                          active: service.screenShareEnabled,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            service.toggleScreenShare();
-                          },
-                        ),
-                        // Kamera drehen entfernt — jetzt per Long-Press auf
-                        // dem Kamera-Button in der Control-Bar (kein Duplikat).
-                        // Co-Watch
-                        _MoreOptionTile(
-                          icon: Icons.tv_rounded,
-                          title: 'Zusammen Video schauen',
-                          subtitle: CoWatchService.instance.active
-                              ? 'YouTube-Video läuft — Tippen zum Verwalten'
-                              : 'Ein YouTube-Video für alle gleichzeitig',
-                          active: CoWatchService.instance.active,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            onCoWatch();
-                          },
-                        ),
-                        // Recording and streaming out live in the control
-                        // room: only the leader starts them, checked by the
-                        // server.
-                        if (LiveStageService.instance.canLead)
-                          _MoreOptionTile(
-                            icon: Icons.tune_rounded,
-                            title: 'Regieraum',
-                            subtitle: 'Talkshow oder Veranstaltung, Gäste, '
-                                'Aufnahme, Mitsenden, Technik',
-                            active: false,
-                            accent: accent,
-                            onTap: () {
-                              Navigator.pop(ctx);
-                              onTool('regie');
-                            },
-                          ),
-                        // ── Anzeige ───────────────────────────────────────
-                        const _MoreSectionHeader('Anzeige'),
-                        // Ansicht wechseln (Gallery ↔ Speaker)
-                        _MoreOptionTile(
-                          // Cycles circle stage -> speaker -> grid.
-                          icon: switch (viewMode) {
-                            LiveKitViewMode.circle => Icons.account_box_rounded,
-                            LiveKitViewMode.speaker => Icons.grid_view_rounded,
-                            LiveKitViewMode.gallery =>
-                              Icons.blur_circular_rounded,
-                          },
-                          title: switch (viewMode) {
-                            LiveKitViewMode.circle => 'Sprecheransicht',
-                            LiveKitViewMode.speaker => 'Rasteransicht',
-                            LiveKitViewMode.gallery => 'Bühne im Kreis',
-                          },
-                          subtitle: switch (viewMode) {
-                            LiveKitViewMode.circle =>
-                              'Wer spricht, groß im Bild',
-                            LiveKitViewMode.speaker =>
-                              'Alle als gleich große Kacheln',
-                            LiveKitViewMode.gallery =>
-                              'Bühne in der Mitte, Publikum davor',
-                          },
-                          active: false,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            onToggleViewMode();
-                          },
-                        ),
-                        _MoreOptionTile(
-                          icon: Icons.videocam_rounded,
-                          title: 'Kamera: Zoom und Licht',
-                          subtitle: 'Näher heran, Licht der Rückkamera',
-                          active: service.torchOn,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            onTool('kamera');
-                          },
-                        ),
-                        // Untertitel
-                        _MoreOptionTile(
-                          icon: captionsEnabled
-                              ? Icons.closed_caption_rounded
-                              : Icons.closed_caption_disabled_rounded,
-                          title: 'Untertitel',
-                          subtitle: captionsEnabled
-                              ? 'Gesprochenes wird als Text eingeblendet'
-                              : 'Live-Untertitel für diesen Anruf aktivieren',
-                          active: captionsEnabled,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            onToggleCaptions();
-                          },
-                        ),
-                        // Subtitles of this talk: read, correct, share.
-                        _MoreOptionTile(
-                          icon: Icons.edit_note_rounded,
-                          title: 'Untertitel ansehen',
-                          subtitle: 'Alles Gesagte nachlesen und eigene '
-                              'Zeilen korrigieren',
-                          active: false,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            onTool('captions');
-                          },
-                        ),
-                        // Audio-Only-Modus (Kamera aus → Anzeige-Aspekt)
-                        _MoreOptionTile(
-                          icon: audioOnly
-                              ? Icons.headset_rounded
-                              : Icons.headset_outlined,
-                          title: 'Nur Ton',
-                          subtitle: audioOnly
-                              ? 'Kamera deaktiviert — spart Akku und Daten'
-                              : 'Kamera ausschalten für mehr Akku-Laufzeit',
-                          active: audioOnly,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            onToggleAudioOnly();
-                          },
-                        ),
-                        // ── Klang ─────────────────────────────────────────
-                        // One entry: background sound and, in Energie, the
-                        // healing frequency. Who speaks is always highlighted;
-                        // every world has its own fixed background picture.
-                        const _MoreSectionHeader('Klang'),
-                        _MoreOptionTile(
-                          icon: soundscapeEnabled || heilEnabled
-                              ? Icons.graphic_eq_rounded
-                              : Icons.music_note_rounded,
-                          title: 'Klang',
-                          subtitle: _klangLabel(),
-                          active: soundscapeEnabled || heilEnabled,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            _showKlangSheet(context);
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(height: MediaQuery.of(ctx).padding.bottom + 16),
-              ],
-            ),
-          ),
-        ),
+      builder: (_) => LiveMoreSheet(
+        world: world,
+        actions: _actions(context),
+        reactions: liveReactions[world] ?? kMaterieReactions,
+        onReaction: service.sendReaction,
+        recent: recent,
       ),
     );
+  }
+
+  /// Something from the sheet is running.
+  bool get moreActive =>
+      soundscapeEnabled ||
+      heilEnabled ||
+      captionsEnabled ||
+      service.handRaised ||
+      service.screenShareEnabled;
+
+  void invite(BuildContext context) => showLivekitInviteSheet(
+        context,
+        roomName: roomName,
+        world: world,
+        fromName: service.localDisplayName ?? 'Jemand',
+        accent: WbDesign.accent(world),
+      );
+
+  List<LiveAction> _actions(BuildContext context) {
+    const together = LiveActionGroup.together;
+    const show = LiveActionGroup.show;
+    const view = LiveActionGroup.view;
+    const sound = LiveActionGroup.sound;
+    final private = isPrivateLive(roomName);
+    return [
+      LiveAction(
+        id: 'hand',
+        group: together,
+        icon: service.handRaised
+            ? Icons.front_hand_rounded
+            : Icons.front_hand_outlined,
+        title: service.handRaised ? 'Hand herunternehmen' : 'Hand heben',
+        short: service.handRaised ? 'Hand unten' : 'Hand heben',
+        subtitle: 'Zeigen, dass du etwas sagen möchtest',
+        active: service.handRaised,
+        quick: true,
+        onTap: () => service.toggleHandRaised(),
+      ),
+      LiveAction(
+        id: 'bild',
+        group: show,
+        icon: Icons.image,
+        title: 'Eigenes Bild zeigen',
+        short: 'Bild zeigen',
+        subtitle: 'Aus der Galerie oder als neues Foto, groß für alle',
+        active: service.ownPicture != null,
+        quick: true,
+        onTap: () => _showOwnPictureSheet(context, service, world),
+      ),
+      LiveAction(
+        id: 'poll',
+        group: together,
+        icon: Icons.how_to_vote_outlined,
+        title: 'Umfrage',
+        subtitle: 'Kurz abstimmen oder selbst etwas fragen',
+        quick: true,
+        onTap: () => onTool('poll'),
+      ),
+      // Into a private room the owner invites in the room itself.
+      if (!private)
+        LiveAction(
+          id: 'einladen',
+          group: show,
+          icon: Icons.person_add_alt_1_rounded,
+          title: 'Einladen',
+          subtitle: 'Andere in dieses Gespräch holen',
+          quick: true,
+          onTap: () => invite(context),
+        ),
+      LiveAction(
+        id: 'people',
+        group: show,
+        icon: Icons.people_rounded,
+        title: 'Leute und Handzeichen',
+        short: 'Leute',
+        subtitle: 'Reihenfolge, Lautstärke je Person, Leitung',
+        quick: private,
+        onTap: onPeople,
+      ),
+      for (final tool in _showTools)
+        LiveAction(
+          id: tool.$1,
+          group: together,
+          icon: tool.$2,
+          title: tool.$3,
+          subtitle: tool.$4,
+          onTap: () => onTool(tool.$1),
+        ),
+      for (final tool in _worldTools())
+        LiveAction(
+          id: tool.$1,
+          group: together,
+          icon: tool.$2,
+          title: tool.$3,
+          subtitle: tool.$4,
+          onTap: () => onTool(tool.$1),
+        ),
+      if (world == 'ursprung')
+        LiveAction(
+          id: 'quanten',
+          group: together,
+          icon: Icons.science_outlined,
+          title: 'Quantenphysik ansehen',
+          subtitle: 'Bilder und Versuche zum Mitdenken, '
+              'das Gespräch läuft weiter',
+          onTap: onQuanten,
+        )
+      else
+        LiveAction(
+          id: 'read',
+          group: together,
+          icon: Icons.menu_book_rounded,
+          title: 'Gemeinsam lesen',
+          subtitle: 'Ein ganzes Buch aus dem Regal, alle sehen dieselbe '
+              'Stelle',
+          onTap: () => onTool('read'),
+        ),
+      LiveAction(
+        id: 'bildschirm',
+        group: show,
+        icon: service.screenShareEnabled
+            ? Icons.stop_screen_share_rounded
+            : Icons.present_to_all_rounded,
+        title: service.screenShareEnabled
+            ? 'Teilen stoppen'
+            : 'Bildschirm teilen',
+        subtitle: service.screenShareEnabled
+            ? 'Bildschirmübertragung beenden'
+            : 'Deinen Bildschirm für alle sichtbar machen',
+        active: service.screenShareEnabled,
+        onTap: () => service.toggleScreenShare(),
+      ),
+      LiveAction(
+        id: 'video',
+        group: show,
+        icon: Icons.tv_rounded,
+        title: 'Zusammen Video schauen',
+        subtitle: CoWatchService.instance.active
+            ? 'YouTube-Video läuft, tippen zum Verwalten'
+            : 'Ein YouTube-Video für alle gleichzeitig',
+        active: CoWatchService.instance.active,
+        onTap: onCoWatch,
+      ),
+      // Cycles circle stage, speaker, grid.
+      LiveAction(
+        id: 'ansicht',
+        group: view,
+        icon: switch (viewMode) {
+          LiveKitViewMode.circle => Icons.account_box_rounded,
+          LiveKitViewMode.speaker => Icons.grid_view_rounded,
+          LiveKitViewMode.gallery => Icons.blur_circular_rounded,
+        },
+        title: switch (viewMode) {
+          LiveKitViewMode.circle => 'Sprecheransicht',
+          LiveKitViewMode.speaker => 'Rasteransicht',
+          LiveKitViewMode.gallery => 'Bühne im Kreis',
+        },
+        subtitle: switch (viewMode) {
+          LiveKitViewMode.circle => 'Wer spricht, groß im Bild',
+          LiveKitViewMode.speaker => 'Alle als gleich große Kacheln',
+          LiveKitViewMode.gallery => 'Bühne in der Mitte, Publikum davor',
+        },
+        onTap: onToggleViewMode,
+      ),
+      if (service.cameraEnabled)
+        LiveAction(
+          id: 'drehen',
+          group: view,
+          icon: Icons.photo_camera,
+          title: 'Kamera drehen',
+          subtitle: 'Zwischen vorne und hinten wechseln',
+          onTap: () => service.switchCamera(),
+        ),
+      LiveAction(
+        id: 'kamera',
+        group: view,
+        icon: Icons.videocam_rounded,
+        title: 'Kamera: Zoom und Licht',
+        subtitle: 'Näher heran, Licht der Rückkamera',
+        active: service.torchOn,
+        onTap: () => onTool('kamera'),
+      ),
+      LiveAction(
+        id: 'untertitel',
+        group: view,
+        icon: captionsEnabled
+            ? Icons.closed_caption_rounded
+            : Icons.closed_caption_disabled_rounded,
+        title: 'Untertitel',
+        subtitle: captionsEnabled
+            ? 'Gesprochenes wird als Text eingeblendet'
+            : 'Gesprochenes als Text einblenden',
+        active: captionsEnabled,
+        onTap: onToggleCaptions,
+      ),
+      LiveAction(
+        id: 'captions',
+        group: view,
+        icon: Icons.edit_note_rounded,
+        title: 'Untertitel ansehen',
+        subtitle: 'Alles Gesagte nachlesen und eigene Zeilen korrigieren',
+        onTap: () => onTool('captions'),
+      ),
+      LiveAction(
+        id: 'nurton',
+        group: sound,
+        icon: audioOnly ? Icons.headset_rounded : Icons.headset_outlined,
+        title: 'Nur Ton',
+        subtitle: audioOnly
+            ? 'Kamera ist aus, das spart Akku und Daten'
+            : 'Ohne Bilder, das spart Akku und Daten',
+        active: audioOnly,
+        onTap: onToggleAudioOnly,
+      ),
+      // One entry: background sound and, in Energie, the healing frequency.
+      LiveAction(
+        id: 'klang',
+        group: sound,
+        icon: soundscapeEnabled || heilEnabled
+            ? Icons.graphic_eq_rounded
+            : Icons.music_note_rounded,
+        title: 'Klang',
+        subtitle: _klangLabel(),
+        active: soundscapeEnabled || heilEnabled,
+        onTap: () => _showKlangSheet(context),
+      ),
+      // Recording and streaming out live in the control room: only the
+      // leader starts them, checked by the server.
+      if (LiveStageService.instance.canLead)
+        LiveAction(
+          id: 'regie',
+          group: LiveActionGroup.lead,
+          icon: Icons.tune_rounded,
+          title: 'Regieraum',
+          subtitle: 'Talkshow oder Veranstaltung, Gäste, Aufnahme, '
+              'Mitsenden, Technik',
+          onTap: () => onTool('regie'),
+        ),
+      if (onModeration != null)
+        LiveAction(
+          id: 'rechte',
+          group: LiveActionGroup.lead,
+          icon: Icons.shield_rounded,
+          title: 'Moderation',
+          subtitle: 'Stummschalten, entfernen, eigene Rechte ansehen',
+          onTap: onModeration!,
+        ),
+    ];
   }
 
   /// Show tools of every world (questions and quiz).
@@ -1076,22 +998,6 @@ class _TopBar extends StatelessWidget {
                   accent: const Color(0xFFEBBE3A),
                   onTap: onModeration!,
                 ),
-              // ⋮ Alle sekundären Optionen (Ansicht, Hand, Bildschirm, Aufnahme,
-              // Reaktion, Co-Watch, Untertitel, Atmosphäre, Heilfrequenz, etc.)
-              Builder(
-                builder: (ctx) => _TopBarBtn(
-                  icon: Icons.more_vert_rounded,
-                  label: 'Mehr',
-                  semanticLabel: 'Mehr Werkzeuge öffnen',
-                  active: soundscapeEnabled ||
-                      heilEnabled ||
-                      captionsEnabled ||
-                      service.handRaised ||
-                      service.screenShareEnabled,
-                  accent: accent,
-                  onTap: () => _showMoreOptions(ctx),
-                ),
-              ),
             ],
           ),
         ),
@@ -1149,118 +1055,6 @@ class _TopBarBtn extends StatelessWidget {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Zeile in der "Mehr Optionen"-BottomSheet mit Icon, Titel, Beschreibung.
-class _MoreOptionTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final bool active;
-  final Color accent;
-  final VoidCallback onTap;
-
-  const _MoreOptionTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.active,
-    required this.accent,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        child: Row(
-          children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: WBBoxDecoration(
-                color: active
-                    ? accent.withValues(alpha: 0.18)
-                    : WbDesign.borderMedium.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                icon,
-                size: 22,
-                color: active ? accent : WbDesign.textTertiary,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: active ? accent : Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: WbDesign.textSecondary,
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (active)
-              Container(
-                width: 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: accent,
-                  shape: BoxShape.circle,
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Kleiner Abschnitts-Header im "Weitere Optionen"-Sheet, um die vielen
-/// Aktionen in kurze Gruppen (Teilen / Anzeige / Audio) zu bündeln und so die
-/// kognitive Last zu senken.
-class _MoreSectionHeader extends StatelessWidget {
-  final String label;
-  const _MoreSectionHeader(this.label);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
-      child: Align(
-        alignment: Alignment.centerLeft,
-        child: Text(
-          label,
-          style: TextStyle(
-            color: WbDesign.textTertiary,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0,
           ),
         ),
       ),

@@ -939,8 +939,9 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
                         reconnecting: _reconnecting,
                         worldColor: _red,
                       ),
-                      if (!hideHeaders && !_isPreview)
-                        LiveCard(world: _w, accent: _blue),
+                      if (!_isPreview)
+                        LiveCard(
+                            world: _w, accent: _blue, compact: hideHeaders),
                       if (!hideHeaders && !_isPreview)
                         LiveRueckblickLink(world: _w, accent: _blue),
                       // 🚩 v5.44.2 Phase 2 (Beta): neuer PinsPollsHeader hinter Flag.

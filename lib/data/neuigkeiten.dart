@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-20-7",
+      "titel": "Live: alles auf einen Blick",
+      "items": [
+        {
+          "titel": "Nur noch fünf Knöpfe",
+          "was": "Unten stehen Mikrofon, Kamera, Chat, Mehr und Auflegen. Alles andere liegt sortiert unter „Mehr“, und was du zuletzt benutzt hast, steht dort oben.",
+          "wo": "In jedem Live",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Live starten bleibt sichtbar",
+          "was": "Auch während du schreibst, kannst du ein Live starten oder beitreten.",
+          "wo": "Im Chat jeder Welt",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Bilder im Symbol-Lexikon",
+          "was": "Politische und verbotene Zeichen haben jetzt historische Fotos mit Erklärung.",
+          "wo": "Vorhang, Symbol-Lexikon",
+          "foto": "intro_halle"
+        }
+      ]
+    },
+    {
       "id": "2026-12-20-6",
       "titel": "Ein Konto, ein Profil",
       "items": [
