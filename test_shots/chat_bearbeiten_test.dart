@@ -20,6 +20,9 @@ Map<String, dynamic> _m(String id, String name, String user, String text) => {
       'created_at': DateTime.now().toIso8601String(),
     };
 
+/// The bubble text ends with invisible room for the time, so no exact match.
+Finder _bubble(String text) => find.textContaining(text);
+
 void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
@@ -65,14 +68,14 @@ void main() {
       ));
       await settle();
 
-      await t.longPress(find.text('Nachricht von Lena'));
+      await t.longPress(_bubble('Nachricht von Lena'));
       await settle();
       expect(find.text('Antworten'), findsOneWidget);
       expect(find.text('Bearbeiten'), findsNothing);
       await t.tapAt(const Offset(20, 20));
       await settle();
 
-      await t.longPress(find.text('Meine Nachricht'));
+      await t.longPress(_bubble('Meine Nachricht'));
       await settle();
       expect(find.text('Löschen'), findsOneWidget);
       await t.tap(find.text('Bearbeiten'));
@@ -81,8 +84,8 @@ void main() {
           find.widgetWithText(TextField, 'Meine Nachricht'), 'Neuer Text');
       await t.tap(find.text('Speichern'));
       await settle();
-      expect(find.text('Neuer Text'), findsOneWidget);
-      expect(find.text('Meine Nachricht'), findsNothing);
+      expect(_bubble('Neuer Text'), findsOneWidget);
+      expect(_bubble('Meine Nachricht'), findsNothing);
 
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 30));
