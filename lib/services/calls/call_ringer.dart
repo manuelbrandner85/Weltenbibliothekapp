@@ -90,7 +90,7 @@ class CallRinger {
         ...data,
         _shownAt: '${DateTime.now().millisecondsSinceEpoch}',
       },
-      android: const AndroidParams(
+      android: AndroidParams(
         textAccept: 'Annehmen',
         textDecline: 'Ablehnen',
         isCustomNotification: true,
