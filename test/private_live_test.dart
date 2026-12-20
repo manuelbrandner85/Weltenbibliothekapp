@@ -93,8 +93,8 @@ void main() {
       expect(page.live, 3);
       expect(page.me, 'root');
       await svc.setModerator(_room, 'c', on: true);
-      expect(sent['moderator'],
-          {'room_id': _room, 'member_id': 'c', 'on': true});
+      expect(
+          sent['moderator'], {'room_id': _room, 'member_id': 'c', 'on': true});
       await svc.deleteRoom(_room);
       expect(sent['delete-room'], {'room_id': _room});
     });
@@ -120,7 +120,8 @@ void main() {
       expect(privateLeader(people.take(3)), 'mod');
       expect(privateLeader(people.take(1)), isNull);
 
-      final t = LiveToolsService.detached()..previewRoom(privateLiveName(_room));
+      final t = LiveToolsService.detached()
+        ..previewRoom(privateLiveName(_room));
       t.preview(people: people, me: 'm');
       t.isAdmin = true; // a team role counts nothing in here
       expect(t.canLead, isFalse);

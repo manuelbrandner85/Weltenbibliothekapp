@@ -418,8 +418,13 @@ class _ParticipantTileState extends State<_ParticipantTile>
     return result;
   }
 
-  Widget _buildTileBody(BuildContext context, String initials,
-      double avatarSize, double fontSize, bool isMaterie, bool hasVideo,
+  Widget _buildTileBody(
+      BuildContext context,
+      String initials,
+      double avatarSize,
+      double fontSize,
+      bool isMaterie,
+      bool hasVideo,
       String? shown) {
     // B1 Glassmorphism: ClipRRect + BackdropFilter für echten Glaseffekt
     // (nur ohne Video — Video füllt sowieso die ganze Tile).

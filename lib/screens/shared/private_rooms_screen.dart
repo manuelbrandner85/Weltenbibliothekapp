@@ -395,72 +395,69 @@ class _PrivateRoomsScreenState extends State<PrivateRoomsScreen> {
   }
 
   Widget _roomCard(PrivateRoom r) {
-          final rs = ChatWorldStyle.byName(r.world);
-          final lead = r.members.isNotEmpty ? r.members.first : null;
-          return Material(
-            color: rs.otherBubble,
-            borderRadius: BorderRadius.circular(18),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => _open(r),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(children: [
-                  ChatAvatar(
-                    name: r.name,
-                    style: rs,
-                    imageUrl: r.members.length == 2
-                        ? r.members
-                            .firstWhere((m) => m.id != _me,
-                                orElse: () => lead!)
-                            .avatar
-                        : null,
-                    size: 46,
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(r.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 2),
-                        Text(r.isMember ? r.preview : _ownerOf(r),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: Colors.white70, fontSize: 14)),
-                        Text('${r.joined.length} Mitglieder',
-                            style:
-                                TextStyle(color: rs.nameColor, fontSize: 13)),
-                      ],
-                    ),
-                  ),
-                  if (r.unread > 0)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: rs.accent,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text('${r.unread}',
-                          semanticsLabel: '${r.unread} neue Nachrichten',
-                          style: TextStyle(
-                              color: rs.accent.computeLuminance() > 0.4
-                                  ? Colors.black
-                                  : Colors.white,
-                              fontWeight: FontWeight.w700)),
-                    ),
-                ]),
+    final rs = ChatWorldStyle.byName(r.world);
+    final lead = r.members.isNotEmpty ? r.members.first : null;
+    return Material(
+      color: rs.otherBubble,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => _open(r),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(children: [
+            ChatAvatar(
+              name: r.name,
+              style: rs,
+              imageUrl: r.members.length == 2
+                  ? r.members
+                      .firstWhere((m) => m.id != _me, orElse: () => lead!)
+                      .avatar
+                  : null,
+              size: 46,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(r.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 2),
+                  Text(r.isMember ? r.preview : _ownerOf(r),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          const TextStyle(color: Colors.white70, fontSize: 14)),
+                  Text('${r.joined.length} Mitglieder',
+                      style: TextStyle(color: rs.nameColor, fontSize: 13)),
+                ],
               ),
             ),
-          );
+            if (r.unread > 0)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: rs.accent,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text('${r.unread}',
+                    semanticsLabel: '${r.unread} neue Nachrichten',
+                    style: TextStyle(
+                        color: rs.accent.computeLuminance() > 0.4
+                            ? Colors.black
+                            : Colors.white,
+                        fontWeight: FontWeight.w700)),
+              ),
+          ]),
+        ),
+      ),
+    );
   }
 
   String _ownerOf(PrivateRoom r) {
@@ -934,8 +931,8 @@ class _PrivateRoomChatScreenState extends State<PrivateRoomChatScreen> {
           ),
         const PopupMenuItem(
           value: 'remove',
-          child:
-              Text('Aus dem Raum nehmen', style: TextStyle(color: Colors.white)),
+          child: Text('Aus dem Raum nehmen',
+              style: TextStyle(color: Colors.white)),
         ),
       ],
     );

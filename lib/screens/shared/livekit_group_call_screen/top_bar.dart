@@ -273,23 +273,24 @@ class _TopBar extends StatelessWidget {
                         ),
                         // Einladen (Live-Call-Invite: Push + Link). Into a
                         // private room the owner invites in the room itself.
-                        if (!isPrivateLive(roomName)) _MoreOptionTile(
-                          icon: Icons.person_add_alt_1_rounded,
-                          title: 'Einladen',
-                          subtitle: 'Andere in dieses Gespräch holen',
-                          active: false,
-                          accent: accent,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            showLivekitInviteSheet(
-                              context,
-                              roomName: roomName,
-                              world: world,
-                              fromName: service.localDisplayName ?? 'Jemand',
-                              accent: accent,
-                            );
-                          },
-                        ),
+                        if (!isPrivateLive(roomName))
+                          _MoreOptionTile(
+                            icon: Icons.person_add_alt_1_rounded,
+                            title: 'Einladen',
+                            subtitle: 'Andere in dieses Gespräch holen',
+                            active: false,
+                            accent: accent,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              showLivekitInviteSheet(
+                                context,
+                                roomName: roomName,
+                                world: world,
+                                fromName: service.localDisplayName ?? 'Jemand',
+                                accent: accent,
+                              );
+                            },
+                          ),
                         // People and raised hands
                         _MoreOptionTile(
                           icon: Icons.people_rounded,
@@ -894,11 +895,11 @@ class _TopBar extends StatelessWidget {
                             isPrivateLive(roomName)
                                 ? 'Privater Raum · ${worldNames[world] ?? ''}'
                                 : switch (world) {
-                              'materie' => 'Weltenbibliothek · Materie',
-                              'vorhang' => 'Weltenbibliothek · Vorhang',
-                              'ursprung' => 'Weltenbibliothek · Ursprung',
-                              _ => 'Weltenbibliothek · Energie',
-                            },
+                                    'materie' => 'Weltenbibliothek · Materie',
+                                    'vorhang' => 'Weltenbibliothek · Vorhang',
+                                    'ursprung' => 'Weltenbibliothek · Ursprung',
+                                    _ => 'Weltenbibliothek · Energie',
+                                  },
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

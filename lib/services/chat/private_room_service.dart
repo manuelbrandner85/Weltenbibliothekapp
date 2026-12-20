@@ -267,7 +267,8 @@ class PrivateRoomService {
     final ids = mine.map((r) => r.id).toSet();
     return PrivateRoomOverview(
       mine,
-      others: list(body['all_rooms']).where((r) => !ids.contains(r.id)).toList(),
+      others:
+          list(body['all_rooms']).where((r) => !ids.contains(r.id)).toList(),
       me: _idOf(body['me']),
     );
   }
