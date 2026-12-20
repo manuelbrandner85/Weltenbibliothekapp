@@ -91,7 +91,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
         const anonKey = env.SUPABASE_ANON_KEY || '';
         const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || anonKey;
         // FIX: Explicit column list with avatar_emoji (added via migration v14/v15)
-        const selectCols = 'id,room_id,user_id,username,avatar_url,avatar_emoji,message,content,message_type,created_at,edited_at,deleted_at,is_deleted,read_by';
+        const selectCols = 'id,room_id,user_id,username,avatar_url,avatar_emoji,message,content,message_type,media_url,created_at,edited_at,deleted_at,is_deleted,read_by,reply_to_id,reply_to_content,reply_to_sender_name';
         const supaPath = `/rest/v1/chat_messages?select=${selectCols}&room_id=eq.${pgValue(roomId)}&is_deleted=eq.false&order=created_at.desc&limit=${limitParam}`;
         const res = await fetch(`${SUPABASE_URL}${supaPath}`, {
           method: 'GET',
@@ -116,6 +116,11 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
             message: m.message || m.content || '',
             content: m.content || m.message || '',
             message_type: m.message_type || 'text',
+            media_url: m.media_url || null,
+            edited_at: m.edited_at || null,
+            reply_to_id: m.reply_to_id || null,
+            reply_to_content: m.reply_to_content || null,
+            reply_to_sender_name: m.reply_to_sender_name || null,
             created_at: m.created_at,
             timestamp: m.created_at,
             is_deleted: m.is_deleted || false,
@@ -222,11 +227,18 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
             ...(replyToSender  ? { reply_to_sender_name: String(replyToSender).slice(0, 80) }  : {}),
           };
 
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/chat_messages`, {
+          const insert = () => fetch(`${SUPABASE_URL}/rest/v1/chat_messages`, {
             method: 'POST',
             headers: { ...svc, 'Prefer': 'return=representation' },
             body: JSON.stringify(insertBody),
           });
+          let res = await insert();
+          // The answered message may be gone by now (old ones are removed):
+          // the quote stays, only the link to it goes.
+          if (!res.ok && res.status < 500 && insertBody.reply_to_id) {
+            delete insertBody.reply_to_id;
+            res = await insert();
+          }
 
           const rawData = await res.json().catch(() => null);
           const saved   = Array.isArray(rawData) ? rawData[0] : rawData;
@@ -234,7 +246,7 @@ export async function handleChatRoutes(request, env, ctx, url, path, method) {
           if (res.ok && saved) {
             return jsonResponse({ success: true, message: saved });
           }
-          console.error('chat send failed', res.status, saved?.message || '');
+          console.error('chat send failed', res.status, saved?.code || '', saved?.message || '');
           return jsonResponse(
             { success: false, error: 'Die Nachricht konnte nicht gespeichert werden. Bitte gleich noch einmal.' },
             res.status >= 400 && res.status < 500 ? 400 : 502
