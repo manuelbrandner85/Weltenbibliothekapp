@@ -84,17 +84,20 @@ class _WBTabsState extends State<WBTabs> {
                     border: Border(
                       bottom: BorderSide(
                         width: 2,
-                        color: i == widget.selected ? accent : Colors.transparent,
+                        color:
+                            i == widget.selected ? accent : Colors.transparent,
                       ),
                     ),
                   ),
                   child: Text(
                     widget.labels[i],
                     style: TextStyle(
-                      color: i == widget.selected ? Colors.white : Colors.white60,
+                      color:
+                          i == widget.selected ? Colors.white : Colors.white60,
                       fontSize: 16,
-                      fontWeight:
-                          i == widget.selected ? FontWeight.w600 : FontWeight.w400,
+                      fontWeight: i == widget.selected
+                          ? FontWeight.w600
+                          : FontWeight.w400,
                     ),
                   ),
                 ),
