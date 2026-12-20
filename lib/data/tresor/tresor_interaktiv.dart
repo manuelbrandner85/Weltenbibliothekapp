@@ -593,7 +593,8 @@ bool tresorBildErlaubt(String url) {
   // web.archive.org replays any foreign page, so it never counts.
   if (host == 'web.archive.org') return false;
   if (host == 'archive.org') {
-    return u.path.startsWith('/download/') || u.path.startsWith('/services/img/');
+    return u.path.startsWith('/download/') ||
+        u.path.startsWith('/services/img/');
   }
   if (_archivKnoten.hasMatch(host)) return true;
   return '$host${u.path}'.startsWith(tresorBildSpeicher);
