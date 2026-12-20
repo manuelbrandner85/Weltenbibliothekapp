@@ -29,8 +29,8 @@ List<T> savedEntries<T>(SharedPreferences prefs, String key,
   }
   if (damaged) {
     debugPrint('saved entries: damaged data in $key');
-    prefs.setString('${key}_sicherung',
-        stored is String ? stored : jsonEncode(stored));
+    prefs.setString(
+        '${key}_sicherung', stored is String ? stored : jsonEncode(stored));
   }
   return out;
 }

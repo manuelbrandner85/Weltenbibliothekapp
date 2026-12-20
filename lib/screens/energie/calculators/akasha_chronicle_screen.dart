@@ -765,7 +765,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                       color: Colors.white60, size: 18),
                   padding: EdgeInsets.zero,
                   constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
+                      const BoxConstraints(minWidth: 48, minHeight: 48),
                   onPressed: () => _showEntryActions(entry),
                 ),
               ]),

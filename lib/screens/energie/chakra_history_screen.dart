@@ -404,8 +404,7 @@ class _ChakraHistoryScreenState extends State<ChakraHistoryScreen> {
                 _compareB = null;
               }),
               padding: EdgeInsets.zero,
-              constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             ),
           ]),
           const SizedBox(height: 8),

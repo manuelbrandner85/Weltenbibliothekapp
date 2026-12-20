@@ -1071,8 +1071,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
             onPressed: _load,
             tooltip: 'Aktualisieren',
             padding: EdgeInsets.zero,
-            constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           ),
         ]),
       ),
@@ -1650,8 +1649,7 @@ class _AddVideoDialogState extends State<_AddVideoDialog> {
                 color: Colors.white54, size: 18),
             onPressed: _goBack,
             padding: EdgeInsets.zero,
-            constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             tooltip: 'Zurück zur Suche',
           ),
       ]),

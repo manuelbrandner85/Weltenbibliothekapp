@@ -543,8 +543,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
               icon: const Icon(Icons.open_in_new_rounded,
                   color: Colors.white60, size: 16),
               padding: EdgeInsets.zero,
-              constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
               tooltip: 'Auf howtheyvote.eu öffnen',
               onPressed: () =>
                   _openExternal('https://howtheyvote.eu/votes/${v.id}'),
@@ -865,7 +864,7 @@ class _EuParliamentTrackerScreenState extends State<EuParliamentTrackerScreen> {
                         color: Colors.redAccent, size: 14),
                     padding: EdgeInsets.zero,
                     constraints:
-                          const BoxConstraints(minWidth: 48, minHeight: 48),
+                        const BoxConstraints(minWidth: 48, minHeight: 48),
                     onPressed: () {
                       setState(() => _alignments.remove(e.key));
                       _persistAlignments();
