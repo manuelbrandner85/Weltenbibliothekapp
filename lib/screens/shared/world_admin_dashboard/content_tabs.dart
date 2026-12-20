@@ -1383,8 +1383,7 @@ class _VideoManagerTabState extends State<_VideoManagerTab> {
       // Say why nothing came back (all already in the archive, server
       // unreachable ...) instead of a bare "nothing found".
       _snack(
-          AdminInhalteApi.lastVideoSuggestNote ??
-              'Keine Vorschläge gefunden',
+          AdminInhalteApi.lastVideoSuggestNote ?? 'Keine Vorschläge gefunden',
           color: Colors.orange);
       return;
     }
