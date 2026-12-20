@@ -238,8 +238,8 @@ class _ArticleManagerTabState extends State<_ArticleManagerTab> {
           IconButton(
             tooltip: 'Bearbeiten',
             onPressed: busy ? null : () => _openWorkshop(a),
-            icon: const Icon(Icons.edit_rounded,
-                color: Colors.white70, size: 20),
+            icon:
+                const Icon(Icons.edit_rounded, color: Colors.white70, size: 20),
           ),
         ]),
       ]),
@@ -813,9 +813,8 @@ class _ArticleWorkshopSheetState extends State<_ArticleWorkshopSheet> {
                       label: Text(w.value,
                           style: TextStyle(
                               fontSize: 14,
-                              color: _world == w.key
-                                  ? _kAdminInk
-                                  : Colors.white)),
+                              color:
+                                  _world == w.key ? _kAdminInk : Colors.white)),
                       selected: _world == w.key,
                       showCheckmark: false,
                       onSelected: _busy ? null : (_) => _chooseWorld(w.key),
