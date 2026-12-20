@@ -261,13 +261,13 @@ const rvZiele = [
       'https://commons.wikimedia.org/wiki/File:Funkturm_Arsenal_Blitze.jpg'),
   RvZiel(
       'z42',
-      'segel',
+      'schiff',
       'Segelschiff in einem Hafen vor bunten Häusern.',
       'Christian Ferrer, CC BY 4.0',
       'https://commons.wikimedia.org/wiki/File:Escale_%C3%A0_S%C3%A8te_2022_D.jpg'),
   RvZiel(
       'z43',
-      'segel',
+      'schiff',
       'Großer Dreimaster am Kai bei Sonnenuntergang.',
       'Christian Ferrer, CC BY 4.0',
       'https://commons.wikimedia.org/wiki/File:Escale_%C3%A0_S%C3%A8te_2022_G.jpg'),
@@ -327,7 +327,7 @@ const rvZiele = [
       'https://commons.wikimedia.org/wiki/File:2015_Wie%C5%BCa_widokowa_na_Bor%C3%B3wkowej_01.jpg'),
   RvZiel(
       'z53',
-      'herbst',
+      'nebel',
       'Hügel mit Herbstwald und Nebel im Tal.',
       'Rbrechko, CC BY-SA 4.0',
       'https://commons.wikimedia.org/wiki/File:21-224-5054_NNP_Synevyr_RB_18.jpg'),
@@ -335,7 +335,7 @@ const rvZiele = [
       'https://commons.wikimedia.org/wiki/File:Baumsilhouetten_am_Uetliberg_mit_Novembernebel_und_Sonnenstrahlen.jpg'),
   RvZiel(
       'z55',
-      'eis',
+      'wasserfall',
       'Vereister, großer Wasserfall.',
       'The Cosmonaut, editing by Wilfredor, CC BY-SA 2.5 ca',
       'https://commons.wikimedia.org/wiki/File:American_and_Bridal_Veil_Falls_winter.jpg'),
