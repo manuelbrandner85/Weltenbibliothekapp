@@ -932,7 +932,8 @@ class _StatusLine extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (held) ...[
-                const Icon(Icons.pause_rounded, size: 18, color: CallStageInk.gold),
+                const Icon(Icons.pause_rounded,
+                    size: 18, color: CallStageInk.gold),
                 const SizedBox(width: 6),
               ],
               Flexible(
@@ -1113,8 +1114,8 @@ class _CallHaloState extends State<CallHalo>
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color:
-                                CallStageInk.gold.withValues(alpha: 0.5 * (1 - t)),
+                            color: CallStageInk.gold
+                                .withValues(alpha: 0.5 * (1 - t)),
                             width: 1.5,
                           ),
                         ),
@@ -1407,8 +1408,8 @@ class _Tile extends StatelessWidget {
                   if (tile.note != null) ...[
                     const SizedBox(width: 8),
                     Text(tile.note!,
-                        style:
-                            const TextStyle(color: CallStageInk.gold, fontSize: 12)),
+                        style: const TextStyle(
+                            color: CallStageInk.gold, fontSize: 12)),
                   ],
                 ],
               ),
@@ -1830,7 +1831,8 @@ class CallRoundButton extends StatelessWidget {
               Text(label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: CallStageInk.muted, fontSize: 12)),
+                  style:
+                      const TextStyle(color: CallStageInk.muted, fontSize: 12)),
             ],
           ),
         ),
@@ -1871,7 +1873,8 @@ class _MoreSheet extends StatelessWidget {
                 'Internet schreibt mit, wir speichern nichts auf einem Server.',
           };
     const titleStyle = TextStyle(color: CallStageInk.parchment, fontSize: 16);
-    const subStyle = TextStyle(color: CallStageInk.muted, fontSize: 13, height: 1.3);
+    const subStyle =
+        TextStyle(color: CallStageInk.muted, fontSize: 13, height: 1.3);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
@@ -1894,7 +1897,8 @@ class _MoreSheet extends StatelessWidget {
                   : null,
               activeColor: CallStageInk.night,
               activeTrackColor: CallStageInk.gold,
-              secondary: const Icon(Icons.notes_rounded, color: CallStageInk.gold),
+              secondary:
+                  const Icon(Icons.notes_rounded, color: CallStageInk.gold),
               title: const Text('Zusammenfassung nach dem Anruf',
                   style: titleStyle),
               subtitle: Text(sumText, style: subStyle),

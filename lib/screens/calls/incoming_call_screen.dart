@@ -194,7 +194,8 @@ class IncomingCallView extends StatelessWidget {
                                 const SizedBox(height: 8),
                                 const Text('ruft dich an',
                                     style: TextStyle(
-                                        color: CallStageInk.muted, fontSize: 16)),
+                                        color: CallStageInk.muted,
+                                        fontSize: 16)),
                               ],
                             ),
                           ),
@@ -285,7 +286,8 @@ class _BigAnswer extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(label,
-                style: const TextStyle(color: CallStageInk.parchment, fontSize: 15)),
+                style: const TextStyle(
+                    color: CallStageInk.parchment, fontSize: 15)),
           ],
         ),
       );
@@ -416,7 +418,8 @@ class _QuickReplySheetState extends State<QuickReplySheet> {
                       tooltip: 'Senden',
                       onPressed: canSend ? () => _pick(_own.text) : null,
                       icon: Icon(Icons.send_rounded,
-                          color: canSend ? CallStageInk.gold : CallStageInk.faint),
+                          color:
+                              canSend ? CallStageInk.gold : CallStageInk.faint),
                     ),
                   ],
                 ),
