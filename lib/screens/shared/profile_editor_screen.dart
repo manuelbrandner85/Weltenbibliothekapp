@@ -1822,10 +1822,9 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
                                   controller: _passwordController,
                                   obscureText: true,
                                   decoration: InputDecoration(
-                                    labelText:
-                                        _isMainName
-                                            ? '🔐 Root-Admin Passwort'
-                                            : '🔐 Content-Editor Passwort',
+                                    labelText: _isMainName
+                                        ? '🔐 Root-Admin Passwort'
+                                        : '🔐 Content-Editor Passwort',
                                     hintText: _isMainName
                                         ? 'Erforderlich für Root-Admin Rechte'
                                         : 'Erforderlich für Content-Editor Rechte',
