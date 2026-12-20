@@ -19,6 +19,10 @@ class SqliteStorageService {
   @visibleForTesting
   set database(Database db) => _db = db;
 
+  /// False before [init] or when it failed: nothing can be told about the
+  /// stored entries then.
+  bool get bereit => _db != null;
+
   // Cache: '$box\x00$key' → decoded value (beliebiger Dart-Typ)
   final Map<String, dynamic> _cache = {};
 

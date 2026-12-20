@@ -11,6 +11,7 @@ import '../data/ursprung_knowledge_data.dart';
 import '../data/materie_knowledge_complete.dart';
 import '../data/energie_knowledge_complete.dart';
 import 'activity_log_service.dart';
+import 'mitnahme/mitnahme_signal.dart';
 import '../utils/suche.dart';
 
 /// ============================================
@@ -317,6 +318,7 @@ class UnifiedKnowledgeService {
       );
       await SqliteStorageService.instance
           .put(_favoritesBox, knowledgeId, favorite.toJson());
+      MitnahmeSignal.melde();
       debugPrint('⭐ Added to favorites: $knowledgeId');
     } catch (e) {
       debugPrint('❌ addFavorite error: $e');
@@ -329,6 +331,7 @@ class UnifiedKnowledgeService {
 
     try {
       await SqliteStorageService.instance.delete(_favoritesBox, knowledgeId);
+      MitnahmeSignal.melde();
       debugPrint('✅ Removed from favorites: $knowledgeId');
     } catch (e) {
       debugPrint('❌ removeFavorite error: $e');

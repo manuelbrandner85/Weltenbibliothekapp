@@ -28,6 +28,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/api_config.dart';
 import 'admin_api_client.dart';
+import 'mitnahme/mitnahme_signal.dart';
 
 class WissenFehler implements Exception {
   const WissenFehler(this.text);
@@ -567,7 +568,7 @@ class WissenVerlauf {
   }
 }
 
-// ── Index cards (only on the phone) ─────────────────────────────────────────
+// ── Index cards (on the phone, a copy may move along with the account) ─────────────────────────────────────────
 
 class Lernkarte {
   const Lernkarte({
@@ -664,6 +665,7 @@ class Lernkarten {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
         _key, jsonEncode([for (final k in karten) k.toJson()]));
+    MitnahmeSignal.melde();
   }
 
   /// Due cards, oldest first; optionally of one world.
@@ -725,5 +727,6 @@ class Lernkarten {
   static Future<void> alleLoeschen() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_key);
+    MitnahmeSignal.melde();
   }
 }

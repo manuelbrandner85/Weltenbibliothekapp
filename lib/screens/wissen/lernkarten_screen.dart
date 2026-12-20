@@ -1,9 +1,12 @@
 // Questions on what the user read come back like index cards.
-// Everything stays on this phone and can be deleted here.
+// They live on this phone and can be deleted here; with consent a copy moves
+// along with the account.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../services/mitnahme/mitnahme_dienst.dart';
 import '../../services/wissen_service.dart';
+import '../../widgets/mitnahme/mitnahme_karte.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/wissen/lese_begleiter.dart';
 import 'wissen_ort.dart';
@@ -27,7 +30,14 @@ class _LernkartenScreenState extends State<LernkartenScreen> {
   @override
   void initState() {
     super.initState();
+    MitnahmeDienst.instance.angekommen.addListener(_laden);
     _laden();
+  }
+
+  @override
+  void dispose() {
+    MitnahmeDienst.instance.angekommen.removeListener(_laden);
+    super.dispose();
   }
 
   Future<void> _laden() async {
@@ -56,9 +66,13 @@ class _LernkartenScreenState extends State<LernkartenScreen> {
         backgroundColor: const Color(0xFF15161A),
         title: const Text('Alle Fragen löschen?',
             style: TextStyle(color: Colors.white, fontSize: 18)),
-        content: const Text(
-            'Die Fragen liegen nur auf diesem Handy. Gelöscht ist gelöscht.',
-            style: TextStyle(color: Colors.white70, fontSize: 15)),
+        content: Text(
+            MitnahmeDienst.instance.an
+                ? 'Sie werden auch bei deinem Konto gelöscht. Gelöscht ist '
+                    'gelöscht.'
+                : 'Die Fragen liegen nur auf diesem Handy. Gelöscht ist '
+                    'gelöscht.',
+            style: const TextStyle(color: Colors.white70, fontSize: 15)),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -92,9 +106,10 @@ class _LernkartenScreenState extends State<LernkartenScreen> {
       children: [
         const Text(
           'Fragen zu dem, was du gelesen hast. Was du weißt, kommt später '
-          'wieder, was nicht, schon morgen. Alles bleibt auf diesem Handy.',
+          'wieder, was nicht, schon morgen.',
           style: quiet,
         ),
+        const MitnahmeKarte(),
         const SizedBox(height: 18),
         if (!_geladen)
           const Center(child: CircularProgressIndicator())

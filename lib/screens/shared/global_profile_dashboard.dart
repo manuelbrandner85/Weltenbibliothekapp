@@ -187,7 +187,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                   const SizedBox(width: 12),
                   const Expanded(
                     child: Text(
-                      'Meine Bibliothek',
+                      'Gespeichert',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
@@ -195,7 +195,7 @@ class _GlobalProfileDashboardState extends State<GlobalProfileDashboard> {
                       ),
                     ),
                   ),
-                  const Text('Gespeichert und Verlauf',
+                  const Text('Aus allen Welten',
                       style: TextStyle(color: Colors.white60, fontSize: 14)),
                   const SizedBox(width: 6),
                   const Icon(Icons.chevron_right_rounded,

@@ -214,7 +214,7 @@ class _VorhangWorldScreenState extends ConsumerState<VorhangWorldScreen>
             ref.read(adminStateProvider('vorhang').notifier).refresh();
           }
         },
-        tooltip: 'Profil-Einstellungen',
+        tooltip: 'Profil und Einstellungen',
       ),
     ];
   }

@@ -252,7 +252,7 @@ class _MaterieWorldScreenState extends ConsumerState<MaterieWorldScreen>
             ref.read(adminStateProvider('materie').notifier).refresh();
           }
         },
-        tooltip: 'Profil-Einstellungen',
+        tooltip: 'Profil und Einstellungen',
       ),
     ];
   }

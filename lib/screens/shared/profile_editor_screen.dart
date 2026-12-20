@@ -20,6 +20,8 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io' if (dart.library.html) '../../stubs/dart_io_stub.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart'; // 🆕 RIVERPOD
 import '../../services/image_upload_service.dart';
+import '../../services/konto_wahl.dart';
+import '../../services/mitnahme/mitnahme_signal.dart';
 import '../../services/profile_sync_service.dart'; // 🆕 Cloud-Sync
 import '../../services/user_auth_service.dart'; // ✅ User Auth Service
 import '../../models/materie_profile.dart';
@@ -36,6 +38,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/profile/birth_place_autocomplete.dart'; // ✨ v93 Geocoding
 import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
+import '../onboarding/konto_wahl_screen.dart';
 import 'konto_wiederfinden_dialog.dart';
 import 'profile_editor_input.dart';
 
@@ -158,7 +161,7 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Das ist mein Konto'),
+            child: const Text('Das bin ich'),
           ),
         ],
       ),
@@ -438,6 +441,19 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
     super.initState();
     _loadProfile();
     _setupAutoSave(); // 🔄 Auto-Save Setup
+    WidgetsBinding.instance.addPostFrameCallback((_) => _erstFragen());
+  }
+
+  /// Before the first profile: "Neu hier" or "Ich habe schon ein Konto".
+  Future<void> _erstFragen() async {
+    if (!await KontoWahl.offen(amStart: false) || !mounted) return;
+    final neu = await Navigator.of(context).push<bool>(MaterialPageRoute(
+      builder: (c) => KontoWahlScreen(
+        amStart: false,
+        onFertig: (neu) => Navigator.of(c).pop(neu),
+      ),
+    ));
+    if (neu != true && mounted) Navigator.of(context).pop(false);
   }
 
   // 🔄 AUTO-SAVE SETUP
@@ -1257,7 +1273,14 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       }
 
       final reached = ProfileSyncService.lastSaveReached;
-      if (reached) await ProfileSyncService.clearClaim();
+      if (reached) {
+        await ProfileSyncService.clearClaim();
+        // The saved things may move along with the account now.
+        MitnahmeSignal.melde();
+      } else if (widget.world == 'materie' &&
+          ProfileSyncService.lastSyncNotice == null) {
+        await ProfileSyncService.merkeMaterieWartet();
+      }
 
       if (mounted) {
         // 🔥 FIX: Rolle-basierter Toast

@@ -28,14 +28,18 @@ import '../../screens/materie/ufo_sightings_screen.dart';
 import '../../screens/materie/verstehen_screen.dart';
 import '../../screens/materie/world_today_screen.dart';
 import '../../screens/mein_wissen/themen_wache_screen.dart';
+import '../../screens/gespeichert/gespeichert_screen.dart';
+import '../../screens/onboarding/konto_wahl_screen.dart';
 import '../../screens/onboarding/whats_new_screen.dart';
 import '../../screens/profile_settings_screen.dart';
 import '../../screens/settings/push_preferences_screen.dart';
 import '../../screens/shared/akten/akten_screen.dart';
 import '../../screens/shared/erklaert/erklaert_screen.dart';
 import '../../screens/shared/guild_list_screen.dart';
+import '../../screens/shared/global_bookmarks_screen.dart';
 import '../../screens/shared/lehre_screens.dart';
 import '../../screens/shared/mediathek_screen.dart';
+import '../../screens/shared/noch_nicht_gesendet_screen.dart';
 import '../../screens/shared/notification_center_screen.dart';
 import '../../screens/shared/unified_world_map_screen.dart';
 import '../../screens/shared/welt_live_chat_screen.dart';
@@ -128,8 +132,35 @@ List<SuchTreffer> suchWerkzeuge() => [
 List<SuchTreffer> _seitenDerApp() => [
       _w('', 'Frag die Bibliothek', 'Antworten mit Fundstellen',
           () => const WissenScreen(), 'KI Frage Antwort'),
-      _w('', 'Einstellungen', 'Profil, Ton und Anzeige',
-          () => const ProfileSettingsScreen(), 'Datenschutz Konto'),
+      _w('', 'Profil und Einstellungen', 'Dein Name, dein Bild, deine Angaben',
+          () => const ProfileSettingsScreen(),
+          'Einstellungen Figur Livestream Fortschritt'),
+      _w(
+          '',
+          'App einstellen',
+          'Vibration, Einführungen und Updates',
+          () => const ProfileSettingsScreen(teil: EinstellungsTeil.app),
+          'Einstellungen Verlauf'),
+      _w(
+          '',
+          'Konto und Datenschutz',
+          'Privatsphäre, Einspruch, Konto löschen, neu beginnen',
+          () => const ProfileSettingsScreen(teil: EinstellungsTeil.konto),
+          'Einstellungen Sperre Löschung'),
+      _w(
+          '',
+          'Gemerktes mitnehmen',
+          'Auf ein neues Handy umziehen',
+          () => const ProfileSettingsScreen(teil: EinstellungsTeil.gemerktes),
+          'Sicherung Kopie Umzug Einstellungen'),
+      _w('', 'Gespeichert', 'Alles Gemerkte aus allen vier Welten',
+          () => const GespeichertScreen(), 'Lesezeichen Merkliste Favoriten'),
+      _w('', 'Zuletzt gelesen', 'Bücher und Wissen, die du geöffnet hast',
+          () => const GlobalBookmarksScreen(), 'Verlauf Bibliothek'),
+      _w('', 'Noch nicht gesendet', 'Was auf Internet wartet',
+          () => const NochNichtGesendetScreen(), 'offline Nachricht wartet'),
+      _w('', 'Konto zurückholen', 'Dein Konto von einem anderen Handy',
+          () => const KontoFindenScreen(), 'neues Handy Anmeldung wiederfinden'),
       _w('', 'Nachrichten für dich', 'Alles, was bei dir angekommen ist',
           () => const NotificationCenterScreen(), 'Benachrichtigungen Glocke'),
       _w('', 'Benachrichtigungen einstellen', 'Worüber du Bescheid bekommst',

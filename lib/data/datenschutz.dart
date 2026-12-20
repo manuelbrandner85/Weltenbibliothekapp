@@ -58,10 +58,24 @@ const datenschutzAbsaetze = <(String, String)>[
         'wir ihn beheben können.',
   ),
   (
+    'Gemerktes mitnehmen',
+    'Nur wenn du zustimmst, liegt eine Kopie deiner gemerkten Sachen, deiner '
+        'Lesezeichen, deines Wissenstresors mit deinen Notizen und deiner '
+        'Lernkarten bei deinem Konto auf dem Server. So sind sie auf einem '
+        'neuen Handy wieder da. Andere Menschen in der App sehen davon '
+        'nichts. Die Kopie ist nicht mit einem eigenen Schlüssel gesperrt: '
+        'Wer den Server betreut, könnte sie technisch lesen. In „Profil und '
+        'Einstellungen“ unter „Gemerktes“ kannst du sie herunterladen und '
+        'ausschalten. Beim Ausschalten und beim Löschen deines Kontos wird '
+        'sie gelöscht. Ohne deine Zustimmung bleibt alles nur auf deinem '
+        'Gerät.',
+  ),
+  (
     'Nur auf deinem Gerät',
-    'Deine gemerkten Bücher, Lehren, Akten und Symbole, deine geschafften '
-        'Lektionen, deine letzten Suchen und die Wahl deiner Figur im '
-        'Livestream bleiben auf diesem Gerät. Wenn du die App löschst, sind '
+    'Deine letzten Suchen, was du zuletzt gelesen hast, die Wahl deiner '
+        'Figur im Livestream, die markierten Einträge in „Heilige Symbole“ '
+        'und „Weitere Quellen“ und die Lieblinge innerhalb einzelner '
+        'Werkzeuge bleiben auf diesem Gerät. Wenn du die App löschst, sind '
         'sie weg.',
   ),
 ];

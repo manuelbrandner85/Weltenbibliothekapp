@@ -2,8 +2,9 @@
 // person keeps, in one place and searchable: own passages and notes, saved
 // entries of all four worlds, bookmarks in the complete books. Each entry
 // can be opened and deleted; the own part can be deleted at once and
-// everything can be exported as Markdown. All on this phone. A passage can
-// be put into a research room, which shares it with that room only.
+// everything can be exported as Markdown. All on this phone; with consent a
+// copy moves along with the account. A passage can be put into a research
+// room, which shares it with that room only.
 
 import 'package:share_plus/share_plus.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -16,7 +17,9 @@ import '../../services/mein_wissen/forschungsraum.dart';
 import '../../services/mein_wissen/mein_wissen.dart';
 import '../../services/mein_wissen/tresor.dart';
 import '../../services/mein_wissen/wissens_profil.dart' show kWelten;
+import '../../services/mitnahme/mitnahme_dienst.dart';
 import '../../theme/wb_cinematic_tokens.dart';
+import '../../widgets/mitnahme/mitnahme_karte.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../wissen/buecher/leser.dart';
 import 'mw_teile.dart';
@@ -46,6 +49,21 @@ bool tresorPasst(String suche, List<String> felder) {
   return felder.any((f) => f.toLowerCase().contains(s));
 }
 
+/// Opens the book or page a passage comes from, at the same place.
+Future<void> oeffneTresorEintrag(BuildContext context, TresorEintrag e) async {
+  if (e.quelle == 'buch') {
+    final b = buchMitId('${e.ref['buch'] ?? ''}');
+    if (b == null) return;
+    final k = e.ref['kapitel'];
+    final z = e.ref['zeichen'];
+    await Navigator.of(context).push<void>(MaterialPageRoute(
+        builder: (_) =>
+            Leser(b, start: k is int && z is int ? BuchStelle(k, z) : null)));
+  } else if (e.quelle.isNotEmpty && e.ref['id'] != null) {
+    await MeinWissen.oeffne(context, e.quelle, '${e.ref['id']}');
+  }
+}
+
 class TresorScreen extends StatefulWidget {
   const TresorScreen({super.key, this.start});
 
@@ -65,12 +83,15 @@ class _TresorScreenState extends State<TresorScreen> {
   void initState() {
     super.initState();
     _t = widget.start;
-    if (_t == null)
+    if (_t == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _laden());
+    }
+    MitnahmeDienst.instance.angekommen.addListener(_laden);
   }
 
   @override
   void dispose() {
+    MitnahmeDienst.instance.angekommen.removeListener(_laden);
     _suche.dispose();
     super.dispose();
   }
@@ -128,20 +149,6 @@ class _TresorScreenState extends State<TresorScreen> {
       await Tresor.lege(art: 'notiz', text: '', notiz: text);
     }
     await _laden();
-  }
-
-  Future<void> _oeffneEigene(TresorEintrag e) async {
-    if (e.quelle == 'buch') {
-      final b = buchMitId('${e.ref['buch'] ?? ''}');
-      if (b == null) return;
-      final k = e.ref['kapitel'];
-      final z = e.ref['zeichen'];
-      await Navigator.of(context).push(MaterialPageRoute(
-          builder: (_) =>
-              Leser(b, start: k is int && z is int ? BuchStelle(k, z) : null)));
-    } else if (e.quelle.isNotEmpty && e.ref['id'] != null) {
-      await MeinWissen.oeffne(context, e.quelle, '${e.ref['id']}');
-    }
   }
 
   Future<void> _inRaum(TresorEintrag e) async {
@@ -250,9 +257,10 @@ class _TresorScreenState extends State<TresorScreen> {
       children: [
         const Text(
           'Alles, was du behältst, an einem Ort: markierte Stellen, Notizen, '
-          'Gemerktes und Lesezeichen. Nur auf diesem Handy.',
+          'Gemerktes und Lesezeichen.',
           style: mwGrau,
         ),
+        const MitnahmeKarte(),
         const SizedBox(height: 12),
         TextField(
           controller: _suche,
@@ -320,14 +328,8 @@ class _TresorScreenState extends State<TresorScreen> {
                   final ok = await mwFrageLoeschen(
                       context, 'Dieses Lesezeichen löschen?');
                   if (!ok) return;
-                  final rest =
-                      (await BuecherService.instance.lesezeichen(m.buch.id))
-                          .where((x) =>
-                              !(x.stelle.kapitel == m.marke.stelle.kapitel &&
-                                  x.stelle.zeichen == m.marke.stelle.zeichen))
-                          .toList();
                   await BuecherService.instance
-                      .speichereLesezeichen(m.buch.id, rest);
+                      .aendereLesezeichen(m.buch.id, weg: [m.marke]);
                   await _laden();
                 },
               ),
@@ -348,7 +350,7 @@ class _TresorScreenState extends State<TresorScreen> {
   }
 
   Widget _eigen(TresorEintrag e) => MwKarte(
-        onTap: e.quelle.isEmpty ? null : () => _oeffneEigene(e),
+        onTap: e.quelle.isEmpty ? null : () => oeffneTresorEintrag(context, e),
         rand: e.welt.isEmpty ? null : weltFarbe(e.welt).withValues(alpha: 0.3),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

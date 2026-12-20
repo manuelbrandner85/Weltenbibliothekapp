@@ -32,7 +32,13 @@ import 'screens/achievements_screen.dart';
 import 'screens/daily_challenges_screen.dart'; // 🎯 Daily Challenges
 import 'screens/leaderboard_screen.dart'; // 🏆 Leaderboard
 import 'screens/shared/global_profile_dashboard.dart'; // 🏅 P5
-import 'screens/shared/global_bookmarks_screen.dart'; // 📚 Welten-Lesezeichen
+import 'screens/gespeichert/gespeichert_screen.dart'; // 📚 Gespeichertes
+import 'screens/onboarding/konto_wahl_screen.dart';
+import 'services/konto_wahl.dart';
+import 'services/mitnahme/mitnahme_dienst.dart';
+import 'services/mitnahme/mitnahme_signal.dart';
+import 'services/sende_status.dart';
+import 'widgets/sende_leiste.dart';
 import 'screens/energie/jahreslauf/raunaechte_screen.dart';
 import 'screens/energie/neumond_wuensche_screen.dart';
 import 'services/neumond_wuensche.dart';
@@ -270,6 +276,7 @@ Future<void> _startApp() async {
   if (!kIsWeb) {
     ProfileRestoreService().checkAndRestoreProfiles().then((result) {
       if (result.anyRestored) {
+        MitnahmeSignal.melde();
         debugPrint('✅ Profile wiederhergestellt: ${result.toString()}');
       } else if (!result.anyProfilePresent) {
         debugPrint('ℹ️ Kein Profil vorhanden – normaler Onboarding-Flow');
@@ -277,6 +284,13 @@ Future<void> _startApp() async {
     }).catchError((e) {
       debugPrint('⚠️ Profile-Restore Fehler (ignoriert): $e');
     });
+  }
+
+  // Saved things move along with the account; what was written without
+  // internet is shown until it is sent.
+  if (!kIsWeb) {
+    MitnahmeDienst.instance.starte();
+    SendeStatus.instance.starte();
   }
 
   // 👻 GHOST-USER-MIGRATION (v103): Altnutzer ohne Supabase-Eintrag
@@ -555,7 +569,8 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             // text sizes can't break layouts.
             // Closed accounts and areas (RestrictionGuard) cover everything.
             return clampTextScale(context,
-                AccountBlockHost(child: WBOfflineBanner(child: content)));
+                AccountBlockHost(
+                    child: WBOfflineBanner(child: SendeLeiste(child: content))));
           },
           // Film, dann Web: Anmeldung, Handy: UpdateGate fuer OTA-Patches
           home: const _EntryGate(),
@@ -572,7 +587,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             '/global_profile': (context) =>
                 const GlobalProfileDashboard(), // 🏅 P5: Welten-Fortschritt
             '/global_bookmarks': (context) =>
-                const GlobalBookmarksScreen(), // 📚 Welten-Lesezeichen
+                const GespeichertScreen(), // 📚 Alles Gespeicherte
 
             '/notifications': (context) => const PushPreferencesScreen(),
             '/anrufe': (context) => const AnrufeScreen(),
@@ -627,11 +642,14 @@ class _EntryGate extends StatefulWidget {
   State<_EntryGate> createState() => _EntryGateState();
 }
 
-enum _FirstPage { pending, tour, news, app }
+enum _FirstPage { pending, tour, news, konto, app }
 
 class _EntryGateState extends State<_EntryGate> {
   bool _splashDone = false;
   _FirstPage _first = _FirstPage.pending;
+
+  /// Looked up while the intro runs, so that nobody waits for it.
+  final Future<bool> _ohneKonto = KontoWahl.offen(amStart: true);
 
   @override
   void initState() {
@@ -642,16 +660,26 @@ class _EntryGateState extends State<_EntryGate> {
   /// New readers get the welcome tour, everyone else the news of an
   /// update they have not seen yet, once.
   Future<void> _decide() async {
-    var first = _FirstPage.app;
     if (await shouldShowWelcome()) {
-      first = _FirstPage.tour;
+      if (mounted) setState(() => _first = _FirstPage.tour);
     } else if (!kIsWeb && await hasUnseenNews()) {
-      first = _FirstPage.news;
+      if (mounted) setState(() => _first = _FirstPage.news);
+    } else {
+      await _weiter();
     }
-    if (mounted) setState(() => _first = first);
   }
 
-  void _toApp() => setState(() => _first = _FirstPage.app);
+  /// Nobody creates a second account by mistake: whoever has none on this
+  /// phone says first whether there is one already.
+  Future<void> _weiter() async {
+    final fragen = await _ohneKonto && await KontoWahl.offen(amStart: true);
+    if (!mounted) return;
+    setState(() => _first = fragen ? _FirstPage.konto : _FirstPage.app);
+  }
+
+  void _toApp() {
+    if (mounted) setState(() => _first = _FirstPage.app);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -663,8 +691,9 @@ class _EntryGateState extends State<_EntryGate> {
       );
     }
     return switch (_first) {
-      _FirstPage.tour => WelcomeTourScreen(onDone: _toApp),
-      _FirstPage.news => WhatsNewScreen(onDone: _toApp),
+      _FirstPage.tour => WelcomeTourScreen(onDone: _weiter),
+      _FirstPage.news => WhatsNewScreen(onDone: _weiter),
+      _FirstPage.konto => KontoWahlScreen(onFertig: (_) => _toApp()),
       _ => const UpdateGate(child: PortalHomeScreen()),
     };
   }

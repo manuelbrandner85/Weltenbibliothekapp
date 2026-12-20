@@ -4,30 +4,34 @@ import '../../config/wb_design.dart';
 import '../../services/push_notification_manager.dart';
 import '../../services/push_preferences_service.dart';
 import '../../services/raunacht_tagebuch.dart';
-import '../../widgets/cinematic/wb_glass_app_bar.dart';
-import '../../widgets/cinematic/wb_vignette.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_emoji_icon.dart';
-import '../shared/notification_center_screen.dart';
+import '../profile_settings_screen.dart';
 
-/// 🔔 Push Preferences Screen
-///
-/// User kann pro Notification-Typ entscheiden welche er bekommt.
-/// Filter wird im PushNotificationManager._showLocal angewandt — die
-/// Items bleiben in der notifications-Tabelle für das In-App-Center,
-/// aber die OS-Push wird unterdrückt.
-///
-/// Design-Stil passend zum Home-Bereich (dunkel, glassmorphic, welt-
-/// neutraler Cyan-Akzent für System-Settings).
-class PushPreferencesScreen extends StatefulWidget {
+/// The switches live in "Profil und Einstellungen", tab "Nachrichten"; every
+/// older way to them leads there.
+class PushPreferencesScreen extends StatelessWidget {
   const PushPreferencesScreen({super.key});
 
   @override
-  State<PushPreferencesScreen> createState() => _PushPreferencesScreenState();
+  Widget build(BuildContext context) =>
+      const ProfileSettingsScreen(teil: EinstellungsTeil.nachrichten);
 }
 
-class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
+/// Which notifications appear on the phone. What is switched off stays in the
+/// list of notifications, see PushNotificationManager._showLocal.
+class PushEinstellungen extends StatefulWidget {
+  const PushEinstellungen({super.key, this.oben = const []});
+
+  /// Shown above the switches.
+  final List<Widget> oben;
+
+  @override
+  State<PushEinstellungen> createState() => _PushEinstellungenState();
+}
+
+class _PushEinstellungenState extends State<PushEinstellungen> {
   final _prefs = PushPreferencesService.instance;
   bool _loading = true;
 
@@ -55,202 +59,165 @@ class _PushPreferencesScreenState extends State<PushPreferencesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WBScaffold(
-      backgroundColor: const Color(0xFF000004),
-      appBar: WBGlassAppBar(
-        title: 'Benachrichtigungen',
-        world: WBWorld.neutral,
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => const NotificationCenterScreen(),
+    return _loading
+        ? const WBLoading()
+        : ListView(
+            padding: const EdgeInsets.all(WbDesign.space16),
+            children: [
+              ...widget.oben,
+              _buildMasterCard(),
+              const SizedBox(height: WbDesign.space20),
+              _buildSection(
+                icon: Icons.chat_bubble_outline,
+                title: 'Chat und Erwähnungen',
+                children: [
+                  _buildToggle(
+                    icon: '💬',
+                    title: 'Chat-Nachrichten',
+                    subtitle: 'Neue Nachrichten in Räumen',
+                    value: _prefs.chat,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setChat(v)),
+                  ),
+                  _buildToggle(
+                    icon: '📣',
+                    title: 'Erwähnungen',
+                    subtitle: 'Wenn dich jemand mit @Name erwähnt',
+                    value: _prefs.mention,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setMention(v)),
+                  ),
+                  _buildToggle(
+                    icon: '↩️',
+                    title: 'Antworten',
+                    subtitle: 'Antworten auf deine Nachrichten',
+                    value: _prefs.reply,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setReply(v)),
+                  ),
+                ],
               ),
-            ),
-            child: const Text('Nachrichten'),
-          ),
-        ],
-      ),
-      body: Stack(
-        children: [
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: WBBoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0xFF0E0C0B),
-                    Color(0xFF080706),
-                    Color(0xFF000004)
-                  ],
-                ),
+              _buildSection(
+                icon: Icons.favorite_border,
+                title: 'Gemeinschaft',
+                children: [
+                  _buildToggle(
+                    icon: '❤️',
+                    title: 'Gefällt mir',
+                    subtitle: 'Wenn jemand deinen Beitrag mag',
+                    value: _prefs.like,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setLike(v)),
+                  ),
+                  _buildToggle(
+                    icon: '💬',
+                    title: 'Kommentare',
+                    subtitle: 'Wenn jemand deinen Beitrag kommentiert',
+                    value: _prefs.comment,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setComment(v)),
+                  ),
+                  _buildToggle(
+                    icon: '👤',
+                    title: 'Jemand folgt dir',
+                    subtitle: 'Wenn jemand deine Beiträge abonniert',
+                    value: _prefs.follow,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setFollow(v)),
+                  ),
+                ],
               ),
-            ),
-          ),
-          const Positioned.fill(child: IgnorePointer(child: WBVignette())),
-          _loading
-              ? const WBLoading()
-              : ListView(
-                  padding: const EdgeInsets.all(WbDesign.space16),
-                  children: [
-                    _buildMasterCard(),
-                    const SizedBox(height: WbDesign.space20),
-                    _buildSection(
-                      icon: Icons.chat_bubble_outline,
-                      title: 'Chat und Erwähnungen',
-                      children: [
-                        _buildToggle(
-                          icon: '💬',
-                          title: 'Chat-Nachrichten',
-                          subtitle: 'Neue Nachrichten in Räumen',
-                          value: _prefs.chat,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setChat(v)),
-                        ),
-                        _buildToggle(
-                          icon: '📣',
-                          title: 'Erwähnungen',
-                          subtitle: 'Wenn dich jemand mit @Name erwähnt',
-                          value: _prefs.mention,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setMention(v)),
-                        ),
-                        _buildToggle(
-                          icon: '↩️',
-                          title: 'Antworten',
-                          subtitle: 'Antworten auf deine Nachrichten',
-                          value: _prefs.reply,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setReply(v)),
-                        ),
-                      ],
-                    ),
-                    _buildSection(
-                      icon: Icons.favorite_border,
-                      title: 'Gemeinschaft',
-                      children: [
-                        _buildToggle(
-                          icon: '❤️',
-                          title: 'Gefällt mir',
-                          subtitle: 'Wenn jemand deinen Beitrag mag',
-                          value: _prefs.like,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setLike(v)),
-                        ),
-                        _buildToggle(
-                          icon: '💬',
-                          title: 'Kommentare',
-                          subtitle: 'Wenn jemand deinen Beitrag kommentiert',
-                          value: _prefs.comment,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setComment(v)),
-                        ),
-                        _buildToggle(
-                          icon: '👤',
-                          title: 'Jemand folgt dir',
-                          subtitle: 'Wenn jemand deine Beiträge abonniert',
-                          value: _prefs.follow,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setFollow(v)),
-                        ),
-                      ],
-                    ),
-                    _buildSection(
-                      icon: Icons.auto_stories_outlined,
-                      title: 'Neu in der Bibliothek',
-                      children: [
-                        _buildToggle(
-                          icon: '📖',
-                          title: 'Neues Buch',
-                          subtitle: 'Wenn ein ganzes Buch dazukommt',
-                          value: _prefs.neues('neu_buch'),
-                          onChanged: (v) => _toggleAndRefresh(
-                              () => _prefs.setNeues('neu_buch', v)),
-                        ),
-                        _buildToggle(
-                          icon: '🗂️',
-                          title: 'Neue Akte',
-                          subtitle: 'Wenn eine Akte dazukommt',
-                          value: _prefs.neues('neu_akte'),
-                          onChanged: (v) => _toggleAndRefresh(
-                              () => _prefs.setNeues('neu_akte', v)),
-                        ),
-                        _buildToggle(
-                          icon: '📍',
-                          title: 'Neuer Ort',
-                          subtitle: 'Wenn ein Ort auf der Karte dazukommt',
-                          value: _prefs.neues('neu_ort'),
-                          onChanged: (v) => _toggleAndRefresh(
-                              () => _prefs.setNeues('neu_ort', v)),
-                        ),
-                        _buildToggle(
-                          icon: '🎬',
-                          title: 'Neues Video',
-                          subtitle: 'Wenn ein Video in die Mediathek kommt',
-                          value: _prefs.neues('neu_video'),
-                          onChanged: (v) => _toggleAndRefresh(
-                              () => _prefs.setNeues('neu_video', v)),
-                        ),
-                        _buildToggle(
-                          icon: '📅',
-                          title: 'Einmal am Tag gesammelt',
-                          subtitle: _prefs.neuesGesammelt
-                              ? 'An: höchstens eine Meldung am Tag für alles '
-                                  'Neue'
-                              : 'Aus: für jede Art von Neuem eine eigene '
-                                  'Meldung',
-                          value: _prefs.neuesGesammelt,
-                          onChanged: (v) => _toggleAndRefresh(
-                              () => _prefs.setNeuesGesammelt(v)),
-                        ),
-                      ],
-                    ),
-                    _buildSection(
-                      icon: Icons.article_outlined,
-                      title: 'Artikel und Hinweise',
-                      children: [
-                        _buildToggle(
-                          icon: '📰',
-                          title: 'Neue Artikel',
-                          subtitle: 'In abonnierten Welten',
-                          value: _prefs.article,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setArticle(v)),
-                        ),
-                        _buildToggle(
-                          icon: '🏆',
-                          title: 'Erfolge und Hinweise',
-                          subtitle: 'Belohnungen, Updates, wichtige Hinweise',
-                          value: _prefs.system,
-                          onChanged: (v) =>
-                              _toggleAndRefresh(() => _prefs.setSystem(v)),
-                        ),
-                        _buildToggle(
-                          icon: '🔮',
-                          title: 'Tägliche Tarot-Karte',
-                          subtitle: 'Einmal am Tag eine Erinnerung',
-                          value: _prefs.dailyTarot,
-                          onChanged: (v) => _toggleAndRefresh(() async {
-                            await _prefs.setDailyTarot(v);
-                            await _planDailyTarot();
-                          }),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: WbDesign.space24),
-                    _buildHint(),
-                    TextButton(
-                      onPressed: PushNotificationManager.instance.showTest,
-                      child: const Text('Benachrichtigung ausprobieren'),
-                    ),
-                    const SizedBox(height: WbDesign.space40),
-                  ],
-                ),
-        ],
-      ),
-    );
+              _buildSection(
+                icon: Icons.auto_stories_outlined,
+                title: 'Neu in der Bibliothek',
+                children: [
+                  _buildToggle(
+                    icon: '📖',
+                    title: 'Neues Buch',
+                    subtitle: 'Wenn ein ganzes Buch dazukommt',
+                    value: _prefs.neues('neu_buch'),
+                    onChanged: (v) => _toggleAndRefresh(
+                        () => _prefs.setNeues('neu_buch', v)),
+                  ),
+                  _buildToggle(
+                    icon: '🗂️',
+                    title: 'Neue Akte',
+                    subtitle: 'Wenn eine Akte dazukommt',
+                    value: _prefs.neues('neu_akte'),
+                    onChanged: (v) => _toggleAndRefresh(
+                        () => _prefs.setNeues('neu_akte', v)),
+                  ),
+                  _buildToggle(
+                    icon: '📍',
+                    title: 'Neuer Ort',
+                    subtitle: 'Wenn ein Ort auf der Karte dazukommt',
+                    value: _prefs.neues('neu_ort'),
+                    onChanged: (v) => _toggleAndRefresh(
+                        () => _prefs.setNeues('neu_ort', v)),
+                  ),
+                  _buildToggle(
+                    icon: '🎬',
+                    title: 'Neues Video',
+                    subtitle: 'Wenn ein Video in die Mediathek kommt',
+                    value: _prefs.neues('neu_video'),
+                    onChanged: (v) => _toggleAndRefresh(
+                        () => _prefs.setNeues('neu_video', v)),
+                  ),
+                  _buildToggle(
+                    icon: '📅',
+                    title: 'Einmal am Tag gesammelt',
+                    subtitle: _prefs.neuesGesammelt
+                        ? 'An: höchstens eine Meldung am Tag für alles '
+                            'Neue'
+                        : 'Aus: für jede Art von Neuem eine eigene '
+                            'Meldung',
+                    value: _prefs.neuesGesammelt,
+                    onChanged: (v) => _toggleAndRefresh(
+                        () => _prefs.setNeuesGesammelt(v)),
+                  ),
+                ],
+              ),
+              _buildSection(
+                icon: Icons.article_outlined,
+                title: 'Artikel und Hinweise',
+                children: [
+                  _buildToggle(
+                    icon: '📰',
+                    title: 'Neue Artikel',
+                    subtitle: 'In abonnierten Welten',
+                    value: _prefs.article,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setArticle(v)),
+                  ),
+                  _buildToggle(
+                    icon: '🏆',
+                    title: 'Erfolge und Hinweise',
+                    subtitle: 'Belohnungen, Updates, wichtige Hinweise',
+                    value: _prefs.system,
+                    onChanged: (v) =>
+                        _toggleAndRefresh(() => _prefs.setSystem(v)),
+                  ),
+                  _buildToggle(
+                    icon: '🔮',
+                    title: 'Tägliche Tarot-Karte',
+                    subtitle: 'Einmal am Tag eine Erinnerung',
+                    value: _prefs.dailyTarot,
+                    onChanged: (v) => _toggleAndRefresh(() async {
+                      await _prefs.setDailyTarot(v);
+                      await _planDailyTarot();
+                    }),
+                  ),
+                ],
+              ),
+              const SizedBox(height: WbDesign.space24),
+              _buildHint(),
+              TextButton(
+                onPressed: PushNotificationManager.instance.showTest,
+                child: const Text('Benachrichtigung ausprobieren'),
+              ),
+              const SizedBox(height: WbDesign.space40),
+            ],
+          );
   }
 
   Widget _buildMasterCard() {

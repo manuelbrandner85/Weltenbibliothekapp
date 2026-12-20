@@ -72,19 +72,23 @@ class WBTabbedView extends StatefulWidget {
     required this.world,
     required this.labels,
     required this.pages,
+    this.start = 0,
   });
 
   final WBWorld world;
   final List<String> labels;
   final List<Widget> pages;
 
+  /// Page shown first.
+  final int start;
+
   @override
   State<WBTabbedView> createState() => _WBTabbedViewState();
 }
 
 class _WBTabbedViewState extends State<WBTabbedView> {
-  int _index = 0;
-  final _seen = {0};
+  late int _index = widget.start;
+  late final _seen = {widget.start};
 
   @override
   Widget build(BuildContext context) {

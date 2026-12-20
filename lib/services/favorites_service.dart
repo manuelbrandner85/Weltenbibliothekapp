@@ -3,10 +3,12 @@ import 'package:flutter/foundation.dart' show kDebugMode, debugPrint;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/favorite.dart';
 import 'achievement_service.dart';
+import 'mitnahme/mitnahme_signal.dart';
 
 /// Favorites Service v9.0 (SharedPreferences)
 ///
 /// Verwaltet Lesezeichen & Favoriten lokal – in-memory + SharedPreferences.
+/// With the person's consent a copy moves along with the account (mitnahme/).
 class FavoritesService {
   static const String _kFavorites = 'favorites_list';
 
@@ -40,6 +42,7 @@ class FavoritesService {
       _kFavorites,
       jsonEncode(_favorites.map((f) => f.toJson()).toList()),
     );
+    MitnahmeSignal.melde();
   }
 
   static Future<void> _ensureLoaded() async {

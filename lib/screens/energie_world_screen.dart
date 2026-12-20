@@ -228,7 +228,7 @@ class _EnergieWorldScreenState extends ConsumerState<EnergieWorldScreen>
             ref.read(adminStateProvider('energie').notifier).refresh();
           }
         },
-        tooltip: 'Profil-Einstellungen',
+        tooltip: 'Profil und Einstellungen',
       ),
     ];
   }
