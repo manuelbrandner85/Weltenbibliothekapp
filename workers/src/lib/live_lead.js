@@ -8,7 +8,9 @@
 // The caller proves who they are with their own LiveKit token: we signed it,
 // so its subject and room cannot be faked.
 
-export const LEAD_ACTIONS = ['mute', 'unmute', 'kick', 'report', 'turn', 'stage'];
+export const LEAD_ACTIONS = [
+  'mute', 'unmute', 'kick', 'report', 'turn', 'stage', 'picture_small', 'picture_big',
+];
 
 // A removed person may come back after this time.
 export const BAN_MINUTES = 30;

@@ -82,6 +82,24 @@ export function withTurn(metadata, identity, nowMs = Date.now()) {
   return JSON.stringify(identity ? { ...m, turn: identity, turnAt: nowMs } : { ...m, turn: '' });
 }
 
+/// Id of a picture shown in the live (participant attribute showPic): only
+/// files from our own upload route, else ''.
+export function shownPictureId(url) {
+  const m = /^https:\/\/[^/?#]+\/api\/media\/file\/media\/[^/?#]+\/([0-9a-f-]{36})\.(?:jpg|png|gif|webp)$/
+    .exec(typeof url === 'string' && url.length <= 400 ? url : '');
+  return m ? m[1] : '';
+}
+
+/// Metadata with a picture made small (or big again). Pictures start big;
+/// the list holds the ones the team made small.
+export function withPictureSize(metadata, pictureId, small) {
+  const m = parseMetadata(metadata);
+  const list = (Array.isArray(m.smallPics) ? m.smallPics : [])
+    .filter((x) => typeof x === 'string' && x !== pictureId);
+  if (small) list.push(pictureId);
+  return JSON.stringify({ ...m, smallPics: list.slice(-12) });
+}
+
 /// May [identity] speak on this stage? The leader and guests may; in open
 /// mode everybody. Team members are checked by the caller.
 export function maySpeakOnStage(stage, identity, leader) {
