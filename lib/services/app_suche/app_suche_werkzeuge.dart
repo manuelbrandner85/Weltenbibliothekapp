@@ -88,6 +88,7 @@ import '../../screens/vorhang/tools/vorhang_tools.dart';
 import '../../screens/vorhang/unseen/unseen_screen.dart';
 import '../../screens/vorhang/vorhang_map_tab.dart';
 import '../../screens/vorhang/vorhang_symbol_decoder_screen.dart';
+import '../../screens/vorhang/wissen/wissen_seiten.dart';
 import '../../screens/wissen/lernkarten_screen.dart';
 import '../../screens/wissen/wissen_screen.dart';
 import '../../theme/wb_cinematic_tokens.dart' show WBWorld;
@@ -401,9 +402,20 @@ List<SuchTreffer> _vorhang() => [
           'vorhang',
           'Akten Vorhang',
           'Originaldokumente und was erzählt wird',
-          () => const AktenUebersichtScreen(
-              world: WBWorld.vorhang, title: 'Akten', bereiche: aktenVorhang),
+          () => const VorhangAktenScreen(),
           'Geheimakten'),
+      _w(
+          'vorhang',
+          'Geheime Schriften',
+          'Ungelöste Texte, alte Handschriften, Werkstatt',
+          () => const GeheimeSchriftenScreen(),
+          'Codes Chiffren Zauberbücher'),
+      _w(
+          'vorhang',
+          'Selbst durchschauen',
+          'Gemälde, App-Tricks, Unterschwelliges, Handbücher',
+          () => const SelbstDurchschauenScreen(),
+          'Selbstversuch Manipulation'),
     ];
 
 List<SuchTreffer> _ursprung() => [
