@@ -341,6 +341,23 @@ void main() {
           [40, 164]);
     });
 
+    test('pictures only over https from trusted places', () {
+      expect(tresorBildErlaubt('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/X.jpg/200px-X.jpg'), isTrue);
+      expect(tresorBildErlaubt('https://commons.wikimedia.org/wiki/File:X.jpg'), isTrue);
+      expect(tresorBildErlaubt('https://weltenbibliothek-web.pages.dev/bilder/a.webp'), isTrue);
+      expect(tresorBildErlaubt('https://archive.org/download/x/x.jpg'), isTrue);
+      expect(tresorBildErlaubt('https://ia800300.us.archive.org/1/items/x/x.jpg'), isTrue);
+      expect(tresorBildErlaubt('https://adtviduaftdquvfjpojb.supabase.co/storage/v1/object/public/bilder/a.png'), isTrue);
+      expect(tresorBildErlaubt('http://upload.wikimedia.org/x.jpg'), isFalse);
+      expect(tresorBildErlaubt('https://tracker.example.com/pixel.png'), isFalse);
+      expect(tresorBildErlaubt('https://upload.wikimedia.org.evil.example/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://notarchive.org/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://evil@upload.wikimedia.org/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://upload.wikimedia.org:8443/x.png'), isFalse);
+      expect(tresorBildErlaubt('https://adtviduaftdquvfjpojb.supabase.co/rest/v1/profiles'), isFalse);
+      expect(tresorBildErlaubt(''), isFalse);
+    });
+
     test('no thread to itself or twice', () {
       const f = [TresorFaden('1', 'a', 'b')];
       expect(tresorFadenErlaubt(f, 'a', 'a'), isFalse);

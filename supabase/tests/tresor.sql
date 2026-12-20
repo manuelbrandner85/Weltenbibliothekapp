@@ -71,9 +71,9 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_cases) >= 6, 'cases';
   ASSERT (SELECT count(DISTINCT world) FROM tresor_cases) >= 3, 'cases in several worlds';
   ASSERT (SELECT count(*) FROM tresor_cases c WHERE EXISTS (
-    SELECT 1 FROM jsonb_array_elements(c.steps) s
-    WHERE NOT EXISTS (SELECT 1 FROM tresor_entries e WHERE e.id = s ->> 'akte')
-       OR (s ->> 'richtig')::int >= jsonb_array_length(s -> 'antworten')))) = 0, 'every step has its proof';
+    SELECT 1 FROM jsonb_array_elements(c.steps) AS s(st)
+    WHERE NOT EXISTS (SELECT 1 FROM tresor_entries e WHERE e.id = st ->> 'akte')
+       OR (st ->> 'richtig')::int >= jsonb_array_length(st -> 'antworten'))) = 0, 'every step has its proof';
   ASSERT (SELECT count(*) FROM tresor_entries WHERE full_text <> '') >= 10, 'full texts';
   ASSERT (SELECT count(*) FROM tresor_entries WHERE place_lat IS NULL) <= 10, 'most entries have a place';
   ASSERT (SELECT count(*) FROM test_notices) = 0, 'nobody follows yet';
@@ -180,6 +180,17 @@ DO $$ BEGIN
     SELECT board_id, id, id FROM tresor_board_items LIMIT 1$q$), 'no thread to itself';
   ASSERT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
     SELECT id, 'bild', 'http://example.org/a.jpg' FROM tresor_boards LIMIT 1$q$), 'pictures only over https';
+  ASSERT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://tracker.example.com/pixel.png' FROM tresor_boards LIMIT 1$q$), 'no picture from unknown hosts';
+  ASSERT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://upload.wikimedia.org.evil.example/x.png' FROM tresor_boards LIMIT 1$q$), 'no look-alike host';
+  ASSERT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://adtviduaftdquvfjpojb.supabase.co/rest/v1/profiles' FROM tresor_boards LIMIT 1$q$), 'storage only, public pictures';
+  ASSERT NOT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Example.jpg' FROM tresor_boards LIMIT 1$q$), 'Wikimedia picture allowed';
+  ASSERT NOT refused($q$INSERT INTO tresor_board_items (board_id, kind, ref)
+    SELECT id, 'bild', 'https://ia800300.us.archive.org/1/items/x/x.jpg' FROM tresor_boards LIMIT 1$q$), 'archive.org picture allowed';
+  DELETE FROM tresor_board_items WHERE kind = 'bild';
   ASSERT refused($q$INSERT INTO tresor_follows (user_id, topic) VALUES ('00000000-0000-0000-0000-0000000000d4', 'alles')$q$), 'follows only for oneself';
 END $$;
 

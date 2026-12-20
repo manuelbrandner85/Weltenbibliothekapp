@@ -567,6 +567,31 @@ class TresorFaden {
       _s(m['id']), _s(m['from_item']), _s(m['to_item']), _s(m['label']));
 }
 
+/// Hosts a picture on a pinboard may come from. Anything else could be a
+/// tracking address that learns who opened a shared board. The database
+/// checks the same list.
+const tresorBildHosts = <String>{
+  'upload.wikimedia.org',
+  'commons.wikimedia.org',
+  'weltenbibliothek-web.pages.dev',
+  'archive.org',
+};
+
+/// Storage of the project: only its public pictures.
+const tresorBildSpeicher =
+    'adtviduaftdquvfjpojb.supabase.co/storage/v1/object/public/';
+
+/// Whether a picture address is https and from a trusted place.
+bool tresorBildErlaubt(String url) {
+  final u = Uri.tryParse(url.trim());
+  if (u == null || u.scheme != 'https' || u.host.isEmpty) return false;
+  if (u.userInfo.isNotEmpty || u.hasPort) return false;
+  final host = u.host.toLowerCase();
+  if (tresorBildHosts.contains(host)) return true;
+  if (host.endsWith('.archive.org')) return true;
+  return '$host${u.path}'.startsWith(tresorBildSpeicher);
+}
+
 /// Size of a card on the board.
 const tresorZettelBreite = 150.0;
 const tresorZettelHoehe = 84.0;

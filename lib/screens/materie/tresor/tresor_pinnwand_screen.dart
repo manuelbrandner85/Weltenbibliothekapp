@@ -54,8 +54,7 @@ Future<void> tresorAnPinnwand(BuildContext context, String art, String ref,
                                 : Icons.push_pin_rounded,
                             color: verborgenGold),
                         title: Text(b.titel),
-                        subtitle:
-                            Text(b.geteilt ? 'Gemeinsam' : 'Nur für dich'),
+                        subtitle: Text(b.geteilt ? 'Gemeinsam' : 'Nur für dich'),
                         onTap: () => Navigator.pop(c, b),
                       ),
                   ]),
@@ -135,8 +134,7 @@ class _ListeState extends State<TresorPinnwandListeScreen> {
               controller: name,
               autofocus: true,
               maxLength: 80,
-              decoration:
-                  const InputDecoration(labelText: 'Name der Ermittlung'),
+              decoration: const InputDecoration(labelText: 'Name der Ermittlung'),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -182,14 +180,8 @@ class _ListeState extends State<TresorPinnwandListeScreen> {
   @override
   Widget build(BuildContext context) {
     final b = _bretter;
-    final meine = [
-      for (final x in b ?? const <TresorBrett>[])
-        if (x.besitzer == _ich) x
-    ];
-    final andere = [
-      for (final x in b ?? const <TresorBrett>[])
-        if (x.besitzer != _ich) x
-    ];
+    final meine = [for (final x in b ?? const <TresorBrett>[]) if (x.besitzer == _ich) x];
+    final andere = [for (final x in b ?? const <TresorBrett>[]) if (x.besitzer != _ich) x];
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Pinnwand',
@@ -215,8 +207,7 @@ class _ListeState extends State<TresorPinnwandListeScreen> {
         else ...[
           const TresorTitel('Meine Pinnwände'),
           if (meine.isEmpty)
-            const Text('Noch keine. Leg oben die erste an.',
-                style: verborgenSub),
+            const Text('Noch keine. Leg oben die erste an.', style: verborgenSub),
           for (final x in meine) _zeile(x),
           const TresorTitel('Gemeinsam ermitteln'),
           if (andere.isEmpty)
@@ -231,8 +222,7 @@ class _ListeState extends State<TresorPinnwandListeScreen> {
   Widget _zeile(TresorBrett b) => VerborgenZeile(
         titel: b.titel,
         satz: [
-          if (b.besitzer != _ich)
-            'von ${b.besitzerName.isEmpty ? 'jemandem' : b.besitzerName}',
+          if (b.besitzer != _ich) 'von ${b.besitzerName.isEmpty ? 'jemandem' : b.besitzerName}',
           b.geteilt ? 'gemeinsam' : 'nur für dich',
           if (b.geaendert != null) 'zuletzt ${_datum(b.geaendert!)}',
         ].join(' · '),
@@ -281,6 +271,9 @@ class _BrettState extends State<TresorPinnwandScreen> {
 
   /// Places while a card is dragged, before they are saved.
   final _ziehen = <String, Offset>{};
+
+  /// Pictures from other places, loaded only after a tap.
+  final _fremdGeladen = <String>{};
   StreamSubscription<List<TresorZettel>>? _zAbo;
   StreamSubscription<List<TresorFaden>>? _fAbo;
   bool _fadenModus = false;
@@ -345,8 +338,7 @@ class _BrettState extends State<TresorPinnwandScreen> {
 
   // ── Changing the board ──────────────────────────────────────────────────
 
-  Future<void> _anheften(String art,
-      {String ref = '', String text = ''}) async {
+  Future<void> _anheften(String art, {String ref = '', String text = ''}) async {
     final p = tresorNeuerPlatz(_zettel);
     if (_vorschau) {
       setState(() => _zettel = [
@@ -365,10 +357,12 @@ class _BrettState extends State<TresorPinnwandScreen> {
         ref: ref, text: text, x: p[0], y: p[1]));
   }
 
+  void _fremdLaden(String id) => setState(() => _fremdGeladen.add(id));
+
   void _verschiebe(TresorZettel z, Offset d) {
     final alt = _ziehen[z.id] ?? Offset(z.x, z.y);
-    setState(() => _ziehen[z.id] =
-        Offset(tresorAufBrett(alt.dx + d.dx), tresorAufBrett(alt.dy + d.dy)));
+    setState(() => _ziehen[z.id] = Offset(tresorAufBrett(alt.dx + d.dx),
+        tresorAufBrett(alt.dy + d.dy)));
   }
 
   void _abgelegt(TresorZettel z) {
@@ -380,8 +374,7 @@ class _BrettState extends State<TresorPinnwandScreen> {
       ];
       _ziehen.remove(z.id);
     });
-    if (!_vorschau)
-      unawaited(_tun(() => _service.zettelVerschieben(z.id, p.dx, p.dy)));
+    if (!_vorschau) unawaited(_tun(() => _service.zettelVerschieben(z.id, p.dx, p.dy)));
   }
 
   void _zettelTipp(TresorZettel z) {
@@ -400,13 +393,10 @@ class _BrettState extends State<TresorPinnwandScreen> {
       return;
     }
     if (_vorschau) {
-      setState(() => _faeden = [
-            ..._faeden,
-            TresorFaden('f${_neueNummer++}', start, z.id)
-          ]);
+      setState(() =>
+          _faeden = [..._faeden, TresorFaden('f${_neueNummer++}', start, z.id)]);
     } else {
-      unawaited(
-          _tun(() => _service.fadenAnlegen(widget.brett.id, start, z.id)));
+      unawaited(_tun(() => _service.fadenAnlegen(widget.brett.id, start, z.id)));
     }
   }
 
@@ -456,20 +446,15 @@ class _BrettState extends State<TresorPinnwandScreen> {
         verborgenGeh(context,
             TresorNetzScreen(start: person!.id, service: widget.service));
       case 'text':
-        final t =
-            await _textFragen(z.art == 'notiz' ? 'Notiz' : 'Bemerkung', z.text);
+        final t = await _textFragen(
+            z.art == 'notiz' ? 'Notiz' : 'Bemerkung', z.text);
         if (t == null) return;
         if (_vorschau) {
           setState(() => _zettel = [
                 for (final x in _zettel)
                   x.id == z.id
                       ? TresorZettel(
-                          id: x.id,
-                          art: x.art,
-                          ref: x.ref,
-                          text: t,
-                          x: x.x,
-                          y: x.y)
+                          id: x.id, art: x.art, ref: x.ref, text: t, x: x.x, y: x.y)
                       : x,
               ]);
         } else {
@@ -478,10 +463,7 @@ class _BrettState extends State<TresorPinnwandScreen> {
       case 'weg':
         if (_vorschau) {
           setState(() {
-            _zettel = [
-              for (final x in _zettel)
-                if (x.id != z.id) x
-            ];
+            _zettel = [for (final x in _zettel) if (x.id != z.id) x];
             _faeden = [
               for (final f in _faeden)
                 if (f.von != z.id && f.zu != z.id) f,
@@ -493,8 +475,7 @@ class _BrettState extends State<TresorPinnwandScreen> {
     }
   }
 
-  Future<String?> _textFragen(String titel, String alt,
-      {String? hinweis}) async {
+  Future<String?> _textFragen(String titel, String alt, {String? hinweis}) async {
     final feld = TextEditingController(text: alt);
     final ok = await showDialog<bool>(
       context: context,
@@ -573,11 +554,12 @@ class _BrettState extends State<TresorPinnwandScreen> {
         final url = await _textFragen('Bild aus dem Netz', '',
             hinweis: 'Adresse, beginnt mit https://');
         if (url == null || url.isEmpty) return;
-        final u = Uri.tryParse(url);
-        if (u == null || u.scheme != 'https' || u.host.isEmpty) {
+        if (!tresorBildErlaubt(url)) {
           if (mounted) {
             tresorMeldung(
-                context, 'Bitte eine Bildadresse mit https:// eingeben.');
+                context,
+                'Bilder gehen nur von Wikimedia, archive.org oder der '
+                'Weltenbibliothek, immer mit https://.');
           }
           return;
         }
@@ -677,10 +659,8 @@ class _BrettState extends State<TresorPinnwandScreen> {
                 onPressed: () {
                   Navigator.pop(c);
                   if (_vorschau) {
-                    setState(() => _faeden = [
-                          for (final x in _faeden)
-                            if (x.id != f.id) x
-                        ]);
+                    setState(() =>
+                        _faeden = [for (final x in _faeden) if (x.id != f.id) x]);
                   } else {
                     unawaited(_tun(() => _service.fadenLoeschen(f.id)));
                   }
@@ -712,8 +692,7 @@ class _BrettState extends State<TresorPinnwandScreen> {
           ),
           if (_besitzer) ...[
             IconButton(
-              tooltip:
-                  _geteilt ? 'Nicht mehr gemeinsam' : 'Gemeinsam ermitteln',
+              tooltip: _geteilt ? 'Nicht mehr gemeinsam' : 'Gemeinsam ermitteln',
               onPressed: () => unawaited(_teilen(!_geteilt)),
               icon: Icon(_geteilt ? Icons.group_rounded : Icons.lock_rounded,
                   color: _geteilt ? verborgenGold : null),
@@ -824,29 +803,12 @@ class _BrettState extends State<TresorPinnwandScreen> {
           borderRadius: BorderRadius.circular(3),
           border: gewaehlt ? Border.all(color: _faden, width: 3) : null,
           boxShadow: const [
-            BoxShadow(
-                color: Color(0x88000000), blurRadius: 8, offset: Offset(2, 4)),
+            BoxShadow(color: Color(0x88000000), blurRadius: 8, offset: Offset(2, 4)),
           ],
         ),
         child: Stack(clipBehavior: Clip.none, children: [
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (z.art == 'bild')
-              ClipRRect(
-                borderRadius: BorderRadius.circular(2),
-                child: Image.network(
-                  z.ref,
-                  height: 70,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (c, e, s) => Container(
-                    height: 70,
-                    color: const Color(0x22000000),
-                    child: const Center(
-                        child:
-                            Icon(Icons.image_outlined, color: Colors.black45)),
-                  ),
-                ),
-              ),
+            if (z.art == 'bild') _bild(z),
             if (z.art != 'notiz')
               Text(
                 tresorZettelArten[z.art]!.toUpperCase(),
@@ -869,18 +831,60 @@ class _BrettState extends State<TresorPinnwandScreen> {
               Text(unter,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style:
-                      const TextStyle(color: Color(0xFF5B5246), fontSize: 11)),
+                  style: const TextStyle(color: Color(0xFF5B5246), fontSize: 11)),
             ],
           ]),
           const Positioned(
             top: -10,
             left: 0,
             right: 0,
-            child: Center(
-                child: Icon(Icons.push_pin_rounded, size: 18, color: _faden)),
+            child: Center(child: Icon(Icons.push_pin_rounded, size: 18, color: _faden)),
           ),
         ]),
+      ),
+    );
+  }
+}
+
+extension on _BrettState {
+  /// A picture from a trusted place loads at once; any other address only
+  /// after a tap, so a shared board cannot reveal who opened it.
+  Widget _bild(TresorZettel z) {
+    final leer = Container(
+      height: 70,
+      width: double.infinity,
+      color: const Color(0x22000000),
+      child: const Center(child: Icon(Icons.image_outlined, color: Colors.black45)),
+    );
+    if (!tresorBildErlaubt(z.ref) && !_fremdGeladen.contains(z.id)) {
+      return Semantics(
+        button: true,
+        label: 'Bild von fremder Seite laden',
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: () => _fremdLaden(z.id),
+          child: Container(
+            height: 70,
+            width: double.infinity,
+            padding: const EdgeInsets.all(6),
+            color: const Color(0x22000000),
+            child: const Center(
+              child: Text('Bild von fremder Seite – antippen zum Laden',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Color(0xFF5B5246), fontSize: 11)),
+            ),
+          ),
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(2),
+      child: Image.network(
+        z.ref,
+        height: 70,
+        width: double.infinity,
+        fit: BoxFit.cover,
+        errorBuilder: (c, e, s) => leer,
       ),
     );
   }
@@ -946,15 +950,12 @@ class _AuswahlState extends State<_Auswahl> {
     final s = _suche.toLowerCase();
     final gezeigt = [
       for (final r in widget.reihen)
-        if (s.isEmpty ||
-            r[1].toLowerCase().contains(s) ||
-            r[2].toLowerCase().contains(s))
+        if (s.isEmpty || r[1].toLowerCase().contains(s) || r[2].toLowerCase().contains(s))
           r,
     ];
     return SafeArea(
       child: Padding(
-        padding:
-            EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: SizedBox(
           height: MediaQuery.sizeOf(context).height * 0.7,
           child: Column(children: [

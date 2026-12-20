@@ -42,6 +42,13 @@ CREATE TABLE IF NOT EXISTS public.tresor_board_items (
 );
 CREATE INDEX IF NOT EXISTS tresor_board_items_board_idx ON public.tresor_board_items (board_id);
 
+-- Pictures only from trusted places, so a shared board cannot carry a
+-- tracking address. Same list as tresorBildErlaubt in the app.
+ALTER TABLE public.tresor_board_items DROP CONSTRAINT IF EXISTS tresor_board_items_bild_host;
+ALTER TABLE public.tresor_board_items ADD CONSTRAINT tresor_board_items_bild_host CHECK (
+  kind <> 'bild' OR ref ~ '^https://(upload\.wikimedia\.org|commons\.wikimedia\.org|weltenbibliothek-web\.pages\.dev|([a-z0-9-]+\.)*archive\.org|adtviduaftdquvfjpojb\.supabase\.co/storage/v1/object/public)/[^[:space:]@]*$'
+) NOT VALID;
+
 CREATE TABLE IF NOT EXISTS public.tresor_board_threads (
   id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   board_id   uuid NOT NULL REFERENCES public.tresor_boards(id) ON DELETE CASCADE,
