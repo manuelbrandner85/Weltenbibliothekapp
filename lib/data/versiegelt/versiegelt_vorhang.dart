@@ -83,8 +83,8 @@ const versiegeltVorhang = <VersiegelteAkte>[
         manifest:
             'https://iiif.archive.org/iiif/3/narrativeofvoyag00hast/manifest.json',
         start: 13,
-        satz: 'Ein Überlebender erzählt von der Landung: keine Stadt, keine '
-            'Häuser, keine Menschen.',
+        satz: 'Ein Überlebender erzählt, wie sie ankamen und vergeblich nach der '
+            'Stadt suchten.',
       ),
       OriginalWerk(
         titel: 'Der Reiseführer für Siedler, 1822',

@@ -128,8 +128,8 @@ const versiegeltUrsprung = <VersiegelteAkte>[
     raetselBilder: [
       AktenBild(
         datei: 'versiegelt/cherokee_wort.webp',
-        breite: 636,
-        hoehe: 340,
+        breite: 1080,
+        hoehe: 400,
         text: 'Drei Zeichen, zusammengesetzt aus der Tafel',
         herkunft: 'archive.org, Pilling 1888, gemeinfrei',
         url: 'https://archive.org/details/iroquoianlanguag00pillrich',

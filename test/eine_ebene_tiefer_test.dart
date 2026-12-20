@@ -71,7 +71,7 @@ void main() {
     for (final a in akten.values) {
       final t = tieferFuerAkte(a);
       expect(t.ueberblick, isNotEmpty, reason: a.id);
-      expect(t.hatHintergruende, isTrue, reason: a.id);
+      expect(t.lohntSich, isTrue, reason: a.id);
       expect(t.hatLetzteEbene, isTrue, reason: a.id);
       expect(t.hintergruende.map((v) => v.ziel).toSet(),
           hasLength(t.hintergruende.length),

@@ -253,6 +253,7 @@ class _VersiegelteAkteScreenState extends State<VersiegelteAkteScreen> {
             child: TextButton.icon(
               style: TextButton.styleFrom(
                 minimumSize: const Size(48, 48),
+                padding: const EdgeInsets.only(right: 12),
                 foregroundColor: _gold,
               ),
               onPressed: () => setState(() => _tipps++),

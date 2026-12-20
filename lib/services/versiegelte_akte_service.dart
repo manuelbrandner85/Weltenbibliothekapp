@@ -97,4 +97,4 @@ const _monate = [
   'September', 'Oktober', 'November', 'Dezember',
 ];
 
-String tagUndMonat(DateTime tag) => '${tag.day}. ${_monate[tag.month - 1]}';
+String tagUndMonat(DateTime tag) => '${tag.day}.\u00A0${_monate[tag.month - 1]}';
