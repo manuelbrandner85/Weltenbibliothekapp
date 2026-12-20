@@ -382,17 +382,16 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
         const SizedBox(height: 6),
         Row(children: [
           const Expanded(
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Sofort an alle',
-                      style: TextStyle(color: Colors.white, fontSize: 13)),
-                  SizedBox(height: 2),
-                  Text(
-                      'Aus: neue Versionen gehen stufenweise an 5, 25, 50 '
-                      'und dann 100 % der Geräte.',
-                      style: TextStyle(color: Colors.white54, fontSize: 12)),
-                ]),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Sofort an alle',
+                  style: TextStyle(color: Colors.white, fontSize: 13)),
+              SizedBox(height: 2),
+              Text(
+                  'Aus: neue Versionen gehen stufenweise an 5, 25, 50 '
+                  'und dann 100 % der Geräte.',
+                  style: TextStyle(color: Colors.white54, fontSize: 12)),
+            ]),
           ),
           Switch(
             value: immediate,
