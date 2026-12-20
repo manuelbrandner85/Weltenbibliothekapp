@@ -172,9 +172,9 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                   ? const WBLoading()
                   : _error != null
                       ? _AdminLoadError(message: _error!, onRetry: _load)
-                  : _tab == 0
-                      ? _buildRequests(scroll)
-                      : _buildBlacklist(scroll),
+                      : _tab == 0
+                          ? _buildRequests(scroll)
+                          : _buildBlacklist(scroll),
             ),
           ],
         ),
@@ -318,7 +318,8 @@ class _AccountRequestsSheetState extends State<_AccountRequestsSheet> {
                             'requested': 'Möchte wieder mitmachen',
                             'approved': 'Freigegeben',
                             'rejected': 'Abgelehnt',
-                            'blocked': 'Gesperrt, weil das Konto gelöscht wurde',
+                            'blocked':
+                                'Gesperrt, weil das Konto gelöscht wurde',
                           }[status] ?? 'Gesperrt'}',
                       style: TextStyle(color: statusColor, fontSize: 12)),
                   if (b['reason'] != null)

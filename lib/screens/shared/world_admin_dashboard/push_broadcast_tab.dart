@@ -587,7 +587,8 @@ class _PushBroadcastTabState extends State<_PushBroadcastTab> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.send),
-                    label: Text(_sending ? 'Einen Moment …' : 'Ansehen und senden',
+                    label: Text(
+                        _sending ? 'Einen Moment …' : 'Ansehen und senden',
                         style: const TextStyle(
                             fontSize: 15, fontWeight: FontWeight.w600)),
                     style: ElevatedButton.styleFrom(

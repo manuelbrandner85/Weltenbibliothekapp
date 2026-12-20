@@ -125,8 +125,7 @@ InputDecoration _adminField(String label) => InputDecoration(
       filled: true,
       fillColor: Colors.white.withValues(alpha: 0.05),
       border: WBInsetBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide.none),
+          borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
     );
 
 class _AdminSearchField extends StatelessWidget {
@@ -203,7 +202,8 @@ List<Map<String, dynamic>> quizQuestions(dynamic raw) {
           {
             ...Map<String, dynamic>.from(q),
             'options': [
-              for (final o in (q['options'] is List ? q['options'] as List : []))
+              for (final o
+                  in (q['options'] is List ? q['options'] as List : []))
                 '$o',
             ],
           },

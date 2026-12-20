@@ -62,9 +62,9 @@ class AdminDashboardApi {
     return res;
   }
 
-  static Future<List<Map<String, dynamic>>> accountRequests() async => _rows(
-      (await _c.getJson('/api/admin/account-requests?status=pending'))[
-          'requests']);
+  static Future<List<Map<String, dynamic>>> accountRequests() async =>
+      _rows((await _c
+          .getJson('/api/admin/account-requests?status=pending'))['requests']);
 
   static Future<List<Map<String, dynamic>>> lockedNames() async =>
       _rows((await _c.getJson('/api/admin/deleted-identities'))['identities']);
@@ -145,8 +145,8 @@ class AdminDashboardApi {
       _rows((await _c.getJson('/api/admin/lives'))['lives']);
 
   static Future<int> endLive(String room, {String reason = ''}) async {
-    final res = await _c
-        .postJson('/api/admin/lives/end', body: {'room': room, 'reason': reason});
+    final res = await _c.postJson('/api/admin/lives/end',
+        body: {'room': room, 'reason': reason});
     return _int(res['count']);
   }
 }

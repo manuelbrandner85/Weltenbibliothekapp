@@ -282,8 +282,8 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(_adminWorldName(moduleType),
-                      style: const TextStyle(
-                          color: Colors.white70, fontSize: 13)),
+                      style:
+                          const TextStyle(color: Colors.white70, fontSize: 13)),
                 ),
               ]),
               const SizedBox(height: 14),
@@ -331,8 +331,8 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
                         : () async {
                             final problem = quizProblem(questions);
                             if (problem != null) {
-                              await _tellAdmin(
-                                  ctx, 'Das Quiz ist noch nicht fertig', problem);
+                              await _tellAdmin(ctx,
+                                  'Das Quiz ist noch nicht fertig', problem);
                               return;
                             }
                             setSheet(() => saving = true);
@@ -430,8 +430,7 @@ class _ModuleEditorTabState extends State<_ModuleEditorTab> {
         controller: ctrl,
         maxLines: maxLines,
         keyboardType: keyboardType,
-        style: const TextStyle(
-            color: Colors.white, fontSize: 14, height: 1.4),
+        style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.4),
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(color: Colors.white70, fontSize: 14),

@@ -186,8 +186,8 @@ class _GlobalSearchSheetState extends State<_GlobalSearchSheet> {
               for (final w in v['worlds'] as List) _adminWorldName(w),
           ].join(', '),
           icon: Icons.play_circle_outline_rounded,
-          onTap: () => _jump(
-              'videos', '${v['youtube_title'] ?? v['raw_title'] ?? q}'),
+          onTap: () =>
+              _jump('videos', '${v['youtube_title'] ?? v['raw_title'] ?? q}'),
         ),
     ];
   }
