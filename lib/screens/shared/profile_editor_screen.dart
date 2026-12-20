@@ -177,13 +177,20 @@ class _ProfileEditorScreenState extends ConsumerState<ProfileEditorScreen> {
       await _showNameTaken(name);
       return true;
     }
-    if (code != 'name_not_allowed' && code != 'identity_blocked') return false;
+    final main = code == 'admin_password' || code == 'admin_not_ready';
+    if (!main && code != 'name_not_allowed' && code != 'identity_blocked') {
+      return false;
+    }
     final blocked = code == 'identity_blocked';
     final ask = await showDialog<bool>(
       context: context,
       builder: (ctx) => WBAlertDialog(
         title: Text(
-            blocked ? 'Anmeldung gesperrt' : 'Dieser Name geht leider nicht'),
+            main
+            ? 'Nicht gespeichert'
+            : blocked
+                ? 'Anmeldung gesperrt'
+                : 'Dieser Name geht leider nicht'),
         content: Text(text),
         actions: [
           TextButton(

@@ -404,6 +404,7 @@ test('the main account is bound to the device after its password', async () => {
     const no = await run(wrong);
     assert.equal(no.res.status, 403);
     assert.equal(no.writes.length, 0, 'nothing changes without the password');
+    assert.equal(no.data.code, 'admin_password');
   }
   const ok = await run('test-only');
   assert.equal(ok.res.status, 200);

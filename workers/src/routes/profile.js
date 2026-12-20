@@ -123,15 +123,16 @@ export async function handleProfileRoutes(request, env, ctx, url, path, method) 
           const ADMIN_USERNAME = 'weltenbibliothek';
           const ADMIN_PASSWORD = env.ROOT_ADMIN_PASSWORD;
           if (body.username && body.username.toLowerCase() === ADMIN_USERNAME) {
+            // The codes let the app say what happened instead of "saved".
             if (!ADMIN_PASSWORD) {
-              return jsonResponse({
-                success: false,
-                error: 'Root-Admin-Login serverseitig nicht konfiguriert. ' +
-                       'ROOT_ADMIN_PASSWORD muss via wrangler secret gesetzt werden.',
-              }, 503);
+              return jsonResponse({ success: false, code: 'admin_not_ready',
+                error: 'Das Passwort für das Hauptkonto ist auf dem Server noch nicht hinterlegt. ' +
+                       'Dein Profil wurde nicht gespeichert.' }, 409);
             }
             if (!body.password || body.password !== ADMIN_PASSWORD) {
-              return jsonResponse({ success: false, error: 'Falsches Admin-Passwort.' }, 403);
+              return jsonResponse({ success: false, code: 'admin_password',
+                error: 'Das Passwort stimmt nicht mit dem auf dem Server überein. ' +
+                       'Dein Profil wurde nicht gespeichert.' }, 403);
             }
           }
           // Passwort nicht in die DB schreiben

@@ -104,6 +104,7 @@ jobs:
           ALEPH_API_KEY: ${{ secrets.ALEPH_API_KEY }}
           CLOUDFLARE_RADAR_API_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_API_TOKEN }}
           ADMIN_AUTH_SECRET: ${{ secrets.ADMIN_AUTH_SECRET }}
+          ROOT_ADMIN_PASSWORD: ${{ secrets.ROOT_ADMIN_PASSWORD }}
           GODMODE_GH_PAT: ${{ secrets.GODMODE_GH_PAT }}
           GODMODE_REPO: ${{ secrets.GODMODE_REPO }}
           MIGRATION_TOKEN_V13: ${{ secrets.MIGRATION_TOKEN_V13 }}
@@ -127,6 +128,7 @@ jobs:
           [ -n "${SUPABASE_SERVICE_ROLE_KEY:-}" ] && set_secret "SUPABASE_SERVICE_ROLE_KEY" "$SUPABASE_SERVICE_ROLE_KEY" || echo "⚠️  SUPABASE_SERVICE_ROLE_KEY fehlt"
           # AUDIT-FIX A1 + A5: HMAC-Secret und Migrations-Tokens
           [ -n "${ADMIN_AUTH_SECRET:-}" ]         && set_secret "ADMIN_AUTH_SECRET" "$ADMIN_AUTH_SECRET"               || echo "⚠️  ADMIN_AUTH_SECRET fehlt -- Admin-Endpoints werden 403 zurueckgeben"
+          [ -n "${ROOT_ADMIN_PASSWORD:-}" ]       && set_secret "ROOT_ADMIN_PASSWORD" "$ROOT_ADMIN_PASSWORD"           || true
           [ -n "${MIGRATION_TOKEN_V13:-}" ]       && set_secret "MIGRATION_TOKEN_V13" "$MIGRATION_TOKEN_V13"           || echo "ℹ️  MIGRATION_TOKEN_V13 nicht gesetzt"
           [ -n "${MIGRATION_TOKEN_V14:-}" ]       && set_secret "MIGRATION_TOKEN_V14" "$MIGRATION_TOKEN_V14"           || echo "ℹ️  MIGRATION_TOKEN_V14 nicht gesetzt"
           [ -n "${MIGRATION_TOKEN_V15:-}" ]       && set_secret "MIGRATION_TOKEN_V15" "$MIGRATION_TOKEN_V15"           || echo "ℹ️  MIGRATION_TOKEN_V15 nicht gesetzt"
