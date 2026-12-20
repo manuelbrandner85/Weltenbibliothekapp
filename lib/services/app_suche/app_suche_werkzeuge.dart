@@ -16,6 +16,7 @@ import '../../screens/energie/energie_day_screen.dart';
 import '../../screens/energie/jahreslauf/jahreslauf_screen.dart';
 import '../../screens/energie/jahreslauf/raunaechte_screen.dart';
 import '../../screens/energie/jahreslauf/sternnamen_screen.dart';
+import '../../screens/energie/spirit_people_screen.dart';
 import '../../screens/energie/spirit_tab_modern.dart';
 import '../../screens/energie/spirit_tool_info.dart';
 import '../../screens/materie/claim_check_screen.dart';
@@ -224,6 +225,12 @@ List<SuchTreffer> _energie() => [
           () => const _SpiritSeite()),
       _w('energie', 'Chakren', 'Die sieben Zentren',
           () => const ChakraHubScreen()),
+      _w(
+          'energie',
+          'Meine Menschen',
+          'Familie und Freunde einmal eintragen',
+          () => const SpiritPeopleScreen(),
+          'Partner Partnerin Kind Geburtsdaten Geburtstag Name Personen'),
       _w('energie', 'Meditation', 'Geführt zur Ruhe kommen',
           () => const AudioMeditationScreen()),
       _w('energie', 'Zusammen meditieren', 'Im Chat mit anderen still werden',

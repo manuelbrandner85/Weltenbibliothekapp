@@ -532,90 +532,95 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
 
           ...monthlyEnergies.map(_buildMonthEnergyCard),
 
-          const SizedBox(height: 24),
-
-          // Meilensteine
-          _buildSectionTitle('Meilensteine'),
-          const SizedBox(height: 16),
-
-          if (_milestones.isEmpty)
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: const Color(0xFF2A2A2A),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Center(
-                child: Text(
-                  'Was war in diesem Jahr wichtig? Halte es hier fest.',
-                  style: TextStyle(color: Colors.white60),
-                ),
-              ),
-            )
-          else
-            ..._milestones.map((milestone) => _buildMilestoneCard(milestone)),
-
-          const SizedBox(height: 24),
-
-          // Journal Einträge
-          _buildSectionTitle('Tagebuch'),
-          const SizedBox(height: 16),
-
-          if (_journalEntries.isEmpty)
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: const Color(0xFF2A2A2A),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Center(
-                child: Text(
-                  'Noch keine Einträge',
-                  style: TextStyle(color: Colors.white60),
-                ),
-              ),
-            )
-          else
-            ..._journalEntries
-                .take(5)
-                .map((entry) => _buildJournalEntryCard(entry)),
-
-          const SizedBox(height: 24),
-
-          // Action Buttons
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: _showAddMilestoneDialog,
-                  icon: const Icon(Icons.flag),
-                  label: const Text('Meilenstein'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFBB85FF),
-                    foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: _showAddJournalDialog,
-                  icon: const Icon(Icons.edit),
-                  label: const Text('Tagebuch'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF9E38FF),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          // Milestones and diary belong to the user.
+          if (_person == null) ..._buildJourneyNotes(),
         ],
       ),
     );
   }
+
+  List<Widget> _buildJourneyNotes() => [
+        const SizedBox(height: 24),
+
+        // Meilensteine
+        _buildSectionTitle('Meilensteine'),
+        const SizedBox(height: 16),
+
+        if (_milestones.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
+              color: const Color(0xFF2A2A2A),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Center(
+              child: Text(
+                'Was war in diesem Jahr wichtig? Halte es hier fest.',
+                style: TextStyle(color: Colors.white60),
+              ),
+            ),
+          )
+        else
+          ..._milestones.map((milestone) => _buildMilestoneCard(milestone)),
+
+        const SizedBox(height: 24),
+
+        // Journal Einträge
+        _buildSectionTitle('Tagebuch'),
+        const SizedBox(height: 16),
+
+        if (_journalEntries.isEmpty)
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: WBBoxDecoration(
+              world: WBWorld.energie,
+              color: const Color(0xFF2A2A2A),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Center(
+              child: Text(
+                'Noch keine Einträge',
+                style: TextStyle(color: Colors.white60),
+              ),
+            ),
+          )
+        else
+          ..._journalEntries
+              .take(5)
+              .map((entry) => _buildJournalEntryCard(entry)),
+
+        const SizedBox(height: 24),
+
+        // Action Buttons
+        Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: _showAddMilestoneDialog,
+                icon: const Icon(Icons.flag),
+                label: const Text('Meilenstein'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFBB85FF),
+                  foregroundColor: Colors.black,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: _showAddJournalDialog,
+                icon: const Icon(Icons.edit),
+                label: const Text('Tagebuch'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF9E38FF),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ];
 }

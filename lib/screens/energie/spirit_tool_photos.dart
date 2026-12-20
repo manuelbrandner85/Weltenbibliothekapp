@@ -82,6 +82,10 @@ const Map<String, String> kSpiritToolPhotos = {
   'Namen vergleichen': 'tools/intro_neu',
   'Planetenstunden': 'tools/ursprung_sterne',
   'Guter Tag': 'medi_gehen',
+  'Jahresherrscher': 'synastrie',
+  'Tarot-Geburtskarte': 'medi_kerze',
+  'Buchorakel': 'hd_lexikon',
+  'Neumond-Wünsche': 'medi_pause',
 };
 
 String? spiritToolPhoto(String title) {

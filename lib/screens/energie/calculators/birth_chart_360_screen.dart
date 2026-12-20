@@ -26,6 +26,7 @@ import '../../../services/lilith_chiron.dart';
 import '../../../services/moon_calculator.dart' show calculateMoonSnapshot;
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/personal_transits.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
@@ -34,6 +35,7 @@ import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/personal_transits_panel.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
@@ -69,6 +71,10 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
 
   /// Local time at the birth place, noon without a birth time.
   DateTime? _birthDate;
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
+
   bool _loaded = false;
   // v95: Geburtsort-Koordinaten fuer Haeuser-Berechnung
   double? _profileLat;
@@ -96,11 +102,27 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     _prefillFromProfile();
   }
 
+  void _choose(SpiritPerson? p) {
+    setState(() => _person = p);
+    _prefillFromProfile();
+  }
+
   Future<void> _prefillFromProfile() async {
-    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (!mounted) return;
+    final person = _person;
+    final p = person?.alsProfil ??
+        (await StorageService().loadEnergieProfile())?.forCalculation;
+    // Somebody else may have been chosen meanwhile.
+    if (!mounted || person != _person) return;
     setState(() => _loaded = true);
-    if (p == null) return;
+    if (p == null) {
+      // Back to a user without a birth date: nothing to show.
+      setState(() {
+        _birthDate = null;
+        _chart = null;
+        _houses = null;
+      });
+      return;
+    }
     _birthDate = birthLocal(p);
     _hasTime = birthTimeKnown(p);
     _profileLat = p.birthLatitude;
@@ -219,6 +241,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
         'birth_date': _birthDate!.toIso8601String(),
         'planets': _chart!.planets.map((k, v) => MapEntry(k, v.toJson())),
       },
+      onlyHere: _person != null,
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -304,6 +327,11 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
               child: Column(children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: FuerWen(person: _person, onGewaehlt: _choose),
+                ),
+                const SizedBox(height: 4),
                 if (_chart != null) ...[
                   PersonalTransitsPanel(transits: _today, timeKnown: _hasTime),
                   const SizedBox(height: 12),
@@ -336,6 +364,7 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                     tool: 'Geburtshoroskop',
                     ueberlieferung: 'horoskop',
                     accent: const Color(0xFFBB85FF),
+                    merken: _person == null,
                     schritte: [
                       RechenSchritt('Sonnenzeichen',
                           tierkreisName(_chart!.planets['sun']!.longitude),

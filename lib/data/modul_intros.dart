@@ -231,6 +231,12 @@ const kModulIntros = <ModulIntro>[
       'Alles über dich auf einen Blick.', 'energie/spirit_spirit_profil.webp'),
   ModulIntro('energie', 'energie:spirit:tarot', 'Tarot',
       'Karten für eine Frage.', 'energie/spirit_tarot.webp'),
+  ModulIntro(
+      'energie',
+      'energie:spirit:buchorakel',
+      'Buchorakel',
+      'Eine Frage, eine Stelle aus alten Büchern.',
+      'energie/spirit_buchorakel.webp'),
   ModulIntro('energie', 'energie:spirit:pendel', 'Pendel',
       'Ja oder Nein mit dem Pendel.', 'energie/spirit_pendel.webp'),
   ModulIntro('energie', 'energie:spirit:kristalle', 'Kristalle',

@@ -161,7 +161,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                     (p) => setState(() {
                           _placeA = p;
                           _offsetA = null;
-                        })),
+                        }),
+                    onMe: _autofillFromProfile),
                 const SizedBox(height: 14),
                 _personBlock(
                     'Person B',
@@ -217,7 +218,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
       ValueChanged<DateTime> onDate,
       ValueChanged<TimeOfDay?> onTime,
       String place,
-      ValueChanged<String> onPlace) {
+      ValueChanged<String> onPlace,
+      {VoidCallback? onMe}) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: BackdropFilter(
@@ -247,6 +249,8 @@ class _SynastryChartScreenState extends State<SynastryChartScreen> {
                 lat.text = p.latitude?.toStringAsFixed(4) ?? '';
                 lng.text = p.longitude?.toStringAsFixed(4) ?? '';
                 onPlace(p.place);
+                // Keeps the time zone stored in the profile.
+                if (p.istIch) onMe?.call();
               }),
               Row(children: [
                 Expanded(

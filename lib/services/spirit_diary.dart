@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/iching_kingwen_64.dart';
 import '../utils/saved_entries.dart';
 import 'astral_tagebuch.dart';
+import 'neumond_wuensche.dart';
 import 'raunacht_tagebuch.dart';
 import 'spirit_store.dart';
 import 'storage_service.dart';
@@ -290,7 +291,13 @@ class SpiritDiary {
   /// not hide the others.
   static Future<void> _deviceLists(_Add add) async {
     final prefs = await SharedPreferences.getInstance();
-    for (final read in [_mantras, _photos, _chakraScans, _raunaechte]) {
+    for (final read in [
+      _mantras,
+      _photos,
+      _chakraScans,
+      _raunaechte,
+      _wuensche,
+    ]) {
       try {
         await read(prefs, add);
       } catch (e) {
@@ -391,6 +398,22 @@ class SpiritDiary {
           () => RaunachtTagebuch.schreibe(year, night, const RaunachtEintrag()),
         );
       }
+    }
+  }
+
+  static Future<void> _wuensche(SharedPreferences prefs, _Add add) async {
+    for (final w in await NeumondWuensche.alle()) {
+      add(
+        'wunsch_${w.id}',
+        w.am,
+        'Neumond-Wünsche',
+        _join([
+          w.text,
+          if (w.stand != WunschStand.offen) w.stand.titel,
+          if (w.gedanke.isNotEmpty) 'Rückblick: ${w.gedanke}',
+        ]),
+        () => NeumondWuensche.loesche(w.id),
+      );
     }
   }
 

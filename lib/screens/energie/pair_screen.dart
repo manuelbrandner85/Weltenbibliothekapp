@@ -57,6 +57,9 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
         _failed = false;
         _loading = false;
       });
+      final added = await SpiritPeople.uebernehmen(_me);
+      // The list below reads the store again.
+      if (mounted && added > 0) setState(() {});
     } catch (e) {
       debugPrint('Ihr zwei: $e');
       if (!mounted) return;
@@ -70,7 +73,9 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
   Future<void> _pick() async {
     final p = await Navigator.push<SpiritPerson>(
       context,
-      MaterialPageRoute(builder: (_) => const SpiritPeopleScreen(pick: true)),
+      MaterialPageRoute(
+        builder: (_) => const SpiritPeopleScreen(pick: true, mitMir: false),
+      ),
     );
     if (!mounted) return;
     setState(() {

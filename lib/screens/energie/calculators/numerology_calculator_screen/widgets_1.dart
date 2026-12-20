@@ -76,6 +76,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
           // Kompakter Profil-Header (immer sichtbar -- ersetzt das
           // gelegentlich unsichtbare HoverGlowCard).
           _buildProfileHeader(),
+          FuerWen(person: _person, onGewaehlt: _choose),
           const SizedBox(height: 14),
           _buildSystemToggle(),
           const SizedBox(height: 16),
@@ -192,6 +193,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               tool: 'Numerologie',
               ueberlieferung: 'numerologie',
               accent: const Color(0xFFBB85FF),
+              merken: _person == null,
               schritte: [
                 RechenSchritt('Lebenszahl', '$lifePath',
                     rechnung: lebenszahlWeg(_profile!.birthDate)),
@@ -208,7 +210,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                       rechnung: 'Nur die Mitlaute deines Namens.'),
               ],
             ),
-          const SoulReadingCard(),
+          SoulReadingCard(person: _person),
           if (path != null)
             SpiritForYou(
               meaning: 'Mit der Lebenszahl $lifePath brauchst du vor allem '
@@ -560,6 +562,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                 tool: 'Numerologie',
                 ueberlieferung: 'numerologie',
                 accent: const Color(0xFFBB85FF),
+                merken: _person == null,
                 schritte: [
                   RechenSchritt('Persönliches Jahr', '${_personalYear ?? 0}'),
                   RechenSchritt('Persönlicher Tag', '$day',
@@ -848,6 +851,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Erstelle PDF ...')),
     );
+    final owner = _person == null
+        ? 'Mein numerologisches'
+        : '${_profile!.firstName}, numerologisches';
     try {
       final inclusion = NumerologyEngine.calculateInclusionChart(
           _profile!.firstName, _profile!.lastName);
@@ -878,7 +884,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             XFile.fromData(bytes,
                 mimeType: 'application/pdf', name: 'seelenportrait.pdf')
           ],
-          text: 'Mein numerologisches Seelenporträt',
+          text: '$owner Seelenporträt',
         );
         return;
       }
@@ -889,8 +895,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
       await file.writeAsBytes(bytes);
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'application/pdf')],
-        text:
-            'Mein numerologisches Seelenporträt, erstellt mit Weltenbibliothek.',
+        text: '$owner Seelenporträt, erstellt mit Weltenbibliothek.',
       );
     } catch (e) {
       if (!mounted) return;

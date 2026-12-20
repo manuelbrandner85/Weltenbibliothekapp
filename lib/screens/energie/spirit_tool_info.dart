@@ -118,6 +118,14 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     tab: 'Guter Tag',
     leader: 'Mondkalender',
   ),
+  'Neumond-Wünsche': SpiritToolInfo(
+    subtitle: 'Aufschreiben und am Vollmond nachschauen',
+    help:
+        'Schreib auf, was du dir wünschst. Am nächsten Vollmond schaust du nach, was daraus geworden ist. Wenn du willst, erinnert dich dein Handy. Alles bleibt auf deinem Handy.',
+    words: 'wunsch wünschen vollmond ritual ziel manifestieren erinnerung',
+    tab: 'Wünsche',
+    leader: 'Mondkalender',
+  ),
   'Mondphasen': SpiritToolInfo(
     subtitle: 'Der Mond in den nächsten 7 Tagen',
     help:
@@ -328,6 +336,21 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'karten bedeutung nachschlagen',
     tab: 'Lexikon',
     leader: 'Tarot',
+  ),
+  'Tarot-Geburtskarte': SpiritToolInfo(
+    subtitle: 'Die Karten zu deinem Geburtstag',
+    help:
+        'Wir zählen Tag, Monat und Jahr deiner Geburt zusammen. Die Summe führt zu einer, zwei oder drei großen Tarotkarten. Unten siehst du den Rechenweg.',
+    words: 'geburtstag seelenkarte persönlichkeitskarte quersumme arkana',
+    tab: 'Geburtskarte',
+    leader: 'Tarot',
+  ),
+  'Buchorakel': SpiritToolInfo(
+    subtitle: 'Eine zufällige Stelle aus alten Büchern',
+    help:
+        'Denk an eine Frage und schlag ein Buch auf. Der Zufall sucht eine echte Stelle aus. Du kannst sie im Buch weiterlesen oder in dein Tagebuch schreiben.',
+    words:
+        'frage antwort bibliomantie zitat spruch buch edda buddha nietzsche märchen',
   ),
   'Pendel': SpiritToolInfo(
     subtitle: 'Ja oder Nein fragen',
@@ -568,6 +591,14 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
         'Die Seite sucht den Moment, in dem die Sonne an ihren Platz bei deiner Geburt zurückkehrt. Sein Himmel steht für dein Lebensjahr. Mit Geburtszeit und Ort liest du mehr.',
     words: 'solar geburtstag lebensjahr rückkehr aszendent astrologie',
     tab: 'Dein Jahr',
+    leader: 'Geburtshoroskop 360°',
+  ),
+  'Jahresherrscher': SpiritToolInfo(
+    subtitle: 'Welcher Planet dein Jahr begleitet',
+    help:
+        'Mit jedem Geburtstag rückt ein anderes Haus in den Blick. Der Planet dazu heißt Jahresherrscher. Für ihn brauchst du Geburtszeit und Ort, das Haus geht auch ohne.',
+    words: 'profektion haus planet geburtstag lebensjahr astrologie aszendent',
+    tab: 'Herrscher',
     leader: 'Geburtshoroskop 360°',
   ),
   'Chinesisches Horoskop': SpiritToolInfo(

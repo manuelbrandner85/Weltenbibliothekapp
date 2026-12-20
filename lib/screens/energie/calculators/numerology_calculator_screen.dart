@@ -22,6 +22,7 @@ import '../../../services/spirit_calculations/cross_system_engine.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/spirit_day.dart';
 import '../../../services/spirit_numbers.dart';
+import '../../../services/spirit_people.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -29,6 +30,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/micro_interactions.dart';
 import '../../../widgets/profile_required_widget.dart';
+import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/text_sections.dart';
@@ -57,6 +59,9 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     with TickerProviderStateMixin {
   late TabController _tabController;
   EnergieProfile? _profile;
+
+  /// Somebody from "Meine Menschen"; null means the user.
+  SpiritPerson? _person;
 
   // System-Toggle (Verbesserung 1): false = pythagoraeisch, true = chaldaeisch
   bool _chaldeanMode = false;
@@ -107,18 +112,25 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
     super.dispose();
   }
 
+  void _choose(SpiritPerson? p) {
+    setState(() => _person = p);
+    _loadProfileAndCalculate();
+  }
+
   Future<void> _loadProfileAndCalculate() async {
+    final person = _person;
     // 🛡️ FIX grauer Screen: async-Load wartet, bis die Hive-Box offen ist.
     // Der sync-Getter konnte auf langsamen Geräten `null` liefern, obwohl
     // ein Profil vorhanden war → ProfileRequiredWidget erschien fälschlich.
     EnergieProfile? profile;
     try {
-      profile = (await StorageService().loadEnergieProfile())?.forCalculation;
+      profile = person?.alsProfil ??
+          (await StorageService().loadEnergieProfile())?.forCalculation;
     } catch (e) {
       debugPrint('⚠️ Numerologie: Profil-Load fehlgeschlagen: $e');
       profile = null;
     }
-    if (!mounted) return;
+    if (!mounted || person != _person) return;
     if (profile != null) {
       setState(() => _profile = profile);
       _calculateAll();
@@ -157,7 +169,9 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
           : null,
       appBar: WBGlassAppBar(
         world: WBWorld.energie,
-        title: 'Numerologie',
+        title: _person == null
+            ? 'Numerologie'
+            : 'Numerologie: ${_person!.firstName}',
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(46),
           child: ClipRect(
@@ -293,10 +307,17 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
           ],
         ),
         child: _profile == null
-            ? ProfileRequiredWidget(
-                worldType: 'energie',
-                message: 'Energie-Profil erforderlich',
-                onProfileCreated: _loadProfileAndCalculate,
+            ? SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(
+                    16, _topInset(context), 16, _bottomInset()),
+                child: Column(children: [
+                  ProfileRequiredWidget(
+                    worldType: 'energie',
+                    message: 'Energie-Profil erforderlich',
+                    onProfileCreated: _loadProfileAndCalculate,
+                  ),
+                  FuerWen(person: _person, onGewaehlt: _choose),
+                ]),
               )
             : TabBarView(
                 controller: _tabController,
@@ -473,6 +494,18 @@ class _NumerologyCalculatorScreenState extends State<NumerologyCalculatorScreen>
   /// Personal Year Journey von Hive laden
   Future<void> _loadPersonalYearJourney() async {
     if (_profile == null) return;
+
+    if (_person != null) {
+      // Computed only: the saved journey, milestones and diary are the user's.
+      setState(() {
+        _isLoadingJourney = false;
+        _currentYearJourney = {
+          'year': DateTime.now().year,
+          'personalYear': _personalYear ?? 1,
+        };
+      });
+      return;
+    }
 
     setState(() => _isLoadingJourney = true);
 

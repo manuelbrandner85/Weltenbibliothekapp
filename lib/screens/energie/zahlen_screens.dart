@@ -13,6 +13,7 @@ import '../../widgets/restriction_gate.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import 'spirit_people_screen.dart';
 
 // ── Lo Shu ───────────────────────────────────────────────────────────────
 
@@ -200,6 +201,16 @@ class _NamenVergleichScreenState extends State<NamenVergleichScreen> {
     super.dispose();
   }
 
+  /// Fills the first empty field, or adds one.
+  void _eintragen(String name) => setState(() {
+        final frei = _felder.indexWhere((c) => c.text.trim().isEmpty);
+        if (frei >= 0) {
+          _felder[frei].text = name;
+        } else {
+          _felder.add(TextEditingController(text: name));
+        }
+      });
+
   void _entfernen(int i) {
     final weg = _felder[i];
     setState(() => _felder.removeAt(i));
@@ -323,6 +334,9 @@ class _NamenVergleichScreenState extends State<NamenVergleichScreen> {
             style: geburtText),
         const SizedBox(height: 14),
         for (var i = 0; i < _felder.length; i++) _feld(i),
+        if (_felder.length < _hoechstens ||
+            _felder.any((c) => c.text.trim().isEmpty))
+          SpiritPersonButton(onPicked: (p) => _eintragen(p.fullName)),
         if (_felder.length < _hoechstens)
           Align(
             alignment: Alignment.centerLeft,
