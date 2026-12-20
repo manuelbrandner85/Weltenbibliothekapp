@@ -128,9 +128,11 @@ void main() {
                 open: () async {
               for (var i = 0; i < g.funde.length; i++) {
                 await t.ensureVisible(find.text('Einen Tipp bitte'));
+                await t.pump();
                 await t.tap(find.text('Einen Tipp bitte'));
                 await t.pump();
                 await t.ensureVisible(find.text('Stelle zeigen'));
+                await t.pump();
                 await t.tap(find.text('Stelle zeigen'));
                 await t.pump();
               }
