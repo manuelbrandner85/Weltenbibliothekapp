@@ -140,9 +140,11 @@ class _KartenMenueState extends State<KartenMenue> {
         widget.mehrfach ? null : widget.themen.where((t) => t.an).firstOrNull;
     return _rahmen(
       breite: _breite,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Flexible(
+            child: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: 6),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
           _Eintrag(
             icon: gewaehlt?.id == null ? Icons.layers_outlined : gewaehlt!.icon,
             label: gewaehlt?.id == null ? widget.themenTitel : gewaehlt!.label,
@@ -165,13 +167,15 @@ class _KartenMenueState extends State<KartenMenue> {
               an: w.an,
               onTap: w.onTap,
             ),
-          IconButton(
-            tooltip: 'Menü einklappen',
-            icon: const Icon(Icons.chevron_left, color: Colors.white54),
-            onPressed: () => setState(() => _schmal = true),
-          ),
-        ]),
-      ),
+          ]),
+        )),
+        // Outside the scrolling part, so it can always be reached.
+        IconButton(
+          tooltip: 'Menü einklappen',
+          icon: const Icon(Icons.chevron_left, color: Colors.white54),
+          onPressed: () => setState(() => _schmal = true),
+        ),
+      ]),
     );
   }
 
@@ -262,6 +266,11 @@ class _Eintrag extends StatelessWidget {
   final bool an;
   final VoidCallback onTap;
 
+  /// A single long word gets a little smaller instead of being cut in two.
+  Widget _wort(Text text) => label.contains(RegExp(r'[ \-]'))
+      ? text
+      : FittedBox(fit: BoxFit.scaleDown, child: text);
+
   @override
   Widget build(BuildContext context) => Tooltip(
         message: hilfe,
@@ -277,7 +286,7 @@ class _Eintrag extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 _Plakette(icon: icon, farbe: farbe, an: an, groesse: 36),
                 const SizedBox(height: 3),
-                Text(label,
+                _wort(Text(label,
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -285,7 +294,7 @@ class _Eintrag extends StatelessWidget {
                         color: an ? Colors.white : Colors.white70,
                         fontSize: 12,
                         height: 1.15,
-                        fontWeight: an ? FontWeight.w700 : FontWeight.w500)),
+                        fontWeight: an ? FontWeight.w700 : FontWeight.w500))),
               ]),
             ),
           ),
