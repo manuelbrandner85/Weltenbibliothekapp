@@ -42,6 +42,7 @@ import 'live_audio_state.dart';
 import 'live_foreground.dart';
 import 'live_tools.dart';
 import 'live_community_service.dart';
+import 'live_picture_show.dart';
 import 'live_show_service.dart';
 import 'live_tools_service.dart';
 import 'live_stage.dart';
@@ -1718,7 +1719,10 @@ class LiveKitCallService extends ChangeNotifier {
     final r = _room;
     if (r == null || identity.isEmpty) return null;
     final lp = r.localParticipant;
-    final all = [if (lp != null) lp, ...r.remoteParticipants.values];
+    final all = <Participant>[
+      if (lp != null) lp,
+      ...r.remoteParticipants.values,
+    ];
     for (final p in all) {
       if (p.identity == identity) {
         return _pictureFrom(p, smallPictures(r.metadata));
