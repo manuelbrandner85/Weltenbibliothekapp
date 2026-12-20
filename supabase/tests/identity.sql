@@ -518,6 +518,8 @@ END $$;
 
 -- v228: the main account and its device are one person.
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_seen_at timestamptz;
+-- The main account of the steps above is done; the name exists only once.
+UPDATE public.profiles SET username = 'Frueher', role = 'user' WHERE lower(username) = 'weltenbibliothek';
 CREATE TABLE public.call_members (call_id uuid, profile_id uuid, PRIMARY KEY (call_id, profile_id));
 INSERT INTO auth.users (id) VALUES ('00000000-0000-0000-0000-000000000c02') ON CONFLICT DO NOTHING;
 INSERT INTO public.profiles (id, username, display_name, role, xp) VALUES
