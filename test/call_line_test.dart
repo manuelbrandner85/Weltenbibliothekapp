@@ -121,7 +121,8 @@ void main() {
   });
 
   test('leftovers go, a ringing call stays', () async {
-    phone.held.add({'id': 'old', 'isAccepted': true, 'extra': push('old', ago: 600000)});
+    phone.held.add(
+        {'id': 'old', 'isAccepted': true, 'extra': push('old', ago: 600000)});
     await CallRinger.ring(push('e'));
     await CallRinger.releaseLeftovers();
     expect(phone.held.map((c) => c['id']), ['e']);
