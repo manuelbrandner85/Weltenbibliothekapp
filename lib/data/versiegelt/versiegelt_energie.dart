@@ -99,9 +99,11 @@ const versiegeltEnergie = <VersiegelteAkte>[
     id: 'perkins',
     welt: 'energie',
     zeichen: 'E 2',
-    andeutung: 'Zwei kleine Stäbe ziehen Schmerzen aus dem Körper. Ein Präsident '
+    andeutung:
+        'Zwei kleine Stäbe ziehen Schmerzen aus dem Körper. Ein Präsident '
         'kauft ein Paar. Dann baut ein Arzt sie heimlich nach.',
-    raetsel: 'Ein Arzt ließ 1799 falsche Stäbe machen und so bemalen, dass sie wie '
+    raetsel:
+        'Ein Arzt ließ 1799 falsche Stäbe machen und so bemalen, dass sie wie '
         'die echten aussahen. Lies die erste Zeile seines Berichts. Woraus waren '
         'sie?',
     raetselBilder: [
@@ -109,7 +111,8 @@ const versiegeltEnergie = <VersiegelteAkte>[
         datei: 'versiegelt/perkins_text.webp',
         breite: 1310,
         hoehe: 950,
-        text: 'Aus dem englischen Bericht von 1800. Das lange s sieht hier aus wie '
+        text:
+            'Aus dem englischen Bericht von 1800. Das lange s sieht hier aus wie '
             'ein f',
         herkunft: 'archive.org, Haygarth 1800, gemeinfrei',
         url: 'https://archive.org/details/b21949037',
@@ -123,12 +126,15 @@ const versiegeltEnergie = <VersiegelteAkte>[
     aufloesung: 'Dort steht „two wooden Tractors“: zwei Stäbe aus HOLZ.',
     titel: 'Die Zauberstäbe des Doktor Perkins',
     zeit: '1796 bis um 1810',
-    kurz: 'Zwei Metallstäbe sollten eine schädliche Elektrizität aus dem Körper '
+    kurz:
+        'Zwei Metallstäbe sollten eine schädliche Elektrizität aus dem Körper '
         'ziehen. Zwei bemalte Holzstücke konnten es genauso gut.',
-    erzaehlt: 'Man streicht etwa zwanzig Minuten über die schmerzende Stelle, dann '
+    erzaehlt:
+        'Man streicht etwa zwanzig Minuten über die schmerzende Stelle, dann '
         'ist das Leiden fort. Perkins sprach von 5000 Geheilten. Auch George '
         'Washington kaufte ein Paar.',
-    belegt: 'Im Januar 1799 wurden fünf Kranke in Bath erst mit Holz, dann mit den '
+    belegt:
+        'Im Januar 1799 wurden fünf Kranke in Bath erst mit Holz, dann mit den '
         'echten Stäben behandelt. Beide Male sagten vier von ihnen, es gehe '
         'ihnen besser.',
     abschnitte: [
@@ -145,7 +151,8 @@ const versiegeltEnergie = <VersiegelteAkte>[
             hoehe: 900,
             text: 'Moderne Nachbildungen der Stäbe im Science Museum',
             herkunft: 'Wikimedia Commons, Foto Geni, CC BY-SA 3.0',
-            url: 'https://commons.wikimedia.org/wiki/File:Perkins_tractors_science_museum_2011.JPG',
+            url:
+                'https://commons.wikimedia.org/wiki/File:Perkins_tractors_science_museum_2011.JPG',
           ),
         ],
       ),
@@ -161,7 +168,8 @@ const versiegeltEnergie = <VersiegelteAkte>[
             datei: 'versiegelt/perkins_spott.webp',
             breite: 1150,
             hoehe: 940,
-            text: 'Spottbild von James Gillray: Aus der Nase des Kranken schlagen '
+            text:
+                'Spottbild von James Gillray: Aus der Nase des Kranken schlagen '
                 'Flammen',
             herkunft: 'Wikimedia Commons, James Gillray, gemeinfrei',
             url:
@@ -185,7 +193,8 @@ const versiegeltEnergie = <VersiegelteAkte>[
         url: 'https://archive.org/details/b21949037',
         manifest: 'https://iiif.archive.org/iiif/3/b21949037/manifest.json',
         start: 6,
-        satz: 'Das Experiment mit den falschen Stäben, vom Arzt selbst erzählt. '
+        satz:
+            'Das Experiment mit den falschen Stäben, vom Arzt selbst erzählt. '
             'Danach folgen die Versuche aus Bristol.',
       ),
       OriginalWerk(
