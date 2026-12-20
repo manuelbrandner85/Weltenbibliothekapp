@@ -66,9 +66,9 @@ class _TafelScreenState extends State<TafelScreen> {
 
   Tafel get _t => widget.tafel;
 
-  bool _fertig(int zeile) => Iterable<int>.generate(
-          _t.zeilen[zeile].worte.length)
-      .every((i) => _gelesen.contains((zeile, i)));
+  bool _fertig(int zeile) =>
+      Iterable<int>.generate(_t.zeilen[zeile].worte.length)
+          .every((i) => _gelesen.contains((zeile, i)));
 
   bool _begonnen(int zeile) => _gelesen.any((g) => g.$1 == zeile);
 
@@ -94,8 +94,7 @@ class _TafelScreenState extends State<TafelScreen> {
   Widget build(BuildContext context) {
     final akzent = fundAkzent(context);
     final z = _t.zeilen[_zeile];
-    final alles =
-        Iterable<int>.generate(_t.zeilen.length).every(_fertig);
+    final alles = Iterable<int>.generate(_t.zeilen.length).every(_fertig);
     final w = _wort == null ? null : z.worte[_wort!];
     return WBSubPage(
       world: WBWorld.ursprung,
@@ -147,7 +146,8 @@ class _TafelScreenState extends State<TafelScreen> {
               showCheckmark: false,
               materialTapTargetSize: MaterialTapTargetSize.padded,
               side: BorderSide(
-                  color: _gelesen.contains((_zeile, i)) ? akzent : Colors.white24),
+                  color:
+                      _gelesen.contains((_zeile, i)) ? akzent : Colors.white24),
               onSelected: (_) => _lies(i),
             ),
         ]),

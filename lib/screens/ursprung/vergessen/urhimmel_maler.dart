@@ -318,9 +318,13 @@ class UrhimmelMaler extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
           text: t,
-          style: TextStyle(fontFamily: schrift, color: c, fontSize: gr, shadows: const [
-            Shadow(color: Colors.black, blurRadius: 4),
-          ])),
+          style: TextStyle(
+              fontFamily: schrift,
+              color: c,
+              fontSize: gr,
+              shadows: const [
+                Shadow(color: Colors.black, blurRadius: 4),
+              ])),
       textDirection: TextDirection.ltr,
     )..layout();
     var o = mittig ? p - Offset(tp.width / 2, tp.height / 2) : p;
