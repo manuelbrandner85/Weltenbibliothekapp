@@ -655,7 +655,9 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
   List<Widget> _ganz(TresorAkte e) {
     final kapitel = tresorLangeKapitel(e, _stuecke, tresorKapitel(e));
     // Without a longer text the short one is all there is.
-    return kapitel.isEmpty ? _kurz(e) : [
+    return kapitel.isEmpty
+        ? _kurz(e)
+        : [
             // Starts again at the first page once the long story is there.
             TresorBlaettern(kapitel, key: ValueKey(kapitel.length)),
           ];

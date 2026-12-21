@@ -153,24 +153,24 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
         ],
         if (_teile.isNotEmpty)
           Row(children: [
-          Expanded(
-            child: Text(
-                _hatDeutsch && !_original
-                    ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
-                        'Tippe auf eine Zeile, um dorthin zu springen.'
-                    : 'Text der Aufnahme auf $sprache. '
-                        'Tippe auf eine Zeile, um dorthin zu springen.',
-                style: verborgenSub),
-          ),
-          IconButton(
-            tooltip: _folgen
-                ? 'Text nicht mehr mitlaufen lassen'
-                : 'Text mitlaufen lassen',
-            onPressed: () => setState(() => _folgen = !_folgen),
-            icon: Icon(_folgen ? Icons.lock_rounded : Icons.lock_open_rounded,
-                color: _folgen ? verborgenGold : Colors.white54),
-          ),
-        ]),
+            Expanded(
+              child: Text(
+                  _hatDeutsch && !_original
+                      ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
+                          'Tippe auf eine Zeile, um dorthin zu springen.'
+                      : 'Text der Aufnahme auf $sprache. '
+                          'Tippe auf eine Zeile, um dorthin zu springen.',
+                  style: verborgenSub),
+            ),
+            IconButton(
+              tooltip: _folgen
+                  ? 'Text nicht mehr mitlaufen lassen'
+                  : 'Text mitlaufen lassen',
+              onPressed: () => setState(() => _folgen = !_folgen),
+              icon: Icon(_folgen ? Icons.lock_rounded : Icons.lock_open_rounded,
+                  color: _folgen ? verborgenGold : Colors.white54),
+            ),
+          ]),
         const SizedBox(height: 6),
         for (var i = 0; i < _teile.length; i++) _zeile(i),
         const SizedBox(height: 16),
