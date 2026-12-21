@@ -107,16 +107,15 @@ class TresorBeweisTisch extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: IntrinsicHeight(
-            child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(child: kachel(faecher[i])),
-                  const SizedBox(width: 10),
-                  Expanded(
-                      child: i + 1 < faecher.length
-                          ? kachel(faecher[i + 1])
-                          : const SizedBox.shrink()),
-                ]),
+            child:
+                Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: kachel(faecher[i])),
+              const SizedBox(width: 10),
+              Expanded(
+                  child: i + 1 < faecher.length
+                      ? kachel(faecher[i + 1])
+                      : const SizedBox.shrink()),
+            ]),
           ),
         ),
     ]);
