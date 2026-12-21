@@ -196,7 +196,8 @@ test('somebody who takes no calls from me is not rung', async () => {
 });
 
 test('a refused start comes back as a clear message', async () => {
-  globalThis.fetch = async () => new Response(JSON.stringify({ error: 'Diese Person kann nicht angerufen werden.' }));
+  globalThis.fetch = async (url) => new Response(JSON.stringify(String(url).endsWith('/reach_allowed') ? [YOU]
+    : { error: 'Diese Person kann nicht angerufen werden.' }));
   const res = await worker.fetch(new Request('https://w.test/api/call/start', {
     method: 'POST',
     headers: { 'X-Supabase-Token': await token(ME) },
@@ -204,6 +205,21 @@ test('a refused start comes back as a clear message', async () => {
   }), env(), ctx);
   assert.equal(res.status, 409);
   assert.match((await res.json()).error, /nicht angerufen/);
+});
+
+test('nobody rings while the reach setting cannot be read', async () => {
+  const seen = [];
+  globalThis.fetch = async (url) => {
+    seen.push(String(url));
+    return String(url).endsWith('/reach_allowed') ? new Response('{}', { status: 500 }) : new Response('[]');
+  };
+  const res = await worker.fetch(new Request('https://w.test/api/call/start', {
+    method: 'POST',
+    headers: { 'X-Supabase-Token': await token(ME) },
+    body: JSON.stringify({ to: [YOU] }),
+  }), env(), ctx);
+  assert.equal(res.status, 503);
+  assert.ok(!seen.some((u) => u.endsWith('/rpc/call_start')), 'no ring went out');
 });
 
 test('the voice room of a call refuses guests', async () => {

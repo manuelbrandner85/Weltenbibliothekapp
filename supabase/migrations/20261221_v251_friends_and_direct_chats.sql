@@ -278,6 +278,13 @@ BEGIN
   IF f.status = 'accepted' THEN
     RETURN jsonb_build_object('person', friend_person(p_me, other));
   END IF;
+  IF f.asked_by = other AND public.has_blocked(other, p_me) THEN
+    -- An old request of somebody who has blocked me since never makes us
+    -- friends. It looks like any other open request, a block stays private.
+    UPDATE friendships SET status = 'pending', asked_by = p_me, created_at = now(), answered_at = NULL
+     WHERE a = f.a AND b = f.b;
+    RETURN jsonb_build_object('person', friend_person(p_me, other));
+  END IF;
   IF f.asked_by = other THEN
     UPDATE friendships SET status = 'accepted', answered_at = now() WHERE a = f.a AND b = f.b;
     RETURN jsonb_build_object('person', friend_person(p_me, other), 'tell', 'friend_yes', 'to', other);
@@ -302,6 +309,9 @@ CREATE OR REPLACE FUNCTION public.friend_answer(p_me uuid, p_other uuid, p_yes b
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE other uuid := public.person_profile(p_other);
 BEGIN
+  IF p_yes AND (public.has_blocked(p_me, other) OR public.has_blocked(other, p_me)) THEN
+    RETURN jsonb_build_object('error', 'Diese Anfrage gibt es nicht mehr.');
+  END IF;
   UPDATE friendships SET status = CASE WHEN p_yes THEN 'accepted' ELSE 'declined' END, answered_at = now()
    WHERE a = LEAST(p_me, other) AND b = GREATEST(p_me, other) AND asked_by = other AND status = 'pending';
   IF NOT FOUND THEN RETURN jsonb_build_object('error', 'Diese Anfrage gibt es nicht mehr.'); END IF;
@@ -320,12 +330,14 @@ BEGIN
   RETURN jsonb_build_object('person', friend_person(p_me, other));
 END $$;
 
--- Whoever blocks somebody is no longer friends with that person.
+-- Whoever blocks somebody is no longer friends with that person, and open
+-- requests between the two are gone.
 CREATE OR REPLACE FUNCTION public.unfriend_blocked() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
   DELETE FROM public.friendships
-   WHERE a = LEAST(NEW.blocker, NEW.blocked) AND b = GREATEST(NEW.blocker, NEW.blocked) AND status = 'accepted';
+   WHERE a = LEAST(NEW.blocker, NEW.blocked) AND b = GREATEST(NEW.blocker, NEW.blocked)
+     AND status IN ('accepted', 'pending');
   RETURN NEW;
 END $$;
 REVOKE ALL ON FUNCTION public.unfriend_blocked() FROM PUBLIC, anon, authenticated;

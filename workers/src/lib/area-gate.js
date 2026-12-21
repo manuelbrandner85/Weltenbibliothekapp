@@ -10,6 +10,10 @@ const ALWAYS_OPEN = ['/api/account/', '/api/admin/', '/api/notifications', '/api
 
 const CALL_WRITE = ['/api/call/start', '/api/call/invite', '/api/call/answer', '/api/call/reply'];
 const PRIVATE_WRITE = ['/api/private/create', '/api/private/invite', '/api/private/respond', '/api/private/send'];
+// Own protection: reporting, deleting own messages, leaving, ending a
+// friendship, who may reach me. These stay open.
+const FRIENDS_OPEN = ['/api/dm/report', '/api/dm/delete', '/api/dm/group-leave', '/api/dm/badge',
+  '/api/friends/remove', '/api/friends/settings'];
 const LIVE = ['/api/livekit/token', '/api/livekit/lead', '/api/livekit/moment', '/api/livekit/invite',
   '/api/livekit/stream/start', '/api/livekit/recording/start', '/api/voice/session/join', '/voice/join'];
 const RESEARCH = ['/recherche', '/api/recherche', '/api/rabbit-hole', '/api/spurensuche', '/api/osint', '/api/tools/osint'];
@@ -24,6 +28,9 @@ export function areaOf(method, path, room = '') {
   if (path === '/api/livekit/token' && /^call[-_]/.test(String(room))) return 'direct_messages';
   if (LIVE.includes(path) || /^\/voice\/.+\/join$/.test(path)) return 'livestream';
   if (RESEARCH.some((p) => path === p || path.startsWith(`${p}/`))) return 'research_tools';
+  if (FRIENDS_OPEN.includes(path)) return null;
+  if (path.startsWith('/api/dm/')) return 'direct_messages';
+  if (path.startsWith('/api/friends/') && method !== 'GET' && method !== 'HEAD') return 'direct_messages';
   if (method === 'GET' || method === 'HEAD') {
     return path.startsWith('/api/private/') ? 'direct_messages' : null;
   }

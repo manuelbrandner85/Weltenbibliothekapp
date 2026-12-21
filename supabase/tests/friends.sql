@@ -259,3 +259,21 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 SELECT 'friends ok';
+
+-- Blocks and open requests, with people of their own.
+INSERT INTO profiles (id, username, role, auth_uid, is_banned) VALUES
+  (pg_temp.u(21), 'emma', 'user', NULL, false), (pg_temp.u(22), 'finn', 'user', NULL, false);
+DO $$
+DECLARE r jsonb;
+BEGIN
+  PERFORM friend_ask(pg_temp.u(21), pg_temp.u(22));
+  INSERT INTO user_blocks (blocker, blocked) VALUES (pg_temp.u(21), pg_temp.u(22));
+  ASSERT NOT EXISTS (SELECT 1 FROM friendships WHERE a = pg_temp.u(21)), 'a block ends the open request';
+  ASSERT friend_answer(pg_temp.u(22), pg_temp.u(21), true) ? 'error', 'nothing left to accept';
+  -- a request that is still there for whatever reason
+  INSERT INTO friendships (a, b, asked_by) VALUES (pg_temp.u(21), pg_temp.u(22), pg_temp.u(21));
+  ASSERT friend_answer(pg_temp.u(22), pg_temp.u(21), true) ? 'error', 'the blocked person cannot accept';
+  r := friend_ask(pg_temp.u(22), pg_temp.u(21));
+  ASSERT r->>'tell' IS NULL AND NOT r ? 'error', r::text;
+  ASSERT NOT are_friends(pg_temp.u(21), pg_temp.u(22)), 'asking back does not get around a block';
+END $$;
