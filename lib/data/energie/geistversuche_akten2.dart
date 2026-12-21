@@ -17,6 +17,10 @@ const _kress = 'cia-readingroom-document-cia-rdp96-00791r000200030040-0';
 const _mk136 = 'cia-readingroom-document-00017395';
 const _jahn = 'CIA-RDP96-00787R000500380001-7';
 const _utrecht = 'cia-readingroom-document-cia-rdp96-00792r000700960003-3';
+const _palmer = 'cia-readingroom-document-cia-rdp96-00789r003800360001-1';
+const _palmerTitel =
+    'John Palmer, Bericht über den Stand der Parapsychologie, 1985';
+const _armee = 'Gutachten für die US-Armee, Kopie im Internet Archive';
 const _arch = 'https://archive.org/details/';
 
 const gvWassiljew = GeistVersuch(
@@ -367,6 +371,19 @@ const gvPear = GeistVersuch(
           'überzeugt im strengen Sinn. Das gelte auch für seine eigenen.',
       url: '$_arch$_jahn',
     ),
+    HeilDokument(
+      titel: 'Ein Gutachten für die US-Armee',
+      text: '1985 ließ die Armee prüfen, was an solchen Versuchen dran ist. '
+          'Princeton bekam ein eigenes Kapitel.',
+      zitat: 'The other major research program in parapsychology using REGs '
+          'is being undertaken by Robert Jahn, Dean of the School of '
+          'Engineering at Princeton University',
+      deutsch: 'Das andere große Forschungsprogramm der Parapsychologie mit '
+          'Zufallsgeneratoren betreibt Robert Jahn, Dekan der Fakultät für '
+          'Ingenieurwesen an der Universität Princeton',
+      url: '$_arch$_palmer',
+      fund: Fund(_palmer, 120, _palmerTitel, herkunft: _armee),
+    ),
   ],
   andere: 'Die Abweichung war winzig, aber sie ging über Jahre in dieselbe '
       'Richtung. Wenn der Wille eine Maschine auch nur um ein Tausendstel '
@@ -436,6 +453,17 @@ const gvGanzfeld = GeistVersuch(
       deutsch: 'zwischen den Sitzungen mit und ohne Ganzfeld wurde kein '
           'Unterschied gefunden',
       url: '$_arch$_utrecht',
+    ),
+    HeilDokument(
+      titel: 'So lief eine Sitzung ab',
+      text: 'Ein Gutachten für die US-Armee beschreibt 1985 die halben '
+          'Tischtennisbälle, das Licht und das Rauschen im Kopfhörer.',
+      zitat: 'the ganzfeld is a sensory deprivation procedure that encourages '
+          'inward focusing of attention',
+      deutsch: 'das Ganzfeld ist ein Verfahren, bei dem die Sinne wenig zu '
+          'tun haben und die Aufmerksamkeit nach innen geht',
+      url: '$_arch$_palmer',
+      fund: Fund(_palmer, 74, _palmerTitel, herkunft: _armee),
     ),
   ],
   andere: 'Von 25 auf 32 Prozent, über Hunderte Sitzungen und in verschiedenen '

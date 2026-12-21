@@ -62,9 +62,10 @@ void main() {
     final (hoehe, azimut) = hoeheAzimut(h.sternNr[424]!.richtung);
     expect(hoehe, closeTo(52.5, 0.8));
     expect(azimut < 2 || azimut > 358, isTrue);
-    // Orion stands in the south before midnight in December.
+    // Orion stands in the south before midnight in December. Its middle lies
+    // about 6 degrees north of the equator, so 37.5 + 6 degrees high here.
     final orion = hoeheAzimut(h.mitte('Ori')!);
-    expect(orion.$1, closeTo(37, 6));
+    expect(orion.$1, closeTo(43.5, 2));
     expect(orion.$2, closeTo(170, 30));
     expect(h.sichtbareBilder(), contains('Ori'));
     expect(h.sichtbareBilder(), isNot(contains('Cru')));
