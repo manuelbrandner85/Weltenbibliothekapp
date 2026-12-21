@@ -219,6 +219,19 @@ const gvMkultra = GeistVersuch(
           herkunft: _cia),
     ),
     HeilDokument(
+      titel: 'Der Plan des Forschers',
+      text: 'Drei Zeilen im Antrag zeigen, warum die Sache zu MKUltra passte. '
+          'Gemeint sind Zustände, in denen sich jemand wie abgetrennt von '
+          'sich selbst fühlt.',
+      zitat: 'Such states can be induced and controlled to some extent with '
+          'hypnosis and drugs.',
+      deutsch: 'Solche Zustände lassen sich mit Hypnose und Drogen in gewissem '
+          'Maß herbeiführen und steuern.',
+      url: '$_arch$_mk136',
+      fund: Fund(_mk136, 14, 'MKULTRA, Teilprojekt 136, 1961 bis 1964',
+          herkunft: _cia),
+    ),
+    HeilDokument(
       titel: 'Die Verbindung zum späteren Programm',
       text: 'Auf dieser Seite beschreibt Kress beides nacheinander: den '
           'Bericht aus Oxford und den Neubeginn mit Targ und Puthoff.',
@@ -235,12 +248,13 @@ const gvMkultra = GeistVersuch(
       'wollte, wollte ihn auch als Werkzeug nutzen. Weil die CIA viele Akten '
       '1973 vernichtete, kennen wir vielleicht nur einen kleinen Teil.',
   offiziell:
-      'Teilprojekt 136 war eine kleine Förderung für Tests und Statistik. In '
-      'den Seiten steht nichts von Drogen oder Zwang. Nach dem Bericht '
-      'geschah laut Kress zehn Jahre lang nichts mehr.',
+      'Teilprojekt 136 war eine kleine Förderung, vor allem für Tests und '
+      'Statistik. Hypnose und Drogen stehen im Plan nur als Möglichkeit. '
+      'Nach dem Bericht geschah laut Kress zehn Jahre lang nichts mehr.',
   offen: [
     'Was stand in den Akten, die 1973 verschwanden?',
     'Wussten die Versuchspersonen, wer das Geld gab?',
+    'Kamen Hypnose und Drogen in diesem Teilprojekt wirklich zum Einsatz?',
   ],
   uebungen: [GvUebung.gedanken],
   heisst: 'Dein Geist gehört dir. Niemand darf ihn ohne dein Wissen und dein '
@@ -383,6 +397,7 @@ const gvPear = GeistVersuch(
           'Ingenieurwesen an der Universität Princeton',
       url: '$_arch$_palmer',
       fund: Fund(_palmer, 120, _palmerTitel, herkunft: _armee),
+      bild: gvBildPearBericht,
     ),
   ],
   andere: 'Die Abweichung war winzig, aber sie ging über Jahre in dieselbe '

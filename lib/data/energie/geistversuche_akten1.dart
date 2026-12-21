@@ -391,7 +391,7 @@ const gvMcMoneagle = GeistVersuch(
   jahr: 1978,
   kurz: 'Ein Soldat bekam einen Orden, auch für seine Zeit als Seher der '
       'Armee.',
-  bild: gvBildOrden,
+  bild: gvBildGrillFlame,
   erzaehlung: [
     'Er wuchs arm auf und ging mit 18 zur Armee. In Vietnam wurde er bei '
         'einem Hubschrauberunfall schwer verletzt. 1978 suchte die Armee '

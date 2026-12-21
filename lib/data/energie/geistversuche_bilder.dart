@@ -21,21 +21,22 @@ const gvBildPuthoff = AktenBild(
   url: 'https://commons.wikimedia.org/wiki/File:Hal_Puthoff.png',
 );
 
-const gvBildOrden = AktenBild(
-  datei: 'energie/geistversuche/orden.webp',
-  breite: 704,
-  hoehe: 1200,
-  text: 'Der Orden Legion of Merit. Ein freies Foto von McMoneagle haben wir '
-      'nicht gefunden.',
-  herkunft: 'US-Regierung, gemeinfrei, Wikimedia Commons',
-  url: 'https://commons.wikimedia.org/wiki/File:Us_legion_of_merit_legionnaire.png',
+const gvBildGrillFlame = AktenBild(
+  datei: 'energie/geistversuche/grill_flame.webp',
+  breite: 1000,
+  hoehe: 1295,
+  text: 'Ein Papier des Programms Grill Flame vom 15. November 1979, einst '
+      'geheim. Damals arbeitete McMoneagle dort als Seher. Ein freies Foto '
+      'von ihm haben wir nicht gefunden.',
+  herkunft: 'SRI International für die US-Armee, 1979, freigegebene Akte',
+  url: 'https://archive.org/details/cia-readingroom-document-cia-rdp96-00788r001300110001-6',
 );
 
 const gvBildMarsgesicht = AktenBild(
   datei: 'energie/geistversuche/marsgesicht.webp',
   breite: 640,
   hoehe: 472,
-  text: 'Links oben im Berg scheint ein Gesicht zu liegen. Licht und Schatten '
+  text: 'Oben in der Mitte scheint ein Gesicht zu liegen. Licht und Schatten '
       'machen es, so erklärt es die NASA. Aufnahme einer Viking-Sonde von '
       '1976.',
   herkunft: 'NASA/JPL, gemeinfrei',
@@ -53,6 +54,17 @@ const gvBildGatewayBrief = AktenBild(
 );
 
 const gvBildPear = AktenBild(
+  datei: 'energie/geistversuche/princeton.webp',
+  breite: 1200,
+  hoehe: 675,
+  text: 'Der Eingang der Fakultät für Ingenieurwesen in Princeton im Jahr '
+      '2026. Robert Jahn war hier Dekan. Ein freies Foto aus dem Labor '
+      'haben wir nicht gefunden.',
+  herkunft: 'Ajay Suresh, CC BY 4.0, Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:Princeton_Engineering_(55143710117).jpg',
+);
+
+const gvBildPearBericht = AktenBild(
   datei: 'energie/geistversuche/pear_bericht.webp',
   breite: 1081,
   hoehe: 1400,
@@ -63,22 +75,32 @@ const gvBildPear = AktenBild(
 );
 
 const gvBildWassiljew = AktenBild(
-  datei: 'energie/geistversuche/sowjet_titel.webp',
-  breite: 1080,
-  hoehe: 1400,
-  text: 'Der amerikanische Bericht, der Wassiljews Versuche nacherzählt.',
-  herkunft: 'US-Militärgeheimdienst DIA, 1975, freigegebener Bericht',
-  url: 'https://archive.org/details/SovietCzechoslovakianParapsycho_201609',
+  datei: 'energie/geistversuche/wassiljew.webp',
+  breite: 207,
+  hoehe: 297,
+  text: 'Leonid Wassiljew im Jahr 1962.',
+  herkunft: 'Unbekannter Fotograf, gemeinfrei, Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:Leonid_Vasiliev.png',
 );
 
 const gvBildKulagina = AktenBild(
-  datei: 'energie/geistversuche/sowjet_kulagina.webp',
-  breite: 1080,
-  hoehe: 1400,
-  text: 'Die Seite über Kulagina im Bericht des amerikanischen '
-      'Militärgeheimdienstes.',
-  herkunft: 'US-Militärgeheimdienst DIA, 1975, freigegebener Bericht',
-  url: 'https://archive.org/details/SovietCzechoslovakianParapsycho_201609',
+  datei: 'energie/geistversuche/kulagina.webp',
+  breite: 180,
+  hoehe: 266,
+  text: 'Nina Kulagina im Jahr 1943, als Soldatin. Die Filme mit ihr '
+      'entstanden viel später.',
+  herkunft: 'Unbekannter Fotograf, gemeinfrei, Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:Ninel_Kulagina.jpg',
+);
+
+const gvBildKirlian = AktenBild(
+  datei: 'energie/geistversuche/kirlian.webp',
+  breite: 1002,
+  hoehe: 669,
+  text: 'Zwei Pfennigmünzen, aufgenommen mit einer selbst gebauten '
+      'Kirlian-Kamera. Auch Metall leuchtet.',
+  herkunft: 'Chemikus69, CC BY-SA 2.0 de, Wikimedia Commons',
+  url: 'https://commons.wikimedia.org/wiki/File:Kirl66_g.png',
 );
 
 const gvBildGanzfeld = AktenBild(
