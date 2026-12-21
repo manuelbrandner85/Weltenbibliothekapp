@@ -13,7 +13,7 @@ CREATE TABLE public.private_room_members (room_id uuid, profile_id uuid, status 
 CREATE TABLE public.calls (id uuid, video boolean, status text, created_by uuid, created_at timestamptz DEFAULT now(),
   answered_at timestamptz, ended_at timestamptz);
 CREATE TABLE public.call_members (call_id uuid, profile_id uuid, invited_by uuid, state text,
-  invited_at timestamptz DEFAULT now(), joined_at timestamptz, left_at timestamptz);
+  invited_at timestamptz DEFAULT now(), joined_at timestamptz, left_at timestamptz, hidden_at timestamptz);
 ALTER TABLE public.profiles ADD COLUMN display_name text;
 CREATE FUNCTION public.person_label(a text, b text) RETURNS text LANGUAGE sql AS $$ SELECT COALESCE(a, b) $$;
 
