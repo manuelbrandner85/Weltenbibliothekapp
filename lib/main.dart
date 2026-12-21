@@ -19,6 +19,8 @@ import 'services/sqlite_storage_service.dart'; // 🗄️ SQLITE LOCAL STORAGE (
 import 'core/responsive.dart'; // 📐 Global text-scale clamp
 import 'screens/shared/wb_3d_showcase_screen.dart'; // 🧊 3D-Schaufenster
 import 'screens/cinematic_splash_screen.dart'; // 🎬 Cinematic Splash (Mobile only)
+import 'screens/freunde/freunde_screen.dart';
+import 'screens/freunde/freunde_teile.dart' show openFriendById;
 import 'screens/portal_home_screen.dart'; // 🌀 Portal (NACH Tutorial)
 import 'services/live_room.dart';
 import 'screens/energie/jahreslauf/raunaechte_screen.dart';
@@ -384,6 +386,11 @@ StreamSubscription<Uri>? _linkSub;
 /// Parses an incoming weltenbibliothek:// deep link and joins a live room.
 void _handleIncomingUri(Uri uri) {
   if (uri.scheme != 'weltenbibliothek' || uri.host != 'live') return;
+  // From the QR code of a friend.
+  final friend = uri.queryParameters['freund'];
+  if (friend != null && !RegExp(r'^[0-9a-fA-F-]{36}$').hasMatch(friend)) {
+    return;
+  }
   final world = uri.queryParameters['world'] ?? 'materie';
   if (!worldNames.containsKey(world)) return;
   void go() {
@@ -391,6 +398,10 @@ void _handleIncomingUri(Uri uri) {
     if (nav == null) {
       // Navigator not ready yet (cold start) -> retry next frame.
       WidgetsBinding.instance.addPostFrameCallback((_) => go());
+      return;
+    }
+    if (friend != null) {
+      openFriendById(nav.context, friend);
       return;
     }
     openLive(nav.context, world);
@@ -595,6 +606,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
 
             '/notifications': (context) => const PushPreferencesScreen(),
             '/anrufe': (context) => const AnrufeScreen(),
+            '/freunde': (context) => const FreundeScreen(),
             '/notification_center': (context) =>
                 const NotificationCenterScreen(),
             'tarot_daily': (context) => const TarotDailyDrawScreen(),

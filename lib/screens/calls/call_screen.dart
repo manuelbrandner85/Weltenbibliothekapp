@@ -24,6 +24,7 @@ import '../../services/storage_service.dart';
 import '../../services/upload_auth.dart';
 import '../../widgets/livekit_mini_bar.dart';
 import '../../widgets/wb/wb_role_badge.dart';
+import '../freunde/freunde_teile.dart' show offerVoiceMessage;
 import 'call_people_sheet.dart';
 import 'call_summary_sheet.dart';
 
@@ -333,12 +334,20 @@ class _CallScreenState extends ConsumerState<CallScreen> {
       HapticFeedback.mediumImpact();
       // Why it did not work needs time to read.
       final ms = s.talkingSince == null ? 3500 : 1600;
-      Timer(Duration(milliseconds: ms), () {
+      Timer(Duration(milliseconds: ms), () async {
         if (CallController.instance.current == s) {
           CallController.instance.current = null;
         }
+        final missed = s.unanswered && s.others.length == 1
+            ? s.others.first
+            : null;
         s.dispose();
-        if (mounted) Navigator.of(context).maybePop();
+        if (!mounted) return;
+        final nav = Navigator.of(context);
+        await nav.maybePop();
+        if (missed != null && nav.mounted) {
+          await offerVoiceMessage(nav.context, missed);
+        }
       });
     }
   }

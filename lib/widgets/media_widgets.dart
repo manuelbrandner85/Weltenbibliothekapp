@@ -111,17 +111,17 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
   List<Map<String, dynamic>> _gifs = [];
   bool _isLoading = false;
   String? _error;
-  String _selectedCategory = 'Trending';
+  String _selectedCategory = 'Beliebt';
 
   final List<String> _categories = [
-    'Trending',
-    'Funny',
-    'Reaction',
-    'Love',
-    'Sad',
-    'Happy',
-    'Dance',
-    'Celebration',
+    'Beliebt',
+    'Lustig',
+    'Danke',
+    'Liebe',
+    'Traurig',
+    'Freude',
+    'Tanzen',
+    'Feiern',
   ];
 
   @override
@@ -248,7 +248,7 @@ class _GifPickerWidgetState extends State<GifPickerWidget> {
                   child: InkWell(
                     onTap: () {
                       setState(() => _selectedCategory = category);
-                      _searchGifs(category);
+                      _searchGifs(category == 'Beliebt' ? '' : category);
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(

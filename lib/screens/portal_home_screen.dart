@@ -3,7 +3,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_wide.dart';
 import '../widgets/telegram/wb_telegram_channels.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
-import 'package:flutter/material.dart' as m show Icon;
+import 'package:flutter/material.dart' as m show Badge, Icon;
 // OpenClaw v2.0
 import 'dart:ui';
 import 'dart:async';
@@ -48,6 +48,7 @@ import 'gespeichert/gespeichert_screen.dart';
 import 'mein_wissen/mein_wissen_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import '../services/chat/friend_service.dart';
 import '../services/storage_service.dart';
 import '../widgets/global_search_sheet.dart';
 import '../widgets/portal/today_for_you_panel.dart';
@@ -107,6 +108,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   @override
   void initState() {
     super.initState();
+    unawaited(FriendService.instance.refreshBadge());
 
     // Needed by the very first frame.
     // v5.40 - Tap Pulse Animation (1.3)
@@ -1097,6 +1099,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         onTap: () => Navigator.pushNamed(context, '/leaderboard'),
       ),
       _QuickAccessItem(
+        icon: Icons.people_alt_rounded,
+        label: 'Freunde',
+        color: const Color(0xFFE8C98A),
+        badge: FriendService.badge,
+        onTap: () => Navigator.pushNamed(context, '/freunde'),
+      ),
+      _QuickAccessItem(
         icon: Icons.phone_in_talk_rounded,
         label: 'Anrufe',
         color: const Color(0xFF3DDC84),
@@ -1171,7 +1180,18 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
                     width: 1,
                   ),
                 ),
-                child: m.Icon(item.icon, color: item.color, size: 21),
+                child: item.badge == null
+                    ? m.Icon(item.icon, color: item.color, size: 21)
+                    : ValueListenableBuilder<int>(
+                        valueListenable: item.badge!,
+                        builder: (_, n, icon) => m.Badge.count(
+                            count: n,
+                            isLabelVisible: n > 0,
+                            backgroundColor: item.color,
+                            textColor: const Color(0xFF0E0B16),
+                            child: icon),
+                        child: m.Icon(item.icon, color: item.color, size: 21),
+                      ),
               ),
               const SizedBox(height: 6),
               // Long labels ("Mein Wissen", "Nachrichten") shrink a little
@@ -1899,7 +1919,11 @@ class _QuickAccessItem {
   final Color color;
   final VoidCallback onTap;
 
+  /// Number on the button, hidden at 0.
+  final ValueNotifier<int>? badge;
+
   const _QuickAccessItem({
+    this.badge,
     required this.icon,
     required this.label,
     required this.color,

@@ -142,7 +142,7 @@ class CallSession extends ChangeNotifier {
       }
       _set(CallPhase.ringing);
       _giveUp = Timer(giveUpAfter, () {
-        if (_phase == CallPhase.ringing) unawaited(_end(_noAnswerText()));
+        if (_phase == CallPhase.ringing) unawaited(_end(_noAnswerText(), unanswered: _outgoing));
       });
       _startPolling();
       await _joinMedia();
@@ -280,7 +280,7 @@ class CallSession extends ChangeNotifier {
     if (_phase == CallPhase.talking || _hadRemote) {
       unawaited(_end('Anruf beendet'));
     } else {
-      unawaited(_end(_noAnswerText()));
+      unawaited(_end(_noAnswerText(), unanswered: _outgoing));
     }
     return true;
   }
@@ -298,8 +298,14 @@ class CallSession extends ChangeNotifier {
     return 'Niemand hat abgenommen.';
   }
 
-  Future<void> _end(String text, {bool tellServer = true}) async {
+  /// My call rang and nobody took it (no answer, declined, busy).
+  bool get unanswered => _unanswered;
+  bool _unanswered = false;
+
+  Future<void> _end(String text,
+      {bool tellServer = true, bool unanswered = false}) async {
     if (_left) return;
+    _unanswered = unanswered;
     _left = true;
     _poll?.cancel();
     _giveUp?.cancel();
