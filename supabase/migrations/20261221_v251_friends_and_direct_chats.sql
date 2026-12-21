@@ -875,7 +875,7 @@ CREATE OR REPLACE FUNCTION public.dm_unblocked() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
   UPDATE public.dm_members m SET own_vanish = NULL FROM public.dm_chats c
-   WHERE c.id = m.chat_id AND m.own_vanish IS NOT NULL
+   WHERE c.id = m.chat_id AND m.own_vanish IS NOT NULL AND m.profile_id = OLD.blocked
      AND c.pair = LEAST(OLD.blocker, OLD.blocked)::text || ':' || GREATEST(OLD.blocker, OLD.blocked)::text;
   RETURN OLD;
 END $$;
