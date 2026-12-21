@@ -311,14 +311,29 @@ BEGIN
   ASSERT friend_person(pg_temp.u(24), pg_temp.u(23)) ->> 'seen_at' IS NULL, 'not seen after the block';
   ASSERT friend_person(pg_temp.u(25), pg_temp.u(23)) ->> 'online' = 'true', 'others still see her';
   ASSERT NOT person_shown(pg_temp.u(24), pg_temp.u(23)) AND person_shown(pg_temp.u(25), pg_temp.u(23)), 'shown';
-  ASSERT dm_edit(pg_temp.u(24), m, 'nachher') ? 'error', 'no new text through an old message';
+  ASSERT dm_edit(pg_temp.u(24), m, 'nachher') #>> '{message,message}' = 'nachher', 'he notices nothing';
   ASSERT dm_message(pg_temp.u(23), m) ->> 'message' = 'vorher', 'the text stays';
   r := dm_react(pg_temp.u(24), n, 'H');
   ASSERT r #>> '{message,reactions,H,0}' = 'hugo', 'he sees his own reaction';
   ASSERT dm_message(pg_temp.u(23), n) ->> 'reactions' = '{}', 'she does not';
   PERFORM dm_chat_set(pg_temp.u(24), c, '{"vanish":true}');
-  ASSERT NOT (SELECT vanish FROM dm_chats WHERE id = c), 'he changes nothing in the chat';
-  ASSERT NOT EXISTS (SELECT 1 FROM dm_messages WHERE chat_id = c AND kind = 'info'), 'and writes no line';
+  ASSERT (dm_view(pg_temp.u(24), c) ->> 'vanish')::boolean, 'he sees it switched on';
+  ASSERT NOT (dm_view(pg_temp.u(23), c) ->> 'vanish')::boolean, 'for her nothing changes';
+  ASSERT EXISTS (SELECT 1 FROM dm_visible(pg_temp.u(24), c) x WHERE x.kind = 'info'), 'he sees his line';
+  ASSERT NOT EXISTS (SELECT 1 FROM dm_visible(pg_temp.u(23), c) x WHERE x.kind = 'info'), 'she does not';
+  ASSERT dm_react(pg_temp.u(23), m, 'H') ? 'error', 'no reaction to somebody I blocked';
+  -- after the block is gone both go on as before
+  DELETE FROM user_blocks WHERE blocker = pg_temp.u(23);
+  PERFORM dm_chat_set(pg_temp.u(23), c, '{"vanish":true}');
+  PERFORM dm_chat_set(pg_temp.u(24), c, '{"vanish":false}');
+  ASSERT NOT (dm_view(pg_temp.u(23), c) ->> 'vanish')::boolean AND NOT (dm_view(pg_temp.u(24), c) ->> 'vanish')::boolean, 'one setting again';
+  ASSERT dm_edit(pg_temp.u(24), m, 'neu') IS NOT NULL AND dm_message(pg_temp.u(23), m) ->> 'message' = 'neu', 'edits arrive again';
+  -- a banned account changes nothing
+  UPDATE profiles SET is_banned = true WHERE id = pg_temp.u(24);
+  ASSERT dm_edit(pg_temp.u(24), m, 'x') ? 'error' AND dm_react(pg_temp.u(24), n, 'H') ? 'error'
+     AND dm_chat_set(pg_temp.u(24), c, '{"vanish":true}') ? 'error', 'banned';
+  UPDATE profiles SET is_banned = false WHERE id = pg_temp.u(24);
+  INSERT INTO user_blocks (blocker, blocked) VALUES (pg_temp.u(23), pg_temp.u(24));
 
   m := (dm_send(pg_temp.u(24), g, 'text', 'in der runde', NULL, NULL, NULL, NULL) #>> '{message,id}')::uuid;
   ASSERT dm_message(pg_temp.u(23), m) IS NULL, 'nothing of him in the group for her';
