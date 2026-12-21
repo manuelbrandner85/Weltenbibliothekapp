@@ -118,6 +118,13 @@ type         = "ratelimit"
 namespace_id = "1022"
 simple       = { limit = 40, period = 60 }
 
+# Loading friends and direct chats per person and minute.
+[[unsafe.bindings]]
+name         = "DM_READ_LIMITER"
+type         = "ratelimit"
+namespace_id = "1062"
+simple       = { limit = 150, period = 60 }
+
 # Update reports of signed-in accounts per account and minute.
 [[unsafe.bindings]]
 name         = "UPDATE_REPORT_LIMITER"

@@ -18,6 +18,13 @@ test('every area maps to its routes', () => {
   assert.equal(areaOf('POST', '/voice/raum/join'), 'livestream');
   assert.equal(areaOf('POST', '/api/private/send'), 'direct_messages');
   assert.equal(areaOf('GET', '/api/private/messages'), 'direct_messages');
+  for (const p of ['/api/dm/send', '/api/dm/edit', '/api/dm/group', '/api/friends/ask', '/api/friends/answer']) {
+    assert.equal(areaOf('POST', p), 'direct_messages', p);
+  }
+  assert.equal(areaOf('GET', '/api/dm/messages'), 'direct_messages');
+  for (const p of ['/api/dm/report', '/api/dm/delete', '/api/dm/group-leave', '/api/friends/remove', '/api/friends/settings']) {
+    assert.equal(areaOf('POST', p), null, p);
+  }
   assert.equal(areaOf('POST', '/api/community/comment'), 'comment');
   assert.equal(areaOf('POST', '/api/gamification/add-xp'), 'earn_xp');
   assert.equal(areaOf('GET', '/api/recherche-tief/x'), null);

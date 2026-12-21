@@ -153,6 +153,13 @@ test('voice to text: kept text costs nothing, a fault gives the use back', async
     { env: { ...env, AI: { run: async () => { throw new Error('quota'); } } } });
   assert.equal(r.status, 503);
   assert.equal(r.seen.dm_transcript_save.p_text, null);
+  // silence costs a use and is remembered
+  r = await ask('/api/dm/transcribe', { id: MSG }, { dm_transcript_take: { url: VOICE }, dm_transcript_save: {} },
+    { env: { ...env, AI: { run: async () => ({ text: '  ' }) } } });
+  assert.equal(r.status, 422);
+  assert.equal(r.seen.dm_transcript_save.p_text, '');
+  r = await ask('/api/dm/transcribe', { id: MSG }, { dm_transcript_take: { transcript: '' } }, { env });
+  assert.equal(r.status, 422);
 });
 
 test('a request tells the other person', async () => {

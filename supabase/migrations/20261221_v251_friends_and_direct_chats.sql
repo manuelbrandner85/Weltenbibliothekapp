@@ -96,6 +96,14 @@ CREATE TABLE IF NOT EXISTS public.dm_receipts (
   PRIMARY KEY (chat_id, profile_id)
 );
 
+-- What somebody changes after the other person has blocked them stays with
+-- them: their own view shows it, the other one keeps what was there. So a
+-- block is felt by nobody.
+ALTER TABLE public.dm_messages ADD COLUMN IF NOT EXISTS own_content text
+  CHECK (own_content IS NULL OR char_length(own_content) <= 4000);
+ALTER TABLE public.dm_messages ADD COLUMN IF NOT EXISTS own_edited_at timestamptz;
+ALTER TABLE public.dm_members ADD COLUMN IF NOT EXISTS own_vanish boolean;
+
 -- Voice messages turned into text per person and day.
 CREATE TABLE IF NOT EXISTS public.dm_transcript_use (
   profile_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -134,7 +142,11 @@ REVOKE ALL ON FUNCTION public.dm_may_see(uuid, uuid, timestamptz, boolean, times
 GRANT EXECUTE ON FUNCTION public.dm_is_member(uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.dm_may_see(uuid, uuid, timestamptz, boolean, timestamptz) TO authenticated, service_role;
 
-GRANT SELECT ON public.dm_messages, public.dm_reactions, public.dm_receipts TO authenticated;
+-- The app only takes the event as a sign to load again through the worker.
+-- So nothing but the ids can be read here: no text, no held mark, no read tick.
+GRANT SELECT (id, chat_id, created_at) ON public.dm_messages TO authenticated;
+GRANT SELECT (message_id, profile_id, chat_id) ON public.dm_reactions TO authenticated;
+GRANT SELECT (chat_id, profile_id) ON public.dm_receipts TO authenticated;
 DROP POLICY IF EXISTS dm_messages_read ON public.dm_messages;
 CREATE POLICY dm_messages_read ON public.dm_messages FOR SELECT TO authenticated
   USING (public.dm_may_see(chat_id, profile_id, created_at, held, expires_at));
@@ -184,6 +196,13 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
             JOIN profiles x ON x.id = p.id OR x.id = p.auth_uid WHERE p.id = p_id) END
 $$;
 
+-- May p_me see whether p_other is here: not when it is hidden, not after a block.
+CREATE OR REPLACE FUNCTION public.person_shown(p_me uuid, p_other uuid) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT COALESCE((SELECT s.show_online FROM reach_settings s WHERE s.profile_id = p_other), true)
+     AND NOT public.has_blocked(p_other, p_me)
+$$;
+
 -- ── 4. Friends ────────────────────────────────────────────────────────────
 CREATE OR REPLACE FUNCTION public.are_friends(p_a uuid, p_b uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
@@ -210,7 +229,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     'state', public.friend_state(p_me, p.id),
     'seen_at', s.seen, 'online', COALESCE(s.seen > now() - interval '3 minutes', false),
     'blocked', public.has_blocked(p_me, p.id))
-  FROM profiles p, LATERAL (SELECT public.person_seen(p.id) AS seen) s
+  FROM profiles p, LATERAL (SELECT CASE WHEN public.person_shown(p_me, p.id) THEN public.person_seen(p.id) END AS seen) s
   WHERE p.id = p_other AND NOT COALESCE(p.is_banned, false)
 $$;
 
@@ -278,6 +297,13 @@ BEGIN
   IF f.status = 'accepted' THEN
     RETURN jsonb_build_object('person', friend_person(p_me, other));
   END IF;
+  IF f.asked_by = other AND public.has_blocked(other, p_me) THEN
+    -- An old request of somebody who has blocked me since never makes us
+    -- friends. It looks like any other open request, a block stays private.
+    UPDATE friendships SET status = 'pending', asked_by = p_me, created_at = now(), answered_at = NULL
+     WHERE a = f.a AND b = f.b;
+    RETURN jsonb_build_object('person', friend_person(p_me, other));
+  END IF;
   IF f.asked_by = other THEN
     UPDATE friendships SET status = 'accepted', answered_at = now() WHERE a = f.a AND b = f.b;
     RETURN jsonb_build_object('person', friend_person(p_me, other), 'tell', 'friend_yes', 'to', other);
@@ -302,6 +328,9 @@ CREATE OR REPLACE FUNCTION public.friend_answer(p_me uuid, p_other uuid, p_yes b
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE other uuid := public.person_profile(p_other);
 BEGIN
+  IF p_yes AND (public.has_blocked(p_me, other) OR public.has_blocked(other, p_me)) THEN
+    RETURN jsonb_build_object('error', 'Diese Anfrage gibt es nicht mehr.');
+  END IF;
   UPDATE friendships SET status = CASE WHEN p_yes THEN 'accepted' ELSE 'declined' END, answered_at = now()
    WHERE a = LEAST(p_me, other) AND b = GREATEST(p_me, other) AND asked_by = other AND status = 'pending';
   IF NOT FOUND THEN RETURN jsonb_build_object('error', 'Diese Anfrage gibt es nicht mehr.'); END IF;
@@ -320,12 +349,14 @@ BEGIN
   RETURN jsonb_build_object('person', friend_person(p_me, other));
 END $$;
 
--- Whoever blocks somebody is no longer friends with that person.
+-- Whoever blocks somebody is no longer friends with that person, and open
+-- requests between the two are gone.
 CREATE OR REPLACE FUNCTION public.unfriend_blocked() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 BEGIN
   DELETE FROM public.friendships
-   WHERE a = LEAST(NEW.blocker, NEW.blocked) AND b = GREATEST(NEW.blocker, NEW.blocked) AND status = 'accepted';
+   WHERE a = LEAST(NEW.blocker, NEW.blocked) AND b = GREATEST(NEW.blocker, NEW.blocked)
+     AND status IN ('accepted', 'pending');
   RETURN NEW;
 END $$;
 REVOKE ALL ON FUNCTION public.unfriend_blocked() FROM PUBLIC, anon, authenticated;
@@ -391,7 +422,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
    WHERE c.id = p_chat AND c.kind = 'direct' AND m.profile_id <> p_me LIMIT 1
 $$;
 
--- Messages of a chat as one member sees them.
+-- Messages of a chat as one member sees them. In a group nothing of people
+-- this member has blocked.
 CREATE OR REPLACE FUNCTION public.dm_visible(p_me uuid, p_chat uuid) RETURNS SETOF dm_messages
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT x.* FROM dm_messages x JOIN dm_members m ON m.chat_id = x.chat_id AND m.profile_id = p_me
@@ -399,12 +431,15 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
      AND (x.profile_id = p_me OR (NOT x.held AND x.created_at >= m.joined_at))
      AND (m.cleared_at IS NULL OR x.created_at > m.cleared_at)
      AND (x.expires_at IS NULL OR x.expires_at > now())
+     AND (x.kind = 'info' OR NOT EXISTS (
+       SELECT 1 FROM user_blocks b JOIN dm_chats c ON c.id = p_chat AND c.kind = 'group'
+        WHERE b.blocker = p_me AND b.blocked = x.profile_id))
 $$;
 
 CREATE OR REPLACE FUNCTION public.dm_view(p_me uuid, p_chat uuid) RETURNS jsonb
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT jsonb_build_object(
-    'id', c.id, 'kind', c.kind, 'name', c.name, 'vanish', c.vanish, 'created_at', c.created_at,
+    'id', c.id, 'kind', c.kind, 'name', c.name, 'vanish', COALESCE(me.own_vanish, c.vanish), 'created_at', c.created_at,
     'my_role', me.role, 'muted', me.muted,
     'other', friend_person(p_me, dm_other(p_me, c.id)),
     'refusal', CASE WHEN c.kind = 'direct' THEN dm_refusal(p_me, dm_other(p_me, c.id)) END,
@@ -416,7 +451,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
                     CASE WHEN (reach_settings_of(p_me)->>'read_ticks')::boolean THEN r.read_at END))
                   FROM dm_receipts r JOIN dm_members m ON m.chat_id = r.chat_id AND m.profile_id = r.profile_id
                  WHERE r.chat_id = c.id AND r.profile_id <> p_me), '[]'::jsonb),
-    'last', (SELECT jsonb_build_object('text', left(x.content, 160), 'type', x.kind, 'at', x.created_at,
+    'last', (SELECT jsonb_build_object('text', left(CASE WHEN x.profile_id = p_me THEN COALESCE(x.own_content, x.content) ELSE x.content END, 160), 'type', x.kind, 'at', x.created_at,
                     'mine', x.profile_id IS NOT DISTINCT FROM p_me, 'deleted', x.deleted_at IS NOT NULL,
                     'seconds', x.seconds,
                     'name', (SELECT person_label(p.username, p.display_name) FROM profiles p WHERE p.id = x.profile_id))
@@ -488,19 +523,20 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT jsonb_build_object(
     'id', x.id, 'chat_id', x.chat_id, 'user_id', x.profile_id,
     'username', person_label(p.username, p.display_name), 'avatar_url', p.avatar_url,
-    'message', x.content, 'message_type', x.kind, 'media_url', x.media_url,
+    'message', CASE WHEN x.profile_id = p_me THEN COALESCE(x.own_content, x.content) ELSE x.content END, 'message_type', x.kind, 'media_url', x.media_url,
     'seconds', x.seconds, 'wave', x.wave, 'transcript', x.transcript,
-    'created_at', x.created_at, 'edited_at', x.edited_at, 'deleted', x.deleted_at IS NOT NULL,
+    'created_at', x.created_at, 'edited_at', COALESCE(CASE WHEN x.profile_id = p_me THEN x.own_edited_at END, x.edited_at), 'deleted', x.deleted_at IS NOT NULL,
     'expires_at', x.expires_at, 'reply_to_id', q.id,
     'reply_to_sender_name', CASE WHEN q.id IS NOT NULL THEN person_label(qp.username, qp.display_name) END,
     'reply_to_content', CASE WHEN q.id IS NULL THEN NULL
       WHEN q.deleted_at IS NOT NULL THEN 'Nachricht gelöscht'
       WHEN q.kind = 'voice' THEN 'Sprachnachricht'
-      WHEN q.kind = 'image' THEN 'Bild' WHEN q.kind = 'gif' THEN 'GIF' ELSE left(q.content, 200) END,
+      WHEN q.kind = 'image' THEN 'Bild' WHEN q.kind = 'gif' THEN 'GIF'
+      ELSE left(CASE WHEN q.profile_id = p_me THEN COALESCE(q.own_content, q.content) ELSE q.content END, 200) END,
     'reactions', COALESCE((SELECT jsonb_object_agg(g.emoji, g.names) FROM (
         SELECT r.emoji, jsonb_agg(person_label(rp.username, rp.display_name) ORDER BY r.created_at) AS names
           FROM dm_reactions r JOIN profiles rp ON rp.id = r.profile_id
-         WHERE r.message_id = x.id GROUP BY r.emoji) g), '{}'::jsonb),
+         WHERE r.message_id = x.id AND NOT has_blocked(p_me, r.profile_id) GROUP BY r.emoji) g), '{}'::jsonb),
     'my_reaction', (SELECT r.emoji FROM dm_reactions r WHERE r.message_id = x.id AND r.profile_id = p_me))
   FROM dm_messages x
   LEFT JOIN profiles p ON p.id = x.profile_id
@@ -591,7 +627,8 @@ BEGIN
             CASE WHEN p_kind = 'voice' THEN LEAST(GREATEST(COALESCE(p_seconds, 0), 0), 600) END,
             CASE WHEN p_kind = 'voice' AND p_wave ~ '^[0-9a-f]{1,64}$' THEN p_wave END,
             (SELECT v.id FROM dm_visible(p_me, p_chat) v WHERE v.id = p_reply),
-            CASE WHEN c.vanish THEN now() + interval '24 hours' END, v_held)
+            CASE WHEN COALESCE((SELECT m.own_vanish FROM dm_members m WHERE m.chat_id = p_chat AND m.profile_id = p_me),
+                               c.vanish) THEN now() + interval '24 hours' END, v_held)
     RETURNING id INTO v_id;
   RETURN jsonb_build_object('message', dm_message(p_me, v_id), 'group', c.name,
     'push', COALESCE((SELECT jsonb_agg(m.profile_id) FROM dm_members m
@@ -599,12 +636,30 @@ BEGIN
          AND NOT has_blocked(m.profile_id, p_me)), '[]'::jsonb));
 END $$;
 
+-- Why p_me may not change anything in this chat, null when they may.
+CREATE OR REPLACE FUNCTION public.dm_change_refusal(p_me uuid, p_chat uuid) RETURNS text
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT CASE WHEN call_person(p_me) IS NULL OR public.member_blocked(p_me, false)
+      THEN 'Dein Profil kann gerade nicht schreiben.'
+    WHEN dm_other(p_me, p_chat) IS NOT NULL THEN dm_refusal(p_me, dm_other(p_me, p_chat)) END
+$$;
+
 CREATE OR REPLACE FUNCTION public.dm_edit(p_me uuid, p_id uuid, p_content text) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE v_text text := left(btrim(COALESCE(p_content, '')), 4000);
+DECLARE
+  v_text text := left(btrim(COALESCE(p_content, '')), 4000);
+  no text;
+  v_quiet boolean;
 BEGIN
   IF v_text = '' THEN RETURN jsonb_build_object('error', 'Die Nachricht ist leer.'); END IF;
-  UPDATE dm_messages x SET content = v_text, edited_at = now()
+  SELECT dm_change_refusal(p_me, x.chat_id), NOT x.held AND COALESCE(has_blocked(dm_other(p_me, x.chat_id), p_me), false)
+    INTO no, v_quiet FROM dm_messages x WHERE x.id = p_id AND x.profile_id = p_me;
+  IF no IS NOT NULL THEN RETURN jsonb_build_object('error', no); END IF;
+  -- After a block nothing new reaches the other person, also not this way.
+  UPDATE dm_messages x SET content = CASE WHEN v_quiet THEN x.content ELSE v_text END,
+         own_content = CASE WHEN v_quiet THEN v_text END,
+         own_edited_at = CASE WHEN v_quiet THEN now() END,
+         edited_at = CASE WHEN v_quiet THEN x.edited_at ELSE now() END
    WHERE x.id = p_id AND x.profile_id = p_me AND x.kind = 'text' AND x.deleted_at IS NULL
      AND EXISTS (SELECT 1 FROM dm_members m WHERE m.chat_id = x.chat_id AND m.profile_id = p_me);
   IF NOT FOUND THEN RETURN jsonb_build_object('error', 'Ändern kannst du nur deine eigenen Texte.'); END IF;
@@ -625,7 +680,7 @@ BEGIN
   SELECT x.media_url INTO v_file FROM dm_messages x
    WHERE x.id = p_id AND x.profile_id = p_me AND x.kind <> 'info' FOR UPDATE;
   IF NOT FOUND THEN RETURN jsonb_build_object('error', 'Löschen kannst du nur deine eigenen Nachrichten.'); END IF;
-  UPDATE dm_messages SET content = '', media_url = NULL, wave = NULL, transcript = NULL, seconds = NULL,
+  UPDATE dm_messages SET content = '', own_content = NULL, own_edited_at = NULL, media_url = NULL, wave = NULL, transcript = NULL, seconds = NULL,
          deleted_at = COALESCE(deleted_at, now())
    WHERE id = p_id;
   DELETE FROM dm_reactions WHERE message_id = p_id;
@@ -635,12 +690,14 @@ END $$;
 -- One reaction per person; the same one again takes it back.
 CREATE OR REPLACE FUNCTION public.dm_react(p_me uuid, p_id uuid, p_emoji text) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE v_chat uuid;
+DECLARE v_chat uuid; no text;
 BEGIN
   SELECT x.chat_id INTO v_chat FROM dm_messages x WHERE x.id = p_id AND x.deleted_at IS NULL AND x.kind <> 'info';
   IF v_chat IS NULL OR dm_message(p_me, p_id) IS NULL THEN
     RETURN jsonb_build_object('error', 'Diese Nachricht gibt es nicht mehr.');
   END IF;
+  no := dm_change_refusal(p_me, v_chat);
+  IF no IS NOT NULL THEN RETURN jsonb_build_object('error', no); END IF;
   DELETE FROM dm_reactions WHERE message_id = p_id AND profile_id = p_me AND emoji = p_emoji;
   IF NOT FOUND THEN
     INSERT INTO dm_reactions (message_id, profile_id, chat_id, emoji) VALUES (p_id, p_me, v_chat, p_emoji)
@@ -669,7 +726,10 @@ END $$;
 -- Vanishing messages count for the whole chat, silence only for me.
 CREATE OR REPLACE FUNCTION public.dm_chat_set(p_me uuid, p_chat uuid, p_set jsonb) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
-DECLARE v_on boolean;
+DECLARE
+  v_on boolean;
+  v_quiet boolean;
+  no text;
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM dm_members WHERE chat_id = p_chat AND profile_id = p_me) THEN
     RETURN jsonb_build_object('error', 'Diesen Chat gibt es nicht mehr.');
@@ -679,11 +739,20 @@ BEGIN
   END IF;
   IF jsonb_typeof(p_set->'vanish') = 'boolean' THEN
     v_on := (p_set->>'vanish')::boolean;
-    UPDATE dm_chats SET vanish = v_on WHERE id = p_chat AND vanish <> v_on;
-    IF FOUND THEN
-      INSERT INTO dm_messages (chat_id, profile_id, kind, content) VALUES (p_chat, p_me, 'info',
+    no := dm_change_refusal(p_me, p_chat);
+    IF no IS NOT NULL THEN RETURN jsonb_build_object('error', no); END IF;
+    v_quiet := COALESCE(has_blocked(dm_other(p_me, p_chat), p_me), false);
+    IF v_on <> (SELECT COALESCE(m.own_vanish, c.vanish) FROM dm_chats c
+                  JOIN dm_members m ON m.chat_id = c.id AND m.profile_id = p_me WHERE c.id = p_chat) THEN
+      IF v_quiet THEN
+        UPDATE dm_members SET own_vanish = v_on WHERE chat_id = p_chat AND profile_id = p_me;
+      ELSE
+        UPDATE dm_chats SET vanish = v_on WHERE id = p_chat;
+        UPDATE dm_members SET own_vanish = NULL WHERE chat_id = p_chat;
+      END IF;
+      INSERT INTO dm_messages (chat_id, profile_id, kind, content, held) VALUES (p_chat, p_me, 'info',
         CASE WHEN v_on THEN 'Neue Nachrichten verschwinden ab jetzt nach 24 Stunden.'
-             ELSE 'Neue Nachrichten bleiben ab jetzt erhalten.' END);
+             ELSE 'Neue Nachrichten bleiben ab jetzt erhalten.' END, v_quiet);
     END IF;
   END IF;
   RETURN jsonb_build_object('chat', dm_view(p_me, p_chat));
@@ -744,6 +813,9 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM dm_members WHERE chat_id = p_chat AND profile_id = p_me AND role = 'owner') THEN
     RETURN jsonb_build_object('error', 'Das kann nur, wer die Gruppe leitet.');
   END IF;
+  IF call_person(p_me) IS NULL OR public.member_blocked(p_me, false) THEN
+    RETURN jsonb_build_object('error', 'Dein Profil kann gerade keine Gruppe ändern.');
+  END IF;
   IF v_name IS NOT NULL THEN
     UPDATE dm_chats SET name = v_name WHERE id = p_chat AND kind = 'group' AND name <> v_name;
     IF FOUND THEN
@@ -797,6 +869,20 @@ BEGIN
   END IF;
   RETURN jsonb_build_object('ok', true, 'files', v_files);
 END $$;
+
+-- When a block ends, both have one setting for vanishing messages again.
+CREATE OR REPLACE FUNCTION public.dm_unblocked() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  UPDATE public.dm_members m SET own_vanish = NULL FROM public.dm_chats c
+   WHERE c.id = m.chat_id AND m.own_vanish IS NOT NULL
+     AND c.pair = LEAST(OLD.blocker, OLD.blocked)::text || ':' || GREATEST(OLD.blocker, OLD.blocked)::text;
+  RETURN OLD;
+END $$;
+REVOKE ALL ON FUNCTION public.dm_unblocked() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS dm_unblocked ON public.user_blocks;
+CREATE TRIGGER dm_unblocked AFTER DELETE ON public.user_blocks
+  FOR EACH ROW EXECUTE FUNCTION public.dm_unblocked();
 
 -- ── 9. Report, text of a voice message, tidying ───────────────────────────
 CREATE OR REPLACE FUNCTION public.dm_report(p_me uuid, p_id uuid, p_code text, p_note text) RETURNS jsonb
@@ -875,10 +961,10 @@ DECLARE f text;
 BEGIN
   FOR f IN SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
             WHERE n.nspname = 'public' AND p.proname IN (
-              'person_seen', 'are_friends', 'friend_state', 'friend_person', 'reach_settings_of', 'friend_list',
+              'person_seen', 'person_shown', 'are_friends', 'friend_state', 'friend_person', 'reach_settings_of', 'friend_list',
               'friend_find', 'friend_ask', 'friend_answer', 'friend_remove', 'reach_settings_set', 'reach_allowed',
               'dm_refusal', 'dm_other', 'dm_visible', 'dm_view', 'dm_got', 'dm_list', 'dm_badge', 'dm_open',
-              'dm_message', 'dm_messages_of', 'dm_send', 'dm_edit', 'dm_file_free', 'dm_delete', 'dm_react',
+              'dm_message', 'dm_messages_of', 'dm_send', 'dm_change_refusal', 'dm_edit', 'dm_file_free', 'dm_delete', 'dm_react',
               'dm_read', 'dm_chat_set', 'dm_clear', 'dm_group_friends', 'dm_group_create', 'dm_group_change',
               'dm_group_leave', 'dm_report', 'dm_transcript_take', 'dm_transcript_save', 'dm_tidy') LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC, anon, authenticated', f);
