@@ -5,6 +5,23 @@
 -- Runs again on every push, so everything here can be repeated.
 
 ALTER TABLE public.call_members ADD COLUMN IF NOT EXISTS seen_at timestamptz;
+ALTER TABLE public.call_members ADD COLUMN IF NOT EXISTS hidden_at timestamptz;
+
+-- Called again: a fresh start in the same call. Picking up is a sign of life.
+CREATE OR REPLACE FUNCTION public.call_member_changed() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+BEGIN
+  IF NEW.state = 'ringing' THEN
+    NEW.seen_at := NULL;
+    NEW.hidden_at := NULL;
+  ELSIF NEW.state = 'accepted' THEN
+    NEW.seen_at := now();
+  END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS call_member_changed ON public.call_members;
+CREATE TRIGGER call_member_changed BEFORE UPDATE OF state ON public.call_members
+  FOR EACH ROW EXECUTE FUNCTION public.call_member_changed();
 
 -- Ringing that lasted too long becomes "missed", somebody silent for half an
 -- hour has left, and a call nobody is in any more ends.
@@ -15,9 +32,9 @@ BEGIN
     WHERE call_id = p_call AND state = 'ringing'
       AND invited_at < now() - make_interval(secs => call_ring_seconds());
   UPDATE call_members
-     SET state = 'left', left_at = COALESCE(seen_at, joined_at, invited_at)
+     SET state = 'left', left_at = GREATEST(seen_at, joined_at, invited_at)
     WHERE call_id = p_call AND state IN ('calling', 'accepted')
-      AND COALESCE(seen_at, joined_at, invited_at) < now() - interval '30 minutes';
+      AND GREATEST(seen_at, joined_at, invited_at) < now() - interval '30 minutes';
   -- Ended: nobody rings any more and fewer than two people are (or were
   -- about to be) in the room.
   UPDATE calls c SET status = 'ended', ended_at = COALESCE(c.ended_at,
@@ -63,21 +80,29 @@ END $$;
 
 -- Remove one call from my own log (the others keep theirs). Only a call this
 -- person is really in right now stays: reported in within the last minute.
+-- The line is only hidden: everybody still sees who was in the call, and a
+-- call of three never looks like a call of two. When all have removed it, it
+-- is deleted.
 CREATE OR REPLACE FUNCTION public.call_forget(p_me uuid, p_call uuid)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
   v_gone integer;
 BEGIN
   PERFORM call_tidy(p_call);
-  DELETE FROM call_members m
-   WHERE m.call_id = p_call AND m.profile_id = p_me
+  UPDATE call_members m
+     SET hidden_at = now(),
+         left_at = CASE WHEN m.state IN ('calling', 'accepted')
+                        THEN GREATEST(m.seen_at, m.joined_at, m.invited_at) ELSE m.left_at END,
+         state = CASE WHEN m.state IN ('calling', 'accepted') THEN 'left' ELSE m.state END
+   WHERE m.call_id = p_call AND m.profile_id = p_me AND m.hidden_at IS NULL
      AND (m.state NOT IN ('calling', 'ringing', 'accepted')
           OR (m.state <> 'ringing'
-              AND COALESCE(m.seen_at, m.joined_at, m.invited_at) < now() - interval '1 minute'));
+              AND GREATEST(m.seen_at, m.joined_at, m.invited_at) < now() - interval '1 minute'));
   GET DIAGNOSTICS v_gone = ROW_COUNT;
   PERFORM call_tidy(p_call);
   DELETE FROM calls c WHERE c.id = p_call
-     AND NOT EXISTS (SELECT 1 FROM call_members m WHERE m.call_id = c.id);
+     AND c.status = 'ended'
+     AND NOT EXISTS (SELECT 1 FROM call_members m WHERE m.call_id = c.id AND m.hidden_at IS NULL);
   RETURN v_gone > 0;
 END $$;
 
@@ -88,7 +113,8 @@ DECLARE
   v_call uuid;
   v_n integer := 0;
 BEGIN
-  FOR v_call IN SELECT m.call_id FROM call_members m WHERE m.profile_id = p_me LOOP
+  FOR v_call IN SELECT m.call_id FROM call_members m
+                 WHERE m.profile_id = p_me AND m.hidden_at IS NULL LOOP
     IF call_forget(p_me, v_call) THEN v_n := v_n + 1; END IF;
   END LOOP;
   RETURN v_n;
@@ -97,7 +123,7 @@ END $$;
 DO $$
 DECLARE f text;
 BEGIN
-  FOREACH f IN ARRAY ARRAY['call_tidy(uuid)', 'call_tidy_people(uuid[])', 'call_state(uuid, uuid)',
+  FOREACH f IN ARRAY ARRAY['call_member_changed()', 'call_tidy(uuid)', 'call_tidy_people(uuid[])', 'call_state(uuid, uuid)',
                            'call_forget(uuid, uuid)', 'call_forget_all(uuid)'] LOOP
     EXECUTE format('REVOKE ALL ON FUNCTION public.%s FROM PUBLIC, anon, authenticated', f);
     EXECUTE format('GRANT EXECUTE ON FUNCTION public.%s TO service_role', f);

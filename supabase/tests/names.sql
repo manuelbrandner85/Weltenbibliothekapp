@@ -9,7 +9,7 @@ CREATE TABLE public.profiles (id uuid PRIMARY KEY, username text, display_name t
 CREATE TABLE public.calls (id uuid PRIMARY KEY, room_name text, video boolean, status text,
   created_by uuid, created_at timestamptz DEFAULT now(), answered_at timestamptz, ended_at timestamptz);
 CREATE TABLE public.call_members (call_id uuid, profile_id uuid, state text, invited_by uuid,
-  invited_at timestamptz DEFAULT now(), joined_at timestamptz, left_at timestamptz);
+  invited_at timestamptz DEFAULT now(), joined_at timestamptz, left_at timestamptz, hidden_at timestamptz);
 \i supabase/migrations/20261219_v202_person_label.sql
 
 DO $$

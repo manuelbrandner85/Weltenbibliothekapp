@@ -155,6 +155,27 @@ class ChatWorldStyle {
     barTone: Color(0xCC0D1613),
   );
 
+  /// Direct messages between friends: night ink and warm gold like the calls.
+  static const ChatWorldStyle direkt = ChatWorldStyle(
+    world: WBWorld.neutral,
+    designName: 'Zu zweit',
+    accent: Color(0xFFE8C98A),
+    nameColor: Color(0xFFF0D9A8),
+    ownBubble: [Color(0xFF4F3D22), Color(0xFF372A17)],
+    otherBubble: Color(0xFF1F1A29),
+    otherBorder: Color(0x24FFFFFF),
+    ownBorder: Color(0x55E8C98A),
+    corner: 18,
+    tailCorner: 5,
+    organic: false,
+    roomAsset: 'assets/live/room_materie.webp',
+    pageTone: Color(0xFF0E0B16),
+    glowColor: Color(0xFFE8C98A),
+    glowCenter: Alignment(0.0, -1.1),
+    motes: ChatMotes.dust,
+    barTone: Color(0xF21A1522),
+  );
+
   static ChatWorldStyle of(WBWorld world) {
     switch (world) {
       case WBWorld.energie:

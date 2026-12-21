@@ -76,6 +76,7 @@ test('start asks the database and reports who rings', async () => {
   globalThis.fetch = async (url, init) => {
     if (/\/(profiles|user_restrictions)\?/.test(String(url))) return new Response('[]');
     if (String(url).endsWith('/rpc/not_blocked_by')) return Response.json([YOU]);
+    if (String(url).endsWith('/rpc/reach_allowed')) return Response.json(JSON.parse(init.body).p_targets);
     if (String(url).endsWith('/rpc/call_tidy_people')) {
       assert.deepEqual(JSON.parse(init.body), { p_ids: [ME, YOU] });
       tidied += 1;
@@ -114,6 +115,7 @@ test('a call to the sign-in of a connected account rings that account', async ()
   globalThis.fetch = async (url, init) => {
     const u = String(url);
     if (u.includes(`or=(id.eq.${YOU}`)) return Response.json(rows);
+    if (u.endsWith('/rpc/reach_allowed')) return Response.json(JSON.parse(init.body).p_targets);
     if (u.endsWith('/rpc/call_start')) {
       started = JSON.parse(init.body).p_targets;
       return Response.json(callView('ringing'));
@@ -149,6 +151,7 @@ test('a blocked caller sees a normal call that nobody answers', async () => {
     globalThis.fetch = async (url, init) => {
       const u = String(url);
       if (u.endsWith('/rpc/not_blocked_by')) return Response.json(free);
+      if (u.endsWith('/rpc/reach_allowed')) return Response.json(JSON.parse(init.body).p_targets);
       if (u.endsWith('/rpc/call_start')) {
         assert.deepEqual(JSON.parse(init.body).p_targets, [YOU]);
         return Response.json({
@@ -174,6 +177,22 @@ test('a blocked caller sees a normal call that nobody answers', async () => {
   // The open call went to the push step, which has no secret here; the
   // blocked one never got there.
   assert.equal(open.body.reached, 0);
+});
+
+test('somebody who takes no calls from me is not rung', async () => {
+  let started = false;
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith('/rpc/call_start')) started = true;
+    return Response.json([]);
+  };
+  const res = await worker.fetch(new Request('https://w.test/api/call/start', {
+    method: 'POST',
+    headers: { 'X-Supabase-Token': await token(ME) },
+    body: JSON.stringify({ to: [YOU] }),
+  }), env(), ctx);
+  assert.equal(res.status, 403);
+  assert.match((await res.json()).error, /keine Anrufe/);
+  assert.equal(started, false);
 });
 
 test('a refused start comes back as a clear message', async () => {

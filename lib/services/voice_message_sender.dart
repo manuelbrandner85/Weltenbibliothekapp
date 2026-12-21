@@ -12,7 +12,10 @@ import 'package:flutter/foundation.dart';
 class VoiceRecording {
   final String path;
   final Duration duration;
-  const VoiceRecording(this.path, this.duration);
+
+  /// Loudness for the player, see voice_wave.dart. Null when unknown.
+  final String? wave;
+  const VoiceRecording(this.path, this.duration, {this.wave});
 }
 
 /// Upload error with the HTTP status of the worker (0 = no response).

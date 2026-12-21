@@ -27,7 +27,8 @@ BEGIN
   ASSERT (SELECT status FROM calls WHERE id = c) = 'ringing', 'stuck as before';
   ASSERT call_forget(pg_temp.u(2), c), 'the missed call can be removed';
   ASSERT (SELECT status FROM calls WHERE id = c) = 'ended', 'and is closed';
-  ASSERT (SELECT count(*) FROM call_members WHERE call_id = c) = 1, 'the caller keeps the line';
+  ASSERT jsonb_array_length(call_history(pg_temp.u(2))) = 0, 'gone from this list';
+  ASSERT jsonb_array_length(call_history(pg_temp.u(1))) = 1, 'the caller keeps the line';
   ASSERT call_forget_all(pg_temp.u(1)) = 1, 'the caller can empty the list';
   ASSERT NOT EXISTS (SELECT 1 FROM calls WHERE id = c), 'nobody lists it: gone';
 
@@ -56,7 +57,25 @@ BEGIN
   ASSERT call_state(pg_temp.u(1), c) ->> 'status' = 'active', 'still going';
   ASSERT NOT call_forget(pg_temp.u(1), c), 'a running call stays in the list';
   ASSERT (SELECT count(*) FROM call_members WHERE call_id = c AND state IN ('calling', 'accepted')) = 2, 'both still in';
-  -- Somebody who hung up may remove it while the others talk on.
+  DELETE FROM calls;
+
+  -- Three people: whoever hung up removes the call while the others talk on.
+  -- It still counts as a call of three, and calling again brings it back.
+  c := (call_start(pg_temp.u(1), ARRAY[pg_temp.u(2), pg_temp.u(3)], false) ->> 'id')::uuid;
+  PERFORM call_answer(pg_temp.u(2), c, 'accept');
+  PERFORM call_answer(pg_temp.u(3), c, 'accept');
+  ASSERT NOT call_forget(pg_temp.u(3), c), 'just picked up: still in it';
+  UPDATE call_members SET state = 'left', left_at = now() WHERE call_id = c AND profile_id = pg_temp.u(3);
+  ASSERT call_forget(pg_temp.u(3), c), 'hung up: may remove it';
+  ASSERT NOT call_forget(pg_temp.u(3), c), 'only once';
+  ASSERT jsonb_array_length(call_view(pg_temp.u(1), c) -> 'members') = 3, 'still a call of three';
+  ASSERT (SELECT status FROM calls WHERE id = c) = 'active', 'the others talk on';
+  UPDATE call_members SET seen_at = now() - interval '2 hours' WHERE call_id = c AND profile_id = pg_temp.u(3);
+  PERFORM call_invite(pg_temp.u(1), c, ARRAY[pg_temp.u(3)]);
+  ASSERT jsonb_array_length(call_history(pg_temp.u(3))) = 1, 'called again: back in the list';
+  PERFORM call_answer(pg_temp.u(3), c, 'accept');
+  ASSERT (SELECT state FROM call_members WHERE call_id = c AND profile_id = pg_temp.u(3)) = 'accepted',
+    'an old sign of life does not throw anybody out';
   DELETE FROM calls;
 END $$;
 

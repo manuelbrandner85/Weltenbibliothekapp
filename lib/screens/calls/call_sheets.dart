@@ -8,8 +8,7 @@ import '../../services/calls/call_api.dart';
 import '../../services/calls/call_controller.dart';
 import '../../services/calls/call_reach.dart';
 import '../../services/calls/call_reminders.dart';
-import '../../services/chat/private_room_service.dart';
-import '../shared/private_rooms_screen.dart';
+import '../freunde/freunde_teile.dart' show openDirectChat;
 import 'call_screen.dart' show CallAvatar;
 
 /// Colours of the call pages: night ink, warm gold, a quiet red.
@@ -268,7 +267,7 @@ class ReachSheet extends StatelessWidget {
         SheetChoice(
           icon: Icons.chat_bubble_outline_rounded,
           label: 'Nachricht schreiben',
-          detail: 'In einem privaten Raum, nur ihr beide',
+          detail: 'Nur ihr beide lest mit',
           onTap: () => Navigator.of(context).pop(ReachChoice.message),
         ),
         SheetChoice(
@@ -302,10 +301,7 @@ Future<void> startCall(BuildContext context, List<CallMember> people,
         case ReachChoice.callAnyway:
           break;
         case ReachChoice.message:
-          await openPrivateRooms(context,
-              world: 'materie',
-              startWith: PrivateRoomMember(
-                  id: person.id, name: person.name, avatar: person.avatar));
+          await openDirectChat(context, person.id);
           return;
         case ReachChoice.later:
           await showReminderSheet(context, person, video: video);

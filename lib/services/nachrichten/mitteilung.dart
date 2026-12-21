@@ -5,6 +5,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../screens/freunde/direkt_chat_screen.dart';
+import '../../screens/freunde/freunde_screen.dart';
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';
 import '../../screens/materie/tresor/tresor_screen.dart';
 import '../../screens/mein_wissen/forschungsraeume_screen.dart';
@@ -18,6 +20,7 @@ import '../../widgets/user_quick_profile_sheet.dart';
 import '../../widgets/werkstatt/werkstatt_auftrag_ansicht.dart';
 import '../app_suche/app_suche_netz.dart';
 import '../app_suche/app_suche_quellen.dart';
+import '../chat/friend_service.dart';
 import '../chat/private_room_service.dart';
 import '../live_room.dart';
 import '../tresor_service.dart';
@@ -67,6 +70,9 @@ class Mitteilung {
 
   String get artName => switch (art) {
         'chat_message' || 'message' => 'Nachricht',
+        'dm_message' => 'Direktnachricht',
+        'friend_ask' => 'Freundschaftsanfrage',
+        'friend_yes' => 'Neuer Freund',
         'call_incoming' || 'call_cancel' => 'Anruf',
         'mention' => 'Erwähnung',
         'reply' => 'Antwort',
@@ -93,7 +99,11 @@ class Mitteilung {
       };
 
   IconData get icon => switch (art) {
-        'chat_message' || 'message' => Icons.chat_bubble_outline,
+        'chat_message' ||
+        'message' ||
+        'dm_message' =>
+          Icons.chat_bubble_outline,
+        'friend_ask' || 'friend_yes' => Icons.person_add_rounded,
         'call_incoming' || 'call_cancel' => Icons.phone_in_talk_rounded,
         'mention' => Icons.alternate_email_rounded,
         'reply' => Icons.forum_outlined,
@@ -211,6 +221,21 @@ Future<bool> oeffneMitteilung(
     case 'mention':
     case 'reply':
       return welt.isEmpty ? false : seite(chatDerWelt(welt));
+    case 'dm_message':
+      final chat = '${data['chat_id'] ?? ''}';
+      if (chat.isEmpty) return seite(const FreundeScreen());
+      // Already on screen: nothing to open twice.
+      if (FriendService.openChat == chat) return true;
+      return seite(DirektChatScreen(
+          // Name from the notice; the first load brings the rest.
+          chat: DirectChat(
+              id: chat,
+              other: FriendPerson(
+                  id: '${data['person_id'] ?? ''}',
+                  name: '${data['title'] ?? 'Chat'}'))));
+    case 'friend_ask':
+    case 'friend_yes':
+      return seite(const FreundeScreen(startWithFriends: true));
     case 'call_incoming':
     case 'call_cancel':
       await nav.pushNamed('/anrufe');

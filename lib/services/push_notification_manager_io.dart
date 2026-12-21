@@ -30,6 +30,7 @@ import 'neumond_wuensche.dart';
 import 'raunacht_tagebuch.dart';
 import 'storage_service.dart';
 import 'upload_auth.dart';
+import 'chat/friend_service.dart';
 import 'restriction_guard.dart';
 
 typedef DeepLinkHandler = void Function(Map<String, dynamic> data);
@@ -170,9 +171,11 @@ Future<void> fcmBackgroundHandler(RemoteMessage message) async {
     final data = message.data;
     final title = data['title']?.toString() ?? 'Weltenbibliothek';
     final body = data['body']?.toString() ?? '';
-    final id = message.messageId?.hashCode ??
-        DateTime.now().millisecondsSinceEpoch.remainder(1 << 31);
     final type = data['type']?.toString() ?? '';
+    final id = type == 'dm_message'
+        ? dmNoticeId('${data['chat_id']}')
+        : message.messageId?.hashCode ??
+            DateTime.now().millisecondsSinceEpoch.remainder(1 << 31);
     // Bundle P-E1: Type-Filter auch im Background-Handler. Vorher zeigte
     // jeder FCM-Push durch — Master-Switch / Type-Toggles wirkten nur
     // in-App. Hier nutzen wir SharedPreferences direkt (keine Singleton-
@@ -253,6 +256,7 @@ Future<bool> _isPushTypeAllowedFromPrefs(String type) async {
 NotificationDetails _notifDetailsForType(String type, String body) {
   switch (type) {
     case 'chat_message':
+    case 'dm_message':
     case 'mention':
     case 'reply':
       return _chatDetails(body: body);
@@ -687,6 +691,11 @@ class PushNotificationManager with WidgetsBindingObserver {
         case 'reply':
           await _showChatNotification(title, body, roomId, data, payload);
           break;
+        case 'dm_message':
+          if (_onScreen(data)) return;
+          await _showChatNotification(
+              title, body, 'dm_${data['chat_id']}', data, payload);
+          break;
         case 'achievement':
         case 'system':
           await _showSystemNotification(title, body, data, payload);
@@ -893,6 +902,11 @@ class PushNotificationManager with WidgetsBindingObserver {
 
   // ── FCM Foreground / Opened ──────────────────────────────────────────────────
 
+  /// The chat of this message is open: no notice for what is being read.
+  bool _onScreen(Map<String, dynamic> data) =>
+      FriendService.openChat != null &&
+      FriendService.openChat == data['chat_id']?.toString();
+
   void _onFcmForeground(RemoteMessage message) {
     final type0 = message.data['type']?.toString() ?? '';
     if (type0 == 'call_incoming' || type0 == 'call_cancel') {
@@ -938,6 +952,12 @@ class PushNotificationManager with WidgetsBindingObserver {
       case 'mention':
       case 'reply':
         _showChatNotification(title, body, roomId, data, payload);
+        break;
+      case 'dm_message':
+        unawaited(FriendService.instance.refreshBadge());
+        if (_onScreen(data)) return;
+        _showChatNotification(
+            title, body, 'dm_${data['chat_id']}', data, payload);
         break;
       case 'achievement':
       case 'system':
