@@ -46,11 +46,14 @@ $$;
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
+\ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 -- Every push runs all files again, in order.
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
+\ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
+\ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 
 CREATE FUNCTION refused(p_sql text) RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
@@ -86,6 +89,22 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries WHERE full_text <> '') >= 10, 'full texts';
   ASSERT (SELECT count(*) FROM tresor_entries WHERE place_lat IS NULL) <= 10, 'most entries have a place';
   ASSERT (SELECT count(*) FROM test_notices) = 0, 'nobody follows yet';
+END $$;
+
+-- v242: pairs of blackened and open papers, recordings to read along.
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE section = 'Schwärzungen im Vergleich') = 15, 'fifteen comparisons';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE section = 'Schwärzungen im Vergleich'
+    AND jsonb_array_length(versions) = 3
+    AND versions -> 0 ->> 'url' <> versions -> 2 ->> 'url') = 15, 'each with real versions';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE section = 'Tonbänder und Wochenschauen'
+    AND media_url LIKE 'https://upload.wikimedia.org/%' AND jsonb_array_length(transcript) > 0) >= 20, 'recordings';
+  ASSERT (SELECT count(*) FROM tresor_entries e, jsonb_array_elements(e.transcript) AS s(st)
+    WHERE e.section = 'Tonbänder und Wochenschauen'
+      AND (coalesce(st ->> 'de', '') = '' OR (st ->> 't') IS NULL)) = 0, 'every part in German with its time';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE image_url <> '' AND
+    (image_url !~ '^https://upload\.wikimedia\.org/' OR image_credit = '')) = 0, 'pictures with credit';
+  ASSERT (SELECT tgenabled FROM pg_trigger WHERE tgname = 'tresor_entries_notify') = 'O', 'notices are on again';
 END $$;
 
 SET ROLE authenticated;
