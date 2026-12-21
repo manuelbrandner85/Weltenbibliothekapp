@@ -22,6 +22,8 @@ BEGIN
     DROP POLICY IF EXISTS user_devices_read_own ON public.user_devices;
     CREATE POLICY user_devices_read_own ON public.user_devices
       FOR SELECT USING (profile_id = (SELECT auth.uid()));
+    -- Only the worker (service_role) uses this table.
+    REVOKE SELECT ON public.user_devices FROM anon, authenticated;
   END IF;
 
   IF to_regclass('public.archive_videos') IS NOT NULL THEN
