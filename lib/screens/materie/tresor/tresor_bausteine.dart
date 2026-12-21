@@ -287,7 +287,15 @@ class TresorWerkzeug extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(icon, color: verborgenGold, size: 24),
+                  // A warm light behind the symbol, some objects are dark.
+                  Container(
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                        shape: BoxShape.circle, color: Color(0x4DEBBE3A)),
+                    child: Icon(icon, color: verborgenGold, size: 26),
+                  ),
                   const SizedBox(height: 8),
                   Text(titel, style: verborgenName.copyWith(fontSize: 15)),
                   const SizedBox(height: 2),

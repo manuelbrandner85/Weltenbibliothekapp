@@ -38,7 +38,7 @@ final tresorBeispielStuecke = [
     _z('zeit', 'Die Akte wird frei', 'Das Archiv veröffentlicht sie im Netz.', zeit: '30. April 2001'),
     _z('bild', 'Das Deckblatt', 'Oben der Stempel, unten die Unterschrift des Vorsitzenden.', zeit: '13. März 1962', bild: _bild),
     _z('bild', 'Lyman Lemnitzer', 'Der Vorsitzende der Stabschefs.', bild: _bild),
-    _z('dokument', 'Anlage A, Seite 7', 'Der Abschnitt über ein Schiff im Hafen von Guantanamo.',
+    _z('dokument', 'Anlage A, Seite 7', 'Der Abschnitt über ein Schiff im Hafen. Deutsch: „Wir könnten ein US-Schiff in der Bucht von Guantanamo sprengen und Kuba die Schuld geben.“',
         bild: _bild, data: {'original': 'We could blow up a US ship in Guantanamo Bay and blame Cuba.', 'sprache': 'en'}),
     _z('nachricht', 'Vermerk für den Minister',
         'Die Vereinigten Stabschefs haben das beigefügte Papier geprüft.',

@@ -60,6 +60,9 @@ class TresorBeweisTisch extends StatelessWidget {
     if (faecher.isEmpty) return const SizedBox.shrink();
     void oeffne(TresorFach f, [int start = 0]) =>
         verborgenGeh(context, TresorFachScreen(akte, f, stuecke, start: start));
+    Widget kachel(TresorFach f) => TresorWerkzeug(_symbol(f.id), f.titel,
+        tresorFachSatz(f, tresorImFach(stuecke, f).length),
+        onTap: () => oeffne(f));
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const TresorTitel('Beweisstücke'),
       if (zahlen.isNotEmpty) ...[
@@ -99,18 +102,23 @@ class TresorBeweisTisch extends StatelessWidget {
         ),
       ],
       const SizedBox(height: 14),
-      LayoutBuilder(builder: (context, c) {
-        final breite = (c.maxWidth - 10) / 2;
-        return Wrap(spacing: 10, runSpacing: 10, children: [
-          for (final f in faecher)
-            SizedBox(
-              width: breite,
-              child: TresorWerkzeug(_symbol(f.id), f.titel,
-                  tresorFachSatz(f, tresorImFach(stuecke, f).length),
-                  onTap: () => oeffne(f)),
-            ),
-        ]);
-      }),
+      // Two trays per row, both as tall as the taller one.
+      for (var i = 0; i < faecher.length; i += 2)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: IntrinsicHeight(
+            child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: kachel(faecher[i])),
+                  const SizedBox(width: 10),
+                  Expanded(
+                      child: i + 1 < faecher.length
+                          ? kachel(faecher[i + 1])
+                          : const SizedBox.shrink()),
+                ]),
+          ),
+        ),
     ]);
   }
 }
@@ -262,6 +270,20 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         _quelle(s),
       ]);
 
+  /// Shows or hides the original words of an exhibit.
+  Widget _sprachKnopf(TresorStueck s,
+      {String zurueck = 'Original ausblenden'}) {
+    final offen = _original.contains(s.id);
+    return _knopf(
+        Icons.translate_rounded,
+        offen
+            ? zurueck
+            : 'Im Original zeigen '
+                '(${tresorSprachen[s.sprache] ?? s.sprache})',
+        () => setState(
+            () => offen ? _original.remove(s.id) : _original.add(s.id)));
+  }
+
   Widget _dokument(TresorStueck s) => _papier([
         if (s.hatBild) ...[
           _bild(s, 320),
@@ -273,7 +295,9 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         _zeit(s),
         const SizedBox(height: 8),
         Text(s.text, style: _tinte),
-        if (s.original.isNotEmpty) ...[
+        if (s.hatOriginal) _sprachKnopf(s),
+        if (s.original.isNotEmpty &&
+            (!s.hatOriginal || _original.contains(s.id))) ...[
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.fromLTRB(12, 4, 0, 4),
@@ -312,15 +336,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         child: Divider(height: 1, color: Color(0x665C4B38)),
       ),
       Text(original ? s.original : s.text, style: _tinte),
-      if (s.hatOriginal)
-        _knopf(
-            Icons.translate_rounded,
-            original
-                ? 'Auf Deutsch zeigen'
-                : 'Im Original zeigen '
-                    '(${tresorSprachen[s.sprache] ?? s.sprache})',
-            () => setState(
-                () => original ? _original.remove(s.id) : _original.add(s.id))),
+      if (s.hatOriginal) _sprachKnopf(s, zurueck: 'Auf Deutsch zeigen'),
       if (s.einordnung.isNotEmpty) ...[
         const SizedBox(height: 10),
         Text(s.einordnung, style: _leise),
