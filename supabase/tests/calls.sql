@@ -34,8 +34,8 @@ BEGIN
   -- 1 and 2 talked, both apps died: 3 must not hear "busy".
   c := (call_start(pg_temp.u(1), ARRAY[pg_temp.u(2)], false) ->> 'id')::uuid;
   PERFORM call_answer(pg_temp.u(2), c, 'accept');
-  ASSERT call_start(pg_temp.u(3), ARRAY[pg_temp.u(2)], false) -> 'members' -> 1 ->> 'state' = 'busy'
-      OR (SELECT count(*) FROM call_members WHERE state = 'busy') = 1, 'busy while they talk';
+  PERFORM call_start(pg_temp.u(3), ARRAY[pg_temp.u(2)], false);
+  ASSERT (SELECT count(*) FROM call_members WHERE state = 'busy' AND profile_id = pg_temp.u(2)) = 1, 'busy while they talk';
   UPDATE call_members SET invited_at = now() - interval '2 hours', joined_at = now() - interval '2 hours',
     seen_at = now() - interval '40 minutes' WHERE call_id = c;
   ASSERT call_tidy_people(ARRAY[pg_temp.u(2)]) = 1, 'one open call looked at';
