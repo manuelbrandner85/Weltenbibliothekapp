@@ -61,8 +61,8 @@ ThemeData wbGoldThema(BuildContext context) {
       onSecondaryContainer: hell,
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-          backgroundColor: gold, foregroundColor: tinte),
+      style:
+          FilledButton.styleFrom(backgroundColor: gold, foregroundColor: tinte),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
@@ -71,8 +71,8 @@ ThemeData wbGoldThema(BuildContext context) {
         side: const BorderSide(color: Color(0x99E7C15A)),
       ),
     ),
-    textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: hell)),
+    textButtonTheme:
+        TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: hell)),
     chipTheme: t.chipTheme.copyWith(
       backgroundColor: const Color(0xB3120D08),
       selectedColor: const Color(0xFF4A3A14),

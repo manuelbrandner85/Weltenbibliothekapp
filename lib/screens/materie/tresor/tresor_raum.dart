@@ -51,8 +51,7 @@ class TresorWand extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) =>
-      Stack(fit: StackFit.expand, children: [
+  Widget build(BuildContext context) => Stack(fit: StackFit.expand, children: [
         tresorGrund,
         Theme(data: wbGoldThema(context), child: child),
       ]);
@@ -95,8 +94,7 @@ class TresorGoldKnopf extends StatelessWidget {
         ),
         icon: Icon(icon, size: 20),
         label: Text(text,
-            style:
-                const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
       );
 }
 

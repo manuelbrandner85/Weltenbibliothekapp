@@ -594,9 +594,7 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
   List<Widget> _ganz(TresorAkte e) {
     final kapitel = tresorKapitel(e);
     // Without a longer text the short one is all there is.
-    return kapitel.isEmpty
-        ? _kurz(e)
-        : [TresorBlaettern(kapitel)];
+    return kapitel.isEmpty ? _kurz(e) : [TresorBlaettern(kapitel)];
   }
 
   List<Widget> _original(TresorAkte e) {
