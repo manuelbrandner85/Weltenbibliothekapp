@@ -50,6 +50,8 @@ const List<Lehre> lehrenMaterie = [
             "Ein Umzug soll an einem Samstag erledigt sein. Der Transporter kommt eine Stunde zu spät, ein Schrank passt nicht durch die Tür, ein Helfer sagt ab. Wer zwei Tage eingeplant hat, bleibt entspannt.",
         uebung:
             "Schau auf deinen Plan für morgen und füge zu jeder wichtigen Aufgabe einen kleinen Puffer hinzu.",
+        schutz:
+            "Verspricht dir jemand einen Plan ganz ohne Reibung, frag nach den Störungen, mit denen er rechnet. Wer keine nennt, hat sie übersehen oder verschweigt sie dir.",
       ),
       Lektion(
         title: "Nebel der Ungewissheit",
@@ -87,6 +89,8 @@ const List<Lehre> lehrenMaterie = [
             "Ein kleiner Laden will mehr verkaufen und plant zehn Maßnahmen. Die Inhaberin merkt, dass die meisten Kunden über Empfehlungen kommen. Sie steckt ihre Kraft in guten Service und Empfehlungen, nicht in zehn Dinge gleichzeitig.",
         uebung:
             "Bestimme für morgen die eine Aufgabe, die am meisten bewirkt, und erledige sie zuerst.",
+        schutz:
+            "Achte darauf, ob jemand dich mit vielen kleinen Aufgaben beschäftigt, damit du deinen wichtigsten Punkt aus dem Blick verlierst. Kenne ihn und halte dort Zeit und Kraft zurück.",
       ),
       Lektion(
         title: "Der Kulminationspunkt",
@@ -123,6 +127,8 @@ const List<Lehre> lehrenMaterie = [
             "Ein Handwerker will sich selbstständig machen. Er baut zuerst Rücklagen und einen Kundenstamm auf, während er noch angestellt ist. Als er kündigt, steht er auf sicherem Boden.",
         uebung:
             "Schreib eine Grundlage auf, die du stärken solltest, bevor du deinen nächsten großen Schritt machst.",
+        schutz:
+            "Wer dich zu einem hastigen Angriff reizt, will dich aus deiner sicheren Lage locken. Antworte erst, wenn du vorbereitet bist, und nicht dann, wenn es dem anderen passt.",
       ),
       Lektion(
         title: "Das Genie",
@@ -140,6 +146,8 @@ const List<Lehre> lehrenMaterie = [
             "Bei einem Notfall in der Werkstatt reden alle durcheinander. Die Meisterin schaut kurz, erkennt das Hauptproblem und verteilt klare Aufgaben. Sie bleibt dabei, bis die Lage sicher ist.",
         uebung:
             "Triff heute drei kleine Entscheidungen, die du sonst aufschieben würdest, innerhalb einer Minute.",
+        schutz:
+            "Entschlossenes Auftreten ist noch kein Beweis für einen klaren Blick. Prüfe bei Menschen, die führen wollen, ob sie Fehler zugeben und ihre Entscheidungen begründen.",
       ),
       Lektion(
         title: "Zweck, Ziel und Mittel",
@@ -157,6 +165,8 @@ const List<Lehre> lehrenMaterie = [
             "Zweck: gesünder leben. Ziel: dreimal pro Woche dreißig Minuten bewegen. Mittel: Laufschuhe, ein fester Termin im Kalender, eine Freundin als Begleitung.",
         uebung:
             "Ordne ein eigenes Vorhaben nach Zweck, Ziel und Mittel und schreib es in drei Zeilen auf.",
+        schutz:
+            "Wenn jemand nur über Mittel spricht, frag nach dem Zweck. Bleibt die Antwort vage, sollst du vielleicht für etwas arbeiten, dem du nie zugestimmt hättest.",
       ),
       Lektion(
         title: "Moral und Kräfte",

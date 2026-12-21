@@ -142,6 +142,13 @@ class UrsprungHomeTab extends StatelessWidget {
           onTap: () => go(const HeilkundeScreen()),
         ),
         WBWay(
+          photo: wbToolPhoto('ursprung_uebungen'),
+          icon: Icons.self_improvement_rounded,
+          label: 'Werkzeuge',
+          sub: 'Klang, Wahrnehmung, Wörter, Quanten',
+          onTap: () => go(const UrsprungToolsScreen()),
+        ),
+        WBWay(
           photo: wbToolPhoto('ursprung_zeitleiste'),
           icon: Icons.account_balance,
           label: 'Alte Kulturen',
@@ -154,13 +161,6 @@ class UrsprungHomeTab extends StatelessWidget {
           label: 'Bewusstsein',
           sub: 'Was ist wirklich? Versuche mit dem Geist',
           onTap: () => go(const BewusstseinScreen()),
-        ),
-        WBWay(
-          photo: wbToolPhoto('ursprung_uebungen'),
-          icon: Icons.self_improvement_rounded,
-          label: 'Werkzeuge',
-          sub: 'Klang, Wahrnehmung, Wörter, Quanten',
-          onTap: () => go(const UrsprungToolsScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),

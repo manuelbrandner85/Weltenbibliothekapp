@@ -2779,9 +2779,6 @@ Worauf sich das stützt
       'Wikipedia: Yale University | https://de.wikipedia.org/wiki/Yale_University',
       'Yale, eigene Geschichte | https://www.yale.edu/about-yale/traditions-history',
     ],
-    auch: [
-      'materie|Skull and Bones - Yale University',
-    ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Harkness_Tower_in_full.jpg/960px-Harkness_Tower_in_full.jpg',
   ),

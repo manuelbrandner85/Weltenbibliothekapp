@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/data/energie_kraftorte.dart';
 import 'package:weltenbibliothek/data/karten_modell.dart';
 import 'package:weltenbibliothek/data/karten_videos.dart';
 import 'package:weltenbibliothek/data/materie_locations.dart';
+import 'package:weltenbibliothek/data/materie_ufo_orte.dart';
 import 'package:weltenbibliothek/data/ursprung_research_sites.dart';
 import 'package:weltenbibliothek/data/vorhang_power_centers.dart';
 import 'package:weltenbibliothek/widgets/karten/karten_bausteine.dart';
@@ -42,6 +43,7 @@ void main() {
   final karten = <String, List<KartenOrt>>{
     'materie': [
       for (final o in allMaterieLocations) kartenOrtFinden('materie', o.name)!,
+      ...materieUfoOrte,
     ],
     'energie': [
       for (final o in allEnergieLocations) kartenOrtFinden('energie', o.name)!,

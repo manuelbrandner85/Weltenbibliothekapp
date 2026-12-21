@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/data/energie_kraftorte.dart';
 import 'package:weltenbibliothek/data/karten_bildnachweise.dart';
 import 'package:weltenbibliothek/data/lehre/lehre_katalog.dart';
 import 'package:weltenbibliothek/data/materie_locations.dart';
+import 'package:weltenbibliothek/data/materie_ufo_orte.dart';
 import 'package:weltenbibliothek/data/unseen_world.dart';
 import 'package:weltenbibliothek/data/ursprung_research_sites.dart';
 import 'package:weltenbibliothek/data/vorhang_power_centers.dart';
@@ -44,9 +45,11 @@ void main() {
     for (final (i, o) in allEnergieLocations.indexed)
       'Energie $i ${o.name}': o.imageUrls,
     for (final (i, o) in allVorhangCenters.indexed)
-      'Vorhang $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!],
+      'Vorhang $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!, ...o.bilder],
     for (final (i, o) in allUrsprungSites.indexed)
-      'Ursprung $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!],
+      'Ursprung $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!, ...o.bilder],
+    for (final (i, o) in materieUfoOrte.indexed)
+      'Ufo $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!, ...o.bilder],
     for (final v in kVoelker) 'Volk ${v.name}': [if (v.bild != null) v.bild!],
   };
 
