@@ -298,7 +298,8 @@ class _ImageAnalysisToolState extends State<ImageAnalysisTool> {
               const SizedBox(height: 10),
               OutlinedButton.icon(
                 onPressed: () {
-                  _openUrl('https://hivemoderation.com/ai-generated-content-detection');
+                  _openUrl(
+                      'https://hivemoderation.com/ai-generated-content-detection');
                 },
                 icon: const Icon(Icons.verified_user_rounded, size: 16),
                 label: const Text('Hive Moderation AI prüfen'),

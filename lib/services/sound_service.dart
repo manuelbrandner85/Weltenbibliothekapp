@@ -32,8 +32,7 @@ class SoundService {
   };
   static final Map<String, Uint8List> _wavs = {};
 
-  static BytesSource _signal(String name, {double pitch = 1.0}) =>
-      BytesSource(
+  static BytesSource _signal(String name, {double pitch = 1.0}) => BytesSource(
         _wavs.putIfAbsent(
             '$name@$pitch',
             () => signalWav([
