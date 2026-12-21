@@ -47,9 +47,8 @@ class _EinschlafreisenScreenState extends State<EinschlafreisenScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final zuletzt = einschlafGeschichten
-        .where((g) => g.id == _stand.zuletzt)
-        .firstOrNull;
+    final zuletzt =
+        einschlafGeschichten.where((g) => g.id == _stand.zuletzt).firstOrNull;
     return RestrictionGate(
       scope: 'spirit_tools',
       page: true,

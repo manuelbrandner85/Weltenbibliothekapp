@@ -57,7 +57,8 @@ class KlartraumErinnerung {
   static List<DateTime> termine(List<int> zeiten, DateTime jetzt) => [
         for (var t = 0; t < tage; t++)
           for (final m in zeiten)
-            if (DateTime(jetzt.year, jetzt.month, jetzt.day + t, m ~/ 60, m % 60)
+            if (DateTime(
+                    jetzt.year, jetzt.month, jetzt.day + t, m ~/ 60, m % 60)
                 case final w when w.isAfter(jetzt))
               w,
       ];

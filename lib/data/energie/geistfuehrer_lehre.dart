@@ -46,8 +46,7 @@ const fuehrerLehren = [
               'Kapitel 15, gemeinfrei',
           'https://sacred-texts.com/book/the-native-tribes-of-central-australia/'
               'chapter-xv-the-iruntarinia-and-arumburinga-or-spirit-individuals'),
-      AktenQuelle(
-          'Wikipedia: Aboriginal religion and mythology',
+      AktenQuelle('Wikipedia: Aboriginal religion and mythology',
           '${_wiki}Australian_Aboriginal_religion_and_mythology'),
     ],
   ),
@@ -104,8 +103,8 @@ const fuehrerLehren = [
     [
       AktenQuelle('Philemon Foundation: Who is Philemon?',
           'https://philemonfoundation.org/about-philemon/who-is-philemon/'),
-      AktenQuelle('Wikipedia: The Red Book (Jung)',
-          '${_wiki}The_Red_Book_(Jung)'),
+      AktenQuelle(
+          'Wikipedia: The Red Book (Jung)', '${_wiki}The_Red_Book_(Jung)'),
     ],
   ),
 ];

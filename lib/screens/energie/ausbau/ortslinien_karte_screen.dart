@@ -131,8 +131,8 @@ class OrtslinienKarte extends StatelessWidget {
               point: LatLng(o.lat, o.lng),
               width: 76,
               height: 64,
-              child: WBMapPin(
-                  color: ausbauGold, icon: Icons.place, label: o.name),
+              child:
+                  WBMapPin(color: ausbauGold, icon: Icons.place, label: o.name),
             ),
           if (p != null)
             Marker(
@@ -331,8 +331,8 @@ class _OrtslinienKarteScreenState extends State<OrtslinienKarteScreen> {
                           Text(ort.name,
                               style: ausbauStark.copyWith(fontSize: 20)),
                           const SizedBox(height: 10),
-                          OrtslinienDeutung(naheLinien(
-                              widget.linien, ort.lat, ort.lng)),
+                          OrtslinienDeutung(
+                              naheLinien(widget.linien, ort.lat, ort.lng)),
                           if (!gemerkt)
                             OutlinedButton.icon(
                               style: ausbauLeise,
@@ -341,8 +341,7 @@ class _OrtslinienKarteScreenState extends State<OrtslinienKarteScreen> {
                               label: const Text('Zu meinen Orten'),
                             ),
                           const SizedBox(height: 12),
-                          const Text(wbSatelliteCreditText,
-                              style: geburtKlein),
+                          const Text(wbSatelliteCreditText, style: geburtKlein),
                         ],
                       ),
               ),

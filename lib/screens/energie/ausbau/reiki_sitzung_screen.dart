@@ -321,8 +321,7 @@ class _GefuehrteSitzungScreenState extends State<GefuehrteSitzungScreen> {
     final laeuft = uhr.running;
     final gesamt = sitzungsSekunden(schritte);
     final davor = sitzungsSekunden(schritte.sublist(0, _nr));
-    final (runde, ein) =
-        s.mitAtem ? s.takt(uhr.elapsed()) : (0, false);
+    final (runde, ein) = s.mitAtem ? s.takt(uhr.elapsed()) : (0, false);
     return [
       if (s.bild != null) ...[
         UebungsBild(s.bild!,
@@ -472,5 +471,5 @@ class UebungsKnopf extends StatelessWidget {
       );
 }
 
-const uebungFett = TextStyle(
-    color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);
+const uebungFett =
+    TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);

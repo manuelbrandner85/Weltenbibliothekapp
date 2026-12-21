@@ -72,8 +72,8 @@ const inneresKindSitzungen = [
           tipp: 'Zum Beispiel: Du bist nicht schuld.',
           weiter: 'd'),
       DialogFrage('d', 'Wo in deinem Leben heute fühlt es sich ähnlich an?'),
-      DialogFrage('e',
-          'Was kannst du heute, was das Kind damals noch nicht konnte?',
+      DialogFrage(
+          'e', 'Was kannst du heute, was das Kind damals noch nicht konnte?',
           ende: true),
     ],
   ),
@@ -140,8 +140,8 @@ const inneresKindSitzungen = [
           weiter: 'd'),
       DialogFrage('d', 'Wer bist du, wenn du gar nichts leistest?',
           tipp: 'Denk an einen Sonntag ohne Plan.'),
-      DialogFrage('e',
-          'Schreib dem Kind ein Lob, das nichts mit Können zu tun hat.',
+      DialogFrage(
+          'e', 'Schreib dem Kind ein Lob, das nichts mit Können zu tun hat.',
           ende: true),
     ],
   ),
@@ -248,8 +248,8 @@ const inneresKindSitzungen = [
           'c',
           'Wenn dir ein Kind von acht Jahren genau das erzählen würde: Was '
               'würdest du antworten?'),
-      DialogFrage('d',
-          'Lies deine Antwort noch einmal. Was davon gilt auch für dich?',
+      DialogFrage(
+          'd', 'Lies deine Antwort noch einmal. Was davon gilt auch für dich?',
           ende: true),
     ],
   ),
@@ -325,8 +325,8 @@ const inneresKindSitzungen = [
         'sein, um zu gelten.',
     heute: 'Antworte heute auf eine Bitte mit: Ich sage dir morgen Bescheid.',
     fragen: [
-      DialogFrage('a',
-          'Was musstest du als Kind mitmachen, obwohl du nicht wolltest?',
+      DialogFrage(
+          'a', 'Was musstest du als Kind mitmachen, obwohl du nicht wolltest?',
           tipp: 'Auch Kleines zählt: Küsschen geben, aufessen, teilen.'),
       DialogFrage('b', 'Was fällt dir heute am schwersten?', wahl: [
         ReiseWahl('Nein sagen zur Familie', 'familie'),
@@ -338,8 +338,7 @@ const inneresKindSitzungen = [
           'Was befürchtest du, wenn du Nein sagst? Ist das schon einmal so '
               'gekommen?',
           weiter: 'c'),
-      DialogFrage(
-          'arbeit',
+      DialogFrage('arbeit',
           'Was würdest du einer Kollegin raten, die in deiner Lage ist?',
           weiter: 'c'),
       DialogFrage(
@@ -374,8 +373,8 @@ const inneresKindSitzungen = [
         ReiseWahl('Nein, ich bin das Gegenteil', 'gegen'),
         ReiseWahl('Ich würde es mir nie erlauben', 'nie'),
       ]),
-      DialogFrage('ja',
-          'Wann zeigt es sich bei dir? Was brauchst du in diesem Moment?',
+      DialogFrage(
+          'ja', 'Wann zeigt es sich bei dir? Was brauchst du in diesem Moment?',
           weiter: 'd'),
       DialogFrage('gegen', 'Was kostet es dich, immer das Gegenteil zu sein?',
           weiter: 'd'),
@@ -438,8 +437,7 @@ const inneresKindSitzungen = [
         'Auf „Wie geht’s?“ gibt es mehr Antworten als „Gut“.',
     fragen: [
       DialogFrage('a', 'Wie sollen dich andere sehen? Nenne drei Wörter.'),
-      DialogFrage(
-          'b', 'Welche drei Wörter sollen sie auf keinen Fall denken?'),
+      DialogFrage('b', 'Welche drei Wörter sollen sie auf keinen Fall denken?'),
       DialogFrage('c', 'Wo ist die Maske am schwersten?', wahl: [
         ReiseWahl('Bei der Arbeit', 'arbeit'),
         ReiseWahl('Zu Hause', 'heim'),
@@ -448,8 +446,7 @@ const inneresKindSitzungen = [
       DialogFrage('arbeit',
           'Was dürfte dort niemand wissen? Was wäre, wenn es einer wüsste?',
           weiter: 'd'),
-      DialogFrage(
-          'heim',
+      DialogFrage('heim',
           'Wann hast du zu Hause zuletzt gesagt, wie es dir wirklich geht?',
           weiter: 'd'),
       DialogFrage(
@@ -479,8 +476,8 @@ const inneresKindSitzungen = [
           'a',
           'Denk an eine dunkle Gestalt aus einem Traum oder an eine Seite von '
               'dir, die du nicht magst. Gib ihr ein Aussehen.'),
-      DialogFrage('b',
-          'Wie weit weg steht sie von dir? Du bestimmst den Abstand.'),
+      DialogFrage(
+          'b', 'Wie weit weg steht sie von dir? Du bestimmst den Abstand.'),
       DialogFrage('c', 'Wie fühlst du dich dabei?', wahl: [
         ReiseWahl('Es geht, ich bin neugierig', 'gut'),
         ReiseWahl('Mir ist unwohl', 'unwohl'),
@@ -497,8 +494,7 @@ const inneresKindSitzungen = [
           'Frag: Wovor willst du mich schützen? Schreib die erste Antwort auf, '
               'auch wenn sie seltsam klingt.'),
       DialogFrage('e', 'Frag: Was brauchst du von mir?'),
-      DialogFrage(
-          'f',
+      DialogFrage('f',
           'Was kannst du ihr davon geben, ohne dir oder jemandem zu schaden?',
           ende: true),
     ],

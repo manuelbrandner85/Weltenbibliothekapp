@@ -120,7 +120,8 @@ class _LenormandScreenState extends State<LenormandScreen>
       _legung = l;
       _mischt = false;
     });
-    if (!ok) _sag('Die Legung ließ sich nicht aufheben, du siehst sie nur jetzt.');
+    if (!ok)
+      _sag('Die Legung ließ sich nicht aufheben, du siehst sie nur jetzt.');
     unawaited(HapticFeedback.mediumImpact());
     if (ruhig) {
       _wenden.value = 1;
@@ -228,9 +229,8 @@ class _LenormandScreenState extends State<LenormandScreen>
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                               width: 2,
-                              color: _person == n
-                                  ? geburtAkzent
-                                  : Colors.white24),
+                              color:
+                                  _person == n ? geburtAkzent : Colors.white24),
                         ),
                         child: Column(children: [
                           LenormandBild(n, breite: 84),
@@ -291,7 +291,9 @@ class _LenormandScreenState extends State<LenormandScreen>
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Row(children: [
               Icon(
-                  an ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+                  an
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked,
                   color: an ? geburtAkzent : Colors.white54),
               const SizedBox(width: 12),
               Expanded(

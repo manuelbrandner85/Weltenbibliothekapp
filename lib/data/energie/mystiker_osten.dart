@@ -62,7 +62,7 @@ const mystikerOsten = <Mystiker>[
     worte: [
       MystikWort(
           'It is the Lord of the house whom I need, what have I to do with '
-              'the house?',
+          'the house?',
           Fund('hiddenlantern-rabia-the-mystic', 41, _rab, nurLink: true),
           deutsch: 'Den Herrn des Hauses brauche ich. Was soll ich mit dem '
               'Haus?',
@@ -123,8 +123,8 @@ const mystikerOsten = <Mystiker>[
     quellen: [
       AktenQuelle('Wikipedia, Rabia of Basra (englisch)',
           'https://en.wikipedia.org/wiki/Rabia_of_Basra'),
-      AktenQuelle(_rab,
-          'https://archive.org/details/hiddenlantern-rabia-the-mystic'),
+      AktenQuelle(
+          _rab, 'https://archive.org/details/hiddenlantern-rabia-the-mystic'),
     ],
   ),
   Mystiker(
@@ -177,17 +177,17 @@ const mystikerOsten = <Mystiker>[
     worte: [
       MystikWort(
           'Dies Meditieren in der Einsamkeit / Ist ein Führer, um die Bodhi '
-              'zu erreichen.',
+          'zu erreichen.',
           Fund('milaraspatibeti00milgoog', 49, _mil),
           wo: 'Aus einem Lied, Bodhi heißt Erwachen'),
       MystikWort(
           'Dies einfache Baumwolltuch, das nicht kalt noch warm ist, / Ist ein '
-              'Führer, um auf Wünsche zu verzichten.',
+          'Führer, um auf Wünsche zu verzichten.',
           Fund('milaraspatibeti00milgoog', 49, _mil),
           wo: 'Aus demselben Lied'),
       MystikWort(
           'Die Erleuchtung durch die Meditation ist wie die Strömung eines '
-              'Flusses.',
+          'Flusses.',
           Fund('milaraspatibeti00milgoog', 26, _mil),
           wo: 'Aus einem anderen Lied'),
     ],
@@ -290,7 +290,7 @@ const mystikerOsten = <Mystiker>[
     worte: [
       MystikWort(
           'I regard not the words that are spoken, but the heart that offers '
-              'them.',
+          'them.',
           Fund('masnaviimanavi', 131, _mas),
           deutsch: 'Ich achte nicht auf die gesprochenen Worte, sondern auf '
               'das Herz, das sie darbringt.',
@@ -345,8 +345,8 @@ const mystikerOsten = <Mystiker>[
         'Stellen aus einer Übersetzung von 1898, übertragen aus dem '
         'Englischen.',
     wege: [
-      MystikWeg('Das Lied der Rohrflöte, Zeile für Zeile',
-          'schrift:rumi_rohrfloete'),
+      MystikWeg(
+          'Das Lied der Rohrflöte, Zeile für Zeile', 'schrift:rumi_rohrfloete'),
       MystikWeg('Hafis und die Rose', 'schrift:hafis_rose'),
     ],
     quellen: [
@@ -410,8 +410,8 @@ const mystikerOsten = <Mystiker>[
     worte: [
       MystikWort(
           'Many are the names of God, and infinite the forms that lead us to '
-              'know Him. In whatsoever name or form you desire to call Him, '
-              'in that very form and name you will see Him.',
+          'know Him. In whatsoever name or form you desire to call Him, '
+          'in that very form and name you will see Him.',
           Fund('in.ernet.dli.2015.163505', 105, _ram),
           deutsch: 'Viele Namen hat Gott, und endlos sind die Formen, die uns '
               'zu ihm führen. In dem Namen und in der Form, in der du ihn '
@@ -419,8 +419,8 @@ const mystikerOsten = <Mystiker>[
           wo: 'Spruch 4 der Sammlung'),
       MystikWort(
           'A boat may stay in the water, but water should not stay in the '
-              'boat. An aspirant may live in the world, but the world should '
-              'not live in him.',
+          'boat. An aspirant may live in the world, but the world should '
+          'not live in him.',
           Fund('in.ernet.dli.2015.163505', 175, _ram),
           deutsch: 'Ein Boot darf im Wasser sein, aber das Wasser soll nicht '
               'im Boot sein. Wer sucht, darf in der Welt leben, aber die Welt '
@@ -439,10 +439,8 @@ const mystikerOsten = <Mystiker>[
             'Bleib bei dem ersten Wort, das sich warm anfühlt. Du musst es '
                 'niemandem erklären.',
             45),
-        MystikSchritt(
-            'Leise sprechen',
-            'Sag das Wort leise bei jedem Ausatmen. Lass dir Zeit.',
-            120),
+        MystikSchritt('Leise sprechen',
+            'Sag das Wort leise bei jedem Ausatmen. Lass dir Zeit.', 120),
         MystikSchritt(
             'Nur flüstern',
             'Jetzt bewegen sich nur noch die Lippen. Wenn du abschweifst, '

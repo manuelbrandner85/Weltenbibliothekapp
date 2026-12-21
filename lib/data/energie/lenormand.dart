@@ -140,7 +140,8 @@ const lenormandKarten = <LenormandKarte>[
       nomen: 'Ein plötzlicher Schnitt',
       dazu: 'Es entscheidet sich schnell.',
       haus: 'Schnelle Entscheidungen',
-      heute: 'Beende eine kleine Sache, die du schon lange vor dir herschiebst.'),
+      heute:
+          'Beende eine kleine Sache, die du schon lange vor dir herschiebst.'),
   LenormandKarte(11, 'Rute', 'Kreuz Bube', -1,
       kern: 'Streit, Gespräch, Wiederholung',
       text: 'Die Rute steht für Auseinandersetzung, für Diskussionen und für '
@@ -157,7 +158,8 @@ const lenormandKarten = <LenormandKarte>[
       nomen: 'Viele Gespräche',
       dazu: 'Das bringt etwas Unruhe mit.',
       haus: 'Was dich unruhig macht',
-      heute: 'Leg dein Handy eine Stunde weg und achte darauf, was leiser wird.'),
+      heute:
+          'Leg dein Handy eine Stunde weg und achte darauf, was leiser wird.'),
   LenormandKarte(13, 'Kind', 'Pik Bube', 1,
       kern: 'Neubeginn, Neugier, etwas Kleines',
       text: 'Das Kind steht für einen neuen Anfang, für Neugier und '

@@ -28,8 +28,7 @@ void main() {
     expect(kraftortVorschlag(nahe, {a.ort.name}, tag)!.ort.name,
         isNot(a.ort.name));
     // Everything visited: still a suggestion.
-    expect(
-        kraftortVorschlag(nahe, {for (final n in nahe) n.ort.name}, tag),
+    expect(kraftortVorschlag(nahe, {for (final n in nahe) n.ort.name}, tag),
         isNotNull);
     final woche = {
       for (var i = 0; i < 7; i++)

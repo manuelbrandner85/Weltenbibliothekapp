@@ -128,8 +128,8 @@ double abstandKm(Ortslinie linie, double breite, double laenge) {
       final dy = y1 - y0;
       final q = dx * dx + dy * dy;
       final t = q == 0 ? 0.0 : (-(x0 * dx + y0 * dy) / q).clamp(0.0, 1.0);
-      final km = entfernungKm(
-          breite, laenge, b0 + t * (b1 - b0), l0 + t * (l1 - l0));
+      final km =
+          entfernungKm(breite, laenge, b0 + t * (b1 - b0), l0 + t * (l1 - l0));
       if (km < bester) bester = km;
     }
   }
@@ -143,8 +143,7 @@ class NaheLinie {
 }
 
 /// The lines around a place, nearest first.
-List<NaheLinie> naheLinien(
-    List<Ortslinie> linien, double breite, double laenge,
+List<NaheLinie> naheLinien(List<Ortslinie> linien, double breite, double laenge,
     {double bis = ortslinienNah}) {
   final nah = [
     for (final l in linien) NaheLinie(l, abstandKm(l, breite, laenge)),

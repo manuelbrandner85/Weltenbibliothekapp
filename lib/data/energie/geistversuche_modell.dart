@@ -13,7 +13,8 @@ enum GvUebung {
       'Mit Kopfhörern in die Stille, so wie es Monroe gelehrt hat.'),
   gedanken('Gedanken übertragen, zu zweit',
       'Einer sendet ein Bild, der andere empfängt es. Mit echter Zählung.'),
-  zufall('Den Zufall lenken',
+  zufall(
+      'Den Zufall lenken',
       'Zweitausend Münzwürfe und dein Wille, nach dem Vorbild von '
           'Princeton.');
 

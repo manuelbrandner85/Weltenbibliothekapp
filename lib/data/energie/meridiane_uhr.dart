@@ -164,8 +164,8 @@ const meridiane = <Meridian>[
 ];
 
 /// The meridian that has its time in the given hour (0 to 23).
-Meridian meridianUm(int stunde) => meridiane
-    .firstWhere((m) => stunde == m.von || stunde == (m.von + 1) % 24);
+Meridian meridianUm(int stunde) =>
+    meridiane.firstWhere((m) => stunde == m.von || stunde == (m.von + 1) % 24);
 
 /// Short form of the meridian of a point, for example 'Di' for Di4.
 String meridianKuerzel(String punktId) {

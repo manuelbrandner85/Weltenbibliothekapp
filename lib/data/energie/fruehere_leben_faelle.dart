@@ -343,8 +343,7 @@ const lebensFaelle = [
     name: 'Uttara Huddar und Sharada',
     wann: 'Indien, ab 1974',
     kurz: 'Eine Frau spricht plötzlich eine Sprache aus alter Zeit.',
-    erzaehlt:
-        'Uttara Huddar, geboren 1941 in Nagpur, arbeitet und lebt '
+    erzaehlt: 'Uttara Huddar, geboren 1941 in Nagpur, arbeitet und lebt '
         'unverheiratet. Mit 32 Jahren verändert sie sich tageweise. Sie heißt '
         'dann Sharada, kleidet sich wie eine verheiratete Frau aus Bengalen '
         'und geht barfuß aus dem Haus. Sie spricht ein altes Bengalisch.\n\n'
@@ -398,8 +397,7 @@ const lebensFaelle = [
     name: 'Barbro Karlén',
     wann: 'Schweden, 1954 bis 2022',
     kurz: 'Eine Dichterin sagt, sie sei Anne Frank gewesen.',
-    erzaehlt:
-        'Barbro Karlén wird am 24. Mai 1954 geboren. Mit zwölf Jahren '
+    erzaehlt: 'Barbro Karlén wird am 24. Mai 1954 geboren. Mit zwölf Jahren '
         'erscheint ihr erstes Buch. Sie erzählt, sie habe schon mit zwei '
         'Jahren ihrer Mutter gesagt, sie heiße nicht Barbro, sondern Anne. Mit '
         'zehn Jahren sei sie mit den Eltern in Amsterdam gewesen und habe ohne Hilfe den Weg zum '

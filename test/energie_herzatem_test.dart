@@ -162,8 +162,8 @@ void main() {
     });
 
     test('words fit the numbers', () {
-      expect(herzatemDeutung(eintrag(1, vor: 74, nach: 66)),
-          contains('herunter'));
+      expect(
+          herzatemDeutung(eintrag(1, vor: 74, nach: 66)), contains('herunter'));
       expect(herzatemDeutung(eintrag(1, vor: 70, nach: 71)),
           contains('fast gleich'));
       expect(herzatemDeutung(eintrag(1, vor: 70, nach: 80)),

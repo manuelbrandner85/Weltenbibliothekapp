@@ -56,8 +56,7 @@ void main() {
 
   test('mindestens 20 Fragen mit drei verschiedenen Antworten', () {
     expect(doshaFragen.length, greaterThanOrEqualTo(20));
-    expect(doshaFragen.map((f) => f.id).toSet(),
-        hasLength(doshaFragen.length));
+    expect(doshaFragen.map((f) => f.id).toSet(), hasLength(doshaFragen.length));
     for (final f in doshaFragen) {
       expect({for (final d in Dosha.values) f.antwort(d)}, hasLength(3),
           reason: f.id);
@@ -147,8 +146,8 @@ void main() {
   for (var i = 0; i < 4; i++) {
     testWidgets(
         'Reiter $i passt auf ein schmales Handy',
-        (t) => _zeig(
-            t, AyurvedaScreen(reiter: i, jetzt: DateTime(2026, 12, 21))));
+        (t) =>
+            _zeig(t, AyurvedaScreen(reiter: i, jetzt: DateTime(2026, 12, 21))));
   }
 
   testWidgets('der Fragebogen führt bis zum Ergebnis', (t) async {

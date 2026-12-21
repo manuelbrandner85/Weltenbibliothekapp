@@ -166,7 +166,8 @@ const frueheresLebenReise = Reise(
             'ändern.',
         pause: 35,
         weiter: 'f1'),
-    ReiseSchritt('f1',
+    ReiseSchritt(
+        'f1',
         'Atme ruhig. Lass das Bild stehen, solange es dir guttut. Dann lass es '
             'verblassen.',
         pause: 15),
@@ -202,8 +203,8 @@ const frueheresLebenReise = Reise(
             'Schuld, eine Last, die heute nicht mehr zu dir gehört? Leg sie ab. '
             'Dort ist Platz dafür.',
         pause: 30),
-    ReiseSchritt('g3',
-        'Bedanke dich. Verabschiede dich so, wie es für dich stimmt.',
+    ReiseSchritt(
+        'g3', 'Bedanke dich. Verabschiede dich so, wie es für dich stimmt.',
         pause: 20),
     ReiseSchritt(
         'heim1',

@@ -162,8 +162,8 @@ class _PilgerGehenScreenState extends State<PilgerGehenScreen>
       locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high, distanceFilter: 5),
     ).listen((p) {
-      z.ort(p.timestamp.millisecondsSinceEpoch / 1000, p.latitude,
-          p.longitude, p.accuracy);
+      z.ort(p.timestamp.millisecondsSinceEpoch / 1000, p.latitude, p.longitude,
+          p.accuracy);
     },
         onError: (Object _) => unawaited(_abbruch(
             'Der Standort ist ausgefallen. Was du bis dahin gegangen bist, '

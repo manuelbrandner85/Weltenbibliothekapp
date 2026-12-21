@@ -97,7 +97,8 @@ class _MystikerScreenState extends State<MystikerScreen> {
                 onTap: () => _geh(MystikerMenschScreen(mensch: m)),
               ),
             const WissenTitel('Mehr davon'),
-            _weg('Alle auf einer Zeitlinie', () => _geh(const MystikerZeitScreen())),
+            _weg('Alle auf einer Zeitlinie',
+                () => _geh(const MystikerZeitScreen())),
             _weg('Vergessene Meister: dreizehn weniger bekannte Stimmen',
                 () => _geh(const MeisterListeScreen())),
           ],
@@ -164,7 +165,8 @@ class _MystikerScreenState extends State<MystikerScreen> {
     final wege = _geuebt.map((u) => u.id).toSet().length;
     return LehrKasten(
       titel: tage > 0 ? '${daysText(tage)} hintereinander' : 'Schon geübt',
-      text: 'Du hast ${_geuebt.length == 1 ? 'einmal' : '${_geuebt.length} Mal'} '
+      text:
+          'Du hast ${_geuebt.length == 1 ? 'einmal' : '${_geuebt.length} Mal'} '
           'geübt und dabei $wege von ${mystiker.length} Wegen kennengelernt. '
           'Zuletzt: ${mystikerMitId(letzte.id)?.uebung.titel ?? 'eine Übung'}.',
     );

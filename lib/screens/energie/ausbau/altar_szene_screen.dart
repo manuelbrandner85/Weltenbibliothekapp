@@ -141,8 +141,8 @@ class _AltarSzeneState extends State<AltarSzene>
   void _lade() {
     void hole(String name, {int? breite, bool leuchtet = false}) {
       if (name.isEmpty || AltarBilder.da(name) != null) return;
-      unawaited(AltarBilder.hole(name, breite: breite, leuchtet: leuchtet)
-          .then((s) {
+      unawaited(
+          AltarBilder.hole(name, breite: breite, leuchtet: leuchtet).then((s) {
         if (s != null && mounted) setState(() {});
       }));
     }
@@ -325,8 +325,8 @@ class _Maler extends CustomPainter {
         orte.add(f.bild(d.u + (i / n * 2 - 1) * d.halbU + rx,
             d.v + (j / n * 2 - 1) * d.halbV + ry));
         if (stoff != null) {
-          texte.add(Offset(
-              i / n * stoff.bild.width, j / n * stoff.bild.height));
+          texte
+              .add(Offset(i / n * stoff.bild.width, j / n * stoff.bild.height));
         }
         // A seam a little darker than the cloth.
         final rand = i == 0 || j == 0 || i == n || j == n;
@@ -464,8 +464,8 @@ class _Maler extends CustomPainter {
     if (s == null) return _ersatz(canvas, p);
     final rand = r.shortestSide * .05;
     canvas
-      ..drawRect(r.translate(rand * .22, 0),
-          Paint()..color = const Color(0xFFB9B4AA))
+      ..drawRect(
+          r.translate(rand * .22, 0), Paint()..color = const Color(0xFFB9B4AA))
       ..drawRect(r, Paint()..color = const Color(0xFFF4F1EA))
       ..drawImageRect(s.bild, s.teil, r.deflate(rand),
           Paint()..filterQuality = FilterQuality.medium)

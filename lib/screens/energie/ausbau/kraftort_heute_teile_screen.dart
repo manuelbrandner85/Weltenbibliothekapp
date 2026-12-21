@@ -19,8 +19,8 @@ import '../../../widgets/wb/wb_world_home.dart';
 const ausbauGold = Color(0xFFEBBE3A);
 const ausbauFlaeche = Color(0xFF15161A);
 
-const ausbauStark = TextStyle(
-    color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600);
+const ausbauStark =
+    TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600);
 
 /// Main button of these pages.
 final ausbauKnopf = FilledButton.styleFrom(
@@ -51,8 +51,8 @@ class AusbauSeite extends StatelessWidget {
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'spirit_tools',
         page: true,
-        child: WBSubPage(
-            world: WBWorld.energie, title: titel, children: children),
+        child:
+            WBSubPage(world: WBWorld.energie, title: titel, children: children),
       );
 }
 

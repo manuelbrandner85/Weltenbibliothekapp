@@ -113,8 +113,7 @@ class _AltarTischScreenState extends State<AltarTischScreen> {
     final f = AltarSzene.flaeche(_altar, breite);
     // Above the back edge the table would run to the horizon.
     final ziel = p + g;
-    final ort =
-        f.tisch(Offset(ziel.dx, math.max(ziel.dy, f.bild(.5, 0).dy)));
+    final ort = f.tisch(Offset(ziel.dx, math.max(ziel.dy, f.bild(.5, 0).dy)));
     setState(() => _altar = _altar.ersetze(d.nach(ort.dx, ort.dy)));
   }
 
@@ -230,8 +229,10 @@ class _AltarTischScreenState extends State<AltarTischScreen> {
         builder: (c, setzen) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Wofür soll sie brennen? Du kannst das auch leer '
-                'lassen.', style: geburtText),
+            const Text(
+                'Wofür soll sie brennen? Du kannst das auch leer '
+                'lassen.',
+                style: geburtText),
             const SizedBox(height: 10),
             TextField(
               controller: text,
@@ -274,8 +275,8 @@ class _AltarTischScreenState extends State<AltarTischScreen> {
     );
     final anliegen = text.text.trim();
     // The sheet still shows the field while it slides away.
-    unawaited(Future<void>.delayed(
-        const Duration(milliseconds: 600), text.dispose));
+    unawaited(
+        Future<void>.delayed(const Duration(milliseconds: 600), text.dispose));
     if (ja != true || !mounted) return;
     final jetzt = _jetzt;
     _setze(_altar
@@ -419,7 +420,9 @@ class _AltarTischScreenState extends State<AltarTischScreen> {
           label: const Text('Etwas hinstellen'),
         ),
         TextButton(
-            style: _leise, onPressed: _raum, child: const Text('Raum wechseln')),
+            style: _leise,
+            onPressed: _raum,
+            child: const Text('Raum wechseln')),
       ]),
     ];
   }
@@ -483,8 +486,8 @@ class _AltarTischScreenState extends State<AltarTischScreen> {
         else
           FilledButton(
             style: _knopf,
-            onPressed: () => _setze(_altar.ersetze(d.mitLicht(
-                brennt ? l.ausblasen(jetzt) : l.wieder(jetzt)))),
+            onPressed: () => _setze(_altar.ersetze(
+                d.mitLicht(brennt ? l.ausblasen(jetzt) : l.wieder(jetzt)))),
             child: Text(brennt ? 'Ausblasen' : 'Wieder anzünden'),
           ),
       if (d.art.liegt)

@@ -65,8 +65,8 @@ class _GeistfuehrerScreenState extends State<GeistfuehrerScreen> {
   }
 
   Future<void> _reise(Reise r) async {
-    final weg = await oeffneTeil<List<String>>(context,
-        ReiseScreen(reise: r, aufschreiben: 'Begegnung festhalten'));
+    final weg = await oeffneTeil<List<String>>(
+        context, ReiseScreen(reise: r, aufschreiben: 'Begegnung festhalten'));
     if (weg != null && mounted) await _schreibe(r.id, weg: weg);
   }
 

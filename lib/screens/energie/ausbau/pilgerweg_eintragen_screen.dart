@@ -37,8 +37,7 @@ class _PilgerEintragenBlattState extends State<PilgerEintragenBlatt> {
   void _fertig() {
     final schritte = int.tryParse(_zahl.text.replaceAll(RegExp(r'[.\s]'), ''));
     if (schritte == null || schritte <= 0) {
-      setState(
-          () => _meldung = 'Bitte tipp eine Zahl ein, zum Beispiel 6500.');
+      setState(() => _meldung = 'Bitte tipp eine Zahl ein, zum Beispiel 6500.');
       return;
     }
     if (schritte > 120000) {

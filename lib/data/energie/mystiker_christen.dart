@@ -75,7 +75,7 @@ const mystikerChristen = <Mystiker>[
           wo: 'Von der Belebung der Geschöpfe'),
       MystikWort(
           'Den Bäumen gibt es ihren Saft, den Früchten den Geschmack, den '
-              'Kräutern ihr Grünen.',
+          'Kräutern ihr Grünen.',
           Fund('b31363398', 31, _hilde),
           wo: 'Von den Kräften des Wassers'),
     ],
@@ -185,13 +185,13 @@ const mystikerChristen = <Mystiker>[
     worte: [
       MystikWort(
           'Das zweite, was den Menschen allermeist zum Sohn macht, das ist '
-              'Gleichmut.',
+          'Gleichmut.',
           Fund('mystische-schriften', 59, _eck),
           wo: 'Aus einer Predigt'),
       MystikWort(
           'Wer an dieser Angel haftet, der ist so gefangen, dass der Fuss und '
-              'die Hand, der Mund, die Augen, das Herz und alles was am '
-              'Menschen ist, das muss alles Gott zu eigen sein.',
+          'die Hand, der Mund, die Augen, das Herz und alles was am '
+          'Menschen ist, das muss alles Gott zu eigen sein.',
           Fund('mystische-schriften', 44, _eck),
           wo: 'Aus einer Predigt über die Liebe'),
     ],
@@ -245,8 +245,8 @@ const mystikerChristen = <Mystiker>[
         'nennt. Hier findest du nur Sätze aus einer gedruckten Ausgabe. '
         'Landauer hat sie 1903 in das Deutsch seiner Zeit gebracht.',
     wege: [
-      MystikWeg('Eckharts Armutspredigt, Zeile für Zeile',
-          'schrift:eckhart_armut'),
+      MystikWeg(
+          'Eckharts Armutspredigt, Zeile für Zeile', 'schrift:eckhart_armut'),
       MystikWeg('Marguerite Porete, eine Zeitgenossin', 'meister:porete'),
     ],
     quellen: [
@@ -311,15 +311,15 @@ const mystikerChristen = <Mystiker>[
     worte: [
       MystikWort(
           'no está la cosa en pensar mucho, sino en amar mucho, y ansí, lo que '
-              'más os dispertare a amar, eso haced.',
+          'más os dispertare a amar, eso haced.',
           Fund('las-moradas-de-santa-teresa-de-jesus', 20, _mor),
           deutsch: 'Es kommt nicht darauf an, viel zu denken, sondern viel zu '
               'lieben. Tut also das, was euch am meisten zur Liebe weckt.',
           wo: 'Aus der Inneren Burg'),
       MystikWort(
           'considerar nuestra alma como un castillo todo de diamante u muy '
-              'claro cristal, adonde hay muchos aposentos, ansí como en el '
-              'cielo hay muchas Moradas.',
+          'claro cristal, adonde hay muchos aposentos, ansí como en el '
+          'cielo hay muchas Moradas.',
           Fund('las-moradas-de-santa-teresa-de-jesus', 5, _mor),
           deutsch: 'Unsere Seele betrachten als eine Burg ganz aus Diamant '
               'oder sehr klarem Kristall, in der es viele Gemächer gibt, so '
@@ -327,7 +327,7 @@ const mystikerChristen = <Mystiker>[
           wo: 'Anfang der Inneren Burg'),
       MystikWort(
           'la puerta para entrar en este Castillo es la oración y '
-              'consideración',
+          'consideración',
           Fund('las-moradas-de-santa-teresa-de-jesus', 6, _mor),
           deutsch: 'Das Tor, durch das man in diese Burg eintritt, ist das '
               'Gebet und das Nachsinnen.',
@@ -439,7 +439,7 @@ const mystikerChristen = <Mystiker>[
     worte: [
       MystikWort(
           'In a dark night, With anxious love inflamed, O, happy lot! Forth '
-              'unobserved I went, My house being now at rest.',
+          'unobserved I went, My house being now at rest.',
           Fund('darknightofsoul00sain', 28, _nacht),
           deutsch: 'In einer dunklen Nacht, entflammt von banger Liebe, o '
               'glückliches Geschick, ging ich unbemerkt hinaus. Mein Haus lag '
@@ -549,13 +549,13 @@ const mystikerChristen = <Mystiker>[
     worte: [
       MystikWort(
           'Es ist in dir, und so du magst eine Stunde schweigen von allem '
-              'deinen Wollen und Sinnen: so wirst du unaussprechliche Worte '
-              'Gottes hören.',
+          'deinen Wollen und Sinnen: so wirst du unaussprechliche Worte '
+          'Gottes hören.',
           Fund('smtlichewerke01boehuoft', 141, _boe),
           wo: 'Vom übersinnlichen Leben, der Meister zum Jünger'),
       MystikWort(
           'Dein eigen Hören, Wollen und Sehen verhindert dich, daß du Gott '
-              'nicht siehest noch hörest.',
+          'nicht siehest noch hörest.',
           Fund('smtlichewerke01boehuoft', 141, _boe),
           wo: 'Vom übersinnlichen Leben, der Meister zum Jünger'),
     ],
@@ -606,8 +606,7 @@ const mystikerChristen = <Mystiker>[
         'Seine Sprache ist dunkel, und über vieles darin wird bis heute '
         'gestritten.',
     wege: [
-      MystikWeg('Valentin Weigel, der Pfarrer, der schwieg',
-          'meister:weigel'),
+      MystikWeg('Valentin Weigel, der Pfarrer, der schwieg', 'meister:weigel'),
       MystikWeg('Jane Leade in London', 'meister:leade'),
     ],
     quellen: [
@@ -675,7 +674,7 @@ const mystikerChristen = <Mystiker>[
           wo: 'Aus dem Buch über Himmel und Hölle'),
       MystikWort(
           'all the happiness of the angels is in use, from use, and according '
-              'to use.',
+          'to use.',
           Fund('concerningheave00swedgoog', 230, _swe),
           deutsch: 'Alles Glück der Engel liegt darin, nützlich zu sein. Es '
               'kommt daraus und ist so groß wie der Nutzen.',
@@ -730,7 +729,8 @@ const mystikerChristen = <Mystiker>[
     quellen: [
       AktenQuelle('Wikipedia, Emanuel Swedenborg',
           'https://de.wikipedia.org/wiki/Emanuel_Swedenborg'),
-      AktenQuelle(_swe, 'https://archive.org/details/concerningheave00swedgoog'),
+      AktenQuelle(
+          _swe, 'https://archive.org/details/concerningheave00swedgoog'),
     ],
   ),
 ];

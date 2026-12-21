@@ -154,8 +154,8 @@ class _DruckPunktScreenState extends State<DruckPunktScreen> {
           style: TextButton.styleFrom(
               foregroundColor: jlGold, minimumSize: const Size(0, 48)),
           onPressed: () => unawaited(_merke()),
-          icon: Icon(_gemerkt ? Icons.favorite : Icons.favorite_border,
-              size: 20),
+          icon:
+              Icon(_gemerkt ? Icons.favorite : Icons.favorite_border, size: 20),
           label: Text(_gemerkt ? 'Gemerkt' : 'Punkt merken'),
         ),
         if (meridianTafeln[meridianKuerzel(p.id)] case final tafel?) ...[

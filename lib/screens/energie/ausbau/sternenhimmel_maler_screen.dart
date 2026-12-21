@@ -106,7 +106,17 @@ class SternenMaler extends CustomPainter {
 
   // --- Air ---
 
-  static const _luftHoehen = [-4.0, 0.0, 3.0, 7.0, 13.0, 22.0, 36.0, 55.0, 90.0];
+  static const _luftHoehen = [
+    -4.0,
+    0.0,
+    3.0,
+    7.0,
+    13.0,
+    22.0,
+    36.0,
+    55.0,
+    90.0
+  ];
   static const _luftSchritt = 10;
 
   void _luft(Canvas canvas, Size size, Bildflaeche f) {
@@ -182,8 +192,8 @@ class SternenMaler extends CustomPainter {
     if (bild != null) {
       paint
         ..blendMode = BlendMode.plus
-        ..shader = ui.ImageShader(bild, TileMode.clamp, TileMode.clamp,
-            Matrix4.identity().storage,
+        ..shader = ui.ImageShader(
+            bild, TileMode.clamp, TileMode.clamp, Matrix4.identity().storage,
             filterQuality: FilterQuality.medium);
     }
     canvas.drawVertices(
@@ -256,8 +266,8 @@ class SternenMaler extends CustomPainter {
       final luft = luftDurchlass(hoehe);
       final g = s.groesse - 2.5 * math.log(math.max(luft, 0.01)) / math.ln10;
       if (g > 6.5) continue;
-      final farbe = Color.lerp(const Color(0xFFFFB27A), Color(s.farbe),
-          0.55 + 0.45 * luft)!;
+      final farbe = Color.lerp(
+          const Color(0xFFFFB27A), Color(s.farbe), 0.55 + 0.45 * luft)!;
       final r = (3.1 * math.pow(10, -0.13 * (g + 1.4)) + 0.25) * zoom;
       final a = (1.15 - 0.11 * g).clamp(0.25, 1.0) * dunkel;
       if (g < 2.2) {
@@ -280,8 +290,8 @@ class SternenMaler extends CustomPainter {
       canvas.drawCircle(p, r, voll..color = farbe.withValues(alpha: a));
       if (g < 1.6) {
         // The core of a bright star is burnt out to white.
-        canvas.drawCircle(p, r * 0.55,
-            voll..color = Colors.white.withValues(alpha: 0.9 * a));
+        canvas.drawCircle(
+            p, r * 0.55, voll..color = Colors.white.withValues(alpha: 0.9 * a));
       }
     }
   }
@@ -465,8 +475,8 @@ class SternenMaler extends CustomPainter {
     // A row of spruces on the ridge, only where the eye looks.
     final (hoehe, richtung) = hoeheAzimut(f.blick.vorn);
     if (hoehe.abs() > 65) return;
-    final halb = math.min(
-        175.0, weite.value * 0.9 / math.max(0.25, math.cos(hoehe * math.pi / 180)));
+    final halb = math.min(175.0,
+        weite.value * 0.9 / math.max(0.25, math.cos(hoehe * math.pi / 180)));
     const abstand = 0.55;
     final erster = ((richtung - halb) / abstand).floor();
     final letzter = ((richtung + halb) / abstand).ceil();

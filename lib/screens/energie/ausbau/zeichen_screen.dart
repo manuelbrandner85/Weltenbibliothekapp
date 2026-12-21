@@ -68,8 +68,7 @@ class _ZeichenScreenState extends State<ZeichenScreen> {
       debugPrint('old signs not taken over: $e');
     }
     if (!mounted) return;
-    sagKurz(
-        context, neu < 0 ? nichtGespeichert : '$neu Einträge übernommen.');
+    sagKurz(context, neu < 0 ? nichtGespeichert : '$neu Einträge übernommen.');
     await _lade();
   }
 
@@ -129,8 +128,7 @@ class _ZeichenScreenState extends State<ZeichenScreen> {
               style: teilLeise,
               onPressed: _uebernimm,
               icon: const Icon(Icons.history, size: 20),
-              label: Text(
-                  '${_alte.length} Einträge aus dem Zufalls-Tagebuch '
+              label: Text('${_alte.length} Einträge aus dem Zufalls-Tagebuch '
                   'übernehmen'),
             ),
           const WissenTitel('Dein Muster'),
@@ -188,7 +186,8 @@ class _ZeichenScreenState extends State<ZeichenScreen> {
               'Erste, das dir aufgefallen ist.',
               style: geburtText),
           const SizedBox(height: 14),
-          const OffenHinweis('Deine Zeichen liegen nur auf diesem Handy. Machen '
+          const OffenHinweis(
+              'Deine Zeichen liegen nur auf diesem Handy. Machen '
               'dir Zeichen Angst oder scheinen sie dir Befehle zu geben, sprich '
               'bitte mit einer Ärztin oder einem Arzt.'),
         ],

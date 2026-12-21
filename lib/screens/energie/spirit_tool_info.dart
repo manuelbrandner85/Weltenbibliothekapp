@@ -719,127 +719,148 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Kerzen, Steine und Fotos aufstellen',
     help:
         'Richte dir einen Tisch ein: Zieh Kerzen, Steine, Blumen und eigene Fotos an ihren Platz. Kerzen kannst du für ein Anliegen anzünden, sie brennen in echter Zeit herunter. Das Licht folgt Tageszeit und Mond.',
-    words: 'altar hausaltar kerze kerzen anzünden steine blumen tuch figur foto andacht gedenken ahnen schrein butsudan herrgottswinkel ritual anliegen',
+    words:
+        'altar hausaltar kerze kerzen anzünden steine blumen tuch figur foto andacht gedenken ahnen schrein butsudan herrgottswinkel ritual anliegen',
   ),
   'Ayurveda-Typ': SpiritToolInfo(
     subtitle: 'Vata, Pitta oder Kapha?',
     help:
         'Beantworte 23 kurze Fragen. Danach siehst du deine Mischung und was dir im Alltag guttut.',
-    words: 'ayurveda dosha vata pitta kapha typ test fragebogen konstitution ernährung gewürze indien jahreszeiten morgenroutine',
+    words:
+        'ayurveda dosha vata pitta kapha typ test fragebogen konstitution ernährung gewürze indien jahreszeiten morgenroutine',
   ),
   'Einschlafreisen': SpiritToolInfo(
     subtitle: 'Alte Geschichten zum Einschlafen',
     help:
         'Such dir eine Geschichte aus, leg das Handy weg und hör zu. Der Schlaftimer blendet alles leise aus, beim nächsten Mal geht es dort weiter.',
-    words: 'einschlafen einschlafgeschichte gutenachtgeschichte schlafen schlaf nacht märchen mythen hörgeschichte vorlesen entspannung schlaftimer frau holle',
+    words:
+        'einschlafen einschlafgeschichte gutenachtgeschichte schlafen schlaf nacht märchen mythen hörgeschichte vorlesen entspannung schlaftimer frau holle',
   ),
   'Frühere Leben': SpiritToolInfo(
     subtitle: 'Geführte Reise und bekannte Fälle',
     help:
         'Setz oder leg dich bequem hin und lass dich führen. Du kannst jederzeit sanft zurückkommen und danach aufschreiben, was du gesehen hast.',
-    words: 'frühere leben früheres leben rückführung reinkarnation wiedergeburt vergangenes leben seelenwanderung karma stevenson shanti devi dorothy eady',
+    words:
+        'frühere leben früheres leben rückführung reinkarnation wiedergeburt vergangenes leben seelenwanderung karma stevenson shanti devi dorothy eady',
   ),
   'Geistführer treffen': SpiritToolInfo(
     subtitle: 'Fünf Landschaften, eine Begegnung',
     help:
         'Wähl eine Landschaft, hör zu und entscheide unterwegs, wohin du gehst. Danach hältst du fest, wer da war.',
-    words: 'geistführer geistfuehrer schutzengel engel begleiter krafttier begegnung seelenführer philemon trance reise innere stimme',
+    words:
+        'geistführer geistfuehrer schutzengel engel begleiter krafttier begegnung seelenführer philemon trance reise innere stimme',
   ),
   'Atem und Herz': SpiritToolInfo(
     subtitle: 'Ruhig atmen, Puls vorher und nachher',
     help:
         'Miss zuerst deinen Puls: Leg dich hin und das Handy flach auf die Brust, oder zähl selbst mit. Dann atmest du einige Minuten im ruhigen Takt und misst noch einmal.',
-    words: 'atem herz puls herzschlag messen herzkohärenz kohärenz atemübung ruhe beruhigen stress entspannen sechs atemzüge brust',
+    words:
+        'atem herz puls herzschlag messen herzkohärenz kohärenz atemübung ruhe beruhigen stress entspannen sechs atemzüge brust',
   ),
   'Inneres Kind und Schatten': SpiritToolInfo(
     subtitle: 'Schreibgespräche mit dir selbst',
     help:
         'Wähl ein Thema und antworte in deinen Worten. Alles bleibt auf diesem Handy, und du kannst es jederzeit löschen.',
-    words: 'inneres kind kindheit schatten schattenarbeit jung heilen brief jüngeres ich trauma wut scham gefühle selbstliebe schreiben',
+    words:
+        'inneres kind kindheit schatten schattenarbeit jung heilen brief jüngeres ich trauma wut scham gefühle selbstliebe schreiben',
   ),
   'Kaffeesatz und Wachs lesen': SpiritToolInfo(
     subtitle: 'Formen in der Tasse erkennen und deuten',
     help:
         'Fotografiere deine Tasse oder dein gegossenes Wachs und markiere, was du siehst. Die App sagt dir, was alte Bücher dazu schreiben und was die Stelle in der Tasse bedeutet.',
-    words: 'kaffeesatz kaffee teeblätter tee tasse satz lesen wachs wachsgießen bleigießen blei silvester orakel deuten formen symbole foto wahrsagen',
+    words:
+        'kaffeesatz kaffee teeblätter tee tasse satz lesen wachs wachsgießen bleigießen blei silvester orakel deuten formen symbole foto wahrsagen',
   ),
   'Klartraum-Schule': SpiritToolInfo(
     subtitle: '30 Tage zum bewussten Träumen',
     help:
         'Lies jeden Tag eine kurze Lektion und trag morgens ein, was du noch weißt. Auf Wunsch erinnert dich die App an die Frage: Träume ich?',
-    words: 'klartraum klarträumen luzid lucid luzides träumen traum bewusst träumen mild wbtb wild realitätscheck laberge',
+    words:
+        'klartraum klarträumen luzid lucid luzides träumen traum bewusst träumen mild wbtb wild realitätscheck laberge',
   ),
   'Kraftort in deiner Nähe': SpiritToolInfo(
     subtitle: 'Ein Ort für heute, mit kleiner Übung',
     help:
         'Wähl deinen Ort, dann siehst du die nächsten Kraftorte und einen Vorschlag für heute. Die Route öffnet sich in deiner Karten-App. Eigene Lieblingsplätze kannst du dir auch merken.',
-    words: 'kraftort kraftorte nähe umgebung ausflug heute steinkreis quelle heiliger ort tempel ley linien besuchen route wandern energieort',
+    words:
+        'kraftort kraftorte nähe umgebung ausflug heute steinkreis quelle heiliger ort tempel ley linien besuchen route wandern energieort',
   ),
   'Lenormand-Karten': SpiritToolInfo(
     subtitle: '36 klare Bilder, von Tag bis Tafel',
     help:
         'Wähl, wie du legen möchtest, denk an deine Frage und misch die Karten. Tippe auf jede Karte, um mehr zu lesen. Deine Legungen findest du später wieder.',
-    words: 'lenormand karten legen kartenlegen wahrsagen orakel tageskarte große tafel häuser reiter klee schiff herz ring sarg kipper zukunft frage madame',
+    words:
+        'lenormand karten legen kartenlegen wahrsagen orakel tageskarte große tafel häuser reiter klee schiff herz ring sarg kipper zukunft frage madame',
   ),
   'Lichtkreis': SpiritToolInfo(
     subtitle: 'Zünde ein Licht für jemanden an',
     help:
         'Zünde ein Licht für einen Menschen oder einen Anlass an. Es leuchtet sieben Tage auf der nächtlichen Erde, und andere können mitleuchten. Gespeichert wird nur das Land oder die Region.',
-    words: 'licht lichter kerze anzünden lichtkreis gemeinsam gedenken mitgefühl trauer hoffnung erde nacht welt gemeinschaft mitleuchten',
+    words:
+        'licht lichter kerze anzünden lichtkreis gemeinsam gedenken mitgefühl trauer hoffnung erde nacht welt gemeinschaft mitleuchten',
   ),
   'Meridiane und Druckpunkte': SpiritToolInfo(
     subtitle: '35 Punkte am Körper finden',
     help:
         'Wähl eine Ansicht und tipp auf einen Punkt im Bild. Dort steht, wie du ihn findest und wie lange du drückst.',
-    words: 'meridiane druckpunkte akupressur akupunktur punkte drücken qi organuhr chinesisch tcm kopfschmerzen übelkeit nacken hegu neiguan yintang massage',
+    words:
+        'meridiane druckpunkte akupressur akupunktur punkte drücken qi organuhr chinesisch tcm kopfschmerzen übelkeit nacken hegu neiguan yintang massage',
   ),
   'Deine Orte auf der Welt': SpiritToolInfo(
     subtitle: 'Wo deine Planetenlinien laufen',
     help:
         'Die Karte zeigt, wo auf der Erde deine Planeten bei der Geburt genau auf- oder untergingen und wo sie am höchsten standen. Tipp auf eine Stadt und lies, was die Deutung nach Jim Lewis dazu sagt.',
-    words: 'astrokartografie astrocartography ortslinien linien weltkarte umziehen auswandern reisen wohnort jim lewis planeten geburt ort land stadt',
+    words:
+        'astrokartografie astrocartography ortslinien linien weltkarte umziehen auswandern reisen wohnort jim lewis planeten geburt ort land stadt',
   ),
   'Pilgerwege von zu Hause': SpiritToolInfo(
     subtitle: 'Deine Schritte bis nach Santiago',
     help:
         'Such dir einen Pilgerweg aus und geh los. Die App zählt deine Schritte, solange sie offen ist, oder du trägst sie abends ein. An jeder Station warten eine Geschichte und ein Stempel.',
-    words: 'pilgern pilgerweg jakobsweg camino santiago rom via francigena olavsweg norwegen shikoku 88 tempel japan kailash kora tibet wandern gehen schritte schrittzähler stempel pilgerpass',
+    words:
+        'pilgern pilgerweg jakobsweg camino santiago rom via francigena olavsweg norwegen shikoku 88 tempel japan kailash kora tibet wandern gehen schritte schrittzähler stempel pilgerpass',
   ),
   'Qigong und Tai Chi': SpiritToolInfo(
     subtitle: 'Acht Brokate in 5, 10 oder 20 Minuten',
     help:
         'Wähl eine Reihe und die Zeit. Die Stimme sagt jede Bewegung an, der Text zeigt dir den Atem.',
-    words: 'qigong qi gong chi kung tai chi taiji taijiquan acht brokate baduanjin ba duan jin bewegung atem gleichgewicht übung yang stil',
+    words:
+        'qigong qi gong chi kung tai chi taiji taijiquan acht brokate baduanjin ba duan jin bewegung atem gleichgewicht übung yang stil',
   ),
   'Räuchern': SpiritToolInfo(
     subtitle: 'Harze und Kräuter richtig mischen',
     help:
         'Wähl, wofür du räucherst, und du bekommst eine passende Mischung. Vor dem Ritual gehst du kurz die Sicherheit durch.',
-    words: 'räuchern räucherwerk weihrauch myrrhe salbei beifuß harz kohle raunächte palo santo smudging räucherschale duft reinigung hausreinigung mischung',
+    words:
+        'räuchern räucherwerk weihrauch myrrhe salbei beifuß harz kohle raunächte palo santo smudging räucherschale duft reinigung hausreinigung mischung',
   ),
   'Reiki und Handauflegen': SpiritToolInfo(
     subtitle: 'Geführt für dich und andere',
     help:
         'Wähl, für wen die Sitzung ist, welcher Bereich und wie lange. Der Gong sagt dir, wann du die Hände weiterlegst.',
-    words: 'reiki handauflegen hände auflegen heilende hände energie usui hayashi takata lebenskraft entspannung therapeutic touch handposition',
+    words:
+        'reiki handauflegen hände auflegen heilende hände energie usui hayashi takata lebenskraft entspannung therapeutic touch handposition',
   ),
   'Sigillen': SpiritToolInfo(
     subtitle: 'Aus deinem Wunsch wird ein Zeichen',
     help:
         'Schreib deinen Wunsch auf. Die App streicht doppelte Buchstaben und baut aus dem Rest ein Zeichen, oder du zeichnest es selbst. Dann lädst du es auf, vergisst es und schaust später zurück.',
-    words: 'sigille sigillen siegel wunsch zeichen magie chaosmagie spare buchstaben symbol zeichnen ritual manifestieren aufladen vergessen',
+    words:
+        'sigille sigillen siegel wunsch zeichen magie chaosmagie spare buchstaben symbol zeichnen ritual manifestieren aufladen vergessen',
   ),
   'Sternenhimmel live': SpiritToolInfo(
     subtitle: 'Sterne und Planeten über dir',
     help:
         'Wähl deinen Ort und halte das Handy zum Himmel. Tipp auf einen Stern, einen Planeten oder ein Sternbild und lies die Sage dazu. Ohne Kompass schiebst du den Himmel mit dem Finger.',
-    words: 'sterne sternenhimmel sternbild planeten mond sonne himmel nacht milchstraße astronomie sagen mythen großer wagen orion venus jupiter live',
+    words:
+        'sterne sternenhimmel sternbild planeten mond sonne himmel nacht milchstraße astronomie sagen mythen großer wagen orion venus jupiter live',
   ),
   'Zeichen im Alltag': SpiritToolInfo(
     subtitle: 'Sammeln, nachlesen, Muster sehen',
     help:
         'Halte fest, was dir begegnet ist. Ab acht Einträgen zählt die App aus, wann sich deine Zeichen häufen.',
-    words: 'zeichen omen 11:11 uhrzeit engelzahlen feder rabe elster synchronizität zufall bedeutung schmetterling kleeblatt fügung doppelte zahlen',
+    words:
+        'zeichen omen 11:11 uhrzeit engelzahlen feder rabe elster synchronizität zufall bedeutung schmetterling kleeblatt fügung doppelte zahlen',
   ),
   'Geheime Versuche mit dem Geist': SpiritToolInfo(
     subtitle: 'CIA-Akten lesen und selbst testen',

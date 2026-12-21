@@ -85,8 +85,7 @@ void main() {
     final abends = zeichenMuster([
       for (var i = 0; i < 12; i++) _z(DateTime(2026, 1, 5 + i, 19), 'Rabe'),
     ]);
-    expect(
-        _befund(abends, 'Tageszeit')!.gewicht, MusterGewicht.auffaellig);
+    expect(_befund(abends, 'Tageszeit')!.gewicht, MusterGewicht.auffaellig);
     final nachts = zeichenMuster([
       for (var i = 0; i < 12; i++) _z(DateTime(2026, 1, 5 + i, 3), 'Rabe'),
     ]);

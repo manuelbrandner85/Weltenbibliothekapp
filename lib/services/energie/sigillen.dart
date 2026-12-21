@@ -196,10 +196,9 @@ const _alphabet = <String, _Form>{
   ]),
 };
 
-_Teil _linie(_P a, _P b) =>
-    a.$1 < b.$1 || (a.$1 == b.$1 && a.$2 < b.$2)
-        ? (0, a.$1, a.$2, b.$1, b.$2)
-        : (0, b.$1, b.$2, a.$1, a.$2);
+_Teil _linie(_P a, _P b) => a.$1 < b.$1 || (a.$1 == b.$1 && a.$2 < b.$2)
+    ? (0, a.$1, a.$2, b.$1, b.$2)
+    : (0, b.$1, b.$2, a.$1, a.$2);
 
 Set<_Teil> _teile(_Form f) {
   final out = <_Teil>{};
@@ -224,8 +223,7 @@ Set<_Teil> _teile(_Form f) {
 }
 
 /// Turned by [viertel] quarter turns after mirroring, then moved.
-Set<_Teil> _setze(
-    Set<_Teil> form, int viertel, bool spiegel, int dx, int dy) {
+Set<_Teil> _setze(Set<_Teil> form, int viertel, bool spiegel, int dx, int dy) {
   _P dreh(int x, int y) {
     if (spiegel) x = -x;
     for (var i = 0; i < viertel; i++) {
@@ -359,8 +357,7 @@ Set<_Teil> _entwurf(List<String> buchstaben, SigillenArt art, math.Random z) {
       final g = _setze(form, 0, false, 0, 0);
       final links = _punkte(g).map((e) => e.$1).reduce(math.min);
       final oben = _punkte(g).firstWhere((e) => e.$1 == links).$2;
-      final achse =
-          da.firstWhere((e) => e.$1 == 0, orElse: () => (0, 0)).$2;
+      final achse = da.firstWhere((e) => e.$1 == 0, orElse: () => (0, 0)).$2;
       naechstes = {
         ...bild,
         ..._setze(g, 0, false, -links, achse - oben),

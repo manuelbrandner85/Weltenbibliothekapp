@@ -107,8 +107,7 @@ class _LichtkreisScreenState extends State<LichtkreisScreen> {
 
   Future<void> _neu() async {
     if (!await _mitKonto() || !mounted) return;
-    final ja = await Navigator.push<bool>(
-        context,
+    final ja = await Navigator.push<bool>(context,
         MaterialPageRoute<bool>(builder: (_) => LichtkreisNeuScreen(_kreis)));
     if (ja != true || !mounted) return;
     for (final l in _kreis.lichter ?? const <KreisLicht>[]) {
@@ -136,8 +135,7 @@ class _LichtkreisScreenState extends State<LichtkreisScreen> {
       s.jumpTo(0);
     } else {
       unawaited(s.animateTo(0,
-          duration: const Duration(milliseconds: 400),
-          curve: Curves.easeOut));
+          duration: const Duration(milliseconds: 400), curve: Curves.easeOut));
     }
   }
 

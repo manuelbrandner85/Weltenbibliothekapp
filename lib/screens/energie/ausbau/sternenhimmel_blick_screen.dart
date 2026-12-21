@@ -148,8 +148,7 @@ class _SternenhimmelBlickScreenState extends State<SternenhimmelBlickScreen> {
     }
   }
 
-  void _rechnen() =>
-      _himmel = Himmel(_zeit, widget.ort.lat, widget.ort.lng);
+  void _rechnen() => _himmel = Himmel(_zeit, widget.ort.lat, widget.ort.lng);
 
   @override
   void dispose() {
@@ -175,14 +174,16 @@ class _SternenhimmelBlickScreenState extends State<SternenhimmelBlickScreen> {
     _folgt = true;
     _hinweis = null;
     try {
-      _magnet = magnetometerEventStream(
-              samplingPeriod: SensorInterval.gameInterval)
-          .listen((e) => _letzterMagnet = _magnetRuhig.dazu([e.x, e.y, e.z]),
-              onError: (Object _) => _keineSensoren(), cancelOnError: true);
-      _schwere = accelerometerEventStream(
-              samplingPeriod: SensorInterval.gameInterval)
-          .listen((e) => _lage([e.x, e.y, e.z]),
-              onError: (Object _) => _keineSensoren(), cancelOnError: true);
+      _magnet =
+          magnetometerEventStream(samplingPeriod: SensorInterval.gameInterval)
+              .listen(
+                  (e) => _letzterMagnet = _magnetRuhig.dazu([e.x, e.y, e.z]),
+                  onError: (Object _) => _keineSensoren(),
+                  cancelOnError: true);
+      _schwere =
+          accelerometerEventStream(samplingPeriod: SensorInterval.gameInterval)
+              .listen((e) => _lage([e.x, e.y, e.z]),
+                  onError: (Object _) => _keineSensoren(), cancelOnError: true);
     } catch (e) {
       debugPrint('Sternenhimmel: $e');
       scheduleMicrotask(_keineSensoren);
@@ -389,10 +390,9 @@ class _SternenhimmelBlickScreenState extends State<SternenhimmelBlickScreen> {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
-                        '${datumLang(z)}, ${uhrzeit(z)} Uhr',
-                        style: const TextStyle(
-                            color: Colors.white, fontSize: 15)),
+                    child: Text('${datumLang(z)}, ${uhrzeit(z)} Uhr',
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 15)),
                   ),
                   if (_stunden != 0)
                     TextButton(
@@ -456,8 +456,8 @@ Future<void> trefferZeigen(BuildContext context, Himmel h, HimmelsTreffer t,
       context: context,
       isScrollControlled: true,
       backgroundColor: ausbauFlaeche,
-      constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.7),
+      constraints:
+          BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.7),
       builder: (context) => SafeArea(
         top: false,
         child: SingleChildScrollView(
@@ -466,8 +466,7 @@ Future<void> trefferZeigen(BuildContext context, Himmel h, HimmelsTreffer t,
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(trefferName(t),
-                  style: ausbauStark.copyWith(fontSize: 20)),
+              Text(trefferName(t), style: ausbauStark.copyWith(fontSize: 20)),
               const SizedBox(height: 4),
               Text(trefferLage(h, t), style: geburtKlein),
               const SizedBox(height: 12),
@@ -531,8 +530,7 @@ List<Widget> _erklaerung(BuildContext context, Himmel h, HimmelsTreffer t) {
         const QuelleLink(kFactSheetSource, kFactSheetUrl),
       ],
       const SizedBox(height: 6),
-      const Text(
-          'So erkennst du Planeten: Sie leuchten ruhig, Sterne funkeln.',
+      const Text('So erkennst du Planeten: Sie leuchten ruhig, Sterne funkeln.',
           style: geburtKlein),
     ];
   }
@@ -543,8 +541,8 @@ List<Widget> _erklaerung(BuildContext context, Himmel h, HimmelsTreffer t) {
       const SizedBox(height: 14),
       OutlinedButton.icon(
         style: ausbauLeise,
-        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => const SternnamenScreen())),
+        onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const SternnamenScreen())),
         icon: const Icon(Icons.menu_book, size: 20),
         label: const Text('Woher die Namen kommen'),
       ),

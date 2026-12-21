@@ -22,8 +22,9 @@ enum ZeichenArt {
 }
 
 class ZeichenDeutung {
-  const ZeichenDeutung(this.name, this.art, this.woher, this.text, this.frage,
-      this.seite, {this.deutsch = false});
+  const ZeichenDeutung(
+      this.name, this.art, this.woher, this.text, this.frage, this.seite,
+      {this.deutsch = false});
 
   final String name;
   final ZeichenArt art;

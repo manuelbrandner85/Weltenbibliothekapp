@@ -69,9 +69,8 @@ class _OrtslinienScreenState extends State<OrtslinienScreen> {
       _laedt = false;
       _daten = daten;
       _orte = orte;
-      _linien = daten != null && daten.zeitBekannt
-          ? ortslinien(daten.utc)
-          : const [];
+      _linien =
+          daten != null && daten.zeitBekannt ? ortslinien(daten.utc) : const [];
     });
   }
 

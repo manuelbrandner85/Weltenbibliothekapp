@@ -108,10 +108,10 @@ const sternenhimmelSagen = <String, SternSage>{
       'Apollon schickte den Raben nach Wasser. Der wartete lieber, bis die '
       'Feigen reif waren, und kam zu spät. Darum sitzt er nun durstig auf der '
       'Schlange, und sie hält ihn vom Becher fern.'),
-  'Leo': SternSage(
-      'Er steht am Himmel, weil er als König der Tiere gilt. Einige '
-      'schreiben, es sei der Löwe, den Herakles bei seiner ersten Aufgabe '
-      'ohne Waffen besiegte.'),
+  'Leo':
+      SternSage('Er steht am Himmel, weil er als König der Tiere gilt. Einige '
+          'schreiben, es sei der Löwe, den Herakles bei seiner ersten Aufgabe '
+          'ohne Waffen besiegte.'),
   'Lep': SternSage(
       'Der Hase läuft vor dem Hund des Orion davon. Auf der Insel Leros '
       'erzählte man dazu: Ein junger Mann brachte eine trächtige Häsin mit, '

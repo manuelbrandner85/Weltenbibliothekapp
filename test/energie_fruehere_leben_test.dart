@@ -65,8 +65,7 @@ void main() {
 
   test('ten or more cases, each with both sides, questions and sources', () {
     expect(lebensFaelle.length, greaterThanOrEqualTo(10));
-    expect(
-        lebensFaelle.map((f) => f.id).toSet().length, lebensFaelle.length);
+    expect(lebensFaelle.map((f) => f.id).toSet().length, lebensFaelle.length);
     for (final f in lebensFaelle) {
       expect(f.erzaehlt.length, greaterThan(300), reason: f.id);
       expect(f.offiziell.length, greaterThan(150), reason: f.id);
@@ -87,13 +86,11 @@ void main() {
   test('notes are kept, changed and deleted', () async {
     SharedPreferences.setMockInitialValues({});
     ReiseNotiz n(String id, String titel) => ReiseNotiz(
-            id: id,
-            am: DateTime(2026, 12, 21, 20),
-            reise: 'fruehere_leben',
-            weg: const ['Durch die Tür'],
-            felder: {
-              'titel': titel
-            });
+        id: id,
+        am: DateTime(2026, 12, 21, 20),
+        reise: 'fruehere_leben',
+        weg: const ['Durch die Tür'],
+        felder: {'titel': titel});
     expect(await fruehereLebenAblage.speichere(n('1', 'Haus')), isTrue);
     expect(await fruehereLebenAblage.speichere(n('2', 'Fluss')), isTrue);
     expect(await fruehereLebenAblage.speichere(n('1', 'Haus am Meer')), isTrue);

@@ -111,9 +111,8 @@ class _InneresKindScreenState extends State<InneresKindScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final fertige = (_gespraeche ?? const <Gespraech>[])
-        .where((g) => g.fertig)
-        .toList();
+    final fertige =
+        (_gespraeche ?? const <Gespraech>[]).where((g) => g.fertig).toList();
     return RestrictionGate(
       scope: 'spirit_tools',
       page: true,

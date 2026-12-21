@@ -165,8 +165,7 @@ class _KlartraumScreenState extends State<KlartraumScreen> {
               icon: Icons.nightlight_round,
               titel: t.name,
               text: t.kurz,
-              onTap: () =>
-                  oeffneTeil<void>(context, KlartraumTechnikScreen(t)),
+              onTap: () => oeffneTeil<void>(context, KlartraumTechnikScreen(t)),
             ),
           const WissenTitel('Alle dreißig Tage'),
           for (var i = 1; i <= KlartraumStand.tage; i++) ...[

@@ -367,8 +367,7 @@ const qigongWissen = <QigongKapitel>[
         'vor Christus. Sie zeigt 44 Menschen, die den Atem führen und den '
         'Körper dehnen.',
     [
-      AktenQuelle(
-          'Wikipedia: Qigong', 'https://de.wikipedia.org/wiki/Qigong'),
+      AktenQuelle('Wikipedia: Qigong', 'https://de.wikipedia.org/wiki/Qigong'),
     ],
     bild: 'daoyintu',
   ),
@@ -379,8 +378,8 @@ const qigongWissen = <QigongKapitel>[
         'Eine Legende schreibt sie dem General Yue Fei zu, der damit seine '
         'Soldaten stärkte. Es gibt sie im Stehen und im Sitzen.',
     [
-      AktenQuelle('Wikipedia: Baduanjin',
-          'https://de.wikipedia.org/wiki/Baduanjin'),
+      AktenQuelle(
+          'Wikipedia: Baduanjin', 'https://de.wikipedia.org/wiki/Baduanjin'),
       AktenQuelle('Wikipedia: Baduanjin (englisch)',
           'https://en.wikipedia.org/wiki/Baduanjin_qigong'),
     ],
@@ -394,8 +393,8 @@ const qigongWissen = <QigongKapitel>[
         'die ganze Form. Eine Lehrerin oder ein Lehrer kann deine Haltung '
         'sehen und verbessern, eine App kann das nicht.',
     [
-      AktenQuelle('Wikipedia: Taijiquan',
-          'https://de.wikipedia.org/wiki/Taijiquan'),
+      AktenQuelle(
+          'Wikipedia: Taijiquan', 'https://de.wikipedia.org/wiki/Taijiquan'),
       AktenQuelle('Wikipedia: 24er-Form (englisch)',
           'https://en.wikipedia.org/wiki/24-form_tai_chi'),
     ],

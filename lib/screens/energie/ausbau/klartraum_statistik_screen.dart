@@ -46,8 +46,7 @@ class KlartraumStatistikScreen extends StatelessWidget {
                     ZeichenZeile('Morgen in Folge', '${stat.serie}'),
                   ]),
                   const WissenTitel('Vier Wochen im Vergleich'),
-                  for (final (i, w) in stat.wochen.indexed)
-                    _woche(_wann[i], w),
+                  for (final (i, w) in stat.wochen.indexed) _woche(_wann[i], w),
                   const Text(
                       'Der Balken zeigt die erinnerten von sieben Nächten.',
                       style: geburtKlein),

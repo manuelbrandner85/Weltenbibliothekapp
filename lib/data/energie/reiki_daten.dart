@@ -258,8 +258,8 @@ const reikiStudien = <ReikiKapitel>[
         'Depression fand nur drei Studien und konnte weder Nutzen noch '
         'Schaden feststellen.',
     [
-      AktenQuelle('NCCIH: Reiki (englisch)',
-          'https://www.nccih.nih.gov/health/reiki'),
+      AktenQuelle(
+          'NCCIH: Reiki (englisch)', 'https://www.nccih.nih.gov/health/reiki'),
       AktenQuelle('Lee, Pittler, Ernst 2008 (englisch)',
           'https://pubmed.ncbi.nlm.nih.gov/18410352/'),
       AktenQuelle('Cochrane 2015: Joyce, Herbison (englisch)',

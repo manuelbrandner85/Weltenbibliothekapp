@@ -60,10 +60,9 @@ class TassenMarke {
   /// Large or very clear signs count more.
   final bool deutlich;
 
-  TassenMarke mit({double? x, double? y, bool? deutlich}) =>
-      TassenMarke(form, (x ?? this.x).clamp(0.0, 1.0),
-          (y ?? this.y).clamp(0.0, 1.0),
-          deutlich: deutlich ?? this.deutlich);
+  TassenMarke mit({double? x, double? y, bool? deutlich}) => TassenMarke(
+      form, (x ?? this.x).clamp(0.0, 1.0), (y ?? this.y).clamp(0.0, 1.0),
+      deutlich: deutlich ?? this.deutlich);
 
   /// [seiten] is height divided by width of the photo.
   double _abstand(Tasse t, double seiten) {
@@ -98,8 +97,8 @@ class TassenSatz {
 class TassenDeutung {
   const TassenDeutung(this.saetze, this.ganzes, this.heisst, this.heute);
 
-  factory TassenDeutung.von(SatzArt art, List<TassenMarke> marken, Tasse tasse,
-      double seiten) {
+  factory TassenDeutung.von(
+      SatzArt art, List<TassenMarke> marken, Tasse tasse, double seiten) {
     final folge = [...marken];
     if (art == SatzArt.kaffeesatz) {
       // What comes first stands first.
@@ -205,7 +204,8 @@ class TassenLesung {
       marken: [
         for (final e in (m['marken'] as List).cast<Map<String, dynamic>>())
           if (tassenForm('${e['form']}') case final f?)
-            TassenMarke(f, (e['x'] as num).toDouble(), (e['y'] as num).toDouble(),
+            TassenMarke(
+                f, (e['x'] as num).toDouble(), (e['y'] as num).toDouble(),
                 deutlich: e['deutlich'] == true),
       ],
       frage: '${m['frage'] ?? ''}',

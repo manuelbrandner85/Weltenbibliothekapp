@@ -59,8 +59,7 @@ void main() {
   test('the word changes every day and comes back in turn', () {
     final heute = mystikWortAm(DateTime(2026, 12, 21, 23));
     expect(mystikWortAm(DateTime(2026, 12, 21, 1)).wort, same(heute.wort));
-    expect(
-        mystikWortAm(DateTime(2026, 12, 22)).wort, isNot(same(heute.wort)));
+    expect(mystikWortAm(DateTime(2026, 12, 22)).wort, isNot(same(heute.wort)));
     final gesehen = {
       for (var i = 0; i < mystikWorteReihe.length; i++)
         mystikWortAm(DateTime(2027, 1, 1 + i)).wort,
@@ -113,8 +112,7 @@ void main() {
         jetzt: DateTime(2026, 12, 21, 7));
     final alle = await MystikerSpeicher.uebungen();
     expect(alle.length, 2);
-    expect(
-        MystikerSpeicher.tageInFolge(alle, DateTime(2026, 12, 21, 8)), 2);
+    expect(MystikerSpeicher.tageInFolge(alle, DateTime(2026, 12, 21, 8)), 2);
   });
 
   testWidgets('every page fits a narrow phone with large letters', (t) async {

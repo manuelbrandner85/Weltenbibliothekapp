@@ -50,11 +50,11 @@ void main() {
   });
 
   test('die Sitzung dauert so lange wie gewählt', () {
-    final s = reikiSchritte(
-        bereich: ReikiBereich.ganz, minuten: 3, selbst: true);
+    final s =
+        reikiSchritte(bereich: ReikiBereich.ganz, minuten: 3, selbst: true);
     expect(sitzungsSekunden(s), 12 * 180);
-    final andere = reikiSchritte(
-        bereich: ReikiBereich.ganz, minuten: 3, selbst: false);
+    final andere =
+        reikiSchritte(bereich: ReikiBereich.ganz, minuten: 3, selbst: false);
     expect(andere.first.text, isNot(s.first.text));
   });
 
@@ -74,8 +74,8 @@ void main() {
   });
 
   test('der Atemtakt zählt Runden', () {
-    const s = SitzungsSchritt(
-        titel: 'a', text: 'b', sekunden: 27, ein: 4, aus: 5);
+    const s =
+        SitzungsSchritt(titel: 'a', text: 'b', sekunden: 27, ein: 4, aus: 5);
     expect(s.runden, 3);
     expect(s.takt(0), (1, true));
     expect(s.takt(4), (1, false));

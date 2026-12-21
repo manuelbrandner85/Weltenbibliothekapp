@@ -85,9 +85,9 @@ PulsErgebnis pulsAusBewegung(List<double> zeiten, List<List<double>> achsen) {
   if (stoesse > 0.03 || mitte > 0.6) {
     return const PulsErgebnis(PulsGrund.zuUnruhig);
   }
-  final huelle = filtern([for (final v in staerke) math.min(v, 6 * mitte)], 3,
-          hoch: false)
-      .sublist(50, n - 50);
+  final huelle =
+      filtern([for (final v in staerke) math.min(v, 6 * mitte)], 3, hoch: false)
+          .sublist(50, n - 50);
 
   final ganz = _periode(huelle);
   if (ganz == null || ganz.guete < 0.35) {

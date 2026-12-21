@@ -79,8 +79,10 @@ class _HeilmethodenScreenState extends State<HeilmethodenScreen> {
               onTap: () => _oeffne(f),
             ),
           const WissenTitel('Alle neun im Vergleich'),
-          const Text('Tippe auf eine Frage und sieh, wie die Quellen sie bei '
-              'jedem beantworten.', style: lehrText),
+          const Text(
+              'Tippe auf eine Frage und sieh, wie die Quellen sie bei '
+              'jedem beantworten.',
+              style: lehrText),
           const SizedBox(height: 6),
           for (var i = 0; i < heilFragen.length; i++) _fragenZeile(i),
           const SizedBox(height: 10),
@@ -119,8 +121,7 @@ class _HeilmethodenScreenState extends State<HeilmethodenScreen> {
             decoration: BoxDecoration(
               border: Border(
                 left: BorderSide(
-                    width: 3,
-                    color: i == _frage ? lehrGold : Colors.white12),
+                    width: 3, color: i == _frage ? lehrGold : Colors.white12),
               ),
             ),
             alignment: Alignment.centerLeft,
@@ -139,7 +140,8 @@ class _HeilmethodenScreenState extends State<HeilmethodenScreen> {
           children: [
             for (final a in HeilAntwort.values)
               if (heilZahl(_frage, a) > 0) ...[
-                Text('${a.label}: ${heilZahl(_frage, a)} von '
+                Text(
+                    '${a.label}: ${heilZahl(_frage, a)} von '
                     '${heilFaelle.length}',
                     style: const TextStyle(
                         color: lehrGold,

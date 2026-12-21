@@ -219,8 +219,8 @@ class _ZufallScreenState extends State<ZufallScreen> {
     ];
   }
 
-  static const _kopf = TextStyle(
-      color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);
+  static const _kopf =
+      TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);
 }
 
 /// The running sum of a run, with the range chance usually keeps to.
@@ -291,9 +291,7 @@ class _LinienMaler extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2.5
           ..strokeJoin = StrokeJoin.round);
-    canvas.drawCircle(
-        Offset(x(werte.length - 1), y(werte.last.toDouble())),
-        4,
+    canvas.drawCircle(Offset(x(werte.length - 1), y(werte.last.toDouble())), 4,
         Paint()..color = lehrGold);
   }
 

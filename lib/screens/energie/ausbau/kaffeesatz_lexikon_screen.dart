@@ -97,9 +97,8 @@ class _KaffeesatzLexikonScreenState extends State<KaffeesatzLexikonScreen> {
         title: Text(f.name,
             style: geburtText.copyWith(fontWeight: FontWeight.w600)),
         subtitle: Text(tassenSinn(f), style: geburtKlein),
-        trailing: widget.waehlen
-            ? const Icon(Icons.add, color: geburtAkzent)
-            : null,
+        trailing:
+            widget.waehlen ? const Icon(Icons.add, color: geburtAkzent) : null,
         onTap: widget.waehlen ? () => Navigator.pop(context, f) : null,
       );
 }

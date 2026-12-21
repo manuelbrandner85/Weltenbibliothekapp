@@ -87,8 +87,8 @@ class HeilSpeicher {
     final alle = await lade();
     alle[fall] = stand;
     final prefs = await SharedPreferences.getInstance();
-    return prefs.setString(
-        key, jsonEncode({for (final e in alle.entries) e.key: e.value.toJson()}));
+    return prefs.setString(key,
+        jsonEncode({for (final e in alle.entries) e.key: e.value.toJson()}));
   }
 
   /// Starts the five questions of a case again and forgets the verdict.

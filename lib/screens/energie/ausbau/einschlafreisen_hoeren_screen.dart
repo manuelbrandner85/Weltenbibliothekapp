@@ -73,9 +73,8 @@ class _EinschlafHoerenScreenState extends State<EinschlafHoerenScreen> {
       setState(() {
         _stand = s;
         if (!_laeuft && _absatz == 0) {
-          _absatz = s
-              .stelle(widget.geschichte.id)
-              .clamp(0, _absaetze.length - 1);
+          _absatz =
+              s.stelle(widget.geschichte.id).clamp(0, _absaetze.length - 1);
         }
       });
     } catch (e) {
@@ -106,7 +105,8 @@ class _EinschlafHoerenScreenState extends State<EinschlafHoerenScreen> {
     setState(() {
       _timer = t;
       _ausklang = false;
-      _uhr = t.minuten == 0 ? null : PracticeClock(Duration(minutes: t.minuten));
+      _uhr =
+          t.minuten == 0 ? null : PracticeClock(Duration(minutes: t.minuten));
       if (_laeuft) _uhr?.start();
     });
     _stimme.anteil(1);

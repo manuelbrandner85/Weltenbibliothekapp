@@ -44,8 +44,7 @@ const gvWassiljew = GeistVersuch(
     GvStation(1921, '1921',
         'In der Sowjetunion entsteht ein Komitee für übersinnliche Fragen.'),
     GvStation(1937, 'Nach 1937', 'Die Versuche werden verboten.'),
-    GvStation(1963, '1963',
-        'Wassiljews Buch erscheint auf Englisch.'),
+    GvStation(1963, '1963', 'Wassiljews Buch erscheint auf Englisch.'),
   ],
   dokumente: [
     HeilDokument(
@@ -78,12 +77,10 @@ const gvWassiljew = GeistVersuch(
       url: 'https://en.wikipedia.org/wiki/Leonid_Vasiliev',
     ),
   ],
-  andere:
-      'Wassiljew riskierte viel und wurde trotzdem Professor mit Orden. Er '
+  andere: 'Wassiljew riskierte viel und wurde trotzdem Professor mit Orden. Er '
       'verwarf sogar seine eigene Idee vom Gehirnfunk, als die Zahlen nicht '
       'passten. So arbeitet jemand, der die Wahrheit sucht.',
-  offiziell:
-      'Fachleute bemängelten, dass seine Berichte wichtige Einzelheiten '
+  offiziell: 'Fachleute bemängelten, dass seine Berichte wichtige Einzelheiten '
       'auslassen. Selbst wohlwollende Leser nannten die Versuche nur '
       'anregend und wünschten sich eine Wiederholung. Eine überzeugende '
       'fanden wir nicht.',
@@ -222,12 +219,15 @@ const gvMkultra = GeistVersuch(
       text: 'Auf dieser Seite beschreibt Kress beides nacheinander: den '
           'Bericht aus Oxford und den Neubeginn mit Targ und Puthoff.',
       url: '$_arch$_kress',
-      fund: Fund(_kress, 2, 'Kenneth Kress, Parapsychology in Intelligence, '
-          'CIA', herkunft: _cia),
+      fund: Fund(
+          _kress,
+          2,
+          'Kenneth Kress, Parapsychology in Intelligence, '
+          'CIA',
+          herkunft: _cia),
     ),
   ],
-  andere:
-      'Hier liegt der Faden offen: Wer den Geist mit Drogen kontrollieren '
+  andere: 'Hier liegt der Faden offen: Wer den Geist mit Drogen kontrollieren '
       'wollte, wollte ihn auch als Werkzeug nutzen. Weil die CIA viele Akten '
       '1973 vernichtete, kennen wir vielleicht nur einen kleinen Teil.',
   offiziell:
@@ -354,8 +354,8 @@ const gvPear = GeistVersuch(
   ],
   stationen: [
     GvStation(1979, '1979', 'Robert Jahn gründet das Labor.'),
-    GvStation(1986, '1986',
-        'Die Gruppe veröffentlicht Daten aus sieben Jahren.'),
+    GvStation(
+        1986, '1986', 'Die Gruppe veröffentlicht Daten aus sieben Jahren.'),
     GvStation(2007, 'Februar 2007', 'Das Labor schließt.'),
   ],
   dokumente: [
@@ -368,8 +368,7 @@ const gvPear = GeistVersuch(
       url: '$_arch$_jahn',
     ),
   ],
-  andere:
-      'Die Abweichung war winzig, aber sie ging über Jahre in dieselbe '
+  andere: 'Die Abweichung war winzig, aber sie ging über Jahre in dieselbe '
       'Richtung. Wenn der Wille eine Maschine auch nur um ein Tausendstel '
       'verschiebt, müssen wir neu über den Geist nachdenken.',
   offiziell:
@@ -424,8 +423,8 @@ const gvGanzfeld = GeistVersuch(
         'Die Ergebnisse der Computerversuche erscheinen: 32 Prozent.'),
     GvStation(1999, '1999',
         'Eine Auswertung von 30 neueren Studien findet keine Wirkung.'),
-    GvStation(2010, '2010',
-        'Eine weitere Auswertung findet wieder 32 Prozent.'),
+    GvStation(
+        2010, '2010', 'Eine weitere Auswertung findet wieder 32 Prozent.'),
   ],
   dokumente: [
     HeilDokument(
@@ -439,12 +438,10 @@ const gvGanzfeld = GeistVersuch(
       url: '$_arch$_utrecht',
     ),
   ],
-  andere:
-      'Von 25 auf 32 Prozent, über Hunderte Sitzungen und in verschiedenen '
+  andere: 'Von 25 auf 32 Prozent, über Hunderte Sitzungen und in verschiedenen '
       'Laboren: Für Befürworter ist das der beste Beleg, den die Forschung '
       'zur Telepathie hat.',
-  offiziell:
-      'Hyman fand in jedem der 42 frühen Versuche Mängel. Auch bei den '
+  offiziell: 'Hyman fand in jedem der 42 frühen Versuche Mängel. Auch bei den '
       'Computerversuchen fiel etwas auf: Filme, die oft gezeigt wurden, '
       'trafen öfter. Vielleicht sah man ihnen die Abnutzung an. Je nachdem, '
       'welche Studien man zählt, kommt mal etwas heraus und mal nichts.',

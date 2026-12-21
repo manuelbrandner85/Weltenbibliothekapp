@@ -27,32 +27,34 @@ const heilReich = HeilFall(
       'Reich nannte die Energie Orgon. Sie sei überall, im Himmel, im Blut '
       'und in der Lust. In einem Kasten aus Schichten von Holz und Metall '
       'sollte sie sich sammeln und Kranken helfen, auch bei Krebs.',
-  heute:
-      'Das Wilhelm-Reich-Museum in Maine bewahrt sein Haus und seine Sicht. '
+  heute: 'Das Wilhelm-Reich-Museum in Maine bewahrt sein Haus und seine Sicht. '
       'In Princeton gibt es seit 1968 ein amerikanisches Kolleg für '
       'Orgonomie. Einfache Orgonkästen und Orgonite werden im Netz '
       'verkauft.',
   ablauf: [
     AktenStation('24. März 1897', 'Geboren in Dobzau, heute Ukraine.'),
-    AktenStation('1922',
-        'Er arbeitet in Freuds Ambulatorium in Wien.'),
+    AktenStation('1922', 'Er arbeitet in Freuds Ambulatorium in Wien.'),
     AktenStation('1939', 'Er geht nach New York.'),
-    AktenStation('7. Februar 1941',
+    AktenStation(
+        '7. Februar 1941',
         'Einstein prüft den Kasten und erklärt die Wärme mit der Luft im '
             'Raum.'),
     AktenStation('12. Dezember 1941',
         'Das FBI nimmt ihn fest. Am 5. Januar kommt er wieder frei.'),
-    AktenStation('1947',
+    AktenStation(
+        '1947',
         'Nach zwei kritischen Artikeln beginnt die Behörde FDA zu '
             'ermitteln.'),
-    AktenStation('19. März 1954',
-        'Ein Gericht in Maine verbietet Versand und Werbung.'),
-    AktenStation('7. Mai 1956',
+    AktenStation(
+        '19. März 1954', 'Ein Gericht in Maine verbietet Versand und Werbung.'),
+    AktenStation(
+        '7. Mai 1956',
         'Weil weiter Teile verschickt wurden, verurteilt ihn eine Jury. '
             'Strafe: zwei Jahre Haft.'),
     AktenStation('5. Juni 1956',
         'Auf seinem Gelände werden Kästen mit Äxten zerschlagen.'),
-    AktenStation('23. August 1956',
+    AktenStation(
+        '23. August 1956',
         'Sechs Tonnen Bücher und Schriften brennen in einer Müllverbrennung '
             'in New York.'),
     AktenStation('3. November 1957',
@@ -88,7 +90,8 @@ const heilReich = HeilFall(
         hoehe: 960,
         text: 'Ein Orgonkasten mit geöffneter Tür.',
         herkunft: 'Gulpen, CC BY-SA 3.0, Wikimedia Commons',
-        url: 'https://commons.wikimedia.org/wiki/File:Orgone_Energy_Accumulator_(wide-angle,_open).JPG',
+        url:
+            'https://commons.wikimedia.org/wiki/File:Orgone_Energy_Accumulator_(wide-angle,_open).JPG',
       ),
     ),
   ],
@@ -97,8 +100,7 @@ const heilReich = HeilFall(
       'Leben rührte. Bücher verbrennt nur, wer Angst vor ihnen hat. Es traf '
       'auch Werke, die lange vor dem Orgon geschrieben waren. Das Museum '
       'sagt, unter den Benutzern habe die Behörde keine Klagen gefunden.',
-  offiziell:
-      'Reich ging nicht vor Gericht, als er sich gegen das Verbot hätte '
+  offiziell: 'Reich ging nicht vor Gericht, als er sich gegen das Verbot hätte '
       'wehren können. Er schrieb dem Richter, ein Gericht sei für die '
       'Naturforschung nicht zuständig. Verurteilt wurde er, weil das Verbot '
       'gebrochen wurde. Ein anerkannter Nachweis für die Heilkraft der '
@@ -112,26 +114,30 @@ const heilReich = HeilFall(
     'Wie krank war Reich in den letzten Jahren? Die Ärzte im Gefängnis '
         'waren sich nicht einig.',
   ],
-  geld:
-      'Die Behörde zählte 250 Kästen, viele waren vermietet. Reichs Stiftung '
+  geld: 'Die Behörde zählte 250 Kästen, viele waren vermietet. Reichs Stiftung '
       'musste 10.000 Dollar Strafe zahlen. Den Aufwand der Behörde über '
       'zehn Jahre bezahlten die Steuerzahler.',
   befunde: [
-    HeilBefund(HeilAntwort.nein,
+    HeilBefund(
+        HeilAntwort.nein,
         'Einstein prüfte nur die Wärme und fand eine andere Erklärung. Eine '
-            'anerkannte Wiederholung an Kranken fehlt.'),
-    HeilBefund(HeilAntwort.nein,
+        'anerkannte Wiederholung an Kranken fehlt.'),
+    HeilBefund(
+        HeilAntwort.nein,
         'Reich berichtete über einzelne Kranke. Eine unabhängige Prüfung '
-            'der Akten ist nicht bekannt.'),
-    HeilBefund(HeilAntwort.ja,
+        'der Akten ist nicht bekannt.'),
+    HeilBefund(
+        HeilAntwort.ja,
         'Kästen wurden vermietet und verkauft. Reich sah das als Geld für '
-            'die Forschung.'),
-    HeilBefund(HeilAntwort.ja,
+        'die Forschung.'),
+    HeilBefund(
+        HeilAntwort.ja,
         'Und wie: Verbot, Haft, zerstörte Kästen, sechs Tonnen verbrannte '
-            'Schriften.'),
-    HeilBefund(HeilAntwort.unklar,
+        'Schriften.'),
+    HeilBefund(
+        HeilAntwort.unklar,
         'Wir haben keine belegten Todesfälle gefunden. Gefährlich wird es, '
-            'wenn jemand deshalb auf Hilfe verzichtet.'),
+        'wenn jemand deshalb auf Hilfe verzichtet.'),
   ],
   heisst: 'Zwei Dinge können zugleich wahr sein: Der Kasten heilt nicht '
       'nachweisbar, und das Feuer war ein Unrecht.',
@@ -142,8 +148,8 @@ const heilReich = HeilFall(
     HeilWeg('Die Akte: Wilhelm Reich', 'akte:tesla_reich'),
   ],
   quellen: [
-    AktenQuelle('Berufungsgericht, Reich gegen USA, 239 F.2d 134',
-        _reichUrteil),
+    AktenQuelle(
+        'Berufungsgericht, Reich gegen USA, 239 F.2d 134', _reichUrteil),
     AktenQuelle('Wikipedia, Wilhelm Reich (englisch)', _reichWiki),
     AktenQuelle('Wilhelm-Reich-Museum', 'https://wilhelmreichmuseum.org/'),
   ],
@@ -157,8 +163,7 @@ const heilHoxsey = HeilFall(
   kurz: 'Ein früherer Bergmann verkaufte ein Kräutermittel gegen Krebs, '
       'führte eine der größten Kliniken der Welt und siegte sogar gegen '
       'eine Ärztezeitung.',
-  warnung:
-      'Ein Nutzen gegen Krebs wurde nie belegt. Wer deshalb auf eine '
+  warnung: 'Ein Nutzen gegen Krebs wurde nie belegt. Wer deshalb auf eine '
       'Behandlung verzichtet, verliert Zeit, die nicht wiederkommt.',
   behauptung:
       'Sein Urgroßvater habe ein Pferd mit einer Geschwulst beobachtet. Es '
@@ -169,23 +174,26 @@ const heilHoxsey = HeilFall(
       'gegründet, warb noch lange nach ihr mit dem Mittel. Ein Dokumentarfilm '
       'von 1987 machte die Geschichte wieder bekannt.',
   ablauf: [
-    AktenStation('1920er Jahre',
+    AktenStation(
+        '1920er Jahre',
         'Erste Klinik in Taylorville, Illinois. Ärger wegen Behandlung ohne '
             'Zulassung.'),
-    AktenStation('1930',
-        'Er arbeitet mit dem Radiomann Norman Baker in Iowa.'),
+    AktenStation('1930', 'Er arbeitet mit dem Radiomann Norman Baker in Iowa.'),
     AktenStation('1936', 'Er eröffnet die Klinik in Dallas.'),
-    AktenStation('1949',
+    AktenStation(
+        '1949',
         'Er verklagt die Zeitschrift des Ärzteverbands und gewinnt. '
             'Zugesprochen werden ihm zwei Dollar.'),
-    AktenStation('1950',
+    AktenStation(
+        '1950',
         'Er reicht 77 Fälle beim Krebsinstitut ein. Nur 6 enthalten eine '
             'Gewebeprobe.'),
     AktenStation('31. Juli 1952',
         'Das Berufungsgericht hebt ein Urteil zu seinen Gunsten auf.'),
-    AktenStation('21. September 1960',
-        'Die FDA verbietet den Verkauf in den USA.'),
-    AktenStation('1967',
+    AktenStation(
+        '21. September 1960', 'Die FDA verbietet den Verkauf in den USA.'),
+    AktenStation(
+        '1967',
         'Hoxsey bekommt selbst Krebs. Sein Mittel hilft ihm nicht, er lässt '
             'sich operieren.'),
     AktenStation('1974', 'Er stirbt.'),
@@ -234,22 +242,23 @@ const heilHoxsey = HeilFall(
     'Einzelne Pflanzen darin sind als Wirkstoffe spannend. Wer hat sie '
         'sauber einzeln geprüft?',
   ],
-  geld:
-      'In den 1950er Jahren nahm Hoxsey in einem Jahr bis zu 1,5 Millionen '
+  geld: 'In den 1950er Jahren nahm Hoxsey in einem Jahr bis zu 1,5 Millionen '
       'Dollar von 8.000 Kranken ein. Er sagte, der Ärzteverband kämpfe um '
       'sein eigenes Geschäft.',
   befunde: [
-    HeilBefund(HeilAntwort.nein,
-        'Keine Prüfung fand belegte Heilungen.'),
-    HeilBefund(HeilAntwort.nein,
+    HeilBefund(HeilAntwort.nein, 'Keine Prüfung fand belegte Heilungen.'),
+    HeilBefund(
+        HeilAntwort.nein,
         'Er reichte 77 Fälle ein, doch fast überall fehlte die '
-            'Gewebeprobe.'),
+        'Gewebeprobe.'),
     HeilBefund(HeilAntwort.ja, 'Bis zu 1,5 Millionen Dollar in einem Jahr.'),
-    HeilBefund(HeilAntwort.ja, 'Klagen, öffentliche Warnungen und 1960 das Verbot.'),
-    HeilBefund(HeilAntwort.unklar,
+    HeilBefund(
+        HeilAntwort.ja, 'Klagen, öffentliche Warnungen und 1960 das Verbot.'),
+    HeilBefund(
+        HeilAntwort.unklar,
         'Eine Zahl haben wir nicht gefunden. Der Direktor des '
-            'Krebsinstituts warnte 1953 vor verlorener Zeit bis zur '
-            'wirksamen Behandlung.'),
+        'Krebsinstituts warnte 1953 vor verlorener Zeit bis zur '
+        'wirksamen Behandlung.'),
   ],
   heisst: 'Ein Sieg vor Gericht ist noch kein Beweis für eine Heilung. Und '
       'eine Niederlage macht einen Menschen nicht zum Lügner.',
@@ -285,19 +294,20 @@ const heilPriore = HeilFall(
       'Eine Mischung aus Magnetfeldern und Mikrowellen stärke die Abwehr so, '
       'dass Geschwülste und Infektionen verschwinden. Den genauen Aufbau '
       'verriet er nicht, aus Angst vor Diebstahl.',
-  heute:
-      'Für viele ist er der stärkste Fall überhaupt, weil Professoren und '
+  heute: 'Für viele ist er der stärkste Fall überhaupt, weil Professoren und '
       'sogar der Nobelpreisträger André Lwoff ihn ernst nahmen. Das Buch von '
       'Jean-Michel Graille und Texte von Christopher Bird erzählen seine '
       'Geschichte weiter.',
   ablauf: [
     AktenStation('10. April 1912', 'Geboren in Triest.'),
-    AktenStation('1944',
+    AktenStation(
+        '1944',
         'Der Polizist und Widerstandskämpfer Louis Durand rettet ihn in '
             'Bordeaux aus deutscher Haft.'),
-    AktenStation('1950 bis 1975',
-        'Er baut in Bordeaux immer größere Maschinen.'),
-    AktenStation('1965',
+    AktenStation(
+        '1950 bis 1975', 'Er baut in Bordeaux immer größere Maschinen.'),
+    AktenStation(
+        '1965',
         'Die „Affäre Prioré“ beginnt: Mäuse aus einem englischen Institut '
             'sind geheilt, doch dort zweifelt man, ob es dieselben Mäuse '
             'sind.'),
@@ -306,7 +316,8 @@ const heilPriore = HeilFall(
         'Ein Bericht für die US-Marine wertet seine Patente aus.'),
     AktenStation('1980', 'Die Arbeiten enden.'),
     AktenStation('9. Mai 1983', 'Prioré stirbt an einem Schlaganfall.'),
-    AktenStation('1993',
+    AktenStation(
+        '1993',
         'Ein Abgeordneter fragt im französischen Parlament nach. Das '
             'Ministerium antwortet.'),
   ],
@@ -339,8 +350,7 @@ const heilPriore = HeilFall(
       url: 'https://patents.google.com/patent/US3280816A/en',
     ),
   ],
-  andere:
-      'Hier irrten nicht ein paar Gläubige. Professoren aus Bordeaux '
+  andere: 'Hier irrten nicht ein paar Gläubige. Professoren aus Bordeaux '
       'veröffentlichten Berichte in den Schriften der Akademie der '
       'Wissenschaften: Tiere wurden gesund und blieben geschützt. Weil '
       'Prioré kein Studium hatte, ließ man die Sache sterben.',
@@ -357,22 +367,24 @@ const heilPriore = HeilFall(
     'Würde ein Nachbau heute etwas zeigen? Laut Ministerium wurde der Aufbau '
         'nie genau genug beschrieben.',
   ],
-  geld:
-      'Der frühere Premierminister Jacques Chaban-Delmas half, öffentliches '
+  geld: 'Der frühere Premierminister Jacques Chaban-Delmas half, öffentliches '
       'Geld für die letzte große Maschine zu bekommen. Das Ministerium '
       'bestätigt bedeutende Mittel, nennt aber keine Summe.',
   befunde: [
-    HeilBefund(HeilAntwort.unklar,
+    HeilBefund(
+        HeilAntwort.unklar,
         'Mehrere Forscher sahen Wirkungen bei Tieren, doch immer an seiner '
-            'Maschine. Anderswo wurde sie nicht nachgebaut.'),
-    HeilBefund(HeilAntwort.nein,
+        'Maschine. Anderswo wurde sie nicht nachgebaut.'),
+    HeilBefund(
+        HeilAntwort.nein,
         'Er sprach von geheilten Menschen. Geprüfte Akten dazu haben wir '
-            'nicht gefunden.'),
+        'nicht gefunden.'),
     HeilBefund(HeilAntwort.ja,
         'Es flossen private und öffentliche Gelder in die Maschinen.'),
-    HeilBefund(HeilAntwort.nein,
+    HeilBefund(
+        HeilAntwort.nein,
         'Der Staat half sogar mit Geld. Von einem Verbot haben wir nichts '
-            'gefunden.'),
+        'gefunden.'),
     HeilBefund(HeilAntwort.unklar, 'In unseren Quellen steht dazu nichts.'),
   ],
   heisst: 'Ein Geheimnis schützt eine Idee und kann sie zugleich töten. Wer '
@@ -395,8 +407,7 @@ const heilHamer = HeilFall(
   wann: '1981 bis 2017',
   kurz: 'Nach dem Tod seines Sohnes erklärte ein Arzt jeden Krebs mit einem '
       'Schock. Viele, die ihm glaubten, leben nicht mehr.',
-  warnung:
-      'Menschen starben, weil sie auf diese Lehre vertrauten und eine '
+  warnung: 'Menschen starben, weil sie auf diese Lehre vertrauten und eine '
       'wirksame Behandlung abbrachen. Bis 1995 untersuchten Behörden über 80 '
       'Todesfälle. Eine Fachjournalistin schätzt rund 500 Tote. Folge dieser '
       'Lehre nicht. Wir zeigen sie nur, damit du sie erkennst.',
@@ -405,30 +416,32 @@ const heilHamer = HeilFall(
       'Seele gelöst, heile der Körper von selbst. Hamer nannte das die '
       '„Eiserne Regel des Krebs“. Seinen Kranken riet er von Chemotherapie '
       'ab.',
-  heute:
-      'Die Lehre heißt heute „Germanische Neue Medizin“ oder „Germanische '
+  heute: 'Die Lehre heißt heute „Germanische Neue Medizin“ oder „Germanische '
       'Heilkunde“. Sie wird in Kursen, Büchern und Gruppen im Netz '
       'weitergegeben, manchmal ohne Hamers Namen.',
   ablauf: [
     AktenStation('17. Mai 1935', 'Geboren in Mettmann.'),
     AktenStation('Dezember 1978',
         'Sein Sohn Dirk stirbt mit 19 Jahren an den Folgen eines Schusses.'),
-    AktenStation('1979',
-        'Hamer hat Hodenkrebs und lässt sich operieren.'),
-    AktenStation('1981',
+    AktenStation('1979', 'Hamer hat Hodenkrebs und lässt sich operieren.'),
+    AktenStation(
+        '1981',
         'Die Universität Tübingen lehnt seine Arbeit wegen schwerer Mängel '
             'ab.'),
     AktenStation('8. April 1986', 'Er verliert die Zulassung als Arzt.'),
-    AktenStation('1995',
+    AktenStation(
+        '1995',
         'Die Eltern der sechsjährigen Olivia fliehen mit ihr zu ihm nach '
             'Spanien. Nach der Rückkehr wird sie mit üblicher Medizin '
             'gerettet.'),
-    AktenStation('1997',
-        'Ein Gericht in Köln verurteilt ihn zu 19 Monaten Haft.'),
-    AktenStation('2004 bis 2006',
+    AktenStation(
+        '1997', 'Ein Gericht in Köln verurteilt ihn zu 19 Monaten Haft.'),
+    AktenStation(
+        '2004 bis 2006',
         'Er sitzt in Frankreich in Haft, nach dem Tod mehrerer '
             'Krebskranker.'),
-    AktenStation('Ende 2009',
+    AktenStation(
+        'Ende 2009',
         'Ein zwölfjähriges Mädchen stirbt. Sechs Wochen zuvor nannte er es '
             'in einem Gutachten „quasi gesund“.'),
     AktenStation('2. Juli 2017', 'Hamer stirbt in Norwegen.'),
@@ -457,13 +470,11 @@ const heilHamer = HeilFall(
       url: 'https://www.krebsinformationsdienst.de/',
     ),
   ],
-  andere:
-      'Seine Anhänger sagen, er habe den Zusammenhang von Seele und '
+  andere: 'Seine Anhänger sagen, er habe den Zusammenhang von Seele und '
       'Krankheit gefunden und werde deshalb verfolgt. Er selbst behauptete, '
       'es gebe einen geheimen jüdischen Plan gegen seine Lehre. Das ist '
       'Judenhass und frei erfunden.',
-  offiziell:
-      'Die Lehre ist widerlegt. Gerichte in Deutschland, Österreich und '
+  offiziell: 'Die Lehre ist widerlegt. Gerichte in Deutschland, Österreich und '
       'Frankreich hatten mit Kranken zu tun, die durch sie zu Schaden kamen. '
       'Dass Kummer den Körper belastet, stimmt. Dass gelöster Kummer eine '
       'Geschwulst verschwinden lässt, stimmt nicht.',
@@ -472,21 +483,24 @@ const heilHamer = HeilFall(
         'weitermachen?',
     'Wie erreicht man Menschen in Angst, bevor es ein falscher Helfer tut?',
   ],
-  geld:
-      'Er verdiente an Büchern im eigenen Verlag und an Behandlungen. '
+  geld: 'Er verdiente an Büchern im eigenen Verlag und an Behandlungen. '
       'Nachfolger verkaufen Kurse und Schriften.',
   befunde: [
-    HeilBefund(HeilAntwort.nein, 'Die Lehre ist wissenschaftlich '
+    HeilBefund(
+        HeilAntwort.nein,
+        'Die Lehre ist wissenschaftlich '
         'widerlegt.'),
-    HeilBefund(HeilAntwort.nein,
+    HeilBefund(
+        HeilAntwort.nein,
         'Nach Recherchen des Stern lebten in einer seiner Kliniken nach '
-            'einem Jahr nur noch 7 von 50 Kranken.'),
+        'einem Jahr nur noch 7 von 50 Kranken.'),
     HeilBefund(HeilAntwort.ja, 'Mit Büchern, Behandlungen und Kursen.'),
-    HeilBefund(HeilAntwort.ja,
+    HeilBefund(
+        HeilAntwort.ja,
         'Er verlor die Zulassung und saß in Deutschland und Frankreich in '
-            'Haft.'),
-    HeilBefund(HeilAntwort.ja,
-        'Über 80 untersuchte Todesfälle allein bis 1995.'),
+        'Haft.'),
+    HeilBefund(
+        HeilAntwort.ja, 'Über 80 untersuchte Todesfälle allein bis 1995.'),
   ],
   heisst: 'Wenn dir jemand sagt, du seist an deiner Krankheit selbst schuld '
       'und brauchst keinen Arzt, dann geh. Krankheit ist keine Strafe.',
@@ -495,7 +509,9 @@ const heilHamer = HeilFall(
   frage: 'Wem vertraust du, wenn du Angst hast?',
   quellen: [
     AktenQuelle('Wikipedia, Ryke Geerd Hamer', _hamerWiki),
-    AktenQuelle('Krebsinformationsdienst des Deutschen '
-        'Krebsforschungszentrums', 'https://www.krebsinformationsdienst.de/'),
+    AktenQuelle(
+        'Krebsinformationsdienst des Deutschen '
+            'Krebsforschungszentrums',
+        'https://www.krebsinformationsdienst.de/'),
   ],
 );
