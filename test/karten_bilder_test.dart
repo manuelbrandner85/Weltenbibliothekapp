@@ -45,9 +45,15 @@ void main() {
     for (final (i, o) in allEnergieLocations.indexed)
       'Energie $i ${o.name}': o.imageUrls,
     for (final (i, o) in allVorhangCenters.indexed)
-      'Vorhang $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!, ...o.bilder],
+      'Vorhang $i ${o.name}': [
+        if (o.imageUrl != null) o.imageUrl!,
+        ...o.bilder
+      ],
     for (final (i, o) in allUrsprungSites.indexed)
-      'Ursprung $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!, ...o.bilder],
+      'Ursprung $i ${o.name}': [
+        if (o.imageUrl != null) o.imageUrl!,
+        ...o.bilder
+      ],
     for (final (i, o) in materieUfoOrte.indexed)
       'Ufo $i ${o.name}': [if (o.imageUrl != null) o.imageUrl!, ...o.bilder],
     for (final v in kVoelker) 'Volk ${v.name}': [if (v.bild != null) v.bild!],
