@@ -182,8 +182,8 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
     while (mounted && _laeuft < 2 && _reihe.isNotEmpty) {
       final m = _reihe.removeAt(0);
       _setze(() => _laeuft++);
-      unawaited(_uebersetze(m['id'] as int,
-              [for (final t in m['texte'] as List) '$t'])
+      unawaited(_uebersetze(
+              m['id'] as int, [for (final t in m['texte'] as List) '$t'])
           .whenComplete(() {
         _setze(() => _laeuft--);
         _weiter();
@@ -284,8 +284,7 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
                         padding: const EdgeInsets.all(24),
                         child:
                             Column(mainAxisSize: MainAxisSize.min, children: [
-                          const Text(
-                              'Das Archiv ist gerade nicht erreichbar.',
+                          const Text('Das Archiv ist gerade nicht erreichbar.',
                               textAlign: TextAlign.center,
                               style: verborgenText),
                           const SizedBox(height: 12),

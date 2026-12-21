@@ -62,8 +62,7 @@ class TresorArchivService {
     }
     if (res.statusCode == 200 && antwort is Map) return antwort;
     final text = antwort is Map ? '${antwort['error'] ?? ''}' : '';
-    throw TresorFehler(
-        text.isEmpty ? 'Das hat gerade nicht geklappt.' : text);
+    throw TresorFehler(text.isEmpty ? 'Das hat gerade nicht geklappt.' : text);
   }
 
   /// German for each passage, null where none could be made. Long passages
@@ -102,9 +101,9 @@ class TresorArchivService {
   }
 
   /// An answer from the files of the Tresor alone.
-  Future<TresorAntwort> fragen(String frage) async => TresorAntwort.aus(
-      await _post('/api/tresor/frage', {'frage': frage.trim()},
-          const Duration(seconds: 50)));
+  Future<TresorAntwort> fragen(String frage) async =>
+      TresorAntwort.aus(await _post('/api/tresor/frage',
+          {'frage': frage.trim()}, const Duration(seconds: 50)));
 
   void schliessen() => _client.close();
 }

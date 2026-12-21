@@ -22,8 +22,8 @@ const tresorArchivTeile = <TresorArchivTeil>[
       'Gerichtsakten, Berichte und Anhänge mit Textsuche', '/drive'),
   TresorArchivTeil(
       'fluege', 'Flüge', 'Fluglisten und Strecken auf dem Globus', '/flights'),
-  TresorArchivTeil('kontakte', 'Kontakte', 'Wer mit ihm in Verbindung stand',
-      '/jacebook'),
+  TresorArchivTeil(
+      'kontakte', 'Kontakte', 'Wer mit ihm in Verbindung stand', '/jacebook'),
   TresorArchivTeil('bestellungen', 'Bestellungen',
       'Einkäufe, aus den E-Mails gelesen', '/jamazon'),
   TresorArchivTeil('ton', 'Ton', 'Aufnahmen aus dem Archiv', '/jotify'),

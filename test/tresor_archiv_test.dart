@@ -71,8 +71,8 @@ void main() {
     );
     await expectLater(
         s.uebersetzen(['Hello']),
-        throwsA(isA<TresorFehler>().having((e) => e.text, 'text',
-            'Der Tresor ist für dich verschlossen.')));
+        throwsA(isA<TresorFehler>().having(
+            (e) => e.text, 'text', 'Der Tresor ist für dich verschlossen.')));
   });
 
   test('an answer names its files', () async {
