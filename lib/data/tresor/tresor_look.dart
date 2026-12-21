@@ -93,9 +93,8 @@ const tresorRaenge = [
   TresorRang('Hüter des Tresors', 60, 'Der höchste Rang. Der Tresor ist dein.'),
 ];
 
-TresorRang tresorRangFuer(int punkte) =>
-    tresorRaenge.lastWhere((r) => punkte >= r.ab,
-        orElse: () => tresorRaenge.first);
+TresorRang tresorRangFuer(int punkte) => tresorRaenge
+    .lastWhere((r) => punkte >= r.ab, orElse: () => tresorRaenge.first);
 
 /// The rank after the one for [punkte], null at the top.
 TresorRang? tresorNaechsterRang(int punkte) {

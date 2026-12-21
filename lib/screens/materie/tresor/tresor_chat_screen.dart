@@ -164,7 +164,7 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
       world: WBWorld.materie,
       appBar: WBGlassAppBar(world: WBWorld.materie, title: 'Tresor-Chat'),
       body: TresorWand(
-        child: SafeArea(
+          child: SafeArea(
         child: Column(children: [
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 8, 16, 4),

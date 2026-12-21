@@ -37,8 +37,8 @@ class TresorGrund extends StatelessWidget {
             child: SizedBox(
               height: 2,
               width: double.infinity,
-              child:
-                  DecoratedBox(decoration: BoxDecoration(gradient: wbGoldVerlauf)),
+              child: DecoratedBox(
+                  decoration: BoxDecoration(gradient: wbGoldVerlauf)),
             ),
           ),
         ]),
@@ -130,7 +130,11 @@ class TresorRaumKarte extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x00000000), Color(0x66000000), Color(0xE6000000)],
+                colors: [
+                  Color(0x00000000),
+                  Color(0x66000000),
+                  Color(0xE6000000)
+                ],
                 stops: [0.3, 0.6, 1],
               ),
             ),

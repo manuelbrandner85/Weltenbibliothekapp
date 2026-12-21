@@ -75,7 +75,8 @@ class TresorService {
       'Der Tresor ist gerade nicht erreichbar. Bitte prüfe dein Internet.';
 
   /// What the person has read and solved, for the ranks.
-  final fortschritt = ValueNotifier<TresorFortschritt>(const TresorFortschritt());
+  final fortschritt =
+      ValueNotifier<TresorFortschritt>(const TresorFortschritt());
 
   /// Whether the person may open the Tresor. Any failure means no.
   Future<TresorStatus> status() async {

@@ -131,7 +131,9 @@ void main() {
     test('counter evidence always closes the story', () {
       final k = tresorKapitel(
           _akte('a', geschichte: 'Lang.', analyse: 'Belege.', gegen: 'Aber.'));
-      expect([for (final e in k) e.titel], [
+      expect([
+        for (final e in k) e.titel
+      ], [
         'Die ganze Geschichte',
         'Was die Akten zeigen',
         'Was dagegen spricht',

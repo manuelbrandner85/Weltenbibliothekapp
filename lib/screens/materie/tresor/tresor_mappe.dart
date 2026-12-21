@@ -208,8 +208,8 @@ class _Klammer extends CustomPainter {
     canvas.drawPath(
         weg.shift(const Offset(1, 1.5)), strich(const Color(0x55000000), 2.6));
     canvas.drawPath(weg, strich(const Color(0xFF7D8287), 2.4));
-    canvas.drawPath(
-        weg.shift(const Offset(-0.4, -0.4)), strich(const Color(0xFFE4E8EB), 0.9));
+    canvas.drawPath(weg.shift(const Offset(-0.4, -0.4)),
+        strich(const Color(0xFFE4E8EB), 0.9));
   }
 
   @override
@@ -238,8 +238,7 @@ List<String> tresorSeitenSchnitt(String text, TextStyle stil, double breite,
       unten += z.height;
     }
     final stelle = p.getPositionForOffset(Offset(breite, mitte));
-    final ende =
-        p.getLineBoundary(stelle).end.clamp(1, rest.length).toInt();
+    final ende = p.getLineBoundary(stelle).end.clamp(1, rest.length).toInt();
     seiten.add(rest.substring(0, ende).trimRight());
     rest = rest.substring(ende).trimLeft();
   }
@@ -301,7 +300,8 @@ class _TresorBlaetternState extends State<TresorBlaettern>
 
   @override
   Widget build(BuildContext context) {
-    final hoehe = (MediaQuery.sizeOf(context).height * 0.56).clamp(340.0, 620.0);
+    final hoehe =
+        (MediaQuery.sizeOf(context).height * 0.56).clamp(340.0, 620.0);
     final skala = MediaQuery.textScalerOf(context);
     return LayoutBuilder(builder: (context, c) {
       const rand = EdgeInsets.fromLTRB(20, 18, 20, 12);
@@ -519,8 +519,8 @@ class _TresorMappenDeckelState extends State<TresorMappenDeckel>
                     textAlign: TextAlign.center,
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
-                    child: MediaQuery.withNoTextScaling(
-                        child: Text(widget.titel)),
+                    child:
+                        MediaQuery.withNoTextScaling(child: Text(widget.titel)),
                   ),
                 ),
               ),

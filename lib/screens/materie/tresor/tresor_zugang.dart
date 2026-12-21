@@ -102,7 +102,8 @@ class _TresorVerschlossenState extends State<TresorVerschlossen> {
         'offen' => [
             Semantics(
               liveRegion: true,
-              child: const TresorGoldKnopf(Icons.hourglass_top, 'Zugang angefragt',
+              child: const TresorGoldKnopf(
+                  Icons.hourglass_top, 'Zugang angefragt',
                   onTap: null),
             ),
             const SizedBox(height: 8),
@@ -147,8 +148,7 @@ class _AnfrageFensterState extends State<_AnfrageFenster> {
         title: const Text('Zugang anfragen'),
         content: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text(
-                'Der Hauptadmin sieht deinen Namen und deine Nachricht.',
+            const Text('Der Hauptadmin sieht deinen Namen und deine Nachricht.',
                 style: verborgenSub),
             const SizedBox(height: 12),
             TextField(

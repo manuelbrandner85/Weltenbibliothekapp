@@ -63,7 +63,8 @@ class _TresorTuerState extends State<TresorTuer>
       ]).timeout(const Duration(seconds: 6));
       if (!mounted) return;
       final bilder = <String, ImageProvider>{
-        for (var i = 0; i < _namen.length; i++) _namen[i]: MemoryImage(daten[i]),
+        for (var i = 0; i < _namen.length; i++)
+          _namen[i]: MemoryImage(daten[i]),
       };
       await Future.wait(
           [for (final b in bilder.values) precacheImage(b, context)]);
@@ -120,7 +121,8 @@ class _TresorTuerState extends State<TresorTuer>
               ExcludeSemantics(
                 child: AnimatedBuilder(
                   animation: _lauf,
-                  builder: (_, __) => _buehne(bilder, widget.stand ?? _lauf.value),
+                  builder: (_, __) =>
+                      _buehne(bilder, widget.stand ?? _lauf.value),
                 ),
               ),
             Align(
@@ -205,8 +207,8 @@ class _TresorTuerState extends State<TresorTuer>
               alignment: Alignment.centerLeft,
               child: Image(
                 image: b['tuer_blatt']!,
-                color: Color.lerp(const Color(0xFF8C6A2C),
-                    const Color(0xFF3A2C12), z / 84),
+                color: Color.lerp(
+                    const Color(0xFF8C6A2C), const Color(0xFF3A2C12), z / 84),
                 colorBlendMode: BlendMode.srcATop,
               ),
             ),

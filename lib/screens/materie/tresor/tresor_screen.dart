@@ -59,6 +59,7 @@ class _TresorScreenState extends State<TresorScreen> {
   TresorService get _service => widget.service ?? TresorService.instance;
   List<TresorAkte>? _alle;
   String? _fehler;
+
   /// Set while the person stands in front of the closed door.
   TresorStatus? _zu;
 
@@ -85,7 +86,7 @@ class _TresorScreenState extends State<TresorScreen> {
     if (status.fehler) {
       setState(() => _fehler =
           'Gerade keine Verbindung. Zieh die Seite nach unten, um es noch '
-          'einmal zu versuchen.');
+              'einmal zu versuchen.');
       return;
     }
     if (!status.darf) {
@@ -150,8 +151,7 @@ class _TresorScreenState extends State<TresorScreen> {
     ]);
   }
 
-  void _oeffne(TresorAkte e) => verborgenGeh(
-      context,
+  void _oeffne(TresorAkte e) => verborgenGeh(context,
       TresorAkteScreen(e, service: widget.service, vorschau: widget.vorschau));
 
   List<Widget> _inhalt(List<TresorAkte> alle) {
@@ -191,8 +191,7 @@ class _TresorScreenState extends State<TresorScreen> {
       ),
       const SizedBox(height: 8),
       Row(children: [
-        Expanded(
-            child: Text('${gezeigt.length} Akten', style: verborgenSub)),
+        Expanded(child: Text('${gezeigt.length} Akten', style: verborgenSub)),
         const TresorTonKnopf(),
       ]),
       for (final g in tresorGruppen(gezeigt)) ...[
@@ -615,7 +614,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
     return [
       TresorPapier(
         padding: const EdgeInsets.fromLTRB(20, 26, 20, 22),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (deutsch != null) ...[
             TresorTinte('Auf Deutsch', deutsch),
             const SizedBox(height: 4),
@@ -632,8 +632,8 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
           onPressed: _uebersetzt ? null : () => unawaited(_uebersetzen()),
           style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
           icon: const Icon(Icons.translate_rounded, size: 18),
-          label: Text(
-              _uebersetzt ? 'Wird übersetzt …' : 'Auf Deutsch übersetzen'),
+          label:
+              Text(_uebersetzt ? 'Wird übersetzt …' : 'Auf Deutsch übersetzen'),
         ),
       ],
     ];

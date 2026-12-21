@@ -242,7 +242,8 @@ class TresorAkte {
   final String geschichte;
 
   /// A photo shows only from a trusted place and with its credit.
-  bool get hatBild => bildQuelle.trim().isNotEmpty && tresorBildErlaubt(bildUrl);
+  bool get hatBild =>
+      bildQuelle.trim().isNotEmpty && tresorBildErlaubt(bildUrl);
 
   bool get hatOrt => lat != null && lng != null;
 

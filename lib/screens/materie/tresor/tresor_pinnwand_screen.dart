@@ -740,7 +740,7 @@ class _BrettState extends State<TresorPinnwandScreen> {
         label: const Text('Anheften'),
       ),
       body: TresorWand(
-        child: SafeArea(
+          child: SafeArea(
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
