@@ -23,6 +23,9 @@ CREATE TABLE IF NOT EXISTS public.call_members (
   left_at timestamptz,
   PRIMARY KEY (call_id, profile_id)
 );
+-- Last sign of life of the app, and "removed from my own list" (see v250).
+ALTER TABLE public.call_members ADD COLUMN IF NOT EXISTS seen_at timestamptz;
+ALTER TABLE public.call_members ADD COLUMN IF NOT EXISTS hidden_at timestamptz;
 CREATE INDEX IF NOT EXISTS call_members_profile_idx ON public.call_members (profile_id, invited_at DESC);
 
 ALTER TABLE public.calls ENABLE ROW LEVEL SECURITY;
@@ -256,7 +259,7 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $
             FROM call_members o JOIN profiles p ON p.id = o.profile_id
            WHERE o.call_id = c.id AND o.profile_id <> p_me), '[]'::jsonb)) AS x
       FROM call_members me JOIN calls c ON c.id = me.call_id
-     WHERE me.profile_id = p_me
+     WHERE me.profile_id = p_me AND me.hidden_at IS NULL
      ORDER BY c.created_at DESC
      LIMIT LEAST(GREATEST(COALESCE(p_limit, 60), 1), 200)
   ) h

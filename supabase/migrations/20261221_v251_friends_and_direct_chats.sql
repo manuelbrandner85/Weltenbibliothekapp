@@ -541,7 +541,8 @@ BEGIN
         ORDER BY c.created_at), '[]'::jsonb) INTO v_calls
       FROM (SELECT c.* FROM calls c
              WHERE c.created_by IN (p_me, other)
-               AND EXISTS (SELECT 1 FROM call_members y WHERE y.call_id = c.id AND y.profile_id = p_me)
+               AND EXISTS (SELECT 1 FROM call_members y WHERE y.call_id = c.id AND y.profile_id = p_me
+                              AND y.hidden_at IS NULL)
                AND EXISTS (SELECT 1 FROM call_members y WHERE y.call_id = c.id AND y.profile_id = other)
                AND NOT EXISTS (SELECT 1 FROM call_members y WHERE y.call_id = c.id AND y.profile_id NOT IN (p_me, other))
                -- a call of somebody I blocked never reached me

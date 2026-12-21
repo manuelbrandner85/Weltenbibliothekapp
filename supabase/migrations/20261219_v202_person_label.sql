@@ -58,7 +58,7 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $
             FROM call_members o JOIN profiles p ON p.id = o.profile_id
            WHERE o.call_id = c.id AND o.profile_id <> p_me), '[]'::jsonb)) AS x
       FROM call_members me JOIN calls c ON c.id = me.call_id
-     WHERE me.profile_id = p_me
+     WHERE me.profile_id = p_me AND me.hidden_at IS NULL
      ORDER BY c.created_at DESC
      LIMIT LEAST(GREATEST(COALESCE(p_limit, 60), 1), 200)
   ) h
