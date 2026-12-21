@@ -161,6 +161,16 @@ void main() {
       expect(seiten.join(' ').split(RegExp(r'\s+')), text.split(' '));
     });
 
+    testWidgets('closing without turning a page', (tester) async {
+      await tester.pumpWidget(const MaterialApp(
+          home: Scaffold(
+              body: SingleChildScrollView(
+                  child: TresorBlaettern([TresorKapitel('Titel', 'Kurz.')])))));
+      expect(find.text('Seite 1 von 1'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('turning a page', (tester) async {
       tresorTonErlaubt = false;
       final lang = [for (var i = 0; i < 700; i++) 'Wort$i'].join(' ');

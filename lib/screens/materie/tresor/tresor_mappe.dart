@@ -258,12 +258,20 @@ class TresorBlaettern extends StatefulWidget {
 
 class _TresorBlaetternState extends State<TresorBlaettern>
     with SingleTickerProviderStateMixin {
-  late final _dreh = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 620));
+  late final AnimationController _dreh;
   late int _seite = widget.startSeite;
 
   /// The page being turned, null when all lie still.
   int? _oben;
+
+  // Not lazily: closed without turning a page, the first use would be in
+  // dispose, where a ticker can no longer be made.
+  @override
+  void initState() {
+    super.initState();
+    _dreh = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 620));
+  }
 
   @override
   void dispose() {
@@ -303,6 +311,8 @@ class _TresorBlaetternState extends State<TresorBlaettern>
     final hoehe =
         (MediaQuery.sizeOf(context).height * 0.56).clamp(340.0, 620.0);
     final skala = MediaQuery.textScalerOf(context);
+    // Measured in the very font that is painted.
+    final schrift = DefaultTextStyle.of(context).style.merge(_tinteText);
     return LayoutBuilder(builder: (context, c) {
       const rand = EdgeInsets.fromLTRB(20, 18, 20, 12);
       final kopf = skala.scale(17) * 1.4 + 10;
@@ -310,7 +320,7 @@ class _TresorBlaetternState extends State<TresorBlaettern>
         for (final k in widget.kapitel)
           for (final t in tresorSeitenSchnitt(
               k.text,
-              _tinteText,
+              schrift,
               c.maxWidth - rand.horizontal,
               math.max(80, hoehe - rand.vertical - kopf),
               skala))
@@ -342,7 +352,7 @@ class _TresorBlaetternState extends State<TresorBlaettern>
                             maxHeight: double.infinity,
                             child: SizedBox(
                               width: double.infinity,
-                              child: Text(seiten[i].text, style: _tinteText),
+                              child: Text(seiten[i].text, style: schrift),
                             ),
                           ),
                         ),
