@@ -17,13 +17,13 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 
 const _icons = <String, IconData>{
-  'mails': Icons.email,
+  'mails': Icons.mail_rounded,
   'chats': Icons.chat_bubble_outline,
   'fotos': Icons.photo_library_outlined,
   'dokumente': Icons.folder_open,
   'fluege': Icons.flight,
   'kontakte': Icons.people_outline,
-  'bestellungen': Icons.receipt_long_outlined,
+  'bestellungen': Icons.description_outlined,
   'videos': Icons.play_circle_outline,
   'lexikon': Icons.menu_book,
   'ton': Icons.headphones,

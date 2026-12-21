@@ -168,7 +168,7 @@ class _TresorScreenState extends State<TresorScreen> {
   Widget _werkzeuge(List<TresorAkte> alle) {
     final s = widget.service;
     final werkzeuge = <Widget>[
-      TresorWerkzeug(Icons.email, 'Der Fall Epstein',
+      TresorWerkzeug(Icons.mail_rounded, 'Der Fall Epstein',
           'Zeitleiste, Flüge, Geld, Prozesse und das ganze Archiv',
           onTap: () => verborgenGeh(context, const TresorEpsteinScreen())),
       TresorWerkzeug(Icons.psychology_rounded, 'Frag den Tresor',

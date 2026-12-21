@@ -65,7 +65,7 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
       world: WBWorld.materie,
       title: 'Der Fall Epstein',
       children: [
-        TresorWerkzeug(Icons.email, 'Das ganze Archiv öffnen',
+        TresorWerkzeug(Icons.mail_rounded, 'Das ganze Archiv öffnen',
             'Alle E-Mails, Fotos, Dokumente und Flüge auf Deutsch',
             onTap: () => verborgenGeh(context, const TresorArchivScreen())),
         const SizedBox(height: 12),
