@@ -4,6 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/vorhang/geheimschrift.dart';
+import '../../../widgets/wb/wb_craft.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'original_regal.dart';
 
@@ -93,15 +94,18 @@ class FreimaurerTastatur extends StatelessWidget {
             label: 'Zeichen für $c',
             child: InkWell(
               onTap: () => _setze(t + c),
-              child: Container(
+              // Chalk on a small photographed slate.
+              child: SizedBox(
                 width: 48,
                 height: 48,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1D1E23),
-                  borderRadius: BorderRadius.circular(8),
+                child: WBBoard.slate(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: CustomPaint(
+                        painter: FreimaurerMaler(c, const Color(0xFFF2EEE4)),
+                        child: const SizedBox.expand()),
+                  ),
                 ),
-                child: CustomPaint(painter: FreimaurerMaler(c, Colors.white)),
               ),
             ),
           ),
@@ -147,20 +151,22 @@ class FreimaurerText extends StatelessWidget {
     return Semantics(
       image: true,
       label: 'Nachricht in Freimaurer-Zeichen',
-      child: Container(
-        width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 80),
-        color: const Color(0xFFEFE5CC),
-        padding: const EdgeInsets.all(18),
-        child: Wrap(spacing: 24, runSpacing: 16, children: [
-          for (final w in worte)
-            Wrap(spacing: 8, runSpacing: 10, children: [
-              for (final c in w.split(''))
-                CustomPaint(
-                    size: const Size.square(22),
-                    painter: FreimaurerMaler(c, const Color(0xFF2A2018))),
-            ]),
-        ]),
+      // Ink on a photographed sheet of paper.
+      child: WBBoard.paper(
+        child: Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 80),
+          padding: const EdgeInsets.all(18),
+          child: Wrap(spacing: 24, runSpacing: 16, children: [
+            for (final w in worte)
+              Wrap(spacing: 8, runSpacing: 10, children: [
+                for (final c in w.split(''))
+                  CustomPaint(
+                      size: const Size.square(22),
+                      painter: FreimaurerMaler(c, wbInk)),
+              ]),
+          ]),
+        ),
       ),
     );
   }

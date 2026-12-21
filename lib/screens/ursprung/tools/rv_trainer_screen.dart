@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -604,8 +605,8 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
                       setState(() => _striche.add([d.localPosition])),
                   onPanUpdate: (d) =>
                       setState(() => _striche.last.add(d.localPosition)),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
+                  // Pencil on a photographed sheet of paper.
+                  child: WBBoard.paper(
                     child: CustomPaint(
                       painter: _Skizze(_striche, _striche.length),
                       child: const SizedBox.expand(),
@@ -771,13 +772,13 @@ class _RvTrainerScreenState extends State<RvTrainerScreen> {
           Semantics(
             image: true,
             label: 'Deine Zeichnung',
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: AspectRatio(
-                aspectRatio: 1,
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: WBBoard.paper(
                 child: CustomPaint(
                     painter:
-                        _Skizze(_striche, _striche.length, einpassen: true)),
+                        _Skizze(_striche, _striche.length, einpassen: true),
+                    child: const SizedBox.expand()),
               ),
             ),
           ),
@@ -846,9 +847,7 @@ class _Skizze extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas
-      ..clipRect(Offset.zero & size)
-      ..drawRect(Offset.zero & size, Paint()..color = const Color(0xFFF3EEE2));
+    canvas.clipRect(Offset.zero & size);
     final punkte = [for (final s in striche) ...s];
     if (punkte.isEmpty) return;
     if (einpassen) {

@@ -67,8 +67,13 @@ class MediaCompassCard extends StatelessWidget {
           else
             AspectRatio(
               aspectRatio: 1,
-              child: CustomPaint(
-                painter: _CompassPainter(points: points, mentioned: mentioned),
+              // Brass rods and stones on a photographed slate.
+              child: WBBoard.slate(
+                child: CustomPaint(
+                  painter:
+                      _CompassPainter(points: points, mentioned: mentioned),
+                  child: const SizedBox.expand(),
+                ),
               ),
             ),
           const SizedBox(height: 8),

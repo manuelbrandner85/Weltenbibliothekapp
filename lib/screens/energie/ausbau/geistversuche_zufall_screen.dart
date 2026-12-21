@@ -9,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../services/energie/geistversuche_speicher.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../widgets/wb/wb_craft.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
@@ -240,9 +241,17 @@ class ZufallsLinie extends StatelessWidget {
         const Text('In deine Richtung', style: lehrSoft),
         Semantics(
           label: 'Verlauf des Laufs, zuletzt $wo',
+          // A glowing trace on the screen of an old measuring device.
           child: SizedBox(
             height: 150,
-            child: CustomPaint(painter: _LinienMaler(lauf.verlauf)),
+            child: WBBoard.scope(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: CustomPaint(
+                    painter: _LinienMaler(lauf.verlauf),
+                    child: const SizedBox.expand()),
+              ),
+            ),
           ),
         ),
         const Text('Dagegen', style: lehrSoft),
@@ -284,13 +293,7 @@ class _LinienMaler extends CustomPainter {
     for (var i = 1; i < werte.length; i++) {
       linie.lineTo(x(i), y(werte[i].toDouble()));
     }
-    canvas.drawPath(
-        linie,
-        Paint()
-          ..color = lehrGold
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5
-          ..strokeJoin = StrokeJoin.round);
+    craftTrace(canvas, linie, lehrGold);
     canvas.drawCircle(Offset(x(werte.length - 1), y(werte.last.toDouble())), 4,
         Paint()..color = lehrGold);
   }
