@@ -20,6 +20,7 @@ const tresorGruen = Color(0xFF81C784);
 const tresorFlaeche = Color(0xFF15120E);
 
 Color tresorBelegFarbe(String beleg) => switch (beleg) {
+      'faelschung' => tresorRot,
       'widerlegt' => tresorBlau,
       'umstritten' => tresorGelb,
       _ => tresorGruen,

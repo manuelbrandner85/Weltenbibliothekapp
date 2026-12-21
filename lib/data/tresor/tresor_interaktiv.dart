@@ -252,7 +252,7 @@ List<String> tresorRubrikenMitZeit(List<TresorAkte> akten, {String? welt}) {
 class TresorAmpel {
   const TresorAmpel(this.stufe, this.titel, this.satz, this.quellen);
 
-  /// belegt, umstritten or widerlegt.
+  /// belegt, umstritten, widerlegt or faelschung.
   final String stufe;
   final String titel;
   final String satz;
@@ -274,6 +274,13 @@ TresorAmpel tresorAmpel(TresorAkte e) {
   final n = quellen.length;
   final zahl = n == 1 ? 'eine Quelle' : '$n Quellen';
   return switch (e.beleg) {
+    'faelschung' => TresorAmpel(
+        'faelschung',
+        'Nachgewiesene Fälschung',
+        '${e.einordnung.isEmpty ? 'Dieses Papier ist gefälscht. Die Akte '
+                'zeigt, wie es entstand und wie es aufflog.' : e.einordnung} '
+            'Nachlesen kannst du es in $zahl.',
+        quellen),
     'widerlegt' => TresorAmpel(
         'widerlegt',
         'Offiziell bestritten',

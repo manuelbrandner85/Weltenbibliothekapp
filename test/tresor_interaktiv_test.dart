@@ -183,6 +183,21 @@ void main() {
       expect(r.satz, contains('eine Quelle'));
       expect(r.quellen.single.titel, 'Das Original');
     });
+
+    test('proven forgeries are always named', () {
+      for (final id in tresorFaelschungen) {
+        final e = TresorAkte.aus({
+          'id': id,
+          'world': 'materie',
+          'section': 'Leaks',
+          'kind': 'dokument',
+          'title': 'Papier',
+          'url': 'https://example.org/',
+          'evidence': 'widerlegt',
+        });
+        expect(tresorAmpel(e).titel, 'Nachgewiesene Fälschung', reason: id);
+      }
+    });
   });
 
   test('versions grouped per document and sorted by release', () {

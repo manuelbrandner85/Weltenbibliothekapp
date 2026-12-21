@@ -84,6 +84,7 @@ class TresorStempel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final farbe = switch (beleg) {
+      'faelschung' => const Color(0xFF9B1C1C),
       'widerlegt' => const Color(0xFF2F4A66),
       'umstritten' => const Color(0xFF9A4E0B),
       _ => const Color(0xFF2C5E33),

@@ -43,6 +43,15 @@ const tresorBelege = <String, String>{
   'belegt': 'Akten liegen vor',
   'umstritten': 'Mehrere Versionen',
   'widerlegt': 'Offiziell bestritten',
+  'faelschung': 'Nachgewiesene Fälschung',
+};
+
+/// Papers that are proven forgeries. They are always named as such.
+const tresorFaelschungen = <String>{
+  'protokolle-original',
+  'majestic-12',
+  'hitler-tagebuecher',
+  'vinland',
 };
 
 const tresorSprachen = <String, String>{
@@ -287,7 +296,11 @@ class TresorAkte {
       ortName: m['place_name'] == null ? null : _s(m['place_name']),
       lat: _d(m['place_lat']),
       lng: _d(m['place_lng']),
-      beleg: tresorBelege.containsKey(beleg) ? beleg : 'belegt',
+      beleg: tresorFaelschungen.contains(m['id'])
+          ? 'faelschung'
+          : tresorBelege.containsKey(beleg)
+              ? beleg
+              : 'belegt',
       quellen: TresorQuelle.ausListe(m['sources']),
       versionen: TresorVersion.ausListe(m['versions']),
       transkript: TresorAbschnitt.ausListe(m['transcript']),
