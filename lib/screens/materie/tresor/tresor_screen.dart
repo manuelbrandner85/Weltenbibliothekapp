@@ -20,14 +20,18 @@ import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/unified_world_map_screen.dart';
 import 'tresor_analyse_screen.dart';
 import 'tresor_epstein_screen.dart';
+import 'tresor_ermitteln_screen.dart';
+import 'tresor_ermittler_bausteine.dart';
 import 'tresor_bausteine.dart';
 import 'tresor_chat_screen.dart';
 import 'tresor_faelle_screen.dart';
 import 'tresor_folgen_screen.dart';
 import 'tresor_fragen_screen.dart';
+import 'tresor_geld_screen.dart';
 import 'tresor_mappe.dart';
 import 'tresor_mitlesen_screen.dart';
 import 'tresor_netz_screen.dart';
+import 'tresor_panorama_screen.dart';
 import 'tresor_pinnwand_screen.dart';
 import 'tresor_raum.dart';
 import 'tresor_stuecke_screen.dart';
@@ -35,6 +39,7 @@ import 'tresor_suche_screen.dart';
 import 'tresor_tuer.dart';
 import 'tresor_vergleich_screen.dart';
 import 'tresor_zeitleiste_screen.dart';
+import 'tresor_zeugen_screen.dart';
 import 'tresor_zugang.dart';
 
 export 'tresor_bausteine.dart' show tresorBelegFarbe;
@@ -302,6 +307,26 @@ class _TresorScreenState extends State<TresorScreen> {
           'Themen folgen, Neues erfahren',
           onTap: () => verborgenGeh(
               context, TresorFolgenScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.travel_explore, 'Selbst ermitteln',
+          'Spuren aufdecken, selbst urteilen',
+          onTap: () => verborgenGeh(
+              context, TresorErmittlungenScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.badge_outlined, 'Personen-Dossiers',
+          'Rollen, Akten und belegte Worte',
+          onTap: () => verborgenGeh(
+              context, TresorPersonenScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.payments, 'Geldströme',
+          'Wer zahlte wem wie viel',
+          onTap: () => verborgenGeh(
+              context, TresorGeldScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.visibility, 'Wer wusste was',
+          'Ab wann wer Bescheid wusste',
+          onTap: () => verborgenGeh(
+              context, TresorWissenScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.insights, 'Ermittler-Fortschritt',
+          'Dein Stand in jedem Raum',
+          onTap: () => verborgenGeh(
+              context, TresorFortschrittScreen(akten: alle, service: s))),
     ];
     return LayoutBuilder(builder: (context, c) {
       final spalten = c.maxWidth > 560 ? 4 : 2;
@@ -376,6 +401,11 @@ class _TresorRaumScreenState extends State<TresorRaumScreen> {
               '${n == 1 ? '1 Akte' : '$n Akten'}',
           hoehe: 230,
         ),
+        const SizedBox(height: 14),
+        TresorRaumErmittler(r,
+            service: widget.service,
+            vorschau: widget.vorschau,
+            stand: widget.stand),
         const SizedBox(height: 14),
         TresorFolgenKnopf(tresorThemaRubrik(r.rubrik),
             service: widget.service,
@@ -753,6 +783,7 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
           () => unawaited(tresorAnPinnwand(context, 'akte', e.id, service: s))),
       _knopf(Icons.forum_rounded, 'Im Tresor-Chat besprechen',
           () => verborgenGeh(context, TresorChatScreen(service: s, zuAkte: e))),
+      TresorErmittlerKnoepfe(e, service: s),
       TresorFolgenKnopf(tresorThemaRubrik(e.rubrik),
           service: s, an: widget.vorschau ? false : null, mitText: true),
     ]);
