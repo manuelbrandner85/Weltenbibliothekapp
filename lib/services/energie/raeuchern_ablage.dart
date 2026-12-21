@@ -36,8 +36,7 @@ class RaeuchernAblage {
 
   /// The newest first. A damaged entry is left out, the others stay.
   static Future<List<GemerkteMischung>> mischungen() async {
-    final roh =
-        (await SharedPreferences.getInstance()).getString(_kMischungen);
+    final roh = (await SharedPreferences.getInstance()).getString(_kMischungen);
     if (roh == null) return [];
     final Object? liste;
     try {

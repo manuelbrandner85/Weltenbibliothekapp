@@ -298,8 +298,7 @@ class _KraftortHeuteScreenState extends State<KraftortHeuteScreen> {
         const Text('Wo du schon warst', style: ausbauStark),
         const SizedBox(height: 6),
         if (_besuche.isEmpty)
-          const Text(
-              'Noch leer. Öffne einen Ort und tipp auf „Ich war hier“.',
+          const Text('Noch leer. Öffne einen Ort und tipp auf „Ich war hier“.',
               style: geburtText),
         for (final b in _besuche)
           Padding(

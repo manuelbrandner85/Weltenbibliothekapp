@@ -61,9 +61,10 @@ MystikErgebnis mystikAuswertung(List<int> wahl) {
 class MystikUebungsTag {
   const MystikUebungsTag(this.id, this.wann, this.sekunden);
 
-  factory MystikUebungsTag.fromJson(Map<String, dynamic> j) =>
-      MystikUebungsTag(j['id'] as String, DateTime.parse(j['wann'] as String),
-          j['sekunden'] as int);
+  factory MystikUebungsTag.fromJson(Map<String, dynamic> j) => MystikUebungsTag(
+      j['id'] as String,
+      DateTime.parse(j['wann'] as String),
+      j['sekunden'] as int);
 
   final String id;
   final DateTime wann;

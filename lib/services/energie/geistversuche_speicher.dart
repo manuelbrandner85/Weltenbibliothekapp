@@ -101,9 +101,7 @@ class ZufallsBilanz {
         (0.319381530 +
             t *
                 (-0.356563782 +
-                    t *
-                        (1.781477937 +
-                            t * (-1.821255978 + t * 1.330274429))));
+                    t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
     return 1 - dichte * reihe;
   }
 
@@ -163,9 +161,7 @@ class GeistSpeicher {
       await SharedPreferences.getInstance(), laeufeKey, ZufallsLauf.fromJson);
 
   static Future<List<GedankenRunde>> runden() async => savedEntries(
-      await SharedPreferences.getInstance(),
-      rundenKey,
-      GedankenRunde.fromJson);
+      await SharedPreferences.getInstance(), rundenKey, GedankenRunde.fromJson);
 
   static Future<bool> merkeLauf(ZufallsLauf l) async {
     if (l.reihen.isEmpty) return true;

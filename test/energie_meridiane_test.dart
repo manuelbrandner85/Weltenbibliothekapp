@@ -78,8 +78,7 @@ void main() {
     expect(meridiane, hasLength(12));
     for (var h = 0; h < 24; h++) {
       expect(
-          meridiane.where((m) => h == m.von || h == (m.von + 1) % 24).length,
-          1,
+          meridiane.where((m) => h == m.von || h == (m.von + 1) % 24).length, 1,
           reason: '$h Uhr');
     }
     expect(meridianUm(0).name, 'Gallenblase');
@@ -92,8 +91,8 @@ void main() {
     expect(meridianKuerzel('3E5'), '3E');
     final kuerzel = {for (final m in meridiane) m.kuerzel};
     for (final p in druckPunkte) {
-      expect({...kuerzel, 'KG', 'LG', 'Yintang'},
-          contains(meridianKuerzel(p.id)));
+      expect(
+          {...kuerzel, 'KG', 'LG', 'Yintang'}, contains(meridianKuerzel(p.id)));
     }
     final ids = {for (final p in druckPunkte) p.id};
     for (final f in druckFolgen) {
@@ -116,17 +115,15 @@ void main() {
   for (var i = 0; i < 4; i++) {
     testWidgets(
         'Reiter $i passt auf ein schmales Handy',
-        (t) => _zeig(t,
-            MeridianeScreen(reiter: i, jetzt: DateTime(2026, 12, 21, 14))));
+        (t) => _zeig(
+            t, MeridianeScreen(reiter: i, jetzt: DateTime(2026, 12, 21, 14))));
   }
 
   testWidgets('Schwangerschaft sperrt Mi6', (t) async {
     SharedPreferences.setMockInitialValues(
         {'energie_meridiane_schwanger': true});
-    await _zeig(
-        t,
-        DruckPunktScreen(
-            punkt: druckPunkte.firstWhere((p) => p.id == 'Mi6')));
+    await _zeig(t,
+        DruckPunktScreen(punkt: druckPunkte.firstWhere((p) => p.id == 'Mi6')));
     expect(find.text('In der Schwangerschaft gesperrt'), findsOneWidget);
     expect(find.text('Mit Uhr drücken'), findsNothing);
   });

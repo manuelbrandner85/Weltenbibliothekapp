@@ -201,9 +201,7 @@ class Altar {
 
   /// From back to front, cloths first: the order of painting.
   List<AltarDing> get folge => [...dinge]..sort((a, b) =>
-      a.art.liegt == b.art.liegt
-          ? a.v.compareTo(b.v)
-          : (a.art.liegt ? -1 : 1));
+      a.art.liegt == b.art.liegt ? a.v.compareTo(b.v) : (a.art.liegt ? -1 : 1));
 
   int brennen(DateTime jetzt) =>
       dinge.where((d) => d.licht?.brennt(jetzt) ?? false).length;
@@ -322,8 +320,8 @@ class AltarFlaeche {
   /// How flat a circle on the table looks there.
   double neigung(double v) {
     const d = .02;
-    final tief = (bild(.5, v + d).dy - bild(.5, v - d).dy) /
-        (2 * d * altarTischTiefe);
+    final tief =
+        (bild(.5, v + d).dy - bild(.5, v - d).dy) / (2 * d * altarTischTiefe);
     return (tief / massstab(v)).clamp(.05, 1.0);
   }
 }

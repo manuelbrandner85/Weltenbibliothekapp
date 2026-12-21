@@ -109,9 +109,9 @@ void main() {
   });
 
   group('picture help', () {
-    http.Response antwort(Object m, [int code = 200]) => http.Response.bytes(
-        utf8.encode(jsonEncode(m)), code,
-        headers: {'content-type': 'application/json'});
+    http.Response antwort(Object m, [int code = 200]) =>
+        http.Response.bytes(utf8.encode(jsonEncode(m)), code,
+            headers: {'content-type': 'application/json'});
 
     test('sends the kind and sorts the answer', () async {
       late Map<String, dynamic> body;

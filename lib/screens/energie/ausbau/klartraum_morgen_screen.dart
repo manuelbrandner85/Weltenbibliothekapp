@@ -81,9 +81,8 @@ class _KlartraumMorgenScreenState extends State<KlartraumMorgenScreen> {
     final tag = _tag;
     final key = klartraumTagKey(tag);
     try {
-      final n = (await klartraumAblage.alle())
-          .where((n) => n.tag == key)
-          .firstOrNull;
+      final n =
+          (await klartraumAblage.alle()).where((n) => n.tag == key).firstOrNull;
       final traum = n?.traum;
       final zeile = traum == null
           ? null

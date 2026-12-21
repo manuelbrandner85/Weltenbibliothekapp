@@ -82,7 +82,8 @@ const klartraumTechniken = [
       'Vier schnelle Runden, dann vier langsame. Dreh dich in deine '
           'Schlaflage und lass los.',
     ],
-    belegt: 'Der Wechsel der Sinne wirkte in der Studie von 2020 ähnlich gut wie '
+    belegt:
+        'Der Wechsel der Sinne wirkte in der Studie von 2020 ähnlich gut wie '
         'MILD. Beides gemischt brachte nicht mehr als eines allein.',
     quellen: [_aspy],
   ),
@@ -97,7 +98,8 @@ const klartraumTechniken = [
       'Bilder tauchen auf. Schau zu, ohne nach ihnen zu greifen.',
       'Wird eine Szene fest, geh einfach hinein.',
     ],
-    belegt: 'LaBerge zeichnete im Schlaflabor beide Wege auf. Wach in den Traum '
+    belegt:
+        'LaBerge zeichnete im Schlaflabor beide Wege auf. Wach in den Traum '
         'zu gehen war der seltenere.',
     achtung: 'Es kann eine Schlafstarre auftreten: Du bist wach, kannst dich '
         'aber kurz nicht bewegen. Das macht manchen Angst. Beweg einen Finger, '

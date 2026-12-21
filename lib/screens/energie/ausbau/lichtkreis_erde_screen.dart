@@ -256,8 +256,8 @@ class _Maler extends CustomPainter {
             textureCoordinates: texte, indices: sichtbar),
         BlendMode.srcOver,
         Paint()
-          ..shader = ui.ImageShader(bild, TileMode.clamp, TileMode.clamp,
-              Matrix4.identity().storage,
+          ..shader = ui.ImageShader(
+              bild, TileMode.clamp, TileMode.clamp, Matrix4.identity().storage,
               filterQuality: FilterQuality.medium));
   }
 

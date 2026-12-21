@@ -76,8 +76,8 @@ class _SigilleRitualScreenState extends State<SigilleRitualScreen> {
               builder: (context, c) => SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                      minHeight: math.max(0, c.maxHeight - 40)),
+                  constraints:
+                      BoxConstraints(minHeight: math.max(0, c.maxHeight - 40)),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.stretch,

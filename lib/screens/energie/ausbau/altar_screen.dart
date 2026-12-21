@@ -79,7 +79,8 @@ class _AltarScreenState extends State<AltarScreen> {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(c), child: const Text('Abbrechen')),
+              onPressed: () => Navigator.pop(c),
+              child: const Text('Abbrechen')),
           TextButton(
               onPressed: () => Navigator.pop(c, text.text.trim()),
               child: Text(knopf)),
@@ -87,8 +88,8 @@ class _AltarScreenState extends State<AltarScreen> {
       ),
     );
     // The dialog still shows the field while it fades away.
-    unawaited(Future<void>.delayed(
-        const Duration(milliseconds: 600), text.dispose));
+    unawaited(
+        Future<void>.delayed(const Duration(milliseconds: 600), text.dispose));
     return name == null || name.isNotEmpty ? name : 'Mein Altar';
   }
 
@@ -279,8 +280,8 @@ class _AltarScreenState extends State<AltarScreen> {
                   IconButton(
                     tooltip: 'Umbenennen',
                     onPressed: () => _nenneUm(a),
-                    icon: const Icon(Icons.edit,
-                        color: Colors.white70, size: 20),
+                    icon:
+                        const Icon(Icons.edit, color: Colors.white70, size: 20),
                   ),
                   IconButton(
                     tooltip: 'Altar löschen',

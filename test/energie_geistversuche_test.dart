@@ -106,10 +106,10 @@ void main() {
     expect(l.hoch, isFalse);
     expect(l.reihen, [90, 101]);
 
-    await GeistSpeicher.merkeRunde(GedankenRunde(
-        wann: DateTime(2026, 12, 21), ziel: 'z01', wahl: 'z01'));
-    await GeistSpeicher.merkeRunde(GedankenRunde(
-        wann: DateTime(2026, 12, 21), ziel: 'z02', wahl: 'z01'));
+    await GeistSpeicher.merkeRunde(
+        GedankenRunde(wann: DateTime(2026, 12, 21), ziel: 'z01', wahl: 'z01'));
+    await GeistSpeicher.merkeRunde(
+        GedankenRunde(wann: DateTime(2026, 12, 21), ziel: 'z02', wahl: 'z01'));
     final b = gedankenBilanz(await GeistSpeicher.runden());
     expect(b.anzahl, 2);
     expect(b.treffer, 1);
@@ -120,8 +120,8 @@ void main() {
     t.view.physicalSize = const Size(400, 3000);
     addTearDown(t.view.reset);
     await t.pumpWidget(MaterialApp(
-        home: ZufallScreen(
-            zufall: Random(1), takt: const Duration(seconds: 1))));
+        home:
+            ZufallScreen(zufall: Random(1), takt: const Duration(seconds: 1))));
     await t.pump();
     await t.tap(find.text('Viele Einsen'));
     await t.pump();
@@ -140,8 +140,8 @@ void main() {
 
   testWidgets('leaving a run early still counts it', (t) async {
     await t.pumpWidget(MaterialApp(
-        home: ZufallScreen(
-            zufall: Random(1), takt: const Duration(seconds: 1))));
+        home:
+            ZufallScreen(zufall: Random(1), takt: const Duration(seconds: 1))));
     await t.pump();
     await t.ensureVisible(find.text('Viele Nullen'));
     await t.tap(find.text('Viele Nullen'));
@@ -163,8 +163,8 @@ void main() {
     t.view.physicalSize = const Size(400, 3000);
     addTearDown(t.view.reset);
     final runde = RvRunde.neu(Random(4));
-    await t.pumpWidget(MaterialApp(
-        home: GedankenScreen(neueRunde: () => runde, sekunden: 3)));
+    await t.pumpWidget(
+        MaterialApp(home: GedankenScreen(neueRunde: () => runde, sekunden: 3)));
     await t.pump();
     await t.tap(find.text('Ich bin der Sender'));
     await t.pump();

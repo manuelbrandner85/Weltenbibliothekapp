@@ -36,8 +36,8 @@ void main() {
     });
 
     test('remaining time in words', () {
-      expect(altarRest(const Duration(minutes: 125)),
-          'noch 2 Stunden 5 Minuten');
+      expect(
+          altarRest(const Duration(minutes: 125)), 'noch 2 Stunden 5 Minuten');
       expect(altarRest(const Duration(minutes: 60)), 'noch 1 Stunde');
       expect(altarRest(const Duration(seconds: 20)), 'noch 1 Minute');
     });

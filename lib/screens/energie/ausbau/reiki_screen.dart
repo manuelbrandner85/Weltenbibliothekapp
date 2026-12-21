@@ -70,15 +70,14 @@ class _ReikiScreenState extends State<ReikiScreen> {
     final ok = await UebungsProtokoll.reiki.merke(art, sekunden);
     if (!mounted) return;
     if (!ok && sekunden >= UebungsProtokoll.mindestSekunden) {
-      WBToast.error(
-          context, 'Deine Sitzung konnte nicht gespeichert werden.');
+      WBToast.error(context, 'Deine Sitzung konnte nicht gespeichert werden.');
     }
     await _lade();
   }
 
   void _starte() {
-    final schritte = reikiSchritte(
-        bereich: _bereich, minuten: _minuten, selbst: _selbst);
+    final schritte =
+        reikiSchritte(bereich: _bereich, minuten: _minuten, selbst: _selbst);
     unawaited(Navigator.push<void>(
       context,
       MaterialPageRoute(
@@ -124,7 +123,8 @@ class _ReikiScreenState extends State<ReikiScreen> {
           title: 'Reiki und Handauflegen',
           children: [
             const UebungsBild('energie/reiki/kopf.webp',
-                label: 'Eine Liege mit einer Decke in einem stillen, hellen Raum.'),
+                label:
+                    'Eine Liege mit einer Decke in einem stillen, hellen Raum.'),
             const SizedBox(height: 16),
             WBTabs(
               world: WBWorld.energie,
@@ -180,8 +180,9 @@ class _ReikiScreenState extends State<ReikiScreen> {
       UebungsKnopf('Sitzung öffnen', onTap: _starte),
       const SizedBox(height: 16),
       Text(
-        satz ?? 'Nach deiner ersten Sitzung siehst du hier, wie oft du geübt '
-            'hast.',
+        satz ??
+            'Nach deiner ersten Sitzung siehst du hier, wie oft du geübt '
+                'hast.',
         style: jlSub,
       ),
       const SizedBox(height: 16),

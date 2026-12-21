@@ -65,11 +65,11 @@ class UebungsProtokoll {
   /// Returns false if the session was too short or could not be stored.
   Future<bool> merke(String art, int sekunden, {DateTime? am}) async {
     if (sekunden < mindestSekunden) return false;
-    final neu = UebungsEintrag(
-        am: am ?? DateTime.now(), art: art, sekunden: sekunden);
+    final neu =
+        UebungsEintrag(am: am ?? DateTime.now(), art: art, sekunden: sekunden);
     final liste = [neu, ...await alle()].take(_hoechstens);
-    return (await SharedPreferences.getInstance()).setString(
-        schluessel, jsonEncode([for (final e in liste) e.toJson()]));
+    return (await SharedPreferences.getInstance())
+        .setString(schluessel, jsonEncode([for (final e in liste) e.toJson()]));
   }
 }
 

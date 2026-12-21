@@ -55,8 +55,7 @@ const einschlafGeschichten = [
     bildText: 'Bambushain bei Nacht im Mondlicht',
     text: mondkindText,
     klang: WBSound.wald,
-    vorlage: AktenQuelle(
-        'Yei Theodora Ozaki, Japanese Fairy Tales, gemeinfrei',
+    vorlage: AktenQuelle('Yei Theodora Ozaki, Japanese Fairy Tales, gemeinfrei',
         'https://www.gutenberg.org/ebooks/4018'),
   ),
   EinschlafGeschichte(
@@ -67,8 +66,7 @@ const einschlafGeschichten = [
     bildText: 'Meeresschildkröte in klarem blauem Wasser',
     text: urashimaText,
     klang: WBSound.meer,
-    vorlage: AktenQuelle(
-        'Yei Theodora Ozaki, Japanese Fairy Tales, gemeinfrei',
+    vorlage: AktenQuelle('Yei Theodora Ozaki, Japanese Fairy Tales, gemeinfrei',
         'https://www.gutenberg.org/ebooks/4018'),
   ),
   EinschlafGeschichte(

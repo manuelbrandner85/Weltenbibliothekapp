@@ -193,8 +193,8 @@ const raeucherStoffe = <RaeucherStoff>[
     fuer: {Absicht.schutz, Absicht.loslassen},
     kohle: true,
     quellen: [
-      AktenQuelle("Wikipedia: Dragon's blood (englisch)",
-          '$_en/Dragon%27s_blood'),
+      AktenQuelle(
+          "Wikipedia: Dragon's blood (englisch)", '$_en/Dragon%27s_blood'),
     ],
   ),
   RaeucherStoff(
@@ -339,8 +339,7 @@ const raeucherStoffe = <RaeucherStoff>[
     achtung: 'Er wird in der Natur zu viel und oft ohne Erlaubnis gepflückt. '
         'Viele indigene Menschen bitten darum, ihn ihnen zu überlassen.',
     quellen: [
-      AktenQuelle('Wikipedia: Salvia apiana (englisch)',
-          '$_en/Salvia_apiana'),
+      AktenQuelle('Wikipedia: Salvia apiana (englisch)', '$_en/Salvia_apiana'),
       AktenQuelle('Wikipedia: Smudging (englisch)', '$_en/Smudging'),
     ],
   ),
@@ -522,8 +521,8 @@ const raeucherMelder = 'Rauchmelder können auslösen. Räucher sparsam und '
     'wieder frei.';
 
 class RaeucherSchritt {
-  const RaeucherSchritt(this.titel, this.text, this.sekunden, this.bild,
-      this.bildText);
+  const RaeucherSchritt(
+      this.titel, this.text, this.sekunden, this.bild, this.bildText);
   final String titel;
   final String text;
   final int sekunden;

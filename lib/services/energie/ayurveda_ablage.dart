@@ -79,8 +79,7 @@ class AyurvedaAblage {
     return ok;
   }
 
-  static Future<bool> loesche(AyurvedaEintrag weg) async =>
-      _schreibe([
+  static Future<bool> loesche(AyurvedaEintrag weg) async => _schreibe([
         for (final e in await alle())
           if (e.am != weg.am) e,
       ]);

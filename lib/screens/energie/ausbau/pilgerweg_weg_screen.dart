@@ -82,9 +82,7 @@ class _PilgerWegScreenState extends State<PilgerWegScreen> {
   Future<void> _station(PilgerStation s) =>
       Navigator.of(context).push(MaterialPageRoute<void>(
           builder: (_) => PilgerStationScreen(
-              weg: _weg,
-              station: s,
-              erreicht: _stand.erreicht(_weg.id, s))));
+              weg: _weg, station: s, erreicht: _stand.erreicht(_weg.id, s))));
 
   void _karteGross() =>
       unawaited(Navigator.of(context).push(MaterialPageRoute<void>(

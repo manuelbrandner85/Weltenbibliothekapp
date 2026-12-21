@@ -269,8 +269,7 @@ class _KaffeesatzLesenScreenState extends State<KaffeesatzLesenScreen> {
         const SizedBox(height: 10),
         FilledButton(
           style: _knopf,
-          onPressed: () =>
-              setState(() => _schritt = KaffeesatzSchritt.marken),
+          onPressed: () => setState(() => _schritt = KaffeesatzSchritt.marken),
           child: const Text('Weiter zu den Formen'),
         ),
       ];
@@ -392,8 +391,7 @@ class _KaffeesatzLesenScreenState extends State<KaffeesatzLesenScreen> {
         if (_kaffee)
           TextButton(
             style: _leise,
-            onPressed: () =>
-                setState(() => _schritt = KaffeesatzSchritt.tasse),
+            onPressed: () => setState(() => _schritt = KaffeesatzSchritt.tasse),
             child: const Text('Tasse noch einmal einstellen'),
           ),
       ];
@@ -413,8 +411,7 @@ class _KaffeesatzLesenScreenState extends State<KaffeesatzLesenScreen> {
         ),
       ];
     }
-    final d =
-        TassenDeutung.von(widget.lesung.art, _marken, _tasse, _seiten);
+    final d = TassenDeutung.von(widget.lesung.art, _marken, _tasse, _seiten);
     return [
       if (_frage.text.trim().isNotEmpty) ...[
         Text('Deine Frage: ${_frage.text.trim()}', style: geburtKlein),

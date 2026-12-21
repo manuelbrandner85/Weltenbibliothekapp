@@ -70,7 +70,7 @@ const mystikerNeuzeit = <Mystiker>[
     worte: [
       MystikWort(
           'To form the nucleus of a Universal Brotherhood of Humanity without '
-              'distinction of race, colour, or creed.',
+          'distinction of race, colour, or creed.',
           Fund('thekeytotheosoph00blavuoft', 56, _key),
           deutsch: 'Den Kern einer weltweiten Bruderschaft der Menschheit '
               'bilden, ohne Unterschied von Rasse, Hautfarbe oder Glauben.',
@@ -183,7 +183,7 @@ const mystikerNeuzeit = <Mystiker>[
     worte: [
       MystikWort(
           'Es schlummern in jedem Menschen Fähigkeiten, durch die er sich '
-              'Erkenntnisse über höhere Welten erwerben kann.',
+          'Erkenntnisse über höhere Welten erwerben kann.',
           Fund(
               'SteinerRudolfWieErlangtManErkenntnisseDerHoeherenWelten1918105S.',
               9,
@@ -191,8 +191,8 @@ const mystikerNeuzeit = <Mystiker>[
           wo: 'Der erste Satz des Buches'),
       MystikWort(
           'Schaffe dir Augenblicke innerer Ruhe und lerne in diesen '
-              'Augenblicken das Wesentliche von dem Unwesentlichen '
-              'unterscheiden.',
+          'Augenblicken das Wesentliche von dem Unwesentlichen '
+          'unterscheiden.',
           Fund(
               'SteinerRudolfWieErlangtManErkenntnisseDerHoeherenWelten1918105S.',
               15,
@@ -253,7 +253,7 @@ const mystikerNeuzeit = <Mystiker>[
       AktenQuelle(
           _stw,
           'https://archive.org/details/'
-              'SteinerRudolfWieErlangtManErkenntnisseDerHoeherenWelten1918105S.'),
+          'SteinerRudolfWieErlangtManErkenntnisseDerHoeherenWelten1918105S.'),
     ],
   ),
   Mystiker(
@@ -309,10 +309,10 @@ const mystikerNeuzeit = <Mystiker>[
     worte: [
       MystikWort(
           'All the faults in the functioning of the human machine, due to the '
-              'conditions of ordinary life, increase with time, and any '
-              'repairs of the machine at work can only be obtained by a '
-              'constant and determined struggle against all the resulting '
-              'defects.',
+          'conditions of ordinary life, increase with time, and any '
+          'repairs of the machine at work can only be obtained by a '
+          'constant and determined struggle against all the resulting '
+          'defects.',
           Fund('in.ernet.dli.2015.127965', 30, _her),
           deutsch: 'Alle Fehler im Lauf der menschlichen Maschine, die aus '
               'dem gewöhnlichen Leben kommen, werden mit der Zeit größer. '
@@ -372,8 +372,8 @@ const mystikerNeuzeit = <Mystiker>[
         'seine Methoden. Schüler wie de Hartmann blieben ihm ihr Leben lang '
         'dankbar. Seine Reisen lassen sich kaum prüfen.',
     wege: [
-      MystikWeg('Bodyscan: den Körper Stück für Stück spüren',
-          'seite:bodyscan'),
+      MystikWeg(
+          'Bodyscan: den Körper Stück für Stück spüren', 'seite:bodyscan'),
     ],
     quellen: [
       AktenQuelle('Wikipedia, George Gurdjieff (englisch)',
@@ -439,7 +439,7 @@ const mystikerNeuzeit = <Mystiker>[
           wo: 'Motto seiner Zeitschrift'),
       MystikWort(
           'It is absolutely necessary that all experiments should be recorded '
-              'in detail during, or immediately after, their performance.',
+          'in detail during, or immediately after, their performance.',
           Fund('equinox-v1n1', 34, _equ),
           deutsch: 'Es ist unbedingt nötig, dass alle Versuche genau '
               'aufgezeichnet werden, währenddessen oder gleich danach.',
@@ -500,7 +500,7 @@ const mystikerNeuzeit = <Mystiker>[
       AktenQuelle(
           _mag,
           'https://archive.org/details/'
-              'MagickInTheoryAndPracticeAleisterCrowley'),
+          'MagickInTheoryAndPracticeAleisterCrowley'),
     ],
   ),
 ];

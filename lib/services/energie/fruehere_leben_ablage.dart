@@ -20,8 +20,8 @@ class Ablage<T extends Eintrag> {
   final String schluessel;
   final T Function(Map<String, dynamic>) fromJson;
 
-  Future<List<T>> alle() async => savedEntries(
-      await SharedPreferences.getInstance(), schluessel, fromJson);
+  Future<List<T>> alle() async =>
+      savedEntries(await SharedPreferences.getInstance(), schluessel, fromJson);
 
   /// Adds [e] in front or puts it in the place of the entry with its id.
   /// False if the phone could not store it.

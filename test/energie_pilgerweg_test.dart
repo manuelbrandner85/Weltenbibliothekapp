@@ -12,8 +12,8 @@ import 'package:weltenbibliothek/services/energie/pilgerweg_zaehler.dart';
 
 /// A made-up walk: steps per second, strength in m/s², seconds, sensor rate.
 /// Returns the true number of steps.
-double _gang(Schrittzaehler z, double takt, double stark, int sekunden,
-    double hz,
+double _gang(
+    Schrittzaehler z, double takt, double stark, int sekunden, double hz,
     {double ab = 0}) {
   final r = math.Random(7);
   var phase = 0.0;
@@ -59,11 +59,11 @@ void main() {
         final t = i / 50;
         final rausch = (r.nextDouble() - 0.5) * 0.5;
         ruhig.messung(t, 0, 0, 9.81 + rausch);
-        stoesse.messung(
-            t, 0, 0, 9.81 + rausch + 4 * math.exp(-(t % 7.3) * 6));
+        stoesse.messung(t, 0, 0, 9.81 + rausch + 4 * math.exp(-(t % 7.3) * 6));
         var m = 9.81 + rausch;
         for (final e in zeiten) {
-          if ((e - t).abs() < 0.5) m += 4 * math.exp(-math.pow((t - e) / 0.08, 2));
+          if ((e - t).abs() < 0.5)
+            m += 4 * math.exp(-math.pow((t - e) / 0.08, 2));
         }
         wild.messung(t, 0, 0, m);
       }
@@ -94,8 +94,8 @@ void main() {
       expect(s.meter, closeTo(1000, 5));
       final r = math.Random(1);
       for (var i = 0; i < 200; i++) {
-        s.ort(800.0 + i, 50 + (1000 + (r.nextDouble() - 0.5) * 8) * grad, 8,
-            10);
+        s.ort(
+            800.0 + i, 50 + (1000 + (r.nextDouble() - 0.5) * 8) * grad, 8, 10);
       }
       expect(s.meter, closeTo(1000, 5));
     });
@@ -123,8 +123,7 @@ void main() {
         for (var i = 1; i < p.length; i++) {
           expect(p[i].km, greaterThanOrEqualTo(p[i - 1].km));
           // The way is never shorter than the straight line.
-          expect(
-              entfernungKm(p[i - 1].lat, p[i - 1].lng, p[i].lat, p[i].lng),
+          expect(entfernungKm(p[i - 1].lat, p[i - 1].lng, p[i].lat, p[i].lng),
               lessThan(p[i].km - p[i - 1].km + 0.6));
         }
         expect(w.stationen.first.km, 0);
@@ -212,12 +211,10 @@ void main() {
       final heute = DateTime(2026, 5, 1, 20);
       final s = PilgerStand();
       expect(s.fehltHeute(10000, heute), 7000);
+      s.dazu('camino',
+          PilgerEintrag(DateTime(2026, 5, 1, 9), 2100, PilgerArt.schritte));
       s.dazu(
-          'camino',
-          PilgerEintrag(
-              DateTime(2026, 5, 1, 9), 2100, PilgerArt.schritte));
-      s.dazu('olav',
-          PilgerEintrag(DateTime(2026, 4, 30), 5000, PilgerArt.hand));
+          'olav', PilgerEintrag(DateTime(2026, 4, 30), 5000, PilgerArt.hand));
       expect(s.fehltHeute(10000, heute), 4900);
       expect(s.fehltHeute(2000, heute), 0);
     });

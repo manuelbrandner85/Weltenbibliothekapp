@@ -67,8 +67,8 @@ void main() {
     for (final planet in himmelsKoerper.keys) {
       final (ra, de) = orte[planet]!;
       for (final breite in [-41.0, 0.0, 33.0, 52.0]) {
-        (double, double) stand(Achse a) => hoeheRichtung(ra, de, breite,
-            _lngBei(linie('$planet.${a.name}'), breite), jd);
+        (double, double) stand(Achse a) => hoeheRichtung(
+            ra, de, breite, _lngBei(linie('$planet.${a.name}'), breite), jd);
         expect(stand(Achse.mc).$1, closeTo(90 - (breite - de).abs(), 0.05));
         expect(stand(Achse.ic).$1, closeTo((breite + de).abs() - 90, 0.05));
         final auf = stand(Achse.ac);

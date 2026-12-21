@@ -99,10 +99,11 @@ class LichtkreisFehler implements Exception {
           ? 'Du hast heute schon drei Lichter angezündet. Morgen geht es '
               'weiter.'
           : 'Das war heute sehr viel. Morgen geht es weiter.'),
-      'P0002' || '23503' =>
+      'P0002' ||
+      '23503' =>
         const LichtkreisFehler('Dieses Licht ist inzwischen erloschen.'),
-      '22023' => const LichtkreisFehler(
-          'Bitte ohne Links und ohne Mailadressen.'),
+      '22023' =>
+        const LichtkreisFehler('Bitte ohne Links und ohne Mailadressen.'),
       '23514' => const LichtkreisFehler(
           'Der Name braucht 2 bis 40 Zeichen, der Gruß höchstens 280.'),
       _ => const LichtkreisFehler(
@@ -204,8 +205,7 @@ class Lichtkreis extends ChangeNotifier {
     unawaited(lade());
     _stopp = quelle.hoere(() => unawaited(lade()));
     // Lighting along does not arrive by itself.
-    _uhr = Timer.periodic(
-        const Duration(minutes: 1), (_) => unawaited(lade()));
+    _uhr = Timer.periodic(const Duration(minutes: 1), (_) => unawaited(lade()));
   }
 
   final LichtkreisQuelle quelle;

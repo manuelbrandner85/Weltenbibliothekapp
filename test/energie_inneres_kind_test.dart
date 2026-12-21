@@ -90,8 +90,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final am = DateTime(2026, 12, 21, 20);
     expect(
-        await briefeAblage.speichere(
-            KindBrief(id: 'b', am: am, alter: 7, text: 'Hallo')),
+        await briefeAblage
+            .speichere(KindBrief(id: 'b', am: am, alter: 7, text: 'Hallo')),
         isTrue);
     expect(
         await gespraecheAblage.speichere(Gespraech(

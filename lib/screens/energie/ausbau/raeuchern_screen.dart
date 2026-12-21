@@ -84,8 +84,8 @@ class _RaeuchernScreenState extends State<RaeuchernScreen> {
     await _lade();
   }
 
-  void _ritual(Absicht absicht, List<MischungsTeil> teile) => unawaited(
-      _geh(RaeucherRitualScreen(absicht: absicht, mischung: teile)));
+  void _ritual(Absicht absicht, List<MischungsTeil> teile) =>
+      unawaited(_geh(RaeucherRitualScreen(absicht: absicht, mischung: teile)));
 
   @override
   Widget build(BuildContext context) => RestrictionGate(
@@ -222,9 +222,7 @@ class _RaeuchernScreenState extends State<RaeuchernScreen> {
               JlBildZeile(
                 bild: b,
                 titel: s.name,
-                text: _vorrat.contains(s.id)
-                    ? 'Zu Hause. ${s.duft}'
-                    : s.duft,
+                text: _vorrat.contains(s.id) ? 'Zu Hause. ${s.duft}' : s.duft,
                 onTap: () => unawaited(_geh(RaeucherStoffScreen(stoff: s))),
               ),
       ];

@@ -56,11 +56,10 @@ const gvStargate = GeistVersuch(
   stationen: [
     GvStation(1972, '1972', 'Am SRI beginnen die ersten Versuche.'),
     GvStation(1978, '1978', 'Die Armee gründet ihre Einheit in Fort Meade.'),
-    GvStation(1984, '1984',
-        'Der Journalist Jack Anderson berichtet darüber.'),
+    GvStation(1984, '1984', 'Der Journalist Jack Anderson berichtet darüber.'),
     GvStation(1995, '1995', 'Die CIA lässt prüfen und beendet Star Gate.'),
-    GvStation(2017, 'Januar 2017',
-        'Die Akten der CIA sind im Netz für alle lesbar.'),
+    GvStation(
+        2017, 'Januar 2017', 'Die Akten der CIA sind im Netz für alle lesbar.'),
   ],
   dokumente: [
     HeilDokument(
@@ -116,12 +115,10 @@ const gvStargate = GeistVersuch(
     'Warum lief das Programm so lange, wenn es nie etwas brachte?',
     'Viele Seiten sind bis heute geschwärzt. Was steht dort?',
   ],
-  heisst:
-      'Zwei kluge Menschen lasen dieselben Zahlen und kamen zu '
+  heisst: 'Zwei kluge Menschen lasen dieselben Zahlen und kamen zu '
       'verschiedenen Schlüssen. Du darfst eine Frage offen lassen, '
       'ohne dich für eine Seite zu entscheiden.',
-  tun:
-      'Mach eine Runde Fernwahrnehmung und schreib auf, was du '
+  tun: 'Mach eine Runde Fernwahrnehmung und schreib auf, was du '
       'siehst, bevor du urteilst.',
   uebungen: [GvUebung.fernwahrnehmung],
   wege: [
@@ -161,8 +158,8 @@ const gvSwann = GeistVersuch(
   ],
   stationen: [
     GvStation(1972, '6. Juni 1972', 'Der Versuch mit dem Magnetmesser.'),
-    GvStation(1973, '27. April 1973',
-        'Swann und Sherman beschreiben den Jupiter.'),
+    GvStation(
+        1973, '27. April 1973', 'Swann und Sherman beschreiben den Jupiter.'),
     GvStation(1979, '1979',
         'Die Sonde Voyager 1 entdeckt schwache Ringe um den Jupiter.'),
     GvStation(2013, '31. Januar 2013', 'Ingo Swann stirbt.'),
@@ -202,11 +199,9 @@ const gvSwann = GeistVersuch(
     'Wie viele Aussagen über Jupiter müssten stimmen, damit du von einem '
         'Treffer sprichst?',
   ],
-  heisst:
-      'Erste Eindrücke können erstaunlich treffen und im nächsten '
+  heisst: 'Erste Eindrücke können erstaunlich treffen und im nächsten '
       'Satz danebenliegen. Beides gehört zu dir.',
-  tun:
-      'Notiere heute einen ersten Eindruck, zum Beispiel wer gleich '
+  tun: 'Notiere heute einen ersten Eindruck, zum Beispiel wer gleich '
       'anruft. Zähle auch, was nicht stimmt.',
   uebungen: [GvUebung.fernwahrnehmung],
   quellen: [
@@ -304,12 +299,10 @@ const gvPrice = GeistVersuch(
     'Gab es je eine Untersuchung zu seinem Tod? Wir haben keine gefunden.',
     'Was stand in dem letzten Auftrag?',
   ],
-  heisst:
-      'Ein großer Treffer strahlt so hell, dass man die Fehler '
+  heisst: 'Ein großer Treffer strahlt so hell, dass man die Fehler '
       'daneben kaum sieht. Das gilt auch für Ahnungen in deinem '
       'Alltag.',
-  tun:
-      'Denk an eine Ahnung, die stimmte. Und dann ehrlich an eine, '
+  tun: 'Denk an eine Ahnung, die stimmte. Und dann ehrlich an eine, '
       'die nicht stimmte.',
   uebungen: [GvUebung.fernwahrnehmung],
   quellen: [
@@ -343,8 +336,8 @@ const gvPuthoff = GeistVersuch(
         'gestern“. Damit konnte ein Prüfer die Reihenfolge erraten.',
   ],
   stationen: [
-    GvStation(1972, 'Juni 1972',
-        'Puthoff lädt Ingo Swann zum ersten Versuch ein.'),
+    GvStation(
+        1972, 'Juni 1972', 'Puthoff lädt Ingo Swann zum ersten Versuch ein.'),
     GvStation(1977, '1977', 'Ihr Buch „Mind-Reach“ erscheint.'),
   ],
   dokumente: [
@@ -377,11 +370,9 @@ const gvPuthoff = GeistVersuch(
     'Wie viele der frühen Abschriften enthielten solche Hinweise?',
     'Warum gaben Targ und Puthoff die übrigen nicht gleich heraus?',
   ],
-  heisst:
-      'Wer etwas beweisen will, übersieht leicht die kleinen '
+  heisst: 'Wer etwas beweisen will, übersieht leicht die kleinen '
       'Hinweise am Rand. Das geht jedem so.',
-  tun:
-      'Übt zu zweit das Übertragen von Gedanken und gebt euch dabei '
+  tun: 'Übt zu zweit das Übertragen von Gedanken und gebt euch dabei '
       'keinerlei Zeichen.',
   uebungen: [GvUebung.fernwahrnehmung, GvUebung.gedanken],
   quellen: [
@@ -416,8 +407,8 @@ const gvMcMoneagle = GeistVersuch(
   ],
   stationen: [
     GvStation(1978, '1978', 'McMoneagle wird Seher der Armee.'),
-    GvStation(1984, '1984',
-        'Er geht in den Ruhestand und bekommt einen Orden.'),
+    GvStation(
+        1984, '1984', 'Er geht in den Ruhestand und bekommt einen Orden.'),
   ],
   dokumente: [
     HeilDokument(
@@ -429,8 +420,7 @@ const gvMcMoneagle = GeistVersuch(
       url: 'https://en.wikipedia.org/wiki/Joseph_McMoneagle',
     ),
   ],
-  andere:
-      'Einen Orden bekommt man nicht für Unsinn. Nach eigenen Angaben '
+  andere: 'Einen Orden bekommt man nicht für Unsinn. Nach eigenen Angaben '
       'bearbeitete McMoneagle bis 1984 mehr als 1.500 Anfragen der '
       'Geheimdienste. Die U-Boot-Sitzung gilt seinen Anhängern als der '
       'stärkste Treffer.',
@@ -442,11 +432,9 @@ const gvMcMoneagle = GeistVersuch(
     'Gibt es irgendwo die Sitzung zum U-Boot mit Datum und Stempel?',
     'Welche seiner Hinweise wurden tatsächlich weitergegeben?',
   ],
-  heisst:
-      'Man kann Außergewöhnliches erlebt haben und trotzdem oft '
+  heisst: 'Man kann Außergewöhnliches erlebt haben und trotzdem oft '
       'irren. McMoneagle sagt selbst, dass er nicht immer trifft.',
-  tun:
-      'Nimm dir eine Woche lang jeden Tag eine Runde vor und schau '
+  tun: 'Nimm dir eine Woche lang jeden Tag eine Runde vor und schau '
       'erst am Ende auf die Zahl.',
   uebungen: [GvUebung.fernwahrnehmung],
   quellen: [
@@ -486,7 +474,9 @@ const gvMars = GeistVersuch(
         'geteilten Papieren der CIA-Sammlung.',
   ],
   stationen: [
-    GvStation(1976, '25. Juli 1976',
+    GvStation(
+        1976,
+        '25. Juli 1976',
         'Viking 1 fotografiert auf dem Mars eine Erhebung, die wie ein '
             'Gesicht aussieht.'),
     GvStation(1984, '22. Mai 1984', 'Die Sitzung zum Mars.'),
@@ -529,8 +519,7 @@ const gvMars = GeistVersuch(
       bild: gvBildMarsgesicht,
     ),
   ],
-  andere:
-      'Der Seher wusste nicht, worum es ging, und beschrieb doch eine '
+  andere: 'Der Seher wusste nicht, worum es ging, und beschrieb doch eine '
       'fremde, untergehende Welt. Wer an ein altes Volk auf dem Mars glaubt, '
       'sieht darin eine Bestätigung.',
   offiziell:
@@ -544,12 +533,10 @@ const gvMars = GeistVersuch(
     'Wusste der Leiter, was im Umschlag war? Dann könnten seine Fragen '
         'gelenkt haben.',
   ],
-  heisst:
-      'Bilder aus der Stille können berühren, auch wenn niemand sie '
+  heisst: 'Bilder aus der Stille können berühren, auch wenn niemand sie '
       'prüfen kann. Du musst sie nicht beweisen, um etwas daraus '
       'mitzunehmen.',
-  tun:
-      'Schließ für drei Minuten die Augen und lass eine fremde '
+  tun: 'Schließ für drei Minuten die Augen und lass eine fremde '
       'Landschaft kommen. Schreib auf, was sie in dir weckt.',
   uebungen: [GvUebung.fernwahrnehmung],
   quellen: [
@@ -583,10 +570,12 @@ const gvGateway = GeistVersuch(
         'App lesen.',
   ],
   stationen: [
-    GvStation(1958, '1958', 'Monroe erlebt das erste Mal, dass er den Körper '
-        'verlässt.'),
-    GvStation(1971, '1971',
-        'Sein Buch „Journeys Out of the Body“ erscheint.'),
+    GvStation(
+        1958,
+        '1958',
+        'Monroe erlebt das erste Mal, dass er den Körper '
+            'verlässt.'),
+    GvStation(1971, '1971', 'Sein Buch „Journeys Out of the Body“ erscheint.'),
     GvStation(1983, '9. Juni 1983',
         'McDonnell gibt seinen Bericht für die Armee ab.'),
     GvStation(1995, '17. März 1995', 'Robert Monroe stirbt.'),
@@ -611,8 +600,7 @@ const gvGateway = GeistVersuch(
       url: '${_arch}cia-readingroom-document-cia-rdp96-00788r001700210023-7',
     ),
   ],
-  andere:
-      'Ein Offizier prüfte die Methode im Auftrag der Armee und nahm sie '
+  andere: 'Ein Offizier prüfte die Methode im Auftrag der Armee und nahm sie '
       'ernst. Er kam zu dem Schluss, dass der Mensch Raum und Zeit im Geist '
       'verlassen kann. Wäre das Unsinn, hätte man es nicht jahrelang geheim '
       'gehalten.',
@@ -626,11 +614,9 @@ const gvGateway = GeistVersuch(
     'Warum erleben so viele Menschen das Verlassen des Körpers ähnlich, ganz '
         'ohne Töne?',
   ],
-  heisst:
-      'Tiefe Ruhe kannst du lernen. Was du darin erlebst, gehört '
+  heisst: 'Tiefe Ruhe kannst du lernen. Was du darin erlebst, gehört '
       'dir, gleich wie andere es erklären.',
-  tun:
-      'Such dir abends einen ungestörten Platz, setz Kopfhörer auf '
+  tun: 'Such dir abends einen ungestörten Platz, setz Kopfhörer auf '
       'und geh in den Gateway-Raum. Nie beim Autofahren.',
   uebungen: [GvUebung.gateway],
   seiten: true,

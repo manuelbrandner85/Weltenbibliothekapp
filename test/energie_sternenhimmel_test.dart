@@ -77,10 +77,8 @@ void main() {
           math.atan2(v[1], v[0]) * 180 / math.pi % 360,
           math.asin(v[2]) * 180 / math.pi,
         );
-    expect(_abstand(ort(galaktisch(0, 0)), (266.405, -28.936)),
-        lessThan(0.01));
-    expect(_abstand(ort(galaktisch(0, 90)), (192.859, 27.128)),
-        lessThan(0.01));
+    expect(_abstand(ort(galaktisch(0, 0)), (266.405, -28.936)), lessThan(0.01));
+    expect(_abstand(ort(galaktisch(0, 90)), (192.859, 27.128)), lessThan(0.01));
   });
 
   test('magnetic declination matches the test values of NOAA', () {
@@ -164,8 +162,8 @@ void main() {
 
   test('a tap finds planets, stars and figures', () {
     final h = Himmel(DateTime.utc(2026, 12, 21, 22), 52.52, 13.405);
-    expect(himmelsTreffer(h, h.koerperMit('moon').richtung, 3)!.koerper,
-        'moon');
+    expect(
+        himmelsTreffer(h, h.koerperMit('moon').richtung, 3)!.koerper, 'moon');
     expect(himmelsTreffer(h, h.sternNr[2491]!.richtung, 2)!.nr, 2491);
     expect(himmelsTreffer(h, h.mitte('Ori')!, 2)!.bild, 'Ori');
   });

@@ -104,7 +104,12 @@ void main() {
     final gut = LenormandLegung.neu(LenormandArt.drei);
     SharedPreferences.setMockInitialValues({
       LenormandTagebuch.schluessel: jsonEncode([
-        {'id': 'x', 'am': '2026-01-01', 'art': 'drei', 'karten': [1, 1, 99]},
+        {
+          'id': 'x',
+          'am': '2026-01-01',
+          'art': 'drei',
+          'karten': [1, 1, 99]
+        },
         gut.toJson(),
       ]),
     });

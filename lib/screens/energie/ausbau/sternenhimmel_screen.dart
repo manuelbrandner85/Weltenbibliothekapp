@@ -68,8 +68,8 @@ class _SternenhimmelScreenState extends State<SternenhimmelScreen> {
     final ort = _ort;
     if (ort == null) return;
     await Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => SternenhimmelBlickScreen(
-            ort: ort, ziel: ziel, zeit: widget.zeit)));
+        builder: (_) =>
+            SternenhimmelBlickScreen(ort: ort, ziel: ziel, zeit: widget.zeit)));
     if (mounted) setState(() => _setzen(ort));
   }
 
@@ -198,8 +198,8 @@ class _SternenhimmelScreenState extends State<SternenhimmelScreen> {
       const SizedBox(height: 18),
       OutlinedButton.icon(
         style: ausbauLeise,
-        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => const UrhimmelScreen())),
+        onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const UrhimmelScreen())),
         icon: const Icon(Icons.history, size: 20),
         label: const Text('Der Himmel der Ahnen'),
       ),

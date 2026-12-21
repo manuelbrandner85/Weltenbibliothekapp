@@ -273,9 +273,8 @@ class _ReiseScreenState extends State<ReiseScreen> {
           IconButton(
             tooltip: 'Letzten Schritt noch einmal hören',
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            onPressed: _lauf.kannZurueck
-                ? () => _springe(_lauf.schrittZurueck)
-                : null,
+            onPressed:
+                _lauf.kannZurueck ? () => _springe(_lauf.schrittZurueck) : null,
             icon: const Icon(Icons.replay_rounded),
           ),
           FilledButton.icon(

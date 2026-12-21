@@ -56,9 +56,8 @@ class KlartraumStand {
     }
   }
 
-  Future<bool> speichere() async =>
-      (await SharedPreferences.getInstance()).setString(
-          _key, jsonEncode({'fertig': fertig, 'zuletzt': zuletzt}));
+  Future<bool> speichere() async => (await SharedPreferences.getInstance())
+      .setString(_key, jsonEncode({'fertig': fertig, 'zuletzt': zuletzt}));
 }
 
 /// One morning. There is one entry a day, its id is the day.
@@ -152,8 +151,8 @@ class KlartraumStatistik {
       wochen.add([g, e, k]);
     }
     for (var d = tage.containsKey(klartraumTagKey(heute)) ? 0 : 1;
-        tage.containsKey(klartraumTagKey(
-            DateTime(heute.year, heute.month, heute.day - d)));
+        tage.containsKey(
+            klartraumTagKey(DateTime(heute.year, heute.month, heute.day - d)));
         d++) {
       serie++;
     }
@@ -173,5 +172,6 @@ class KlartraumStatistik {
   /// Technique to nights and lucid nights.
   final Map<String, List<int>> proTechnik = {};
 
-  int get prozentErinnert => gesamt == 0 ? 0 : (erinnert * 100 / gesamt).round();
+  int get prozentErinnert =>
+      gesamt == 0 ? 0 : (erinnert * 100 / gesamt).round();
 }

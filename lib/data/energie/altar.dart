@@ -27,12 +27,12 @@ const altarRaeume = [
       [.17, .645, .83, .645, 1.03, .845, -.03, .845]),
   AltarRaum('gewoelbe', 'Steingewölbe',
       [.18, .675, .82, .675, 1.01, .895, -.01, .895]),
-  AltarRaum('garten', 'Wintergarten',
-      [.19, .655, .81, .655, 1.02, .865, -.02, .865]),
+  AltarRaum(
+      'garten', 'Wintergarten', [.19, .655, .81, .655, 1.02, .865, -.02, .865]),
 ];
 
-AltarRaum altarRaum(String id) => altarRaeume.firstWhere((r) => r.id == id,
-    orElse: () => altarRaeume.first);
+AltarRaum altarRaum(String id) =>
+    altarRaeume.firstWhere((r) => r.id == id, orElse: () => altarRaeume.first);
 
 enum AltarArt {
   kerze('Stumpenkerze', .16, wachs: [.2, .97]),
@@ -46,7 +46,8 @@ enum AltarArt {
   tuch('Tuch', 0),
   foto('Eigenes Foto', .19);
 
-  const AltarArt(this.titel, this.hoehe, {this.wachs = const [], this.fuss = .88});
+  const AltarArt(this.titel, this.hoehe,
+      {this.wachs = const [], this.fuss = .88});
   final String titel;
 
   /// Real height in metres.

@@ -7,8 +7,7 @@ import 'package:weltenbibliothek/services/energie/klartraum_kurs.dart';
 
 KlartraumNacht _nacht(String tag,
         {bool erinnert = true, bool klar = false, String technik = 'keine'}) =>
-    KlartraumNacht(
-        tag: tag, erinnert: erinnert, klar: klar, technik: technik);
+    KlartraumNacht(tag: tag, erinnert: erinnert, klar: klar, technik: technik);
 
 void main() {
   test('thirty different lessons with text and two exercises', () {

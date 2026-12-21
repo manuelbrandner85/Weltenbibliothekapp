@@ -246,8 +246,7 @@ class _QigongScreenState extends State<QigongScreen> {
             UebungsKnopf(
               'Einzeln üben',
               icon: Icons.timer,
-              onTap: () =>
-                  _oeffne(u.name, [_schritt(u, (u.ein + u.aus) * 8)]),
+              onTap: () => _oeffne(u.name, [_schritt(u, (u.ein + u.aus) * 8)]),
             ),
           ]),
       ];

@@ -325,8 +325,8 @@ class _SigilleNeuScreenState extends State<SigilleNeuScreen> {
     }
     await _wunsch.fertig();
     if (!mounted) return;
-    unawaited(Navigator.pushReplacement<void, void>(context,
-        MaterialPageRoute<void>(builder: (_) => SigilleScreen(s))));
+    unawaited(Navigator.pushReplacement<void, void>(
+        context, MaterialPageRoute<void>(builder: (_) => SigilleScreen(s))));
   }
 
   @override
@@ -700,8 +700,8 @@ class _SigilleScreenState extends State<SigilleScreen> {
             ChoiceChip(
               label: Text(e.titel),
               selected: _s.ergebnis == e,
-              onSelected: (_) => _sichere(
-                  _s.mit(ergebnis: e, rueckblick: _rueck.text.trim())),
+              onSelected: (_) =>
+                  _sichere(_s.mit(ergebnis: e, rueckblick: _rueck.text.trim())),
             ),
         ]),
         const SizedBox(height: 10),

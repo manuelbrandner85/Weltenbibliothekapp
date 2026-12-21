@@ -36,8 +36,7 @@ class AltarBilder {
       {int? breite, bool leuchtet = false}) {
     final da = _da[name];
     if (da != null) return Future.value(da);
-    return _unterwegs[name] ??=
-_lade(name, breite, leuchtet).whenComplete(() {
+    return _unterwegs[name] ??= _lade(name, breite, leuchtet).whenComplete(() {
       unawaited(_unterwegs.remove(name));
     });
   }
@@ -87,7 +86,7 @@ _lade(name, breite, leuchtet).whenComplete(() {
     }
     return rechts < 0
         ? null
-        : ui.Rect.fromLTRB(links.toDouble(), oben.toDouble(), rechts + 1.0,
-            unten + 1.0);
+        : ui.Rect.fromLTRB(
+            links.toDouble(), oben.toDouble(), rechts + 1.0, unten + 1.0);
   }
 }

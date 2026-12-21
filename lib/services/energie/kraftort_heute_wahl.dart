@@ -20,8 +20,7 @@ class NaherKraftort {
 }
 
 /// The [anzahl] nearest places, nearest first.
-List<NaherKraftort> naheKraftorte(
-    List<KartenOrt> orte, double lat, double lng,
+List<NaherKraftort> naheKraftorte(List<KartenOrt> orte, double lat, double lng,
     {int anzahl = 6}) {
   final alle = [
     for (final o in orte)
@@ -45,9 +44,9 @@ NaherKraftort? kraftortVorschlag(
       if (n.km <= kraftortTagesausflug) n,
   ];
   final liste = kurz.isEmpty ? auswahl.take(2).toList() : kurz;
-  final nr = DateTime.utc(tag.year, tag.month, tag.day)
-          .millisecondsSinceEpoch ~/
-      Duration.millisecondsPerDay;
+  final nr =
+      DateTime.utc(tag.year, tag.month, tag.day).millisecondsSinceEpoch ~/
+          Duration.millisecondsPerDay;
   return liste[nr % liste.length];
 }
 

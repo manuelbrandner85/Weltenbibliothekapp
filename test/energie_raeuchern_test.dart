@@ -91,8 +91,8 @@ void main() {
 
   test('das Ritual lüftet und löscht am Ende, Kohle nur bei Harz', () {
     for (final kohle in [true, false]) {
-      final r = raeucherRitual(
-          Absicht.dank, mischeFuer(Absicht.dank, kohle: kohle));
+      final r =
+          raeucherRitual(Absicht.dank, mischeFuer(Absicht.dank, kohle: kohle));
       expect(r.any((s) => s.titel == 'Kohle anzünden'), kohle);
       expect(r[r.length - 2].titel, 'Weit lüften');
       expect(r.last.titel, 'Glut löschen');
@@ -102,8 +102,8 @@ void main() {
   test('Vorrat und Mischungen bleiben', () async {
     expect(await RaeuchernAblage.setVorrat({'salbei', 'gibtsnicht'}), isTrue);
     expect(await RaeuchernAblage.vorrat(), {'salbei'});
-    final m = GemerkteMischung(DateTime(2026, 12, 21), Absicht.ruhe,
-        mischeFuer(Absicht.ruhe));
+    final m = GemerkteMischung(
+        DateTime(2026, 12, 21), Absicht.ruhe, mischeFuer(Absicht.ruhe));
     expect(await RaeuchernAblage.merke(m), isTrue);
     final alle = await RaeuchernAblage.mischungen();
     expect(alle.single.absicht, Absicht.ruhe);
@@ -129,13 +129,11 @@ void main() {
         (t) => _zeig(t, RaeuchernScreen(reiter: i)));
   }
 
-  testWidgets('das Ritual öffnet erst nach der Sicherheitsprüfung',
-      (t) async {
+  testWidgets('das Ritual öffnet erst nach der Sicherheitsprüfung', (t) async {
     await _zeig(
         t,
         RaeucherRitualScreen(
-            absicht: Absicht.klaeren,
-            mischung: mischeFuer(Absicht.klaeren)));
+            absicht: Absicht.klaeren, mischung: mischeFuer(Absicht.klaeren)));
     await _tipp(t, find.text('Ritual öffnen'));
     expect(find.text('Starten'), findsNothing);
     for (final p in raeucherPruefung) {

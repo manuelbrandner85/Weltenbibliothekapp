@@ -86,8 +86,8 @@ class _ZeichenEintragScreenState extends State<ZeichenEintragScreen> {
       helpText: 'Um wie viel Uhr?',
     );
     if (uhr == null || !mounted) return;
-    setState(() => _am =
-        DateTime(tag.year, tag.month, tag.day, uhr.hour, uhr.minute));
+    setState(() =>
+        _am = DateTime(tag.year, tag.month, tag.day, uhr.hour, uhr.minute));
   }
 
   Future<void> _speichere() async {

@@ -6,9 +6,9 @@ import 'ayurveda_fragen.dart';
 
 const _charaka = 'https://www.carakasamhitaonline.com/index.php';
 
-const ayurvedaMerkmale =
-    AktenQuelle('Charaka Samhita, Vimana Sthana 8 (englisch)',
-        '$_charaka/Rogabhishagjitiya_Vimana');
+const ayurvedaMerkmale = AktenQuelle(
+    'Charaka Samhita, Vimana Sthana 8 (englisch)',
+    '$_charaka/Rogabhishagjitiya_Vimana');
 const _geschmack = AktenQuelle(
     'Charaka Samhita: Die sechs Geschmäcker (englisch)', '$_charaka/Rasa');
 const _jahr = AktenQuelle('Charaka Samhita, Sutra Sthana 6 (englisch)',
@@ -245,8 +245,8 @@ const ayurvedaWissen = <AyurvedaKapitel>[
         'Schleim. In der Naturwissenschaft findet sich dafür keine '
         'Grundlage.',
     [
-      AktenQuelle('Wikipedia: Dosha (englisch)',
-          'https://en.wikipedia.org/wiki/Dosha'),
+      AktenQuelle(
+          'Wikipedia: Dosha (englisch)', 'https://en.wikipedia.org/wiki/Dosha'),
       _wiki,
     ],
   ),

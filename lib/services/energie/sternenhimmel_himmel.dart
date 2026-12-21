@@ -53,11 +53,8 @@ class Himmel {
     final m = praezession(jahr);
     final sterne = [
       for (final s in urhimmelSterne)
-        HimmelsStern(
-            s.nr,
-            _zumOrt(s.richtung(jahr, m), breite, sternzeit),
-            s.groesse,
-            sternFarbe(s.farbe)),
+        HimmelsStern(s.nr, _zumOrt(s.richtung(jahr, m), breite, sternzeit),
+            s.groesse, sternFarbe(s.farbe)),
     ];
     final koerper = <HimmelsKoerper>[];
     alleOrte(utc).forEach((k, o) {
@@ -163,8 +160,7 @@ class HimmelsTreffer {
 /// the named stars, then the figure whose star is closest. [naehe] is the
 /// reach of a finger in degrees.
 HimmelsTreffer? himmelsTreffer(Himmel h, Richtung d, double naehe) {
-  double winkel(Richtung r) =>
-      math.acos(punkt(d, r).clamp(-1.0, 1.0)) / _rad;
+  double winkel(Richtung r) => math.acos(punkt(d, r).clamp(-1.0, 1.0)) / _rad;
   String? naechster;
   var bester = naehe * 1.3;
   for (final k in h.koerper) {

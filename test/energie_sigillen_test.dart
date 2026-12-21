@@ -85,7 +85,8 @@ void main() {
           bilder.add('$z');
         }
         expect(bilder.length, greaterThan(5), reason: '$satz $art');
-        expect('${sigillenZeichen(b, art, 3)}', '${sigillenZeichen(b, art, 3)}');
+        expect(
+            '${sigillenZeichen(b, art, 3)}', '${sigillenZeichen(b, art, 3)}');
       }
     }
   });
