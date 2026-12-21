@@ -5,10 +5,10 @@ import 'package:weltenbibliothek/screens/energie/ausbau/inneres_kind_screen.dart
 import 'package:weltenbibliothek/screens/energie/ausbau/inneres_kind_sitzung_screen.dart';
 import 'package:weltenbibliothek/services/energie/inneres_kind_gespraech.dart';
 
-import 'werkstatt/shot.dart';
+import 'energie_shot.dart';
 
 void main() {
-  setUpAll(() => werkstattSetUp(prefs: {
+  setUpAll(() => energieSetUp('inneres_kind', prefs: {
         'inneres_kind_briefe_v1':
             '[{"id":"1","am":"2026-12-20T20:00:00.000Z","alter":7,"text":"Ich bin es, du, nur viele Jahre später."}]',
         'inneres_kind_gespraeche_v1':
@@ -17,16 +17,16 @@ void main() {
 
   testWidgets(
       'start',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t, 'energie_inneres_kind_start', const InneresKindScreen(),
           height: 6400));
   testWidgets(
       'question',
-      (t) => werkstattShot(t, 'energie_inneres_kind_frage',
+      (t) => energieShot(t, 'energie_inneres_kind_frage',
           SitzungScreen(inneresKindSitzungen[1])));
   testWidgets(
       'choice',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t,
           'energie_inneres_kind_wahl',
           SitzungScreen(
@@ -47,7 +47,7 @@ void main() {
           )));
   testWidgets(
       'letter',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t, 'energie_inneres_kind_brief', const KindBriefScreen(),
           height: 3200));
 }

@@ -7,10 +7,10 @@ import 'package:weltenbibliothek/screens/energie/ausbau/klartraum_statistik_scre
 import 'package:weltenbibliothek/screens/energie/ausbau/klartraum_tag_screen.dart';
 import 'package:weltenbibliothek/services/energie/klartraum_kurs.dart';
 
-import 'werkstatt/shot.dart';
+import 'energie_shot.dart';
 
 void main() {
-  setUpAll(() => werkstattSetUp(prefs: {
+  setUpAll(() => energieSetUp('klartraum', prefs: {
         'klartraum_kurs_v1': '{"fertig":8,"zuletzt":"2026-12-20"}',
         'klartraum_erinnerung_an': true,
         'klartraum_naechte_v1':
@@ -19,29 +19,29 @@ void main() {
 
   testWidgets(
       'course',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t, 'energie_klartraum_kurs', const KlartraumScreen(),
           height: 7600));
   testWidgets(
       'lesson',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t, 'energie_klartraum_lektion', const KlartraumTagScreen(9)));
   testWidgets(
       'technique',
-      (t) => werkstattShot(t, 'energie_klartraum_technik',
+      (t) => energieShot(t, 'energie_klartraum_technik',
           KlartraumTechnikScreen(klartraumTechniken.first)));
   testWidgets(
       'morning',
-      (t) => werkstattShot(t, 'energie_klartraum_morgen',
+      (t) => energieShot(t, 'energie_klartraum_morgen',
           KlartraumMorgenScreen(jetzt: DateTime(2026, 12, 21, 7)),
           height: 3000));
   testWidgets(
       'reminders',
-      (t) => werkstattShot(t, 'energie_klartraum_erinnerung',
+      (t) => energieShot(t, 'energie_klartraum_erinnerung',
           const KlartraumErinnerungScreen()));
   testWidgets(
       'statistics',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t,
           'energie_klartraum_statistik',
           KlartraumStatistikScreen(KlartraumStatistik([

@@ -7,7 +7,7 @@ import 'package:weltenbibliothek/screens/energie/ausbau/zeichen_lexikon_screen.d
 import 'package:weltenbibliothek/screens/energie/ausbau/zeichen_screen.dart';
 import 'package:weltenbibliothek/services/energie/zeichen_muster.dart';
 
-import 'werkstatt/shot.dart';
+import 'energie_shot.dart';
 
 ZeichenEintrag _z(int i) => ZeichenEintrag(
       id: '$i',
@@ -18,23 +18,23 @@ ZeichenEintrag _z(int i) => ZeichenEintrag(
     );
 
 void main() {
-  setUpAll(() => werkstattSetUp(prefs: {
+  setUpAll(() => energieSetUp('zeichen', prefs: {
         'zeichen_alltag_v1':
             jsonEncode([for (var i = 0; i < 16; i++) _z(i).toJson()]),
       }));
 
   testWidgets(
       'start',
-      (t) => werkstattShot(t, 'energie_zeichen_start', const ZeichenScreen(),
+      (t) => energieShot(t, 'energie_zeichen_start', const ZeichenScreen(),
           height: 6000));
   testWidgets(
       'entry',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t, 'energie_zeichen_eintrag', ZeichenEintragScreen(eintrag: _z(1)),
           height: 3200));
   testWidgets(
       'lexicon',
-      (t) => werkstattShot(
+      (t) => energieShot(
           t, 'energie_zeichen_lexikon', const ZeichenLexikonScreen(),
           height: 3200));
 }
