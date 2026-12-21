@@ -304,6 +304,7 @@ const taichiFolge = <QigongUebung>[
     lehre: 'Übt das Gleichgewicht.',
     achtung: 'Stell dich neben eine Wand oder einen Stuhl. Es reicht, wenn '
         'nur die Ferse abhebt.',
+    bild: 'hahn',
   ),
   QigongUebung(
     id: 'abschluss',

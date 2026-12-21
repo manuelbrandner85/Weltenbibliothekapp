@@ -3,6 +3,14 @@
 import '../akten/akten_modell.dart';
 
 const qigongBilder = <String, AktenBild>{
+  'hahn': AktenBild(
+    datei: 'energie/qigong/hahn.webp',
+    breite: 795,
+    hoehe: 1172,
+    text: 'Großmeister Yang Zhen Duo in der Haltung „Der goldene Hahn“.',
+    herkunft: 'Foto: Yang Jun, GFDL, Wikimedia Commons',
+    url: 'https://commons.wikimedia.org/wiki/File:Yang_Zhen_Duo.jpg',
+  ),
   'b1_himmel': AktenBild(
     datei: 'energie/qigong/b1_himmel.webp',
     breite: 1345,
