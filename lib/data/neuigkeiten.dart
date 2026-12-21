@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-21-02",
+      "titel": "Freunde und Direktnachrichten",
+      "items": [
+        {
+          "titel": "Freunden direkt schreiben",
+          "was": "Füge Freunde hinzu und schreib ihnen allein oder in einer eigenen Gruppe. Mit Sprachnachrichten, Bildern, Häkchen und Anruf aus dem Gespräch.",
+          "wo": "Startseite, Freunde",
+          "foto": "materie_telefon"
+        },
+        {
+          "titel": "Du bestimmst, wer dich erreicht",
+          "was": "Lege fest, wer dir schreiben und dich anrufen darf: alle, nur Freunde oder niemand. Die Online-Anzeige lässt sich abschalten.",
+          "wo": "Startseite, Freunde",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Repariert",
+          "was": "Tippgeräusche, Bildanalyse und die Prüfung von Krypto-Adressen gehen wieder. Tote Links führen jetzt zu Seiten, die es gibt.",
+          "wo": "In der ganzen App",
+          "foto": "materie_recherche"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-01",
       "titel": "Tiefer graben",
       "items": [
