@@ -1,5 +1,5 @@
-// Read along: the recording plays, the transcript follows it, and a tap on
-// a line jumps to that moment.
+// Read along: the recording plays, the transcript follows it word by word,
+// and a tap on a line or on the tape's level bars jumps to that moment.
 
 import 'dart:async';
 
@@ -7,6 +7,7 @@ import 'package:video_player/video_player.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/tresor/tresor_hoeren.dart';
 import '../../../data/tresor/tresor_interaktiv.dart';
 import '../../../data/tresor/tresor_modell.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
@@ -32,6 +33,11 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
   String? _fehler;
   late double _sekunde = widget.startSekunde;
   int _aktuell = -1;
+
+  /// Word of the current line being spoken, estimated; -1 for none.
+  int _wort = -1;
+  List<double> _pegel = const [];
+  double _pegelDauer = -1;
   bool _folgen = true;
 
   /// The text shows in German; the original only when asked for.
@@ -45,6 +51,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
   void initState() {
     super.initState();
     _aktuell = tresorAbschnittBei(_teile, _sekunde);
+    _wort = _wortBei(_aktuell, _sekunde);
     final url = widget.akte.medienUrl;
     if (widget.abspielen && url != null) unawaited(_starten(url));
   }
@@ -64,19 +71,54 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
     }
   }
 
+  /// Length of the tape: from the player, or estimated from the text.
+  double get _dauer {
+    final p = _player;
+    if (p != null && p.value.isInitialized && p.value.duration > Duration.zero) {
+      return p.value.duration.inMilliseconds / 1000;
+    }
+    return tresorDauerSchaetzung(_teile);
+  }
+
+  int _wortBei(int i, double s) => i < 0
+      ? -1
+      : tresorWortBei(_teile[i].anzeige(original: _original), _teile[i].sekunde,
+          tresorAbschnittEnde(_teile, i, _dauer), s);
+
   void _zeit() {
     final p = _player;
     if (p == null || !mounted) return;
     final s = p.value.position.inMilliseconds / 1000;
     final i = tresorAbschnittBei(_teile, s);
+    final w = _wortBei(i, s);
     if (i != _aktuell) {
       setState(() {
         _sekunde = s;
         _aktuell = i;
+        _wort = w;
       });
       if (_folgen) _zeigeZeile(i);
-    } else if ((s - _sekunde).abs() > 0.9) {
-      setState(() => _sekunde = s);
+    } else if (w != _wort || (s - _sekunde).abs() > 0.25) {
+      setState(() {
+        _sekunde = s;
+        _wort = w;
+      });
+    }
+  }
+
+  /// Jumps to [s] seconds, from the level bars.
+  void _springeZu(double s) {
+    final p = _player;
+    final i = tresorAbschnittBei(_teile, s);
+    setState(() {
+      _sekunde = s;
+      _aktuell = i;
+      _wort = _wortBei(i, s);
+      _folgen = true;
+    });
+    if (i >= 0) _zeigeZeile(i);
+    if (p != null && p.value.isInitialized) {
+      unawaited(p.seekTo(Duration(milliseconds: (s * 1000).round())));
     }
   }
 
@@ -92,6 +134,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
     setState(() {
       _aktuell = i;
       _sekunde = _teile[i].sekunde;
+      _wort = 0;
       _folgen = true;
     });
     if (p != null && p.value.isInitialized) {
@@ -110,7 +153,10 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
 
   void _sprache(bool original) {
     if (original == _original) return;
-    setState(() => _original = original);
+    setState(() {
+      _original = original;
+      _wort = _wortBei(_aktuell, _sekunde);
+    });
     // Lines change their height, so bring the current one back into view.
     if (_folgen && _aktuell > 0) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -157,9 +203,12 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
               child: Text(
                   _hatDeutsch && !_original
                       ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
-                          'Tippe auf eine Zeile, um dorthin zu springen.'
-                      : 'Text der Aufnahme auf $sprache. '
-                          'Tippe auf eine Zeile, um dorthin zu springen.',
+                          'Tippe auf eine Zeile oder auf das Tonband, um '
+                          'dorthin zu springen.'
+                      : 'Text der Aufnahme auf $sprache. Tippe auf eine '
+                          'Zeile oder auf das Tonband, um dorthin zu '
+                          'springen. Das hervorgehobene Wort ist nach der '
+                          'Zeit geschätzt.',
                   style: verborgenSub),
             ),
             IconButton(
@@ -217,15 +266,49 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                       fontFeatures: const [FontFeature.tabularFigures()],
                       color: an ? verborgenGold : null)),
             ),
-            Expanded(
-              child: Text(text,
-                  style: verborgenText.copyWith(
-                      color: an ? Colors.white : const Color(0xFFCFCBD3),
-                      fontWeight: an ? FontWeight.w600 : FontWeight.w400)),
-            ),
+            Expanded(child: _text(text, an)),
           ]),
         ),
       ),
+    );
+  }
+
+  Widget _text(String text, bool an) {
+    final stil = verborgenText.copyWith(
+        color: an ? Colors.white : const Color(0xFFCFCBD3),
+        fontWeight: an ? FontWeight.w600 : FontWeight.w400);
+    final stellen = tresorWortStellen(text);
+    if (!an || _wort < 0 || _wort >= stellen.length) {
+      return Text(text, style: stil);
+    }
+    final (von, bis) = stellen[_wort];
+    return Text.rich(
+        TextSpan(children: [
+          TextSpan(text: text.substring(0, von)),
+          TextSpan(
+              text: text.substring(von, bis),
+              style: const TextStyle(
+                  color: Color(0xFF1A140D),
+                  backgroundColor: verborgenGold)),
+          TextSpan(text: text.substring(bis)),
+        ]),
+        style: stil);
+  }
+
+  /// The tape's level bars; computed from the transcript, see [tresorPegel].
+  Widget _band(bool bereit) {
+    final dauer = _dauer;
+    if (dauer != _pegelDauer) {
+      _pegelDauer = dauer;
+      _pegel = tresorPegel(_teile, dauer, 64);
+    }
+    return TresorWellenform(
+      pegel: _pegel,
+      anteil: dauer <= 0 ? 0 : (_sekunde / dauer).clamp(0.0, 1.0).toDouble(),
+      dauer: dauer,
+      onSprung: bereit || !widget.abspielen
+          ? (a) => _springeZu(a * dauer)
+          : null,
     );
   }
 
@@ -276,6 +359,9 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
               : Icons.play_arrow_rounded),
         ),
         Text(tresorZeitText(_sekunde), style: verborgenSub),
+        if (_teile.isNotEmpty)
+          Expanded(child: _band(bereit))
+        else
         Expanded(
           child: Slider(
             value: dauer <= 0 ? 0 : _sekunde.clamp(0, dauer).toDouble(),
@@ -289,8 +375,91 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                   },
           ),
         ),
-        Text(dauer <= 0 ? '' : tresorZeitText(dauer), style: verborgenSub),
+        Text(
+            dauer <= 0
+                ? (_teile.isEmpty ? '' : tresorZeitText(_dauer))
+                : tresorZeitText(dauer),
+            style: verborgenSub),
       ]),
     ]);
   }
+}
+
+/// Level bars of a tape: played part in gold, the rest grey. Tap or drag
+/// to jump; works as a slider for screen readers too.
+class TresorWellenform extends StatelessWidget {
+  const TresorWellenform(
+      {super.key,
+      required this.pegel,
+      required this.anteil,
+      required this.dauer,
+      this.onSprung});
+  final List<double> pegel;
+  final double anteil;
+  final double dauer;
+  final ValueChanged<double>? onSprung;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+        void setze(Offset p) =>
+            onSprung?.call((p.dx / c.maxWidth).clamp(0.0, 1.0).toDouble());
+        final schritt = dauer <= 0 ? 0.05 : (10 / dauer).clamp(0.01, 0.5);
+        return Semantics(
+          slider: true,
+          label: 'Tonband',
+          value: tresorZeitText(anteil * dauer),
+          increasedValue:
+              tresorZeitText((anteil + schritt).clamp(0.0, 1.0) * dauer),
+          decreasedValue:
+              tresorZeitText((anteil - schritt).clamp(0.0, 1.0) * dauer),
+          onIncrease: onSprung == null
+              ? null
+              : () => onSprung!((anteil + schritt).clamp(0.0, 1.0).toDouble()),
+          onDecrease: onSprung == null
+              ? null
+              : () => onSprung!((anteil - schritt).clamp(0.0, 1.0).toDouble()),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapDown: onSprung == null ? null : (d) => setze(d.localPosition),
+            onHorizontalDragUpdate:
+                onSprung == null ? null : (d) => setze(d.localPosition),
+            child: SizedBox(
+              height: 48,
+              width: double.infinity,
+              child: CustomPaint(painter: _Band(pegel, anteil)),
+            ),
+          ),
+        );
+      });
+}
+
+class _Band extends CustomPainter {
+  const _Band(this.pegel, this.anteil);
+  final List<double> pegel;
+  final double anteil;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (pegel.isEmpty) return;
+    final breite = size.width / pegel.length;
+    final mitte = size.height / 2;
+    final gold = Paint()..color = verborgenGold;
+    final grau = Paint()..color = const Color(0x66FFFFFF);
+    for (var i = 0; i < pegel.length; i++) {
+      final h = (pegel[i] * (size.height - 6)).clamp(2.0, size.height);
+      final x = i * breite + breite * 0.18;
+      final r = RRect.fromRectAndRadius(
+          Rect.fromLTWH(x, mitte - h / 2, breite * 0.64, h),
+          const Radius.circular(2));
+      canvas.drawRRect(r, (i + 0.5) / pegel.length <= anteil ? gold : grau);
+    }
+    final kx = anteil * size.width;
+    canvas.drawLine(Offset(kx, 0), Offset(kx, size.height),
+        Paint()
+          ..color = Colors.white
+          ..strokeWidth = 2);
+  }
+
+  @override
+  bool shouldRepaint(_Band old) => old.anteil != anteil || old.pegel != pegel;
 }

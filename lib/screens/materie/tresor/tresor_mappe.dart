@@ -7,12 +7,16 @@ import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../data/tresor/tresor_heft.dart';
 import '../../../data/tresor/tresor_look.dart';
 import '../../../data/tresor/tresor_modell.dart';
 import '../../../services/tresor_ton.dart';
 import '../../../widgets/cinematic/wb_remote_asset.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_remote_picture.dart';
+import 'tresor_hoeren_screen.dart';
+import 'tresor_lupe.dart';
+import 'tresor_markier_text.dart';
 import 'tresor_raum.dart';
 
 /// Off in tests: photos from the net are replaced by their stand-in.
@@ -71,7 +75,13 @@ class TresorTinte extends StatelessWidget {
         children: [
           Text(titel, style: _tinteTitel),
           const SizedBox(height: 6),
-          Text(text, style: _tinteText),
+          // Markable inside a file; plain text anywhere else.
+          TresorMarkierText(text,
+              stil: _tinteText,
+              ort: tresorOrtKurz(titel),
+              ortTitel: titel == 'Im Original' || titel == 'Auf Deutsch'
+                  ? 'Original · $titel'
+                  : 'Kurzfassung · $titel'),
         ],
       );
 }
@@ -169,7 +179,17 @@ class TresorFoto extends StatelessWidget {
             height: 210,
             width: double.infinity,
             child: Semantics(
-                image: true, label: 'Foto zu: ${akte.titel}', child: bild),
+              image: true,
+              button: true,
+              label: 'Foto zu: ${akte.titel}. Zum Vergrößern tippen.',
+              child: GestureDetector(
+                onTap: () => verborgenGeh(
+                    context,
+                    TresorLupeScreen(akte.titel, akte.bildUrl,
+                        nachweis: akte.bildQuelle)),
+                child: bild,
+              ),
+            ),
           ),
         ),
         const Positioned(
@@ -249,6 +269,15 @@ List<String> tresorSeitenSchnitt(String text, TextStyle stil, double breite,
   return seiten;
 }
 
+/// One page: its words and where they stand in the chapter.
+class _Seite {
+  const _Seite(this.titel, this.text, this.quelle, this.versatz);
+  final String titel;
+  final String text;
+  final String quelle;
+  final int versatz;
+}
+
 /// Sheets to turn. Wipe, or use the buttons below.
 class TresorBlaettern extends StatefulWidget {
   const TresorBlaettern(this.kapitel, {super.key, this.startSeite = 0});
@@ -309,6 +338,19 @@ class _TresorBlaetternState extends State<TresorBlaettern>
     }
   }
 
+  /// Opens the page the notebook asked for, once.
+  void _springe(BuildContext context, List<_Seite> seiten) {
+    final ziel = tresorSprung;
+    final akte = TresorAkteBezug.von(context);
+    if (ziel == null || akte == null || ziel.akteId != akte.id) return;
+    final i = seiten.indexWhere((s) =>
+        tresorOrtKapitel(s.titel) == ziel.ort &&
+        ziel.start < s.versatz + s.text.length);
+    if (i < 0) return;
+    tresorSprung = null;
+    _seite = i;
+  }
+
   @override
   Widget build(BuildContext context) {
     final hoehe =
@@ -319,17 +361,25 @@ class _TresorBlaetternState extends State<TresorBlaettern>
     return LayoutBuilder(builder: (context, c) {
       const rand = EdgeInsets.fromLTRB(20, 18, 20, 12);
       final kopf = skala.scale(17) * 1.4 + 10;
-      final seiten = <TresorKapitel>[
-        for (final k in widget.kapitel)
-          for (final t in tresorSeitenSchnitt(
-              k.text,
-              schrift,
-              c.maxWidth - rand.horizontal,
-              math.max(80, hoehe - rand.vertical - kopf),
-              skala))
-            TresorKapitel(k.titel, t),
-      ];
+      final seiten = <_Seite>[];
+      for (final k in widget.kapitel) {
+        final quelle = k.text.trim();
+        var lauf = 0;
+        for (final t in tresorSeitenSchnitt(
+            k.text,
+            schrift,
+            c.maxWidth - rand.horizontal,
+            math.max(80, hoehe - rand.vertical - kopf),
+            skala)) {
+          // Where the page stands in its chapter, for the marker pen.
+          final at = quelle.indexOf(t, lauf);
+          final versatz = at < 0 ? lauf : at;
+          seiten.add(_Seite(k.titel, t, quelle, versatz));
+          lauf = versatz + t.length;
+        }
+      }
       if (seiten.isEmpty) return const SizedBox.shrink();
+      _springe(context, seiten);
       final n = seiten.length;
       final jetzt = _seite.clamp(0, n - 1);
       Widget blatt(int i) => SizedBox(
@@ -355,7 +405,13 @@ class _TresorBlaetternState extends State<TresorBlaettern>
                             maxHeight: double.infinity,
                             child: SizedBox(
                               width: double.infinity,
-                              child: Text(seiten[i].text, style: schrift),
+                              child: TresorMarkierText(seiten[i].text,
+                                  stil: schrift,
+                                  ort: tresorOrtKapitel(seiten[i].titel),
+                                  ortTitel:
+                                      'Ganze Geschichte · ${seiten[i].titel}',
+                                  quelle: seiten[i].quelle,
+                                  versatz: seiten[i].versatz),
                             ),
                           ),
                         ),
@@ -425,9 +481,16 @@ class _TresorBlaetternState extends State<TresorBlaettern>
 /// left like a book.
 class TresorMappenDeckel extends StatefulWidget {
   const TresorMappenDeckel(
-      {super.key, required this.titel, required this.child, this.stand});
+      {super.key,
+      required this.titel,
+      required this.child,
+      this.stand,
+      this.akte});
   final String titel;
   final Widget child;
+
+  /// The file inside: makes its texts markable and offers to listen to it.
+  final TresorAkte? akte;
 
   /// Fixed moment between 0 and 1 for preview pictures.
   final double? stand;
@@ -441,6 +504,9 @@ class _TresorMappenDeckelState extends State<TresorMappenDeckel>
   late final _auf = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1500));
   bool _gestartet = false;
+
+  /// Near the end of the page the listen button steps aside.
+  bool _amEnde = false;
 
   @override
   void initState() {
@@ -473,8 +539,43 @@ class _TresorMappenDeckelState extends State<TresorMappenDeckel>
   }
 
   @override
-  Widget build(BuildContext context) => Stack(fit: StackFit.expand, children: [
-        widget.child,
+  Widget build(BuildContext context) {
+    final akte = widget.akte;
+    return Stack(fit: StackFit.expand, children: [
+        if (akte == null)
+          widget.child
+        else
+          NotificationListener<ScrollMetricsNotification>(
+            onNotification: (n) {
+              if (n.depth == 0) _ende(n.metrics);
+              return false;
+            },
+            child: NotificationListener<ScrollUpdateNotification>(
+              onNotification: (n) {
+                if (n.depth == 0) _ende(n.metrics);
+                return false;
+              },
+              child: TresorAkteBezug(akte: akte, child: widget.child),
+            ),
+          ),
+        if (akte != null && _auf.isCompleted)
+          Positioned(
+            right: 16,
+            bottom: 16 + MediaQuery.paddingOf(context).bottom,
+            child: AnimatedSlide(
+              offset: _amEnde ? const Offset(0, 2) : Offset.zero,
+              duration: const Duration(milliseconds: 220),
+              child: FloatingActionButton.extended(
+                heroTag: null,
+                onPressed: () =>
+                    verborgenGeh(context, TresorHoerenScreen(akte)),
+                backgroundColor: verborgenGold,
+                foregroundColor: const Color(0xFF1A140D),
+                icon: const Icon(Icons.headphones),
+                label: const Text('Akte anhören'),
+              ),
+            ),
+          ),
         if (!_auf.isCompleted)
           ExcludeSemantics(
             child: GestureDetector(
@@ -509,6 +610,13 @@ class _TresorMappenDeckelState extends State<TresorMappenDeckel>
             ),
           ),
       ]);
+  }
+
+  void _ende(ScrollMetrics m) {
+    if (m.axis != Axis.vertical) return;
+    final ende = m.maxScrollExtent > 0 && m.extentAfter < 72;
+    if (ende != _amEnde) setState(() => _amEnde = ende);
+  }
 
   Widget _deckel() => AspectRatio(
         aspectRatio: 760 / 1347,
