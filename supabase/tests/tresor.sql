@@ -47,13 +47,16 @@ $$;
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
+\ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
 -- Every push runs all files again, in order.
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
+\ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
+\ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
 
 CREATE FUNCTION refused(p_sql text) RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
@@ -105,6 +108,14 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries WHERE image_url <> '' AND
     (image_url !~ '^https://upload\.wikimedia\.org/' OR image_credit = '')) = 0, 'pictures with credit';
   ASSERT (SELECT tgenabled FROM pg_trigger WHERE tgname = 'tresor_entries_notify') = 'O', 'notices are on again';
+END $$;
+
+-- v243: every new file tells its story, shows the other side and names a source.
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE sort BETWEEN 5000 AND 6999) = 102, 'files on power and Germany';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE sort BETWEEN 4000 AND 7999
+    AND (summary = '' OR story = '' OR analysis = '' OR counter = '' OR sources = '[]'::jsonb)) = 0, 'no gaps';
+  ASSERT (SELECT count(DISTINCT section) FROM tresor_entries WHERE sort BETWEEN 5000 AND 6999) >= 5, 'theme rooms';
 END $$;
 
 SET ROLE authenticated;
