@@ -474,10 +474,10 @@ class _WorldComparisonSection extends StatelessWidget {
                         color: wColor,
                         fontWeight: FontWeight.bold,
                         fontSize: 14)),
-                Text('$users Nutzer',
+                Text('Diese Woche $users ${users == 1 ? 'Person' : 'Personen'}',
                     style:
                         const TextStyle(color: Colors.white70, fontSize: 13)),
-                Text('$active heute aktiv',
+                Text('heute $active',
                     style: const TextStyle(color: Colors.white, fontSize: 13)),
               ],
             ),

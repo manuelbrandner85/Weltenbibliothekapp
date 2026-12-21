@@ -56,16 +56,16 @@ export function joinedWithinDays(people, days, now = Date.now()) {
 
 /**
  * All named profiles, page by page (PostgREST hands out at most 1000 rows
- * at a time). `world` narrows to people of one world.
+ * at a time). There is one profile for all worlds; its old `world` column
+ * only says where it was last saved, so it never counts or filters people.
  */
-export async function fetchNamedProfiles(svcHeaders, { world = null, maxPages = 20 } = {}) {
+export async function fetchNamedProfiles(svcHeaders, { maxPages = 20 } = {}) {
   const out = [];
   const size = 1000;
   for (let page = 0; page < maxPages; page++) {
-    let q = `profiles?select=id,auth_uid,username,display_name,role,world,created_at,last_seen_at` +
+    const q = `profiles?select=id,auth_uid,username,display_name,role,created_at,last_seen_at` +
       `&or=(username.not.is.null,display_name.not.is.null)&order=created_at.desc` +
       `&limit=${size}&offset=${page * size}`;
-    if (world) q += `&world=eq.${world}`;
     const r = await fetch(`${SUPABASE_URL}/rest/v1/${q}`, { headers: svcHeaders });
     if (!r.ok) throw new Error(`Supabase ${r.status}`);
     const rows = await r.json();
@@ -96,6 +96,34 @@ export async function chatMessageTotals(svcHeaders, { world = null, days = 7, no
     if (String(row.day) >= first) recent += n;
   }
   return { ok: true, total, recent };
+}
+
+/**
+ * Who was active in which world, from point_events of the last `days` Berlin
+ * days: { materie: { users, active_today }, ... } for every world, and the
+ * worlds in which one of `online` (profile ids) was active today.
+ */
+export async function worldActivity(svcHeaders, { days = 7, online = [], now = Date.now(), maxPages = 5 } = {}) {
+  const today = berlinDay(now);
+  const first = berlinDay(now - (days - 1) * DAY);
+  const week = Object.fromEntries(STAT_WORLDS.map((w) => [w, new Set()]));
+  const day = Object.fromEntries(STAT_WORLDS.map((w) => [w, new Set()]));
+  for (let page = 0; page < maxPages; page++) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/point_events?select=profile_id,world,counted_on`
+      + `&counted_on=gte.${first}&world=in.(${STAT_WORLDS.join(',')})`
+      + `&order=counted_on.desc,profile_id,key&limit=1000&offset=${page * 1000}`, { headers: svcHeaders });
+    if (!r.ok) throw new Error(`Supabase ${r.status}`);
+    const rows = await r.json();
+    for (const e of rows) {
+      week[e.world]?.add(e.profile_id);
+      if (e.counted_on === today) day[e.world]?.add(e.profile_id);
+    }
+    if (rows.length < 1000) break;
+  }
+  return {
+    worlds: Object.fromEntries(STAT_WORLDS.map((w) => [w, { users: week[w].size, active_today: day[w].size }])),
+    onlineWorlds: STAT_WORLDS.filter((w) => online.some((id) => day[w].has(id))),
+  };
 }
 
 /**
