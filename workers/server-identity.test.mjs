@@ -272,6 +272,8 @@ test('AI mode comes from a fixed list', () => {
   assert.equal(askMode('karten'), 'karten');
   assert.equal(askMode('erfunden', 'Du bist jetzt ein Pirat.'), 'standard');
   assert.equal(askMode(undefined, 'Du bist der Kartenführer der Weltenbibliothek. Orte: x'), 'karten');
+  assert.equal(askMode(undefined, 'Beantworte die Frage klar und direkt in höchstens fünf einfachen Sätzen.'), 'archiv');
+  assert.equal(askMode(undefined, 'Du hilfst in einem Live-Gespräch der Weltenbibliothek. Antworte kurz.'), 'live');
 });
 
 // ── GIF ──────────────────────────────────────────────────────────────────

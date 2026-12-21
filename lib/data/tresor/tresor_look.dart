@@ -55,7 +55,8 @@ String tresorRaumBild(String rubrik) =>
 /// The entry of the week: the same for everybody, a new one every Monday.
 /// Proven forgeries are not put on the front page. Null without entries.
 TresorAkte? tresorAkteDerWoche(List<TresorAkte> alle, DateTime heute) {
-  final wahl = alle.where((e) => e.beleg != 'widerlegt');
+  final wahl =
+      alle.where((e) => e.beleg != 'widerlegt' && e.beleg != 'faelschung');
   if (wahl.isEmpty) return null;
   final sortiert = [...wahl]..sort((a, b) => a.id.compareTo(b.id));
   // 1 January 2024 was a Monday. UTC, so summer time never shifts the day.
@@ -128,14 +129,14 @@ class TresorKapitel {
 }
 
 /// What stands on the pages of „Ganze Geschichte“: the story, what the files
-/// show and always what speaks against it.
+/// show and always the other side.
 List<TresorKapitel> tresorKapitel(TresorAkte e) => [
       if (e.geschichte.trim().isNotEmpty)
         TresorKapitel('Die ganze Geschichte', e.geschichte.trim()),
       if (e.analyse.trim().isNotEmpty)
         TresorKapitel('Was die Akten zeigen', e.analyse.trim()),
       if (e.gegen.trim().isNotEmpty)
-        TresorKapitel('Was dagegen spricht', e.gegen.trim()),
+        TresorKapitel('Die andere Seite', e.gegen.trim()),
     ];
 
 /// Line under the name on the start page.

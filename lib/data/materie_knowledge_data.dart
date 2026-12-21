@@ -123,7 +123,7 @@ In Italien starben von 1969 bis in die 1980er Jahre viele Menschen durch Bomben,
 
 Einer von ihnen, Vincenzo Vinciguerra, gestand 1984 den Anschlag von Peteano aus dem Jahr 1972, bei dem drei Carabinieri starben. Er sagte, Teile des Staates hätten die Täter gedeckt, um das Land durch Angst zu lenken. Dafür hat sich der Ausdruck „Strategie der Spannung“ eingebürgert.
 
-Dass einzelne Geheimdienstleute Spuren verwischten, stellten italienische Gerichte in mehreren Verfahren fest. Ob Gladio als Organisation an Anschlägen beteiligt war, ist dagegen umstritten. Der Historiker Daniele Ganser sieht deutliche Hinweise darauf. Andere Fachleute werfen ihm vor, aus Verbindungen einzelner Personen zu viel abzuleiten. Auch ein Handbuch der US-Armee, das oft als Beweis gilt, halten die USA für eine Fälschung des sowjetischen Geheimdienstes.
+Dass einzelne Geheimdienstleute Spuren verwischten, stellten italienische Gerichte in mehreren Verfahren fest. Ob Gladio als Organisation an Anschlägen beteiligt war, dazu gibt es mehrere Versionen. Der Historiker Daniele Ganser sieht deutliche Hinweise darauf. Andere Fachleute werfen ihm vor, aus Verbindungen einzelner Personen zu viel abzuleiten. Auch ein Handbuch der US-Armee, das oft als Beweis gilt, halten die USA für eine Fälschung des sowjetischen Geheimdienstes.
 
 ## Worauf du achten kannst
 Wenn du etwas über Gladio liest, frag dich bei jedem Satz: Geht es um die geheimen Netze selbst? Sie sind von Regierungen bestätigt. Oder geht es um Terror im Auftrag der NATO? Dafür müsste ein eigenes Dokument oder ein eigenes Urteil genannt werden.
@@ -154,7 +154,7 @@ Muss jemand Journalisten Befehle geben, damit sie alle ähnlich berichten? Der W
 ## Ein Beispiel aus dem Buch
 Die Autoren verglichen, wie US-Zeitungen über Morde an Geistlichen schrieben. Über einen in Polen getöteten Priester gab es weit mehr und viel empörtere Artikel als über zahlreiche getötete Geistliche in Ländern Lateinamerikas, die mit den USA verbündet waren.
 
-## Was dagegen gesagt wird
+## Die andere Seite
 Kritiker wenden ein, das Modell mache Journalisten zu willenlosen Rädchen. Große Enthüllungen wie Watergate oder die Akten von Edward Snowden kamen gerade durch Zeitungen ans Licht. Herman und Chomsky antworteten, sie beschrieben eine Neigung des Systems und keine lückenlose Kontrolle. Heute kommt etwas hinzu, das es 1988 nicht gab: Netzwerke, deren Rechenregeln bestimmen, was du überhaupt siehst.
 
 ## So kannst du es selbst ausprobieren

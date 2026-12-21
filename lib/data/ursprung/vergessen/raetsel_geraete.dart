@@ -59,7 +59,7 @@ final List<Fund> raetselGeraete = [
               'Danach hätte das Getriebe geklemmt.',
           'Das Team sagt selbst, dass die Scans nach 2000 Jahren im Meer '
               'täuschen können.',
-          'Umstritten'),
+          'Mehrere Versionen'),
       FundDeutung(
           'Eine Technik aus dem Nichts',
           'Vergleichbare Getriebe sind erst aus viel späterer Zeit '
@@ -67,7 +67,7 @@ final List<Fund> raetselGeraete = [
           'Cicero beschreibt ähnliche Geräte von Archimedes und '
               'Poseidonios. Bronze wurde meist eingeschmolzen, darum fehlt '
               'der Rest.',
-          'Widerlegt'),
+          'Offiziell bestritten'),
     ],
     quellen: const [
       FundQuelle('Freeth und andere 2021: Ein Modell des Kosmos',
@@ -136,7 +136,7 @@ final List<Fund> raetselGeraete = [
           'Durch verschieden große Löcher kann man peilen und Winkel '
               'schätzen.',
           'Jedes Stück ist anders groß, und es gibt keine Skala.',
-          'Unbewiesen'),
+          'Mehrere Versionen'),
       FundDeutung(
           'Strickhilfe für Handschuhe',
           'Mit Nachbauten lassen sich Finger von Handschuhen stricken.',
@@ -148,7 +148,7 @@ final List<Fund> raetselGeraete = [
           'Einige lagen in Münzschätzen. Mit den Löchern könnte man '
               'Münzen prüfen.',
           'Die Löcher passen von Stück zu Stück nicht zusammen.',
-          'Unbewiesen'),
+          'Mehrere Versionen'),
       FundDeutung(
           'Kultgegenstand',
           'Platon verband den Zwölfflächner mit dem Weltall. Manche '
@@ -182,7 +182,7 @@ final List<Fund> raetselGeraete = [
               'viel über den Himmel wussten.',
           'Ein Rohr oder eine zweite Linse wurde nie gefunden. Die '
               'Abbildung ist dafür zu schlecht.',
-          'Nicht belegt'),
+          'Offiziell bestritten'),
       FundDeutung(
           'Lupe oder Brennglas',
           'Layard fand so kleine Keilschrift, dass er selbst an eine Lupe '
@@ -227,7 +227,7 @@ final List<Fund> raetselGeraete = [
           'Das Stück ist zu schwer und fliegt nicht stabil. Nachbauten '
               'gleiten erst, wenn man ein Höhenleitwerk anbaut, das am '
               'Original fehlt.',
-          'Widerlegt'),
+          'Offiziell bestritten'),
       FundDeutung(
           'Falke für den Kult',
           'Der Falke steht für die Götter Horus und Re. Reliefs zeigen '
@@ -303,7 +303,7 @@ final List<Fund> raetselGeraete = [
           'Teile eines Fernrohrs',
           'Mit zwei guten Linsen ließe sich eines bauen.',
           'Man fand weder Rohr noch Text.',
-          'Nicht belegt'),
+          'Offiziell bestritten'),
       FundDeutung(
           'Schmuck, der zufällig vergrößert',
           'Einige sitzen in Silber, die Rückseite verdeckt. So taugt die '
@@ -374,7 +374,7 @@ final List<Fund> raetselGeraete = [
           'Die Form erinnert an eine Birne mit Glühfaden und Kabel.',
           'Die Inschrift erklärt das Bild. Reste von Glasbirnen, Draht '
               'oder Stromquellen gibt es in ganz Ägypten nicht.',
-          'Widerlegt'),
+          'Offiziell bestritten'),
       FundDeutung(
           'Schöpfung der Welt',
           'Der Gott steigt als Schlange aus dem Lotos. Die Hülle steht '

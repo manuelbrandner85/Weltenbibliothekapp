@@ -132,7 +132,7 @@ void main() {
       final f = verworfeneEntdeckungen
           .firstWhere((f) => find.text(f.titel).evaluate().isNotEmpty);
       await tester.tap(
-          find.text(bestaetigt.contains(f.id) ? 'Bestätigt' : 'Widerlegt'));
+          find.text(bestaetigt.contains(f.id) ? 'Bestätigt' : 'Verworfen'));
       await tester.pump();
       expect(find.textContaining('Richtig.'), findsOneWidget);
       await tester

@@ -95,7 +95,7 @@ void main() {
     await werkstattShot(
       tester,
       'auftrag_470_faktencheck',
-      _panel('materie', Icons.fact_check_rounded, 'Faktencheck',
+      _panel('materie', Icons.fact_check_rounded, 'Quellenlage',
           const LiveFactPanel()),
     );
   });

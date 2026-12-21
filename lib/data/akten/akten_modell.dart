@@ -50,6 +50,50 @@ class AktenAbschnitt {
   final List<AktenBild> bilder;
 }
 
+/// A person who was there or left, in their own words.
+class AktenZeuge {
+  const AktenZeuge({
+    required this.name,
+    required this.rolle,
+    required this.text,
+    required this.quelle,
+    this.wann = '',
+    this.original = '',
+    this.aufnahme = '',
+  });
+  final String name;
+
+  /// What the person was at the time.
+  final String rolle;
+
+  /// German; a translation when [original] is set.
+  final String text;
+  final String original;
+  final String wann;
+  final AktenQuelle quelle;
+
+  /// Page with the recording, if there is one.
+  final String aufnahme;
+}
+
+/// Denied first, admitted later.
+class AktenWende {
+  const AktenWende({
+    required this.geleugnetWann,
+    required this.geleugnet,
+    required this.bestaetigtWann,
+    required this.bestaetigt,
+    required this.quelle,
+  });
+  final String geleugnetWann;
+
+  /// Who denied what, with name or office.
+  final String geleugnet;
+  final String bestaetigtWann;
+  final String bestaetigt;
+  final AktenQuelle quelle;
+}
+
 class AktenThema {
   const AktenThema({
     required this.id,
@@ -64,6 +108,10 @@ class AktenThema {
     this.stationen = const [],
     this.titelbild,
     this.frage = '',
+    this.zeugen = const [],
+    this.offen = const [],
+    this.geld = '',
+    this.wende,
     this.quellen = const [],
   });
 
@@ -82,6 +130,15 @@ class AktenThema {
   final List<AktenAbschnitt> abschnitte;
   final List<AktenStation> stationen;
   final AktenBild? titelbild;
+
+  final List<AktenZeuge> zeugen;
+
+  /// What nobody has answered yet.
+  final List<String> offen;
+
+  /// Who paid and who earned.
+  final String geld;
+  final AktenWende? wende;
 
   /// One question to think on.
   final String frage;

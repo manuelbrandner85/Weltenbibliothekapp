@@ -338,7 +338,7 @@ const symboleOrden = <Symbolzeichen>[
         'Die Eule auf einem Buch war das Abzeichen der unteren Stufen des '
         'Ordens. Sie steht für Weisheit. Der Bund wollte Vernunft gegen '
         'Fürsten und Kirche stärken.',
-    heute: 'In Museen und Verschwörungserzählungen.',
+    heute: 'In Museen und in Videos über verborgene Hintergründe.',
     wo: 'In Ingolstadt',
     erzaehlt: 'Der Orden soll weiterbestehen und Regierungen lenken.',
     bekannt:

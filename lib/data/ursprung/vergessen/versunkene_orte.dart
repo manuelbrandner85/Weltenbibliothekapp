@@ -54,7 +54,7 @@ final List<Fund> versunkeneOrte = [
               'zwei Skeletten, einer Frau und einem Kind, steckten die '
               'ältesten bekannten Spuren von Tuberkulose.'),
       FundAbschnitt(
-          'Was umstritten ist',
+          'Mehrere Versionen',
           'Italienische Forscher erklären das Ende mit einer Flutwelle '
               'vom Ätna. Andere widersprechen: Der Brunnen wurde nach und '
               'nach salzig, das passt zu langsam steigendem Wasser.'),
@@ -139,7 +139,7 @@ final List<Fund> versunkeneOrte = [
               'aus dem Mittelalter und der Zeit davor. Auf der Insel Bet '
               'Dwarka lebten schon um 1500 v. Chr. Menschen.'),
       FundAbschnitt(
-          'Was umstritten ist',
+          'Mehrere Versionen',
           'Im Golf von Khambhat holte man 2001 ein Stück Holz herauf, '
               'rund 9500 Jahre alt. Manche sahen darin den Beweis für eine '
               'uralte Stadt. Fachleute lehnen das ab: Es wurde vom Grund '

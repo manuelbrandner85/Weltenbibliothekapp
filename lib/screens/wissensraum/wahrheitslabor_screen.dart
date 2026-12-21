@@ -161,7 +161,7 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
       }
     }
     _schritt(_pruef, () => _d.pruefungen(a), lauf,
-        fehler: 'Die Faktenchecks sind gerade nicht erreichbar.');
+        fehler: 'Die Prüfungen sind gerade nicht erreichbar.');
     _schritt(_forschung, () => _d.forschung(worte.isEmpty ? a : worte), lauf,
         fehler: 'OpenAlex antwortet gerade nicht.');
     _schritt(_bib, () => _d.bibliothek(a), lauf,
@@ -342,7 +342,8 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
           Text(c.claim,
               style: wrText, maxLines: 3, overflow: TextOverflow.ellipsis),
           Text(
-              '${c.publisher}: ${c.verdict}${c.date == null ? '' : ' · ${c.date}'}',
+              '${quellenlageZeile(c.publisher, c.verdict, claim: c.claim)}'
+              '${c.date == null ? '' : ' · ${c.date}'}',
               style: wrLeise),
           if (c.url != null) _link('Prüfung lesen', c.url!),
         ]),
@@ -358,13 +359,13 @@ class _WahrheitslaborScreenState extends State<WahrheitslaborScreen> {
             'kein Beleg, weder dafür noch dagegen.',
             style: wrText),
       if (p != null && p.contra.isNotEmpty) ...[
-        Text('Spricht dagegen (${p.contra.length})',
+        Text('Die offizielle Version (${p.contra.length})',
             style: TextStyle(
                 color: wrHell('vorhang'), fontWeight: FontWeight.w600)),
         for (final c in p.contra) _check(c),
       ],
       if (p != null && p.pro.isNotEmpty) ...[
-        Text('Spricht dafür (${p.pro.length})',
+        Text('Die andere Version (${p.pro.length})',
             style: TextStyle(
                 color: wrHell('ursprung'), fontWeight: FontWeight.w600)),
         for (final c in p.pro) _check(c),

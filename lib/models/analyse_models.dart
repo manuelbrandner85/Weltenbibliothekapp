@@ -210,7 +210,7 @@ class Narrativ {
       case NarrativTyp.alternativ:
         return Colors.purple;
       case NarrativTyp.verschwoerung:
-        return Colors.red;
+        return Colors.blueGrey;
     }
   }
 
@@ -223,7 +223,7 @@ class Narrativ {
       case NarrativTyp.alternativ:
         return 'Alternativ';
       case NarrativTyp.verschwoerung:
-        return 'Verschwörungstheorie';
+        return 'Die andere Version';
     }
   }
 }

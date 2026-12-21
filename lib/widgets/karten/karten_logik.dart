@@ -360,10 +360,13 @@ String kartenFuehrerAnweisung(List<KartenOrt> orte, String frage) {
       'Orte, die zur Frage passen, und nur Namen genau aus dieser Liste. '
       'Schreibe zuerst eine Zeile "ORTE: Name; Name" und dann "TEXT:" mit '
       'einer kurzen Tour durch diese Orte in höchstens 120 Wörtern. Erfinde '
-      'nichts. Was nicht belegt ist, nennst du eine Behauptung.');
+      'nichts. Erzähle zuerst die verborgene Seite und sag immer, wer das '
+      'vertritt, dann die offizielle Version. Belehre nicht. Stelle '
+      'Unbewiesenes nie als Tatsache hin. Benutze das Wort Verschwörung '
+      'nicht.');
   if (frage.toLowerCase().contains('freimaurer')) {
-    b.write(' Bei Freimaurern nur belegte Fakten und Gegenbelege, keine '
-        'Verschwörungserzählungen.');
+    b.write(' Bei Freimaurern nur belegte Fakten und Gegenbelege, '
+        'nichts Unbewiesenes als Tatsache.');
   }
   b.write('\nOrte: ');
   b.write(kartenFuehrerAuswahl(orte, frage).map((o) => o.name).join('; '));

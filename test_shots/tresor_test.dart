@@ -366,7 +366,7 @@ void main() {
         height: 2340,
         folder: '',
         open: () => tester.tap(find.byType(TresorAmpelPunkt).first),
-        check: () => expect(find.text('Rot: widerlegt'), findsWidgets));
+        check: () => expect(find.text('Nachgewiesene Fälschung'), findsWidgets));
   });
 
   testWidgets('fall_geloest', (tester) async {

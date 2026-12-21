@@ -126,7 +126,7 @@ final tresorBeispiel = <TresorAkte>[
     sprache: 'en',
     herkunft: 'Wikisource, gemeinfrei',
     zeit: '1903',
-    beleg: 'widerlegt',
+    beleg: 'faelschung',
     quellen: [TresorQuelle('Die Vorlage: Jolys Dialog in der Unterwelt, 1864', 'https://fr.wikisource.org/wiki/Dialogue_aux_enfers_entre_Machiavel_et_Montesquieu'), TresorQuelle('Herman Bernstein: Die Geschichte einer Lüge, 1921', 'https://en.wikisource.org/wiki/The_History_of_a_Lie'), TresorQuelle('Der Berner Prozess 1933 bis 1935', 'https://de.wikipedia.org/wiki/Berner_Prozess'), TresorQuelle('Einordnung des Holocaust-Museums', 'https://encyclopedia.ushmm.org/content/de/article/protocols-of-the-elders-of-zion'), TresorQuelle('Überblick', 'https://de.wikipedia.org/wiki/Protokolle_der_Weisen_von_Zion')],
     sortierung: 430,
   ),
@@ -189,7 +189,7 @@ final tresorBeispiel = <TresorAkte>[
     sprache: 'en',
     herkunft: 'FBI',
     zeit: 'angeblich 1947, aufgetaucht 1984',
-    beleg: 'widerlegt',
+    beleg: 'faelschung',
     sortierung: 670,
   ),
 ];

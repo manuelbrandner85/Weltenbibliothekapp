@@ -76,7 +76,7 @@ class TresorTinte extends StatelessWidget {
       );
 }
 
-/// Red or green stamp with the state of the evidence.
+/// Stamp with the state of the sources.
 class TresorStempel extends StatelessWidget {
   const TresorStempel(this.beleg, {super.key});
   final String beleg;
@@ -84,7 +84,8 @@ class TresorStempel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final farbe = switch (beleg) {
-      'widerlegt' => const Color(0xFFA3231C),
+      'faelschung' => const Color(0xFF9B1C1C),
+      'widerlegt' => const Color(0xFF2F4A66),
       'umstritten' => const Color(0xFF9A4E0B),
       _ => const Color(0xFF2C5E33),
     };
@@ -112,6 +113,37 @@ class TresorStempel extends StatelessWidget {
   }
 }
 
+/// A photo of a file, from the own pages or from the net.
+Widget tresorNetzBild(String url,
+    {BoxFit fit = BoxFit.cover, bool scharf = false}) {
+  const leer = ColoredBox(
+    color: Color(0xFFCBBB98),
+    child: Center(
+      child: Icon(Icons.image_outlined, color: tresorTinteLeise, size: 32),
+    ),
+  );
+  const eigene = '${WBRemoteAsset.pagesBase}/';
+  if (url.startsWith(eigene)) {
+    return WBRemotePicture(
+      '${WBRemoteAsset.pagesPrefix}${url.substring(eigene.length)}',
+      width: double.infinity,
+      height: double.infinity,
+      fit: fit,
+      fallback: leer,
+    );
+  }
+  if (!tresorBilderAusNetz || url.isEmpty) return leer;
+  return CachedNetworkImage(
+    imageUrl: url,
+    width: double.infinity,
+    height: double.infinity,
+    memCacheWidth: scharf ? null : 1000,
+    fit: fit,
+    placeholder: (_, __) => leer,
+    errorWidget: (_, __, ___) => leer,
+  );
+}
+
 /// Real photo of the file, held by a paper clip, with its credit below.
 class TresorFoto extends StatelessWidget {
   const TresorFoto(this.akte, {super.key});
@@ -119,36 +151,7 @@ class TresorFoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const leer = ColoredBox(
-      color: Color(0xFFCBBB98),
-      child: Center(
-        child: Icon(Icons.image_outlined, color: tresorTinteLeise, size: 32),
-      ),
-    );
-    const eigene = '${WBRemoteAsset.pagesBase}/';
-    final url = akte.bildUrl;
-    final Widget bild;
-    if (url.startsWith(eigene)) {
-      bild = WBRemotePicture(
-        '${WBRemoteAsset.pagesPrefix}${url.substring(eigene.length)}',
-        width: double.infinity,
-        height: 210,
-        fit: BoxFit.cover,
-        fallback: leer,
-      );
-    } else if (tresorBilderAusNetz) {
-      bild = CachedNetworkImage(
-        imageUrl: url,
-        width: double.infinity,
-        height: 210,
-        memCacheWidth: 1000,
-        fit: BoxFit.cover,
-        placeholder: (_, __) => leer,
-        errorWidget: (_, __, ___) => leer,
-      );
-    } else {
-      bild = leer;
-    }
+    final bild = tresorNetzBild(akte.bildUrl);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Stack(clipBehavior: Clip.none, children: [
         Container(

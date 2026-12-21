@@ -765,7 +765,7 @@ class _LiveKitGroupCallScreenState extends ConsumerState<LiveKitGroupCallScreen>
       'fakten' => LivePanelFrame(
           world: widget.world,
           icon: Icons.fact_check_rounded,
-          title: 'Faktencheck',
+          title: 'Quellenlage',
           onClose: close,
           child: LiveFactPanel(stage: LiveStageService.instance),
         ),

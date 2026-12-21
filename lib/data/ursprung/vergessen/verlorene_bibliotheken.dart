@@ -180,7 +180,7 @@ final List<Fund> verloreneBibliotheken = [
               'Tigris soll schwarz von Tinte gewesen sein. Das ist eine '
               'spätere Erzählung. Die Zerstörung der Bibliotheken ist belegt.'),
       FundAbschnitt(
-          'Was umstritten ist',
+          'Mehrere Versionen',
           'Der Forscher Dimitri Gutas bezweifelt, dass es ein einzelnes '
               'Haus mit dieser Aufgabe gab. Die Übersetzungen selbst erwähnen '
               'es nie. Vielleicht meint der Name die ganze gelehrte Welt der '
@@ -281,7 +281,7 @@ final List<Fund> verloreneBibliotheken = [
               'Sanskrit, Sogdisch, Khotanesisch, Hebräisch und in weiteren '
               'Sprachen. Warum sie versteckt wurden, ist nicht geklärt.'),
       FundAbschnitt(
-          'Was umstritten ist',
+          'Mehrere Versionen',
           'Aurel Stein kaufte 1907 rund 7000 Rollen und 6000 Bruchstücke '
               'für 130 Pfund, Paul Pelliot ein Jahr später rund 10.000 Stücke '
               'für 90 Pfund. In China gilt das vielen als Raub.'),

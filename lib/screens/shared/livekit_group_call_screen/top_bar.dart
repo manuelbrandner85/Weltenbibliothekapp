@@ -490,8 +490,8 @@ class _TopBar extends StatelessWidget {
             (
               'fakten',
               Icons.fact_check_rounded,
-              'Faktencheck',
-              'Was veröffentlichte Faktenchecks zu einer Aussage sagen',
+              'Quellenlage',
+              'Was veröffentlichte Prüfungen zu einer Aussage sagen',
             ),
           ],
         'vorhang' => const [

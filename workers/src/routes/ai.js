@@ -1,6 +1,7 @@
 import { AI_BUSY_MSG, aiText, extractJson, runWorkersAiVision } from '../lib/ai.js';
 
 import { allowed, clampInt } from '../lib/actor.js';
+import { TON } from '../lib/ton.js';
 import { rateLimitKey } from '../../media.mjs';
 
 export const ASK_MAX_CHARS = 12000;
@@ -40,17 +41,16 @@ export const ASK_MODES = {
   live: 'Du hilfst in einem Live-Gespräch der Weltenbibliothek. '
     + 'Antworte kurz, klar und in einfachem Deutsch. Stütze dich auf das '
     + 'Gesagte und sag offen, wenn das Gespräch etwas nicht hergibt. Trenne '
-    + 'Belege von Vermutungen und nenne bei strittigen Aussagen auch die '
-    + 'Gegenbelege. Erfinde keine Quellen.',
+    + 'Belege von Vermutungen. Erfinde keine Quellen. ' + TON,
   // Owner decision 20.12.2026: answer uncomfortable questions plainly, with
   // evidence and counter-evidence, no evasion. The Freemason rule still
   // applies on top (ki-kette adds it).
   archiv: 'Beantworte die Frage klar und direkt in höchstens fünf einfachen '
     + 'deutschen Sätzen und nur mit den Einträgen. Weiche nicht aus, auch '
-    + 'wenn die Frage unbequem ist: Sag zuerst die Antwort, dann was dafür '
-    + 'spricht und was dagegen spricht. Trenne Belegtes von Behauptetem und '
-    + 'sag, wer etwas behauptet. Erfinde nichts. Passen die Einträge nicht '
-    + 'zur Frage, antworte: Dazu steht nichts im Archiv.',
+    + 'wenn die Frage unbequem ist: Sag zuerst die Antwort, dann beide '
+    + 'Seiten. Trenne Belegtes von Behauptetem und sag, wer etwas behauptet. '
+    + 'Erfinde nichts. ' + TON + ' Passen die Einträge nicht zur Frage, '
+    + 'antworte: Dazu steht nichts im Archiv.',
   ruhig: 'Jemand beschreibt eine schwierige Situation im Alltag. Gib genau '
     + 'drei kurze, ruhige, freundliche Antworten auf Deutsch, die die '
     + 'Person laut sagen kann. Klar, ohne Vorwurf, ohne Drohung. Jede '
@@ -60,8 +60,8 @@ export const ASK_MODES = {
     + 'Orte, die zur Frage passen, und nur Namen genau aus dieser Liste. '
     + 'Schreibe zuerst eine Zeile "ORTE: Name; Name" und dann "TEXT:" mit '
     + 'einer kurzen Tour durch diese Orte in höchstens 120 Wörtern. Erfinde '
-    + 'nichts. Was nicht belegt ist, nennst du eine Behauptung. Bei Freimaurern '
-    + 'nur belegte Fakten und Gegenbelege, keine Verschwörungserzählungen.',
+    + 'nichts. ' + TON + ' Bei Freimaurern nur belegte Fakten und Gegenbelege, '
+    + 'nichts Unbewiesenes als Tatsache.',
 };
 
 /** Mode of a request: a known mode name, or an old app's exact prompt. */
@@ -70,7 +70,10 @@ export function askMode(mode, system) {
   if (typeof system === 'string') {
     const hit = Object.keys(ASK_MODES).find((k) => ASK_MODES[k] === system.trim());
     if (hit) return hit;
+    // Apps from before the new tone send the old wording of these two.
     if (system.startsWith('Du bist der Kartenführer der Weltenbibliothek.')) return 'karten';
+    if (system.startsWith('Du hilfst in einem Live-Gespräch der Weltenbibliothek.')) return 'live';
+    if (system.startsWith('Beantworte die Frage klar und direkt in höchstens fünf')) return 'archiv';
   }
   return 'standard';
 }
@@ -369,6 +372,8 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
             'Beziehe deine Antwort primaer auf diese Daten. Wenn etwas nicht in den Daten steht, sage das offen statt zu spekulieren. ' +
             'Nenne bei konkreten Aussagen die jeweilige Quelle/Karte.\n\n--- RECHERCHE-DATEN ---\n' + context + '\n--- ENDE DATEN ---';
         }
+
+        system += `\n\n${TON}`;
 
         // Konversation zu einem User-Prompt verflachen (aiText nimmt 1 User-Msg).
         let userMsg;

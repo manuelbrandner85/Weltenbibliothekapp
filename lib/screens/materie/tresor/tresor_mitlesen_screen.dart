@@ -125,7 +125,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
     final sprache = tresorSprachen[e.sprache] ?? e.sprache;
     return WBSubPage(
       world: WBWorld.materie,
-      title: 'Abspielen und mitlesen',
+      title: _teile.isEmpty ? 'Aufnahme' : 'Abspielen und mitlesen',
       grund: tresorGrund,
       children: [
         Text(e.titel, style: verborgenName.copyWith(fontSize: 20)),
@@ -134,6 +134,8 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
         const SizedBox(height: 12),
         _spieler(),
         const SizedBox(height: 10),
+        if (_teile.isEmpty && e.kurz.isNotEmpty)
+          Text(e.kurz, style: verborgenText),
         if (_hatDeutsch) ...[
           Wrap(spacing: 8, runSpacing: 8, children: [
             ChoiceChip(
@@ -149,25 +151,26 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
           ]),
           const SizedBox(height: 8),
         ],
-        Row(children: [
-          Expanded(
-            child: Text(
-                _hatDeutsch && !_original
-                    ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
-                        'Tippe auf eine Zeile, um dorthin zu springen.'
-                    : 'Text der Aufnahme auf $sprache. '
-                        'Tippe auf eine Zeile, um dorthin zu springen.',
-                style: verborgenSub),
-          ),
-          IconButton(
-            tooltip: _folgen
-                ? 'Text nicht mehr mitlaufen lassen'
-                : 'Text mitlaufen lassen',
-            onPressed: () => setState(() => _folgen = !_folgen),
-            icon: Icon(_folgen ? Icons.lock_rounded : Icons.lock_open_rounded,
-                color: _folgen ? verborgenGold : Colors.white54),
-          ),
-        ]),
+        if (_teile.isNotEmpty)
+          Row(children: [
+            Expanded(
+              child: Text(
+                  _hatDeutsch && !_original
+                      ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
+                          'Tippe auf eine Zeile, um dorthin zu springen.'
+                      : 'Text der Aufnahme auf $sprache. '
+                          'Tippe auf eine Zeile, um dorthin zu springen.',
+                  style: verborgenSub),
+            ),
+            IconButton(
+              tooltip: _folgen
+                  ? 'Text nicht mehr mitlaufen lassen'
+                  : 'Text mitlaufen lassen',
+              onPressed: () => setState(() => _folgen = !_folgen),
+              icon: Icon(_folgen ? Icons.lock_rounded : Icons.lock_open_rounded,
+                  color: _folgen ? verborgenGold : Colors.white54),
+            ),
+          ]),
         const SizedBox(height: 6),
         for (var i = 0; i < _teile.length; i++) _zeile(i),
         const SizedBox(height: 16),

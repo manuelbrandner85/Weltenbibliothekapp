@@ -82,7 +82,7 @@ VALUES
   (
     'all-seeing-eye', 'Allsehendes Auge', '👁️', 'Okkult',
     'Auge in Dreieck/Strahlenkranz -- Symbol fuer Allwissenheit und Beobachtung.',
-    '["Goettliche Vorsehung und Allwissenheit","Wachsamkeit und Schutz","In Verschwoerungs-Narrativen: verborgene Kontrolle / Ueberwachung"]'::jsonb,
+    '["Goettliche Vorsehung und Allwissenheit","Wachsamkeit und Schutz","In der anderen Version: verborgene Kontrolle / Ueberwachung"]'::jsonb,
     'Christliche Ikonografie (Auge der Vorsehung, 17. Jh.); aufgegriffen in Freimaurer-Symbolik und auf der US-Dollarnote.',
     '{"materie":"Ueberwachungsstaat und Panopticon","energie":"Drittes Auge / Ajna-Chakra","ursprung":"Auge des Ra / Horus in aegyptischer Mythologie"}'::jsonb,
     ARRAY['auge','vorsehung','dreieck','pyramide','ueberwachung','freimaurer']

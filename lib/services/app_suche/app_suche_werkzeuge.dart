@@ -321,7 +321,7 @@ List<SuchTreffer> _materie() => [
       _w(
           'materie',
           'Tiefer graben',
-          'Originalquellen, Widersprüche, Gegenseite, Geldgeber',
+          'Originalquellen, Widersprüche, andere Seite, Geldgeber',
           () => const TieferGrabenScreen(),
           'Recherche Dokumente Beweise'),
       _w(
@@ -573,7 +573,7 @@ List<SuchTreffer> _ursprung() => [
           () => const VersunkeneOrteScreen(), 'Doggerland Meeresspiegel'),
       _w('ursprung', 'Sterbende Sprachen', 'Echte Stimmen zum Anhören',
           () => const SterbendeSprachenScreen(), 'bedroht ausgestorben'),
-      _w('ursprung', 'Verworfene Entdeckungen', 'Bestätigt oder widerlegt?',
+      _w('ursprung', 'Verworfene Entdeckungen', 'Bestätigt oder verworfen?',
           () => const EntdeckungRatenScreen(), 'Ratespiel Quiz Irrtum'),
       _w('ursprung', 'Himmelswissen der Alten', 'Sterne bis 10.000 v. Chr.',
           () => const UrhimmelScreen(), 'Sternenhimmel Polarstern Präzession'),

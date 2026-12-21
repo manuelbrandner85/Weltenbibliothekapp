@@ -50,7 +50,67 @@ class AktenUebersichtScreen extends StatelessWidget {
               onTap: () =>
                   _geh(context, AktenBereichScreen(world: world, bereich: b)),
             ),
+          if (_mitWende.isNotEmpty)
+            _Sammlung(
+                Icons.compare_arrows_rounded,
+                'Erst geleugnet, dann bestätigt',
+                '${_mitWende.length} Fälle, die am Ende zugegeben wurden',
+                () => _geh(context, AktenWendenScreen(world, _mitWende))),
+          if (_mitZeugen.isNotEmpty)
+            _Sammlung(
+                Icons.record_voice_over_rounded,
+                'Zeugen und Aussteiger',
+                'Menschen, die dabei waren, im Wortlaut',
+                () => _geh(context, AktenZeugenScreen(world, _mitZeugen))),
         ],
+      );
+
+  List<AktenThema> get _themen => [for (final b in bereiche) ...b.themen];
+  List<AktenThema> get _mitWende => [
+        for (final t in _themen)
+          if (t.wende != null) t
+      ];
+  List<AktenThema> get _mitZeugen => [
+        for (final t in _themen)
+          if (t.zeugen.isNotEmpty) t
+      ];
+}
+
+/// A list across all files of the world.
+class _Sammlung extends StatelessWidget {
+  const _Sammlung(this.icon, this.titel, this.satz, this.onTap);
+  final IconData icon;
+  final String titel;
+  final String satz;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            child: Row(children: [
+              Icon(icon, color: _gold, size: 28),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(titel,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600)),
+                      const SizedBox(height: 3),
+                      Text(satz, style: _sub),
+                    ]),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white38),
+            ]),
+          ),
+        ),
       );
 }
 
@@ -145,6 +205,10 @@ class AktenThemaScreen extends StatelessWidget {
           _Seite(world, thema.erzaehltTitel, thema.erzaehlt),
           const SizedBox(height: 12),
           _Seite(world, thema.unterlagenTitel, thema.unterlagen),
+          if (thema.wende != null) ...[
+            const WissenTitel('Erst geleugnet, dann bestätigt'),
+            AktenWendeBlock(thema.wende!),
+          ],
           ThemenVideos(code: 'akte:${thema.id}'),
           if (thema.stationen.isNotEmpty) ...[
             const WissenTitel('Der Reihe nach'),
@@ -159,6 +223,32 @@ class AktenThemaScreen extends StatelessWidget {
             for (final b in a.bilder) AktenBildKarte(world, b),
             for (final q in a.quellen) QuelleLink(q.name, q.url),
           ],
+          if (thema.zeugen.isNotEmpty) ...[
+            const WissenTitel('Zeugen und Aussteiger'),
+            for (final z in thema.zeugen) AktenZeugeBlock(world, z),
+          ],
+          if (thema.geld.isNotEmpty) ...[
+            const WissenTitel('Die Spur des Geldes'),
+            Text(thema.geld, style: _text),
+          ],
+          if (thema.offen.isNotEmpty) ...[
+            const WissenTitel('Offene Fragen'),
+            for (final f in thema.offen)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 2),
+                        child: Icon(Icons.help_outline_rounded,
+                            color: _gold, size: 20),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(child: Text(f, style: _text)),
+                    ]),
+              ),
+          ],
           if (thema.frage.isNotEmpty) ...[
             const WissenTitel('Eine Frage an dich'),
             Text(thema.frage, style: _text),
@@ -169,6 +259,141 @@ class AktenThemaScreen extends StatelessWidget {
           ],
           EbeneTieferKnopf(world: world, thema: tieferFuerAkte(thema)),
         ],
+      );
+}
+
+/// What was denied and what came out, one below the other.
+class AktenWendeBlock extends StatelessWidget {
+  const AktenWendeBlock(this.wende, {super.key});
+  final AktenWende wende;
+
+  @override
+  Widget build(BuildContext context) =>
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _Station(
+            AktenStation('${wende.geleugnetWann} · geleugnet', wende.geleugnet),
+            last: false),
+        _Station(
+            AktenStation(
+                '${wende.bestaetigtWann} · bestätigt', wende.bestaetigt),
+            last: true),
+        QuelleLink(wende.quelle.name, wende.quelle.url),
+      ]);
+}
+
+/// Words of a witness, with a switch to the original language.
+class AktenZeugeBlock extends StatefulWidget {
+  const AktenZeugeBlock(this.world, this.zeuge, {super.key});
+  final WBWorld world;
+  final AktenZeuge zeuge;
+
+  @override
+  State<AktenZeugeBlock> createState() => _AktenZeugeBlockState();
+}
+
+class _AktenZeugeBlockState extends State<AktenZeugeBlock> {
+  bool _original = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final z = widget.zeuge;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: WBPanel(
+        world: widget.world,
+        child: SizedBox(
+          width: double.infinity,
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(z.name,
+                style: const TextStyle(
+                    color: _gold, fontSize: 16, fontWeight: FontWeight.w600)),
+            Text(z.wann.isEmpty ? z.rolle : '${z.rolle} · ${z.wann}',
+                style: _sub),
+            const SizedBox(height: 8),
+            Text('„${_original ? z.original : z.text}“', style: _text),
+            if (z.original.isNotEmpty)
+              TextButton(
+                style: TextButton.styleFrom(
+                    minimumSize: const Size(48, 48), padding: EdgeInsets.zero),
+                onPressed: () => setState(() => _original = !_original),
+                child: Text(_original ? 'Auf Deutsch' : 'Im Original lesen'),
+              ),
+            QuelleLink(z.quelle.name, z.quelle.url),
+            if (z.aufnahme.startsWith('https://'))
+              QuelleLink('Aufnahme anhören oder ansehen', z.aufnahme),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Every case of all worlds that was denied first and admitted later.
+class AktenWendenScreen extends StatelessWidget {
+  const AktenWendenScreen(this.world, this.themen, {super.key});
+  final WBWorld world;
+  final List<AktenThema> themen;
+
+  @override
+  Widget build(BuildContext context) => WBSubPage(
+        world: world,
+        title: 'Erst geleugnet, dann bestätigt',
+        children: [
+          const Text(
+              'Hier steht, was Regierungen, Behörden und Firmen zuerst '
+              'abgestritten und später selbst zugegeben haben.',
+              style: _text),
+          const SizedBox(height: 10),
+          for (final t in themen) ...[
+            WissenTitel(t.titel),
+            AktenWendeBlock(t.wende!),
+            _Weiter('Zur ganzen Akte',
+                () => _geh(context, AktenThemaScreen(world: world, thema: t))),
+          ],
+        ],
+      );
+}
+
+/// All witnesses of all files.
+class AktenZeugenScreen extends StatelessWidget {
+  const AktenZeugenScreen(this.world, this.themen, {super.key});
+  final WBWorld world;
+  final List<AktenThema> themen;
+
+  @override
+  Widget build(BuildContext context) => WBSubPage(
+        world: world,
+        title: 'Zeugen und Aussteiger',
+        children: [
+          const Text(
+              'Menschen, die dabei waren oder ausgestiegen sind, in ihren '
+              'eigenen Worten.',
+              style: _text),
+          for (final t in themen) ...[
+            WissenTitel(t.titel),
+            for (final z in t.zeugen) AktenZeugeBlock(world, z),
+            _Weiter('Zur ganzen Akte',
+                () => _geh(context, AktenThemaScreen(world: world, thema: t))),
+          ],
+        ],
+      );
+}
+
+class _Weiter extends StatelessWidget {
+  const _Weiter(this.text, this.onTap);
+  final String text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton(
+          style: TextButton.styleFrom(
+              minimumSize: const Size(48, 48), padding: EdgeInsets.zero),
+          onPressed: onTap,
+          child: Text(text),
+        ),
       );
 }
 

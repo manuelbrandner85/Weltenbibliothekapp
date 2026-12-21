@@ -39,7 +39,7 @@ class _ResearchArchiveScreenState extends State<ResearchArchiveScreen> {
     'Handystrahlung',
     'Contergan',
     'Wem Medien gehören',
-    'Verschwörungsglaube',
+    'Glaube an Verborgenes',
     'Nahtod',
     'Wandernde Pole',
     'Heilpflanzen',

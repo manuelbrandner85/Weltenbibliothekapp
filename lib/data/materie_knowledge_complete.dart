@@ -20,7 +20,7 @@ Am 22. November 1963 fuhr Präsident John F. Kennedy im offenen Wagen durch Dall
 Eine Kommission unter dem obersten Richter Earl Warren kam zu dem Schluss, dass Oswald allein handelte. Drei Schüsse seien aus dem sechsten Stock des Schulbuchlagers gekommen. Nach ihrer Darstellung durchschlug eine einzige Kugel erst Kennedys Hals und verletzte dann Connally. Diese Annahme ist der meistdiskutierte Punkt des Berichts.
 
 ## Der Ausschuss von 1979
-Ein Ausschuss des Repräsentantenhauses prüfte den Fall noch einmal. Auch er sagte, Oswald habe die tödlichen Schüsse abgegeben. Er hielt aber eine Verschwörung für wahrscheinlich, vor allem wegen einer Tonaufnahme des Polizeifunks. Auf ihr meinten Fachleute vier Schüsse zu hören. 1982 kam die Nationale Akademie der Wissenschaften zu dem Ergebnis, dass die Geräusche wohl erst etwa eine Minute nach dem Attentat entstanden. Damit fiel die wichtigste Stütze weg.
+Ein Ausschuss des Repräsentantenhauses prüfte den Fall noch einmal. Auch er sagte, Oswald habe die tödlichen Schüsse abgegeben. Er hielt aber eine geheime Absprache für wahrscheinlich, vor allem wegen einer Tonaufnahme des Polizeifunks. Auf ihr meinten Fachleute vier Schüsse zu hören. 1982 kam die Nationale Akademie der Wissenschaften zu dem Ergebnis, dass die Geräusche wohl erst etwa eine Minute nach dem Attentat entstanden. Damit fiel die wichtigste Stütze weg.
 
 ## Was die Akten zeigen
 Nach einem Gesetz von 1992 wurden Millionen Seiten freigegeben, ein weiterer großer Teil im März 2025. Deutlich wird darin vor allem, was die CIA der Kommission verschwieg. Sie hatte Oswald schon vor dem Mord beobachtet, etwa bei seinem Besuch in den Botschaften Kubas und der Sowjetunion in Mexiko-Stadt. Auch ihre Pläne, Fidel Castro töten zu lassen, erwähnte sie nicht. Ein Dokument, das einen anderen Schützen oder einen Auftraggeber nennt, ist bisher nicht bekannt.
@@ -248,7 +248,7 @@ Präsident Roosevelt wollte Großbritannien helfen, aber die meisten Amerikaner 
 - **Die entschlüsselten Nachrichten:** Die USA konnten den diplomatischen Code Japans lesen. Sie wussten Ende November, dass Krieg drohte.
 - **Die fehlenden Flugzeugträger:** Zum Zeitpunkt des Angriffs lag keiner im Hafen.
 
-## Was dagegen spricht
+## Die offizielle Version
 In den entschlüsselten Nachrichten stand kein Wort über Pearl Harbor. Man erwartete den Angriff in Südostasien oder auf den Philippinen. Den Code der japanischen Marine konnte man damals nur zu einem kleinen Teil lesen. Die Träger brachten gerade Flugzeuge zu den Inseln Wake und Midway, also Vorbereitung auf einen Krieg. Und für einen Grund zum Krieg hätte ein abgewehrter Angriff ebenso gereicht wie ein gelungener.
 
 Am 27. November ging eine Kriegswarnung an die Befehlshaber auf Hawaii. Am Morgen des Angriffs sah eine Radarstation die Flugzeuge, doch der Offizier hielt sie für eigene. Ein Telegramm mit der letzten Warnung kam erst nach den Bomben an.
@@ -580,7 +580,7 @@ Ein Lichtmikroskop kann allerdings nichts scharf zeigen, was viel kleiner ist al
 ## Der Strahlenapparat
 Rife glaubte, jeder Krankheitserreger habe eine eigene Schwingung, bei der er zerbricht wie ein Glas bei einem bestimmten Ton. 1934 soll ein Versuch mit 16 schwer kranken Menschen stattgefunden haben, die alle geheilt worden seien. So steht es in Büchern über Rife. Eine Veröffentlichung mit Namen der Ärzte, Befunden und Verlauf gibt es nicht. Ohne sie lässt sich die Geschichte nicht prüfen.
 
-Rife gab einer Verschwörung der Ärztekammer die Schuld, dass sein Gerät nicht anerkannt wurde. 1939 zerbrach seine Firma in einem Prozess unter den Partnern.
+Rife gab einer Absprache der Ärztekammer die Schuld, dass sein Gerät nicht anerkannt wurde. 1939 zerbrach seine Firma in einem Prozess unter den Partnern.
 
 ## Rife-Geräte heute
 Seit den 1980er Jahren werden Frequenzgeräte unter seinem Namen verkauft, oft für viel Geld. Sie haben mit den Originalen meist nichts gemeinsam. Keine Gesundheitsbehörde hat sie zur Behandlung zugelassen. In den USA wurden mehrere Verkäufer wegen Betrugs verurteilt. Es gab Todesfälle, weil Kranke eine wirksame Behandlung abbrachen und auf das Gerät vertrauten.
@@ -827,13 +827,13 @@ Die Firma National City Lines kaufte seit den 1930er Jahren Verkehrsbetriebe in 
 
 1949 wurden die Firmen in Chicago verurteilt. Der Schuldspruch lautete, sie hätten sich abgesprochen, den Verkehrsbetrieben den Markt für Busse, Treibstoff und Reifen zu verschließen. Vom zweiten Vorwurf, sie wollten den gesamten Nahverkehr an sich reißen, sprach man sie frei. General Motors musste 5.000 Dollar zahlen. Ein verurteilter Manager zahlte einen einzigen Dollar.
 
-## Was dagegen spricht, dass sie allein schuld waren
+## Die andere Seite: Warum es auch ohne sie schwer war
 Viele Bahnbetriebe waren schon vorher pleite. Oft durften sie den Fahrpreis von fünf Cent jahrzehntelang nicht erhöhen. Sie mussten die Straße zwischen ihren Gleisen pflegen, auf der immer mehr Autos fuhren und die Bahnen blockierten. Auch in Städten ohne National City Lines verschwanden die Bahnen, und ebenso in vielen Städten Europas, dort aber langsamer.
 
 1974 griff der Jurist Bradford Snell das Thema vor dem Senat auf und machte General Motors schwere Vorwürfe. Der Verkehrshistoriker George Hilton widersprach ihm in derselben Anhörung. Beide Seiten stützen sich bis heute auf dieselben Zahlen.
 
 ## Was man daraus lernen kann
-Es gab eine Absprache, und es gab ein Urteil. Zugleich hätte es die Bahnen wohl auch ohne sie schwer gehabt, weil Politik und Geld auf das Auto setzten. Eine Verschwörung und eine allgemeine Entwicklung können gleichzeitig wahr sein.
+Es gab eine Absprache, und es gab ein Urteil. Zugleich hätte es die Bahnen wohl auch ohne sie schwer gehabt, weil Politik und Geld auf das Auto setzten. Eine geheime Absprache und eine allgemeine Entwicklung können gleichzeitig wahr sein.
 
 In Los Angeles werden seit 1990 wieder Bahnen gebaut, zum Teil auf denselben Strecken. Vielleicht gab es auch in deiner Stadt einmal mehr Linien als heute. Alte Stadtpläne zeigen es dir.
 ''',

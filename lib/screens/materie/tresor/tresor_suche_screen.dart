@@ -127,7 +127,7 @@ class _TresorSucheScreenState extends State<TresorSucheScreen> {
         ),
         const SizedBox(height: 8),
         const Text(
-            'Sucht in Titeln, Zusammenfassungen, Gegenbelegen und den '
+            'Sucht in Titeln, Kapiteln, Nachrichten und allen '
             'Volltexten. Mehrere Wörter müssen alle vorkommen, "in Anführungszeichen" '
             'sucht die genaue Folge, ein Minus schließt ein Wort aus.',
             style: verborgenSub),

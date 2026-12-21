@@ -1,4 +1,5 @@
 import { aiJson, aiText } from '../lib/ai.js';
+import { TON } from '../lib/ton.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -118,7 +119,7 @@ export async function handleRechercheRoutes(request, env, ctx, url, path, method
             const context = allResults.slice(0, 6).map(r => `${r.title}: ${r.snippet}`).join('\n');
             aiSummary = await aiText(
               env,
-              'Du bist ein sachlicher Recherche-Assistent. Fasse die Suchergebnisse in 3-5 Saetzen auf Deutsch zusammen. Nur belegbare Aussagen, keine Spekulation, keine Floskeln.',
+              'Du bist ein sachlicher Recherche-Assistent. Fasse die Suchergebnisse in 3-5 Saetzen auf Deutsch zusammen. Nur was in den Ergebnissen steht, keine Floskeln. ' + TON,
               `Suchanfrage: "${query}"\n\nErgebnisse:\n${context}`,
               500,
             );
@@ -167,7 +168,8 @@ export async function handleRechercheRoutes(request, env, ctx, url, path, method
           '  "hook": EIN Satz warum das spannend/relevant ist (sachlich, kein Clickbait),',
           '  "query": ein praeziser Suchbegriff zum Weitergraben (Eigennamen bevorzugt)',
           '}.',
-          'Vielfalt: verschiedene Typen mischen. Sachlich bleiben, keine erfundenen Fakten.',
+          'Vielfalt: verschiedene Typen mischen. Keine erfundenen Fakten.',
+          TON,
           'Alles auf Deutsch.',
         ].join('\n');
         const user = `Ausgangsthema: "${topic}"\nSchlage 6 weiterfuehrende Recherche-Pfade vor.`;
@@ -203,8 +205,9 @@ export async function handleRechercheRoutes(request, env, ctx, url, path, method
 
         const system = [
           'Du bist ein investigativer Analyst. Erstelle aus den vorliegenden',
-          'Recherche-Daten ein strukturiertes Dossier. Streng sachlich, nur was die',
-          'Daten hergeben; markiere Unsicheres als solches. Kein Clickbait.',
+          'Recherche-Daten ein strukturiertes Dossier. Nur was die Daten',
+          'hergeben; markiere Unsicheres als solches. Kein Clickbait.',
+          TON,
           'Antworte als JSON-Objekt:',
           '{',
           '  "summary": 3-4 Saetze Gesamtbild,',

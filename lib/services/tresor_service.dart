@@ -13,6 +13,7 @@ import '../data/tresor/tresor_interaktiv.dart';
 import '../data/tresor/tresor_look.dart';
 import '../data/tresor/tresor_modell.dart';
 import '../data/tresor/tresor_raum.dart';
+import '../data/tresor/tresor_stuecke.dart';
 
 /// A message for the person, in German.
 class TresorFehler implements Exception {
@@ -71,6 +72,7 @@ class TresorService {
   List<TresorVerbindung>? _verbindungen;
   List<TresorPerson>? _personen;
   final _raeume = <String, List<TresorRaumZeile>>{};
+  final _stuecke = <String, List<TresorStueck>>{};
   TresorStatus? _status;
 
   static const _keinNetz =
@@ -225,6 +227,26 @@ class TresorService {
         for (final r in (rows as List).whereType<Map>()) TresorRaumZeile.aus(r),
       ];
       return _raeume[id] = liste;
+    } catch (_) {
+      throw const TresorFehler(_keinNetz);
+    }
+  }
+
+  /// Exhibits of one file, in order. Read once, like the entries.
+  Future<List<TresorStueck>> stuecke(String id) async {
+    final da = _stuecke[id];
+    if (da != null) return da;
+    try {
+      final rows = await _db
+          .from('tresor_exhibits')
+          .select('id, part, title, body, date_text, image_url, image_credit, '
+              'media_url, source_title, source_url, data')
+          .eq('entry_id', id)
+          .order('sort');
+      final liste = [
+        for (final r in (rows as List).whereType<Map>()) TresorStueck.aus(r),
+      ];
+      return _stuecke[id] = liste;
     } catch (_) {
       throw const TresorFehler(_keinNetz);
     }

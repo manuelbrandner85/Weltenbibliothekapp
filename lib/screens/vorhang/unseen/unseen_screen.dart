@@ -454,8 +454,8 @@ class UnseenEntryScreen extends StatelessWidget {
         Text(e.sub, style: _quiet),
         ...part('Was erzählt wird', e.told),
         if (e.pro != null) ...[
-          ...part('Was dafür spricht', e.pro!),
-          ...part('Was dagegen spricht', e.known),
+          ...part('Die andere Version', e.pro!),
+          ...part('Die andere Seite', e.known),
         ] else
           ...part('Was man weiß', e.known),
         if (e.quellen.isNotEmpty) ...[

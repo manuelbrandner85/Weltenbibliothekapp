@@ -736,7 +736,7 @@ class _AmbientPainter extends CustomPainter {
 
 /// The data uses both spellings.
 String _categoryLabel(String category) => switch (category) {
-      'conspiracy' => 'Verschwörung',
+      'conspiracy' => 'Verborgene Hintergründe',
       'ancientWisdom' || 'ancient_wisdom' => 'Alte Weisheit',
       'forbiddenKnowledge' || 'forbidden_knowledge' => 'Verbotenes Wissen',
       'books' => 'Buchvorstellungen',

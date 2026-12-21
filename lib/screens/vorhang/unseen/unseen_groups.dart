@@ -139,7 +139,7 @@ List<UnseenGruppe> unseenGruppen() {
     ]),
     UnseenGruppe('Rätsel und Fälle', 'Was bis heute Fragen offen lässt.', [
       list('poltergeist', Icons.history_edu, 'Berühmte Fälle',
-          'Was geschah, was dafür und dagegen spricht', unseenCases,
+          'Was geschah und welche Versionen es gibt', unseenCases,
           arten: unseenFallArten),
       for (final b in raetselBereiche)
         seite(Icons.article_outlined, b.titel, b.kurz,

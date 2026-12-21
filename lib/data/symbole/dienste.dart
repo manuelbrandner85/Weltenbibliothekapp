@@ -150,7 +150,7 @@ const symboleDienste = <Symbolzeichen>[
         'Terroristen zu durchsuchen.',
     heute: 'Nicht mehr in Gebrauch.',
     wo: 'In Archiven im Netz',
-    erzaehlt: 'Das Zeichen wirkte wie aus einer Verschwörungserzählung.',
+    erzaehlt: 'Das Zeichen wirkte, als hätte es sich jemand ausgedacht.',
     bekannt: 'Es war wirklich das amtliche Logo. Nach Protesten wurde es '
         'ersetzt, 2003 strich der Kongress dem Programm das Geld.',
     aehnlich: ['auge_vorsehung', 'pyramide_dollar', 'nsa_siegel'],

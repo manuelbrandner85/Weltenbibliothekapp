@@ -378,7 +378,7 @@ class AnalyseService {
         hauptpunkte: [
           'Punkt 1: Offizielle Version',
           'Punkt 2: Expertenmeinungen',
-          'Punkt 3: Faktencheck',
+          'Punkt 3: Quellenlage',
         ],
         medienQuellen: ['Reuters', 'Spiegel', 'BBC'],
         verbreitung: 0.9,
