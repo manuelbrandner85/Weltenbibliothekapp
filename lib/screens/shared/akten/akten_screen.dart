@@ -53,8 +53,8 @@ class AktenUebersichtScreen extends StatelessWidget {
           if (_mitWende.isNotEmpty)
             _Sammlung(
                 Icons.compare_arrows_rounded,
-                'Erst geleugnet, dann bestätigt',
-                '${_mitWende.length} Fälle, die am Ende zugegeben wurden',
+                'Später zugegeben',
+                '${_mitWende.length} Wendepunkte aus diesen Akten',
                 () => _geh(context, AktenWendenScreen(world, _mitWende))),
           if (_mitZeugen.isNotEmpty)
             _Sammlung(
@@ -338,7 +338,7 @@ class AktenWendenScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => WBSubPage(
         world: world,
-        title: 'Erst geleugnet, dann bestätigt',
+        title: 'Später zugegeben',
         children: [
           const Text(
               'Hier steht, was Regierungen, Behörden und Firmen zuerst '
