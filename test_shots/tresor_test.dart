@@ -134,7 +134,10 @@ void main() {
     ),
     'archiv': (const TresorArchivScreen(), 3000),
     for (final t in tresorRaumTeile.keys)
-      'epstein_$t': (TresorEpsteinScreen(zeilen: _raum, teil: t), 3200),
+      'epstein_$t': (
+        TresorEpsteinScreen(zeilen: _raum, teil: t, kacheln: false),
+        3200
+      ),
     'epstein_brief': (
       TresorBriefScreen(
           _raum.firstWhere((z) => z.id == 'epstein-mail-mit-2019')),

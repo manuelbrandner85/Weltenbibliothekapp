@@ -21,12 +21,19 @@ import 'tresor_bausteine.dart';
 
 class TresorEpsteinScreen extends StatefulWidget {
   const TresorEpsteinScreen(
-      {super.key, this.zeilen, this.service, this.teil = 'zeit'});
+      {super.key,
+      this.zeilen,
+      this.service,
+      this.teil = 'zeit',
+      this.kacheln = true});
 
   /// Fixed rows for preview pictures.
   final List<TresorRaumZeile>? zeilen;
   final TresorService? service;
   final String teil;
+
+  /// False in preview pictures, which must not load from the net.
+  final bool kacheln;
 
   @override
   State<TresorEpsteinScreen> createState() => _TresorEpsteinState();
@@ -193,7 +200,8 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
                 backgroundColor: const Color(0xFF0B1020),
               ),
               children: [
-                ...wbSatelliteLayers(context),
+                if (widget.kacheln)
+                  ...wbSatelliteLayers(context, credit: false),
                 PolylineLayer(polylines: [
                   for (final o in orte)
                     for (final z in o.ziele)
@@ -237,6 +245,8 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
           ),
         ),
       ),
+      const SizedBox(height: 6),
+      const Text(wbSatelliteCreditText, style: verborgenSub),
       const SizedBox(height: 14),
       for (final o in orte)
         Padding(

@@ -8,8 +8,13 @@ import 'package:flutter_map/flutter_map.dart';
 
 const _base = 'https://tiles.maps.eox.at/wmts/1.0.0';
 
-/// Map layers for [FlutterMap.children], below the markers.
-List<Widget> wbSatelliteLayers(BuildContext context) => [
+const wbSatelliteCreditText =
+    'Sentinel-2 cloudless 2016 (cloudless.eox.at) von EOX, CC BY 4.0, '
+    'enthält veränderte Copernicus-Daten · © OpenStreetMap';
+
+/// Map layers for [FlutterMap.children], below the markers. With [credit]
+/// off, the page shows [wbSatelliteCreditText] right next to the map.
+List<Widget> wbSatelliteLayers(BuildContext context, {bool credit = true}) => [
       TileLayer(
         urlTemplate: '$_base/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',
         userAgentPackageName: 'com.weltenbibliothek.app',
@@ -27,7 +32,7 @@ List<Widget> wbSatelliteLayers(BuildContext context) => [
           maxZoom: 19,
         ),
       ),
-      const WBSatelliteCredit(),
+      if (credit) const WBSatelliteCredit(),
     ];
 
 class WBSatelliteCredit extends StatelessWidget {
@@ -43,8 +48,7 @@ class WBSatelliteCredit extends StatelessWidget {
           color: const Color(0x80000000),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           child: const Text(
-            'Sentinel-2 cloudless 2016 (cloudless.eox.at) von EOX, CC BY 4.0, '
-            'enthält veränderte Copernicus-Daten · © OpenStreetMap',
+            wbSatelliteCreditText,
             style: TextStyle(color: Color(0xD9FFFFFF), fontSize: 12),
           ),
         ),
