@@ -288,8 +288,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
 
   Future<void> _write(CallMember m) => openPrivateRooms(context,
       world: 'materie',
-      startWith:
-          PrivateRoomMember(id: m.id, name: m.name, avatar: m.avatar));
+      startWith: PrivateRoomMember(id: m.id, name: m.name, avatar: m.avatar));
 
   /// Everything about the people of one call.
   Future<void> _openDetails(CallLogEntry e) async {
@@ -598,29 +597,29 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
             ),
             if (plain)
               SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _BigAction(
-                        icon: Icons.phone_in_talk_rounded,
-                        label: 'Anrufen',
-                        onTap: () => _newCall(video: false),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _BigAction(
+                          icon: Icons.phone_in_talk_rounded,
+                          label: 'Anrufen',
+                          onTap: () => _newCall(video: false),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _BigAction(
-                        icon: Icons.videocam_rounded,
-                        label: 'Videoanruf',
-                        onTap: () => _newCall(video: true),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _BigAction(
+                          icon: Icons.videocam_rounded,
+                          label: 'Videoanruf',
+                          onTap: () => _newCall(video: true),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
             if (!_canRingFull)
               SliverToBoxAdapter(
                 child: _Hint(
@@ -877,9 +876,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
     final open = missedIsOpen(e, all);
     final chosen = _chosen;
     return Dismissible(
-      direction: chosen == null
-          ? DismissDirection.horizontal
-          : DismissDirection.none,
+      direction:
+          chosen == null ? DismissDirection.horizontal : DismissDirection.none,
       key: ValueKey('call-${row.ids.join('-')}'),
       background: const _SwipeDelete(alignment: Alignment.centerLeft),
       secondaryBackground: const _SwipeDelete(alignment: Alignment.centerRight),
@@ -976,7 +974,8 @@ class _CallRow extends StatelessWidget {
                       chosen!
                           ? Icons.check_circle_rounded
                           : Icons.radio_button_unchecked_rounded,
-                      semanticLabel: chosen! ? 'Ausgewählt' : 'Nicht ausgewählt',
+                      semanticLabel:
+                          chosen! ? 'Ausgewählt' : 'Nicht ausgewählt',
                       color: chosen! ? CallInk.gold : CallInk.text3),
                 ),
               CallAvatar(

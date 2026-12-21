@@ -187,8 +187,7 @@ List<CallMember> frequentPeople(List<CallLogEntry> all,
     count[m.id] = (count[m.id] ?? 0) + 1;
     who.putIfAbsent(m.id, () => m);
   }
-  final ids = who.keys.toList()
-    ..sort((a, b) => count[b]!.compareTo(count[a]!));
+  final ids = who.keys.toList()..sort((a, b) => count[b]!.compareTo(count[a]!));
   return [for (final id in ids.take(max)) who[id]!];
 }
 

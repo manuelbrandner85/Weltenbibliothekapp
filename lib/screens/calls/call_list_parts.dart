@@ -256,8 +256,7 @@ class QuietChoiceSheet extends StatelessWidget {
 
 /// People I call with most, one tap to their page.
 class FrequentPeople extends StatelessWidget {
-  const FrequentPeople(
-      {super.key, required this.people, required this.onOpen});
+  const FrequentPeople({super.key, required this.people, required this.onOpen});
   final List<CallMember> people;
   final ValueChanged<CallMember> onOpen;
 

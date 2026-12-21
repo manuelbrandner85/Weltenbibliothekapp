@@ -237,8 +237,12 @@ class _OneCall extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         child: Row(
           children: [
-            Icon(e.outgoing ? Icons.north_east_rounded : Icons.south_west_rounded,
-                size: 18, color: e.missed ? CallInk.missed : CallInk.gold),
+            Icon(
+                e.outgoing
+                    ? Icons.north_east_rounded
+                    : Icons.south_west_rounded,
+                size: 18,
+                color: e.missed ? CallInk.missed : CallInk.gold),
             const SizedBox(width: 16),
             Expanded(
               child: Text(callLine(e),
