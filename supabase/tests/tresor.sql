@@ -49,6 +49,7 @@ $$;
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 \ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
 \ir ../migrations/20261221_v244_tresor_energie_vorhang_ursprung.sql
+\ir ../migrations/20261221_v245_tresor_personen_faelle.sql
 -- Every push runs all files again, in order.
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
@@ -57,9 +58,11 @@ $$;
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 \ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
 \ir ../migrations/20261221_v244_tresor_energie_vorhang_ursprung.sql
+\ir ../migrations/20261221_v245_tresor_personen_faelle.sql
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 \ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
 \ir ../migrations/20261221_v244_tresor_energie_vorhang_ursprung.sql
+\ir ../migrations/20261221_v245_tresor_personen_faelle.sql
 
 CREATE FUNCTION refused(p_sql text) RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
@@ -111,6 +114,19 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries WHERE image_url <> '' AND
     (image_url !~ '^https://upload\.wikimedia\.org/' OR image_credit = '')) = 0, 'pictures with credit';
   ASSERT (SELECT tgenabled FROM pg_trigger WHERE tgname = 'tresor_entries_notify') = 'O', 'notices are on again';
+END $$;
+
+-- v245: people of the new files, links with proof and 22 more cases.
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_people) >= 280, 'people and organisations';
+  ASSERT (SELECT count(*) FROM tresor_people WHERE name = '' OR role = '' OR summary = '') = 0, 'everyone is explained';
+  ASSERT (SELECT count(*) FROM tresor_links) >= 70, 'links with proof';
+  ASSERT (SELECT count(*) FROM tresor_cases) = 30, 'thirty cases';
+  ASSERT (SELECT count(DISTINCT world) FROM tresor_cases) = 4, 'cases in all worlds';
+  ASSERT (SELECT count(*) FROM tresor_cases WHERE jsonb_array_length(steps) <> 3) = 0, 'three steps each';
+  ASSERT (SELECT name FROM tresor_people WHERE id = 'braun') = 'Markus Braun', 'no mix-up of names';
+  ASSERT (SELECT count(*) FROM tresor_people p WHERE NOT EXISTS (
+    SELECT 1 FROM tresor_entry_people e WHERE e.person_id = p.id)) = 0, 'everyone has a file';
 END $$;
 
 -- v243: every new file tells its story, shows the other side and names a source.
