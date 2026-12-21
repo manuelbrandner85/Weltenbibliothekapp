@@ -11,6 +11,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/wissensraum/welten_index.dart';
@@ -368,8 +369,11 @@ class _Sternbild extends StatelessWidget {
   }
 }
 
+/// Metal rods from the middle to each neighbour, anodised in the colour of
+/// its world; a stronger link is a thicker rod.
 class _Linien extends CustomPainter {
-  _Linien(this.mitte, this.orte, this.staerken, this.farben);
+  _Linien(this.mitte, this.orte, this.staerken, this.farben)
+      : super(repaint: WBCraftParts.ready);
   final Offset mitte;
   final List<Offset> orte;
   final List<double> staerken;
@@ -378,11 +382,14 @@ class _Linien extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     for (var i = 0; i < orte.length; i++) {
-      final p = Paint()
-        ..color = farben[i].withValues(alpha: 0.25 + 0.45 * staerken[i])
-        ..strokeWidth = 1 + 2.5 * staerken[i]
-        ..style = PaintingStyle.stroke;
-      canvas.drawLine(mitte, orte[i], p);
+      craftRod(
+          canvas,
+          Path()
+            ..moveTo(mitte.dx, mitte.dy)
+            ..lineTo(orte[i].dx, orte[i].dy),
+          2 + 3 * staerken[i],
+          tint: farben[i],
+          step: 16);
     }
   }
 

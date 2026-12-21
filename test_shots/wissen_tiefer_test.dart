@@ -29,6 +29,12 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    bilderOrdner();
+    seitenBilderHin(const [
+      'versiegelt/siegel_ganz.webp',
+      'versiegelt/siegel_gebrochen.webp',
+      'vorhang/ton_tafel.webp',
+    ]);
     await interAlsAsset();
   });
 

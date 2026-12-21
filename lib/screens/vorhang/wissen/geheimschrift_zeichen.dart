@@ -55,15 +55,21 @@ class FreimaurerTafel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
-        child: Wrap(spacing: 12, runSpacing: 10, children: [
-          for (final c in alphabet.split(''))
-            Column(mainAxisSize: MainAxisSize.min, children: [
-              CustomPaint(
-                  size: const Size.square(26),
-                  painter: FreimaurerMaler(c, Colors.white)),
-              Text(c, style: wissenSub),
+        // Chalk signs on a photographed slate.
+        child: WBBoard.slate(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Wrap(spacing: 12, runSpacing: 10, children: [
+              for (final c in alphabet.split(''))
+                Column(mainAxisSize: MainAxisSize.min, children: [
+                  CustomPaint(
+                      size: const Size.square(26),
+                      painter: FreimaurerMaler(c, const Color(0xFFF2EEE4))),
+                  Text(c, style: wissenSub),
+                ]),
             ]),
-        ]),
+          ),
+        ),
       );
 }
 
