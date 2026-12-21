@@ -72,11 +72,7 @@ class _OrtObenScreenState extends State<OrtObenScreen> {
   @override
   Widget build(BuildContext context) {
     final o = widget.ort;
-    final akte = [
-      for (final b in alleAktenBereiche)
-        for (final t in b.themen)
-          if (t.id == o.akte) t,
-    ].firstOrNull;
+    final akte = akteMitId(o.akte);
     final fall = darknetAkten.where((f) => f.id == o.fall).firstOrNull;
     return WBSubPage(
       world: WBWorld.materie,

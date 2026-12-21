@@ -4,8 +4,10 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/akten/akten_katalog.dart';
+import '../../../data/akten/elitentreffen.dart';
 import '../../../data/akten/geheimbuende.dart';
 import '../../../data/akten/massenlenkung.dart';
+import '../../../data/erklaert/netzwerke.dart';
 import '../../../data/unseen_archive.dart';
 import '../../../data/vorhang_wissen/geheimbund_originale.dart';
 import '../../../data/vorhang_wissen/handbuecher.dart';
@@ -13,12 +15,15 @@ import '../../../data/vorhang_wissen/handschriften.dart';
 import '../../../data/vorhang_wissen/protokolle.dart';
 import '../../../data/vorhang_wissen/schriften.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
+import '../../../widgets/wb/wb_modul_intro.dart';
 import '../../../widgets/wb/wb_photo_tile.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../shared/akten/akten_screen.dart';
+import '../../shared/erklaert/erklaert_screen.dart';
 import '../botschaften/botschaften_screen.dart';
 import '../botschaften/cia_papier_screen.dart';
 import '../see_through_screen.dart';
+import '../vorhang_map_tab.dart';
 import '../unseen/unseen_archive_screen.dart';
 import '../versuche_screen.dart';
 import 'app_tricks_screen.dart';
@@ -249,6 +254,31 @@ class VorhangAktenScreen extends StatelessWidget {
               onTap: () => wissenSeite(context,
                   AktenBereichScreen(world: WBWorld.vorhang, bereich: b)),
             ),
+            if (b.id == elitentreffenBereich.id) ...[
+              WBPhotoRow(
+                photo: wbToolPhoto('vorhang_netzwerke'),
+                icon: Icons.hub_outlined,
+                label: 'Machtkarte',
+                sub: 'Denkfabriken, Banken, Medien und ihre Verbindungen',
+                onTap: () {
+                  wissenSeite(context, const MachtkarteScreen());
+                  WbModulIntro.show(context, 'vorhang:machtkarte');
+                },
+              ),
+              WBPhotoRow(
+                photo: wbToolPhoto('materie_power_network'),
+                icon: Icons.groups,
+                label: netzwerkeBereich.titel,
+                sub: netzwerkeBereich.kurz,
+                onTap: () {
+                  wissenSeite(
+                      context,
+                      const ErklaertBereichScreen(
+                          world: WBWorld.vorhang, bereich: netzwerkeBereich));
+                  WbModulIntro.show(context, 'vorhang:netzwerke_der_macht');
+                },
+              ),
+            ],
             if (b.id == geheimbuendeBereich.id)
               WBPhotoRow(
                 photo: wbToolPhoto('vorhang_lobby'),

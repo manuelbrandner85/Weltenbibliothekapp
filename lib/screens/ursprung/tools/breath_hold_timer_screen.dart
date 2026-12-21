@@ -167,10 +167,10 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      world: WBWorld.ursprung,
+      world: WBWorld.energie,
       backgroundColor: _bgDeep,
       appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -278,7 +278,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 10),
                     decoration: WBBoxDecoration(
-                      world: WBWorld.ursprung,
+                      world: WBWorld.energie,
                       color: _surface,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: _cyan.withValues(alpha: 0.15)),
@@ -312,7 +312,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: WBBoxDecoration(
-                  world: WBWorld.ursprung,
+                  world: WBWorld.energie,
                   color: const Color(0xFFFFB300).withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
@@ -336,7 +336,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
       decoration: WBBoxDecoration(
-        world: WBWorld.ursprung,
+        world: WBWorld.energie,
         color: _surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _cyan.withValues(alpha: 0.2)),

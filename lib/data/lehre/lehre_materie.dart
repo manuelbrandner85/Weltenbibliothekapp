@@ -5,7 +5,7 @@ import 'lehre.dart';
 const List<Lehre> lehrenMaterie = [
   Lehre(
     id: "clausewitz_vom_kriege",
-    world: "materie",
+    world: "vorhang",
     title: "Vom Kriege",
     author: "Carl von Clausewitz",
     year: "1832",

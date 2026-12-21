@@ -17,14 +17,16 @@ import 'ursprung_timeline_screen.dart';
 const ursprungKategorien = [
   KartenKategorie(
       'archaeology', 'Alte Bauten', Icons.account_balance, Color(0xFFD0A88F)),
+  KartenKategorie('religion', 'Religion und Kirchen', Icons.church,
+      Color(0xFFFFA84D)),
   KartenKategorie('tradition', 'Völker und Überlieferung',
       Icons.local_fire_department, Color(0xFFFFCA28)),
   KartenKategorie('consciousness', 'Bewusstsein und Klang', Icons.psychology,
       Color(0xFF00E9BB)),
   KartenKategorie(
       'rv', 'Fernwahrnehmung', Icons.remove_red_eye, Color(0xFFD98BE8)),
-  KartenKategorie(
-      'ufo', 'Ufos und Rätselhaftes', Icons.flight, Color(0xFF7FC4FF)),
+  KartenKategorie('nature', 'Krater aus dem All', Icons.terrain,
+      Color(0xFF7FC4FF)),
 ];
 
 class UrsprungMapTab extends StatelessWidget {
@@ -62,7 +64,7 @@ class UrsprungMapTab extends StatelessWidget {
         livePins: !vorschau,
         netzLaden: !vorschau,
         kacheln: !vorschau,
-        suchHinweis: 'Ort, Volk oder Rätsel',
+        suchHinweis: 'Ort, Volk oder Religion',
         mehrWerkzeuge: [
           KartenWerkzeug(
             icon: Icons.folder_open,

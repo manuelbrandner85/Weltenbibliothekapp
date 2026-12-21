@@ -58,7 +58,7 @@ const besondereOrte = <BesondererOrt>[
     ),
     verweise: [
       Verweis('Auf der Weltkarte ansehen', 'ort',
-          'geopolitik/Stonehenge Megalithen'),
+          'historisch/Stonehenge'),
     ],
   ),
   BesondererOrt(
@@ -229,7 +229,7 @@ const besondereOrte = <BesondererOrt>[
     ),
     verweise: [
       Verweis('Auf der Weltkarte ansehen', 'ort',
-          'geopolitik/Große Pyramide von Gizeh'),
+          'historisch/Gizeh und seine offenen Fragen'),
     ],
   ),
   BesondererOrt(
@@ -312,7 +312,7 @@ const besondereOrte = <BesondererOrt>[
     ),
     verweise: [
       Verweis('Auf der Weltkarte ansehen', 'ort',
-          'geopolitik/Göbekli Tepe - Ältester Tempel'),
+          'historisch/Göbekli Tepe'),
     ],
   ),
   BesondererOrt(
@@ -394,7 +394,7 @@ const besondereOrte = <BesondererOrt>[
     ),
     verweise: [
       Verweis(
-          'Auf der Weltkarte ansehen', 'ort', 'geopolitik/Nazca-Linien - Peru'),
+          'Auf der Weltkarte ansehen', 'ort', 'historisch/Nazca-Linien'),
     ],
   ),
   BesondererOrt(
@@ -625,7 +625,7 @@ const besondereOrte = <BesondererOrt>[
     ),
     verweise: [
       Verweis('Auf der Weltkarte ansehen', 'ort',
-          'geopolitik/Osterinsel Moai - Rapa Nui'),
+          'historisch/Osterinsel'),
     ],
   ),
   BesondererOrt(

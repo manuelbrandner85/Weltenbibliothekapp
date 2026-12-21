@@ -65,7 +65,7 @@ Daran lässt sich sehen, warum das Misstrauen so groß ist. Dass eine Regierung 
   ),
   KnowledgeEntry(
     id: 'mat_018',
-    world: 'materie',
+    world: 'vorhang',
     title: 'Bohemian Grove: Das Sommerlager der Mächtigen',
     description:
         'Jeden Juli treffen sich einflussreiche Männer zwei Wochen lang in '
@@ -333,7 +333,7 @@ Das Impfen von Wolken, damit es regnet oder weniger hagelt, gibt es in vielen L�
   ),
   KnowledgeEntry(
     id: 'mat_026',
-    world: 'materie',
+    world: 'vorhang',
     title: 'Die Bilderberg-Konferenz',
     description:
         'Einmal im Jahr reden etwa 130 Mächtige aus Europa und Nordamerika '
@@ -364,7 +364,7 @@ Eine gute Prüffrage lautet: Welche Entscheidung ist nach einem Treffen gefallen
   ),
   KnowledgeEntry(
     id: 'mat_027',
-    world: 'materie',
+    world: 'vorhang',
     title: 'Der Council on Foreign Relations',
     description:
         'Ein privater Club in New York prägt seit 1921 die Außenpolitik der '
@@ -392,7 +392,7 @@ Vieles kannst du selbst prüfen. Vorstand, Geldgeber und die meisten Berichte st
   ),
   KnowledgeEntry(
     id: 'mat_028',
-    world: 'materie',
+    world: 'vorhang',
     title: 'Skull & Bones: Der Geheimbund von Yale',
     description:
         'Jedes Jahr nimmt ein Bund an der Universität Yale 15 Studenten auf. '
@@ -411,7 +411,7 @@ Dem Bund wird vorgeworfen, er habe den Schädel des Apachen Geronimo gestohlen. 
 ## Was den Bund wirksam macht
 Mitglieder erzählen einander bei der Aufnahme ihr Leben, auch Peinliches. Das schafft Nähe, die ein Berufsleben lang hält. Dazu kommen Empfehlungen und Geld. Einfluss entsteht so ganz ohne geheimen Plan. Ob 15 junge Leute im Jahr aus ohnehin reichen Familien durch den Bund mächtig werden oder weil sie es durch ihre Herkunft schon sind, lässt sich kaum trennen.
 
-In der Akte im Bereich Vorhang findest du mehr zur Geschichte, zur Zahl 322 und zu den Bildern aus dem Inneren.
+In der Akte zu den Geheimbünden findest du mehr zur Geschichte, zur Zahl 322 und zu den Bildern aus dem Inneren.
 ''',
     category: 'Netzwerke',
     type: 'research',
@@ -785,7 +785,7 @@ Gerade der Vergleich ist aufschlussreich. In St. Louis gaben Zehntausende Kinder
   ),
   KnowledgeEntry(
     id: 'mat_041',
-    world: 'materie',
+    world: 'vorhang',
     title: 'Operation Midnight Climax',
     description:
         'Die CIA richtete in San Francisco Wohnungen ein, in denen ahnungslose '
@@ -937,7 +937,7 @@ Snowden strandete in Moskau und hat heute die russische Staatsbürgerschaft. In 
   ),
   KnowledgeEntry(
     id: 'mat_046',
-    world: 'materie',
+    world: 'ursprung',
     title: 'Tartaria: Das Reich auf den alten Karten',
     description:
         'Auf Karten des 17. Jahrhunderts steht groß „Tartaria“. Im Netz wurde '
@@ -973,7 +973,7 @@ Wer vor einem alten Bahnhof steht und dann vor einem Parkhaus, spürt einen Verl
   ),
   KnowledgeEntry(
     id: 'mat_047',
-    world: 'materie',
+    world: 'ursprung',
     title: 'Die Bibliothek von Alexandria',
     description:
         'Sie war die berühmteste Sammlung der Antike. Dass sie an einem '
@@ -1034,7 +1034,7 @@ Auch hier entscheiden Punkte mit. Die Schufa bewertet in Deutschland, wie kredit
   ),
   KnowledgeEntry(
     id: 'mat_049',
-    world: 'materie',
+    world: 'vorhang',
     title: 'The Great Reset: Was wirklich im Plan steht',
     description:
         '2020 rief das Weltwirtschaftsforum zum großen Neustart auf. Woher der '

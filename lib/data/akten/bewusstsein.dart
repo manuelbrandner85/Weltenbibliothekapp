@@ -255,16 +255,437 @@ const _bBewusstsein8 = AktenBild(
   url: 'https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg',
 );
 
+const akteSamadhi = AktenThema(
+  id: 'bewusstsein_samadhi',
+  titel: 'Samadhi',
+  zeit: '1. Jahrtausend v. Chr. bis heute',
+  kurz: 'Wenn zwischen dem, der schaut, und dem, was er sieht, nichts mehr '
+      'steht.',
+  titelbild: _bBewusstsein6,
+  erzaehlt:
+      'Samadhi gilt im Yoga als letzte Stufe. Alle Gedanken werden still, '
+      'Betrachter und Betrachtetes fallen zusammen. Lehrer beschreiben '
+      'tiefe Freude, Zeitlosigkeit und das Ende der Angst vor dem Tod. In '
+      'Indien erzählt man von Yogis, die tagelang ohne Bewegung saßen '
+      'oder sich sogar eingraben ließen. Von großen Meistern heißt es, '
+      'sie hätten ihren Körper in Samadhi bewusst verlassen. Auch ihre '
+      'Grabstätten werden so genannt.',
+  unterlagen:
+      'Das Wort bedeutet im Sanskrit etwa Sammlung oder Zusammenfügen. In '
+      'den Yoga-Sutras des Patanjali ist es das achte Glied eines Weges, '
+      'der mit dem Verhalten gegenüber anderen beginnt. Im Buddhismus '
+      'gehört rechte Sammlung zum achtfachen Pfad und wird in vier '
+      'Versenkungen beschrieben. Forscher maßen 2004 bei acht erfahrenen '
+      'tibetischen Meditierenden starke Gammawellen im Gehirn, deutlich '
+      'stärker als bei Anfängern. 2013 lag ein einzelner Meditierender '
+      'bei den Versenkungsstufen im Hirnscanner. Das Belohnungssystem war '
+      'aktiv, Bereiche für Wahrnehmung nach außen wurden ruhiger. Was ein '
+      'Mensch dabei erlebt, können solche Messungen nicht zeigen. Wer '
+      'unter belastenden Erlebnissen leidet, sollte längere Meditation '
+      'vorher mit einer Fachperson besprechen.',
+  abschnitte: [
+    AktenAbschnitt(
+      'Das achte Glied',
+      'Patanjali nennt acht Glieder: Verhalten nach außen, Verhalten nach '
+          'innen, Sitz, Atem, Zurückziehen der Sinne, Konzentration, '
+          'Meditation und Samadhi. Die letzten drei gehen ineinander über. '
+          'Erst richtet sich der Geist auf eine Sache, dann bleibt er dabei, '
+          'dann leuchtet nur noch die Sache selbst. Patanjali unterscheidet '
+          'außerdem eine Versenkung mit Gegenstand von einer ohne. Yoga ist '
+          'bei ihm das Zur-Ruhe-Kommen der Bewegungen im Geist.',
+      quellen: [_qYogasutra, _qWikiSamadhi],
+    ),
+    AktenAbschnitt(
+      'Im Scanner',
+      'Die acht Meditierenden der Studie von 2004 hatten 10.000 bis '
+          '50.000 Stunden Übung. Sie übten ein Mitgefühl ohne bestimmtes '
+          'Ziel. Ihr Gammamuster war schon vor der Übung anders als das der '
+          'Vergleichsgruppe von zehn Studierenden. Ob die Übung das bewirkt '
+          'hat oder ob solche Menschen eher dabeibleiben, lässt eine so '
+          'kleine Studie offen. Die Untersuchung von 2013 beruht auf einer '
+          'einzigen Person, darauf weisen die Autoren selbst hin.',
+      quellen: [_qLutz, _qHagerty],
+    ),
+    AktenAbschnitt(
+      'Selbst ausprobieren: Zehn Atemzüge',
+      'Setz dich bequem hin und atme, wie es von selbst geht. Zähle beim '
+          'Ausatmen von eins bis zehn und fang dann wieder bei eins an. Wenn '
+          'du merkst, dass du an etwas anderes denkst, beginne ohne Ärger '
+          'wieder bei eins. Mach das fünf Minuten lang. Die meisten kommen am '
+          'Anfang selten bis zehn, und genau dieses Bemerken ist die Übung.',
+    ),
+  ],
+  frage: 'Wann hast du zuletzt vergessen, dass es dich gibt, weil du ganz '
+      'bei einer Sache warst?',
+  quellen: [_qWikiSamadhi],
+);
+
+const akteQigong = AktenThema(
+  id: 'bewusstsein_qigong',
+  titel: 'Qigong',
+  zeit: 'über 2.100 Jahre',
+  kurz: 'Eine bemalte Seide aus einem Grab, ein neues Wort von 1949 und '
+      'Übungen, die Millionen machen.',
+  titelbild: _bBewusstsein9,
+  erzaehlt:
+      'Durch jeden Menschen fließt Qi, die Lebenskraft. So lehrt es die '
+      'chinesische Überlieferung. Stockt sie, werde man krank oder '
+      'unruhig, fließt sie, sei man gesund. Langsame Bewegung, Atem und '
+      'Vorstellung sollen sie lenken. Meister berichten, sie könnten Qi '
+      'auch nach außen abgeben und andere damit berühren, ohne sie '
+      'anzufassen. Viele Übende spüren Wärme, Kribbeln oder ein Feld '
+      'zwischen den Händen.',
+  unterlagen:
+      'Die Wurzeln sind alt, das Wort in seiner heutigen Bedeutung ist '
+      'jung. In Mawangdui fand man 1973 eine Seide mit gezeichneten '
+      'Übungen aus dem 2. Jahrhundert v. Chr. Um 1949 fasste der Kader '
+      'Liu Guizhen verschiedene Übungen unter dem Namen Qigong zusammen, '
+      '1957 erschien sein Buch. In den 1980er Jahren übten Millionen '
+      'Menschen in Parks. Nach 1999 stellte der Staat Vereine unter '
+      'Aufsicht und verfolgte einzelne Gruppen. Das amerikanische '
+      'Gesundheitsinstitut NCCIH nennt Hinweise auf Nutzen bei einigen '
+      'Beschwerden, weist aber auf kleine und uneinheitliche Studien hin. '
+      'Ein Messgerät für Qi gibt es nicht. Wer krank ist, klärt die '
+      'Übungen mit der ärztlichen Praxis und lässt eine laufende '
+      'Behandlung weiterlaufen.',
+  stationen: [
+    AktenStation(
+      '2. Jh. v. Chr.',
+      'Die Übungstafel von Mawangdui wird gemalt.',
+    ),
+    AktenStation(
+      '1949',
+      'Liu Guizhen verwendet das Wort Qigong für ein Übungssystem.',
+    ),
+    AktenStation(
+      '1957',
+      'Sein Buch über die Praxis erscheint.',
+    ),
+    AktenStation(
+      '1973',
+      'Archäologen finden die bemalte Seide.',
+    ),
+    AktenStation(
+      '1999',
+      'Der Staat geht gegen einzelne Gruppen vor.',
+    ),
+    AktenStation(
+      '2000',
+      'Eine staatliche chinesische Qigong-Vereinigung wird gegründet.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Was die Forschung prüft',
+      'Geprüft wurden vor allem ruhige Formen bei Schmerzen im Rücken, '
+          'Nacken und Knie, bei Bluthochdruck und für das Gleichgewicht. Nach '
+          'Angaben des NCCIH gilt Qigong als sicher, Verletzungen sind '
+          'selten. Manchmal treten Muskelkater oder Schmerzen auf. Schwangere '
+          'und Menschen mit Vorerkrankungen sollten vorher nachfragen. Schwer '
+          'zu prüfen ist, welcher Anteil von der Bewegung kommt und welcher '
+          'von Ruhe, Gruppe und Erwartung.',
+      quellen: [_qNccihQigong, _qNccihTaichi],
+    ),
+    AktenAbschnitt(
+      'Selbst ausprobieren: Stehen wie ein Baum',
+      'Stell dich hüftbreit hin, die Knie locker, eine Stuhllehne in '
+          'Reichweite. Heb die Arme, als würdest du einen großen Ball vor dem '
+          'Bauch halten. Atme ruhig und bleib zwei Minuten so. Beobachte, wo '
+          'du Spannung hältst, die du nicht brauchst. Wenn dir schwindlig '
+          'wird, setz dich hin. Danach reib die Handflächen, halte sie zwei '
+          'Fingerbreit auseinander und achte darauf, was du fühlst.',
+    ),
+  ],
+  frage: 'Woran merkst du, dass in dir etwas stockt oder fließt?',
+  quellen: [_qWikiQigong],
+);
+
+const akteTonband = AktenThema(
+  id: 'bewusstsein_tonband',
+  titel: 'Stimmen auf Tonband',
+  zeit: '1959 bis heute',
+  kurz:
+      'Friedrich Jürgenson wollte Vogelstimmen aufnehmen und hörte seinen '
+      'Namen.',
+  titelbild: _bBewusstsein3,
+  erzaehlt:
+      'Im Jahr 1959 nahm der Maler und Opernsänger Friedrich Jürgenson in '
+      'Schweden Vogelstimmen auf. Auf dem Band hörte er Stimmen, die ihn '
+      'ansprachen und Dinge sagten, von denen nur er wissen konnte. Er '
+      'erkannte darin verstorbene Angehörige, später auch seine Mutter. '
+      '1967 erschien sein Buch Sprechfunk mit Verstorbenen. Der lettische '
+      'Psychologe Konstantin Raudive sammelte danach über 100.000 '
+      'Aufnahmen. Er beschrieb die Stimmen als kurz, meist nur ein Wort '
+      'oder eine knappe Wendung. Bis heute nehmen Menschen mit Handys und '
+      'Radiorauschen solche Stimmen auf, oft nach einem schweren Verlust.',
+  unterlagen:
+      'Das Freiburger Institut unter Hans Bender untersuchte das Phänomen '
+      '1964 und 1970 gemeinsam mit Jürgenson. Die Arbeiten sprachen '
+      'grundsätzlich für echte Schallereignisse, genügten aber den '
+      'strengen Anforderungen der Auswertung nicht. Der Psychologe Imants '
+      'Barušs sammelte in Kanada in 81 Sitzungen über 60 Stunden '
+      'Aufnahmen. Er hörte einige stimmähnliche Geräusche, hielt sie aber '
+      'für zu selten und zu vieldeutig. Im Jahr 2022 spielten Forscher in '
+      'Wales 61 Personen solche Aufnahmen vor. Wer vorher gesagt bekam, '
+      'es gehe um Geisterstimmen, hörte in ihnen mehr Stimmen als in '
+      'verfremdeter Sprache. Fachleute nennen es Pareidolie, wenn das '
+      'Gehirn aus Zufallsmustern Gesichter oder Worte formt. Wer trauert '
+      'und Unterstützung sucht, findet sie bei Trauergruppen oder der '
+      'Telefonseelsorge.',
+  stationen: [
+    AktenStation(
+      '1959',
+      'Jürgenson nimmt bei Vogelaufnahmen Stimmen auf.',
+    ),
+    AktenStation(
+      '1964',
+      'Das Freiburger Institut unter Hans Bender beginnt mit '
+          'Untersuchungen.',
+    ),
+    AktenStation(
+      '1967',
+      'Sprechfunk mit Verstorbenen erscheint.',
+    ),
+    AktenStation(
+      '1968',
+      'Raudive veröffentlicht Unhörbares wird hörbar.',
+    ),
+    AktenStation(
+      '1997',
+      'Imants Barušs beginnt seine Versuchsreihe in Kanada.',
+    ),
+    AktenStation(
+      '2022',
+      'Studie mit 61 Personen in Swansea.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Raudives Sammlung',
+      'Raudive lebte von 1909 bis 1974 und hatte in Uppsala gelehrt. Wie '
+          'Jürgenson wollte er das Phänomen unter kontrollierten Bedingungen '
+          'zeigen. Er nahm in stillen Räumen mit dem Mikrofon auf und nutzte '
+          'auch Radios ohne eingestellten Sender. Für ihn waren es '
+          'Mitteilungen Verstorbener. Als technische Ursachen werden '
+          'Bandgeräusche, der Kopiereffekt zwischen Bandlagen und '
+          'eingestreute Rundfunksender genannt.',
+      quellen: [_qWikiTonband],
+      bilder: [_bBewusstsein10],
+    ),
+    AktenAbschnitt(
+      'Was die Erwartung tut',
+      'Die Studie von 2022 verglich vier Arten von Geräuschen: angebliche '
+          'Geisterstimmen, verfremdete Sprache, klare Sprache und weißes '
+          'Rauschen. Dreißig Personen dachten an Geisterstimmen, '
+          'einunddreißig an Stimmen in lauter Umgebung. Anders als in einer '
+          'früheren Untersuchung hörte die erste Gruppe insgesamt nicht mehr '
+          'Stimmen als die zweite. Nur innerhalb der Gruppe verschob sich, wo '
+          'sie sie hörte. Eine einzelne Erklärung reicht also vermutlich '
+          'nicht.',
+      quellen: [_qPlosEvp],
+    ),
+    AktenAbschnitt(
+      'Selbst ausprobieren: Hören mit und ohne Vorgabe',
+      'Nimm mit dem Handy eine Minute lang ein gleichmäßiges Geräusch '
+          'auf, etwa einen laufenden Wasserhahn oder einen Ventilator. Spiel '
+          'es einer Person vor und frag nur, was sie hört. Einer zweiten '
+          'Person sagst du vorher, dass irgendwo ein Wort versteckt sei, und '
+          'nennst ein bestimmtes. Vergleiche die Antworten und verrate '
+          'danach, dass nichts versteckt war. Mach den Versuch nicht mit '
+          'jemandem, der gerade trauert.',
+      quellen: [_qPlosEvp],
+    ),
+  ],
+  frage: 'Wenn du eine Stimme im Rauschen hörst, was sagt sie über dich?',
+  quellen: [_qWikiEvp, _qWikiTonband],
+);
+
+const akteWuenschelrute = AktenThema(
+  id: 'bewusstsein_radiaesthesie',
+  titel: 'Wünschelrute und Radiästhesie',
+  zeit: '1517 bis heute',
+  kurz: 'Fünfhundert Rutengänger, eine Scheune bei München und ein Wagen '
+      'mit Wasserrohr.',
+  titelbild: _bBewusstsein7,
+  erzaehlt: 'Über einer Wasserader schlägt die Rute aus. Das berichten '
+      'Rutengänger seit Jahrhunderten, und viele Bauern ließen ihre '
+      'Brunnen so setzen. Manche meinen, der Mensch spüre feine '
+      'Veränderungen im Magnetfeld, die Rute zeige nur das Zucken der '
+      'Muskeln. Andere suchen nach Erdstrahlen und Gitternetzen, die den '
+      'Schlaf stören sollen. Sie raten dann, das Bett umzustellen. Auch '
+      'in der Entwicklungshilfe wurden Rutengänger eingesetzt, einige mit '
+      'vielen erfolgreichen Bohrungen.',
+  unterlagen:
+      'Ab 1986 förderte die Bundesregierung in München eine Untersuchung '
+      'der Physiker Herbert König und Hans-Dieter Betz. Aus rund '
+      'fünfhundert Kandidaten wählten sie 43 aus. Im Obergeschoss einer '
+      'Scheune suchten diese die Stelle, unter der im Erdgeschoss ein '
+      'Rohr mit Wasser auf einem Wagen stand. In 843 Einzelversuchen '
+      'wurde der Ort jedes Mal neu ausgelost. Die Forscher schlossen, '
+      'dass wenige Personen außergewöhnlich treffsicher seien. Der '
+      'Physiologe Jim Enright wertete die Zahlen neu aus und fand keine '
+      'Person, die in mehreren Reihen zuverlässig traf. Der Geologische '
+      'Dienst der USA erklärt Erfolge damit, dass man in vielen Gegenden '
+      'fast überall auf Grundwasser stößt.',
+  stationen: [
+    AktenStation(
+      '1517',
+      'Martin Luther zählt die Rute zu den Verstößen gegen das erste '
+          'Gebot.',
+    ),
+    AktenStation(
+      '1556',
+      'Georg Agricola beschreibt sie in seinem Buch vom Bergbau.',
+    ),
+    AktenStation(
+      '1986',
+      'Die Münchner Untersuchung beginnt.',
+    ),
+    AktenStation(
+      '1990',
+      'In Kassel suchen Rutengänger Wasser in vergrabenen Rohren.',
+    ),
+    AktenStation(
+      '1999',
+      'Enright veröffentlicht seine Auswertung.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Agricola und die Bergleute',
+      'Agricola schildert 1556 den Streit unter Bergleuten. Die einen '
+          'schwören auf Haselruten, andere nehmen für jedes Metall ein '
+          'anderes Holz oder Eisen. Er selbst rät dem ernsthaften Bergmann, '
+          'sich an natürliche Zeichen im Gelände zu halten. Das Bild in '
+          'seinem Buch zeigt Männer mit gegabelten Zweigen neben anderen, die '
+          'graben. Es ist eine der bekanntesten frühen Darstellungen.',
+      quellen: [_qAgricola],
+    ),
+    AktenAbschnitt(
+      'Zwei Lesarten derselben Zahlen',
+      'Die Münchner Forscher suchten die besten Reihen heraus und '
+          'rechneten aus, wie selten so etwas durch Zufall wäre. Enright '
+          'fragte, ob dieselben Personen das wiederholen konnten. Sein '
+          'Vergleich: Wer einfach immer auf die Mitte der zehn Meter langen '
+          'Strecke getippt hätte, hätte im Mittel fast ebenso gut '
+          'abgeschnitten. Beide Seiten stützen sich auf dasselbe Material. In '
+          'Kassel waren 1990 alle Rutengänger vorher mit den Regeln '
+          'einverstanden. Sie trafen dort nicht öfter, als zu erwarten war.',
+      quellen: [_qEnright, _qWikiRute],
+    ),
+    AktenAbschnitt(
+      'Selbst ausprobieren: Der verdeckte Becher',
+      'Nimm fünf gleiche, undurchsichtige Becher und fülle einen mit '
+          'Wasser. Eine zweite Person stellt sie auf, deckt sie ab und '
+          'verlässt den Raum. Du suchst mit Rute, Pendel oder nur mit der '
+          'Hand und schreibst deinen Tipp auf. Wiederholt das zwanzigmal und '
+          'lost den Platz jedes Mal mit einem Würfel aus, bei einer Sechs '
+          'wird neu gewürfelt. Durch Zufall sind etwa vier Treffer zu '
+          'erwarten. Schaut erst am Ende nach.',
+    ),
+  ],
+  frage: 'Würdest du einem Rutengänger vertrauen, wenn er sich nie geirrt '
+      'hätte, aber nicht sagen kann, warum?',
+  quellen: [_qUsgsDowsing, _qWikiRute],
+);
+
+const akteMandela = AktenThema(
+  id: 'bewusstsein_mandela',
+  titel: 'Der Mandela-Effekt',
+  zeit: '2009 bis heute',
+  kurz:
+      'Viele Menschen erinnern sich an dasselbe, und trotzdem zeigt jedes '
+      'Archiv etwas anderes.',
+  titelbild: _bBewusstsein8,
+  erzaehlt:
+      'Fiona Broome erinnerte sich an Fernsehbilder von der Beerdigung '
+      'Nelson Mandelas in den 1980er Jahren. Er sei im Gefängnis '
+      'gestorben, da war sie sicher. Als sie das erzählte, meldeten sich '
+      'Hunderte mit derselben Erinnerung. Sie vermutete, wir könnten '
+      'zwischen nebeneinander bestehenden Wirklichkeiten gewechselt '
+      'haben. Seither sammeln Menschen Beispiele: das Monopoly-Männchen '
+      'mit Monokel oder Pikachu mit schwarzer Schwanzspitze. Manche '
+      'bringen solche Wechsel mit Versuchen am CERN in Verbindung.',
+  unterlagen:
+      'Nelson Mandela kam am 11. Februar 1990 frei, war von 1994 bis 1999 '
+      'Präsident Südafrikas und starb 2013. Psychologen der Universität '
+      'Chicago zeigten 2022 Versuchspersonen vierzig bekannte Figuren und '
+      'Logos in mehreren Fassungen. Bei sieben davon wählten viele '
+      'dieselbe falsche. Am Hinsehen lag es nicht, die Personen '
+      'betrachteten alle Fassungen gleich. Eine Erklärung ist, dass das '
+      'Gedächtnis Lücken mit Passendem füllt, etwa Reichtum mit einem '
+      'Monokel. Für alle Beispiele reicht das nach Ansicht der '
+      'Forscherinnen nicht aus. Warum so viele denselben Fehler machen, '
+      'untersuchen sie weiter.',
+  stationen: [
+    AktenStation(
+      '1990',
+      'Nelson Mandela wird aus der Haft entlassen.',
+    ),
+    AktenStation(
+      '1994',
+      'Er wird Präsident von Südafrika.',
+    ),
+    AktenStation(
+      '1995',
+      'Henry Roediger und Kathleen McDermott veröffentlichen ihren '
+          'Wortlisten-Versuch.',
+    ),
+    AktenStation(
+      'um 2009',
+      'Fiona Broome prägt den Namen Mandela-Effekt.',
+    ),
+    AktenStation(
+      '2013',
+      'Nelson Mandela stirbt.',
+    ),
+    AktenStation(
+      '2022',
+      'Die Chicagoer Studie mit vierzig Bildern erscheint.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Wörter, die nie genannt wurden',
+      'James Deese las schon 1959 Versuchspersonen Listen verwandter '
+          'Wörter vor. Viele erinnerten sich danach an ein passendes Wort, '
+          'das gar nicht dabei war. Roediger und McDermott wiederholten das '
+          '1995, das nie genannte Wort tauchte in bis zu 44 Prozent der Fälle '
+          'auf. Viele waren sich dabei ganz sicher. Das Gedächtnis arbeitet '
+          'also eher wie ein Erzähler als wie eine Kamera.',
+      quellen: [_qWikiDrm],
+    ),
+    AktenAbschnitt(
+      'Das Monokel, das es nicht gab',
+      'Das Männchen auf dem Monopoly-Karton trug nie ein Monokel. Auch '
+          'der Schwanz der Figur Pikachu endet gelb, braun ist nur der '
+          'Ansatz. Erstaunlich fanden die Forscherinnen den Fall des '
+          'Obst-Logos von Fruit of the Loom. Viele erinnern sich an ein '
+          'Füllhorn, obwohl kaum jemand im Alltag Füllhörner sieht. Auch beim '
+          'Nachzeichnen aus dem Kopf machten Menschen dieselben Fehler.',
+      quellen: [_qChicago],
+    ),
+    AktenAbschnitt(
+      'Selbst ausprobieren: Zwölf Wörter',
+      'Lies jemandem langsam vor: Bett, Ruhe, wach, müde, Traum, Nacht, '
+          'Decke, Kissen, dösen, schnarchen, gähnen, Nickerchen. Sprecht dann '
+          'zwei Minuten über etwas anderes. Danach soll die Person alle '
+          'Wörter aufschreiben, die sie noch weiß. Schau nach, ob das Wort '
+          'Schlaf auf dem Zettel steht. Es kam nicht vor. Frag auch, wie '
+          'sicher sie sich bei jedem Wort ist.',
+      quellen: [_qWikiDrm],
+    ),
+  ],
+  frage: 'Bei welcher Erinnerung wärst du bereit, alles zu verwetten, und '
+      'hast du sie je nachgeprüft?',
+  quellen: [_qMandela, _qWikiFalse],
+);
+
 const bewusstseinBereich = AktenBereich(
   id: 'bewusstsein',
   titel: 'Bewusstsein',
-  kurz: 'Simulation, Höhle, Stimmen im Rauschen und Erinnerungen, die viele '
-      'teilen.',
-  einleitung:
-      'Was ist wirklich, und wer nimmt es wahr? Philosophen, Yogis, Tüftler '
-      'und Forscher haben darauf sehr verschiedene Antworten gegeben. Bei '
-      'sechs Themen findest du einen kleinen Versuch, den du ohne Vorwissen '
-      'zu Hause machen kannst.',
+  kurz: 'Simulation, Platons Höhle und die Frage, wer wahrnimmt.',
+  einleitung: 'Was ist wirklich, und wer nimmt es wahr? Philosophen und Forscher haben darauf sehr verschiedene Antworten gegeben. Zu manchen Themen findest du einen kleinen Versuch, den du ohne Vorwissen zu Hause machen kannst.',
   foto: 'assets/images/tools/energie_gespeichert.webp',
   hinweis: 'Die Versuche sind harmlos und ersetzen keine Behandlung. Wenn dir '
       'dabei unwohl wird, hör einfach auf. Bei seelischer Belastung ist die '
@@ -417,105 +838,6 @@ const bewusstseinBereich = AktenBereich(
       frage: 'Welchen Schatten hast du lange für die Sache selbst gehalten?',
     ),
     AktenThema(
-      id: 'bewusstsein_tonband',
-      titel: 'Stimmen auf Tonband',
-      zeit: '1959 bis heute',
-      kurz:
-          'Friedrich Jürgenson wollte Vogelstimmen aufnehmen und hörte seinen '
-          'Namen.',
-      titelbild: _bBewusstsein3,
-      erzaehlt:
-          'Im Jahr 1959 nahm der Maler und Opernsänger Friedrich Jürgenson in '
-          'Schweden Vogelstimmen auf. Auf dem Band hörte er Stimmen, die ihn '
-          'ansprachen und Dinge sagten, von denen nur er wissen konnte. Er '
-          'erkannte darin verstorbene Angehörige, später auch seine Mutter. '
-          '1967 erschien sein Buch Sprechfunk mit Verstorbenen. Der lettische '
-          'Psychologe Konstantin Raudive sammelte danach über 100.000 '
-          'Aufnahmen. Er beschrieb die Stimmen als kurz, meist nur ein Wort '
-          'oder eine knappe Wendung. Bis heute nehmen Menschen mit Handys und '
-          'Radiorauschen solche Stimmen auf, oft nach einem schweren Verlust.',
-      unterlagen:
-          'Das Freiburger Institut unter Hans Bender untersuchte das Phänomen '
-          '1964 und 1970 gemeinsam mit Jürgenson. Die Arbeiten sprachen '
-          'grundsätzlich für echte Schallereignisse, genügten aber den '
-          'strengen Anforderungen der Auswertung nicht. Der Psychologe Imants '
-          'Barušs sammelte in Kanada in 81 Sitzungen über 60 Stunden '
-          'Aufnahmen. Er hörte einige stimmähnliche Geräusche, hielt sie aber '
-          'für zu selten und zu vieldeutig. Im Jahr 2022 spielten Forscher in '
-          'Wales 61 Personen solche Aufnahmen vor. Wer vorher gesagt bekam, '
-          'es gehe um Geisterstimmen, hörte in ihnen mehr Stimmen als in '
-          'verfremdeter Sprache. Fachleute nennen es Pareidolie, wenn das '
-          'Gehirn aus Zufallsmustern Gesichter oder Worte formt. Wer trauert '
-          'und Unterstützung sucht, findet sie bei Trauergruppen oder der '
-          'Telefonseelsorge.',
-      stationen: [
-        AktenStation(
-          '1959',
-          'Jürgenson nimmt bei Vogelaufnahmen Stimmen auf.',
-        ),
-        AktenStation(
-          '1964',
-          'Das Freiburger Institut unter Hans Bender beginnt mit '
-              'Untersuchungen.',
-        ),
-        AktenStation(
-          '1967',
-          'Sprechfunk mit Verstorbenen erscheint.',
-        ),
-        AktenStation(
-          '1968',
-          'Raudive veröffentlicht Unhörbares wird hörbar.',
-        ),
-        AktenStation(
-          '1997',
-          'Imants Barušs beginnt seine Versuchsreihe in Kanada.',
-        ),
-        AktenStation(
-          '2022',
-          'Studie mit 61 Personen in Swansea.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Raudives Sammlung',
-          'Raudive lebte von 1909 bis 1974 und hatte in Uppsala gelehrt. Wie '
-              'Jürgenson wollte er das Phänomen unter kontrollierten Bedingungen '
-              'zeigen. Er nahm in stillen Räumen mit dem Mikrofon auf und nutzte '
-              'auch Radios ohne eingestellten Sender. Für ihn waren es '
-              'Mitteilungen Verstorbener. Als technische Ursachen werden '
-              'Bandgeräusche, der Kopiereffekt zwischen Bandlagen und '
-              'eingestreute Rundfunksender genannt.',
-          quellen: [_qWikiTonband],
-          bilder: [_bBewusstsein10],
-        ),
-        AktenAbschnitt(
-          'Was die Erwartung tut',
-          'Die Studie von 2022 verglich vier Arten von Geräuschen: angebliche '
-              'Geisterstimmen, verfremdete Sprache, klare Sprache und weißes '
-              'Rauschen. Dreißig Personen dachten an Geisterstimmen, '
-              'einunddreißig an Stimmen in lauter Umgebung. Anders als in einer '
-              'früheren Untersuchung hörte die erste Gruppe insgesamt nicht mehr '
-              'Stimmen als die zweite. Nur innerhalb der Gruppe verschob sich, wo '
-              'sie sie hörte. Eine einzelne Erklärung reicht also vermutlich '
-              'nicht.',
-          quellen: [_qPlosEvp],
-        ),
-        AktenAbschnitt(
-          'Selbst ausprobieren: Hören mit und ohne Vorgabe',
-          'Nimm mit dem Handy eine Minute lang ein gleichmäßiges Geräusch '
-              'auf, etwa einen laufenden Wasserhahn oder einen Ventilator. Spiel '
-              'es einer Person vor und frag nur, was sie hört. Einer zweiten '
-              'Person sagst du vorher, dass irgendwo ein Wort versteckt sei, und '
-              'nennst ein bestimmtes. Vergleiche die Antworten und verrate '
-              'danach, dass nichts versteckt war. Mach den Versuch nicht mit '
-              'jemandem, der gerade trauert.',
-          quellen: [_qPlosEvp],
-        ),
-      ],
-      frage: 'Wenn du eine Stimme im Rauschen hörst, was sagt sie über dich?',
-      quellen: [_qWikiEvp, _qWikiTonband],
-    ),
-    AktenThema(
       id: 'bewusstsein_epigenetik',
       titel: 'Bruce Lipton und die Epigenetik',
       zeit: '2005 bis heute',
@@ -609,328 +931,6 @@ const bewusstseinBereich = AktenBereich(
           'Welche Überzeugung über dich selbst hat sich im Lauf deines Lebens '
           'schon einmal umgedreht?',
       quellen: [_qLipton, _qLiptonBuch],
-    ),
-    AktenThema(
-      id: 'bewusstsein_samadhi',
-      titel: 'Samadhi',
-      zeit: '1. Jahrtausend v. Chr. bis heute',
-      kurz: 'Wenn zwischen dem, der schaut, und dem, was er sieht, nichts mehr '
-          'steht.',
-      titelbild: _bBewusstsein6,
-      erzaehlt:
-          'Samadhi gilt im Yoga als letzte Stufe. Alle Gedanken werden still, '
-          'Betrachter und Betrachtetes fallen zusammen. Lehrer beschreiben '
-          'tiefe Freude, Zeitlosigkeit und das Ende der Angst vor dem Tod. In '
-          'Indien erzählt man von Yogis, die tagelang ohne Bewegung saßen '
-          'oder sich sogar eingraben ließen. Von großen Meistern heißt es, '
-          'sie hätten ihren Körper in Samadhi bewusst verlassen. Auch ihre '
-          'Grabstätten werden so genannt.',
-      unterlagen:
-          'Das Wort bedeutet im Sanskrit etwa Sammlung oder Zusammenfügen. In '
-          'den Yoga-Sutras des Patanjali ist es das achte Glied eines Weges, '
-          'der mit dem Verhalten gegenüber anderen beginnt. Im Buddhismus '
-          'gehört rechte Sammlung zum achtfachen Pfad und wird in vier '
-          'Versenkungen beschrieben. Forscher maßen 2004 bei acht erfahrenen '
-          'tibetischen Meditierenden starke Gammawellen im Gehirn, deutlich '
-          'stärker als bei Anfängern. 2013 lag ein einzelner Meditierender '
-          'bei den Versenkungsstufen im Hirnscanner. Das Belohnungssystem war '
-          'aktiv, Bereiche für Wahrnehmung nach außen wurden ruhiger. Was ein '
-          'Mensch dabei erlebt, können solche Messungen nicht zeigen. Wer '
-          'unter belastenden Erlebnissen leidet, sollte längere Meditation '
-          'vorher mit einer Fachperson besprechen.',
-      abschnitte: [
-        AktenAbschnitt(
-          'Das achte Glied',
-          'Patanjali nennt acht Glieder: Verhalten nach außen, Verhalten nach '
-              'innen, Sitz, Atem, Zurückziehen der Sinne, Konzentration, '
-              'Meditation und Samadhi. Die letzten drei gehen ineinander über. '
-              'Erst richtet sich der Geist auf eine Sache, dann bleibt er dabei, '
-              'dann leuchtet nur noch die Sache selbst. Patanjali unterscheidet '
-              'außerdem eine Versenkung mit Gegenstand von einer ohne. Yoga ist '
-              'bei ihm das Zur-Ruhe-Kommen der Bewegungen im Geist.',
-          quellen: [_qYogasutra, _qWikiSamadhi],
-        ),
-        AktenAbschnitt(
-          'Im Scanner',
-          'Die acht Meditierenden der Studie von 2004 hatten 10.000 bis '
-              '50.000 Stunden Übung. Sie übten ein Mitgefühl ohne bestimmtes '
-              'Ziel. Ihr Gammamuster war schon vor der Übung anders als das der '
-              'Vergleichsgruppe von zehn Studierenden. Ob die Übung das bewirkt '
-              'hat oder ob solche Menschen eher dabeibleiben, lässt eine so '
-              'kleine Studie offen. Die Untersuchung von 2013 beruht auf einer '
-              'einzigen Person, darauf weisen die Autoren selbst hin.',
-          quellen: [_qLutz, _qHagerty],
-        ),
-        AktenAbschnitt(
-          'Selbst ausprobieren: Zehn Atemzüge',
-          'Setz dich bequem hin und atme, wie es von selbst geht. Zähle beim '
-              'Ausatmen von eins bis zehn und fang dann wieder bei eins an. Wenn '
-              'du merkst, dass du an etwas anderes denkst, beginne ohne Ärger '
-              'wieder bei eins. Mach das fünf Minuten lang. Die meisten kommen am '
-              'Anfang selten bis zehn, und genau dieses Bemerken ist die Übung.',
-        ),
-      ],
-      frage: 'Wann hast du zuletzt vergessen, dass es dich gibt, weil du ganz '
-          'bei einer Sache warst?',
-      quellen: [_qWikiSamadhi],
-    ),
-    AktenThema(
-      id: 'bewusstsein_qigong',
-      titel: 'Qigong',
-      zeit: 'über 2.100 Jahre',
-      kurz: 'Eine bemalte Seide aus einem Grab, ein neues Wort von 1949 und '
-          'Übungen, die Millionen machen.',
-      titelbild: _bBewusstsein9,
-      erzaehlt:
-          'Durch jeden Menschen fließt Qi, die Lebenskraft. So lehrt es die '
-          'chinesische Überlieferung. Stockt sie, werde man krank oder '
-          'unruhig, fließt sie, sei man gesund. Langsame Bewegung, Atem und '
-          'Vorstellung sollen sie lenken. Meister berichten, sie könnten Qi '
-          'auch nach außen abgeben und andere damit berühren, ohne sie '
-          'anzufassen. Viele Übende spüren Wärme, Kribbeln oder ein Feld '
-          'zwischen den Händen.',
-      unterlagen:
-          'Die Wurzeln sind alt, das Wort in seiner heutigen Bedeutung ist '
-          'jung. In Mawangdui fand man 1973 eine Seide mit gezeichneten '
-          'Übungen aus dem 2. Jahrhundert v. Chr. Um 1949 fasste der Kader '
-          'Liu Guizhen verschiedene Übungen unter dem Namen Qigong zusammen, '
-          '1957 erschien sein Buch. In den 1980er Jahren übten Millionen '
-          'Menschen in Parks. Nach 1999 stellte der Staat Vereine unter '
-          'Aufsicht und verfolgte einzelne Gruppen. Das amerikanische '
-          'Gesundheitsinstitut NCCIH nennt Hinweise auf Nutzen bei einigen '
-          'Beschwerden, weist aber auf kleine und uneinheitliche Studien hin. '
-          'Ein Messgerät für Qi gibt es nicht. Wer krank ist, klärt die '
-          'Übungen mit der ärztlichen Praxis und lässt eine laufende '
-          'Behandlung weiterlaufen.',
-      stationen: [
-        AktenStation(
-          '2. Jh. v. Chr.',
-          'Die Übungstafel von Mawangdui wird gemalt.',
-        ),
-        AktenStation(
-          '1949',
-          'Liu Guizhen verwendet das Wort Qigong für ein Übungssystem.',
-        ),
-        AktenStation(
-          '1957',
-          'Sein Buch über die Praxis erscheint.',
-        ),
-        AktenStation(
-          '1973',
-          'Archäologen finden die bemalte Seide.',
-        ),
-        AktenStation(
-          '1999',
-          'Der Staat geht gegen einzelne Gruppen vor.',
-        ),
-        AktenStation(
-          '2000',
-          'Eine staatliche chinesische Qigong-Vereinigung wird gegründet.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Was die Forschung prüft',
-          'Geprüft wurden vor allem ruhige Formen bei Schmerzen im Rücken, '
-              'Nacken und Knie, bei Bluthochdruck und für das Gleichgewicht. Nach '
-              'Angaben des NCCIH gilt Qigong als sicher, Verletzungen sind '
-              'selten. Manchmal treten Muskelkater oder Schmerzen auf. Schwangere '
-              'und Menschen mit Vorerkrankungen sollten vorher nachfragen. Schwer '
-              'zu prüfen ist, welcher Anteil von der Bewegung kommt und welcher '
-              'von Ruhe, Gruppe und Erwartung.',
-          quellen: [_qNccihQigong, _qNccihTaichi],
-        ),
-        AktenAbschnitt(
-          'Selbst ausprobieren: Stehen wie ein Baum',
-          'Stell dich hüftbreit hin, die Knie locker, eine Stuhllehne in '
-              'Reichweite. Heb die Arme, als würdest du einen großen Ball vor dem '
-              'Bauch halten. Atme ruhig und bleib zwei Minuten so. Beobachte, wo '
-              'du Spannung hältst, die du nicht brauchst. Wenn dir schwindlig '
-              'wird, setz dich hin. Danach reib die Handflächen, halte sie zwei '
-              'Fingerbreit auseinander und achte darauf, was du fühlst.',
-        ),
-      ],
-      frage: 'Woran merkst du, dass in dir etwas stockt oder fließt?',
-      quellen: [_qWikiQigong],
-    ),
-    AktenThema(
-      id: 'bewusstsein_radiaesthesie',
-      titel: 'Wünschelrute und Radiästhesie',
-      zeit: '1517 bis heute',
-      kurz: 'Fünfhundert Rutengänger, eine Scheune bei München und ein Wagen '
-          'mit Wasserrohr.',
-      titelbild: _bBewusstsein7,
-      erzaehlt: 'Über einer Wasserader schlägt die Rute aus. Das berichten '
-          'Rutengänger seit Jahrhunderten, und viele Bauern ließen ihre '
-          'Brunnen so setzen. Manche meinen, der Mensch spüre feine '
-          'Veränderungen im Magnetfeld, die Rute zeige nur das Zucken der '
-          'Muskeln. Andere suchen nach Erdstrahlen und Gitternetzen, die den '
-          'Schlaf stören sollen. Sie raten dann, das Bett umzustellen. Auch '
-          'in der Entwicklungshilfe wurden Rutengänger eingesetzt, einige mit '
-          'vielen erfolgreichen Bohrungen.',
-      unterlagen:
-          'Ab 1986 förderte die Bundesregierung in München eine Untersuchung '
-          'der Physiker Herbert König und Hans-Dieter Betz. Aus rund '
-          'fünfhundert Kandidaten wählten sie 43 aus. Im Obergeschoss einer '
-          'Scheune suchten diese die Stelle, unter der im Erdgeschoss ein '
-          'Rohr mit Wasser auf einem Wagen stand. In 843 Einzelversuchen '
-          'wurde der Ort jedes Mal neu ausgelost. Die Forscher schlossen, '
-          'dass wenige Personen außergewöhnlich treffsicher seien. Der '
-          'Physiologe Jim Enright wertete die Zahlen neu aus und fand keine '
-          'Person, die in mehreren Reihen zuverlässig traf. Der Geologische '
-          'Dienst der USA erklärt Erfolge damit, dass man in vielen Gegenden '
-          'fast überall auf Grundwasser stößt.',
-      stationen: [
-        AktenStation(
-          '1517',
-          'Martin Luther zählt die Rute zu den Verstößen gegen das erste '
-              'Gebot.',
-        ),
-        AktenStation(
-          '1556',
-          'Georg Agricola beschreibt sie in seinem Buch vom Bergbau.',
-        ),
-        AktenStation(
-          '1986',
-          'Die Münchner Untersuchung beginnt.',
-        ),
-        AktenStation(
-          '1990',
-          'In Kassel suchen Rutengänger Wasser in vergrabenen Rohren.',
-        ),
-        AktenStation(
-          '1999',
-          'Enright veröffentlicht seine Auswertung.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Agricola und die Bergleute',
-          'Agricola schildert 1556 den Streit unter Bergleuten. Die einen '
-              'schwören auf Haselruten, andere nehmen für jedes Metall ein '
-              'anderes Holz oder Eisen. Er selbst rät dem ernsthaften Bergmann, '
-              'sich an natürliche Zeichen im Gelände zu halten. Das Bild in '
-              'seinem Buch zeigt Männer mit gegabelten Zweigen neben anderen, die '
-              'graben. Es ist eine der bekanntesten frühen Darstellungen.',
-          quellen: [_qAgricola],
-        ),
-        AktenAbschnitt(
-          'Zwei Lesarten derselben Zahlen',
-          'Die Münchner Forscher suchten die besten Reihen heraus und '
-              'rechneten aus, wie selten so etwas durch Zufall wäre. Enright '
-              'fragte, ob dieselben Personen das wiederholen konnten. Sein '
-              'Vergleich: Wer einfach immer auf die Mitte der zehn Meter langen '
-              'Strecke getippt hätte, hätte im Mittel fast ebenso gut '
-              'abgeschnitten. Beide Seiten stützen sich auf dasselbe Material. In '
-              'Kassel waren 1990 alle Rutengänger vorher mit den Regeln '
-              'einverstanden. Sie trafen dort nicht öfter, als zu erwarten war.',
-          quellen: [_qEnright, _qWikiRute],
-        ),
-        AktenAbschnitt(
-          'Selbst ausprobieren: Der verdeckte Becher',
-          'Nimm fünf gleiche, undurchsichtige Becher und fülle einen mit '
-              'Wasser. Eine zweite Person stellt sie auf, deckt sie ab und '
-              'verlässt den Raum. Du suchst mit Rute, Pendel oder nur mit der '
-              'Hand und schreibst deinen Tipp auf. Wiederholt das zwanzigmal und '
-              'lost den Platz jedes Mal mit einem Würfel aus, bei einer Sechs '
-              'wird neu gewürfelt. Durch Zufall sind etwa vier Treffer zu '
-              'erwarten. Schaut erst am Ende nach.',
-        ),
-      ],
-      frage: 'Würdest du einem Rutengänger vertrauen, wenn er sich nie geirrt '
-          'hätte, aber nicht sagen kann, warum?',
-      quellen: [_qUsgsDowsing, _qWikiRute],
-    ),
-    AktenThema(
-      id: 'bewusstsein_mandela',
-      titel: 'Der Mandela-Effekt',
-      zeit: '2009 bis heute',
-      kurz:
-          'Viele Menschen erinnern sich an dasselbe, und trotzdem zeigt jedes '
-          'Archiv etwas anderes.',
-      titelbild: _bBewusstsein8,
-      erzaehlt:
-          'Fiona Broome erinnerte sich an Fernsehbilder von der Beerdigung '
-          'Nelson Mandelas in den 1980er Jahren. Er sei im Gefängnis '
-          'gestorben, da war sie sicher. Als sie das erzählte, meldeten sich '
-          'Hunderte mit derselben Erinnerung. Sie vermutete, wir könnten '
-          'zwischen nebeneinander bestehenden Wirklichkeiten gewechselt '
-          'haben. Seither sammeln Menschen Beispiele: das Monopoly-Männchen '
-          'mit Monokel oder Pikachu mit schwarzer Schwanzspitze. Manche '
-          'bringen solche Wechsel mit Versuchen am CERN in Verbindung.',
-      unterlagen:
-          'Nelson Mandela kam am 11. Februar 1990 frei, war von 1994 bis 1999 '
-          'Präsident Südafrikas und starb 2013. Psychologen der Universität '
-          'Chicago zeigten 2022 Versuchspersonen vierzig bekannte Figuren und '
-          'Logos in mehreren Fassungen. Bei sieben davon wählten viele '
-          'dieselbe falsche. Am Hinsehen lag es nicht, die Personen '
-          'betrachteten alle Fassungen gleich. Eine Erklärung ist, dass das '
-          'Gedächtnis Lücken mit Passendem füllt, etwa Reichtum mit einem '
-          'Monokel. Für alle Beispiele reicht das nach Ansicht der '
-          'Forscherinnen nicht aus. Warum so viele denselben Fehler machen, '
-          'untersuchen sie weiter.',
-      stationen: [
-        AktenStation(
-          '1990',
-          'Nelson Mandela wird aus der Haft entlassen.',
-        ),
-        AktenStation(
-          '1994',
-          'Er wird Präsident von Südafrika.',
-        ),
-        AktenStation(
-          '1995',
-          'Henry Roediger und Kathleen McDermott veröffentlichen ihren '
-              'Wortlisten-Versuch.',
-        ),
-        AktenStation(
-          'um 2009',
-          'Fiona Broome prägt den Namen Mandela-Effekt.',
-        ),
-        AktenStation(
-          '2013',
-          'Nelson Mandela stirbt.',
-        ),
-        AktenStation(
-          '2022',
-          'Die Chicagoer Studie mit vierzig Bildern erscheint.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Wörter, die nie genannt wurden',
-          'James Deese las schon 1959 Versuchspersonen Listen verwandter '
-              'Wörter vor. Viele erinnerten sich danach an ein passendes Wort, '
-              'das gar nicht dabei war. Roediger und McDermott wiederholten das '
-              '1995, das nie genannte Wort tauchte in bis zu 44 Prozent der Fälle '
-              'auf. Viele waren sich dabei ganz sicher. Das Gedächtnis arbeitet '
-              'also eher wie ein Erzähler als wie eine Kamera.',
-          quellen: [_qWikiDrm],
-        ),
-        AktenAbschnitt(
-          'Das Monokel, das es nicht gab',
-          'Das Männchen auf dem Monopoly-Karton trug nie ein Monokel. Auch '
-              'der Schwanz der Figur Pikachu endet gelb, braun ist nur der '
-              'Ansatz. Erstaunlich fanden die Forscherinnen den Fall des '
-              'Obst-Logos von Fruit of the Loom. Viele erinnern sich an ein '
-              'Füllhorn, obwohl kaum jemand im Alltag Füllhörner sieht. Auch beim '
-              'Nachzeichnen aus dem Kopf machten Menschen dieselben Fehler.',
-          quellen: [_qChicago],
-        ),
-        AktenAbschnitt(
-          'Selbst ausprobieren: Zwölf Wörter',
-          'Lies jemandem langsam vor: Bett, Ruhe, wach, müde, Traum, Nacht, '
-              'Decke, Kissen, dösen, schnarchen, gähnen, Nickerchen. Sprecht dann '
-              'zwei Minuten über etwas anderes. Danach soll die Person alle '
-              'Wörter aufschreiben, die sie noch weiß. Schau nach, ob das Wort '
-              'Schlaf auf dem Zettel steht. Es kam nicht vor. Frag auch, wie '
-              'sicher sie sich bei jedem Wort ist.',
-          quellen: [_qWikiDrm],
-        ),
-      ],
-      frage: 'Bei welcher Erinnerung wärst du bereit, alles zu verwetten, und '
-          'hast du sie je nachgeprüft?',
-      quellen: [_qMandela, _qWikiFalse],
     ),
   ],
 );

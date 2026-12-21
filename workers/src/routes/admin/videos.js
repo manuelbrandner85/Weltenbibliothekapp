@@ -95,9 +95,9 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
         const worlds = [];
         if (
           has([
-            'ufo', 'ufologie', 'uap', 'beweis', 'doku', 'recherche',
+            'ufo', 'ufologie', 'uap', 'beweis', 'recherche',
             'geheim', 'akte', 'whistleblow', 'geopolit', 'geschichte',
-            'wissenschaft', 'physik', 'experiment', 'studie',
+            'studie', 'medizin', 'finanz', 'konzern',
           ])
         ) {
           worlds.push('materie');
@@ -105,8 +105,8 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
         if (
           has([
             'meditation', 'chakra', 'frequenz', 'heilung', 'energie',
-            'astral', 'manifest', 'bewusstsein', 'achtsamkeit', 'spirit',
-            'aura', 'reiki', 'solfeggio', 'atem',
+            'astral', 'manifest', 'achtsamkeit', 'spirit', 'hermet',
+            'aura', 'reiki', 'solfeggio', 'atem', 'horoskop', 'tarot',
           ])
         ) {
           worlds.push('energie');
@@ -115,14 +115,15 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
           has([
             'propaganda', 'manipulation', 'macht', 'elite', 'kontrolle',
             'medien', 'narrativ', 'psychologie', 'strategie', 'agenda',
-            'lobby', 'zensur',
+            'zensur', 'geheimbund', 'loge', 'spuk', 'nahtod', 'symbol',
           ])
         ) {
           worlds.push('vorhang');
         }
         if (
           has([
-            'ursprung', 'remote viewing', 'gateway', 'hermet', 'mystik',
+            'ursprung', 'remote viewing', 'gateway', 'bewusstsein', 'mystik',
+            'pyramide', 'antike', 'mythos', 'religion', 'heilkunde', 'kosmos',
             'holograf', 'hologramm', 'schöpfung', 'schoepfung', 'seele',
             'matrix', 'simulation', 'quelle',
           ])
@@ -154,10 +155,10 @@ export async function handleAdminVideos(request, env, ctx, url, path, method, ca
           'Du bist ein Klassifikator fuer eine spirituell-investigative Wissensplattform mit vier Welten. ' +
           'Ordne ein YouTube-Video anhand von Titel und Kanal einer oder mehreren Welten zu und schlage eine kurze deutsche Kategorie vor.\n\n' +
           'Welten:\n' +
-          '- materie: harte Recherche, Wissenschaft, Fakten, Geopolitik, Geschichte, UFOs/UAP, investigative Dokus.\n' +
-          '- energie: Spiritualitaet, Meditation, Chakren, Frequenzen, Heilung, Astralreisen, Manifestation, Bewusstsein.\n' +
-          '- vorhang: verdeckte Machtstrukturen, Propaganda, Medien-Manipulation, Psychologie der Macht, Strategie.\n' +
-          '- ursprung: Ursprung von Bewusstsein/Mensch, Remote Viewing, Hermetik, Mystik, holografisches Universum, Simulation.\n\n' +
+          '- materie: Was ist wirklich geschehen? Politik, Geld, Geheimdienste, Medizin, Technik, Zeitgeschichte, UFO-Akten und Sichtungen.\n' +
+          '- vorhang: Wer lenkt im Verborgenen? Macht, Geheimbuende, Propaganda und Beeinflussung, Symbole, Uebernatuerliches, Spuk, Nahtod.\n' +
+          '- ursprung: Woher kommt alles? Natur und Kosmos, alte Kulturen, Religion und Mythen, Heilkunde, Forschung am Bewusstsein, Fernwahrnehmung, Simulation.\n' +
+          '- energie: Was uebst du selbst? Meditation, Atem, Chakren, Orakel, Rituale, Horoskope, Hermetik, innere Arbeit.\n\n' +
           'Antworte AUSSCHLIESSLICH mit kompaktem JSON ohne Markdown:\n' +
           '{"worlds":["..."],"category":"..."}\n' +
           'Maximal 2 Welten, nur die Slugs materie/energie/vorhang/ursprung. Kategorie max. 2 Woerter.';

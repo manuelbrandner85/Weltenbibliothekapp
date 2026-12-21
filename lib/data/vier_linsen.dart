@@ -124,7 +124,7 @@ const linsen = <Linse>[
       'ursprung': Verweis(
         'Die Pyramiden von Gizeh',
         'ort',
-        'geopolitik/Große Pyramide von Gizeh',
+        'historisch/Gizeh und seine offenen Fragen',
       ),
     },
     bild: AktenBild(

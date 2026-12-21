@@ -108,8 +108,9 @@ const Map<String, String> kSpiritToolPhotos = {
   'Sigillen': 'pages:energie/sigillen/kopf.webp',
   'Sternenhimmel live': 'pages:energie/sternenhimmel/kopf.webp',
   'Zeichen im Alltag': 'pages:energie/zeichen/kopf.webp',
-  'Geheime Versuche mit dem Geist': 'pages:energie/geistversuche/kopf.webp',
-  'Unterdrückte Heilmethoden': 'pages:energie/heilmethoden/kopf.webp',
+  'Atemmeister': 'tools/ursprung_atem',
+  'Atem anhalten': 'tools/ursprung_co2',
+  'Realitäts-Architekt': 'tools/ursprung_realitaet',
   'Mystiker und Eingeweihte': 'pages:energie/mystiker/kopf.webp',
 };
 

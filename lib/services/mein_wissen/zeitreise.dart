@@ -214,7 +214,7 @@ List<ZeitFund> zeitFunde(int von, int bis, {int? heute}) {
         jahr: z.von,
         text: t.kurz,
         quelle: 'akte',
-        id: '${b.id}/${t.id}',
+        id: aktenKennung(b, t),
         reichtBisHeute: z.bis >= jetzt && z.von < jetzt,
       ));
     }

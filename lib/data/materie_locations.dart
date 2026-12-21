@@ -10,372 +10,16 @@ import '../models/location_category.dart';
 final List<MaterieLocationDetail> allMaterieLocations = [
   // ANTIKE ZIVILISATIONEN (10.000 Jahre Geschichte!)
 
-  MaterieLocationDetail(
-    name: 'Göbekli Tepe - Ältester Tempel',
-    description:
-        'Älteste bekannte megalithische Tempelanlage der Welt (ca. 9600 v.Chr.)',
-    detailedInfo: '''Was Forschung und Behörden sagen
-Göbekli Tepe in der heutigen Türkei ist die älteste bekannte Tempelanlage der Menschheit. Erbaut um 9600 v.Chr., noch vor der Erfindung der Landwirtschaft. Monumentale T-förmige Steinpfeiler mit Tierreliefs. Der Fund zeigte, dass Menschen schon vor der Landwirtschaft gemeinsam große Bauten errichteten.
 
-Was andere vermuten
-Manche vermuten eine hoch entwickelte, vergessene Kultur der Vorzeit. Astronomische Ausrichtungen der Pfeiler. Mögliche Verbindung zu Atlantis-Legenden. Frage: Wer baute solche Monumentalbauten vor der Sesshaftwerdung?
 
-Worauf sich das stützt
-Klaus Schmidt Ausgrabungen (1995-2014); Radiokarbondatierung auf rund 9600 v.Chr.; T-Pfeiler bis 5,5m hoch, 10 Tonnen schwer; komplexe Tierreliefs (Füchse, Schlangen, Skorpione); neuere Grabungen fanden auch Wohnhäuser, Mahlsteine und Zisternen; rund 20 Steinkreise zeichnen sich im Boden ab.''',
-    position: const LatLng(37.2233, 38.9225),
-    category: LocationCategory.ancientCivilizations,
-    keywords: [
-      'Göbekli Tepe',
-      'Steinzeit',
-      'Megalithen',
-      'Türkei',
-      'Neolithikum',
-      'Tempel'
-    ],
-    date: DateTime(-9600, 1, 1),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/G%C3%B6bekli_Tepe_Pillar.JPG/960px-G%C3%B6bekli_Tepe_Pillar.JPG',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/G%C3%B6beklitepe_Building_C_5372_%28cropped%29.jpg/960px-G%C3%B6beklitepe_Building_C_5372_%28cropped%29.jpg',
-    ],
-    videoUrls: [
-      'z2k5A7W0gAQ',
-    ],
-    sources: [
-      'Klaus Schmidt: "Sie bauten die ersten Tempel" (Verlag C.H.Beck, 2006) - 282 Seiten',
-      'Radiokarbondatierung Universität Heidelberg (1995-2000)',
-      'German Archaeological Institute Excavation Reports (1995-2014)',
-      'National Geographic: "The Birth of Religion" (2011)',
-      'Andrew Curry: "Göbekli Tepe: The World\'s First Temple?" Smithsonian Magazine (2008)',
-      'UNESCO World Heritage Nomination (2018) - 150 Seiten',
-      'Wikipedia: Göbekli Tepe | https://de.wikipedia.org/wiki/G%C3%B6bekli_Tepe',
-    ],
-    auch: [
-      'energie|Göbekli Tepe',
-      'ursprung|Göbekli Tepe',
-    ],
-  ),
 
-  MaterieLocationDetail(
-    name: 'Stonehenge Megalithen',
-    description:
-        'Prähistorisches Monument mit astronomischer Bedeutung (ca. 3000-2000 v.Chr.)',
-    detailedInfo: '''Was Forschung und Behörden sagen
-Stonehenge wurde zwischen 3000-2000 v.Chr. in mehreren Phasen erbaut. Monumentale Steinkreise mit Sarsen-Steinen (bis 25 Tonnen) und Blausteinen (aus Wales, 240km entfernt). Astronomische Ausrichtung zur Sommersonnenwende. UNESCO Weltkulturerbe.
 
-Was andere vermuten
-Mögliche Ley-Line-Kreuzung. Energiezentrum der Antike. Heilstätte und astronomisches Observatorium. Fragezeichen über Transport der Blausteine. Stonehenge als Teil eines größeren megalithischen Netzwerks in Großbritannien.
-
-Worauf sich das stützt
-Radiokarbondatierung 3000-2000 v.Chr.; Sarsen-Steine 25 Tonnen; Blausteine aus Preseli Hills (Wales); Sonnenwend-Alignment präzise; 56 Aubrey-Löcher (Gruben im Kreideboden); Woodhenge und Durrington Walls in der Nähe.''',
-    position: const LatLng(51.1789, -1.8262),
-    category: LocationCategory.ancientCivilizations,
-    keywords: ['Stonehenge', 'England', 'Megalithen', 'Druiden', 'Astronomie'],
-    date: DateTime(-3000, 1, 1),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Stonehenge_1877.JPG/960px-Stonehenge_1877.JPG',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg/960px-Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg',
-    ],
-    videoUrls: [
-      'V0rXi0hMDyU',
-      'ul3VenDTTg8',
-    ],
-    sources: [
-      'English Heritage: "Stonehenge - Complete History and Archaeology" (2020) - 384 Seiten',
-      'Gerald Hawkins: "Stonehenge Decoded" (1965) - Astronomische Analyse',
-      'John North: "Stonehenge: Neolithic Man and the Cosmos" Oxford University Press (1996) - 624 Seiten',
-      'Mike Parker Pearson: "Stonehenge" Simon & Schuster (2012) - 448 Seiten',
-      'Royal College of Art Acoustic Study (2012) - Klangeigenschaften',
-      'Radiokarbondatierung English Heritage (1995-2008)',
-      'Wikipedia: Stonehenge | https://de.wikipedia.org/wiki/Stonehenge',
-    ],
-    auch: [
-      'energie|Stonehenge',
-      'ursprung|Stonehenge',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Große Pyramide von Gizeh',
-    description: 'Einziges erhaltenes Weltwunder der Antike (ca. 2560 v.Chr.)',
-    detailedInfo: '''Was Forschung und Behörden sagen
-Die Cheops-Pyramide wurde um 2560 v.Chr. als Grabmal für Pharao Cheops erbaut. Höhe ursprünglich 146,6m. Ca. 2,3 Millionen Steinblöcke (durchschnittlich 2,5 Tonnen). Bauzeit laut Herodot: 20 Jahre. Präzise astronomische Ausrichtung. UNESCO Weltkulturerbe.
-
-Was andere vermuten
-Technologie-Rätsel: Wie wurden Millionen Tonnen Steine ohne moderne Werkzeuge bewegt? Innere Hohlräume noch unentdeckt? Mögliche Energiemaschine (Pyramiden-Energie-Theorien). Präzision deutet auf fortgeschrittenes Wissen hin. Alternative Datierung?
-
-Worauf sich das stützt
-Radiokarbondatierung ~2550 v.Chr.; 2,3 Millionen Steinblöcke; Präzision: Abweichung <1%; Königskammer aus Granit (800km Transport); vier Luftschächte; Pyramidion (Spitze) fehlt; Teil der Pyramiden von Gizeh (Cheops, Chephren, Mykerinos).''',
-    position: const LatLng(29.9792, 31.1342),
-    category: LocationCategory.ancientCivilizations,
-    keywords: [
-      'Gizeh',
-      'Pyramiden',
-      'Ägypten',
-      'Cheops',
-      'Pharao',
-      'Weltwunder'
-    ],
-    date: DateTime(-2560, 1, 1),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%22Pyramids_of_Ghizeh.%22_1893.jpg/960px-%22Pyramids_of_Ghizeh.%22_1893.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg',
-    ],
-    videoUrls: [
-      'VIaCNZ_ksS8',
-      'kxqRiEYARRU',
-    ],
-    sources: [
-      'Mark Lehner: "The Complete Pyramids" Thames & Hudson (1997) - 256 Seiten',
-      'I.E.S. Edwards: "The Pyramids of Egypt" Penguin (1993) - 304 Seiten',
-      'Radiokarbondatierung David H. Koch (1984, 1995, 1999)',
-      'Zahi Hawass: "The Pyramids" White Star (2007) - 400 Seiten',
-      'Napoleon Bonaparte Expedition (1798) - Erste wissenschaftliche Vermessung',
-      'Egyptian Antiquities Organization Excavation Reports (1880-2020)',
-      'Wikipedia: Cheops-Pyramide | https://de.wikipedia.org/wiki/Cheops-Pyramide',
-    ],
-    auch: [
-      'energie|Pyramiden von Gizeh',
-      'ursprung|Gizeh und seine offenen Fragen',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Untergang von Atlantis',
-    description:
-        'Legendäre versunkene Zivilisation nach Platon (ca. 9600 v.Chr.)',
-    detailedInfo: '''Was Platon schreibt
-Platon beschrieb Atlantis in "Timaios" und "Kritias" (ca. 360 v.Chr.). Fortgeschrittene Inselzivilisation westlich der "Säulen des Herakles" (Gibraltar). Untergang durch Katastrophe "in einem Tag und einer Nacht". Moderne Wissenschaft: Möglicherweise Allegorie oder Erinnerung an Thera-Eruption (Santorin).
-
-Was andere vermuten
-Echte versunkene Hochzivilisation. Mögliche Standorte: Azoren, Antarktis, Karibik. Atlantis als Ursprung späterer Kulturen (Ägypten, Sumerer). Fortgeschrittene Technologie verloren. Verbindung zu anderen Sintflut-Erzählungen weltweit.
-
-Worauf sich das stützt
-Platon Dialoge "Timaios" & "Kritias" (360 v.Chr.); Archäologen fanden bisher keine Spur der Insel; Thera-Eruption ~1600 v.Chr. (Santorin); Sintflut-Erzählungen in vielen Kulturen; Bimini Road (Bahamas), nach Ansicht von Geologen natürlicher Strandfels; Richat-Struktur (Mauretanien) als Kandidat.''',
-    position: const LatLng(36.4, -25.5),
-    category: LocationCategory.ancientCivilizations,
-    keywords: [
-      'Atlantis',
-      'Platon',
-      'Versunkene Zivilisation',
-      'Azoren',
-      'Santorin'
-    ],
-    date: DateTime(-9600, 1, 1),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Atlantis_Kircher_Mundus_subterraneus_1678.jpg/960px-Atlantis_Kircher_Mundus_subterraneus_1678.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Plato_Timaeus.jpg/960px-Plato_Timaeus.jpg',
-    ],
-    videoUrls: [
-      'pyWWWnUCJxA',
-    ],
-    sources: [
-      'Platon: "Timaios und Kritias" (ca. 360 v.Chr.) - Original-Quelle',
-      'Ignatius Donnelly: "Atlantis: The Antediluvian World" (1882) - 490 Seiten',
-      'Charles Pellegrino: "Unearthing Atlantis" (1991) - Santorin-Theorie',
-      'Robert Sarmast: "Discovery of Atlantis" (2006) - Zypern-Theorie',
-      'Geologische Studien Azoren Plateau (1960-2010)',
-      'Graham Hancock: "Underworld" (2002) - Versunkene Zivilisationen',
-      'Wikipedia: Atlantis | https://de.wikipedia.org/wiki/Atlantis',
-    ],
-    akten: [
-      'versunkene_welten_atlantis',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Sumerische Zivilisation - Uruk',
-    description:
-        'Erste Hochkultur der Menschheit in Mesopotamien (ca. 4000 v.Chr.)',
-    detailedInfo: '''Was Forschung und Behörden sagen
-Sumer in Mesopotamien (heute Irak) gilt als erste Hochkultur. Entstehung um 4000 v.Chr. Erfindung der Keilschrift (~3200 v.Chr.). Stadt Uruk war das erste urbane Zentrum (50.000 Einwohner). Entwicklung von Recht, Verwaltung, Astronomie, Mathematik.
-
-Was andere vermuten
-Sumerer behaupteten, Wissen von "Göttern" (Anunnaki) erhalten zu haben. Plötzliches Auftauchen fortgeschrittener Zivilisation ohne Vorstufen. Astronomische Kenntnisse (Planeten, Präzession) erstaunlich präzise. Verbindung zu Alien-Theorien (Zecharia Sitchin).
-
-Worauf sich das stützt
-Keilschrift-Tafeln 3200 v.Chr.; Uruk größte Stadt der Welt (~3000 v.Chr.); Gilgamesch-Epos; Ur Königsgräber (2600 v.Chr.); Ziggurat von Ur; Sumerische Königsliste; mathematisches Sexagesimalsystem (Basis 60); astronomische Tafeln mit Planetenbahnen.''',
-    position: const LatLng(31.3242, 45.6364),
-    category: LocationCategory.ancientCivilizations,
-    keywords: [
-      'Sumer',
-      'Mesopotamien',
-      'Keilschrift',
-      'Uruk',
-      'Anunnaki',
-      'Gilgamesch'
-    ],
-    date: DateTime(-4000, 1, 1),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg/960px-Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Uruk_Archaeological_site_at_Warka.jpg/960px-Uruk_Archaeological_site_at_Warka.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Warka_vase_%28background_retouched%29.jpg/960px-Warka_vase_%28background_retouched%29.jpg',
-    ],
-    videoUrls: [
-      'vsUY_xSzHtM',
-    ],
-    sources: [
-      'Samuel Noah Kramer: "The Sumerians" University of Chicago Press (1963) - 355 Seiten',
-      'Zecharia Sitchin: "The 12th Planet" (1976) - Alternative Interpretation',
-      'British Museum: "Cuneiform Tablets Collection" (3200-500 v.Chr.)',
-      'Oxford University: "Uruk Excavations" (1912-2019)',
-      'Sumerische Königsliste (Weld-Blundell Prism)',
-      'Jean Bottéro: "Mesopotamia: Writing, Reasoning, and the Gods" (1992)',
-      'Wikipedia: Uruk | https://de.wikipedia.org/wiki/Uruk',
-    ],
-    akten: [
-      'verborgene_religion_anunnaki',
-    ],
-  ),
 
   // RELIGIONEN & SPIRITUALITÄT
 
-  MaterieLocationDetail(
-    name: 'Exodus aus Ägypten',
-    description:
-        'Biblischer Auszug der Israeliten unter Moses (ca. 1300 v.Chr.)',
-    detailedInfo: '''Was die Bibel erzählt
-Der Exodus beschreibt die Befreiung der Israeliten aus ägyptischer Sklaverei durch Moses. 10 Plagen zwingen Pharao zur Freilassung. Teilung des Roten Meeres. 40 Jahre Wüstenwanderung. Empfang der 10 Gebote am Berg Sinai. Zentrales Ereignis des Judentums.
 
-Was Historiker sagen
-Archäologen haben bisher keine Spuren einer solchen Wanderung gefunden. Es gibt keine ägyptischen Aufzeichnungen über Massenflucht. Mögliche historische Basis: Hyksos-Vertreibung (~1550 v.Chr.) oder kleinere Emigrationswellen. Theologische vs. historische Interpretation.
 
-Worauf sich das stützt
-Torah/Altes Testament (Exodus-Buch); keine ägyptischen Quellen; archäologische Lücke in Sinai; Papyrus Ipuwer (schildert Not und Chaos, manche lesen darin die Plagen); Merneptah-Stele (~1208 v.Chr., "Israel"-Erwähnung); moderne Datierung basiert auf biblischen Chronologien.''',
-    position: const LatLng(30.0444, 31.2357),
-    category: LocationCategory.religion,
-    keywords: ['Exodus', 'Moses', 'Ägypten', 'Bibel', 'Sinai', 'Zehn Gebote'],
-    date: DateTime(-1300, 1, 1),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/David_Roberts-IsraelitesLeavingEgypt_1828.jpg/960px-David_Roberts-IsraelitesLeavingEgypt_1828.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Merneptah_Steli_%28cropped%29.jpg/960px-Merneptah_Steli_%28cropped%29.jpg',
-    ],
-    videoUrls: [
-      'r8gpsQr9bRM',
-    ],
-    sources: [
-      'Torah/Altes Testament: Buch Exodus (ca. 600-400 v.Chr.)',
-      'Israel Finkelstein: "The Bible Unearthed" (2001) - Archäologische Analyse',
-      'Merneptah-Stele (1208 v.Chr.) - Ägyptisches Museum Kairo',
-      'James K. Hoffmeier: "Israel in Egypt" Oxford University Press (1999) - 245 Seiten',
-      'Papyrus Ipuwer (Leiden Museum)',
-      'William G. Dever: "What Did the Biblical Writers Know?" (2001)',
-      'Wikipedia: Auszug aus Ägypten | https://de.wikipedia.org/wiki/Auszug_aus_%C3%84gypten',
-    ],
-  ),
 
-  MaterieLocationDetail(
-    name: 'Geburt Buddha - Lumbini',
-    videoUrls: [
-      'FXrvnMa0qNg',
-    ],
-    description:
-        'Geburt von Siddhartha Gautama, Begründer des Buddhismus (ca. 563 v.Chr.)',
-    detailedInfo: '''Was Forschung und Behörden sagen
-Siddhartha Gautama wurde als Prinz in Lumbini (Nepal) geboren. Verließ mit 29 Jahren den Palast, suchte Erleuchtung. Erlangung der Erleuchtung unter Bodhi-Baum in Bodh Gaya (ca. 528 v.Chr.). Gründung des Buddhismus. 45 Jahre Lehrtätigkeit. Tod mit 80 Jahren.
-
-Bedeutung für Buddhisten
-Buddhas Lehren: Vier Edle Wahrheiten, Achtfacher Pfad. Konzepte: Karma, Wiedergeburt, Nirvana. Verbreitung in ganz Asien. Heute über 500 Millionen Buddhisten weltweit. Verschiedene Schulen (Theravada, Mahayana, Vajrayana).
-
-Worauf sich das stützt
-Ashoka-Säule in Lumbini (249 v.Chr., UNESCO Weltkulturerbe); Pali-Kanon (buddhistische Schriften, 1. Jh. v.Chr.); archäologische Funde in Lumbini; Bodh Gaya Tempel; chinesische Pilgerberichte (Faxian, Xuanzang); wissenschaftliche Datierung ~563-483 v.Chr.''',
-    position: const LatLng(27.5, 83.25),
-    category: LocationCategory.religion,
-    keywords: ['Buddha', 'Buddhismus', 'Lumbini', 'Erleuchtung', 'Nepal'],
-    date: DateTime(-563, 1, 1),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/BRP_Lumbini_Mayadevi_temple.jpg/960px-BRP_Lumbini_Mayadevi_temple.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/BRP_Lumbini_Ashoka_pillar.jpg/960px-BRP_Lumbini_Ashoka_pillar.jpg',
-    ],
-    sources: [
-      'Pali-Kanon: Tipitaka (ca. 1. Jh. v.Chr.) - Buddhistische Hauptschriften',
-      'Ashoka-Säule Lumbini Inschrift (249 v.Chr.)',
-      'Richard Gombrich: "Theravada Buddhism" Routledge (2006) - 240 Seiten',
-      'UNESCO World Heritage Site Documentation Lumbini (1997)',
-      'Karen Armstrong: "Buddha" Penguin (2001) - 205 Seiten',
-      'Archäologische Ausgrabungen Lumbini (1896-2013)',
-      'Wikipedia: Lumbini | https://de.wikipedia.org/wiki/Lumbini',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Kreuzigung Jesu Christi',
-    description:
-        'Kreuzigung und Auferstehung von Jesus Christus (ca. 33 n.Chr.)',
-    detailedInfo: '''Was das Neue Testament erzählt
-Jesus von Nazareth wurde unter Pontius Pilatus in Jerusalem gekreuzigt (ca. 30-33 n.Chr.). Auferstehung nach drei Tagen. Gründung des Christentums. Apostel verbreiten Lehre. Heute größte Weltreligion (2,4 Milliarden Christen).
-
-Was Historiker sagen
-Auch Tacitus und Josephus, beide keine Christen, erwähnen Jesus. Die Kreuzigung war eine übliche römische Hinrichtungsart. Datierung: unter Pilatus (26-36 n.Chr.), wahrscheinlich 30 oder 33 n.Chr. Die Auferstehung ist eine Frage des Glaubens.
-
-Worauf sich das stützt
-Evangelien (Matthäus, Markus, Lukas, Johannes, ca. 70-100 n.Chr.); Tacitus "Annalen" (116 n.Chr.); Josephus "Antiquitates" (93 n.Chr.); Paulusbriefe (ab 50 n.Chr.); Grabtuch von Turin (1988 per Radiokarbon ins Mittelalter datiert); ein Fersenknochen mit Nagel aus einem Grab bei Jerusalem (gefunden 1968).''',
-    position: const LatLng(31.7683, 35.2137),
-    category: LocationCategory.religion,
-    keywords: [
-      'Jesus',
-      'Christentum',
-      'Kreuzigung',
-      'Jerusalem',
-      'Auferstehung'
-    ],
-    date: DateTime(33, 4, 3),
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg/960px-Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Church_of_the_Holy_Sepulchre_by_F%C3%A9lix_Bonfils.jpg/960px-Church_of_the_Holy_Sepulchre_by_F%C3%A9lix_Bonfils.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Golgotha_%28Church_of_the_Holy_Sepulchre%29.jpg/960px-Golgotha_%28Church_of_the_Holy_Sepulchre%29.jpg',
-    ],
-    videoUrls: [
-      'WNzdq1FmP2M',
-      'oUzail_XJsc',
-    ],
-    sources: [
-      'Neues Testament: Vier Evangelien (ca. 70-100 n.Chr.)',
-      'Tacitus: "Annalen" XV.44 (116 n.Chr.) - Christenverfolgung unter Nero',
-      'Flavius Josephus: "Antiquitates Judaicae" XVIII.3.3 (93 n.Chr.)',
-      'Paulusbriefe (ab 50 n.Chr.) - Früheste christliche Schriften',
-      'Archäologische Funde Jerusalem: Pilatus-Stein (1961)',
-      'Bart D. Ehrman: "Did Jesus Exist?" HarperOne (2012) - 405 Seiten',
-      'Wikipedia: Kreuzigung Jesu | https://de.wikipedia.org/wiki/Jesus_von_Nazaret#Kreuzigung',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Offenbarung Mohammed - Mekka',
-    description:
-        'Erste Offenbarung des Korans an den Propheten Mohammed (610 n.Chr.)',
-    detailedInfo: '''Was der Islam überliefert
-Mohammed erhielt 610 n.Chr. in der Höhle Hira bei Mekka die erste Offenbarung durch Erzengel Gabriel. Beginn der Verkündung des Islam. Hidschra (Auswanderung nach Medina) 622 n.Chr. markiert Beginn islamischer Zeitrechnung. Tod 632 n.Chr. Heute 1,9 Milliarden Muslime weltweit.
-
-Was Historiker sagen
-Mohammed gilt der Forschung als historische Person. Frühe islamische Quellen: Koran (ab 610 n.Chr.), Hadith-Sammlungen (ab 9. Jh.). Rasche Expansion des Islam nach Mohammeds Tod. Eroberung Arabiens, Persiens, Nordafrikas innerhalb weniger Jahrzehnte.
-
-Worauf sich das stützt
-Koran (Sammlung unter Kalif Uthman, 650 n.Chr.); Hadith-Sammlungen (Bukhari, Muslim, 9. Jh.); Höhle Hira in Mekka; frühe Moscheen (Medina, Jerusalem); byzantinische/persische Chroniken; archäologische Funde in Arabien.''',
-    position: const LatLng(21.4225, 39.8262),
-    category: LocationCategory.religion,
-    keywords: ['Mohammed', 'Islam', 'Koran', 'Mekka', 'Offenbarung', 'Prophet'],
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Makkah-1910.jpg/960px-Makkah-1910.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kaaba_mirror_edit_jj.jpg/960px-Kaaba_mirror_edit_jj.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Jabal_Nur.JPG/960px-Jabal_Nur.JPG',
-    ],
-    videoUrls: [
-      'b9FPG071aG8',
-      '8iCXOd4TzQU',
-    ],
-    sources: [
-      'Koran (Sammlung unter Kalif Uthman, 650 n.Chr.)',
-      'Ibn Ishaq: "Sirat Rasul Allah" (750 n.Chr.) - Erste Mohammed-Biografie',
-      'Sahih al-Bukhari: Hadith-Sammlung (9. Jahrhundert) - 7.563 Hadithe',
-      'Fred M. Donner: "Muhammad and the Believers" Harvard (2012) - 304 Seiten',
-      'Patricia Crone: "Meccan Trade and the Rise of Islam" (1987)',
-      'UNESCO World Heritage: Historische Stätten in Mekka & Medina',
-      'Wikipedia: Mohammed | https://de.wikipedia.org/wiki/Mohammed',
-    ],
-  ),
 
   MaterieLocationDetail(
     name: 'Ermordung Julius Caesar',
@@ -1085,10 +729,8 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Roswell UFO Crash - New Mexico',
-    description:
-        'Mysteriöser Absturz bei Roswell (Juli 1947) - US-Militär behauptet zuerst "Fliegende Untertasse", dann "Wetterballon"',
-    detailedInfo:
-        '''Im Juli 1947 stürzte ein unbekanntes Objekt auf einer Ranch nahe Roswell, New Mexico ab. Die US-Luftwaffe gab zunächst eine Pressemitteilung heraus, dass eine "fliegende Untertasse" geborgen wurde - nur um dies 24 Stunden später zu widerrufen und zu behaupten, es sei nur ein Wetterballon gewesen. Dieser Vorfall wurde zum berühmtesten UFO-Fall der Geschichte.
+    description: 'Mysteriöser Absturz bei Roswell (Juli 1947) - US-Militär behauptet zuerst "Fliegende Untertasse", dann "Wetterballon"',
+    detailedInfo: '''Im Juli 1947 stürzte ein unbekanntes Objekt auf einer Ranch nahe Roswell, New Mexico ab. Die US-Luftwaffe gab zunächst eine Pressemitteilung heraus, dass eine "fliegende Untertasse" geborgen wurde - nur um dies 24 Stunden später zu widerrufen und zu behaupten, es sei nur ein Wetterballon gewesen. Dieser Vorfall wurde zum berühmtesten UFO-Fall der Geschichte.
 
 Was Forschung und Behörden sagen
 Im Juni/Juli 1947 stürzte ein Wetterballon des geheimen Project Mogul auf der Foster-Ranch ab. Farmer Mac Brazel fand Trümmer und meldete dies dem Sheriff, der die Luftwaffe informierte. Die Roswell Army Air Field (RAAF) veröffentlichte am 8. Juli 1947 eine Pressemitteilung über die Bergung einer "fliegenden Untertasse". Einen Tag später widerrief General Roger Ramey dies und erklärte, es sei ein Wetterballon gewesen. Project Mogul war ein geheimes Programm zur Überwachung sowjetischer Atomtests mit Hochaltitude-Ballons. Die Verwirrung entstand durch Geheimhaltung und übereifrige Presseoffiziere. Es gab keine Außerirdischen.
@@ -1102,11 +744,24 @@ Worauf sich das stützt
 • Major Jesse Marcel Interviews (1978-1980) - Behauptung der Vertuschung
 • USAF Roswell Report (1994) - Offizielle Erklärung: Project Mogul Wetterballon
 • USAF Roswell Report: Case Closed (1997) - Anthropomorphe Dummies erklären "Alien"-Berichte
-• 200+ Zeugenberichte (1978-1990) - Gesammelt von UFO-Forschern wie Stanton Friedman''',
-    position: LatLng(33.3943, -104.5230), // Roswell, New Mexico, USA
+• 200+ Zeugenberichte (1978-1990) - Gesammelt von UFO-Forschern wie Stanton Friedman
+
+Was sonst bekannt ist
+Der Farmer Mac Brazel fand Folie, Stäbe und Klebeband auf seinem Land. Am 8. Juli 1947 meldete der Luftwaffenstützpunkt Roswell, man habe eine „fliegende Scheibe“ geborgen. Noch am selben Tag hieß es, es sei ein Wetterballon gewesen. Danach war 30 Jahre Ruhe.
+
+1978 sagte Major Jesse Marcel, das Material sei nicht von dieser Welt gewesen. 1994 erklärte die Luftwaffe, es habe sich um das geheime Projekt Mogul gehandelt. Das waren Ballonketten, die sowjetische Atomtests abhören sollten. Es gab also tatsächlich eine Vertuschung. Ob sie einen Spionageballon oder etwas anderes verbarg, darüber wird bis heute gestritten.''',
+    position: LatLng(33.3943, -104.5230),
     category: LocationCategory.ufo,
-    keywords: ['Roswell', 'UFO', 'Aliens', 'Crash', 'Vertuschung', 'Area 51'],
-    imageUrls: const [
+    keywords: [
+      'Roswell',
+      'UFO',
+      'Aliens',
+      'Crash',
+      'Vertuschung',
+      'Area 51',
+      'Roswell Incident Site',
+    ],
+    imageUrls: [
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ramey-dubose-debris.jpg/960px-Ramey-dubose-debris.jpg',
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Marcel-roswell-debris_0.jpg/960px-Marcel-roswell-debris_0.jpg',
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Roswell_Daily_Record._July_8%2C_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Top_of_front_page.jpg/960px-Roswell_Daily_Record._July_8%2C_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Top_of_front_page.jpg',
@@ -1123,18 +778,39 @@ Worauf sich das stützt
       'Stanton Friedman: "Crash at Corona" (1992) - UFO-Forscher Sammlung von 200+ Zeugenberichten',
       'FBI Memo vom 22. März 1950 (veröffentlicht 2011) - "Guy Hottel Memo" über drei abgestürzte Untertassen',
       'Wikipedia: Roswell-Zwischenfall | https://de.wikipedia.org/wiki/Roswell-Zwischenfall',
+      'FBI-Archiv, Fernschreiben vom 8. Juli 1947 | https://vault.fbi.gov/Roswell%20UFO',
     ],
-    auch: [
-      'ursprung|Roswell',
+    leute: [
+      'Mac Brazel (Finder)',
+      'Jesse Marcel (Offizier in Roswell)',
+      'Stanton Friedman (Forscher)',
+    ],
+    verbindungen: const [
+      KartenVerbindung(
+        'Varginha',
+        'Varginha wird oft das brasilianische Roswell genannt.',
+        '1996',
+        'Wikipedia: Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
+      ),
+      KartenVerbindung(
+        'Kecksburg',
+        'Wie in Roswell berichten Zeugen von Soldaten, die ein Objekt abtransportierten.',
+        '1965',
+        'Wikipedia: Kecksburg UFO incident | https://en.wikipedia.org/wiki/Kecksburg_UFO_incident',
+      ),
+      KartenVerbindung(
+        'Socorro',
+        'Socorro und Roswell liegen beide in New Mexico.',
+        '1964',
+        'Wikipedia: Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
+      ),
     ],
   ),
 
   MaterieLocationDetail(
     name: 'Area 51 Gründung - Nevada',
-    description:
-        'Geheime Militärbasis Area 51 gegründet (1955) - Entwicklung von Spionageflugzeugen, UFO-Erzählungen, "Dreamland"',
-    detailedInfo:
-        '''1955 gründete die CIA eine hochgeheime Testanlage in der Nevada-Wüste, bekannt als Area 51 oder "Dreamland". Offiziell für die Entwicklung von Spionageflugzeugen wie der U-2 und SR-71 Blackbird gedacht, wurde die Basis zum Mittelpunkt von UFO-Erzählungen, Geschichten über außerirdische Technik und Regierungsvertuschungen.
+    description: 'Geheime Militärbasis Area 51 gegründet (1955) - Entwicklung von Spionageflugzeugen, UFO-Erzählungen, "Dreamland"',
+    detailedInfo: '''1955 gründete die CIA eine hochgeheime Testanlage in der Nevada-Wüste, bekannt als Area 51 oder "Dreamland". Offiziell für die Entwicklung von Spionageflugzeugen wie der U-2 und SR-71 Blackbird gedacht, wurde die Basis zum Mittelpunkt von UFO-Erzählungen, Geschichten über außerirdische Technik und Regierungsvertuschungen.
 
 Was Forschung und Behörden sagen
 Area 51 wurde 1955 von der CIA und Lockheed als Testgelände für das U-2 Spionageflugzeug ausgewählt. Die abgelegene Lage am Groom Lake (trockener Salzsee) bot perfekte Bedingungen für geheime Flugtests. Später wurden hier auch die SR-71 Blackbird, F-117 Stealth Fighter und andere fortschrittliche Flugzeuge getestet. Viele UFO-Sichtungen in der Region waren in Wahrheit Tests von experimentellen Flugzeugen. Die Geheimhaltung war notwendig, um technologische Überlegenheit gegenüber der Sowjetunion zu bewahren. Die CIA gab die Existenz von Area 51 erst 2013 offiziell zu.
@@ -1148,14 +824,28 @@ Worauf sich das stützt
 • Bob Lazar Interviews (1989) - Behauptung über Alien-Technologie und Element 115
 • Majestic 12 Dokumente (1984) - Erwiesen als Fälschungen (FBI Untersuchung)
 • "Storm Area 51" Facebook Event (2019) - 2 Millionen RSVPs, viraler Internet-Meme
-• Janet Airlines Flüge - Weiße Boeing 737 ohne Kennzeichen, täglich Las Vegas und Area 51''',
-    position: LatLng(37.2350, -115.8111), // Area 51, Nevada, USA - Groom Lake
+• Janet Airlines Flüge - Weiße Boeing 737 ohne Kennzeichen, täglich Las Vegas und Area 51
+
+Was sonst bekannt ist
+In der Wüste von Nevada testete die CIA ab 1955 die U-2, später flogen hier Tarnkappenflugzeuge. Piloten sahen Lichter in Höhen, in denen es nach damaligem Wissen keine Flugzeuge gab. Die CIA schrieb später, dass ein Teil der UFO-Meldungen jener Jahre darauf zurückging.
+
+1989 erzählte Bob Lazar im Fernsehen, er habe in der Nähe an außerirdischen Antrieben gearbeitet. Für seine Angaben über sein Studium fanden sich keine Belege. Erst 2013 gab die CIA zu, dass es die Anlage überhaupt gibt. Besucher kommen nur bis zu den Warnschildern.''',
+    position: LatLng(37.2350, -115.8111),
     category: LocationCategory.ufo,
-    keywords: ['Area 51', 'UFO', 'Aliens', 'CIA', 'Geheim', 'Dreamland'],
-    imageUrls: const [
+    keywords: [
+      'Area 51',
+      'UFO',
+      'Aliens',
+      'CIA',
+      'Geheim',
+      'Dreamland',
+      'Area 51 / Groom Lake',
+    ],
+    imageUrls: [
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Wfm_x51_area51_warningsign.jpg/960px-Wfm_x51_area51_warningsign.jpg',
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Area_51_Main_Gate.jpg/960px-Area_51_Main_Gate.jpg',
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Area_51_Groom_Lake.jpg/960px-Area_51_Groom_Lake.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Area51_Tikaboo_Peak_07.2008.jpg/960px-Area51_Tikaboo_Peak_07.2008.jpg',
     ],
     videoUrls: [
       'XxcaSXp_sQQ',
@@ -1168,9 +858,10 @@ Worauf sich das stützt
       'U-2 Dragon Lady History - Lockheed Martin & CIA Archiv',
       '"Storm Area 51" Facebook Event (Juli 2019) - 2 Millionen RSVPs, viraler Meme',
       'Wikipedia: Area 51 | https://de.wikipedia.org/wiki/Area_51',
+      'National Security Archive, die freigegebenen CIA-Seiten | https://nsarchive2.gwu.edu/NSAEBB/NSAEBB434/',
     ],
-    auch: [
-      'ursprung|Area 51',
+    leute: [
+      'Bob Lazar',
     ],
   ),
 
@@ -1272,10 +963,8 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Pentagon UFO Videos veröffentlicht',
-    description:
-        'US-Militär veröffentlicht drei UFO-Videos (2017/2020) - "UAPs", US-Kongress Anhörungen, Offizielle Anerkennung',
-    detailedInfo:
-        '''Zwischen 2017 und 2020 veröffentlichte das US-Verteidigungsministerium drei authentische Videos von unidentifizierten Flugobjekten (UAPs - Unidentified Aerial Phenomena), die von US-Navy-Piloten aufgenommen wurden. Diese Videos zeigen Objekte mit Flugmanövern, die mit bekannter Technologie nicht erklärbar sind. Die Veröffentlichung markierte einen Wendepunkt in der offiziellen Haltung zu UFOs.
+    description: 'US-Militär veröffentlicht drei UFO-Videos (2017/2020) - "UAPs", US-Kongress Anhörungen, Offizielle Anerkennung',
+    detailedInfo: '''Zwischen 2017 und 2020 veröffentlichte das US-Verteidigungsministerium drei authentische Videos von unidentifizierten Flugobjekten (UAPs - Unidentified Aerial Phenomena), die von US-Navy-Piloten aufgenommen wurden. Diese Videos zeigen Objekte mit Flugmanövern, die mit bekannter Technologie nicht erklärbar sind. Die Veröffentlichung markierte einen Wendepunkt in der offiziellen Haltung zu UFOs.
 
 Was Forschung und Behörden sagen
 Im Dezember 2017 veröffentlichte die New York Times zwei Videos ("FLIR1" oder "Tic Tac" von 2004 und "Gimbal" von 2015), aufgenommen von Piloten der F/A-18. Das dritte Video ("GoFast") kam im März 2018 dazu. Das Pentagon erklärte 2020 alle drei Videos für echt und erklärte, sie zeigen "unidentifizierte Luft-Phänomene" (UAPs). 2020 richtete das Pentagon die UAP Task Force ein, um solche Sichtungen zu untersuchen. Im Juni 2021 veröffentlichte der Director of National Intelligence einen Bericht über 144 UAP-Sichtungen zwischen 2004-2021 - nur 1 konnte erklärt werden (Luftballon). Die übrigen 143 bleiben ungeklärt. In 18 Fällen berichteten die Beobachter von ungewöhnlichen Flugbewegungen.
@@ -1290,7 +979,7 @@ Worauf sich das stützt
 • Pentagon UAP Task Force (2020) - Offizielle Untersuchungsgruppe
 • US Director of National Intelligence UAP Report (Juni 2021) - Offizielle Anerkennung
 • US-Kongress UAP-Anhörungen (2022, 2023) - Erste öffentliche Anhörungen seit 50 Jahren''',
-    position: LatLng(38.8719, -77.0563), // Pentagon, Arlington, Virginia, USA
+    position: LatLng(38.8719, -77.0563),
     category: LocationCategory.ufo,
     keywords: ['Pentagon', 'UFO', 'UAP', 'Navy', 'Tic Tac', 'Offenlegung'],
     imageUrls: const [
@@ -1309,8 +998,13 @@ Worauf sich das stützt
       'David Grusch Whistleblower Testimony (Juni 2023) - Behauptung über abgestürzte UFOs und Alien-Biologika',
       'Wikipedia (englisch): Pentagon UFO videos | https://en.wikipedia.org/wiki/Pentagon_UFO_videos',
     ],
-    auch: [
-      'ursprung|AATIP, das UFO-Programm des Pentagons',
+    verbindungen: const [
+      KartenVerbindung(
+        'AATIP, das UFO-Programm des Pentagons',
+        'Die Videos wurden 2017 zusammen mit dem Programm AATIP bekannt, 2020 gab das Pentagon sie frei.',
+        '2017',
+        'Wikipedia: Pentagon UFO videos | https://en.wikipedia.org/wiki/Pentagon_UFO_videos',
+      ),
     ],
   ),
 
@@ -2555,92 +2249,7 @@ Worauf sich das stützt
   ),
 
   // Geheimgesellschaften
-  MaterieLocationDetail(
-    name: 'Bohemian Grove - Kalifornien',
-    description:
-        'Geheimes Elite-Retreat im Redwood-Wald - "Cremation of Care" Ritual',
-    detailedInfo:
-        '''Bohemian Grove ist ein 1.100 Hektar großes abgeschirmtes Waldgebiet in Monte Rio, Kalifornien, das dem exklusiven Bohemian Club gehört. Jeden Juli versammeln sich hier seit 1899 die mächtigsten Männer der Welt für ein zweiwöchiges "Summer Camp" - Politiker, Industrielle, Banker, Künstler.
 
-Was Forschung und Behörden sagen
-Bohemian Grove ist ein privater Retreat für erfolgreiche Männer zum Entspannen, Networking und künstlerischen Austausch. Der Bohemian Club (gegründet 1872) war ursprünglich ein Künstlerclub in San Francisco. Das "Cremation of Care"-Ritual ist eine theatralische Aufführung - eine Allegorie, um Alltagssorgen symbolisch zu "verbrennen" und das Camp zu eröffnen. Mitglieder halten Vorträge ("Lakeside Talks"), genießen Natur, Musik, Theater. Es ist wie ein exklusives Feriencamp für erfolgreiche Menschen - private Zeit ohne Medien, Telefone, Geschäfte. Kein politischer Einfluss - nur persönliche Freundschaften und Entspannung.
-
-Was andere vermuten
-Kritiker sehen im Bohemian Grove einen Ort, an dem mächtige Männer unbeobachtet Absprachen treffen und dunkle Rituale feiern. "Cremation of Care": Bizarre Zeremonie vor einer 12-Meter-Eule-Statue (manche deuten sie als Moloch), bei der in Kostümen eine Puppe verbrannt wird. Sie steht für die Sorgen des Alltags. Alex Jones (2000): Infiltrierte Grove, filmte das Ritual - und zeigte seine Aufnahmen im Internet. Manhattan-Projekt (Atombombe): Wurde 1942 in Bohemian Grove geplant - wichtige Entscheidungen werden hier getroffen, nicht in Parlamenten. Mitgliederliste liest sich wie "Who is Who" der Macht: mehrere US-Präsidenten, Henry Kissinger, Donald Rumsfeld, Dick Cheney, CEOs von Exxon, Bank of America, etc. "Weaving Spiders Come Not Here" (Motto): Offiziell "keine Geschäfte", Kritiker halten das für eine Ausrede. Manche erzählen sogar von echten Opfern. Dafür gibt es keinen einzigen Hinweis, verbrannt wird eine Puppe.
-
-Worauf sich das stützt
-• Alex Jones Infiltration (2000): Video zeigt "Cremation of Care" - Druidenroben, 12m Eule, "Leichen"-Verbrennung, okkulte Symbolik
-• Member Lists (geleakt): Richard Nixon, Ronald Reagan, beide Bushs, Gerald Ford, Colin Powell, Henry Kissinger, Dick Cheney
-• Manhattan Project: Das Atombomben-Programm wurde September 1942 in Bohemian Grove diskutiert
-• "Weaving Spiders": Trotz Motto wurde nachweislich Politik gemacht - Nixon-Eisenhower-Treffen führte zu Nixons Vizepräsidentschaft
-• Eule-Symbolik: 12-Meter-Statue = Moloch (alter Gott, dem Kinder geopfert wurden)? Oder Minerva (Weisheit)?
-• Extremer Geheimhaltungs-Aufwand: Privatpolizei, keine Kameras, totales Medienverbot - warum, wenn nur "Feriencamp"?
-• Lakeside Talks: Dort halten Politiker Reden, die Weltpolitik beeinflussen - aber kein öffentliches Protokoll
-• Mock-Menschenopfer-Ritual: Selbst wenn "nur Theater" - warum dieses spezifische Ritual? Kultureller/okkulter Hintergrund?''',
-    position: const LatLng(38.4104, -123.0041),
-    category: LocationCategory.secretSocieties,
-    keywords: [
-      'Bohemian Grove',
-      'Elite',
-      'Ritual',
-      'Cremation of Care',
-      'Moloch',
-      'Alex Jones',
-      'Manhattan Project',
-      'Geheimgesellschaft'
-    ],
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/1907_Cremation_of_Care.jpg/960px-1907_Cremation_of_Care.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/960px-Owl_Shrine.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bohemian_Grove_Members_During_Spring_Jinx_Encampment.jpg/960px-Bohemian_Grove_Members_During_Spring_Jinx_Encampment.jpg',
-    ],
-    sources: [
-      'Alex Jones Infiltration Footage (2000) - "Dark Secrets: Inside Bohemian Grove"',
-      'Member Lists (leaked multiple times)',
-      'Manhattan Project Documentation (1942) - National Archives',
-      'Mary Moore Bohemian Grove Action Network - Documented Research',
-      'Historical Bohemian Club Records',
-      'Wikipedia: Bohemian Grove | https://de.wikipedia.org/wiki/Bohemian_Grove',
-    ],
-    auch: [
-      'vorhang|Bohemian Grove',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Skull and Bones - Yale University',
-    description: 'Studentenbund der Universität Yale, gegründet 1832',
-    detailedInfo:
-        'Jedes Jahr wählt der Bund fünfzehn Studierende aus. Sie treffen sich in einem fensterarmen Haus auf dem Campus, das sie die Gruft nennen. Was dort geschieht, erzählen Mitglieder kaum. William Huntington Russell hatte 1832 den Bund mit Alphonso Taft gegründet, nachdem er in Deutschland das Leben der Studentenverbindungen kennengelernt hatte.\n\nZwei Präsidenten namens Bush und William Howard Taft gehörten dazu. 2004 traten mit George W. Bush und John Kerry sogar zwei Mitglieder gegeneinander an. Beide wollten über den Bund nicht sprechen. Auch Männer aus der Frühzeit der CIA und der Verleger Henry Luce waren dabei.\n\nEs wird erzählt, Prescott Bush habe 1918 den Schädel des Apachen Geronimo aus dem Grab geholt. Nachgewiesen wurde der Raub nie.\n\nSeit den 1990er-Jahren sind auch Frauen dabei. Viele sehen in dem Bund eine geheime Regierung. Sichtbar ist vor allem, wie gut sich Menschen helfen, die als Studenten etwas Geheimes geteilt haben. Mehr dazu liest du in der Akte.',
-    position: const LatLng(41.3163, -72.9223),
-    category: LocationCategory.secretSocieties,
-    keywords: [
-      'Skull and Bones',
-      'Yale',
-      'Bush',
-      'Kerry',
-      'Geronimo',
-      '322',
-    ],
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yale_Skull_and_Bones_facade_from_angle.JPG/960px-Yale_Skull_and_Bones_facade_from_angle.JPG',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Skull_and_Bones_Class_of_1920.jpg/960px-Skull_and_Bones_Class_of_1920.jpg',
-    ],
-    videoUrls: [
-      'Irdf_pmVpYU',
-    ],
-    sources: [
-      'Wikipedia: Skull & Bones | https://de.wikipedia.org/wiki/Skull_%26_Bones',
-      'Wikipedia (englisch): Skull and Bones | https://en.wikipedia.org/wiki/Skull_and_Bones',
-    ],
-    akten: [
-      'geheimbuende_skull',
-    ],
-    auch: [
-      'vorhang|Skull & Bones',
-      'vorhang|Yale University',
-    ],
-  ),
 
   // UFO-Hotspots
 
@@ -3176,64 +2785,6 @@ Worauf sich das stützt
     ],
   ),
 
-  MaterieLocationDetail(
-    name: 'Bilderberg-Treffen - Verschiedene Orte',
-    description:
-        'Geheime Elite-Konferenz seit 1954 - Globalisten planen Weltherrschaft?',
-    detailedInfo:
-        '''Die Bilderberg-Konferenz ist ein jährliches privates Treffen von ca. 120-150 Spitzenpolitikern, Industriellen, Bankern und Medienmagnaten. Gegründet 1954. Was dort gesprochen wird, bleibt vertraulich. Themen und Teilnehmer stehen heute vorab im Netz.
-
-Was Forschung und Behörden sagen
-Bilderberg-Treffen fördern Dialog zwischen Europa und Nordamerika. Informelle Diskussionen über Politik, Wirtschaft, Sicherheit. Keine Beschlüsse, nur Gedankenaustausch. Teilnehmer: Staats- und Regierungschefs, CEOs, Nobelpreisträger. Chatham House Rule: Vertrauliche Diskussionen für offenen Dialog. Ziel: Transatlantische Verständigung.
-
-Was andere vermuten
-Weltregierung und neue Weltordnung
-Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei UN oder G7. Neue Weltordnung: Bilderberg plant Weltregierung, Abschaffung von Nationalstaaten, globale Kontrolle. Teilnehmer-Korrelation: Viele Politiker werden NACH Bilderberg-Teilnahme zu Kanzlern/Präsidenten - Auswahl der Kandidaten? Tony Blair, Bill Clinton, Angela Merkel: Alle bei Bilderberg vor Amtsantritt. Elite-Zirkel: Überschneidung mit Council on Foreign Relations, Trilaterale Kommission, Skull & Bones. 2008 Finanzkrise: Bei Bilderberg 2006 diskutiert - geplanter Crash? EU-Integration: Bilderberg förderte seit 1950er EU-Superstaat. Brexit: Bilderberg wollte Remain - scheiterte. Migration: Bilderberg diskutierte Migrationsströme VOR 2015. Medien-Kontrolle: Chefredakteure & Verleger nehmen teil - berichten sie noch frei darüber?
-
-Worauf sich das stützt
-• Erstes Treffen: Hotel de Bilderberg, Niederlande (29.-31. Mai 1954) - 50 Teilnehmer
-• Teilnehmerlisten: Seit 2010 teilweise veröffentlicht (Druck von Aktivisten)
-• Henry Kissinger: Regelmäßiger Teilnehmer seit 1957 - Steering Committee
-• Angela Merkel: Teilnahme 2005 - wurde Kanzlerin im selben Jahr
-• Tony Blair: Teilnahme 1993 - wurde Premier 1997
-• Chatham House Rule: "Participants are free to use information, but cannot identify source"
-• Große Medien berichteten jahrzehntelang kaum über die Treffen''',
-    position: LatLng(52.0893,
-        5.1127), // Hotel de Bilderberg, Oosterbeek, Niederlande (erstes Treffen)
-    category: LocationCategory.secretSocieties,
-    keywords: [
-      'Bilderberg',
-      'Elite',
-      'Geheimtreffen',
-      'NWO',
-      'Illuminati',
-      'Globalisten',
-      'Kissinger'
-    ],
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/960px-Bilderberg_-_Oosterbeek.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bernhard_of_Lippe-Biesterfeld_1976.jpg/960px-Bernhard_of_Lippe-Biesterfeld_1976.jpg',
-    ],
-    videoUrls: [
-      'MVE9MZjzTvA',
-    ],
-    sources: [
-      'Bilderberg Participant Lists (2010-2024) - Offizielle Website (teilweise)',
-      'Daniel Estulin: "The True Story of the Bilderberg Group" (2009) - 350 Seiten',
-      'Jim Tucker: "Bilderberg Diary" (2012) - Investigativer Journalist, 50 Jahre Recherche',
-      'Chatham House Rule: Official Bilderberg Conference Website',
-      'Steering Committee Members: Henry Kissinger (seit 1957), David Rockefeller (1954-2017)',
-      'Pre-Bilderberg Politicians: Tony Blair (1993), Bill Clinton (1991), Angela Merkel (2005)',
-      'Wikipedia: Bilderberg-Konferenz | https://de.wikipedia.org/wiki/Bilderberg-Konferenz',
-    ],
-    akten: [
-      'akten_schrank_bilderberg',
-      'akten_schrank_kissinger',
-    ],
-    auch: [
-      'vorhang|Bilderberg-Konferenz',
-    ],
-  ),
 
   MaterieLocationDetail(
     name: 'Bermuda-Dreieck - Atlantik',
@@ -3361,136 +2912,8 @@ Carlos Allende Briefe an Morris K. Jessup (1955), Office of Naval Research Unter
     ],
   ),
 
-  MaterieLocationDetail(
-    name: 'Nazca-Linien - Peru',
-    description:
-        'Gigantische Geoglyphen in der Wüste - nur aus der Luft sichtbar, Alien-Landebahnen?',
-    detailedInfo:
-        '''In der Nazca-Wüste in Peru befinden sich über 1.500 gigantische Linien, Figuren und geometrische Formen, die man am besten aus der Luft und von den Hügeln ringsum sieht. Erstellt zwischen 500 v. Chr. und 500 n. Chr. von der Nazca-Kultur. Wozu?
 
-Was Forschung und Behörden sagen
-Religiöse/zeremonielle Pfade für Wasser-Rituale. Nazca-Kultur (500 v.Chr.-500 n.Chr.) schuf Linien durch Entfernen dunkler Steine. Astronomiealignment für Sonnenwenden. Maria Reiche (deutsche Mathematikerin) erforschte Linien 50 Jahre lang.
 
-Was andere vermuten
-Alien-Landebahnen, Botschaften für Außerirdische, Antike Flugmaschinen (Vimanas), Erich von Däniken: "Erinnerungen an die Götter", Inca-Vorfahren hatten Luftfahrt-Technologie. Linien perfekt gerade über 20+ km - ohne Luftbild-Technologie unmöglich? Figuren (Spinne, Affe, Kolibri) nur aus Luft erkennbar - für wen? Runway-ähnliche Landebahnen für Raumschiffe?
-
-Worauf sich das stützt
-1.500+ Geoglyphen über 450 km², Linien bis zu 30 km lang, Figuren bis 370m groß, viele Figuren sind auch von den Hügeln aus zu sehen, Versuche zeigten, dass Pflöcke und Schnüre für gerade Linien reichen, UNESCO Weltkulturerbe (1994).''',
-    position: const LatLng(-14.7390, -75.1300),
-    category: LocationCategory.ancientCivilizations,
-    keywords: [
-      'Nazca-Linien',
-      'Peru',
-      'Geoglyphen',
-      'Aliens',
-      'Erich von Däniken',
-      'Antike Flugmaschinen'
-    ],
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG',
-    ],
-    videoUrls: [
-      'hj2vwwIQ-4E',
-      'p8LnkEf_Fq8',
-    ],
-    sources: [
-      'Maria Reiche: "Mystery on the Desert" (1949-1998)',
-      'Erich von Däniken: "Chariots of the Gods?" (1968)',
-      'UNESCO World Heritage Site Documentation (1994)',
-      'Johny Isla (Peruvian Archaeologist) Research (2000-2024)',
-      'Wikipedia: Nazca-Linien | https://de.wikipedia.org/wiki/Nazca-Linien',
-    ],
-    auch: [
-      'energie|Nazca-Linien',
-      'ursprung|Nazca-Linien',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Puma Punku - Bolivien',
-    description:
-        'Präzisions-Steinbearbeitung 14.000 Jahre alt? - Unmöglich ohne moderne Maschinen',
-    detailedInfo:
-        '''Puma Punku ist eine Ruinenstätte in Bolivien mit Steinblöcken, die mit unglaublicher Präzision bearbeitet wurden - perfekte rechte Winkel, glatte Oberflächen, ineinandergreifende Teile wie Lego. Offiziell 536-600 n.Chr., Arthur Posnansky hielt den Ort dagegen für rund 17.000 Jahre alt.
-
-Was Forschung und Behörden sagen
-Tiwanaku-Kultur (536-1000 n.Chr.) baute Puma Punku als Tempel. Steinbearbeitung mit Bronzewerkzeugen und Sand-Schleifen. Die größte Platte aus Sandstein wiegt rund 130 Tonnen. Die Blöcke wurden mit Seilen und Rollen transportiert. Erdbeben zerstörte Struktur.
-
-Was andere vermuten
-Antike Hochtechnologie, Laserschneider, Alien-Werkzeuge, verlorene Zivilisation der Eiszeit, Andesit soll sich mit Bronze nicht schneiden lassen (Archäologen gehen von Hammersteinen und Schleifsand aus), Perfekte 90°-Winkel auf Millimeter genau, Ineinandergreifende Teile wie moderne CNC-Fräsmaschinen, Arthur Posnansky (1904): Datierung nach dem Stand der Sonne.
-
-Worauf sich das stützt
-eine Sandsteinplatte von rund 130 Tonnen, die bekannten H-Blöcke aus Andesit sind viel kleiner und sehr gleichmäßig, Perfekte 90°-Winkel auf Millimeter genau, Glatte Oberflächen wie poliert, Ineinandergreifende "Lego"-Strukturen, 3.800m Höhe (Transport extrem schwierig), Keine Schriftzeichen oder Bauanleitungen gefunden, Holzkohle und andere Reste aus den untersten Schichten datieren in die Zeit um 536 bis 600 n. Chr.''',
-    position: const LatLng(-16.5586, -68.6772),
-    category: LocationCategory.ancientCivilizations,
-    keywords: [
-      'Puma Punku',
-      'Bolivien',
-      'Tiwanaku',
-      'Antike Hochtechnologie',
-      'Präzisions-Steinbearbeitung',
-      'Aliens'
-    ],
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Puma_Punku14.JPG/960px-Puma_Punku14.JPG',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Puma_Punku10.JPG/960px-Puma_Punku10.JPG',
-    ],
-    sources: [
-      'Arthur Posnansky: "Tihuanacu: The Cradle of American Man" (1945)',
-      'Brien Foerster Research (2010-2024)',
-      'Archaeological Survey of Tiwanaku (1903-2020)',
-      'Wikipedia: Pumapunku | https://de.wikipedia.org/wiki/Pumapunku',
-    ],
-    auch: [
-      'ursprung|Puma Punku',
-    ],
-  ),
-
-  MaterieLocationDetail(
-    name: 'Osterinsel Moai - Rapa Nui',
-    description:
-        '887 gigantische Steinstatuen - Wer baute sie? Wie wurden 80-Tonnen-Statuen transportiert?',
-    detailedInfo:
-        '''Auf der abgelegenen Osterinsel (Rapa Nui) im Pazifik stehen fast 900 Moai (aufgestellt bis rund 10 Meter hoch und über 80 Tonnen schwer). Erstellt 1250-1500 n.Chr. von einer isolierten Bevölkerung ohne Metallwerkzeuge, Räder oder Zugtiere. Wie?
-
-Was Forschung und Behörden sagen
-Rapa Nui-Kultur (Polynesier) schuf Moai als Ahnenstatuen. Gemeißelt aus Rano Raraku-Vulkan-Tuff. Transport mit Seilen und "Gehen"-Technik (Wiegen). Thor Heyerdahl Experimente zeigten Machbarkeit. Lange hieß es, die Menschen hätten sich durch Abholzung selbst zugrunde gerichtet. Genstudien von 2024 fanden keinen solchen Zusammenbruch vor der Ankunft der Europäer.
-
-Was andere vermuten
-Außerirdische Hilfe, Verlorene Hochtechnologie (Levitations-Technologie), Statuen "gingen selbst" laut Legenden (Anti-Gravitation?), Verbindung zu Lemuria/Mu, Statuen schauen zum Himmel - Signale für Aliens?, Easter Island = Top eines versunkenen Kontinents?, Rapa Nui-Legenden: "Götter ließen Statuen gehen".
-
-Worauf sich das stützt
-887 Moai-Statuen, Durchschnittlich 13 Tonnen, der schwerste aufgestellte über 80 Tonnen (Paro), der größte blieb mit rund 21 Metern unfertig im Steinbruch (El Gigante), 397 Statuen noch im Steinbruch Rano Raraku, Keine Metallwerkzeuge, keine Räder, keine Zugtiere, 10 km Transport zum Küste, "Pukao" (rote Stein-Hüte) bis 10 Tonnen separat aufgesetzt, Rapa Nui Legenden: "Statuen gingen mit Mana (magischer Kraft)".''',
-    position: const LatLng(-27.1127, -109.3497),
-    category: LocationCategory.ancientCivilizations,
-    keywords: [
-      'Osterinsel',
-      'Moai',
-      'Rapa Nui',
-      'Statuen-Transport',
-      'Levitation',
-      'Aliens',
-      'Lemuria'
-    ],
-    imageUrls: const [
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/AhuTongariki.JPG/960px-AhuTongariki.JPG',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Ahu-Akivi-1.JPG/960px-Ahu-Akivi-1.JPG',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Cantera_de_moais.jpg/960px-Cantera_de_moais.jpg',
-    ],
-    videoUrls: [
-      'BzkkFM97K-s',
-    ],
-    sources: [
-      'Thor Heyerdahl: "Aku-Aku: The Secret of Easter Island" (1958)',
-      'Carl Lipo & Terry Hunt: "The Statues that Walked" (2011)',
-      'Katherine Routledge: "The Mystery of Easter Island" (1919)',
-      'Wikipedia: Moai | https://de.wikipedia.org/wiki/Moai',
-    ],
-    auch: [
-      'ursprung|Osterinsel',
-    ],
-  ),
 
   MaterieLocationDetail(
     name: 'Little St. James - Epstein Island',

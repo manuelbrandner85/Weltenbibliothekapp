@@ -1,4 +1,5 @@
 import 'akten_modell.dart';
+import 'recht.dart';
 
 const _qGgprae = AktenQuelle(
   'Grundgesetz, Präambel',
@@ -748,6 +749,7 @@ const deutschlandBereich = AktenBereich(
           'eine neue Verfassung gibt, und das Gericht hat dieses Recht 2009 '
           'ausdrücklich bestätigt.',
       stationen: [
+        AktenStation('18. Oktober 1907', 'In Den Haag wird die Landkriegsordnung unterzeichnet.'),
         AktenStation(
           '23. Mai 1949',
           'Das Grundgesetz wird verkündet, zunächst für den Westen '
@@ -763,6 +765,9 @@ const deutschlandBereich = AktenBereich(
           'Mit der Einheit wird der alte Artikel 23 aufgehoben, Präambel und '
               'Artikel 146 werden neu gefasst.',
         ),
+        AktenStation('12. September 1990', 'Der Zwei-plus-Vier-Vertrag wird in Moskau unterzeichnet.'),
+        AktenStation('15. März 1991', 'Der Vertrag tritt in Kraft.'),
+        AktenStation('26. Januar 2006', 'Das Amtsgericht Duisburg weist den Einwand zurück, das Grundgesetz gelte nicht mehr.'),
         AktenStation(
           '30. Juni 2009',
           'Im Lissabon-Urteil nennt das Gericht die verfassungsgebende Gewalt '
@@ -853,6 +858,7 @@ const deutschlandBereich = AktenBereich(
               'im Amt.',
           quellen: [_qGg41, _qWahlbln],
         ),
+        ...landkriegsordnungTeile,
       ],
       frage: 'Solltest du über eine neue gesamtdeutsche Verfassung abstimmen '
           'dürfen, oder hat sich das Grundgesetz diesen Rang längst verdient?',
@@ -864,8 +870,7 @@ const deutschlandBereich = AktenBereich(
         _qWahl2012,
         _qWahlbln,
         _qBverwg,
-        _qLpb,
-      ],
+        _qLpb, ...landkriegsordnungTeileQuellen],
     ),
     AktenThema(
       id: 'deutschland_besatzungsrecht',

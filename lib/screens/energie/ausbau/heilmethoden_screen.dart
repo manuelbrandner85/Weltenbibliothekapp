@@ -53,7 +53,7 @@ class _HeilmethodenScreenState extends State<HeilmethodenScreen> {
       scope: 'spirit_tools',
       page: true,
       child: WBSubPage(
-        world: WBWorld.energie,
+        world: WBWorld.ursprung,
         title: 'Unterdrückte Heilmethoden',
         children: [
           const UebungsBild('energie/heilmethoden/kopf.webp',
@@ -134,7 +134,7 @@ class _HeilmethodenScreenState extends State<HeilmethodenScreen> {
       );
 
   Widget _vergleich() => WBPanel(
-        world: WBWorld.energie,
+        world: WBWorld.ursprung,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

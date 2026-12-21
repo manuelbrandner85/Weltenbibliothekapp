@@ -1,5 +1,5 @@
-// Places of the Ursprung map: research on consciousness, UFO cases, old
-// sites and living traditions.
+// Places of the Ursprung map: research on consciousness, old
+// sites, religions and living traditions.
 
 import 'karten_modell.dart';
 
@@ -394,273 +394,6 @@ const allUrsprungSites = <KartenOrt>[
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Russell_Targ%2C_physicist.jpg/960px-Russell_Targ%2C_physicist.jpg',
   ),
   KartenOrt(
-    name: 'Roswell',
-    verbindungen: [
-      KartenVerbindung(
-        'Varginha',
-        'Varginha wird oft das brasilianische Roswell genannt.',
-        '1996',
-        'Wikipedia: Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
-      ),
-      KartenVerbindung(
-        'Kecksburg',
-        'Wie in Roswell berichten Zeugen von Soldaten, die ein Objekt abtransportierten.',
-        '1965',
-        'Wikipedia: Kecksburg UFO incident | https://en.wikipedia.org/wiki/Kecksburg_UFO_incident',
-      ),
-      KartenVerbindung(
-        'Socorro',
-        'Socorro und Roswell liegen beide in New Mexico.',
-        '1964',
-        'Wikipedia: Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
-      ),
-    ],
-    badge: 'Roswell',
-    founded: 'Sommer 1947, New Mexico',
-    influence: 'Der bekannteste UFO-Fall',
-    description:
-        'Der Farmer Mac Brazel fand Folie, Stäbe und Klebeband auf seinem Land. Am 8. Juli 1947 meldete der Luftwaffenstützpunkt Roswell, man habe eine „fliegende Scheibe“ geborgen. Noch am selben Tag hieß es, es sei ein Wetterballon gewesen. Danach war 30 Jahre Ruhe.\n\n1978 sagte Major Jesse Marcel, das Material sei nicht von dieser Welt gewesen. 1994 erklärte die Luftwaffe, es habe sich um das geheime Projekt Mogul gehandelt. Das waren Ballonketten, die sowjetische Atomtests abhören sollten. Es gab also tatsächlich eine Vertuschung. Ob sie einen Spionageballon oder etwas anderes verbarg, darüber wird bis heute gestritten.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 33.396,
-    lng: -104.524,
-    leute: [
-      'Mac Brazel (Finder)',
-      'Jesse Marcel (Offizier in Roswell)',
-      'Stanton Friedman (Forscher)',
-    ],
-    quellen: [
-      'Wikipedia: Roswell-Zwischenfall | https://de.wikipedia.org/wiki/Roswell-Zwischenfall',
-      'FBI-Archiv, Fernschreiben vom 8. Juli 1947 | https://vault.fbi.gov/Roswell%20UFO',
-    ],
-    videos: [
-      'XxcaSXp_sQQ',
-      'OYmUsgbR3WQ',
-    ],
-    alteNamen: [
-      'Roswell Incident Site',
-    ],
-    auch: [
-      'materie|Roswell UFO Crash - New Mexico',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Ramey-dubose-debris.jpg/960px-Ramey-dubose-debris.jpg',
-  ),
-  KartenOrt(
-    name: 'Area 51',
-    badge: 'Groom Lake',
-    founded: '1955 als Testplatz für das Spionageflugzeug U-2',
-    influence: 'Geheime Flugzeuge und viele Erzählungen',
-    description:
-        'In der Wüste von Nevada testete die CIA ab 1955 die U-2, später flogen hier Tarnkappenflugzeuge. Piloten sahen Lichter in Höhen, in denen es nach damaligem Wissen keine Flugzeuge gab. Die CIA schrieb später, dass ein Teil der UFO-Meldungen jener Jahre darauf zurückging.\n\n1989 erzählte Bob Lazar im Fernsehen, er habe in der Nähe an außerirdischen Antrieben gearbeitet. Für seine Angaben über sein Studium fanden sich keine Belege. Erst 2013 gab die CIA zu, dass es die Anlage überhaupt gibt. Besucher kommen nur bis zu den Warnschildern.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 37.235,
-    lng: -115.811,
-    leute: [
-      'Bob Lazar',
-    ],
-    quellen: [
-      'Wikipedia: Area 51 | https://de.wikipedia.org/wiki/Area_51',
-      'National Security Archive, die freigegebenen CIA-Seiten | https://nsarchive2.gwu.edu/NSAEBB/NSAEBB434/',
-    ],
-    videos: [
-      'XxcaSXp_sQQ',
-    ],
-    alteNamen: [
-      'Area 51 / Groom Lake',
-    ],
-    auch: [
-      'materie|Area 51 Gründung - Nevada',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Area51_Tikaboo_Peak_07.2008.jpg/960px-Area51_Tikaboo_Peak_07.2008.jpg',
-  ),
-  KartenOrt(
-    name: 'AATIP, das UFO-Programm des Pentagons',
-    verbindungen: [
-      KartenVerbindung(
-        'Projekt Blue Book in Wright-Patterson',
-        'AATIP war ab 2007 das erste Ufo-Programm des Militärs nach dem Ende von Blue Book.',
-        '2007',
-        'Wikipedia: Project Blue Book | https://de.wikipedia.org/wiki/Project_Blue_Book',
-      ),
-    ],
-    badge: 'AATIP',
-    founded: '2007 bis 2012, 22 Millionen Dollar',
-    influence: 'Unbekannte Objekte am Himmel',
-    description:
-        'Senator Harry Reid setzte 2007 durch, dass das Verteidigungsministerium Geld für die Untersuchung unbekannter Flugobjekte bekam. Der Auftrag ging an die Firma des Unternehmers Robert Bigelow. Öffentlich wurde das erst im Dezember 2017 durch die New York Times.\n\nDazu erschienen Aufnahmen von Kampfpiloten, darunter das „Tic Tac“ von 2004. 2020 gab das Pentagon drei dieser Videos amtlich frei. Luis Elizondo sagt, er habe das Programm geleitet. Das Ministerium widersprach dem zeitweise. Was auf den Videos zu sehen ist, gilt amtlich bis heute als nicht eindeutig geklärt.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 38.871,
-    lng: -77.056,
-    leute: [
-      'Harry Reid (Senator)',
-      'Luis Elizondo',
-      'David Fravor (Pilot, sah das „Tic Tac“)',
-    ],
-    quellen: [
-      'Wikipedia (englisch): Advanced Aerospace Threat Identification Program | https://en.wikipedia.org/wiki/Advanced_Aerospace_Threat_Identification_Program',
-      'US-Verteidigungsministerium zur Freigabe der Videos | https://www.defense.gov/News/Releases/Release/Article/2165713/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/',
-    ],
-    videos: [
-      'MbSsuCIlEHY',
-      'aUWBKT4lWck',
-    ],
-    alteNamen: [
-      'AATIP / AAWSAP — Pentagon UAP-Programme',
-    ],
-    auch: [
-      'materie|Pentagon UFO Videos veröffentlicht',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg',
-  ),
-  KartenOrt(
-    name: 'AARO, heutige UFO-Stelle der USA',
-    verbindungen: [
-      KartenVerbindung(
-        'GEIPAN in Toulouse',
-        'GEIPAN und AARO sind staatliche Stellen, die Ufo-Berichte prüfen.',
-        '2022',
-        'Wikipedia: Groupe d’études et d’informations sur les phénomènes aérospatiaux non identifiés | https://de.wikipedia.org/wiki/Groupe_d%E2%80%99%C3%A9tudes_et_d%E2%80%99informations_sur_les_ph%C3%A9nom%C3%A8nes_a%C3%A9rospatiaux_non_identifi%C3%A9s',
-      ),
-    ],
-    badge: 'AARO',
-    founded: 'Juli 2022 im Pentagon',
-    influence: 'Meldungen aus Militär und Luftfahrt',
-    description:
-        'Seit 2022 sammelt dieses Büro Meldungen über unbekannte Objekte in der Luft, im Wasser und im All. Die meisten lassen sich erklären: Ballons, Drohnen, Vögel, Satelliten. Ein kleiner Teil bleibt offen, meist weil die Daten nicht reichen.\n\nIm März 2024 erschien ein Bericht über alle US-Untersuchungen seit 1945. Darin heißt es, man habe keinen Beleg für außerirdische Technik gefunden. Der frühere Geheimdienstmann David Grusch hatte 2023 vor dem Kongress unter Eid das Gegenteil gesagt. Er berief sich auf Kollegen und durfte Einzelheiten nur hinter verschlossenen Türen nennen.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 38.8735,
-    lng: -77.0530,
-    leute: [
-      'Sean Kirkpatrick (erster Leiter)',
-      'Jon Kosloski (heutiger Leiter)',
-    ],
-    quellen: [
-      'Wikipedia (englisch): All-domain Anomaly Resolution Office | https://en.wikipedia.org/wiki/All-domain_Anomaly_Resolution_Office',
-      'AARO, eigene Seite mit Fällen | https://www.aaro.mil/',
-    ],
-    alteNamen: [
-      'AARO — All-Domain Anomaly Resolution Office',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jon_T._Kosloski.jpg/960px-Jon_T._Kosloski.jpg',
-  ),
-  KartenOrt(
-    name: 'MUFON',
-    verbindungen: [
-      KartenVerbindung(
-        'Shag Harbour',
-        'Ufo-Vereine wie MUFON zählen Shag Harbour zu den gut dokumentierten Fällen.',
-        '1969',
-        'Wikipedia: Shag Harbour UFO incident | https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident',
-      ),
-    ],
-    badge: 'MUFON',
-    founded: '30. Mai 1969 in Quincy, Illinois',
-    influence: 'Freiwillige untersuchen UFO-Meldungen',
-    description:
-        'Wer in den USA etwas Seltsames am Himmel sieht, kann es hier melden. Freiwillige mit eigener Ausbildung besuchen Zeugen, messen nach und legen den Fall in einer Datenbank ab. Rund 4000 Menschen machen mit, es gibt auch Gruppen in anderen Ländern.\n\nViele Meldungen klären die Helfer selbst auf, etwa als Flugzeug oder Planet. Andere bleiben liegen. Kritiker wünschen sich strengere Prüfung, Anhänger schätzen, dass überhaupt jemand zuhört. In Deutschland arbeitet ein eigener Verein mit Wissenschaftlern, der früher MUFON-CES hieß.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 39.110,
-    lng: -84.515,
-    quellen: [
-      'Wikipedia: Mutual UFO Network | https://de.wikipedia.org/wiki/Mutual_UFO_Network',
-      'MUFON, eigene Seite | https://mufon.com/',
-    ],
-    alteNamen: [
-      'MUFON HQ',
-    ],
-    imageUrl: 'assets/images/karten/ursprung_mufon.jpg',
-  ),
-  KartenOrt(
-    name: 'Zentrum für UFO-Studien',
-    badge: 'CUFOS',
-    founded: '1973 bei Chicago, J. Allen Hynek',
-    influence: 'Der Astronom, der seine Meinung änderte',
-    description:
-        'J. Allen Hynek beriet zwanzig Jahre lang die US-Luftwaffe. Er sollte UFO-Meldungen erklären und tat das oft: Venus, Wetterballon, Sumpfgas. Mit der Zeit störte ihn, dass einige gut beobachtete Fälle einfach abgelegt wurden.\n\n1973 gründete er ein eigenes Zentrum. Von ihm stammt die Einteilung der „nahen Begegnungen“: gesehen, Spuren hinterlassen, Wesen gesehen. Steven Spielberg machte daraus 1977 einen Filmtitel, Hynek ist darin kurz zu sehen. Das Archiv mit vielen Tausend Fällen gibt es noch.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 41.901,
-    lng: -87.628,
-    leute: [
-      'J. Allen Hynek (Gründer)',
-      'Jacques Vallée (Weggefährte)',
-    ],
-    quellen: [
-      'Wikipedia (englisch): Center for UFO Studies | https://en.wikipedia.org/wiki/Center_for_UFO_Studies',
-      'CUFOS, eigene Seite | https://cufos.org/',
-    ],
-    alteNamen: [
-      'CUFOS — J. Allen Hynek Center',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Allen_Hynek_Jacques_Vallee_1.jpg/960px-Allen_Hynek_Jacques_Vallee_1.jpg',
-  ),
-  KartenOrt(
-    name: 'Skinwalker-Ranch',
-    badge: 'Skinwalker',
-    founded: 'Berichte ab 1994, Untersuchungen ab 1996',
-    influence: 'Lichter, Tiere, Messgeräte',
-    description:
-        'Die Familie Sherman kaufte 1994 eine Ranch in Utah und erzählte zwei Jahre später von Lichtern, riesigen Wölfen und verstümmelten Rindern. Der Unternehmer Robert Bigelow übernahm das Land und ließ Wissenschaftler jahrelang wachen. Ein eindeutiger Beweis gelang ihnen nicht.\n\nÜber Bigelow kam die Ranch in das UFO-Programm des Pentagons. Seit 2016 gehört sie Brandon Fugal, seit 2020 läuft eine Fernsehserie mit Raketen und Messgeräten. Der Name kommt aus Erzählungen der Navajo über Hexer in Tiergestalt. Das Gelände selbst ist gesperrt.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 40.252,
-    lng: -109.879,
-    leute: [
-      'Robert Bigelow (Besitzer 1996 bis 2016)',
-      'Brandon Fugal (heutiger Besitzer)',
-      'Colm Kelleher (leitete die ersten Untersuchungen)',
-    ],
-    quellen: [
-      'Wikipedia: Skinwalker Ranch | https://de.wikipedia.org/wiki/Skinwalker_Ranch',
-    ],
-    videos: [
-      '8C75UOxq0Hg',
-    ],
-    alteNamen: [
-      'Skinwalker Ranch',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skinwalker_Ranch_%2810393732103%29.jpg/960px-Skinwalker_Ranch_%2810393732103%29.jpg',
-  ),
-  KartenOrt(
-    name: 'Wald von Rendlesham',
-    badge: 'Rendlesham',
-    founded: '26. und 28. Dezember 1980',
-    influence: 'Englands bekanntester UFO-Fall',
-    description:
-        'Nach Weihnachten 1980 sahen US-Soldaten Lichter in einem Wald an der englischen Ostküste. Zwei Nächte später ging Oberstleutnant Charles Halt selbst hinein. Er nahm seine Suche auf Tonband auf und schrieb danach einen kurzen Bericht an das Ministerium. Beides kannst du heute anhören und nachlesen.\n\nJames Penniston sagte später, er habe ein dreieckiges Fluggerät berührt. Der Astronom Ian Ridpath zeigte, dass in derselben Blickrichtung ein Leuchtturm blinkt und in jener Nacht ein heller Meteor fiel. Halt hält dagegen, er habe den Leuchtturm gekannt.',
-    category: 'ufo',
-    land: 'Großbritannien',
-    lat: 52.090,
-    lng: 1.460,
-    leute: [
-      'Charles Halt (Offizier)',
-      'James Penniston (Zeuge)',
-      'Ian Ridpath (Astronom)',
-    ],
-    quellen: [
-      'Wikipedia: Rendlesham-Forest-Zwischenfall | https://de.wikipedia.org/wiki/Rendlesham-Forest-Zwischenfall',
-      'Ian Ridpath, alle Unterlagen zum Fall | https://web.archive.org/web/2024/http://www.ianridpath.com/ufo/rendlesham.html',
-    ],
-    videos: [
-      'wHaWVkXOET4',
-    ],
-    alteNamen: [
-      'Rendlesham Forest',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/RAF_Woodbridge_East_Gate.jpg/960px-RAF_Woodbridge_East_Gate.jpg',
-  ),
-  KartenOrt(
     name: 'Göbekli Tepe',
     verbindungen: [
       KartenVerbindung(
@@ -679,8 +412,18 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Göbekli Tepe',
     founded: 'um 9500 v. Chr., Grabung ab 1995',
     influence: 'Bauten vor dem Ackerbau',
-    description:
-        'Klaus Schmidt erkannte 1994, dass die Steine auf diesem Hügel bearbeitete Pfeiler sind. Sie sind bis zu fünfeinhalb Meter hoch, tragen Reliefs von Füchsen, Schlangen und Geiern und wurden von Menschen aufgestellt, die noch jagten und sammelten. Schmidt sah darin ein Heiligtum.\n\nInzwischen fanden Forscher Wohnbauten und Zisternen. Vielleicht lebten hier also doch Menschen dauerhaft. Freigelegt ist nur ein kleiner Teil. Die ausführliche Geschichte mit allen Deutungen findest du auf der Karte der Materie.',
+    description: '''Klaus Schmidt erkannte 1994, dass die Steine auf diesem Hügel bearbeitete Pfeiler sind. Sie sind bis zu fünfeinhalb Meter hoch, tragen Reliefs von Füchsen, Schlangen und Geiern und wurden von Menschen aufgestellt, die noch jagten und sammelten. Schmidt sah darin ein Heiligtum.
+
+Inzwischen fanden Forscher Wohnbauten und Zisternen. Vielleicht lebten hier also doch Menschen dauerhaft. Freigelegt ist nur ein kleiner Teil.
+
+Was Forschung und Behörden sagen
+Göbekli Tepe in der heutigen Türkei ist die älteste bekannte Tempelanlage der Menschheit. Erbaut um 9600 v.Chr., noch vor der Erfindung der Landwirtschaft. Monumentale T-förmige Steinpfeiler mit Tierreliefs. Der Fund zeigte, dass Menschen schon vor der Landwirtschaft gemeinsam große Bauten errichteten.
+
+Was andere vermuten
+Manche vermuten eine hoch entwickelte, vergessene Kultur der Vorzeit. Astronomische Ausrichtungen der Pfeiler. Mögliche Verbindung zu Atlantis-Legenden. Frage: Wer baute solche Monumentalbauten vor der Sesshaftwerdung?
+
+Worauf sich das stützt
+Klaus Schmidt Ausgrabungen (1995-2014); Radiokarbondatierung auf rund 9600 v.Chr.; T-Pfeiler bis 5,5m hoch, 10 Tonnen schwer; komplexe Tierreliefs (Füchse, Schlangen, Skorpione); neuere Grabungen fanden auch Wohnhäuser, Mahlsteine und Zisternen; rund 20 Steinkreise zeichnen sich im Boden ab.''',
     category: 'archaeology',
     land: 'Türkei',
     lat: 37.223,
@@ -691,16 +434,35 @@ const allUrsprungSites = <KartenOrt>[
     quellen: [
       'Wikipedia: Göbekli Tepe | https://de.wikipedia.org/wiki/G%C3%B6bekli_Tepe',
       'Deutsches Archäologisches Institut zum Projekt | https://tepetelegrams.wordpress.com/',
+      'Klaus Schmidt: "Sie bauten die ersten Tempel" (Verlag C.H.Beck, 2006) - 282 Seiten',
+      'Radiokarbondatierung Universität Heidelberg (1995-2000)',
+      'German Archaeological Institute Excavation Reports (1995-2014)',
+      'National Geographic: "The Birth of Religion" (2011)',
+      'Andrew Curry: "Göbekli Tepe: The World\'s First Temple?" Smithsonian Magazine (2008)',
+      'UNESCO World Heritage Nomination (2018) - 150 Seiten',
     ],
     videos: [
       'z2k5A7W0gAQ',
     ],
     auch: [
       'energie|Göbekli Tepe',
-      'materie|Göbekli Tepe - Ältester Tempel',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
+    alteNamen: [
+      'Göbekli Tepe - Ältester Tempel',
+    ],
+    stichworte: [
+      'Göbekli Tepe',
+      'Steinzeit',
+      'Megalithen',
+      'Türkei',
+      'Neolithikum',
+      'Tempel',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/G%C3%B6bekli_Tepe_Pillar.JPG/960px-G%C3%B6bekli_Tepe_Pillar.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/G%C3%B6beklitepe_Building_C_5372_%28cropped%29.jpg/960px-G%C3%B6beklitepe_Building_C_5372_%28cropped%29.jpg',
+    ],
   ),
   KartenOrt(
     name: 'Karahan Tepe',
@@ -811,15 +573,22 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Gizeh',
     founded: 'um 2600 v. Chr., Durchleuchtung seit 2015',
     influence: 'Verborgene Räume in der Cheops-Pyramide',
-    description:
-        'Die Cheops-Pyramide bestand aus über zwei Millionen Blöcken. 2017 fanden Forscher mithilfe von Teilchen aus dem Weltall einen Hohlraum über der Großen Galerie, mindestens 30 Meter lang. Wozu er da ist, weiß niemand. 2023 filmten sie mit einer dünnen Kamera einen neun Meter langen Gang hinter dem Eingang.\n\nWie gebaut wurde, ist zum Teil bekannt: In Wadi al-Dscharf lag das Tagebuch des Aufsehers Merer, der Kalksteine per Schiff nach Gizeh brachte. Offen bleibt, wie die Rampen aussahen. Im März 2025 meldete ein italienisches Team riesige Säulen unter der Chephren-Pyramide. Fachleute bezweifeln, dass ihr Radar so tief schauen kann.',
+    description: '''Die Cheops-Pyramide bestand aus über zwei Millionen Blöcken. 2017 fanden Forscher mithilfe von Teilchen aus dem Weltall einen Hohlraum über der Großen Galerie, mindestens 30 Meter lang. Wozu er da ist, weiß niemand. 2023 filmten sie mit einer dünnen Kamera einen neun Meter langen Gang hinter dem Eingang.
+
+Wie gebaut wurde, ist zum Teil bekannt: In Wadi al-Dscharf lag das Tagebuch des Aufsehers Merer, der Kalksteine per Schiff nach Gizeh brachte. Offen bleibt, wie die Rampen aussahen. Im März 2025 meldete ein italienisches Team riesige Säulen unter der Chephren-Pyramide. Fachleute bezweifeln, dass ihr Radar so tief schauen kann.
+
+Was Forschung und Behörden sagen
+Die Cheops-Pyramide wurde um 2560 v.Chr. als Grabmal für Pharao Cheops erbaut. Höhe ursprünglich 146,6m. Ca. 2,3 Millionen Steinblöcke (durchschnittlich 2,5 Tonnen). Bauzeit laut Herodot: 20 Jahre. Präzise astronomische Ausrichtung. UNESCO Weltkulturerbe.
+
+Was andere vermuten
+Technologie-Rätsel: Wie wurden Millionen Tonnen Steine ohne moderne Werkzeuge bewegt? Innere Hohlräume noch unentdeckt? Mögliche Energiemaschine (Pyramiden-Energie-Theorien). Präzision deutet auf fortgeschrittenes Wissen hin. Alternative Datierung?
+
+Worauf sich das stützt
+Radiokarbondatierung ~2550 v.Chr.; 2,3 Millionen Steinblöcke; Präzision: Abweichung <1%; Königskammer aus Granit (800km Transport); vier Luftschächte; Pyramidion (Spitze) fehlt; Teil der Pyramiden von Gizeh (Cheops, Chephren, Mykerinos).''',
     category: 'archaeology',
     land: 'Ägypten',
     lat: 29.979,
     lng: 31.134,
-    punkte: [
-      'Daten und Deutungen zum Bau findest du auch auf der Karte der Materie.',
-    ],
     leute: [
       'Kunihiro Morishima (Myonen-Messung)',
       'Mehdi Tayoubi (ScanPyramids)',
@@ -830,19 +599,38 @@ const allUrsprungSites = <KartenOrt>[
       'Nature, der große Hohlraum (2017) | https://www.nature.com/articles/nature24647',
       'Nature Communications, der Gang hinter dem Eingang (2023) | https://www.nature.com/articles/s41467-023-36351-0',
       'Wikipedia (englisch): Great Pyramid of Giza | https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza',
+      'Mark Lehner: "The Complete Pyramids" Thames & Hudson (1997) - 256 Seiten',
+      'I.E.S. Edwards: "The Pyramids of Egypt" Penguin (1993) - 304 Seiten',
+      'Radiokarbondatierung David H. Koch (1984, 1995, 1999)',
+      'Zahi Hawass: "The Pyramids" White Star (2007) - 400 Seiten',
+      'Napoleon Bonaparte Expedition (1798) - Erste wissenschaftliche Vermessung',
+      'Egyptian Antiquities Organization Excavation Reports (1880-2020)',
     ],
     videos: [
       'kxqRiEYARRU',
+      'VIaCNZ_ksS8',
     ],
     alteNamen: [
       'Cheops-Pyramide Innenkammern',
+      'Große Pyramide von Gizeh',
     ],
     auch: [
       'energie|Pyramiden von Gizeh',
-      'materie|Große Pyramide von Gizeh',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grande-galerie.jpg/960px-Grande-galerie.jpg',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grande-galerie.jpg/960px-Grande-galerie.jpg',
+    stichworte: [
+      'Gizeh',
+      'Pyramiden',
+      'Ägypten',
+      'Cheops',
+      'Pharao',
+      'Weltwunder',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/960px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%22Pyramids_of_Ghizeh.%22_1893.jpg/960px-%22Pyramids_of_Ghizeh.%22_1893.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg',
+    ],
   ),
   KartenOrt(
     name: 'Stonehenge',
@@ -863,8 +651,18 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Stonehenge',
     founded: 'etwa 3000 bis 1500 v. Chr.',
     influence: 'Steinkreis und Sonnenlauf',
-    description:
-        'Am längsten Tag des Jahres geht die Sonne über der Achse des Steinkreises auf, am kürzesten geht sie auf der Gegenseite unter. Die kleineren Blausteine holten die Erbauer aus Wales, über 200 Kilometer weit. 2024 zeigte eine Untersuchung, dass der sechs Tonnen schwere Altarstein sogar aus dem Nordosten Schottlands kommt.\n\nVerbrannte Knochen im Kreis sprechen für einen Ort der Toten, der Sonnenlauf für ein Fest im Jahreskreis. Ausführlich mit allen Deutungen steht Stonehenge auf der Karte der Materie.',
+    description: '''Am längsten Tag des Jahres geht die Sonne über der Achse des Steinkreises auf, am kürzesten geht sie auf der Gegenseite unter. Die kleineren Blausteine holten die Erbauer aus Wales, über 200 Kilometer weit. 2024 zeigte eine Untersuchung, dass der sechs Tonnen schwere Altarstein sogar aus dem Nordosten Schottlands kommt.
+
+Verbrannte Knochen im Kreis sprechen für einen Ort der Toten, der Sonnenlauf für ein Fest im Jahreskreis.
+
+Was Forschung und Behörden sagen
+Stonehenge wurde zwischen 3000-2000 v.Chr. in mehreren Phasen erbaut. Monumentale Steinkreise mit Sarsen-Steinen (bis 25 Tonnen) und Blausteinen (aus Wales, 240km entfernt). Astronomische Ausrichtung zur Sommersonnenwende. UNESCO Weltkulturerbe.
+
+Was andere vermuten
+Mögliche Ley-Line-Kreuzung. Energiezentrum der Antike. Heilstätte und astronomisches Observatorium. Fragezeichen über Transport der Blausteine. Stonehenge als Teil eines größeren megalithischen Netzwerks in Großbritannien.
+
+Worauf sich das stützt
+Radiokarbondatierung 3000-2000 v.Chr.; Sarsen-Steine 25 Tonnen; Blausteine aus Preseli Hills (Wales); Sonnenwend-Alignment präzise; 56 Aubrey-Löcher (Gruben im Kreideboden); Woodhenge und Durrington Walls in der Nähe.''',
     category: 'archaeology',
     land: 'Großbritannien',
     lat: 51.179,
@@ -875,17 +673,36 @@ const allUrsprungSites = <KartenOrt>[
     quellen: [
       'Wikipedia: Stonehenge | https://de.wikipedia.org/wiki/Stonehenge',
       'Nature, Herkunft des Altarsteins (2024) | https://www.nature.com/articles/s41586-024-07652-1',
+      'English Heritage: "Stonehenge - Complete History and Archaeology" (2020) - 384 Seiten',
+      'Gerald Hawkins: "Stonehenge Decoded" (1965) - Astronomische Analyse',
+      'John North: "Stonehenge: Neolithic Man and the Cosmos" Oxford University Press (1996) - 624 Seiten',
+      'Mike Parker Pearson: "Stonehenge" Simon & Schuster (2012) - 448 Seiten',
+      'Royal College of Art Acoustic Study (2012) - Klangeigenschaften',
+      'Radiokarbondatierung English Heritage (1995-2008)',
     ],
     videos: [
       'V0rXi0hMDyU',
       '-R6R3L6nGWQ',
+      'ul3VenDTTg8',
     ],
     auch: [
       'energie|Stonehenge',
-      'materie|Stonehenge Megalithen',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
+    alteNamen: [
+      'Stonehenge Megalithen',
+    ],
+    stichworte: [
+      'Stonehenge',
+      'England',
+      'Megalithen',
+      'Druiden',
+      'Astronomie',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Stonehenge_1877.JPG/960px-Stonehenge_1877.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg/960px-Stonehenge_from_the_air_-_Philip_Henry_Sharpe_%28Royal_Engineers%29_-_1906.jpg',
+    ],
   ),
   KartenOrt(
     name: 'Machu Picchu',
@@ -928,8 +745,20 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Puma Punku',
     founded: 'nach 536 n. Chr., Kultur von Tiwanaku',
     influence: 'Steinblöcke mit scharfen Kanten',
-    description:
-        'Auf fast 4000 Metern Höhe liegen Blöcke aus Andesit und Sandstein, die wie Bauteile aus einer Serie wirken. Der größte wiegt rund 130 Tonnen. Holzkohle aus der untersten Erdschicht ergab ein Alter von etwa 1500 Jahren.\n\nErich von Däniken sah hier fremde Besucher am Werk. Forscher haben Steine aus dem 3D-Drucker zusammengesetzt und gezeigt, dass die Teile nach festen Maßen gearbeitet wurden. Den ausführlichen Eintrag findest du auf der Karte der Materie.',
+    description: '''Auf fast 4000 Metern Höhe liegen Blöcke aus Andesit und Sandstein, die wie Bauteile aus einer Serie wirken. Der größte wiegt rund 130 Tonnen. Holzkohle aus der untersten Erdschicht ergab ein Alter von etwa 1500 Jahren.
+
+Erich von Däniken sah hier fremde Besucher am Werk. Forscher haben Steine aus dem 3D-Drucker zusammengesetzt und gezeigt, dass die Teile nach festen Maßen gearbeitet wurden.
+
+Puma Punku ist eine Ruinenstätte in Bolivien mit Steinblöcken, die mit unglaublicher Präzision bearbeitet wurden - perfekte rechte Winkel, glatte Oberflächen, ineinandergreifende Teile wie Lego. Offiziell 536-600 n.Chr., Arthur Posnansky hielt den Ort dagegen für rund 17.000 Jahre alt.
+
+Was Forschung und Behörden sagen
+Tiwanaku-Kultur (536-1000 n.Chr.) baute Puma Punku als Tempel. Steinbearbeitung mit Bronzewerkzeugen und Sand-Schleifen. Die größte Platte aus Sandstein wiegt rund 130 Tonnen. Die Blöcke wurden mit Seilen und Rollen transportiert. Erdbeben zerstörte Struktur.
+
+Was andere vermuten
+Antike Hochtechnologie, Laserschneider, Alien-Werkzeuge, verlorene Zivilisation der Eiszeit, Andesit soll sich mit Bronze nicht schneiden lassen (Archäologen gehen von Hammersteinen und Schleifsand aus), Perfekte 90°-Winkel auf Millimeter genau, Ineinandergreifende Teile wie moderne CNC-Fräsmaschinen, Arthur Posnansky (1904): Datierung nach dem Stand der Sonne.
+
+Worauf sich das stützt
+eine Sandsteinplatte von rund 130 Tonnen, die bekannten H-Blöcke aus Andesit sind viel kleiner und sehr gleichmäßig, Perfekte 90°-Winkel auf Millimeter genau, Glatte Oberflächen wie poliert, Ineinandergreifende "Lego"-Strukturen, 3.800m Höhe (Transport extrem schwierig), Keine Schriftzeichen oder Bauanleitungen gefunden, Holzkohle und andere Reste aus den untersten Schichten datieren in die Zeit um 536 bis 600 n. Chr.''',
     category: 'archaeology',
     land: 'Bolivien',
     lat: -16.561,
@@ -937,12 +766,26 @@ const allUrsprungSites = <KartenOrt>[
     quellen: [
       'Wikipedia: Pumapunku | https://de.wikipedia.org/wiki/Pumapunku',
       'Wikipedia (englisch): Pumapunku | https://en.wikipedia.org/wiki/Pumapunku',
+      'Arthur Posnansky: "Tihuanacu: The Cradle of American Man" (1945)',
+      'Brien Foerster Research (2010-2024)',
+      'Archaeological Survey of Tiwanaku (1903-2020)',
     ],
-    auch: [
-      'materie|Puma Punku - Bolivien',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puma_Punku_H_profile_wall.JPG/960px-Puma_Punku_H_profile_wall.JPG',
+    alteNamen: [
+      'Puma Punku - Bolivien',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puma_Punku_H_profile_wall.JPG/960px-Puma_Punku_H_profile_wall.JPG',
+    stichworte: [
+      'Puma Punku',
+      'Bolivien',
+      'Tiwanaku',
+      'Antike Hochtechnologie',
+      'Präzisions-Steinbearbeitung',
+      'Aliens',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Puma_Punku14.JPG/960px-Puma_Punku14.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Puma_Punku10.JPG/960px-Puma_Punku10.JPG',
+    ],
   ),
   KartenOrt(
     name: 'Nazca-Linien',
@@ -957,8 +800,20 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Nazca',
     founded: 'etwa 500 v. Chr. bis 500 n. Chr.',
     influence: 'Riesenbilder in der Wüste',
-    description:
-        'In der Wüste an der Südküste Perus haben Menschen dunkle Steine zur Seite geräumt, bis heller Boden sichtbar wurde. So entstanden kilometerlange Linien, ein Kolibri, ein Affe, eine Spinne. Maria Reiche, eine Lehrerin aus Dresden, vermaß sie jahrzehntelang und rettete sie vor der Zerstörung.\n\n2024 fanden japanische Forscher mit künstlicher Intelligenz 303 weitere Figuren. Viele davon liegen an Fußwegen und lassen sich vom Boden aus erkennen. Das spricht für Wege, auf denen man ging und betete. Mehr dazu auf der Karte der Materie.',
+    description: '''In der Wüste an der Südküste Perus haben Menschen dunkle Steine zur Seite geräumt, bis heller Boden sichtbar wurde. So entstanden kilometerlange Linien, ein Kolibri, ein Affe, eine Spinne. Maria Reiche, eine Lehrerin aus Dresden, vermaß sie jahrzehntelang und rettete sie vor der Zerstörung.
+
+2024 fanden japanische Forscher mit künstlicher Intelligenz 303 weitere Figuren. Viele davon liegen an Fußwegen und lassen sich vom Boden aus erkennen. Das spricht für Wege, auf denen man ging und betete.
+
+In der Nazca-Wüste in Peru befinden sich über 1.500 gigantische Linien, Figuren und geometrische Formen, die man am besten aus der Luft und von den Hügeln ringsum sieht. Erstellt zwischen 500 v. Chr. und 500 n. Chr. von der Nazca-Kultur. Wozu?
+
+Was Forschung und Behörden sagen
+Religiöse/zeremonielle Pfade für Wasser-Rituale. Nazca-Kultur (500 v.Chr.-500 n.Chr.) schuf Linien durch Entfernen dunkler Steine. Astronomiealignment für Sonnenwenden. Maria Reiche (deutsche Mathematikerin) erforschte Linien 50 Jahre lang.
+
+Was andere vermuten
+Alien-Landebahnen, Botschaften für Außerirdische, Antike Flugmaschinen (Vimanas), Erich von Däniken: "Erinnerungen an die Götter", Inca-Vorfahren hatten Luftfahrt-Technologie. Linien perfekt gerade über 20+ km - ohne Luftbild-Technologie unmöglich? Figuren (Spinne, Affe, Kolibri) nur aus Luft erkennbar - für wen? Runway-ähnliche Landebahnen für Raumschiffe?
+
+Worauf sich das stützt
+1.500+ Geoglyphen über 450 km², Linien bis zu 30 km lang, Figuren bis 370m groß, viele Figuren sind auch von den Hügeln aus zu sehen, Versuche zeigten, dass Pflöcke und Schnüre für gerade Linien reichen, UNESCO Weltkulturerbe (1994).''',
     category: 'archaeology',
     land: 'Peru',
     lat: -14.692,
@@ -969,16 +824,33 @@ const allUrsprungSites = <KartenOrt>[
     quellen: [
       'Wikipedia: Nazca-Linien | https://de.wikipedia.org/wiki/Nazca-Linien',
       'PNAS, die neuen Figuren (2024) | https://www.pnas.org/doi/10.1073/pnas.2407652121',
+      'Maria Reiche: "Mystery on the Desert" (1949-1998)',
+      'Erich von Däniken: "Chariots of the Gods?" (1968)',
+      'UNESCO World Heritage Site Documentation (1994)',
+      'Johny Isla (Peruvian Archaeologist) Research (2000-2024)',
     ],
     videos: [
       'p8LnkEf_Fq8',
+      'hj2vwwIQ-4E',
     ],
     auch: [
       'energie|Nazca-Linien',
-      'materie|Nazca-Linien - Peru',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
+    alteNamen: [
+      'Nazca-Linien - Peru',
+    ],
+    stichworte: [
+      'Nazca-Linien',
+      'Peru',
+      'Geoglyphen',
+      'Aliens',
+      'Erich von Däniken',
+      'Antike Flugmaschinen',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_46.JPG',
+    ],
   ),
   KartenOrt(
     name: 'Osterinsel',
@@ -993,8 +865,20 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Rapa Nui',
     founded: 'Besiedlung etwa um 1200 n. Chr.',
     influence: 'Fast 900 Steinfiguren',
-    description:
-        'Auf der abgelegenen Insel im Pazifik stehen fast 900 Moai. Die Rapanui erzählen, die Figuren seien zu ihren Plätzen gegangen. Versuche zeigen, wie das gemeint sein kann: Mit Seilen lässt sich eine aufrechte Figur Schritt für Schritt vorwärts wackeln.\n\nLange hieß es, die Bewohner hätten ihre Insel selbst zugrunde gerichtet. Untersuchungen alten Erbguts von 2024 fanden keinen Zusammenbruch vor der Ankunft der Europäer. Den größten Schaden brachten Sklavenjäger und Krankheiten im 19. Jahrhundert. Mehr auf der Karte der Materie.',
+    description: '''Auf der abgelegenen Insel im Pazifik stehen fast 900 Moai. Die Rapanui erzählen, die Figuren seien zu ihren Plätzen gegangen. Versuche zeigen, wie das gemeint sein kann: Mit Seilen lässt sich eine aufrechte Figur Schritt für Schritt vorwärts wackeln.
+
+Lange hieß es, die Bewohner hätten ihre Insel selbst zugrunde gerichtet. Untersuchungen alten Erbguts von 2024 fanden keinen Zusammenbruch vor der Ankunft der Europäer. Den größten Schaden brachten Sklavenjäger und Krankheiten im 19. Jahrhundert.
+
+Auf der abgelegenen Osterinsel (Rapa Nui) im Pazifik stehen fast 900 Moai (aufgestellt bis rund 10 Meter hoch und über 80 Tonnen schwer). Erstellt 1250-1500 n.Chr. von einer isolierten Bevölkerung ohne Metallwerkzeuge, Räder oder Zugtiere. Wie?
+
+Was Forschung und Behörden sagen
+Rapa Nui-Kultur (Polynesier) schuf Moai als Ahnenstatuen. Gemeißelt aus Rano Raraku-Vulkan-Tuff. Transport mit Seilen und "Gehen"-Technik (Wiegen). Thor Heyerdahl Experimente zeigten Machbarkeit. Lange hieß es, die Menschen hätten sich durch Abholzung selbst zugrunde gerichtet. Genstudien von 2024 fanden keinen solchen Zusammenbruch vor der Ankunft der Europäer.
+
+Was andere vermuten
+Außerirdische Hilfe, Verlorene Hochtechnologie (Levitations-Technologie), Statuen "gingen selbst" laut Legenden (Anti-Gravitation?), Verbindung zu Lemuria/Mu, Statuen schauen zum Himmel - Signale für Aliens?, Easter Island = Top eines versunkenen Kontinents?, Rapa Nui-Legenden: "Götter ließen Statuen gehen".
+
+Worauf sich das stützt
+887 Moai-Statuen, Durchschnittlich 13 Tonnen, der schwerste aufgestellte über 80 Tonnen (Paro), der größte blieb mit rund 21 Metern unfertig im Steinbruch (El Gigante), 397 Statuen noch im Steinbruch Rano Raraku, Keine Metallwerkzeuge, keine Räder, keine Zugtiere, 10 km Transport zum Küste, "Pukao" (rote Stein-Hüte) bis 10 Tonnen separat aufgesetzt, Rapa Nui Legenden: "Statuen gingen mit Mana (magischer Kraft)".''',
     category: 'archaeology',
     land: 'Chile',
     lat: -27.117,
@@ -1005,18 +889,32 @@ const allUrsprungSites = <KartenOrt>[
     quellen: [
       'Wikipedia: Osterinsel | https://de.wikipedia.org/wiki/Osterinsel',
       'Nature, Erbgut der Rapanui (2024) | https://www.nature.com/articles/s41586-024-07881-4',
+      'Thor Heyerdahl: "Aku-Aku: The Secret of Easter Island" (1958)',
+      'Carl Lipo & Terry Hunt: "The Statues that Walked" (2011)',
+      'Katherine Routledge: "The Mystery of Easter Island" (1919)',
+      'Wikipedia: Moai | https://de.wikipedia.org/wiki/Moai',
     ],
     videos: [
       'BzkkFM97K-s',
     ],
     alteNamen: [
       'Easter Island / Rapa Nui',
+      'Osterinsel Moai - Rapa Nui',
     ],
-    auch: [
-      'materie|Osterinsel Moai - Rapa Nui',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/AhuTongariki.JPG/960px-AhuTongariki.JPG',
+    stichworte: [
+      'Osterinsel',
+      'Moai',
+      'Rapa Nui',
+      'Statuen-Transport',
+      'Levitation',
+      'Aliens',
+      'Lemuria',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/AhuTongariki.JPG/960px-AhuTongariki.JPG',
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Ahu-Akivi-1.JPG/960px-Ahu-Akivi-1.JPG',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Cantera_de_moais.jpg/960px-Cantera_de_moais.jpg',
+    ],
   ),
   KartenOrt(
     name: 'Newgrange',
@@ -3331,410 +3229,263 @@ const allUrsprungSites = <KartenOrt>[
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Hammersmith_Hospital%2C_London_in_spring_2013_%281%29.JPG/960px-Hammersmith_Hospital%2C_London_in_spring_2013_%281%29.JPG',
   ),
   KartenOrt(
-    name: 'Hessdalen',
-    badge: 'Hessdalen',
-    founded: 'Lichter seit 1981 gemeldet, Mittelnorwegen',
-    influence: 'Lichter, die Forscher messen',
-    description:
-        'In einem Tal in Mittelnorwegen tauchen seit 1981 Lichter auf, weiß, gelb oder rot, manchmal minutenlang. Anfangs sahen Bewohner sie mehrmals pro Woche. Seit 1998 steht hier eine automatische Messstation, Studenten aus Norwegen und Italien kommen regelmäßig.\n\nDie Forscher haben die Lichter fotografiert und mit Radar erfasst. Eine Erklärung ist Staub mit Eisen und Zink aus den Bergen, der in der Luft glüht. Bewiesen ist keine Erklärung. Hessdalen ist einer der wenigen Orte, an denen solche Lichter mit Geräten erforscht werden.',
-    category: 'ufo',
-    land: 'Norwegen',
-    lat: 62.9261,
-    lng: 11.145,
-    jahr: 1981,
-    punkte: [
-      'Heute werden 10 bis 20 Lichter pro Jahr gemeldet.',
-      'Das Projekt Hessdalen begann 1983.',
-    ],
-    leute: [
-      'Erling Strand (Leiter des Projekts)',
-      'Bjørn Gitle Hauge (Forscher)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'Marfa-Lichter',
-        'Hessdalen und Marfa sind die bekanntesten Orte mit wiederkehrenden Lichtern.',
-        '1983',
-        'Wikipedia: Hessdalen-Lichter | https://de.wikipedia.org/wiki/Hessdalen-Lichter',
-      ),
-    ],
-    zeitleiste: [
-      '1981: Erste häufige Sichtungen',
-      '1983: Projekt Hessdalen',
-      '1998: Automatische Messstation',
-    ],
+    name: 'Untergang von Atlantis',
+    badge: '',
+    founded: 'Legendäre versunkene Zivilisation nach Platon (ca. 9600 v.Chr.)',
+    description: '''Was Platon schreibt
+Platon beschrieb Atlantis in "Timaios" und "Kritias" (ca. 360 v.Chr.). Fortgeschrittene Inselzivilisation westlich der "Säulen des Herakles" (Gibraltar). Untergang durch Katastrophe "in einem Tag und einer Nacht". Moderne Wissenschaft: Möglicherweise Allegorie oder Erinnerung an Thera-Eruption (Santorin).
+
+Was andere vermuten
+Echte versunkene Hochzivilisation. Mögliche Standorte: Azoren, Antarktis, Karibik. Atlantis als Ursprung späterer Kulturen (Ägypten, Sumerer). Fortgeschrittene Technologie verloren. Verbindung zu anderen Sintflut-Erzählungen weltweit.
+
+Worauf sich das stützt
+Platon Dialoge "Timaios" & "Kritias" (360 v.Chr.); Archäologen fanden bisher keine Spur der Insel; Thera-Eruption ~1600 v.Chr. (Santorin); Sintflut-Erzählungen in vielen Kulturen; Bimini Road (Bahamas), nach Ansicht von Geologen natürlicher Strandfels; Richat-Struktur (Mauretanien) als Kandidat.''',
+    category: 'archaeology',
+    land: 'Atlantik',
+    lat: 36.4,
+    lng: -25.5,
+    jahr: -9600,
     quellen: [
-      'Wikipedia: Hessdalen-Lichter | https://de.wikipedia.org/wiki/Hessdalen-Lichter',
-      'Project Hessdalen | https://www.hessdalen.org/',
+      'Platon: "Timaios und Kritias" (ca. 360 v.Chr.) - Original-Quelle',
+      'Ignatius Donnelly: "Atlantis: The Antediluvian World" (1882) - 490 Seiten',
+      'Charles Pellegrino: "Unearthing Atlantis" (1991) - Santorin-Theorie',
+      'Robert Sarmast: "Discovery of Atlantis" (2006) - Zypern-Theorie',
+      'Geologische Studien Azoren Plateau (1960-2010)',
+      'Graham Hancock: "Underworld" (2002) - Versunkene Zivilisationen',
+      'Wikipedia: Atlantis | https://de.wikipedia.org/wiki/Atlantis',
     ],
-    imageUrl: 'assets/images/karten/ursprung_hessdalen.jpg',
+    videos: [
+      'pyWWWnUCJxA',
+    ],
+    akten: [
+      'versunkene_welten_atlantis',
+    ],
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Atlantis_Kircher_Mundus_subterraneus_1678.jpg/960px-Atlantis_Kircher_Mundus_subterraneus_1678.jpg',
+    stichworte: [
+      'Atlantis',
+      'Platon',
+      'Versunkene Zivilisation',
+      'Azoren',
+      'Santorin',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Plato_Timaeus.jpg/960px-Plato_Timaeus.jpg',
+    ],
   ),
   KartenOrt(
-    name: 'Marfa-Lichter',
-    badge: 'Marfa',
-    founded: 'erste Berichte 1957, bei Marfa in Texas',
-    influence: 'Lichter in der Wüste',
-    description:
-        'Östlich von Marfa gibt es einen Aussichtsplatz, von dem man nachts Lichter über der Ebene schweben sieht. Sie teilen sich, verschwinden und tauchen wieder auf. Die Stadt feiert sie jedes Jahr mit einem Fest.\n\nStudenten der Universität Texas beobachteten 2004 vier Nächte lang mit Kameras. Sie fanden, dass die meisten Lichter Scheinwerfer von Autos auf einer weit entfernten Straße sind, verzerrt durch Luftschichten. Ob das alle Lichter erklärt, bleibt offen. Erste Berichte von 1957 sind älter als viel Verkehr auf dieser Straße.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 30.3119,
-    lng: -104.0247,
-    jahr: 1957,
-    punkte: [
-      'Der Aussichtsplatz liegt an der Straße 90.',
-      'Die Studie der Studenten erschien 2004.',
-    ],
-    leute: [
-      'Robert Ellison (erster schriftlicher Bericht, 1957)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'Hessdalen',
-        'Wie in Hessdalen erklären Forscher die Lichter mit Vorgängen in der Luft.',
-        '2004',
-        'Wikipedia: Marfa-Lichter | https://de.wikipedia.org/wiki/Marfa-Lichter',
-      ),
-    ],
-    zeitleiste: [
-      '1957: Erster Bericht',
-      '1986: Erstes Fest der Lichter',
-      '2004: Untersuchung der Studenten',
-    ],
+    name: 'Sumerische Zivilisation - Uruk',
+    badge: '',
+    founded: 'Erste Hochkultur der Menschheit in Mesopotamien (ca. 4000 v.Chr.)',
+    description: '''Was Forschung und Behörden sagen
+Sumer in Mesopotamien (heute Irak) gilt als erste Hochkultur. Entstehung um 4000 v.Chr. Erfindung der Keilschrift (~3200 v.Chr.). Stadt Uruk war das erste urbane Zentrum (50.000 Einwohner). Entwicklung von Recht, Verwaltung, Astronomie, Mathematik.
+
+Was andere vermuten
+Sumerer behaupteten, Wissen von "Göttern" (Anunnaki) erhalten zu haben. Plötzliches Auftauchen fortgeschrittener Zivilisation ohne Vorstufen. Astronomische Kenntnisse (Planeten, Präzession) erstaunlich präzise. Verbindung zu Alien-Theorien (Zecharia Sitchin).
+
+Worauf sich das stützt
+Keilschrift-Tafeln 3200 v.Chr.; Uruk größte Stadt der Welt (~3000 v.Chr.); Gilgamesch-Epos; Ur Königsgräber (2600 v.Chr.); Ziggurat von Ur; Sumerische Königsliste; mathematisches Sexagesimalsystem (Basis 60); astronomische Tafeln mit Planetenbahnen.''',
+    category: 'archaeology',
+    land: 'Irak',
+    lat: 31.3242,
+    lng: 45.6364,
+    jahr: -4000,
     quellen: [
-      'Wikipedia: Marfa-Lichter | https://de.wikipedia.org/wiki/Marfa-Lichter',
-      'Texas State Historical Association: Marfa Lights | https://www.tshaonline.org/handbook/entries/marfa-lights',
+      'Samuel Noah Kramer: "The Sumerians" University of Chicago Press (1963) - 355 Seiten',
+      'Zecharia Sitchin: "The 12th Planet" (1976) - Alternative Interpretation',
+      'British Museum: "Cuneiform Tablets Collection" (3200-500 v.Chr.)',
+      'Oxford University: "Uruk Excavations" (1912-2019)',
+      'Sumerische Königsliste (Weld-Blundell Prism)',
+      'Jean Bottéro: "Mesopotamia: Writing, Reasoning, and the Gods" (1992)',
+      'Wikipedia: Uruk | https://de.wikipedia.org/wiki/Uruk',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Marfa_Mystery_Lights_%283525821502%29.jpg/960px-The_Marfa_Mystery_Lights_%283525821502%29.jpg',
+    videos: [
+      'vsUY_xSzHtM',
+    ],
+    akten: [
+      'verborgene_religion_anunnaki',
+    ],
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg/960px-Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg',
+    stichworte: [
+      'Sumer',
+      'Mesopotamien',
+      'Keilschrift',
+      'Uruk',
+      'Anunnaki',
+      'Gilgamesch',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Uruk_Archaeological_site_at_Warka.jpg/960px-Uruk_Archaeological_site_at_Warka.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Warka_vase_%28background_retouched%29.jpg/960px-Warka_vase_%28background_retouched%29.jpg',
+    ],
   ),
   KartenOrt(
-    name: 'Varginha',
-    badge: 'Varginha',
-    founded: 'Januar 1996, Minas Gerais',
-    influence: 'Das Wesen von Varginha',
-    description:
-        'Am 20. Januar 1996 sagten drei junge Frauen, sie hätten in Varginha ein Wesen mit roten Augen und brauner Haut gesehen. Bald hieß es, Feuerwehr und Armee hätten Außerirdische gefangen und in ein Krankenhaus gebracht. Ein Polizist starb kurz darauf an einer Infektion.\n\nDie Armee untersuchte den Fall und erklärte 1997, die Frauen hätten einen verwirrten Mann gesehen, der mit Schlamm bedeckt war. Viele in der Stadt glauben das nicht. Varginha hat heute einen Wasserturm in Form eines Ufos und eine Bushaltestelle mit Ufo.',
-    category: 'ufo',
-    land: 'Brasilien',
-    lat: -21.5514,
-    lng: -45.4303,
-    jahr: 1996,
-    punkte: [
-      'Der Mann, den die Armee nannte, hieß Luís Antônio de Paula.',
-      'Brasilien gab 2010 Ufo-Akten frei.',
-    ],
-    leute: [
-      'Liliane und Valquíria Silva, Kátia Xavier (Zeuginnen)',
-      'Ubirajara Rodrigues (Ufo-Forscher)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'Roswell',
-        'Varginha wird oft das brasilianische Roswell genannt.',
-        '1996',
-        'Wikipedia: Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
-      ),
-    ],
-    zeitleiste: [
-      '1996: Sichtung der drei Frauen',
-      '1997: Bericht der Armee',
-      '2010: Brasilien öffnet Ufo-Akten',
-    ],
+    name: 'Exodus aus Ägypten',
+    badge: '',
+    founded: 'Biblischer Auszug der Israeliten unter Moses (ca. 1300 v.Chr.)',
+    description: '''Was die Bibel erzählt
+Der Exodus beschreibt die Befreiung der Israeliten aus ägyptischer Sklaverei durch Moses. 10 Plagen zwingen Pharao zur Freilassung. Teilung des Roten Meeres. 40 Jahre Wüstenwanderung. Empfang der 10 Gebote am Berg Sinai. Zentrales Ereignis des Judentums.
+
+Was Historiker sagen
+Archäologen haben bisher keine Spuren einer solchen Wanderung gefunden. Es gibt keine ägyptischen Aufzeichnungen über Massenflucht. Mögliche historische Basis: Hyksos-Vertreibung (~1550 v.Chr.) oder kleinere Emigrationswellen. Theologische vs. historische Interpretation.
+
+Worauf sich das stützt
+Torah/Altes Testament (Exodus-Buch); keine ägyptischen Quellen; archäologische Lücke in Sinai; Papyrus Ipuwer (schildert Not und Chaos, manche lesen darin die Plagen); Merneptah-Stele (~1208 v.Chr., "Israel"-Erwähnung); moderne Datierung basiert auf biblischen Chronologien.''',
+    category: 'religion',
+    land: 'Ägypten',
+    lat: 30.0444,
+    lng: 31.2357,
+    jahr: -1300,
     quellen: [
-      'Wikipedia: Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
-      'Wikipedia (englisch): Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
+      'Torah/Altes Testament: Buch Exodus (ca. 600-400 v.Chr.)',
+      'Israel Finkelstein: "The Bible Unearthed" (2001) - Archäologische Analyse',
+      'Merneptah-Stele (1208 v.Chr.) - Ägyptisches Museum Kairo',
+      'James K. Hoffmeier: "Israel in Egypt" Oxford University Press (1999) - 245 Seiten',
+      'Papyrus Ipuwer (Leiden Museum)',
+      'William G. Dever: "What Did the Biblical Writers Know?" (2001)',
+      'Wikipedia: Auszug aus Ägypten | https://de.wikipedia.org/wiki/Auszug_aus_%C3%84gypten',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Nave_espacial_iluminada_Varginha.JPG/960px-Nave_espacial_iluminada_Varginha.JPG',
+    videos: [
+      'r8gpsQr9bRM',
+    ],
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/David_Roberts-IsraelitesLeavingEgypt_1828.jpg/960px-David_Roberts-IsraelitesLeavingEgypt_1828.jpg',
+    stichworte: [
+      'Exodus',
+      'Moses',
+      'Ägypten',
+      'Bibel',
+      'Sinai',
+      'Zehn Gebote',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Merneptah_Steli_%28cropped%29.jpg/960px-Merneptah_Steli_%28cropped%29.jpg',
+    ],
   ),
   KartenOrt(
-    name: 'Ariel-Schule in Ruwa',
-    badge: 'Ruwa',
-    founded: '16. September 1994, Ruwa bei Harare',
-    influence: '62 Kinder erzählen das Gleiche',
-    description:
-        'In einer Pause sagten 62 Schulkinder, ein silbernes Fahrzeug sei neben dem Schulhof gelandet, Wesen mit großen Augen seien herausgekommen. Viele malten danach ähnliche Bilder. Einige sagten, die Wesen hätten ihnen Gedanken über die Zerstörung der Erde gezeigt.\n\nDer Harvard-Psychiater John Mack befragte die Kinder kurz danach. Er war überzeugt, dass sie ehrlich sprachen. Skeptiker halten eine Massenerregung für möglich, angeregt durch Meldungen über einen Meteor in den Tagen davor. Viele der Kinder bleiben als Erwachsene bei ihrer Geschichte.',
-    category: 'ufo',
-    land: 'Simbabwe',
-    lat: -17.8897,
-    lng: 31.2447,
-    jahr: 1994,
-    punkte: [
-      'Zwei Tage vorher war über dem südlichen Afrika ein heller Feuerball zu sehen.',
-      'Ein Film von 2022 befragte die früheren Schüler erneut.',
-    ],
-    leute: [
-      'John Mack (Psychiater)',
-      'Cynthia Hind (Ufo-Forscherin)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'Westall',
-        'Auch in Westall berichteten viele Schüler gemeinsam von einem fliegenden Objekt.',
-        '1966',
-        'Wikipedia: Ariel School UFO incident | https://en.wikipedia.org/wiki/Ariel_School_UFO_incident',
-      ),
-    ],
-    zeitleiste: [
-      '1994: Sichtung',
-      '1994: Befragung durch John Mack',
-      '2022: Film mit den früheren Kindern',
-    ],
+    name: 'Geburt Buddha - Lumbini',
+    badge: '',
+    founded: 'Geburt von Siddhartha Gautama, Begründer des Buddhismus (ca. 563 v.Chr.)',
+    description: '''Was Forschung und Behörden sagen
+Siddhartha Gautama wurde als Prinz in Lumbini (Nepal) geboren. Verließ mit 29 Jahren den Palast, suchte Erleuchtung. Erlangung der Erleuchtung unter Bodhi-Baum in Bodh Gaya (ca. 528 v.Chr.). Gründung des Buddhismus. 45 Jahre Lehrtätigkeit. Tod mit 80 Jahren.
+
+Bedeutung für Buddhisten
+Buddhas Lehren: Vier Edle Wahrheiten, Achtfacher Pfad. Konzepte: Karma, Wiedergeburt, Nirvana. Verbreitung in ganz Asien. Heute über 500 Millionen Buddhisten weltweit. Verschiedene Schulen (Theravada, Mahayana, Vajrayana).
+
+Worauf sich das stützt
+Ashoka-Säule in Lumbini (249 v.Chr., UNESCO Weltkulturerbe); Pali-Kanon (buddhistische Schriften, 1. Jh. v.Chr.); archäologische Funde in Lumbini; Bodh Gaya Tempel; chinesische Pilgerberichte (Faxian, Xuanzang); wissenschaftliche Datierung ~563-483 v.Chr.''',
+    category: 'religion',
+    land: 'Nepal',
+    lat: 27.5,
+    lng: 83.25,
+    jahr: -563,
     quellen: [
-      'Wikipedia: Ariel School UFO incident | https://en.wikipedia.org/wiki/Ariel_School_UFO_incident',
-      'Wikipedia (englisch): Ariel School UFO incident | https://en.wikipedia.org/wiki/Ariel_School_UFO_incident',
+      'Pali-Kanon: Tipitaka (ca. 1. Jh. v.Chr.) - Buddhistische Hauptschriften',
+      'Ashoka-Säule Lumbini Inschrift (249 v.Chr.)',
+      'Richard Gombrich: "Theravada Buddhism" Routledge (2006) - 240 Seiten',
+      'UNESCO World Heritage Site Documentation Lumbini (1997)',
+      'Karen Armstrong: "Buddha" Penguin (2001) - 205 Seiten',
+      'Archäologische Ausgrabungen Lumbini (1896-2013)',
+      'Wikipedia: Lumbini | https://de.wikipedia.org/wiki/Lumbini',
     ],
-    videos: ['aCjMV7VC2zU'],
-    imageUrl: 'assets/images/karten/ursprung_ariel_schule_in_ruwa.jpg',
+    videos: [
+      'FXrvnMa0qNg',
+    ],
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/BRP_Lumbini_Mayadevi_temple.jpg/960px-BRP_Lumbini_Mayadevi_temple.jpg',
+    stichworte: [
+      'Buddha',
+      'Buddhismus',
+      'Lumbini',
+      'Erleuchtung',
+      'Nepal',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/BRP_Lumbini_Ashoka_pillar.jpg/960px-BRP_Lumbini_Ashoka_pillar.jpg',
+    ],
   ),
   KartenOrt(
-    name: 'Kecksburg',
-    badge: 'Kecksburg',
-    founded: '9. Dezember 1965, Pennsylvania',
-    influence: 'Die Eichel aus dem Wald',
-    description:
-        'Am Abend des 9. Dezember 1965 sahen Menschen in mehreren Staaten einen Feuerball. Bei Kecksburg soll etwas in den Wald gestürzt sein. Zeugen beschrieben ein Objekt in Form einer Eichel mit Schriftzeichen. Soldaten sperrten das Gebiet und brachten etwas auf einem Lastwagen weg, sagen sie.\n\nDie Luftwaffe meldete, es sei nichts gefunden worden. Fachleute halten den Feuerball für einen Meteor. Andere vermuten eine abgestürzte sowjetische Raumsonde. Die NASA gab nach einer Klage 2009 Akten heraus, sie lösten den Fall nicht.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 40.1847,
-    lng: -79.4614,
-    jahr: 1965,
-    punkte: [
-      'Im Ort steht eine Nachbildung der Eichel, gebaut für eine Fernsehsendung.',
-      'Jedes Jahr gibt es ein Ufo-Fest.',
-    ],
-    leute: [
-      'Leslie Kean (Journalistin, klagte auf Akten)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'Roswell',
-        'Wie in Roswell berichten Zeugen von Soldaten, die ein Objekt abtransportierten.',
-        '1965',
-        'Wikipedia: Kecksburg UFO incident | https://en.wikipedia.org/wiki/Kecksburg_UFO_incident',
-      ),
-    ],
-    zeitleiste: [
-      '1965: Feuerball und Absturz',
-      '2003: Klage auf Akten',
-      '2009: NASA gibt Akten heraus',
-    ],
+    name: 'Kreuzigung Jesu Christi',
+    badge: '',
+    founded: 'Kreuzigung und Auferstehung von Jesus Christus (ca. 33 n.Chr.)',
+    description: '''Was das Neue Testament erzählt
+Jesus von Nazareth wurde unter Pontius Pilatus in Jerusalem gekreuzigt (ca. 30-33 n.Chr.). Auferstehung nach drei Tagen. Gründung des Christentums. Apostel verbreiten Lehre. Heute größte Weltreligion (2,4 Milliarden Christen).
+
+Was Historiker sagen
+Auch Tacitus und Josephus, beide keine Christen, erwähnen Jesus. Die Kreuzigung war eine übliche römische Hinrichtungsart. Datierung: unter Pilatus (26-36 n.Chr.), wahrscheinlich 30 oder 33 n.Chr. Die Auferstehung ist eine Frage des Glaubens.
+
+Worauf sich das stützt
+Evangelien (Matthäus, Markus, Lukas, Johannes, ca. 70-100 n.Chr.); Tacitus "Annalen" (116 n.Chr.); Josephus "Antiquitates" (93 n.Chr.); Paulusbriefe (ab 50 n.Chr.); Grabtuch von Turin (1988 per Radiokarbon ins Mittelalter datiert); ein Fersenknochen mit Nagel aus einem Grab bei Jerusalem (gefunden 1968).''',
+    category: 'religion',
+    land: 'Jerusalem',
+    lat: 31.7683,
+    lng: 35.2137,
+    jahr: 33,
     quellen: [
-      'Wikipedia: Kecksburg UFO incident | https://en.wikipedia.org/wiki/Kecksburg_UFO_incident',
-      'Wikipedia (englisch): Kecksburg UFO incident | https://en.wikipedia.org/wiki/Kecksburg_UFO_incident',
+      'Neues Testament: Vier Evangelien (ca. 70-100 n.Chr.)',
+      'Tacitus: "Annalen" XV.44 (116 n.Chr.) - Christenverfolgung unter Nero',
+      'Flavius Josephus: "Antiquitates Judaicae" XVIII.3.3 (93 n.Chr.)',
+      'Paulusbriefe (ab 50 n.Chr.) - Früheste christliche Schriften',
+      'Archäologische Funde Jerusalem: Pilatus-Stein (1961)',
+      'Bart D. Ehrman: "Did Jesus Exist?" HarperOne (2012) - 405 Seiten',
+      'Wikipedia: Kreuzigung Jesu | https://de.wikipedia.org/wiki/Jesus_von_Nazaret#Kreuzigung',
     ],
-    videos: ['H0G0YGZfnDM'],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Kecksburg_UFO.JPG/960px-Kecksburg_UFO.JPG',
+    videos: [
+      'WNzdq1FmP2M',
+      'oUzail_XJsc',
+    ],
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg/960px-Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg',
+    stichworte: [
+      'Jesus',
+      'Christentum',
+      'Kreuzigung',
+      'Jerusalem',
+      'Auferstehung',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Church_of_the_Holy_Sepulchre_by_F%C3%A9lix_Bonfils.jpg/960px-Church_of_the_Holy_Sepulchre_by_F%C3%A9lix_Bonfils.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Golgotha_%28Church_of_the_Holy_Sepulchre%29.jpg/960px-Golgotha_%28Church_of_the_Holy_Sepulchre%29.jpg',
+    ],
   ),
   KartenOrt(
-    name: 'Westall',
-    badge: 'Westall',
-    founded: '6. April 1966, Vorort von Melbourne',
-    influence: 'Hunderte Schüler als Zeugen',
-    description:
-        'Am Vormittag des 6. April 1966 sahen Schüler und Lehrer der Westall-Schule ein graues, rundes Objekt, das in einem Feld landete und wieder aufstieg. Mehr als 200 Menschen sollen es gesehen haben. Kleine Flugzeuge kreisten darum.\n\nDie Schule soll den Kindern verboten haben, darüber zu reden. Akten des Militärs wurden nie gefunden. Ein Forscher meinte 2022, es könnte ein Ballon aus einem geheimen Messprogramm gewesen sein. Die Zeugen von damals treffen sich bis heute, an dem Feld steht ein Spielplatz mit Ufo.',
-    category: 'ufo',
-    land: 'Australien',
-    lat: -37.9411,
-    lng: 145.1339,
-    jahr: 1966,
-    punkte: [
-      'Etwa 200 Zeugen gaben später Berichte ab.',
-      'Ein Film über den Fall erschien 2010.',
-    ],
-    leute: [
-      'Shane Ryan (Forscher)',
-      'Andrew Greenwood (Lehrer, Zeuge)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'Ariel-Schule in Ruwa',
-        'In Westall und Ruwa wurden Schulkinder zu Zeugen.',
-        '1994',
-        'Wikipedia: Westall UFO | https://en.wikipedia.org/wiki/Westall_UFO',
-      ),
-    ],
-    zeitleiste: [
-      '1966: Sichtung',
-      '2006: Erstes Treffen der Zeugen',
-      '2010: Film „Westall ’66“',
-    ],
+    name: 'Offenbarung Mohammed - Mekka',
+    badge: '',
+    founded: 'Erste Offenbarung des Korans an den Propheten Mohammed (610 n.Chr.)',
+    description: '''Was der Islam überliefert
+Mohammed erhielt 610 n.Chr. in der Höhle Hira bei Mekka die erste Offenbarung durch Erzengel Gabriel. Beginn der Verkündung des Islam. Hidschra (Auswanderung nach Medina) 622 n.Chr. markiert Beginn islamischer Zeitrechnung. Tod 632 n.Chr. Heute 1,9 Milliarden Muslime weltweit.
+
+Was Historiker sagen
+Mohammed gilt der Forschung als historische Person. Frühe islamische Quellen: Koran (ab 610 n.Chr.), Hadith-Sammlungen (ab 9. Jh.). Rasche Expansion des Islam nach Mohammeds Tod. Eroberung Arabiens, Persiens, Nordafrikas innerhalb weniger Jahrzehnte.
+
+Worauf sich das stützt
+Koran (Sammlung unter Kalif Uthman, 650 n.Chr.); Hadith-Sammlungen (Bukhari, Muslim, 9. Jh.); Höhle Hira in Mekka; frühe Moscheen (Medina, Jerusalem); byzantinische/persische Chroniken; archäologische Funde in Arabien.''',
+    category: 'religion',
+    land: 'Saudi-Arabien',
+    lat: 21.4225,
+    lng: 39.8262,
+    jahr: 610,
     quellen: [
-      'Wikipedia: Westall UFO | https://en.wikipedia.org/wiki/Westall_UFO',
-      'Wikipedia (englisch): Westall UFO | https://en.wikipedia.org/wiki/Westall_UFO',
+      'Koran (Sammlung unter Kalif Uthman, 650 n.Chr.)',
+      'Ibn Ishaq: "Sirat Rasul Allah" (750 n.Chr.) - Erste Mohammed-Biografie',
+      'Sahih al-Bukhari: Hadith-Sammlung (9. Jahrhundert) - 7.563 Hadithe',
+      'Fred M. Donner: "Muhammad and the Believers" Harvard (2012) - 304 Seiten',
+      'Patricia Crone: "Meccan Trade and the Rise of Islam" (1987)',
+      'UNESCO World Heritage: Historische Stätten in Mekka & Medina',
+      'Wikipedia: Mohammed | https://de.wikipedia.org/wiki/Mohammed',
     ],
-    imageUrl: 'assets/images/karten/ursprung_westall.jpg',
-  ),
-  KartenOrt(
-    name: 'Socorro',
-    badge: 'Socorro',
-    founded: '24. April 1964, New Mexico',
-    influence: 'Der Polizist Lonnie Zamora',
-    description:
-        'Der Polizist Lonnie Zamora verfolgte einen Raser, als er eine Flamme und ein glänzendes eiförmiges Objekt sah, daneben zwei kleine Gestalten. Das Objekt stieg mit Lärm auf und flog weg. Am Boden fanden sich Abdrücke und versengte Büsche.\n\nDas Projekt Blue Book der Luftwaffe untersuchte den Fall und konnte ihn nicht erklären. Zamora galt als ehrlich und nüchtern. Später tauchten Hinweise auf einen Streich von Studenten auf, auch ein geheimer Test einer Mondfähre wurde vermutet. Gesichert ist keine dieser Erklärungen.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 34.0514,
-    lng: -106.8883,
-    jahr: 1964,
-    punkte: [
-      'Der Fall ist einer der bekanntesten ungelösten Fälle von Blue Book.',
-      'An der Stelle steht heute eine Tafel.',
+    videos: [
+      'b9FPG071aG8',
+      '8iCXOd4TzQU',
     ],
-    leute: [
-      'Lonnie Zamora (Polizist)',
-      'J. Allen Hynek (Berater von Blue Book)',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Makkah-1910.jpg/960px-Makkah-1910.jpg',
+    stichworte: [
+      'Mohammed',
+      'Islam',
+      'Koran',
+      'Mekka',
+      'Offenbarung',
+      'Prophet',
     ],
-    verbindungen: [
-      KartenVerbindung(
-        'Projekt Blue Book in Wright-Patterson',
-        'Blue Book untersuchte den Fall und ließ ihn als ungeklärt stehen.',
-        '1964',
-        'Wikipedia: Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
-      ),
-      KartenVerbindung(
-        'Roswell',
-        'Socorro und Roswell liegen beide in New Mexico.',
-        '1964',
-        'Wikipedia: Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
-      ),
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kaaba_mirror_edit_jj.jpg/960px-Kaaba_mirror_edit_jj.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Jabal_Nur.JPG/960px-Jabal_Nur.JPG',
     ],
-    zeitleiste: [
-      '1964: Sichtung',
-      '1964: Untersuchung durch Blue Book',
-      '1969: Blue Book endet',
-    ],
-    quellen: [
-      'Wikipedia: Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
-      'Wikipedia (englisch): Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
-    ],
-    videos: ['MUztj1zorQg'],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg/960px-Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg',
-  ),
-  KartenOrt(
-    name: 'Shag Harbour',
-    badge: 'Shag Harbour',
-    founded: '4. Oktober 1967, Nova Scotia',
-    influence: 'Licht stürzt ins Meer',
-    description:
-        'Fischer und Polizisten sahen in der Nacht, wie Lichter über dem Meer kreisten und etwas ins Wasser stürzte. Sie fuhren hinaus und fanden einen gelben Schaum auf dem Wasser, aber kein Wrack. Die Marine suchte tagelang mit Tauchern.\n\nDie kanadische Regierung nannte den Fall in ihren Akten ungeklärt. Das ist ungewöhnlich, weil Behörden solche Fälle meist mit Flugzeugen oder Meteoren erklären. Gefunden wurde nichts. Shag Harbour hat heute ein kleines Museum zu dem Vorfall.',
-    category: 'ufo',
-    land: 'Kanada',
-    lat: 43.4942,
-    lng: -65.7181,
-    jahr: 1967,
-    punkte: [
-      'Die Akten liegen in der Library and Archives Canada.',
-      'Das Museum öffnete 2008.',
-    ],
-    leute: [
-      'Ron O’Brien (Polizist, Zeuge)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'MUFON',
-        'Ufo-Vereine wie MUFON zählen Shag Harbour zu den gut dokumentierten Fällen.',
-        '1969',
-        'Wikipedia: Shag Harbour UFO incident | https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident',
-      ),
-    ],
-    zeitleiste: [
-      '1967: Sichtung und Suche',
-      '2008: Museum eröffnet',
-    ],
-    quellen: [
-      'Wikipedia: Shag Harbour UFO incident | https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident',
-      'Wikipedia (englisch): Shag Harbour UFO incident | https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident',
-    ],
-    videos: ['UZaMbXghrpM'],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Shag_Harbour.jpg/960px-Shag_Harbour.jpg',
-  ),
-  KartenOrt(
-    name: 'Projekt Blue Book in Wright-Patterson',
-    badge: 'Blue Book',
-    founded: '1952 bis 1969, Luftwaffenstützpunkt Wright-Patterson bei Dayton',
-    influence: 'Die Ufo-Akten der Luftwaffe',
-    description:
-        'Von Wright-Patterson aus untersuchte die Luftwaffe der USA mehr als 12.000 Ufo-Berichte. Die meisten erklärte sie mit Flugzeugen, Ballons, Sternen oder Wetter. 701 Fälle blieben ungeklärt.\n\nDer Astronom J. Allen Hynek war zwanzig Jahre lang Berater. Er begann als Skeptiker und warf der Luftwaffe später vor, Fälle vorschnell abzutun. 1969 endete das Projekt nach dem Bericht der Universität Colorado. Hartnäckig hält sich die Behauptung, im Hangar 18 des Stützpunkts lägen Trümmer aus Roswell. Belege dafür gibt es nicht.',
-    category: 'ufo',
-    land: 'USA',
-    lat: 39.8231,
-    lng: -84.0494,
-    jahr: 1952,
-    punkte: [
-      'Die Akten sind heute im Nationalarchiv der USA frei zugänglich.',
-      'Hynek erfand die Einteilung in „Begegnungen der ersten, zweiten und dritten Art“.',
-    ],
-    leute: [
-      'J. Allen Hynek (Berater)',
-      'Edward Ruppelt (erster Leiter)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'Socorro',
-        'Der Fall Socorro gehört zu den ungeklärten Fällen von Blue Book.',
-        '1964',
-        'Wikipedia: Project Blue Book | https://de.wikipedia.org/wiki/Project_Blue_Book',
-      ),
-      KartenVerbindung(
-        'AATIP, das UFO-Programm des Pentagons',
-        'AATIP war ab 2007 das erste Ufo-Programm des Militärs nach dem Ende von Blue Book.',
-        '2007',
-        'Wikipedia: Project Blue Book | https://de.wikipedia.org/wiki/Project_Blue_Book',
-      ),
-    ],
-    zeitleiste: [
-      '1952: Beginn',
-      '1966: Condon-Ausschuss',
-      '1969: Ende',
-    ],
-    quellen: [
-      'Wikipedia: Project Blue Book | https://de.wikipedia.org/wiki/Project_Blue_Book',
-      'National Archives: Project Blue Book | https://www.archives.gov/research/military/air-force/ufos',
-    ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg/960px-Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg',
-  ),
-  KartenOrt(
-    name: 'GEIPAN in Toulouse',
-    badge: 'GEIPAN',
-    founded: '1977 bei der Raumfahrtbehörde CNES gegründet, Toulouse',
-    influence: 'Staatliche Ufo-Stelle Frankreichs',
-    description:
-        'Frankreich ist eines der wenigen Länder, das dauerhaft eine Stelle für Ufo-Berichte unterhält. Das GEIPAN gehört zur Raumfahrtbehörde CNES. Jeder kann melden, was er gesehen hat. Fachleute prüfen die Berichte und stellen sie mit ihrer Einschätzung ins Netz.\n\nRund drei Prozent der Fälle stuft das GEIPAN als ungeklärt ein. Bekannt ist der Fall Trans-en-Provence 1981, bei dem Pflanzen an einer Landestelle verändert gewesen sein sollen. Das GEIPAN betont, ungeklärt heiße nicht außerirdisch, sondern dass die Daten nicht reichen.',
-    category: 'ufo',
-    land: 'Frankreich',
-    lat: 43.5618,
-    lng: 1.4816,
-    jahr: 1977,
-    punkte: [
-      'Seit 2007 sind die Akten im Netz offen.',
-      'Rund 3.000 Fälle wurden bisher untersucht.',
-    ],
-    leute: [
-      'Claude Poher (erster Leiter)',
-    ],
-    verbindungen: [
-      KartenVerbindung(
-        'AARO, heutige UFO-Stelle der USA',
-        'GEIPAN und AARO sind staatliche Stellen, die Ufo-Berichte prüfen.',
-        '2022',
-        'Wikipedia: Groupe d’études et d’informations sur les phénomènes aérospatiaux non identifiés | https://de.wikipedia.org/wiki/Groupe_d%E2%80%99%C3%A9tudes_et_d%E2%80%99informations_sur_les_ph%C3%A9nom%C3%A8nes_a%C3%A9rospatiaux_non_identifi%C3%A9s',
-      ),
-    ],
-    zeitleiste: [
-      '1977: Gründung als GEPAN',
-      '1981: Fall Trans-en-Provence',
-      '2007: Akten im Netz',
-    ],
-    quellen: [
-      'Wikipedia: Groupe d’études et d’informations sur les phénomènes aérospatiaux non identifiés | https://de.wikipedia.org/wiki/Groupe_d%E2%80%99%C3%A9tudes_et_d%E2%80%99informations_sur_les_ph%C3%A9nom%C3%A8nes_a%C3%A9rospatiaux_non_identifi%C3%A9s',
-      'GEIPAN, eigene Seite | https://www.cnes-geipan.fr/',
-    ],
-    imageUrl: 'assets/images/karten/ursprung_geipan_in_toulouse.jpg',
   ),
 ];

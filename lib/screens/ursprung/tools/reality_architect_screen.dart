@@ -126,10 +126,10 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      world: WBWorld.ursprung,
+      world: WBWorld.energie,
       backgroundColor: _bgDeep,
       appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -235,7 +235,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
                     vertical: 10,
                   ),
                   decoration: WBBoxDecoration(
-                    world: WBWorld.ursprung,
+                    world: WBWorld.energie,
                     color: isSel
                         ? _cyan.withValues(alpha: 0.20)
                         : Colors.white.withValues(alpha: 0.04),
@@ -308,7 +308,7 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
                         vertical: 8,
                       ),
                       decoration: WBBoxDecoration(
-                        world: WBWorld.ursprung,
+                        world: WBWorld.energie,
                         color: isSel
                             ? _cyan.withValues(alpha: 0.20)
                             : Colors.white.withValues(alpha: 0.04),
@@ -567,7 +567,7 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
                   width: 38,
                   height: 4,
                   decoration: WBBoxDecoration(
-                    world: WBWorld.ursprung,
+                    world: WBWorld.energie,
                     color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(2),
                   ),
@@ -724,10 +724,10 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
   @override
   Widget build(BuildContext context) {
     return WBScaffold(
-      world: WBWorld.ursprung,
+      world: WBWorld.energie,
       backgroundColor: _bgDeep,
       appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.ursprung),
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: _bgDeep,
         elevation: 0,
         iconTheme: const IconThemeData(color: _cyan),
@@ -742,10 +742,10 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
         label: const Text('Neues Ziel'),
       ),
       body: _loading
-          ? const WBLoading(world: WBWorld.ursprung)
+          ? const WBLoading(world: WBWorld.energie)
           : _fehler && _goals.isEmpty
               ? WBErrorState(
-                  world: WBWorld.ursprung,
+                  world: WBWorld.energie,
                   title: 'Deine Ziele konnten nicht geladen werden',
                   onRetry: () {
                     setState(() => _loading = true);
@@ -786,7 +786,7 @@ class _MeineZieleScreenState extends State<MeineZieleScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: WBBoxDecoration(
-        world: WBWorld.ursprung,
+        world: WBWorld.energie,
         color: const Color(0xFF0E0A08),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(

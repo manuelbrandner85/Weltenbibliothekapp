@@ -43,7 +43,9 @@ void main() {
                   _lektion('V-01', 'Was Macht ist'),
                   _lektion('V-02', 'Geschlossen', offen: false),
                 ],
-                'Schattenarbeit': [_lektion('V-26', 'Der eigene Schatten')],
+                'Strategisches Denken': [
+                  _lektion('V-31', 'Der eigene Schatten')
+                ],
               },
               oeffnen: (m) => geoeffnet.add('${m['module_code']}'),
             ),

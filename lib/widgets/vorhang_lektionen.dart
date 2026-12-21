@@ -30,9 +30,21 @@ const vorhangBereiche = [
       'Was Haltung, Blick und Stimme zeigen', Icons.accessibility_new_rounded),
   VorhangBereich('Strategisches Denken', 'Strategisches Denken',
       'Mehrere Schritte vorausdenken', Icons.military_tech),
+];
+
+/// Lessons about one's own shadow. They live in the table of Vorhang, so all
+/// progress stays, and are shown in the world Energie.
+const schattenBereiche = [
   VorhangBereich('Schattenarbeit', 'Schattenarbeit',
       'Die eigenen blinden Flecken kennen', Icons.dark_mode_outlined),
 ];
+
+/// Codes of the lessons in [schattenBereiche].
+const schattenLektionen = {'V-26', 'V-27', 'V-28', 'V-29', 'V-30', 'V-35'};
+
+/// World that shows the lesson [code] of the table vorhang_modules.
+WBWorld weltDerLektion(String code) =>
+    schattenLektionen.contains(code) ? WBWorld.energie : WBWorld.vorhang;
 
 class VorhangLektionen extends StatefulWidget {
   const VorhangLektionen({
@@ -40,6 +52,8 @@ class VorhangLektionen extends StatefulWidget {
     required this.lektionen,
     required this.oeffnen,
     this.offen,
+    this.bereiche = vorhangBereiche,
+    this.world = WBWorld.vorhang,
   });
 
   /// Area and its lessons with the progress of the person.
@@ -48,13 +62,18 @@ class VorhangLektionen extends StatefulWidget {
 
   /// Area that is open from the start.
   final String? offen;
+  final List<VorhangBereich> bereiche;
+  final WBWorld world;
 
   @override
   State<VorhangLektionen> createState() => _VorhangLektionenState();
 }
 
 class _VorhangLektionenState extends State<VorhangLektionen> {
-  static const _gold = Color(0xFFE8D6A0);
+  /// Gold in Vorhang, the colour of the world elsewhere.
+  Color get _gold => widget.world == WBWorld.vorhang
+      ? const Color(0xFFE8D6A0)
+      : context.wb.palette(widget.world).primary;
   String _suche = '';
   bool _alphabet = false;
 
@@ -62,7 +81,7 @@ class _VorhangLektionenState extends State<VorhangLektionen> {
 
   /// All lessons in the order of the areas.
   Iterable<Map<String, dynamic>> get _alle =>
-      vorhangBereiche.expand((b) => widget.lektionen[b.id] ?? const []);
+      widget.bereiche.expand((b) => widget.lektionen[b.id] ?? const []);
 
   Widget _zeile(Map<String, dynamic> m) {
     final gesperrt = lektionGesperrt(m);
@@ -97,7 +116,7 @@ class _VorhangLektionenState extends State<VorhangLektionen> {
     final flach = _alphabet || _suche.trim().isNotEmpty;
     final liste = VorhangModuleOverview.sortedAndFiltered(
       widget.lektionen,
-      order: [for (final b in vorhangBereiche) b.id],
+      order: [for (final b in widget.bereiche) b.id],
       query: _suche,
     );
     return Column(
@@ -146,7 +165,7 @@ class _VorhangLektionenState extends State<VorhangLektionen> {
         if (flach)
           for (final m in liste) _zeile(m)
         else
-          for (final b in vorhangBereiche)
+          for (final b in widget.bereiche)
             _bereich(b, widget.lektionen[b.id] ?? const []),
       ],
     );
@@ -173,7 +192,7 @@ class _VorhangLektionenState extends State<VorhangLektionen> {
           // Final test: open once every lesson of the area is done.
           if (liste.isNotEmpty)
             AbschlussKarte.fuer(
-              world: WBWorld.vorhang,
+              world: widget.world,
               branch: b.id,
               titel: b.titel,
               module: liste,

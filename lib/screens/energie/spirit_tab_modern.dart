@@ -118,9 +118,10 @@ import 'ausbau/reiki_screen.dart';
 import 'ausbau/sigillen_screen.dart';
 import 'ausbau/sternenhimmel_screen.dart';
 import 'ausbau/zeichen_screen.dart';
-import 'ausbau/geistversuche_screen.dart';
-import 'ausbau/heilmethoden_screen.dart';
 import 'ausbau/mystiker_screen.dart';
+import '../ursprung/tools/breath_hold_timer_screen.dart';
+import '../ursprung/tools/breathmaster_screen.dart';
+import '../ursprung/tools/reality_architect_screen.dart';
 
 /// All Spirit tools by title; texts are in spirit_tool_info.dart.
 final List<Map<String, dynamic>> _spiritTools = [
@@ -228,7 +229,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '✨',
     'title': 'Hermetik',
     'color': const Color(0xFFFF9800),
-    'category': 'psyche',
+    'category': 'wissen',
     'screen': const HermeticCalculatorScreen(),
   },
   // ✨ Reality-Check — Erweiterung zu Hermetik: aktuelle Lebenssituation
@@ -300,7 +301,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'icon': Icons.edit_note_rounded,
     'title': 'Neumond-Wünsche',
     'color': const Color(0xFF37474F),
-    'category': 'astro',
+    'category': 'rituale',
     'screen': const NeumondWuenscheScreen(),
   },
 
@@ -378,7 +379,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '🧬',
     'title': 'Epigenetik',
     'color': const Color(0xFF00695C),
-    'category': 'psyche',
+    'category': 'wissen',
     'screen': const EpigenetikCoachScreen(),
   },
 
@@ -388,7 +389,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '🎵',
     'title': 'Frequenzen',
     'color': const Color(0xFFD32F2F),
-    'category': 'energie',
+    'category': 'heilung',
     'screen': null, // Create on tap (not const-constructable)
     'screenBuilder': () => const FrequencyGeneratorScreen(),
   },
@@ -397,7 +398,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '🎵',
     'title': 'Frequenz-Generator',
     'color': const Color(0xFFD32F2F),
-    'category': 'energie',
+    'category': 'heilung',
     'screen': null,
     'screenBuilder': () => const FrequenzReglerScreen(),
   },
@@ -492,7 +493,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '📸',
     'title': 'Vor/Nach-Foto',
     'color': const Color(0xFFF57C00),
-    'category': 'wissen',
+    'category': 'psyche',
     'screen': const PhotoProgressScreen(),
   },
 
@@ -625,7 +626,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '🕯️',
     'title': 'Ahnenarbeit',
     'color': const Color(0xFFD4A24C),
-    'category': 'wissen',
+    'category': 'rituale',
     'screen': const AncestralWorkToolScreen(),
   },
 
@@ -635,7 +636,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '🥁',
     'title': 'Schamanen-Reise',
     'color': const Color(0xFF6D4C41),
-    'category': 'meditation',
+    'category': 'orte',
     'screen': const ShamanicGuidedJourneyScreen(),
   },
   // 🥁 Klassische Trommel-Reise (Timer + Manuelles Journal)
@@ -743,7 +744,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'iconEmoji': '🪬',
     'title': 'Binderune',
     'color': const Color(0xFFEBBE3A),
-    'category': 'orakel',
+    'category': 'rituale',
     'screen': const BindRuneScreen(),
   },
   // 💎 Kristall-Finder (v95)
@@ -896,21 +897,21 @@ final List<Map<String, dynamic>> _spiritTools = [
     'icon': Icons.nightlight_round,
     'title': 'Astralreisen',
     'color': const Color(0xFF5C6BC0),
-    'category': 'meditation',
+    'category': 'orte',
     'screen': const AstralJournalScreen(),
   },
   {
     'icon': Icons.local_fire_department,
     'title': 'Dein Altar',
     'color': const Color(0xFFD9A24E),
-    'category': 'energie',
+    'category': 'rituale',
     'screen': const AltarScreen(),
   },
   {
     'icon': Icons.spa,
     'title': 'Ayurveda-Typ',
     'color': const Color(0xFFC98A4B),
-    'category': 'psyche',
+    'category': 'heilung',
     'screen': const AyurvedaScreen(),
   },
   {
@@ -931,7 +932,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'icon': Icons.explore,
     'title': 'Geistführer treffen',
     'color': const Color(0xFF7FA58C),
-    'category': 'meditation',
+    'category': 'orte',
     'screen': const GeistfuehrerScreen(),
   },
   {
@@ -966,7 +967,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'icon': Icons.place,
     'title': 'Kraftort in deiner Nähe',
     'color': const Color(0xFF6E9A6A),
-    'category': 'energie',
+    'category': 'orte',
     'screen': const KraftortHeuteScreen(),
   },
   {
@@ -980,56 +981,56 @@ final List<Map<String, dynamic>> _spiritTools = [
     'icon': Icons.light_mode,
     'title': 'Lichtkreis',
     'color': const Color(0xFFE6B857),
-    'category': 'meditation',
+    'category': 'rituale',
     'screen': const LichtkreisScreen(),
   },
   {
     'icon': Icons.touch_app,
     'title': 'Meridiane und Druckpunkte',
     'color': const Color(0xFF6FA8A0),
-    'category': 'energie',
+    'category': 'heilung',
     'screen': const MeridianeScreen(),
   },
   {
     'icon': Icons.public,
     'title': 'Deine Orte auf der Welt',
     'color': const Color(0xFF4F93A8),
-    'category': 'astro',
+    'category': 'orte',
     'screen': const OrtslinienScreen(),
   },
   {
     'icon': Icons.flag,
     'title': 'Pilgerwege von zu Hause',
     'color': const Color(0xFF93885A),
-    'category': 'energie',
+    'category': 'orte',
     'screen': const PilgerwegScreen(),
   },
   {
     'icon': Icons.self_improvement,
     'title': 'Qigong und Tai Chi',
     'color': const Color(0xFF8FAE6B),
-    'category': 'energie',
+    'category': 'heilung',
     'screen': const QigongScreen(),
   },
   {
     'icon': Icons.local_fire_department,
     'title': 'Räuchern',
     'color': const Color(0xFFA48A78),
-    'category': 'energie',
+    'category': 'rituale',
     'screen': const RaeuchernScreen(),
   },
   {
     'icon': Icons.back_hand,
     'title': 'Reiki und Handauflegen',
     'color': const Color(0xFFE0A15A),
-    'category': 'energie',
+    'category': 'heilung',
     'screen': const ReikiScreen(),
   },
   {
     'icon': Icons.gesture,
     'title': 'Sigillen',
     'color': const Color(0xFFB07A4A),
-    'category': 'energie',
+    'category': 'rituale',
     'screen': const SigillenScreen(),
   },
   {
@@ -1047,25 +1048,32 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const ZeichenScreen(),
   },
   {
-    'icon': Icons.psychology,
-    'title': 'Geheime Versuche mit dem Geist',
-    'color': const Color(0xFF7A7F96),
-    'category': 'wissen',
-    'screen': const GeistversucheScreen(),
-  },
-  {
-    'icon': Icons.healing,
-    'title': 'Unterdrückte Heilmethoden',
-    'color': const Color(0xFF7E9A7A),
-    'category': 'wissen',
-    'screen': const HeilmethodenScreen(),
-  },
-  {
     'icon': Icons.auto_stories,
     'title': 'Mystiker und Eingeweihte',
     'color': const Color(0xFFB48A5A),
     'category': 'wissen',
     'screen': const MystikerScreen(),
+  },
+  {
+    'icon': Icons.air_rounded,
+    'title': 'Atemmeister',
+    'color': const Color(0xFF7FA6B8),
+    'category': 'meditation',
+    'screen': const BreathmasterScreen(),
+  },
+  {
+    'icon': Icons.timer_outlined,
+    'title': 'Atem anhalten',
+    'color': const Color(0xFF7FA6B8),
+    'category': 'meditation',
+    'screen': const BreathHoldTimerScreen(),
+  },
+  {
+    'icon': Icons.architecture,
+    'title': 'Realitäts-Architekt',
+    'color': const Color(0xFFB59A6A),
+    'category': 'psyche',
+    'screen': const RealityArchitectScreen(),
   },
 ];
 
@@ -1487,8 +1495,11 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                 ['numerologie', 'Numerologie'],
                 ['astro', 'Astrologie'],
                 ['orakel', 'Orakel'],
-                ['energie', 'Energie'],
                 ['meditation', 'Meditation'],
+                ['heilung', 'Heilung'],
+                ['energie', 'Energie'],
+                ['rituale', 'Rituale'],
+                ['orte', 'Orte und Reisen'],
                 ['psyche', 'Psyche'],
                 ['wissen', 'Wissen'],
               ])

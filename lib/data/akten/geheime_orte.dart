@@ -304,10 +304,286 @@ const _bGeheimeOrte23 = AktenBild(
 );
 
 /// Hidden places: tunnels, bunkers and what the files say about them.
+const akteFlugscheiben = AktenThema(
+  id: 'geheime_orte_flugscheiben',
+  titel: 'Foo-Fighter und Flugscheiben',
+  zeit: '1944 bis 1961',
+  kurz:
+      'Leuchtende Kugeln am Nachthimmel, Ingenieure mit Bauplänen im Kopf '
+      'und ein Papier der CIA.',
+  titelbild: _bGeheimeOrte22,
+  erzaehlt: 'Piloten der Alliierten meldeten Ende 1944 Lichter, die ihren '
+      'Flugzeugen folgten. Nach dem Krieg hieß es, dahinter hätten '
+      'geheime deutsche Geräte gesteckt, etwa ein „Feuerball“ aus Wiener '
+      'Neustadt. Als Erbauer von Flugscheiben werden Schriever, '
+      'Habermohl, Miethe und Belluzzo genannt. Spätere Bücher und Videos '
+      'sprechen von Maschinen mit den Namen Haunebu und Vril. Manche '
+      'lassen sie in die Antarktis oder ins All entkommen. Als '
+      'Bestätigung wird oft ein Papier der CIA von 1953 gezeigt.',
+  unterlagen:
+      'Die Lichter wurden wirklich gemeldet, vor allem von der 415. '
+      'Nachtjagdstaffel der USA ab November 1944. Das alliierte '
+      'Hauptquartier gab am 13. Dezember 1944 eine Mitteilung dazu '
+      'heraus, am Tag darauf stand sie in der New York Times. Die '
+      'Amerikaner befragten 1945 dreizehn deutsche Fachleute, keiner '
+      'kannte ein solches Gerät. Das britische Luftfahrtministerium '
+      'schrieb im März 1945, die Sache bleibe rätselhaft. Die Berichte '
+      'über Flugscheiben beginnen dagegen erst im März 1950 in '
+      'italienischen und deutschen Zeitungen. Schriever sprach damals von '
+      'Plänen, an denen er bis April 1945 gearbeitet habe, und nicht von '
+      'einem fertigen Gerät. Baupläne, Fotos oder Bauteile aus der '
+      'Kriegszeit nennen die gelesenen Quellen nicht.',
+  stationen: [
+    AktenStation(
+      '27. November 1944',
+      'Nach einem Nachtflug bekommt die Erscheinung in der 415. Staffel '
+          'ihren Namen.',
+    ),
+    AktenStation(
+      '13. Dezember 1944',
+      'Das alliierte Hauptquartier spricht von einer neuen deutschen '
+          'Waffe.',
+    ),
+    AktenStation(
+      '15. Januar 1945',
+      'Das Magazin Time berichtet über die Foo-Fighter.',
+    ),
+    AktenStation(
+      'März 1950',
+      'Belluzzo und Schriever äußern sich in der Presse.',
+    ),
+    AktenStation(
+      '14. bis 17. Januar 1953',
+      'Die CIA lässt Ufo-Meldungen von Fachleuten prüfen.',
+    ),
+    AktenStation(
+      '13. Mai 1953',
+      'Eine Zeitung in Athen druckt die Aussagen des Ingenieurs Georg '
+          'Klein.',
+    ),
+    AktenStation(
+      'Dezember 1961',
+      'Das amerikanische Avrocar wird eingestellt.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Die Meldungen der Piloten',
+      'Der Name stammt aus einem Comic mit der Figur Smokey Stover und '
+          'kam durch Donald Meiers in die Staffel. Ein Offizier stellte 14 '
+          'Vorfälle für das Hauptquartier zusammen. Beschrieben wurden rote, '
+          'orange und weiße Lichter, die mitflogen und plötzlich '
+          'verschwanden. Auch deutsche und japanische Piloten sollen '
+          'Ähnliches gesehen haben. Als mögliche Erklärungen gelten '
+          'Elmsfeuer, Spiegelungen an Eiskristallen und Sinnestäuschungen bei '
+          'Nacht. Geklärt sind nicht alle Fälle.',
+      quellen: [_qFsFoo],
+    ),
+    AktenAbschnitt(
+      'Belluzzo und Schriever in der Presse von 1950',
+      'Giuseppe Belluzzo war Turbinenfachmann und in den 1920er-Jahren '
+          'italienischer Minister. Er sagte, schon 1942 seien Flugscheiben '
+          'erprobt worden, die Pläne seien verloren. Kurz darauf sprach DER '
+          'SPIEGEL mit Rudolf Schriever, der in Bremerhaven als Fahrer für '
+          'die US-Armee arbeitete. Seine Scheibe sollte 14,40 Meter messen '
+          'und nach seiner Rechnung 4.200 Kilometer in der Stunde erreichen. '
+          'Seine Unterlagen seien ihm 1948 bei einem Einbruch gestohlen '
+          'worden. Die Polizei stellte die Suche ein.',
+      quellen: [_qFsSpiegel, _qFsBellu],
+    ),
+    AktenAbschnitt(
+      'Was im Papier der CIA steht',
+      'Der Bericht 00-W-27452 gibt einen Artikel der Athener Zeitung I '
+          'Vradyni vom 13. Mai 1953 wieder. Darin erzählt Georg Klein von '
+          'deutschen Scheiben und davon, dass Pläne in sowjetische Hände '
+          'gelangt seien. Auf dem Blatt steht der Vermerk, dass es sich um '
+          'nicht ausgewertete Informationen handelt. Die CIA sammelte damals '
+          'weltweit Presseberichte. Der Historiker Gerald Haines schreibt, '
+          'dass sie auch die Frage beschäftigte, ob die Sowjetunion mit '
+          'deutschen Ingenieuren an Scheiben baue.',
+      quellen: [_qFsCia, _qFsHaines],
+    ),
+    AktenAbschnitt(
+      'Runde Flugzeuge, die es gab',
+      'Der Landwirt Arthur Sack entwarf die AS-6 mit kreisrunder '
+          'Tragfläche. Sie kam 1944 auf dem Flugplatz Brandis nur zu kurzen '
+          'Hüpfern über die Bahn. In Kanada entwickelte die Firma Avro das '
+          'Avrocar für die amerikanischen Streitkräfte. Es maß 5,5 Meter, '
+          'schwebte knapp über dem Boden und wurde darüber instabil. Ende '
+          '1961 endete das Projekt.',
+      quellen: [_qFsSack, _qFsAvro],
+      bilder: [_bGeheimeOrte23, _bGeheimeOrte22],
+    ),
+    AktenAbschnitt(
+      'Woher Haunebu und Vril kommen',
+      'Die Zeichnungen mit diesen Namen tauchten Anfang der 1990er-Jahre '
+          'in einer Broschüre von Norbert Jürgen-Ratthofer und Ralf Ettl auf. '
+          'Ihre Form ähnelt den Ufo-Fotos, die George Adamski in den '
+          '1950er-Jahren verbreitete. Die Geschichte vom Versteck in der '
+          'Antarktis verbreitete unter anderen der Holocaustleugner Ernst '
+          'Zündel. Solche Texte dienen in der rechtsextremen Szene dazu, die '
+          'Diktatur zu verklären. 2018 nahm der Hersteller Revell einen '
+          'Bausatz nach Kritik vom Markt und entschuldigte sich. Die Themen '
+          'Neuschwabenland und Jonastal stehen in diesem Bereich, Viktor '
+          'Schauberger findest du bei Tesla.',
+      quellen: [_qFsWiki, _qFsWikiEn],
+    ),
+  ],
+  frage: 'Was würdest du einen Piloten von damals fragen, der so ein Licht '
+      'neben seiner Tragfläche sah?',
+  quellen: [_qFsFoo, _qFsSpiegel, _qFsCia, _qFsHaines, _qFsWiki],
+);
+
+const akteWetterwaffe = AktenThema(
+  id: 'geheime_orte_wetterwaffe',
+  titel: 'Wetter als Waffe',
+  zeit: '1947 bis 1978',
+  kurz: 'Regen über Laos, ein Hurrikan und ein Vertrag',
+  erzaehlt:
+      'Viele Videos erzählen, Staaten könnten Regen, Dürre und Stürme '
+      'längst gezielt einsetzen. Als Anfang gilt ihnen der Hurrikan vom '
+      'Oktober 1947, der nach einem Versuch der US-Armee seine Richtung '
+      'änderte. Der Nobelpreisträger Irving Langmuir war selbst '
+      'überzeugt, dass sein Trockeneis den Sturm gedreht hatte. Als '
+      'zweites Beispiel nennen sie den Vietnamkrieg, in dem Flugzeuge '
+      'heimlich Wolken impften. Und sie fragen, warum es einen Vertrag '
+      'gegen Wetterwaffen gibt, wenn es solche Waffen nicht geben soll.',
+  unterlagen:
+      'Ein Schreiben an den US-Außenminister von 1967 beschreibt den '
+      'Versuch in Laos: 82 Prozent der geimpften Wolken brachten Regen, '
+      'und das Verteidigungsministerium verlangte strengste '
+      'Geheimhaltung. Es warnt auch vor dem Vorwurf der '
+      'Wetterkriegsführung. 1974 bestätigte das Pentagon vor dem Senat, '
+      'dass der Einsatz jede Regenzeit bis zum 5. Juli 1972 lief. Ob er '
+      'militärisch viel brachte, blieb dort umstritten, weil in der '
+      'Gegend ohnehin sehr viel Regen fiel. 1976 nahm die '
+      'UN-Vollversammlung das ENMOD-Übereinkommen an. Es verbietet die '
+      'feindliche Nutzung von Umweltveränderungen mit weiträumigen, '
+      'lange dauernden oder schweren Folgen. Friedliche Nutzung bleibt '
+      'nach Artikel III erlaubt.',
+  titelbild: AktenBild(
+    datei: 'akten/geheime_orte_8.webp',
+    breite: 960,
+    hoehe: 1277,
+    text: 'Titelseite des Berichts „History of Project Cirrus“ vom Juli '
+        '1952.',
+    herkunft: 'Barrington S. Havens, General Electric, 1952, gemeinfrei',
+    url:
+        'https://commons.wikimedia.org/wiki/File:History_of_Project_Cirrus.pdf',
+  ),
+  stationen: [
+    AktenStation(
+      '13. Oktober 1947',
+      'Project Cirrus: Ein Bomber B-17 streut rund 80 Kilogramm '
+          'Trockeneis in einen Hurrikan vor Florida.',
+    ),
+    AktenStation(
+      '1962 bis 1983',
+      'Im Project Stormfury versuchen Forscher der USA, Hurrikane '
+          'abzuschwächen.',
+    ),
+    AktenStation(
+      '20. März 1967',
+      'Beginn der Operation Popeye über dem Ho-Chi-Minh-Pfad.',
+    ),
+    AktenStation(
+      'März 1971 und Juli 1972',
+      'Jack Anderson und Seymour Hersh berichten in der Presse darüber.',
+    ),
+    AktenStation(
+      '5. Juli 1972',
+      'Letzter Flug.',
+    ),
+    AktenStation(
+      '20. März 1974',
+      'Das Verteidigungsministerium erklärt den Einsatz dem Senat.',
+    ),
+    AktenStation(
+      '18. Mai 1977',
+      'Das ENMOD-Übereinkommen wird in Genf unterzeichnet.',
+    ),
+    AktenStation(
+      '5. Oktober 1978',
+      'Es tritt in Kraft.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Der Hurrikan von 1947',
+      'Nach dem Abwurf drehte der Sturm und traf die Küste bei Savannah '
+          'in Georgia. Betroffene drohten mit Klagen. Spätere Auswertungen '
+          'zeigten, dass die Drehung schon vor dem Abwurf begonnen hatte und '
+          'ein früherer Sturm fast denselben Weg genommen hatte. Langmuir '
+          'blieb bei seiner Sicht.',
+      quellen: [
+        _wwEarth,
+        _wwSmith,
+        _wwNoaa,
+      ],
+    ),
+    AktenAbschnitt(
+      'So lief Popeye ab',
+      'Drei Wetterflugzeuge WC-130 und zwei Aufklärer RF-4C starteten '
+          'von Thailand. Geflogen wurde in der Regenzeit von März bis '
+          'November, damit Straßen und Furten im Schlamm versanken. Das '
+          'Motto der Staffel lautete „make mud, not war“. Der Regierungschef '
+          'von Laos, Souvanna Phouma, war laut dem Schreiben von 1967 nicht '
+          'unterrichtet.',
+      quellen: [
+        _wwFrus,
+        _wwHear,
+        _wwPopeye,
+      ],
+      bilder: [
+        AktenBild(
+          datei: 'akten/geheime_orte_17.webp',
+          breite: 901,
+          hoehe: 1400,
+          text: 'Titelseite der Anhörung „Weather Modification“ im '
+              'US-Senat, gedruckt 1974.',
+          herkunft: 'US-Senat, 1974, gemeinfrei',
+          url:
+              'https://www.govinfo.gov/content/pkg/CHRG-93shrg29544O/pdf/CHRG-93shrg29544O.pdf',
+        ),
+      ],
+    ),
+    AktenAbschnitt(
+      'Ein Regen auf die eigenen Leute',
+      'Das Schreiben an den Außenminister nennt auch einen Zwischenfall. '
+          'Auf ein Lager amerikanischer Spezialkräfte fielen in vier Stunden '
+          'neun Zoll Regen, das sind etwa 23 Zentimeter.',
+      quellen: [
+        _wwFrus,
+      ],
+    ),
+    AktenAbschnitt(
+      'Was der Vertrag sagt',
+      'Für den Vertrag stimmten in der Vollversammlung 96 Staaten, acht '
+          'waren dagegen und 30 enthielten sich. 2022 zählte er 78 '
+          'Vertragsstaaten. Artikel II nennt als Beispiele Eingriffe in '
+          'Aufbau und Dynamik der Erde, der Atmosphäre und des Weltraums. '
+          'Chemtrails und HAARP findest du auch auf der Karte als eigene '
+          'Einträge.',
+      quellen: [
+        _wwEnmod,
+        _wwEnmodW,
+      ],
+    ),
+  ],
+  frage: 'Warum schließen Staaten einen Vertrag über etwas, das noch kaum '
+      'jemand beherrscht?',
+  quellen: [
+    _wwFrus,
+    _wwHear,
+    _wwEnmod,
+    _wwNoaa,
+  ],
+);
+
 const geheimeOrteBereich = AktenBereich(
   id: 'geheime_orte',
   titel: 'Geheime Orte',
-  kurz: 'Stollen, Bunker, Eis und Wetter',
+  kurz: 'Stollen, Bunker, Tresore und Eis',
   einleitung:
       'Unter Bergen, im Eis und hinter Stahltüren liegen Orte, die lange '
       'niemand sehen sollte. Hier stehen die Erzählungen neben den Akten, '
@@ -729,151 +1005,6 @@ const geheimeOrteBereich = AktenBereich(
         _nsNature,
         _nsHighjump,
         _nsWiki,
-      ],
-    ),
-    AktenThema(
-      id: 'geheime_orte_wetterwaffe',
-      titel: 'Wetter als Waffe',
-      zeit: '1947 bis 1978',
-      kurz: 'Regen über Laos, ein Hurrikan und ein Vertrag',
-      erzaehlt:
-          'Viele Videos erzählen, Staaten könnten Regen, Dürre und Stürme '
-          'längst gezielt einsetzen. Als Anfang gilt ihnen der Hurrikan vom '
-          'Oktober 1947, der nach einem Versuch der US-Armee seine Richtung '
-          'änderte. Der Nobelpreisträger Irving Langmuir war selbst '
-          'überzeugt, dass sein Trockeneis den Sturm gedreht hatte. Als '
-          'zweites Beispiel nennen sie den Vietnamkrieg, in dem Flugzeuge '
-          'heimlich Wolken impften. Und sie fragen, warum es einen Vertrag '
-          'gegen Wetterwaffen gibt, wenn es solche Waffen nicht geben soll.',
-      unterlagen:
-          'Ein Schreiben an den US-Außenminister von 1967 beschreibt den '
-          'Versuch in Laos: 82 Prozent der geimpften Wolken brachten Regen, '
-          'und das Verteidigungsministerium verlangte strengste '
-          'Geheimhaltung. Es warnt auch vor dem Vorwurf der '
-          'Wetterkriegsführung. 1974 bestätigte das Pentagon vor dem Senat, '
-          'dass der Einsatz jede Regenzeit bis zum 5. Juli 1972 lief. Ob er '
-          'militärisch viel brachte, blieb dort umstritten, weil in der '
-          'Gegend ohnehin sehr viel Regen fiel. 1976 nahm die '
-          'UN-Vollversammlung das ENMOD-Übereinkommen an. Es verbietet die '
-          'feindliche Nutzung von Umweltveränderungen mit weiträumigen, '
-          'lange dauernden oder schweren Folgen. Friedliche Nutzung bleibt '
-          'nach Artikel III erlaubt.',
-      titelbild: AktenBild(
-        datei: 'akten/geheime_orte_8.webp',
-        breite: 960,
-        hoehe: 1277,
-        text: 'Titelseite des Berichts „History of Project Cirrus“ vom Juli '
-            '1952.',
-        herkunft: 'Barrington S. Havens, General Electric, 1952, gemeinfrei',
-        url:
-            'https://commons.wikimedia.org/wiki/File:History_of_Project_Cirrus.pdf',
-      ),
-      stationen: [
-        AktenStation(
-          '13. Oktober 1947',
-          'Project Cirrus: Ein Bomber B-17 streut rund 80 Kilogramm '
-              'Trockeneis in einen Hurrikan vor Florida.',
-        ),
-        AktenStation(
-          '1962 bis 1983',
-          'Im Project Stormfury versuchen Forscher der USA, Hurrikane '
-              'abzuschwächen.',
-        ),
-        AktenStation(
-          '20. März 1967',
-          'Beginn der Operation Popeye über dem Ho-Chi-Minh-Pfad.',
-        ),
-        AktenStation(
-          'März 1971 und Juli 1972',
-          'Jack Anderson und Seymour Hersh berichten in der Presse darüber.',
-        ),
-        AktenStation(
-          '5. Juli 1972',
-          'Letzter Flug.',
-        ),
-        AktenStation(
-          '20. März 1974',
-          'Das Verteidigungsministerium erklärt den Einsatz dem Senat.',
-        ),
-        AktenStation(
-          '18. Mai 1977',
-          'Das ENMOD-Übereinkommen wird in Genf unterzeichnet.',
-        ),
-        AktenStation(
-          '5. Oktober 1978',
-          'Es tritt in Kraft.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Der Hurrikan von 1947',
-          'Nach dem Abwurf drehte der Sturm und traf die Küste bei Savannah '
-              'in Georgia. Betroffene drohten mit Klagen. Spätere Auswertungen '
-              'zeigten, dass die Drehung schon vor dem Abwurf begonnen hatte und '
-              'ein früherer Sturm fast denselben Weg genommen hatte. Langmuir '
-              'blieb bei seiner Sicht.',
-          quellen: [
-            _wwEarth,
-            _wwSmith,
-            _wwNoaa,
-          ],
-        ),
-        AktenAbschnitt(
-          'So lief Popeye ab',
-          'Drei Wetterflugzeuge WC-130 und zwei Aufklärer RF-4C starteten '
-              'von Thailand. Geflogen wurde in der Regenzeit von März bis '
-              'November, damit Straßen und Furten im Schlamm versanken. Das '
-              'Motto der Staffel lautete „make mud, not war“. Der Regierungschef '
-              'von Laos, Souvanna Phouma, war laut dem Schreiben von 1967 nicht '
-              'unterrichtet.',
-          quellen: [
-            _wwFrus,
-            _wwHear,
-            _wwPopeye,
-          ],
-          bilder: [
-            AktenBild(
-              datei: 'akten/geheime_orte_17.webp',
-              breite: 901,
-              hoehe: 1400,
-              text: 'Titelseite der Anhörung „Weather Modification“ im '
-                  'US-Senat, gedruckt 1974.',
-              herkunft: 'US-Senat, 1974, gemeinfrei',
-              url:
-                  'https://www.govinfo.gov/content/pkg/CHRG-93shrg29544O/pdf/CHRG-93shrg29544O.pdf',
-            ),
-          ],
-        ),
-        AktenAbschnitt(
-          'Ein Regen auf die eigenen Leute',
-          'Das Schreiben an den Außenminister nennt auch einen Zwischenfall. '
-              'Auf ein Lager amerikanischer Spezialkräfte fielen in vier Stunden '
-              'neun Zoll Regen, das sind etwa 23 Zentimeter.',
-          quellen: [
-            _wwFrus,
-          ],
-        ),
-        AktenAbschnitt(
-          'Was der Vertrag sagt',
-          'Für den Vertrag stimmten in der Vollversammlung 96 Staaten, acht '
-              'waren dagegen und 30 enthielten sich. 2022 zählte er 78 '
-              'Vertragsstaaten. Artikel II nennt als Beispiele Eingriffe in '
-              'Aufbau und Dynamik der Erde, der Atmosphäre und des Weltraums. '
-              'Chemtrails und HAARP findest du in der Welt Materie als eigene '
-              'Einträge.',
-          quellen: [
-            _wwEnmod,
-            _wwEnmodW,
-          ],
-        ),
-      ],
-      frage: 'Warum schließen Staaten einen Vertrag über etwas, das noch kaum '
-          'jemand beherrscht?',
-      quellen: [
-        _wwFrus,
-        _wwHear,
-        _wwEnmod,
-        _wwNoaa,
       ],
     ),
     AktenThema(
@@ -1340,135 +1471,6 @@ const geheimeOrteBereich = AktenBereich(
       frage: 'Wann darf ein Staat schweigen, wenn Ärzte für ihre Arbeit die '
           'Wahrheit brauchen?',
       quellen: [_qBariSmith, _qBariWiki, _qBariHarvey, _qBariFdr],
-    ),
-    AktenThema(
-      id: 'geheime_orte_flugscheiben',
-      titel: 'Foo-Fighter und Flugscheiben',
-      zeit: '1944 bis 1961',
-      kurz:
-          'Leuchtende Kugeln am Nachthimmel, Ingenieure mit Bauplänen im Kopf '
-          'und ein Papier der CIA.',
-      titelbild: _bGeheimeOrte22,
-      erzaehlt: 'Piloten der Alliierten meldeten Ende 1944 Lichter, die ihren '
-          'Flugzeugen folgten. Nach dem Krieg hieß es, dahinter hätten '
-          'geheime deutsche Geräte gesteckt, etwa ein „Feuerball“ aus Wiener '
-          'Neustadt. Als Erbauer von Flugscheiben werden Schriever, '
-          'Habermohl, Miethe und Belluzzo genannt. Spätere Bücher und Videos '
-          'sprechen von Maschinen mit den Namen Haunebu und Vril. Manche '
-          'lassen sie in die Antarktis oder ins All entkommen. Als '
-          'Bestätigung wird oft ein Papier der CIA von 1953 gezeigt.',
-      unterlagen:
-          'Die Lichter wurden wirklich gemeldet, vor allem von der 415. '
-          'Nachtjagdstaffel der USA ab November 1944. Das alliierte '
-          'Hauptquartier gab am 13. Dezember 1944 eine Mitteilung dazu '
-          'heraus, am Tag darauf stand sie in der New York Times. Die '
-          'Amerikaner befragten 1945 dreizehn deutsche Fachleute, keiner '
-          'kannte ein solches Gerät. Das britische Luftfahrtministerium '
-          'schrieb im März 1945, die Sache bleibe rätselhaft. Die Berichte '
-          'über Flugscheiben beginnen dagegen erst im März 1950 in '
-          'italienischen und deutschen Zeitungen. Schriever sprach damals von '
-          'Plänen, an denen er bis April 1945 gearbeitet habe, und nicht von '
-          'einem fertigen Gerät. Baupläne, Fotos oder Bauteile aus der '
-          'Kriegszeit nennen die gelesenen Quellen nicht.',
-      stationen: [
-        AktenStation(
-          '27. November 1944',
-          'Nach einem Nachtflug bekommt die Erscheinung in der 415. Staffel '
-              'ihren Namen.',
-        ),
-        AktenStation(
-          '13. Dezember 1944',
-          'Das alliierte Hauptquartier spricht von einer neuen deutschen '
-              'Waffe.',
-        ),
-        AktenStation(
-          '15. Januar 1945',
-          'Das Magazin Time berichtet über die Foo-Fighter.',
-        ),
-        AktenStation(
-          'März 1950',
-          'Belluzzo und Schriever äußern sich in der Presse.',
-        ),
-        AktenStation(
-          '14. bis 17. Januar 1953',
-          'Die CIA lässt Ufo-Meldungen von Fachleuten prüfen.',
-        ),
-        AktenStation(
-          '13. Mai 1953',
-          'Eine Zeitung in Athen druckt die Aussagen des Ingenieurs Georg '
-              'Klein.',
-        ),
-        AktenStation(
-          'Dezember 1961',
-          'Das amerikanische Avrocar wird eingestellt.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Die Meldungen der Piloten',
-          'Der Name stammt aus einem Comic mit der Figur Smokey Stover und '
-              'kam durch Donald Meiers in die Staffel. Ein Offizier stellte 14 '
-              'Vorfälle für das Hauptquartier zusammen. Beschrieben wurden rote, '
-              'orange und weiße Lichter, die mitflogen und plötzlich '
-              'verschwanden. Auch deutsche und japanische Piloten sollen '
-              'Ähnliches gesehen haben. Als mögliche Erklärungen gelten '
-              'Elmsfeuer, Spiegelungen an Eiskristallen und Sinnestäuschungen bei '
-              'Nacht. Geklärt sind nicht alle Fälle.',
-          quellen: [_qFsFoo],
-        ),
-        AktenAbschnitt(
-          'Belluzzo und Schriever in der Presse von 1950',
-          'Giuseppe Belluzzo war Turbinenfachmann und in den 1920er-Jahren '
-              'italienischer Minister. Er sagte, schon 1942 seien Flugscheiben '
-              'erprobt worden, die Pläne seien verloren. Kurz darauf sprach DER '
-              'SPIEGEL mit Rudolf Schriever, der in Bremerhaven als Fahrer für '
-              'die US-Armee arbeitete. Seine Scheibe sollte 14,40 Meter messen '
-              'und nach seiner Rechnung 4.200 Kilometer in der Stunde erreichen. '
-              'Seine Unterlagen seien ihm 1948 bei einem Einbruch gestohlen '
-              'worden. Die Polizei stellte die Suche ein.',
-          quellen: [_qFsSpiegel, _qFsBellu],
-        ),
-        AktenAbschnitt(
-          'Was im Papier der CIA steht',
-          'Der Bericht 00-W-27452 gibt einen Artikel der Athener Zeitung I '
-              'Vradyni vom 13. Mai 1953 wieder. Darin erzählt Georg Klein von '
-              'deutschen Scheiben und davon, dass Pläne in sowjetische Hände '
-              'gelangt seien. Auf dem Blatt steht der Vermerk, dass es sich um '
-              'nicht ausgewertete Informationen handelt. Die CIA sammelte damals '
-              'weltweit Presseberichte. Der Historiker Gerald Haines schreibt, '
-              'dass sie auch die Frage beschäftigte, ob die Sowjetunion mit '
-              'deutschen Ingenieuren an Scheiben baue.',
-          quellen: [_qFsCia, _qFsHaines],
-        ),
-        AktenAbschnitt(
-          'Runde Flugzeuge, die es gab',
-          'Der Landwirt Arthur Sack entwarf die AS-6 mit kreisrunder '
-              'Tragfläche. Sie kam 1944 auf dem Flugplatz Brandis nur zu kurzen '
-              'Hüpfern über die Bahn. In Kanada entwickelte die Firma Avro das '
-              'Avrocar für die amerikanischen Streitkräfte. Es maß 5,5 Meter, '
-              'schwebte knapp über dem Boden und wurde darüber instabil. Ende '
-              '1961 endete das Projekt.',
-          quellen: [_qFsSack, _qFsAvro],
-          bilder: [_bGeheimeOrte23, _bGeheimeOrte22],
-        ),
-        AktenAbschnitt(
-          'Woher Haunebu und Vril kommen',
-          'Die Zeichnungen mit diesen Namen tauchten Anfang der 1990er-Jahre '
-              'in einer Broschüre von Norbert Jürgen-Ratthofer und Ralf Ettl auf. '
-              'Ihre Form ähnelt den Ufo-Fotos, die George Adamski in den '
-              '1950er-Jahren verbreitete. Die Geschichte vom Versteck in der '
-              'Antarktis verbreitete unter anderen der Holocaustleugner Ernst '
-              'Zündel. Solche Texte dienen in der rechtsextremen Szene dazu, die '
-              'Diktatur zu verklären. 2018 nahm der Hersteller Revell einen '
-              'Bausatz nach Kritik vom Markt und entschuldigte sich. Die Themen '
-              'Neuschwabenland und Jonastal stehen in diesem Bereich, Viktor '
-              'Schauberger findest du bei Tesla.',
-          quellen: [_qFsWiki, _qFsWikiEn],
-        ),
-      ],
-      frage: 'Was würdest du einen Piloten von damals fragen, der so ein Licht '
-          'neben seiner Tragfläche sah?',
-      quellen: [_qFsFoo, _qFsSpiegel, _qFsCia, _qFsHaines, _qFsWiki],
     ),
   ],
 );

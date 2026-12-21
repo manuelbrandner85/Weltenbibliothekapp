@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../data/buecher/buch_katalog.dart';
 import '../../models/community_post.dart';
 import '../../models/favorite.dart';
+import '../../services/app_suche/app_suche.dart';
 import '../../services/buecher_service.dart';
 import '../../services/community_service.dart';
 import '../../services/favorites_service.dart';
@@ -194,7 +195,10 @@ GespeicherterEintrag _favorit(Favorite f) {
         final name = kMovedSpiritTools[alt] ?? alt;
         if (kSpiritToolInfo.containsKey(name)) {
           openSpiritTool?.call(c, name);
-        } else {
+        } else if (!await appSuche.oeffne(
+                c, 'werkzeug', 'energie/spirit/$name') &&
+            c.mounted) {
+          // Tools that moved to another world open from there.
           mwMeldung(c, 'Dieses Werkzeug gibt es nicht mehr.');
         }
         return;

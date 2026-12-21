@@ -1,6 +1,5 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../data/akten/akten_katalog.dart';
 import '../../data/erklaert/erklaert_modell.dart';
 import '../../data/ursprung/natur_wege.dart';
 import '../../widgets/daily_practice_card.dart';
@@ -8,7 +7,6 @@ import '../../widgets/daily_revelation_card.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
-import '../shared/akten/akten_screen.dart';
 import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/world_learn_home.dart';
@@ -17,9 +15,7 @@ import '../shared/world_saved_screen.dart';
 import 'tools/origin_tools.dart';
 import 'tools/ursprung_tools.dart';
 import 'ursprung_research_tab.dart';
-import 'ursprung_timeline_screen.dart';
-import 'alte_texte_screen.dart';
-import 'vergessen/vergessen_screen.dart';
+import 'alte_kulturen_screen.dart';
 import 'heilkunde/heilkunde_screen.dart';
 import 'draussen_screen.dart';
 import '../shared/lehre_screens.dart';
@@ -147,56 +143,24 @@ class UrsprungHomeTab extends StatelessWidget {
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_zeitleiste'),
-          icon: Icons.explore_outlined,
-          label: 'Entdecken',
-          sub: 'Zeitleiste und alte Texte',
-          onTap: () => list('Entdecken', [
-            WBWay(
-              photo: wbToolPhoto('ursprung_zeitleiste'),
-              icon: Icons.timeline_rounded,
-              label: 'Zeitleiste',
-              sub: 'Die Ursprünge der Menschheit',
-              onTap: () => go(const UrsprungTimelineScreen()),
-            ),
-            WBWay(
-              photo: 'assets/hall/wide.webp',
-              icon: Icons.history_edu,
-              label: 'Alte Texte im Original',
-              sub: 'Urtext und Übersetzung, Wort für Wort',
-              onTap: () => go(const AlteTexteScreen()),
-            ),
-          ]),
+          icon: Icons.account_balance,
+          label: 'Alte Kulturen',
+          sub: 'Zeitleiste, alte Texte, versunkene Welten',
+          onTap: () => go(const AlteKulturenScreen()),
         ),
         WBWay(
-          photo: 'assets/live/library.webp',
-          icon: Icons.auto_stories_outlined,
-          label: 'Vergessenes Wissen',
-          sub: 'Verbotene Bücher, Keilschrift, rätselhafte Geräte',
-          onTap: () => go(const VergessenesWissenScreen()),
-        ),
-        WBWay(
-          photo: 'assets/live/nature_meer.webp',
-          icon: Icons.waves,
-          label: 'Versunkene Zeiten',
-          sub: 'Versunkene Orte und der Himmel der Steinzeit',
-          onTap: () => go(const VersunkeneZeitenScreen()),
+          photo: 'pages:energie/geistversuche/kopf.webp',
+          icon: Icons.psychology_outlined,
+          label: 'Bewusstsein',
+          sub: 'Was ist wirklich? Versuche mit dem Geist',
+          onTap: () => go(const BewusstseinScreen()),
         ),
         WBWay(
           photo: wbToolPhoto('ursprung_uebungen'),
           icon: Icons.self_improvement_rounded,
           label: 'Werkzeuge',
-          sub: 'Atem, Klang, Wahrnehmung, Wörter',
+          sub: 'Klang, Wahrnehmung, Wörter, Quanten',
           onTap: () => go(const UrsprungToolsScreen()),
-        ),
-        WBWay(
-          photo: wbToolPhoto('ursprung_rv'),
-          icon: Icons.article_outlined,
-          label: 'Akten',
-          sub: 'Versunkene Welten, verborgene Religion, Vorsorge',
-          onTap: () => go(const AktenUebersichtScreen(
-              world: WBWorld.ursprung,
-              title: 'Akten',
-              bereiche: aktenUrsprung)),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),

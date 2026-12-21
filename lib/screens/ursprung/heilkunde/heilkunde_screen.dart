@@ -2,6 +2,7 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/energie/heilmethoden.dart';
 import '../../../data/heilkunde/alltag.dart';
 import '../../../data/heilkunde/entheogene.dart';
 import '../../../data/heilkunde/ernaehrung.dart';
@@ -11,6 +12,7 @@ import '../../../data/heilkunde/pflanzen.dart';
 import '../../../data/heilkunde/traditionen.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/wb/wb_world_home.dart';
+import '../../energie/ausbau/heilmethoden_screen.dart';
 import '../../energie/jahreslauf/jahreslauf_teile.dart';
 import 'hausapotheke_screen.dart';
 import 'hausmittel_screen.dart';
@@ -68,6 +70,13 @@ class HeilkundeScreen extends StatelessWidget {
             text: '${visionsPflanzen.length} Pflanzen der Schamanen: Rituale, '
                 'Wirkung, Gefahren',
             onTap: () => heilGeh(context, const VisionenScreen()),
+          ),
+          JlBildZeile(
+            bild: heilmethodenBild,
+            titel: 'Unterdrückte Heilmethoden',
+            text: '${heilFaelle.length} Akten von Tesla bis Hamer, beide '
+                'Versionen',
+            onTap: () => heilGeh(context, const HeilmethodenScreen()),
           ),
           JlBildZeile(
             bild: ernaehrungThemen.first.bild,

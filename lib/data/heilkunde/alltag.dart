@@ -293,3 +293,9 @@ const studienBild = AktenBild(
     herkunft: 'Chad Anderson, CC BY-SA 2.0, Wikimedia Commons',
     url:
         'https://commons.wikimedia.org/wiki/File:Binocular_compound_microscope,_Carl_Zeiss_Jena,_1914_(6779276516).jpg');
+const heilmethodenBild = AktenBild(
+    datei: 'energie/heilmethoden/kopf.webp',
+    breite: 1080,
+    hoehe: 720,
+    text: 'Alte Akten und ein Messgerät auf einem Holztisch',
+    herkunft: 'Nachgestellte Szene');

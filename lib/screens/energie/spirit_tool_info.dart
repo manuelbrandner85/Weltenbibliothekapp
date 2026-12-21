@@ -862,19 +862,27 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words:
         'zeichen omen 11:11 uhrzeit engelzahlen feder rabe elster synchronizität zufall bedeutung schmetterling kleeblatt fügung doppelte zahlen',
   ),
-  'Geheime Versuche mit dem Geist': SpiritToolInfo(
-    subtitle: 'CIA-Akten lesen und selbst testen',
+  'Atemmeister': SpiritToolInfo(
+    subtitle: 'Vier ruhige Atemrhythmen',
     help:
-        'Lies die freigegebenen Akten über Fernwahrnehmung, Gateway und Telepathie. Danach testest du selbst: Gedanken übertragen zu zweit oder den Zufall lenken.',
-    words:
-        'cia stargate fernwahrnehmung remote viewing gateway monroe mkultra telepathie gedankenübertragung gedanken lesen sechster sinn hellsehen psychokinese telekinese kulagina kirlian aura swann price mcmoneagle puthoff princeton pear ganzfeld mars pyramiden zufall test geheim akten sowjetunion',
+        'Eine Kugel zeigt dir, wann du einatmest, hältst und ausatmest. Hör auf, wenn dir schwindlig wird.',
+    words: 'atem atmen atemübung ruhe entspannen 4-7-8 kohärent rhythmus',
+    tab: 'Atmen',
   ),
-  'Unterdrückte Heilmethoden': SpiritToolInfo(
-    subtitle: 'Neun Akten, beide Versionen',
+  'Atem anhalten': SpiritToolInfo(
+    subtitle: 'Training mit Bestzeit und Verlauf',
     help:
-        'Neun Fälle von Tesla bis Hamer mit den echten Papieren. Du liest beide Versionen, beantwortest fünf Fragen und bildest dir dein eigenes Urteil.',
+        'Übe das Anhalten Schritt für Schritt. Nur sitzend oder liegend und nie im oder am Wasser.',
+    words: 'atem luft anhalten co2 toleranz timer bestzeit',
+    tab: 'Anhalten',
+    leader: 'Atemmeister',
+  ),
+  'Realitäts-Architekt': SpiritToolInfo(
+    subtitle: 'Ein Ziel in sechs Schritten',
+    help:
+        'Du fasst ein Ziel in sechs Schritten in Worte und stellst es dir genau vor.',
     words:
-        'heilmethoden heilung unterdrückt verboten krebs tesla reich orgon wilhelm rife frequenz schauberger wasser lakhovsky gerson hoxsey priore hamer germanische medizin fda patente gericht alternative heilkunde',
+        'ziel ziele manifestation manifestieren wunsch vorstellung visualisieren',
   ),
   'Mystiker und Eingeweihte': SpiritToolInfo(
     subtitle: '14 Stimmen, ihre Worte und Übungen',

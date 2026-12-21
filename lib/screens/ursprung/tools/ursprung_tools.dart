@@ -8,40 +8,15 @@ import '../../shared/world_tools_screen.dart';
 import '../nature_place_screen.dart';
 import '../quantenphysik_screen.dart';
 import '../wortlinie_screen.dart';
-import 'breath_hold_timer_screen.dart';
-import 'breathmaster_screen.dart';
 import 'gateway_room_screen.dart';
-import 'reality_architect_screen.dart';
 import 'rv_trainer_screen.dart';
 
 final kUrsprungTools = <MaterieToolTile>[
   MaterieToolTile(
-    'atem',
-    Icons.air_rounded,
-    'Atem',
-    'Ruhig atmen und den Atem anhalten',
-    [
-      MaterieTool(
-        'ursprung_atemmeister',
-        'Atemmeister',
-        'Vier ruhige Atemrhythmen. Eine Kugel zeigt dir, wann du einatmest, '
-            'hältst und ausatmest. Hör auf, wenn dir schwindlig wird.',
-        (_) => const BreathmasterScreen(),
-      ),
-      MaterieTool(
-        'ursprung_atem_anhalten',
-        'Atem anhalten',
-        'Training im Atemanhalten mit Bestzeit und Verlauf. Übe nur sitzend '
-            'oder liegend und nie im oder am Wasser.',
-        (_) => const BreathHoldTimerScreen(),
-      ),
-    ],
-  ),
-  MaterieToolTile(
     'gateway',
     Icons.door_sliding_outlined,
-    'Bewusstsein',
-    'Gateway, Fernwahrnehmung und Vorstellungskraft',
+    'Gateway und Fernwahrnehmung',
+    'Zwei Übungen nach Akten der CIA',
     [
       MaterieTool(
         'ursprung_gateway',
@@ -57,13 +32,6 @@ final kUrsprungTools = <MaterieToolTile>[
             'siehst danach, was es war. Ob es mehr als Zufall ist, ist nicht '
             'belegt.',
         (_) => const RvTrainerScreen(),
-      ),
-      MaterieTool(
-        'ursprung_realitaet',
-        'Realitäts-Architekt',
-        'Du fasst ein Ziel in sechs Schritten in Worte und stellst es dir '
-            'genau vor.',
-        (_) => const RealityArchitectScreen(),
       ),
     ],
   ),
@@ -123,8 +91,8 @@ class UrsprungToolsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => WorldToolsScreen(
         world: WBWorld.ursprung,
-        intro: 'Hier übst du selbst: Atem, Stille, Wahrnehmung und kleine '
-            'Versuche. Verwandte Werkzeuge liegen unten als Reiter.',
+        intro: 'Hier probierst du selbst aus: Stille, Wahrnehmung, Wörter und '
+            'kleine Versuche. Atemübungen findest du in Energie unter Spirit. Verwandte Werkzeuge liegen unten als Reiter.',
         tiles: kUrsprungTools,
       );
 }

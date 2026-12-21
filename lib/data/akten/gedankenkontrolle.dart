@@ -1,4 +1,5 @@
 import 'akten_modell.dart';
+import 'massenlenkung.dart';
 
 const _mkNsa = AktenQuelle(
   'National Security Archive: CIA-Versuche zur Verhaltenskontrolle, 2024',
@@ -120,12 +121,9 @@ const gedankenkontrolleBereich = AktenBereich(
       'Hier liest du, was Geheimdienste und Forscher versucht haben, was '
       'Betroffene erzählen und was die geretteten Akten davon bestätigen.',
   foto: 'assets/images/tools/materie_manipulation.webp',
-  hinweis: 'Den Überblick über MKUltra findest du bei der Massenlenkung, die '
-      'Zersetzung durch die Stasi im Bereich Deutschland. Einige Texte '
-      'handeln von Missbrauch und seelischer Gewalt. Wenn dich das belastet: '
-      'Die Telefonseelsorge ist unter 0800 1110111 rund um die Uhr kostenlos '
-      'da.',
+  hinweis: 'Die Zersetzung durch die Stasi steht in der Deutschland-Akte in der Welt Materie. Einige Texte handeln von Missbrauch und seelischer Gewalt. Wenn dich das belastet: Die Telefonseelsorge ist unter 0800 1110111 rund um die Uhr kostenlos da.',
   themen: [
+    akteMkUltra,
     AktenThema(
       id: 'gedankenkontrolle_unterprojekte',
       titel: '149 Unterprojekte: was in den Kisten lag',

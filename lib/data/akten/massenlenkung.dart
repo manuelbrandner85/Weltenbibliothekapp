@@ -1,4 +1,5 @@
 import 'akten_modell.dart';
+import 'geheimbuende.dart';
 
 const _cpCreel = AktenQuelle(
   'George Creel: How We Advertised America, 1920',
@@ -232,6 +233,150 @@ const _bMassenlenkung19 = AktenBild(
 );
 
 /// How opinions are shaped: campaigns, programmes and their files.
+const akteMkUltra = AktenThema(
+  id: 'massenlenkung_mkultra',
+  titel: 'MK-Ultra in den Akten',
+  zeit: '1953 bis 2024',
+  kurz: 'Was übrig blieb, als die Ordner vernichtet waren',
+  erzaehlt:
+      'Viele Videos erzählen, MK-Ultra habe nie geendet. Die CIA habe '
+      'gelernt, Menschen umzuprogrammieren, und nutze das bis heute, '
+      'etwa bei Attentätern oder Künstlern. Als stärkstes Argument gilt, '
+      'dass der Geheimdienst die Akten vernichten ließ. Wer nichts zu '
+      'verbergen habe, so der Gedanke, verbrenne keine Ordner. '
+      'Angehörige von Frank Olson erklärten über Jahrzehnte, er sei '
+      'nicht gesprungen. Auch frühere Patienten aus Montreal berichteten '
+      'öffentlich von dem, was ihnen angetan wurde.',
+  unterlagen:
+      'Der Church-Ausschuss des US-Senats legte 1976 seinen Bericht vor. '
+      'Danach ließ der Leiter der technischen Abteilung, Sidney '
+      'Gottlieb, im Januar 1973 die Unterlagen auf mündliche Anweisung '
+      'vernichten, mit Wissen des Direktors Richard Helms. Der Ausschuss '
+      'beschreibt MK-Ultra als Hauptprogramm zur Erforschung von '
+      'Stoffen, mit denen sich menschliches Verhalten kontrollieren '
+      'lässt. Menschen bekamen LSD, ohne es zu wissen. Schon 1963 hielt '
+      'der Generalinspekteur der CIA fest, dass viele Fachleute solche '
+      'Forschung für unethisch halten und dass die Versuche die Rechte '
+      'von Bürgern gefährden. Ob die gesuchte Kontrolle je gelang, dafür '
+      'nennt der Bericht keinen Nachweis. 2024 veröffentlichte das '
+      'National Security Archive 1.200 Dokumente. Wer selbst Gewalt '
+      'durch Behandler erlebt hat, findet Hilfe bei '
+      'Opferberatungsstellen wie dem Weißen Ring.',
+  titelbild: AktenBild(
+    datei: 'akten/massenlenkung_11.webp',
+    breite: 845,
+    hoehe: 1242,
+    text: 'Titelseite der Senatsanhörung zu MK-Ultra vom 3. August 1977.',
+    herkunft: 'US-Senat, 1977, gemeinfrei',
+    url:
+        'https://commons.wikimedia.org/wiki/File:ProjectMKULTRA_Senate_Report.pdf',
+  ),
+  stationen: [
+    AktenStation(
+      '1950',
+      'Das Vorgängerprogramm BLUEBIRD beginnt, später heißt es ARTICHOKE.',
+    ),
+    AktenStation(
+      'April 1953',
+      'MK-Ultra wird genehmigt.',
+    ),
+    AktenStation(
+      '19. November 1953',
+      'Frank Olson bekommt ohne sein Wissen LSD in einem Glas Likör. Gut '
+          'eine Woche später stürzt er in New York aus dem zehnten Stock.',
+    ),
+    AktenStation(
+      '26. Juli 1963',
+      'Bericht des Generalinspekteurs.',
+    ),
+    AktenStation(
+      'Januar 1973',
+      'Die Akten werden vernichtet.',
+    ),
+    AktenStation(
+      '26. April 1976',
+      'Der Church-Ausschuss veröffentlicht Buch I.',
+    ),
+    AktenStation(
+      '3. August 1977',
+      'Der Senat hört erneut Zeugen zu MK-Ultra.',
+    ),
+    AktenStation(
+      '1979',
+      'John Marks veröffentlicht sein Buch, das auf freigeklagten Akten '
+          'beruht.',
+    ),
+    AktenStation(
+      '23. Dezember 2024',
+      '1.200 Dokumente erscheinen online.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Warum es überhaupt Papier gibt',
+      'Vernichtet wurde der größte Teil der Projektakten, nicht alles. '
+          'John Marks, ein früherer Mitarbeiter des Außenministeriums, '
+          'stellte die ersten Anfragen nach dem Gesetz über '
+          'Informationsfreiheit. Was er bekam, schenkte er später dem '
+          'National Security Archive. Auf seiner Sammlung beruht ein großer '
+          'Teil dessen, was heute bekannt ist.',
+      quellen: [
+        _mkNsa,
+      ],
+      bilder: [
+        AktenBild(
+          datei: 'akten/massenlenkung_10.webp',
+          breite: 981,
+          hoehe: 1400,
+          text: 'Freigegebenes Blatt aus den Akten: eine Einleitung über '
+              'die Verhörmethoden kommunistischer Staaten.',
+          herkunft: 'CIA, gemeinfrei',
+          url:
+              'https://commons.wikimedia.org/wiki/File:Declassified_MKULTRA-2.gif',
+        ),
+      ],
+    ),
+    AktenAbschnitt(
+      'Der Fall Frank Olson',
+      'Olson forschte für die Armee. Der Senat schildert, dass Gottlieb '
+          'und Robert Lashbrook den Stoff bei einem Treffen in die Flasche '
+          'gaben. Danach zeigte Olson Zeichen von Verfolgungsangst. Er wurde '
+          'nach New York zu einem Arzt gebracht, dessen LSD-Forschung die '
+          'CIA mitbezahlte. Dort starb er im Hotel Statler.',
+      quellen: [
+        _chBook1,
+      ],
+    ),
+    AktenAbschnitt(
+      'Montreal',
+      'In der Klinik von Ewen Cameron wurden Patienten mit Dauerschlaf, '
+          'Elektroschocks und endlos wiederholten Botschaften behandelt. '
+          'Eine Klägerin war Velma Orlikow. Für ihr Verfahren wurde Gottlieb '
+          '1983 unter Eid befragt. Das Protokoll gehört zu den Dokumenten '
+          'von 2024.',
+      quellen: [
+        _mkNsa,
+      ],
+    ),
+    AktenAbschnitt(
+      'Was der Ausschuss bemängelte',
+      'Der Bericht rügt, dass der Generalinspekteur zwar von '
+          '„unethischen und unerlaubten“ Tätigkeiten sprach, die '
+          'Rechtsabteilung aber nicht einschaltete. Bei den heimlichen '
+          'LSD-Versuchen fehlten ärztliche Aufsicht, Einwilligung und jede '
+          'spätere Nachsorge.',
+      quellen: [
+        _chBook1,
+      ],
+    ),
+  ],
+  frage: 'Was sagt eine vernichtete Akte aus, und was sagt sie nicht?',
+  quellen: [
+    _chBook1,
+    _mkNsa,
+  ],
+);
+
 const massenlenkungBereich = AktenBereich(
   id: 'massenlenkung',
   titel: 'Massenlenkung',
@@ -751,149 +896,6 @@ const massenlenkungBereich = AktenBereich(
       ],
     ),
     AktenThema(
-      id: 'massenlenkung_mkultra',
-      titel: 'MK-Ultra in den Akten',
-      zeit: '1953 bis 2024',
-      kurz: 'Was übrig blieb, als die Ordner vernichtet waren',
-      erzaehlt:
-          'Viele Videos erzählen, MK-Ultra habe nie geendet. Die CIA habe '
-          'gelernt, Menschen umzuprogrammieren, und nutze das bis heute, '
-          'etwa bei Attentätern oder Künstlern. Als stärkstes Argument gilt, '
-          'dass der Geheimdienst die Akten vernichten ließ. Wer nichts zu '
-          'verbergen habe, so der Gedanke, verbrenne keine Ordner. '
-          'Angehörige von Frank Olson erklärten über Jahrzehnte, er sei '
-          'nicht gesprungen. Auch frühere Patienten aus Montreal berichteten '
-          'öffentlich von dem, was ihnen angetan wurde.',
-      unterlagen:
-          'Der Church-Ausschuss des US-Senats legte 1976 seinen Bericht vor. '
-          'Danach ließ der Leiter der technischen Abteilung, Sidney '
-          'Gottlieb, im Januar 1973 die Unterlagen auf mündliche Anweisung '
-          'vernichten, mit Wissen des Direktors Richard Helms. Der Ausschuss '
-          'beschreibt MK-Ultra als Hauptprogramm zur Erforschung von '
-          'Stoffen, mit denen sich menschliches Verhalten kontrollieren '
-          'lässt. Menschen bekamen LSD, ohne es zu wissen. Schon 1963 hielt '
-          'der Generalinspekteur der CIA fest, dass viele Fachleute solche '
-          'Forschung für unethisch halten und dass die Versuche die Rechte '
-          'von Bürgern gefährden. Ob die gesuchte Kontrolle je gelang, dafür '
-          'nennt der Bericht keinen Nachweis. 2024 veröffentlichte das '
-          'National Security Archive 1.200 Dokumente. Wer selbst Gewalt '
-          'durch Behandler erlebt hat, findet Hilfe bei '
-          'Opferberatungsstellen wie dem Weißen Ring.',
-      titelbild: AktenBild(
-        datei: 'akten/massenlenkung_11.webp',
-        breite: 845,
-        hoehe: 1242,
-        text: 'Titelseite der Senatsanhörung zu MK-Ultra vom 3. August 1977.',
-        herkunft: 'US-Senat, 1977, gemeinfrei',
-        url:
-            'https://commons.wikimedia.org/wiki/File:ProjectMKULTRA_Senate_Report.pdf',
-      ),
-      stationen: [
-        AktenStation(
-          '1950',
-          'Das Vorgängerprogramm BLUEBIRD beginnt, später heißt es ARTICHOKE.',
-        ),
-        AktenStation(
-          'April 1953',
-          'MK-Ultra wird genehmigt.',
-        ),
-        AktenStation(
-          '19. November 1953',
-          'Frank Olson bekommt ohne sein Wissen LSD in einem Glas Likör. Gut '
-              'eine Woche später stürzt er in New York aus dem zehnten Stock.',
-        ),
-        AktenStation(
-          '26. Juli 1963',
-          'Bericht des Generalinspekteurs.',
-        ),
-        AktenStation(
-          'Januar 1973',
-          'Die Akten werden vernichtet.',
-        ),
-        AktenStation(
-          '26. April 1976',
-          'Der Church-Ausschuss veröffentlicht Buch I.',
-        ),
-        AktenStation(
-          '3. August 1977',
-          'Der Senat hört erneut Zeugen zu MK-Ultra.',
-        ),
-        AktenStation(
-          '1979',
-          'John Marks veröffentlicht sein Buch, das auf freigeklagten Akten '
-              'beruht.',
-        ),
-        AktenStation(
-          '23. Dezember 2024',
-          '1.200 Dokumente erscheinen online.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Warum es überhaupt Papier gibt',
-          'Vernichtet wurde der größte Teil der Projektakten, nicht alles. '
-              'John Marks, ein früherer Mitarbeiter des Außenministeriums, '
-              'stellte die ersten Anfragen nach dem Gesetz über '
-              'Informationsfreiheit. Was er bekam, schenkte er später dem '
-              'National Security Archive. Auf seiner Sammlung beruht ein großer '
-              'Teil dessen, was heute bekannt ist.',
-          quellen: [
-            _mkNsa,
-          ],
-          bilder: [
-            AktenBild(
-              datei: 'akten/massenlenkung_10.webp',
-              breite: 981,
-              hoehe: 1400,
-              text: 'Freigegebenes Blatt aus den Akten: eine Einleitung über '
-                  'die Verhörmethoden kommunistischer Staaten.',
-              herkunft: 'CIA, gemeinfrei',
-              url:
-                  'https://commons.wikimedia.org/wiki/File:Declassified_MKULTRA-2.gif',
-            ),
-          ],
-        ),
-        AktenAbschnitt(
-          'Der Fall Frank Olson',
-          'Olson forschte für die Armee. Der Senat schildert, dass Gottlieb '
-              'und Robert Lashbrook den Stoff bei einem Treffen in die Flasche '
-              'gaben. Danach zeigte Olson Zeichen von Verfolgungsangst. Er wurde '
-              'nach New York zu einem Arzt gebracht, dessen LSD-Forschung die '
-              'CIA mitbezahlte. Dort starb er im Hotel Statler.',
-          quellen: [
-            _chBook1,
-          ],
-        ),
-        AktenAbschnitt(
-          'Montreal',
-          'In der Klinik von Ewen Cameron wurden Patienten mit Dauerschlaf, '
-              'Elektroschocks und endlos wiederholten Botschaften behandelt. '
-              'Eine Klägerin war Velma Orlikow. Für ihr Verfahren wurde Gottlieb '
-              '1983 unter Eid befragt. Das Protokoll gehört zu den Dokumenten '
-              'von 2024.',
-          quellen: [
-            _mkNsa,
-          ],
-        ),
-        AktenAbschnitt(
-          'Was der Ausschuss bemängelte',
-          'Der Bericht rügt, dass der Generalinspekteur zwar von '
-              '„unethischen und unerlaubten“ Tätigkeiten sprach, die '
-              'Rechtsabteilung aber nicht einschaltete. Bei den heimlichen '
-              'LSD-Versuchen fehlten ärztliche Aufsicht, Einwilligung und jede '
-              'spätere Nachsorge.',
-          quellen: [
-            _chBook1,
-          ],
-        ),
-      ],
-      frage: 'Was sagt eine vernichtete Akte aus, und was sagt sie nicht?',
-      quellen: [
-        _chBook1,
-        _mkNsa,
-      ],
-    ),
-    AktenThema(
       id: 'massenlenkung_presse',
       titel: 'CIA und Presse',
       zeit: '1948 bis 1977',
@@ -1379,5 +1381,6 @@ const massenlenkungBereich = AktenBereich(
         _qHybSwp,
       ],
     ),
+    akteSatanicPanic,
   ],
 );

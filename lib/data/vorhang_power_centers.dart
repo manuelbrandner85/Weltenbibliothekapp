@@ -60,8 +60,27 @@ const allVorhangCenters = <KartenOrt>[
     badge: 'Bilderberg',
     founded: 'Mai 1954, Hotel de Bilderberg in Oosterbeek (Niederlande)',
     influence: 'Politik, Wirtschaft, Militär, Medien',
-    description:
-        'Einmal im Jahr treffen sich rund 120 bis 150 Geladene aus Europa und Nordamerika für drei Tage in einem abgeschirmten Hotel. Eingeladen hatte 1954 Prinz Bernhard der Niederlande, die Idee kam von Józef Retinger. Es gibt keine Mitglieder, keine Abstimmungen und keine Erklärung am Ende.\n\nAnders als oft erzählt wird, veröffentlicht die Konferenz heute vorab die Themen und die Teilnehmerliste. Was im Saal gesagt wird, bleibt vertraulich: Wer teilnimmt, darf Gehörtes verwenden, aber nicht sagen, von wem es stammt. Genau das ist der Kern der Kritik. Minister und Konzernchefs reden dort über öffentliche Fragen, ohne dass die Öffentlichkeit erfährt, was besprochen wurde.',
+    description: '''Einmal im Jahr treffen sich rund 120 bis 150 Geladene aus Europa und Nordamerika für drei Tage in einem abgeschirmten Hotel. Eingeladen hatte 1954 Prinz Bernhard der Niederlande, die Idee kam von Józef Retinger. Es gibt keine Mitglieder, keine Abstimmungen und keine Erklärung am Ende.
+
+Anders als oft erzählt wird, veröffentlicht die Konferenz heute vorab die Themen und die Teilnehmerliste. Was im Saal gesagt wird, bleibt vertraulich: Wer teilnimmt, darf Gehörtes verwenden, aber nicht sagen, von wem es stammt. Genau das ist der Kern der Kritik. Minister und Konzernchefs reden dort über öffentliche Fragen, ohne dass die Öffentlichkeit erfährt, was besprochen wurde.
+
+Die Bilderberg-Konferenz ist ein jährliches privates Treffen von ca. 120-150 Spitzenpolitikern, Industriellen, Bankern und Medienmagnaten. Gegründet 1954. Was dort gesprochen wird, bleibt vertraulich. Themen und Teilnehmer stehen heute vorab im Netz.
+
+Was Forschung und Behörden sagen
+Bilderberg-Treffen fördern Dialog zwischen Europa und Nordamerika. Informelle Diskussionen über Politik, Wirtschaft, Sicherheit. Keine Beschlüsse, nur Gedankenaustausch. Teilnehmer: Staats- und Regierungschefs, CEOs, Nobelpreisträger. Chatham House Rule: Vertrauliche Diskussionen für offenen Dialog. Ziel: Transatlantische Verständigung.
+
+Was andere vermuten
+Weltregierung und neue Weltordnung
+Schattenregierung: Die echten Machthaber treffen sich bei Bilderberg - nicht bei UN oder G7. Neue Weltordnung: Bilderberg plant Weltregierung, Abschaffung von Nationalstaaten, globale Kontrolle. Teilnehmer-Korrelation: Viele Politiker werden NACH Bilderberg-Teilnahme zu Kanzlern/Präsidenten - Auswahl der Kandidaten? Tony Blair, Bill Clinton, Angela Merkel: Alle bei Bilderberg vor Amtsantritt. Elite-Zirkel: Überschneidung mit Council on Foreign Relations, Trilaterale Kommission, Skull & Bones. 2008 Finanzkrise: Bei Bilderberg 2006 diskutiert - geplanter Crash? EU-Integration: Bilderberg förderte seit 1950er EU-Superstaat. Brexit: Bilderberg wollte Remain - scheiterte. Migration: Bilderberg diskutierte Migrationsströme VOR 2015. Medien-Kontrolle: Chefredakteure & Verleger nehmen teil - berichten sie noch frei darüber?
+
+Worauf sich das stützt
+• Erstes Treffen: Hotel de Bilderberg, Niederlande (29.-31. Mai 1954) - 50 Teilnehmer
+• Teilnehmerlisten: Seit 2010 teilweise veröffentlicht (Druck von Aktivisten)
+• Henry Kissinger: Regelmäßiger Teilnehmer seit 1957 - Steering Committee
+• Angela Merkel: Teilnahme 2005 - wurde Kanzlerin im selben Jahr
+• Tony Blair: Teilnahme 1993 - wurde Premier 1997
+• Chatham House Rule: "Participants are free to use information, but cannot identify source"
+• Große Medien berichteten jahrzehntelang kaum über die Treffen''',
     category: 'secret',
     land: 'Niederlande',
     lat: 51.98,
@@ -98,21 +117,37 @@ const allVorhangCenters = <KartenOrt>[
     quellen: [
       'Wikipedia: Bilderberg-Konferenz | https://de.wikipedia.org/wiki/Bilderberg-Konferenz',
       'Bilderberg Meetings, eigene Seite mit Teilnehmerlisten | https://www.bilderbergmeetings.org/',
+      'Bilderberg Participant Lists (2010-2024) - Offizielle Website (teilweise)',
+      'Daniel Estulin: "The True Story of the Bilderberg Group" (2009) - 350 Seiten',
+      'Jim Tucker: "Bilderberg Diary" (2012) - Investigativer Journalist, 50 Jahre Recherche',
+      'Chatham House Rule: Official Bilderberg Conference Website',
+      'Steering Committee Members: Henry Kissinger (seit 1957), David Rockefeller (1954-2017)',
+      'Pre-Bilderberg Politicians: Tony Blair (1993), Bill Clinton (1991), Angela Merkel (2005)',
     ],
     videos: [
       'MVE9MZjzTvA',
     ],
     akten: [
-      'akten_schrank_bilderberg',
+      'elitentreffen_bilderberg',
+      'akten_schrank_kissinger',
     ],
     alteNamen: [
       'Bilderberg-Gruppe',
+      'Bilderberg-Treffen - Verschiedene Orte',
     ],
-    auch: [
-      'materie|Bilderberg-Treffen - Verschiedene Orte',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/960px-Bilderberg_-_Oosterbeek.jpg',
+    stichworte: [
+      'Bilderberg',
+      'Elite',
+      'Geheimtreffen',
+      'NWO',
+      'Illuminati',
+      'Globalisten',
+      'Kissinger',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/960px-Bilderberg_-_Oosterbeek.jpg',
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bernhard_of_Lippe-Biesterfeld_1976.jpg/960px-Bernhard_of_Lippe-Biesterfeld_1976.jpg',
+    ],
   ),
   KartenOrt(
     name: 'Council on Foreign Relations',
@@ -658,8 +693,17 @@ const allVorhangCenters = <KartenOrt>[
     badge: 'Order 322',
     founded: '1832 an der Universität Yale',
     influence: 'Amerikanische Oberschicht',
-    description:
-        'Jedes Jahr nimmt der Bund 15 Studenten des letzten Studienjahres auf. Sie treffen sich in einem fensterlosen Bau auf dem Campus, den alle „das Grab“ nennen. Was dort geschieht, erzählen die Mitglieder nicht.\n\nAus dem kleinen Kreis gingen auffällig viele Mächtige hervor: drei US-Präsidenten, Senatoren, Richter und Bankiers. 2004 traten mit George W. Bush und John Kerry sogar zwei Mitglieder gegeneinander zur Präsidentschaftswahl an. Beide wurden im Fernsehen darauf angesprochen und wichen aus. Das stärkste Argument der Kritiker ist nicht ein geheimes Ritual, sondern diese Dichte an Beziehungen.',
+    description: '''Jedes Jahr nimmt der Bund 15 Studenten des letzten Studienjahres auf. Sie treffen sich in einem fensterlosen Bau auf dem Campus, den alle „das Grab“ nennen. Was dort geschieht, erzählen die Mitglieder nicht.
+
+Aus dem kleinen Kreis gingen auffällig viele Mächtige hervor: drei US-Präsidenten, Senatoren, Richter und Bankiers. 2004 traten mit George W. Bush und John Kerry sogar zwei Mitglieder gegeneinander zur Präsidentschaftswahl an. Beide wurden im Fernsehen darauf angesprochen und wichen aus. Das stärkste Argument der Kritiker ist nicht ein geheimes Ritual, sondern diese Dichte an Beziehungen.
+
+Jedes Jahr wählt der Bund fünfzehn Studierende aus. Sie treffen sich in einem fensterarmen Haus auf dem Campus, das sie die Gruft nennen. Was dort geschieht, erzählen Mitglieder kaum. William Huntington Russell hatte 1832 den Bund mit Alphonso Taft gegründet, nachdem er in Deutschland das Leben der Studentenverbindungen kennengelernt hatte.
+
+Zwei Präsidenten namens Bush und William Howard Taft gehörten dazu. 2004 traten mit George W. Bush und John Kerry sogar zwei Mitglieder gegeneinander an. Beide wollten über den Bund nicht sprechen. Auch Männer aus der Frühzeit der CIA und der Verleger Henry Luce waren dabei.
+
+Es wird erzählt, Prescott Bush habe 1918 den Schädel des Apachen Geronimo aus dem Grab geholt. Nachgewiesen wurde der Raub nie.
+
+Seit den 1990er-Jahren sind auch Frauen dabei. Viele sehen in dem Bund eine geheime Regierung. Sichtbar ist vor allem, wie gut sich Menschen helfen, die als Studenten etwas Geheimes geteilt haben. Mehr dazu liest du in der Akte.''',
     category: 'secret',
     land: 'USA',
     lat: 41.311,
@@ -697,19 +741,48 @@ const allVorhangCenters = <KartenOrt>[
     akten: [
       'geheimbuende_skull',
     ],
-    auch: [
-      'materie|Skull and Bones - Yale University',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yale_Skull_and_Bones_facade_from_angle.JPG/960px-Yale_Skull_and_Bones_facade_from_angle.JPG',
+    alteNamen: [
+      'Skull and Bones - Yale University',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yale_Skull_and_Bones_facade_from_angle.JPG/960px-Yale_Skull_and_Bones_facade_from_angle.JPG',
+    stichworte: [
+      'Skull and Bones',
+      'Yale',
+      'Bush',
+      'Kerry',
+      'Geronimo',
+      '322',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Skull_and_Bones_Class_of_1920.jpg/960px-Skull_and_Bones_Class_of_1920.jpg',
+    ],
   ),
   KartenOrt(
     name: 'Bohemian Grove',
     badge: 'Bohemian Club',
     founded: 'Lager im Wald seit 1878, heutiger Platz bei Monte Rio seit 1899',
     influence: 'Treffen mächtiger Männer',
-    description:
-        'Jeden Juli verbringen Mitglieder des Bohemian Club aus San Francisco gut zwei Wochen in einem Mammutbaumwald in Kalifornien. Zugelassen sind nur Männer. Mehrere US-Präsidenten, Konzernchefs und auch Helmut Schmidt waren zu Gast. Auf die Aufnahme wartet man oft 15 Jahre und länger.\n\nZur Eröffnung wird vor einer großen Steineule ein Theaterstück aufgeführt, bei dem eine Puppe verbrannt wird, die für die Sorgen steht. Aufnahmen davon machten im Jahr 2000 die Runde und sorgten für viele Deutungen. Politisch wichtig war ein Treffen im September 1942: Hier plante eine Gruppe um Ernest Lawrence wesentliche Schritte des Manhattan-Projekts.',
+    description: '''Jeden Juli verbringen Mitglieder des Bohemian Club aus San Francisco gut zwei Wochen in einem Mammutbaumwald in Kalifornien. Zugelassen sind nur Männer. Mehrere US-Präsidenten, Konzernchefs und auch Helmut Schmidt waren zu Gast. Auf die Aufnahme wartet man oft 15 Jahre und länger.
+
+Zur Eröffnung wird vor einer großen Steineule ein Theaterstück aufgeführt, bei dem eine Puppe verbrannt wird, die für die Sorgen steht. Aufnahmen davon machten im Jahr 2000 die Runde und sorgten für viele Deutungen. Politisch wichtig war ein Treffen im September 1942: Hier plante eine Gruppe um Ernest Lawrence wesentliche Schritte des Manhattan-Projekts.
+
+Bohemian Grove ist ein 1.100 Hektar großes abgeschirmtes Waldgebiet in Monte Rio, Kalifornien, das dem exklusiven Bohemian Club gehört. Jeden Juli versammeln sich hier seit 1899 die mächtigsten Männer der Welt für ein zweiwöchiges "Summer Camp" - Politiker, Industrielle, Banker, Künstler.
+
+Was Forschung und Behörden sagen
+Bohemian Grove ist ein privater Retreat für erfolgreiche Männer zum Entspannen, Networking und künstlerischen Austausch. Der Bohemian Club (gegründet 1872) war ursprünglich ein Künstlerclub in San Francisco. Das "Cremation of Care"-Ritual ist eine theatralische Aufführung - eine Allegorie, um Alltagssorgen symbolisch zu "verbrennen" und das Camp zu eröffnen. Mitglieder halten Vorträge ("Lakeside Talks"), genießen Natur, Musik, Theater. Es ist wie ein exklusives Feriencamp für erfolgreiche Menschen - private Zeit ohne Medien, Telefone, Geschäfte. Kein politischer Einfluss - nur persönliche Freundschaften und Entspannung.
+
+Was andere vermuten
+Kritiker sehen im Bohemian Grove einen Ort, an dem mächtige Männer unbeobachtet Absprachen treffen und dunkle Rituale feiern. "Cremation of Care": Bizarre Zeremonie vor einer 12-Meter-Eule-Statue (manche deuten sie als Moloch), bei der in Kostümen eine Puppe verbrannt wird. Sie steht für die Sorgen des Alltags. Alex Jones (2000): Infiltrierte Grove, filmte das Ritual - und zeigte seine Aufnahmen im Internet. Manhattan-Projekt (Atombombe): Wurde 1942 in Bohemian Grove geplant - wichtige Entscheidungen werden hier getroffen, nicht in Parlamenten. Mitgliederliste liest sich wie "Who is Who" der Macht: mehrere US-Präsidenten, Henry Kissinger, Donald Rumsfeld, Dick Cheney, CEOs von Exxon, Bank of America, etc. "Weaving Spiders Come Not Here" (Motto): Offiziell "keine Geschäfte", Kritiker halten das für eine Ausrede. Manche erzählen sogar von echten Opfern. Dafür gibt es keinen einzigen Hinweis, verbrannt wird eine Puppe.
+
+Worauf sich das stützt
+• Alex Jones Infiltration (2000): Video zeigt "Cremation of Care" - Druidenroben, 12m Eule, "Leichen"-Verbrennung, okkulte Symbolik
+• Member Lists (geleakt): Richard Nixon, Ronald Reagan, beide Bushs, Gerald Ford, Colin Powell, Henry Kissinger, Dick Cheney
+• Manhattan Project: Das Atombomben-Programm wurde September 1942 in Bohemian Grove diskutiert
+• "Weaving Spiders": Trotz Motto wurde nachweislich Politik gemacht - Nixon-Eisenhower-Treffen führte zu Nixons Vizepräsidentschaft
+• Eule-Symbolik: 12-Meter-Statue = Moloch (alter Gott, dem Kinder geopfert wurden)? Oder Minerva (Weisheit)?
+• Extremer Geheimhaltungs-Aufwand: Privatpolizei, keine Kameras, totales Medienverbot - warum, wenn nur "Feriencamp"?
+• Lakeside Talks: Dort halten Politiker Reden, die Weltpolitik beeinflussen - aber kein öffentliches Protokoll
+• Mock-Menschenopfer-Ritual: Selbst wenn "nur Theater" - warum dieses spezifische Ritual? Kultureller/okkulter Hintergrund?''',
     category: 'secret',
     land: 'USA',
     lat: 38.527,
@@ -726,12 +799,30 @@ const allVorhangCenters = <KartenOrt>[
     quellen: [
       'Wikipedia: Bohemian Grove | https://de.wikipedia.org/wiki/Bohemian_Grove',
       'Wikipedia (englisch): Bohemian Grove | https://en.wikipedia.org/wiki/Bohemian_Grove',
+      'Alex Jones Infiltration Footage (2000) - "Dark Secrets: Inside Bohemian Grove"',
+      'Member Lists (leaked multiple times)',
+      'Manhattan Project Documentation (1942) - National Archives',
+      'Mary Moore Bohemian Grove Action Network - Documented Research',
+      'Historical Bohemian Club Records',
     ],
-    auch: [
-      'materie|Bohemian Grove - Kalifornien',
+    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/960px-Owl_Shrine.jpg',
+    alteNamen: [
+      'Bohemian Grove - Kalifornien',
     ],
-    imageUrl:
-        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/960px-Owl_Shrine.jpg',
+    stichworte: [
+      'Bohemian Grove',
+      'Elite',
+      'Ritual',
+      'Cremation of Care',
+      'Moloch',
+      'Alex Jones',
+      'Manhattan Project',
+      'Geheimgesellschaft',
+    ],
+    bilder: [
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/1907_Cremation_of_Care.jpg/960px-1907_Cremation_of_Care.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bohemian_Grove_Members_During_Spring_Jinx_Encampment.jpg/960px-Bohemian_Grove_Members_During_Spring_Jinx_Encampment.jpg',
+    ],
   ),
   KartenOrt(
     name: 'Vereinigte Großloge von England',

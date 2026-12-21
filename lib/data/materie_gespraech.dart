@@ -30,10 +30,10 @@ final List<List<Gespraechsthema>> gespraechsthemen = [
     for (final b in aktenMaterie)
       for (final t in b.themen)
         Gespraechsthema(t.titel, t.kurz,
-            weg: Verweis(t.titel, 'akte', '${b.id}/${t.id}')),
+            weg: Verweis(t.titel, 'akte', aktenKennung(b, t))),
   ],
   [
-    for (final b in alleErklaertBereiche)
+    for (final b in verstehenBereiche)
       for (final t in b.themen)
         Gespraechsthema(t.titel, t.kurz,
             weg: Verweis(t.titel, 'erklaert', '${b.id}/${t.id}')),
@@ -103,7 +103,7 @@ List<Originaldokument> _originale() {
         for (final q in _quellen(t.quellen, t.abschnitte))
           if (istOriginal(q.url) && da.add(q.url))
             Originaldokument(q.name, q.url, t.titel,
-                Verweis(t.titel, 'akte', '${b.id}/${t.id}')),
+                Verweis(t.titel, 'akte', aktenKennung(b, t))),
     for (final b in alleErklaertBereiche)
       for (final t in b.themen)
         for (final q in _quellen(const [], t.abschnitte))

@@ -194,9 +194,13 @@ class SuchErgebnis {
 }
 
 class AppSuche {
-  AppSuche(this.quellen, {this.geduld = const Duration(seconds: 8)});
+  AppSuche(this.quellen,
+      {this.geduld = const Duration(seconds: 8), this.umgezogen = const {}});
 
   final List<SuchQuelle> quellen;
+
+  /// Entries that now stand in another source: "source/id" to "source/id".
+  final Map<String, String> umgezogen;
 
   /// How long one source may take.
   final Duration geduld;
@@ -266,10 +270,24 @@ class AppSuche {
     return aus.stream;
   }
 
+  /// Entry of a list on the phone, also when it has moved since.
+  SuchTreffer? lokal(String quelleId, String id) {
+    final ziel = umgezogen['$quelleId/$id'];
+    if (ziel != null) {
+      final i = ziel.indexOf('/');
+      return lokal(ziel.substring(0, i), ziel.substring(i + 1));
+    }
+    final q = quelle(quelleId);
+    return q is LokaleQuelle ? q.nachId(id) : null;
+  }
+
   /// Entry with this id, or with exactly this title. Null when it does not
   /// exist any more; throws when its list cannot be loaded.
   Future<SuchTreffer?> eintrag(String quelleId,
       {String id = '', String titel = ''}) async {
+    if (id.isNotEmpty) {
+      if (lokal(quelleId, id) case final t?) return t;
+    }
     final q = quelle(quelleId);
     final alle = switch (q) {
       LokaleQuelle() => q.eintraege,

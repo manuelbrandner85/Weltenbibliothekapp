@@ -12,6 +12,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/karten_modell.dart';
 import '../../data/karten_touren.dart';
+import '../../data/karten_umzug.dart';
 import '../../models/favorite.dart';
 import '../../services/karten_besuche_service.dart';
 import '../../services/karten_daten_service.dart';
@@ -553,8 +554,8 @@ class _KartenTabState extends State<KartenTab>
                 for (final p in orte)
                   _punkt(
                     p,
-                    besucht: besucht.contains(
-                        KartenBesucheService.schluessel(_welt, p.name)),
+                    besucht:
+                        KartenBesucheService.instance.istBesucht(_welt, p.name),
                     leise: auswahl != null && !auswahl.contains(p),
                   ),
               ], widget.farbe),
@@ -1057,6 +1058,11 @@ class _KartenTabState extends State<KartenTab>
               farbe: art.farbe,
               alteIds: [
                 for (final n in o.alteNamen) 'map_${_welt}_$n',
+                // The place stood on another map before.
+                for (final k in kartenOrtFrueher(_welt, o.name)) ...[
+                  'map_${k.replaceFirst('|', '_')}',
+                  if (k.startsWith('materie|')) 'map_${k.substring(8)}',
+                ],
                 ...?widget.alteMerkIds?.call(o),
               ],
               favorit: Favorite(

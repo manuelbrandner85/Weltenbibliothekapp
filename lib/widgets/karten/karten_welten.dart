@@ -8,6 +8,7 @@ import '../../data/energie_kraftorte.dart';
 import '../../data/karten_modell.dart';
 import '../../data/karten_orte_mehr.dart';
 import '../../data/materie_locations.dart';
+import '../../data/materie_ufo_orte.dart';
 import '../../data/ursprung_research_sites.dart';
 import '../../data/vorhang_power_centers.dart';
 import '../../models/location_category.dart';
@@ -64,6 +65,7 @@ KartenOrt energieAlsOrt(EnergieLocationDetail e) => KartenOrt(
 
 final List<KartenOrt> materieOrte = [
   for (final m in allMaterieLocations) materieAlsOrt(m),
+  ...materieUfoOrte,
   ...mehrOrte('materie'),
 ];
 

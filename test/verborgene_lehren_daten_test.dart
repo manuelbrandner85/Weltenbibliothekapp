@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:weltenbibliothek/data/akten/akten_modell.dart';
+import 'package:weltenbibliothek/data/akten/akten_katalog.dart';
 import 'package:weltenbibliothek/data/lehre/lehre_katalog.dart';
 import 'package:weltenbibliothek/data/verborgene_lehren/geheimlehren.dart';
 import 'package:weltenbibliothek/data/verborgene_lehren/meister.dart';

@@ -63,7 +63,7 @@ class _HeilFallScreenState extends State<HeilFallScreen> {
       scope: 'spirit_tools',
       page: true,
       child: WBSubPage(
-        world: WBWorld.energie,
+        world: WBWorld.ursprung,
         title: f.name,
         children: [
           Text(f.wann, style: const TextStyle(color: lehrGold, fontSize: 14)),
@@ -81,7 +81,7 @@ class _HeilFallScreenState extends State<HeilFallScreen> {
           Text(f.kurz, style: lehrText),
           if (f.bild != null) ...[
             const SizedBox(height: 14),
-            AktenBildKarte(WBWorld.energie, f.bild!),
+            AktenBildKarte(WBWorld.ursprung, f.bild!),
           ],
           const WissenTitel('Was behauptet wurde'),
           Text(f.behauptung, style: lehrText),
@@ -277,7 +277,7 @@ class HeilDokumentKarte extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => WBPanel(
-        world: WBWorld.energie,
+        world: WBWorld.ursprung,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -290,7 +290,7 @@ class HeilDokumentKarte extends StatelessWidget {
             Text(d.text, style: lehrText),
             if (d.bild != null) ...[
               const SizedBox(height: 12),
-              AktenBildKarte(WBWorld.energie, d.bild!),
+              AktenBildKarte(WBWorld.ursprung, d.bild!),
             ],
             if (d.zitat.isNotEmpty) ...[
               const SizedBox(height: 12),

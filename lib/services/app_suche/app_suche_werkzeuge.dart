@@ -60,6 +60,9 @@ import '../../screens/shared/world_learn_screen.dart';
 import '../../screens/shared/world_news_screen.dart';
 import '../../screens/shared/world_posts_screen.dart';
 import '../../screens/shared/world_saved_screen.dart';
+import '../../screens/energie/ausbau/geistversuche_screen.dart';
+import '../../screens/energie/ausbau/heilmethoden_screen.dart';
+import '../../screens/ursprung/alte_kulturen_screen.dart';
 import '../../screens/ursprung/alte_texte_screen.dart';
 import '../../screens/ursprung/draussen_screen.dart';
 import '../../screens/ursprung/grosse_fragen_screen.dart';
@@ -123,16 +126,18 @@ const _welten = [
   WBWorld.ursprung,
 ];
 
-/// [worte] are everyday words that also find the page.
+/// [worte] are everyday words that also find the page. [id] keeps the id of a
+/// page that moved to another world, so that saved links still open.
 SuchTreffer _w(
   String welt,
   String titel,
   String unter,
   Widget Function() seite, [
   String worte = '',
+  String? id,
 ]) =>
     SuchTreffer(
-      id: '$welt/$titel',
+      id: id ?? '$welt/$titel',
       titel: titel,
       untertitel: mitWelt(welt, unter),
       welt: welt,
@@ -344,15 +349,6 @@ List<SuchTreffer> _materie() => [
           () => const LobbyRadarScreen(), 'Verflechtungen'),
       _w('materie', 'Leaks-Suche', 'Enthüllungen und Whistleblower weltweit',
           () => const LeaksSearchScreen(), 'Verflechtungen Offshore'),
-      _w('materie', 'Machtkarte', 'Denkfabriken, Banken und Medien',
-          () => const MachtkarteScreen(), 'Verflechtungen'),
-      _w(
-          'materie',
-          'Netzwerke der Macht',
-          'Runden, Stiftungen und wem die Medien gehören',
-          () => const ErklaertBereichScreen(
-              world: WBWorld.materie, bereich: netzwerkeBereich),
-          'Macht-Netzwerke Verflechtungen'),
       SuchTreffer(
         id: 'materie/Wer gehört zu wem?',
         titel: 'Wer gehört zu wem?',
@@ -384,7 +380,37 @@ List<SuchTreffer> _materie() => [
           ),
     ];
 
+/// Spirit tools that have a line of their own in [_energie].
+const _eigeneZeile = {
+  'Chakren',
+  'Atemmeister',
+  'Atem anhalten',
+  'Realitäts-Architekt',
+};
+
 List<SuchTreffer> _energie() => [
+      _w(
+          'energie',
+          'Schattenarbeit',
+          'Lektionen zu deinen verborgenen Seiten',
+          () => const WorldLearnScreen(world: WBWorld.energie),
+          'Schatten Jung Projektion innerer Kritiker Lektionen'),
+      _w('energie', 'Atemmeister', 'Vier Atemübungen mit Anleitung',
+          () => const BreathmasterScreen(), 'Atmen', 'ursprung/Atemmeister'),
+      _w(
+          'energie',
+          'Atem anhalten',
+          'Training mit Bestzeit und Verlauf',
+          () => const BreathHoldTimerScreen(),
+          'CO2-Toleranz CO₂-Toleranz Atemhalte-Timer Luft anhalten',
+          'ursprung/Atem anhalten'),
+      _w(
+          'energie',
+          'Realitäts-Architekt',
+          'Ein Ziel in sechs Schritten',
+          () => const RealityArchitectScreen(),
+          'Meine Ziele Ziel bearbeiten Manifestation',
+          'ursprung/Realitäts-Architekt'),
       _w('energie', 'Verborgene Lehren', 'Geheime Schriften im alten Druck',
           () => const VerborgeneLehrenScreen(), 'Geheimwissen Mystik'),
       _w(
@@ -407,22 +433,10 @@ List<SuchTreffer> _energie() => [
           'Artemidor Ibn Sirin Somniale Danielis Talmud Traumdeutung'),
       _w(
           'energie',
-          'Nahtod-Archiv',
-          'Berichte von Platon bis heute',
-          () => const NahtodArchivScreen(),
-          'Nahtoderfahrung Jenseits Licht Tunnel van Lommel Parnia Heim'),
-      _w(
-          'energie',
           'Vergessene Meister',
           'Mystiker in eigenen Worten',
           () => const MeisterListeScreen(),
           'Marguerite Porete Rabia Hadewijch Sarmad Lalla Molinos Halladsch Kuhlmann Weigel Franck Guyon Leade Angela Foligno'),
-      _w(
-          'energie',
-          'Selbstversuch nach Geheimakte',
-          'Fernwahrnehmung blind testen',
-          () => const RvTrainerScreen(world: WBWorld.energie),
-          'CIA SRI Stargate Zufall'),
       _w('energie', 'Dein Tag', 'Tageskarte, Mantra, Mond und Sonne',
           () => const EnergieDayScreen()),
       _w('energie', 'Neues in Energie', 'Artikel, Themen und Gespräche',
@@ -462,7 +476,7 @@ List<SuchTreffer> _energie() => [
           'Planeten Wochentage Sternkarte Sternnamen '
               '${wandelsterne.map((s) => '${s.name} ${s.gott}').join(' ')}'),
       for (final e in kSpiritToolInfo.entries)
-        if (e.key != 'Chakren')
+        if (!_eigeneZeile.contains(e.key))
           SuchTreffer(
             id: 'energie/spirit/${e.key}',
             titel: e.value.name ?? e.key,
@@ -474,6 +488,28 @@ List<SuchTreffer> _energie() => [
     ];
 
 List<SuchTreffer> _vorhang() => [
+      _w(
+          'vorhang',
+          'Machtkarte',
+          'Denkfabriken, Banken und Medien',
+          () => const MachtkarteScreen(),
+          'Verflechtungen Treffen der Mächtigen',
+          'materie/Machtkarte'),
+      _w(
+          'vorhang',
+          'Netzwerke der Macht',
+          'Runden, Stiftungen und wem die Medien gehören',
+          () => const ErklaertBereichScreen(
+              world: WBWorld.vorhang, bereich: netzwerkeBereich),
+          'Macht-Netzwerke Verflechtungen Treffen der Mächtigen',
+          'materie/Netzwerke der Macht'),
+      _w(
+          'vorhang',
+          'Nahtod-Archiv',
+          'Berichte von Platon bis heute',
+          () => const NahtodArchivScreen(),
+          'Nahtoderfahrung Jenseits Licht Tunnel van Lommel Parnia Heim',
+          'energie/Nahtod-Archiv'),
       _w(
           'vorhang',
           'Etwas am Himmel gesehen?',
@@ -548,11 +584,34 @@ List<SuchTreffer> _vorhang() => [
 List<SuchTreffer> _ursprung() => [
       _w(
           'ursprung',
-          'Akten Ursprung',
-          'Versunkene Welten, verborgene Religion, Vorsorge',
-          () => const AktenUebersichtScreen(
-              world: WBWorld.ursprung, title: 'Akten', bereiche: aktenUrsprung),
-          'Geheimakten'),
+          'Alte Kulturen',
+          'Zeitleiste, alte Texte, versunkene Welten',
+          () => const AlteKulturenScreen(),
+          'Akten Ursprung Geheimakten Entdecken Archäologie Religion',
+          'ursprung/Akten Ursprung'),
+      _w(
+          'ursprung',
+          'Bewusstsein',
+          'Was ist wirklich? Versuche mit dem Geist',
+          () => const BewusstseinScreen(),
+          'Simulation Höhle Platon Geist Wahrnehmung'),
+      _w(
+          'ursprung',
+          'Geheime Versuche mit dem Geist',
+          'CIA-Akten lesen und selbst testen',
+          () => const GeistversucheScreen(),
+          'cia stargate remote viewing gateway monroe mkultra telepathie '
+              'gedankenübertragung hellsehen psychokinese telekinese kulagina '
+              'swann mcmoneagle princeton pear ganzfeld zufall sowjetunion',
+          'energie/spirit/Geheime Versuche mit dem Geist'),
+      _w(
+          'ursprung',
+          'Unterdrückte Heilmethoden',
+          'Neun Akten, beide Versionen',
+          () => const HeilmethodenScreen(),
+          'krebs tesla reich orgon rife frequenz schauberger lakhovsky gerson '
+              'hoxsey priore hamer germanische medizin alternative heilkunde',
+          'energie/spirit/Unterdrückte Heilmethoden'),
       _w('ursprung', 'Vergessenes Wissen', 'Bücher, Tafeln, Geräte, Sprachen',
           () => const VergessenesWissenScreen(), 'verborgen geheim alt'),
       _w('ursprung', 'Versunkene Zeiten', 'Versunkene Orte und alter Himmel',
@@ -579,7 +638,7 @@ List<SuchTreffer> _ursprung() => [
           () => const UrhimmelScreen(), 'Sternenhimmel Polarstern Präzession'),
       _w('ursprung', 'Große Fragen', 'Fünf Ebenen, und du wählst den Weg',
           () => const _FragenSeite(), 'Kaninchenbau Bewusstseins-Atlas Rätsel'),
-      _w('ursprung', 'Werkzeuge', 'Atem, Klang, Wahrnehmung, Wörter',
+      _w('ursprung', 'Werkzeuge', 'Klang, Wahrnehmung, Wörter, Quanten',
           () => const UrsprungToolsScreen(), 'Übungen'),
       _w('ursprung', 'Neues in Ursprung', 'Artikel, Themen und Gespräche',
           () => const WorldNewsScreen(world: WBWorld.ursprung), 'Neuigkeiten'),
@@ -611,20 +670,6 @@ List<SuchTreffer> _ursprung() => [
           () => const DraussenScreen()),
       _w('ursprung', 'Gateway-Kammer', 'Geführte Meditation mit zwei Tönen',
           () => const GatewayRoomScreen(), 'Hemi-Sync Monroe'),
-      _w('ursprung', 'Atemmeister', 'Vier Atemübungen mit Anleitung',
-          () => const BreathmasterScreen(), 'Atmen'),
-      _w(
-          'ursprung',
-          'Atem anhalten',
-          'Training mit Bestzeit und Verlauf',
-          () => const BreathHoldTimerScreen(),
-          'CO2-Toleranz CO₂-Toleranz Atemhalte-Timer Luft anhalten'),
-      _w(
-          'ursprung',
-          'Realitäts-Architekt',
-          'Ein Ziel in sechs Schritten',
-          () => const RealityArchitectScreen(),
-          'Meine Ziele Ziel bearbeiten Manifestation'),
       _w('ursprung', 'Fernwahrnehmung', 'Verborgene Bilder erspüren',
           () => const RvTrainerScreen(), 'Remote Viewing RV-Trainer'),
       _w('ursprung', 'Artenvielfalt', 'Wo welche Tiere und Pflanzen leben',
@@ -640,7 +685,7 @@ List<SuchTreffer> _ursprung() => [
           () => const IndigenousLanguagesScreen(),
           'Naturvölker Indigene Sprachen'),
       _w('ursprung', 'Zeitleiste', 'Die Ursprünge der Menschheit',
-          () => const UrsprungTimelineScreen(), 'Entdecken'),
+          () => const UrsprungTimelineScreen(), 'Entdecken Alte Kulturen'),
       _w('ursprung', 'Alte Texte im Original', 'Urtext und Übersetzung',
           () => const AlteTexteScreen()),
       _w('ursprung', 'Ursprungs-Linie', 'Woher ein Wort kommt',

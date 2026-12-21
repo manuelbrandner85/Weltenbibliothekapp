@@ -6,6 +6,7 @@
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/akten/akten_katalog.dart' show zusammengelegteAkten;
 import 'app_suche/app_suche.dart';
 import 'app_suche/app_suche_quellen.dart';
 import 'mitnahme/mitnahme_signal.dart';
@@ -54,16 +55,25 @@ class Merkliste {
       }
       return;
     }
-    // A file is saved under its own id, without the area in front.
-    await setze(quelle, quelle == 'akte' ? t.id.split('/').last : t.id, false);
+    // The entry may have been saved under an earlier id.
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_key, [
+      for (final e in prefs.getStringList(_key) ?? const <String>[])
+        if (_treffer(e.split('|').first, e.substring(e.indexOf('|') + 1))?.id !=
+            t.id)
+          e,
+    ]);
+    MitnahmeSignal.melde();
   }
 
   static SuchTreffer? _treffer(String quelle, String id) {
-    final q = appSuche.quelle(quelle);
+    if (quelle != 'akte') return appSuche.lokal(quelle, id);
+    // A file is saved under its own id, without the area in front.
+    final q = appSuche.quelle('akte');
+    final thema = zusammengelegteAkten[id] ?? id;
     if (q is! LokaleQuelle) return null;
-    if (quelle != 'akte') return q.nachId(id);
     for (final t in q.eintraege) {
-      if (t.id.endsWith('/$id')) return t;
+      if (t.id.endsWith('/$thema')) return t;
     }
     return null;
   }

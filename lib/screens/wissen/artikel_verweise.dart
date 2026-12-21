@@ -38,15 +38,6 @@ import '../vorhang/botschaften/cia_papier_screen.dart';
 import '../vorhang/unseen/unseen_screen.dart';
 import 'buecher/buchseite.dart';
 
-AktenThema? akteMitId(String id) {
-  for (final bereich in alleAktenBereiche) {
-    for (final thema in bereich.themen) {
-      if (thema.id == id) return thema;
-    }
-  }
-  return null;
-}
-
 WBWorld _weltDerAkte(AktenThema thema) {
   bool in_(List<AktenBereich> list) =>
       list.any((bereich) => bereich.themen.contains(thema));

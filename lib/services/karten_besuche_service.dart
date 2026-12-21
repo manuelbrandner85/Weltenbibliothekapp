@@ -8,6 +8,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/karten_umzug.dart';
 import '../widgets/karten/karten_logik.dart';
 import 'achievement_service.dart';
 import 'points_service.dart';
@@ -50,8 +51,10 @@ class KartenBesucheService {
     await _offeneZahlen(prefs);
   }
 
+  /// Visits on the map where the place stood before count as well.
   bool istBesucht(String welt, String name) =>
-      besucht.value.contains(schluessel(welt, name));
+      besucht.value.contains(schluessel(welt, name)) ||
+      kartenOrtFrueher(welt, name).any(besucht.value.contains);
 
   int anzahl(String welt) =>
       besucht.value.where((k) => k.startsWith('$welt|')).length;
@@ -62,7 +65,7 @@ class KartenBesucheService {
   Future<int> besuchen(String welt, String name) async {
     await laden();
     final key = schluessel(welt, name);
-    if (besucht.value.contains(key)) return 0;
+    if (istBesucht(welt, name)) return 0;
     final prefs = await SharedPreferences.getInstance();
     besucht.value = {...besucht.value, key};
     await prefs.setStringList(_kBesucht, besucht.value.toList());

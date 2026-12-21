@@ -41,15 +41,6 @@ class TieferThema {
 
 const _anzahlNachbarn = 4;
 
-AktenThema? _akte(String id) {
-  for (final b in alleAktenBereiche) {
-    for (final t in b.themen) {
-      if (t.id == id) return t;
-    }
-  }
-  return null;
-}
-
 String _anfang(String text) {
   final plain = text
       .replaceAll(RegExp(r'^#.*$', multiLine: true), '')
@@ -73,7 +64,7 @@ TieferThema tieferFuerArtikel({
   if (originale.isEmpty) {
     for (final v in beilage.weiter) {
       if (!v.ziel.startsWith('akte:')) continue;
-      final akte = _akte(v.ziel.substring(5));
+      final akte = akteMitId(v.ziel.substring(5));
       if (akte == null || originaleFuer(akte.id).isEmpty) continue;
       originale = originaleFuer(akte.id);
       aus = akte.titel;

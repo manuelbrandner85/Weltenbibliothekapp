@@ -22,6 +22,7 @@ import '../cross_world_topics_service.dart';
 import '../live_room.dart' show worldNames;
 import '../unified_knowledge_service.dart';
 import 'app_suche.dart';
+import '../../widgets/vorhang_lektionen.dart' show weltDerLektion;
 import 'app_suche_live.dart';
 import 'app_suche_quellen.dart' show mitWelt, suchSeite;
 
@@ -40,7 +41,7 @@ List<SuchQuelle> netzQuellen() => [
       ),
       NetzQuelle(
         id: 'vorhang_modul',
-        name: 'Lektionen im Vorhang',
+        name: 'Lektionen in Vorhang und Energie',
         icon: Icons.school_rounded,
         frage: (q) => _module(
           'vorhang_modules',
@@ -202,6 +203,10 @@ Future<List<SuchTreffer>> _artikel(String q) async {
   ], q);
 }
 
+/// Lessons about the shadow stand in Energie.
+String _weltDesModuls(String welt, String code) =>
+    welt == 'vorhang' ? weltDerLektion(code).name : welt;
+
 Future<List<SuchTreffer>> _module(
   String tabelle,
   String welt,
@@ -225,12 +230,12 @@ Future<List<SuchTreffer>> _module(
         id: _s(r['module_code']),
         titel: _s(r['title']),
         untertitel: mitWelt(
-          welt,
+          _weltDesModuls(welt, _s(r['module_code'])),
           _s(r['subtitle']).isEmpty
               ? 'Lektion ${_s(r['module_code'])}'
               : _s(r['subtitle']),
         ),
-        welt: welt,
+        welt: _weltDesModuls(welt, _s(r['module_code'])),
         oeffnen: suchSeite(() => seite(_s(r['module_code']))),
       ),
   ], q);

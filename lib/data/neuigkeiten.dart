@@ -11,18 +11,42 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-22-01",
+      "titel": "Alles am richtigen Platz",
+      "items": [
+        {
+          "titel": "Vier Welten, vier Fragen",
+          "was": "Materie: Was ist wirklich geschehen? Vorhang: Wer lenkt im Verborgenen? Ursprung: Woher kommt alles? Energie: Was übst du selbst? Akten, Artikel, Karten und Videos sind danach neu sortiert.",
+          "wo": "In allen vier Welten",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Alte Kulturen und Bewusstsein",
+          "was": "Zeitleiste, alte Texte, vergessenes Wissen und versunkene Welten liegen jetzt an einem Ort. Daneben die Versuche mit dem Geist.",
+          "wo": "Ursprung, Start",
+          "foto": "ursprung_zeitleiste"
+        },
+        {
+          "titel": "Spirit mit klaren Gruppen",
+          "was": "Heilung, Rituale, Orte und Reisen: So findest du dein Werkzeug schneller. Atemübungen und Schattenarbeit gehören jetzt auch zur Energie. Was du gespeichert hast, bleibt.",
+          "wo": "Energie, Start",
+          "foto": "ursprung_atem"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-04",
       "titel": "Neue Akten",
       "items": [
         {
           "titel": "Erst geleugnet, dann bestätigt",
           "was": "21 Fälle, die Regierungen und Firmen abstritten und später selbst zugaben. Mit Datum, Papieren und Bildern.",
-          "wo": "Vorhang, Akten",
+          "wo": "Materie, Akten",
           "foto": "materie_faelle"
         },
         {
           "titel": "Schattenregierung und Eliten-Treffen",
-          "was": "Gladio, Bilderberg, Bohemian Grove und die Netze im Hintergrund. Dazu 11. September und Gedankenkontrolle.",
+          "was": "Gladio, Bilderberg, Bohemian Grove und die Netze im Hintergrund. Dazu die Gedankenkontrolle.",
           "wo": "Vorhang, Akten",
           "foto": "vorhang_lobby"
         },
@@ -52,7 +76,7 @@ const neuigkeitenJson = r'''
         },
         {
           "titel": "Verborgenes Wissen und Rituale",
-          "was": "Geheime Versuche mit dem Geist, unterdrückte Heilmethoden und 14 Mystiker. Dazu dein Altar, Räuchern, Sigillen und Lenormand-Karten.",
+          "was": "14 Mystiker, dein Altar, Räuchern, Sigillen und Lenormand-Karten.",
           "wo": "Energie, Spirit",
           "foto": "ursprung_gateway"
         }

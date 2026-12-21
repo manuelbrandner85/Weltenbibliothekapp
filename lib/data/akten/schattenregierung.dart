@@ -215,7 +215,7 @@ const schattenregierungBereich = AktenBereich(
   hinweis:
       'Kurze Karten zu Gladio, Iran-Contra und dem Church-Ausschuss stehen '
       'auch bei den Enthüllungen. Hier geht es tiefer. Die Bunker selbst '
-      'findest du bei den geheimen Orten.',
+      'findest du in der Welt Materie bei den geheimen Orten.',
   themen: [
     AktenThema(
       id: 'schattenregierung_gladio',

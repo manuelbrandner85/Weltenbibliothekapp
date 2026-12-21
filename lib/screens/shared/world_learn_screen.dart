@@ -1,4 +1,5 @@
-// Learning path of Vorhang and Ursprung: progress, next module, branches.
+// Learning path of Vorhang and Ursprung, and the lessons about one's own
+// shadow in Energie: progress, next module, branches.
 
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
@@ -68,24 +69,19 @@ class WorldModules {
     LektionFortschritt.instance.nachsenden().ignore();
     final userId = Supabase.instance.client.auth.currentUser?.id ??
         UnifiedProfileService.instance.userId;
-    final data = world == WBWorld.vorhang
-        ? await VorhangService.fetchModules(userId: userId)
-        : await UrsprungService.fetchModules(userId: userId);
+    final data = world == WBWorld.ursprung
+        ? await UrsprungService.fetchModules(userId: userId)
+        : await VorhangService.fetchModules(userId: userId);
     final raw = (data['branches'] as Map?) ?? const {};
-    return WorldModules._(
-      world,
-      {
-        for (final id in world == WBWorld.vorhang
-            ? vorhangBereiche.map((b) => b.id)
-            : _ursprung.map((b) => b.id))
-          id: [
-            for (final m in (raw[id] as List?) ?? const [])
-              if (m is Map) m.cast<String, dynamic>(),
-          ],
-      },
-      (data['total'] as num?)?.toInt() ?? 0,
-      (data['completed'] as num?)?.toInt() ?? 0,
-    );
+    return WorldModules.von(world, {
+      for (final id in world == WBWorld.ursprung
+          ? _ursprung.map((b) => b.id)
+          : _bereiche(world).map((b) => b.id))
+        id: [
+          for (final m in (raw[id] as List?) ?? const [])
+            if (m is Map) m.cast<String, dynamic>(),
+        ],
+    });
   }
 
   Iterable<WorldModule> get _all => _byBranch.values.expand((l) => l);
@@ -119,15 +115,18 @@ class WorldModules {
   }
 }
 
-Widget worldLesson(WBWorld world, String code) => world == WBWorld.vorhang
-    ? VorhangLessonScreen(moduleCode: code)
-    : UrsprungLessonScreen(moduleCode: code);
+List<VorhangBereich> _bereiche(WBWorld world) =>
+    world == WBWorld.energie ? schattenBereiche : vorhangBereiche;
+
+Widget worldLesson(WBWorld world, String code) => world == WBWorld.ursprung
+    ? UrsprungLessonScreen(moduleCode: code)
+    : VorhangLessonScreen(moduleCode: code);
 
 class WorldLearnScreen extends StatefulWidget {
   const WorldLearnScreen(
       {super.key, required this.world, this.footer, this.laden});
 
-  /// Vorhang or Ursprung.
+  /// Vorhang or Ursprung, or Energie for the lessons about the shadow.
   final WBWorld world;
   final Widget? footer;
 
@@ -180,7 +179,7 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
     final modules = _modules;
     return WBSubPage(
       world: widget.world,
-      title: 'Lernen',
+      title: widget.world == WBWorld.energie ? 'Schattenarbeit' : 'Lernen',
       onRefresh: _load,
       children: [
         if (modules != null)
@@ -334,6 +333,8 @@ class _WorldLearnScreenState extends State<WorldLearnScreen> {
           lektionen: modules._byBranch,
           oeffnen: _openLesson,
           offen: modules.nextBranch,
+          bereiche: _bereiche(widget.world),
+          world: widget.world,
         ),
       if (widget.world == WBWorld.ursprung) ...[
         const SizedBox(height: 12),

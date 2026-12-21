@@ -12,6 +12,7 @@ import '../../../data/unseen_archive.dart';
 import '../../../data/vorhang/raetsel.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/karten/karten_ort_seite.dart';
+import '../../energie/verborgene_lehren/nahtod_screen.dart';
 import '../../materie/ufo_sightings_screen.dart';
 import '../../shared/akten/akten_screen.dart';
 import 'unseen_archive_screen.dart';
@@ -142,8 +143,15 @@ List<UnseenGruppe> unseenGruppen() {
           'Was geschah und welche Versionen es gibt', unseenCases,
           arten: unseenFallArten),
       for (final b in raetselBereiche)
-        seite(Icons.article_outlined, b.titel, b.kurz,
-            AktenBereichScreen(world: WBWorld.vorhang, bereich: b),
+        // The sightings belong to Materie, from here a way leads there.
+        seite(
+            Icons.article_outlined,
+            b.titel,
+            b.id == raetselUfo.id ? '${b.kurz}, in Materie' : b.kurz,
+            AktenBereichScreen(
+                world:
+                    b.id == raetselUfo.id ? WBWorld.materie : WBWorld.vorhang,
+                bereich: b),
             foto: b.foto),
       for (final (name, label, sub) in _materieFaelle)
         UnseenWeg(
@@ -157,6 +165,12 @@ List<UnseenGruppe> unseenGruppen() {
     UnseenGruppe('Tod und Bewusstsein', 'Ist da mehr als der Körper?', [
       list('irrlicht', Icons.nights_stay, 'Nahtod',
           'Berichte und große Studien', unseenNearDeath),
+      way(
+          'irrlicht',
+          Icons.auto_stories,
+          'Nahtod-Archiv',
+          'Alte Berichte von Platon bis zu den Kliniken von heute',
+          const NahtodArchivScreen()),
       seite(
           Icons.article,
           'Neue Nahtod-Studien',

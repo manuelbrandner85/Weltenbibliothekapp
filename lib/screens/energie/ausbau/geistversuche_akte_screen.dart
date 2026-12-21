@@ -28,7 +28,7 @@ class GeistAkteScreen extends StatelessWidget {
       scope: 'spirit_tools',
       page: true,
       child: WBSubPage(
-        world: WBWorld.energie,
+        world: WBWorld.ursprung,
         title: v.titel.split(':').first,
         children: [
           Text(v.wann, style: const TextStyle(color: lehrGold, fontSize: 14)),
@@ -43,7 +43,7 @@ class GeistAkteScreen extends StatelessWidget {
           const SizedBox(height: 10),
           Text(v.kurz, style: lehrText),
           const SizedBox(height: 14),
-          AktenBildKarte(WBWorld.energie, v.bild),
+          AktenBildKarte(WBWorld.ursprung, v.bild),
           const WissenTitel('Was geschah'),
           for (final t in v.erzaehlung)
             Padding(
@@ -74,7 +74,7 @@ class GeistAkteScreen extends StatelessWidget {
             for (final b in gatewaySeiten)
               Padding(
                 padding: const EdgeInsets.only(bottom: 14),
-                child: AktenBildKarte(WBWorld.energie, b),
+                child: AktenBildKarte(WBWorld.ursprung, b),
               ),
           ],
           const WissenTitel('Zwei Versionen'),

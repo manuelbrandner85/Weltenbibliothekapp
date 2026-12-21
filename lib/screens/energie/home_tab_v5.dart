@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'verborgene_lehren/verborgene_lehren_screen.dart';
-import '../../data/akten/akten_katalog.dart';
 import '../../data/moon_day_advice.dart';
 import '../../data/raunaechte.dart';
 import '../../services/moon_calculator.dart';
@@ -10,9 +9,9 @@ import '../../services/tabbar_service.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
-import '../shared/akten/akten_screen.dart';
 import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/welt_live_chat_screen.dart';
+import '../shared/world_learn_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import 'energie_day_screen.dart';
@@ -123,19 +122,18 @@ class _EnergieHomeTabV5State extends State<EnergieHomeTabV5> {
           onTap: _openSpirit,
         ),
         WBWay(
-          photo: wbToolPhoto('ursprung_realitaet'),
-          icon: Icons.psychology_outlined,
-          label: 'Bewusstsein',
-          sub: 'Simulation, Höhle, Stimmen im Rauschen',
-          onTap: () => _go(AktenBereichScreen(
-              world: WBWorld.energie, bereich: aktenEnergie.first)),
-        ),
-        WBWay(
           photo: 'assets/images/spirit/hermetik.webp',
           icon: Icons.auto_stories,
           label: 'Verborgene Lehren',
-          sub: 'Geheime Schriften, Mysterien, Nahtod, Träume',
+          sub: 'Geheime Schriften, Mysterien, Träume, Samadhi',
           onTap: () => _go(const VerborgeneLehrenScreen()),
+        ),
+        WBWay(
+          photo: 'pages:energie/inneres_kind/kopf.webp',
+          icon: Icons.dark_mode_outlined,
+          label: 'Schattenarbeit',
+          sub: 'Lektionen zu deinen verborgenen Seiten',
+          onTap: () => _go(const WorldLearnScreen(world: WBWorld.energie)),
         ),
         WBWay(
           photo: wbToolPhoto('energie_gespeichert'),

@@ -186,8 +186,7 @@ const gvMkultra = GeistVersuch(
   ),
   erzaehlung: [
     'Bei MKUltra gab die CIA Menschen Drogen, oft ohne dass sie es wussten. '
-        'Diese dunkle Geschichte steht ausführlich im Aktenschrank dieser '
-        'App.',
+        'Diese dunkle Geschichte steht ausführlich in der Welt Vorhang bei der Gedankenkontrolle.',
     'Weniger bekannt ist Teilprojekt 136. Im August 1961 bewilligte die '
         'technische Abteilung Geld für einen Forscher, der den Zusammenhang '
         'zwischen Persönlichkeit und außersinnlicher Wahrnehmung untersuchen '
@@ -262,7 +261,7 @@ const gvMkultra = GeistVersuch(
   tun: 'Achte heute einmal darauf, wer um deine Aufmerksamkeit wirbt. Und '
       'entscheide selbst, wem du sie gibst.',
   wege: [
-    HeilWeg('MKUltra im Aktenschrank', 'akte:massenlenkung_mkultra'),
+    HeilWeg('MKUltra in den Akten', 'akte:massenlenkung_mkultra'),
   ],
   quellen: [
     AktenQuelle('Akte zu Teilprojekt 136', '$_arch$_mk136'),

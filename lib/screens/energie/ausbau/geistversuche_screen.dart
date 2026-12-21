@@ -27,7 +27,7 @@ Future<void> oeffneGvUebung(BuildContext context, GvUebung u) =>
       MaterialPageRoute<void>(
         builder: (_) => switch (u) {
           GvUebung.fernwahrnehmung =>
-            const RvTrainerScreen(world: WBWorld.energie),
+            const RvTrainerScreen(),
           GvUebung.gateway => const GatewayRoomScreen(),
           GvUebung.gedanken => const GedankenScreen(),
           GvUebung.zufall => const ZufallScreen(),
@@ -94,7 +94,7 @@ class _GeistversucheScreenState extends State<GeistversucheScreen> {
         scope: 'spirit_tools',
         page: true,
         child: WBSubPage(
-          world: WBWorld.energie,
+          world: WBWorld.ursprung,
           title: 'Geheime Versuche mit dem Geist',
           children: [
             const UebungsBild('energie/geistversuche/kopf.webp',

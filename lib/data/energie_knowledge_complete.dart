@@ -1219,7 +1219,7 @@ Schwierig wird es, wenn man andere damit bewertet. „Du schwingst niedrig“ hi
   ),
   KnowledgeEntry(
     id: 'ene_042',
-    world: 'energie',
+    world: 'ursprung',
     title: 'Robert Monroe und das Gateway-Programm',
     description:
         'Töne im Kopfhörer, die das Bewusstsein öffnen sollen. Sogar die '
@@ -1248,7 +1248,7 @@ Nimm Kopfhörer, stell sie leise und leg dich ungestört hin. Erwarte nichts Bes
   ),
   KnowledgeEntry(
     id: 'ene_043',
-    world: 'energie',
+    world: 'ursprung',
     title: 'Fernwahrnehmung: Die Seher der Geheimdienste',
     description:
         'Über 20 Jahre bezahlten US-Behörden Menschen dafür, Orte mit dem '
@@ -1286,7 +1286,7 @@ In unserem Übungsbereich kannst du es mit verdeckten Bildern versuchen. Schreib
   ),
   KnowledgeEntry(
     id: 'ene_044',
-    world: 'energie',
+    world: 'vorhang',
     title: 'Nahtoderfahrungen',
     description:
         'Menschen, deren Herz stillstand, erzählen von Licht, Frieden und '

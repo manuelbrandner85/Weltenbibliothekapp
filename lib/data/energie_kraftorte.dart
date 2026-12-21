@@ -19,7 +19,7 @@ final List<EnergieLocationDetail> allEnergieLocations = [
     ],
     description: 'Steinkreis in England, zur Sonnenwende ausgerichtet',
     detailedInfo:
-        'Zur Sommersonnenwende geht die Sonne von der Mitte des Kreises aus gesehen neben dem Fersenstein auf. Zur Wintersonnenwende versinkt sie auf der Gegenseite. Das haben die Erbauer vor rund 4500 Jahren bewusst so angelegt. Noch heute kommen Tausende Menschen zu diesen Tagen hierher.\n\nWer an Ley-Linien glaubt, sieht in Stonehenge einen ihrer wichtigsten Knoten. Die Idee stammt von Alfred Watkins. Er bemerkte 1921, dass alte Kirchen, Hügel und Steine in England oft auf geraden Linien liegen, und dachte an alte Handelswege. Erst in den 1960er-Jahren wurden daraus Linien voller Kraft. Forscher haben nachgerechnet: Auf einer Karte mit so vielen alten Orten ergeben sich solche Reihen auch durch Zufall.\n\nWie die Steine hierherkamen und wer sie aufstellte, liest du auf der Karte der Materie.',
+        'Zur Sommersonnenwende geht die Sonne von der Mitte des Kreises aus gesehen neben dem Fersenstein auf. Zur Wintersonnenwende versinkt sie auf der Gegenseite. Das haben die Erbauer vor rund 4500 Jahren bewusst so angelegt. Noch heute kommen Tausende Menschen zu diesen Tagen hierher.\n\nWer an Ley-Linien glaubt, sieht in Stonehenge einen ihrer wichtigsten Knoten. Die Idee stammt von Alfred Watkins. Er bemerkte 1921, dass alte Kirchen, Hügel und Steine in England oft auf geraden Linien liegen, und dachte an alte Handelswege. Erst in den 1960er-Jahren wurden daraus Linien voller Kraft. Forscher haben nachgerechnet: Auf einer Karte mit so vielen alten Orten ergeben sich solche Reihen auch durch Zufall.\n\nWie die Steine hierherkamen und wer sie aufstellte, liest du auf der Karte des Ursprungs.',
     position: const LatLng(51.1789, -1.8262),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -44,7 +44,6 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Stonehenge - England',
     ],
     auch: const [
-      'materie|Stonehenge Megalithen',
       'ursprung|Stonehenge',
     ],
   ),
@@ -76,7 +75,6 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Gizeh-Pyramiden - Ägypten',
     ],
     auch: const [
-      'materie|Große Pyramide von Gizeh',
       'ursprung|Gizeh und seine offenen Fragen',
     ],
   ),
@@ -459,7 +457,6 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Göbekli Tepe - Türkei',
     ],
     auch: const [
-      'materie|Göbekli Tepe - Ältester Tempel',
       'ursprung|Göbekli Tepe',
     ],
   ),
@@ -610,7 +607,7 @@ final List<EnergieLocationDetail> allEnergieLocations = [
     name: 'Nazca-Linien',
     description: 'Kolibri, Affe und Spinne im Wüstenboden',
     detailedInfo:
-        'Die Linien wurden begangen. An ihren Enden fanden Forscher zerbrochene Gefäße und Reste von Meeresmuscheln, die mit dem Regen verbunden waren. Viele Figuren bestehen aus einem einzigen Strich, der sich nie kreuzt. Man konnte sie also ablaufen wie ein Labyrinth, vielleicht als Gebet um Wasser.\n\nMaria Reiche aus Dresden widmete den Linien ihr Leben. Sie fegte sie mit dem Besen frei, vermaß sie und vertrieb Autos aus der Ebene. Ihr verdanken wir, dass es sie noch gibt.\n\nErich von Däniken sah in den langen Streifen Landebahnen für Besucher aus dem All. Der weiche Boden würde kein Fahrzeug tragen. Als Linien der Kraft deuten sie Menschen aus der neuen spirituellen Bewegung. Die Geschichte der Entdeckung steht auf der Karte der Materie.',
+        'Die Linien wurden begangen. An ihren Enden fanden Forscher zerbrochene Gefäße und Reste von Meeresmuscheln, die mit dem Regen verbunden waren. Viele Figuren bestehen aus einem einzigen Strich, der sich nie kreuzt. Man konnte sie also ablaufen wie ein Labyrinth, vielleicht als Gebet um Wasser.\n\nMaria Reiche aus Dresden widmete den Linien ihr Leben. Sie fegte sie mit dem Besen frei, vermaß sie und vertrieb Autos aus der Ebene. Ihr verdanken wir, dass es sie noch gibt.\n\nErich von Däniken sah in den langen Streifen Landebahnen für Besucher aus dem All. Der weiche Boden würde kein Fahrzeug tragen. Als Linien der Kraft deuten sie Menschen aus der neuen spirituellen Bewegung. Die Geschichte der Entdeckung steht auf der Karte des Ursprungs.',
     position: const LatLng(-14.7390, -75.1299),
     category: EnergieCategory.leyLines,
     keywords: const [
@@ -633,7 +630,6 @@ final List<EnergieLocationDetail> allEnergieLocations = [
       'Nazca-Linien - Peru',
     ],
     auch: const [
-      'materie|Nazca-Linien - Peru',
       'ursprung|Nazca-Linien',
     ],
   ),

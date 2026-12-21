@@ -1,6 +1,7 @@
 import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/utils/wb_error_text.dart';
 import '../../services/wissen_service.dart' show WissenOrt;
+import '../../widgets/vorhang_lektionen.dart' show weltDerLektion;
 import '../../widgets/wissen/lese_begleiter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:async';
@@ -54,6 +55,8 @@ class VorhangLessonScreen extends StatefulWidget {
 }
 
 class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
+  WBWorld get _welt => weltDerLektion(widget.moduleCode);
+
   static const _gold = Color(0xFFFFDE66);
   static const _bgBlack = Color(0xFF000000);
   static const _surface = Color(0xFF0F0809);
@@ -244,11 +247,11 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
     return DefaultTabController(
       length: 6,
       child: WBScaffold(
-        world: WBWorld.vorhang,
+        world: _welt,
         extendBodyBehindAppBar: true,
         backgroundColor: _bgBlack,
         appBar: WBGlassAppBar(
-          world: WBWorld.vorhang,
+          world: _welt,
           title: _module != null ? '${_module!['title']}' : 'Lektion',
           leading: IconButton(
             tooltip: 'Zurück',
@@ -293,7 +296,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         ),
         body: SafeArea(
           child: _loading
-              ? const WBLoading(world: WBWorld.vorhang)
+              ? WBLoading(world: _welt)
               : _error != null
                   ? _buildError()
                   : _module == null
@@ -479,7 +482,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             // Collapsible TOC
             Container(
               decoration: WBBoxDecoration(
-                world: WBWorld.vorhang,
+                world: _welt,
                 borderRadius: BorderRadius.circular(12),
                 color: _gold.withValues(alpha: 0.05),
                 border: Border.all(color: _gold.withValues(alpha: 0.2)),
@@ -601,7 +604,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         Container(
           padding: const EdgeInsets.all(20),
           decoration: WBBoxDecoration(
-            world: WBWorld.vorhang,
+            world: _welt,
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -650,7 +653,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: WBBoxDecoration(
-                  world: WBWorld.vorhang,
+                  world: _welt,
                   color: _gold.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: _gold.withValues(alpha: 0.25)),
@@ -706,7 +709,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: WBBoxDecoration(
-            world: WBWorld.vorhang,
+            world: _welt,
             borderRadius: BorderRadius.circular(14),
             color: _surface.withValues(alpha: 0.6),
             border: Border.all(color: _gold.withValues(alpha: 0.3)),
@@ -755,7 +758,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: WBBoxDecoration(
-                    world: WBWorld.vorhang,
+                    world: _welt,
                     color: _quizPassed
                         ? const Color(0xFF1B5E20).withValues(alpha: 0.4)
                         : const Color(0xFF8B0000).withValues(alpha: 0.4),
@@ -821,7 +824,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         // Questions
         for (var i = 0; i < questions.length; i++)
           FrageKarte(
-            world: WBWorld.vorhang,
+            world: _welt,
             farbe: _gold,
             nummer: i + 1,
             frage: questions[i],
@@ -937,9 +940,9 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         ),
         const SizedBox(height: 8),
         if (_loadingVideos)
-          const Padding(
-            padding: EdgeInsets.all(32),
-            child: WBLoading(world: WBWorld.vorhang),
+          Padding(
+            padding: const EdgeInsets.all(32),
+            child: WBLoading(world: _welt),
           )
         else if (_videos.isEmpty)
           Padding(
@@ -984,7 +987,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
         child: Container(
           margin: const EdgeInsets.only(bottom: 12),
           decoration: WBBoxDecoration(
-            world: WBWorld.vorhang,
+            world: _welt,
             borderRadius: BorderRadius.circular(12),
             color: _surface.withValues(alpha: 0.5),
             border: Border.all(color: _gold.withValues(alpha: 0.18)),
@@ -1016,7 +1019,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
                       ),
                       Container(
                         decoration: WBBoxDecoration(
-                          world: WBWorld.vorhang,
+                          world: _welt,
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
@@ -1225,7 +1228,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: WBBoxDecoration(
-                world: WBWorld.vorhang,
+                world: _welt,
                 borderRadius: BorderRadius.circular(12),
                 color: _gold.withValues(alpha: 0.06),
                 border: Border.all(color: _gold.withValues(alpha: 0.25)),
@@ -1246,7 +1249,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
             ),
           ),
         if (showMeta)
-          LektionBild(world: WBWorld.vorhang, code: widget.moduleCode),
+          LektionBild(world: _welt, code: widget.moduleCode),
         // Theory-only: reading time + collapsible table of contents.
         if (showMeta) _buildTheoryMeta(text),
         ..._richTextBloecke(text),

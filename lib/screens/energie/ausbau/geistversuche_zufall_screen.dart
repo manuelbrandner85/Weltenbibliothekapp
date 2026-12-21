@@ -102,7 +102,7 @@ class _ZufallScreenState extends State<ZufallScreen> {
         scope: 'spirit_tools',
         page: true,
         child: WBSubPage(
-          world: WBWorld.energie,
+          world: WBWorld.ursprung,
           title: 'Den Zufall lenken',
           children: [
             const Text(
@@ -166,7 +166,7 @@ class _ZufallScreenState extends State<ZufallScreen> {
   Widget _ergebnis(ZufallsLauf l) {
     final b = ZufallsBilanz.aus([l]);
     return WBPanel(
-      world: WBWorld.energie,
+      world: WBWorld.ursprung,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

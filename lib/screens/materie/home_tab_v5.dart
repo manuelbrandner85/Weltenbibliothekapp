@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../data/akten/akten_katalog.dart';
-import '../../data/erklaert/netzwerke.dart';
 import '../../data/tresor/tresor_look.dart';
 import '../../data/tresor/tresor_modell.dart';
 import '../../services/ambient_service.dart';
@@ -12,12 +11,11 @@ import '../../widgets/wb/wb_photo_tile.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../mein_wissen/themen_wache_screen.dart';
 import '../shared/akten/akten_screen.dart';
-import '../shared/erklaert/erklaert_screen.dart';
 import '../shared/versiegelt/versiegelte_akte_screen.dart';
 import '../shared/world_news_screen.dart';
 import '../shared/world_saved_screen.dart';
 import '../vorhang/tools/power_tools.dart';
-import '../vorhang/vorhang_map_tab.dart';
+import '../vorhang/wissen/wissen_seiten.dart';
 import 'kaninchenbau/kaninchenbau_screen.dart';
 import 'recherche_tief/tiefer_graben_screen.dart';
 import 'tools/osint_tools_hub.dart';
@@ -202,18 +200,10 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
                 ),
                 WBWay(
                   photo: wbToolPhoto('vorhang_netzwerke'),
-                  icon: Icons.hub_outlined,
-                  label: 'Machtkarte',
-                  sub: 'Denkfabriken, Banken, Medien und ihre Verbindungen',
-                  onTap: () => _go(const MachtkarteScreen()),
-                ),
-                WBWay(
-                  photo: wbToolPhoto('materie_power_network'),
                   icon: Icons.groups,
-                  label: 'Netzwerke der Macht',
-                  sub: 'Runden, Stiftungen und wem die Medien gehören',
-                  onTap: () => _go(const ErklaertBereichScreen(
-                      world: WBWorld.materie, bereich: netzwerkeBereich)),
+                  label: 'Treffen der Mächtigen',
+                  sub: 'Machtkarte und Netzwerke, in der Welt Vorhang',
+                  onTap: () => _go(const VorhangAktenScreen()),
                 ),
               ],
             ),
@@ -230,7 +220,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           photo: wbToolPhoto('materie_faelle'),
           icon: Icons.article_outlined,
           label: 'Akten',
-          sub: 'Geheime Orte, Medizin, Tesla, Deutschland',
+          sub: '11. September, Deutschland, Medizin, UFOs',
           onTap: () => _go(const AktenUebersichtScreen(
               world: WBWorld.materie, title: 'Akten', bereiche: aktenMaterie)),
         ),

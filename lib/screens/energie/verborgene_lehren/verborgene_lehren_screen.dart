@@ -2,7 +2,9 @@
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/akten/energie_wege.dart';
 import '../../../data/verborgene_lehren/bilder.dart';
+import '../../shared/akten/akten_screen.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../shared/erklaert/erklaert_screen.dart' show BildZeile;
@@ -11,7 +13,6 @@ import 'geheimlehren_screen.dart';
 import 'lehr_bausteine.dart';
 import 'meister_screen.dart';
 import 'mysterien_screen.dart';
-import 'nahtod_screen.dart';
 import 'traumwissen_screen.dart';
 
 class VerborgeneLehrenScreen extends StatelessWidget {
@@ -45,9 +46,9 @@ class VerborgeneLehrenScreen extends StatelessWidget {
         ),
         BildZeile(
           titel: 'Selbstversuch nach Geheimakte',
-          unter: 'Fernwahrnehmung blind testen, Treffer gegen Zufall',
+          unter: 'Fernwahrnehmung blind testen, in der Welt Ursprung',
           bild: 'verborgen/ziele/z01.webp',
-          onTap: () => go(const RvTrainerScreen(world: WBWorld.energie)),
+          onTap: () => go(const RvTrainerScreen()),
         ),
         BildZeile(
           titel: 'Traumwissen der Völker',
@@ -56,16 +57,17 @@ class VerborgeneLehrenScreen extends StatelessWidget {
           onTap: () => go(const TraumwissenScreen()),
         ),
         BildZeile(
-          titel: 'Nahtod-Archiv',
-          unter: 'Berichte von Platon bis zu den Kliniken von heute',
-          bild: bildNahtodBosch.datei,
-          onTap: () => go(const NahtodArchivScreen()),
-        ),
-        BildZeile(
           titel: 'Vergessene Meister',
           unter: 'Mystikerinnen und Mystiker in eigenen Worten',
           bild: bildMeisterHalladsch.datei,
           onTap: () => go(const MeisterListeScreen()),
+        ),
+        BildZeile(
+          titel: energieWegeBereich.titel,
+          unter: energieWegeBereich.kurz,
+          bild: energieWegeBereich.themen.first.titelbild?.datei ?? '',
+          onTap: () => go(const AktenBereichScreen(
+              world: WBWorld.energie, bereich: energieWegeBereich)),
         ),
       ],
     );

@@ -139,7 +139,9 @@ export const WISSEN_QUELLEN = [
     tabelle: 'vorhang_modules',
     abfrage: 'select=*&order=module_code',
     docs: (r) => [{
-      id: String(r.module_code || r.id), welt: 'vorhang',
+      id: String(r.module_code || r.id),
+      // The lessons about the shadow are shown in Energie.
+      welt: r.branch === 'Schattenarbeit' ? 'energie' : 'vorhang',
       titel: `${r.module_code ? `${r.module_code}: ` : ''}${r.title || ''}`,
       text: [r.subtitle, r.theory_content, r.case_study, r.exercise_description].filter(Boolean).join('\n\n'),
       ort: { art: 'vorhang_modul', code: String(r.module_code || '') }, url: null,

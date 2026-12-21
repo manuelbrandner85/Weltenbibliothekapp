@@ -13,11 +13,14 @@ import '../../data/buecher/buch_katalog.dart';
 import '../../data/crystal_library.dart';
 import '../../data/erklaert/enthuellungen.dart';
 import '../../data/erklaert/erklaert_katalog.dart';
+import '../../data/erklaert/erklaert_modell.dart';
+import '../../data/erklaert/netzwerke.dart';
 import '../../data/lehre/lehre_katalog.dart';
 import '../../data/mantras_extended.dart';
 import '../../data/mudras.dart';
 import '../../data/symbole/symbol_lexikon.dart';
 import '../../data/tarot_minor_arcana.dart';
+import '../../data/karten_umzug.dart';
 import '../../data/unified_map_data.dart';
 import '../../data/unseen_archive.dart';
 import '../../data/unseen_world.dart';
@@ -60,7 +63,23 @@ import 'app_suche_werkzeuge.dart';
 import '../wissensraum/wissensraum_suche.dart';
 
 /// The search of the app. Lists are built on the first search.
-final AppSuche appSuche = AppSuche(List.unmodifiable(_baueQuellen()));
+final AppSuche appSuche =
+    AppSuche(List.unmodifiable(_baueQuellen()), umgezogen: _umgezogen);
+
+/// Entries that were told twice or belong to another kind of content now.
+const _umgezogen = {
+  'werkzeug/energie/Selbstversuch nach Geheimakte':
+      'werkzeug/ursprung/Fernwahrnehmung',
+  'akte/akten_schrank/akten_schrank_bilderberg':
+      'akte/elitentreffen/elitentreffen_bilderberg',
+  'akte/recht/recht_grundgesetz': 'akte/deutschland/deutschland_grundgesetz',
+  'erklaert/netzwerke/bilderberg':
+      'akte/elitentreffen/elitentreffen_bilderberg',
+  'erklaert/netzwerke/davos': 'akte/elitentreffen/elitentreffen_davos',
+  'erklaert/netzwerke/bohemiangrove':
+      'akte/elitentreffen/elitentreffen_bohemian',
+  'erklaert/netzwerke/lecercle': 'akte/elitentreffen/elitentreffen_cercle',
+};
 
 String weltName(String welt) => worldNames[welt] ?? '';
 
@@ -72,6 +91,10 @@ String weltDerAkte(AktenBereich b) => aktenMaterie.contains(b)
         : aktenUrsprung.contains(b)
             ? 'ursprung'
             : 'vorhang';
+
+/// World of an area that explains something.
+String weltDerErklaerung(ErklaertBereich b) =>
+    b.id == netzwerkeBereich.id ? 'vorhang' : 'materie';
 
 SuchOeffner suchSeite(Widget Function() bauen) =>
     (context) => Navigator.of(context).push<void>(
@@ -297,7 +320,8 @@ List<SuchTreffer> _akten() => [
         ),
         for (final t in b.themen)
           SuchTreffer(
-            id: '${b.id}/${t.id}',
+            id: aktenKennung(b, t),
+            alteIds: ['${b.id}/${t.id}'],
             titel: t.titel,
             untertitel: mitWelt(weltDerAkte(b), 'Akte · ${t.kurz}'),
             welt: weltDerAkte(b),
@@ -325,25 +349,25 @@ List<SuchTreffer> _erklaert() => [
         SuchTreffer(
           id: b.id,
           titel: b.titel,
-          untertitel: mitWelt('materie', b.kurz),
-          welt: 'materie',
+          untertitel: mitWelt(weltDerErklaerung(b), b.kurz),
+          welt: weltDerErklaerung(b),
           worte: b.einleitung,
           oeffnen: suchSeite(
-              () => ErklaertBereichScreen(world: WBWorld.materie, bereich: b)),
+              () => ErklaertBereichScreen(world: weltAus(weltDerErklaerung(b)), bereich: b)),
         ),
         for (final t in b.themen)
           SuchTreffer(
             id: '${b.id}/${t.id}',
             titel: t.titel,
-            untertitel: mitWelt('materie', t.kurz),
-            welt: 'materie',
+            untertitel: mitWelt(weltDerErklaerung(b), t.kurz),
+            welt: weltDerErklaerung(b),
             worte: [
               b.titel,
               for (final a in t.abschnitte) '${a.titel} ${a.text}',
               for (final s in t.stationen) s.text,
             ].join(' '),
             oeffnen: suchSeite(() => ErklaertThemaScreen(
-                world: WBWorld.materie, bereich: b, thema: t)),
+                world: weltAus(weltDerErklaerung(b)), bereich: b, thema: t)),
           ),
       ],
       for (final e in enthuellungen)
@@ -461,6 +485,17 @@ List<SuchTreffer> _uebernatuerliches() {
   ];
 }
 
+/// Id of a place on the map where it stood before.
+String _alteOrtId(String schluessel) {
+  final i = schluessel.indexOf('|');
+  final ebene = switch (schluessel.substring(0, i)) {
+    // Only places of research moved away from Ursprung.
+    'ursprung' => MapLayers.forschung,
+    final w => MapLayers.forWorld(w),
+  };
+  return '${ebene.id}/${schluessel.substring(i + 1)}';
+}
+
 List<SuchTreffer> _orte() {
   final gesehen = <String>{};
   return [
@@ -468,7 +503,12 @@ List<SuchTreffer> _orte() {
       if (gesehen.add('${m.layerId}/${m.name}'))
         SuchTreffer(
           id: '${m.layerId}/${m.name}',
-          alteIds: [for (final n in m.alteNamen) '${m.layerId}/$n'],
+          alteIds: [
+            for (final n in m.alteNamen) '${m.layerId}/$n',
+            for (final k in kartenOrtFrueher(
+                MapLayers.byId(m.layerId).world, m.name))
+              _alteOrtId(k),
+          ],
           titel: m.name,
           untertitel:
               mitWelt(MapLayers.byId(m.layerId).world, 'Ort auf der Karte'),

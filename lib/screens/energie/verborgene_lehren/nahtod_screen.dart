@@ -29,10 +29,10 @@ class _NahtodArchivScreenState extends State<NahtodArchivScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.wb.palette(WBWorld.energie).primary;
+    final accent = context.wb.palette(WBWorld.vorhang).primary;
     final treffer = nahtodMit(_wahl);
     return WBSubPage(
-      world: WBWorld.energie,
+      world: WBWorld.vorhang,
       title: 'Nahtod-Archiv',
       children: [
         const Text(
@@ -117,7 +117,7 @@ class _Erklaerung extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: WBPanel(
-          world: WBWorld.energie,
+          world: WBWorld.vorhang,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -146,7 +146,7 @@ class NahtodHilfe extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => WBPanel(
-        world: WBWorld.energie,
+        world: WBWorld.vorhang,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -174,7 +174,7 @@ class NahtodBerichtScreen extends StatelessWidget {
     final bild = b.bild;
     final fund = b.fund;
     return WBSubPage(
-      world: WBWorld.energie,
+      world: WBWorld.vorhang,
       title: b.titel,
       children: [
         Text('${b.wann}, ${b.art}',
@@ -188,7 +188,7 @@ class NahtodBerichtScreen extends StatelessWidget {
         if (fund != null) OriginalKnopf.fund(fund, satz: b.zitat),
         if (b.weiter.isNotEmpty) LehrWeg('Das ganze Buch in der App', b.weiter),
         const SizedBox(height: 14),
-        if (bild != null) AktenBildKarte(WBWorld.energie, bild),
+        if (bild != null) AktenBildKarte(WBWorld.vorhang, bild),
         const WissenTitel('Was darin vorkommt'),
         for (final m in b.merkmale.entries)
           Padding(

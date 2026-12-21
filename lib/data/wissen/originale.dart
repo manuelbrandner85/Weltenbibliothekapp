@@ -1753,7 +1753,7 @@ const originale = <String, List<OriginalWerk>>{
         satz:
             'Bundestagsdrucksache 17/14602 zur Ausforschung der Telekommunikation.'),
   ],
-  'recht_grundgesetz': [
+  'deutschland_grundgesetz': [
     OriginalWerk(
         titel: 'Die Haager Landkriegsordnung von 1899 und 1907',
         herkunft: 'archive.org, amtliches Dokument',
@@ -1982,7 +1982,7 @@ const originale = <String, List<OriginalWerk>>{
         satz:
             'Henry Kissinger weckt den sowjetischen Botschafter: In wenigen Stunden beginne ein Krieg.'),
   ],
-  'akten_schrank_bilderberg': [
+  'elitentreffen_bilderberg': [
     OriginalWerk(
         titel: 'Bericht des ersten Bilderberg-Treffens, 1954',
         herkunft: 'archive.org, Konferenzbericht von 1954',

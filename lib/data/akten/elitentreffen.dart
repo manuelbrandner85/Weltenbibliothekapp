@@ -1,4 +1,7 @@
 import 'akten_modell.dart';
+import 'akten_schrank.dart';
+import 'elitentreffen_runden.dart';
+import 'geheimbuende.dart';
 
 const _biWiki = AktenQuelle(
   'Wikipedia (englisch): Bilderberg Meeting',
@@ -144,9 +147,7 @@ const elitentreffenBereich = AktenBereich(
       'Kalifornien: Hier liest du, wer sich dort trifft, was die Kritiker '
       'vermuten und was die Veranstalter selbst dazu sagen.',
   foto: 'assets/images/tools/vorhang_lobby.webp',
-  hinweis: 'Kurze Einführungen zu Bilderberg und Davos findest du auch bei den '
-      'erklärten Netzwerken und im Aktenschrank. Geheimbünde haben einen '
-      'eigenen Bereich.',
+  hinweis: 'Wo die Runden, Banken und Medienhäuser sitzen, zeigt die Machtkarte. Stiftungen und die Frage, wem die Medien gehören, findest du unter „Netzwerke der Macht“. Geheimbünde haben einen eigenen Bereich.',
   themen: [
     AktenThema(
       id: 'elitentreffen_bilderberg',
@@ -287,12 +288,15 @@ const elitentreffenBereich = AktenBereich(
             ),
           ],
         ),
+        ...bilderbergMappen,
+        ...rundeBilderberg,
       ],
       stationen: [
         AktenStation(
           '29. Mai 1954',
           'Erstes Treffen im Hotel De Bilderberg.',
         ),
+        AktenStation('September 1955', 'Treffen in Garmisch-Partenkirchen mit Themen von Atomwaffen bis zur europäischen Einigung.'),
         AktenStation(
           '1957',
           'Erstes Treffen in den USA, mit Geld der Ford-Stiftung.',
@@ -302,6 +306,7 @@ const elitentreffenBereich = AktenBereich(
           'Prinz Bernhard tritt nach der Lockheed-Affäre zurück, das '
               'Treffen fällt aus.',
         ),
+        AktenStation('Bis in die 1990er Jahre', 'Vor jedem Treffen gibt es eine Pressekonferenz, dann wird sie eingestellt.'),
         AktenStation(
           'November 2009',
           'Abendessen mit Herman Van Rompuy bei Brüssel.',
@@ -336,7 +341,7 @@ const elitentreffenBereich = AktenBereich(
             'freigegeben wird?',
         'Wer schlägt die Gäste vor, und wer lehnt sie ab?',
       ],
-      quellen: [_biOwn, _biWiki, _biSpook, _biNds, _biSwp, _biAcue],
+      quellen: [_biOwn, _biWiki, _biSpook, _biNds, _biSwp, _biAcue, ...bilderbergMappenQuellen],
     ),
     AktenThema(
       id: 'elitentreffen_davos',
@@ -463,6 +468,7 @@ const elitentreffenBereich = AktenBereich(
             ),
           ],
         ),
+        ...rundeDavos,
       ],
       stationen: [
         AktenStation(
@@ -647,6 +653,7 @@ const elitentreffenBereich = AktenBereich(
               'darum, ob er Frauen als Angestellte ablehnen darf.',
           quellen: [_boWiki, _boSpook, _boClub],
         ),
+        ...rundeBohemiangrove,
       ],
       stationen: [
         AktenStation(
@@ -1179,6 +1186,7 @@ const elitentreffenBereich = AktenBereich(
             ),
           ],
         ),
+        ...rundeLecercle,
       ],
       stationen: [
         AktenStation(
@@ -1227,5 +1235,6 @@ const elitentreffenBereich = AktenBereich(
       ],
       quellen: [_ceDe, _ceEn, _ceSpook, _cePow, _ceAit],
     ),
+    akteWeltordnung,
   ],
 );

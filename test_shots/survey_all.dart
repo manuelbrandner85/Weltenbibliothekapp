@@ -28,6 +28,7 @@ import 'package:weltenbibliothek/screens/energie/deine_muster_screen.dart' as ww
 import 'package:weltenbibliothek/screens/vorhang/quellen_muster_screen.dart' as ww2;
 import 'package:weltenbibliothek/screens/vorhang/symbol_ursprung_screen.dart' as ww3;
 import 'package:weltenbibliothek/data/akten/akten_katalog.dart' as ak1;
+import 'package:weltenbibliothek/screens/ursprung/alte_kulturen_screen.dart' as ak9;
 import 'package:weltenbibliothek/data/heilkunde/pflanzen.dart' as hk7;
 import 'package:weltenbibliothek/data/heilkunde/hausmittel.dart' as hk8;
 import 'package:weltenbibliothek/screens/energie/mudras_screen.dart' as hk9;
@@ -415,7 +416,9 @@ void main() {
     'unseen_legends': () => const LegendsScreen(),
     'unseen_same': () => SameBeingScreen(group: sameBeings.first),
     'unseen_world': () => const HauntedWorldScreen(),
-    'raetsel_ufo': () => ak2.AktenBereichScreen(world: lt.WBWorld.vorhang, bereich: ak1.aktenUebernatuerlich[1]),
+    'raetsel_ufo': () => ak2.AktenBereichScreen(
+        world: lt.WBWorld.materie,
+        bereich: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'raetsel_ufo')),
     'raetsel_wunder': () => ak2.AktenThemaScreen(world: lt.WBWorld.vorhang, thema: ak1.aktenUebernatuerlich[5].themen.first),
     'unseen_today': () => const EarthTodayScreen(),
     'unseen_magnet': () => const MagnetScreen(),
@@ -842,8 +845,8 @@ void main() {
     'botschaften': () => const vb2.BotschaftenScreen(ohneTor: true),
     'akten_vorhang': () => const ak2.AktenUebersichtScreen(
         world: lt.WBWorld.vorhang, title: 'Akten', bereiche: ak1.aktenVorhang),
-    'akten_ursprung': () => const ak2.AktenUebersichtScreen(
-        world: lt.WBWorld.ursprung, title: 'Akten', bereiche: ak1.aktenUrsprung),
+    'alte_kulturen': () => const ak9.AlteKulturenScreen(),
+    'ursprung_bewusstsein': () => const ak9.BewusstseinScreen(),
     'akten_fabelwesen': () => ak2.AktenBereichScreen(
         world: lt.WBWorld.vorhang, bereich: ak1.aktenUebernatuerlich.first),
     'akten_bewusstsein': () => ak2.AktenBereichScreen(
@@ -852,7 +855,7 @@ void main() {
         world: lt.WBWorld.vorhang,
         thema: ak1.aktenUebernatuerlich.first.themen.first),
     'artikel_mat_001': () => ar1.KnowledgeReaderMode(
-        world: 'materie',
+        world: 'vorhang',
         entry: ar2.UnifiedKnowledgeService.mitgelieferteArtikel
             .firstWhere((e) => e.id == 'mat_001')),
     'artikel_ene_049': () => ar1.KnowledgeReaderMode(
@@ -860,23 +863,32 @@ void main() {
         entry: ar2.UnifiedKnowledgeService.mitgelieferteArtikel
             .firstWhere((e) => e.id == 'ene_049')),
     'akten_geheime_orte': () => ak2.AktenBereichScreen(
-        world: lt.WBWorld.materie, bereich: ak1.aktenMaterie.first),
+        world: lt.WBWorld.materie,
+        bereich: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'geheime_orte')),
     'akten_thema_orte': () => ak2.AktenThemaScreen(
-        world: lt.WBWorld.materie, thema: ak1.aktenMaterie.first.themen.first),
+        world: lt.WBWorld.materie,
+        thema: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'geheime_orte').themen.first),
     'akten_thema_orden': () => ak2.AktenThemaScreen(
-        world: lt.WBWorld.vorhang, thema: ak1.aktenVorhang[1].themen.first),
+        world: lt.WBWorld.vorhang,
+        thema: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'geheimbuende').themen.first),
     'akten_tesla': () => ak2.AktenBereichScreen(
-        world: lt.WBWorld.materie, bereich: ak1.aktenMaterie[2]),
+        world: lt.WBWorld.materie,
+        bereich: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'tesla')),
     'akten_thema_pharma': () => ak2.AktenThemaScreen(
-        world: lt.WBWorld.materie, thema: ak1.aktenMaterie[1].themen.first),
+        world: lt.WBWorld.materie,
+        thema: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'pharma').themen.first),
     'akten_recht': () => ak2.AktenBereichScreen(
-        world: lt.WBWorld.vorhang, bereich: ak1.aktenVorhang[2]),
+        world: lt.WBWorld.materie,
+        bereich: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'recht')),
     'akten_deutschland': () => ak2.AktenBereichScreen(
-        world: lt.WBWorld.materie, bereich: ak1.aktenMaterie[3]),
+        world: lt.WBWorld.materie,
+        bereich: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'deutschland')),
     'akten_thema_rheinwiesen': () => ak2.AktenThemaScreen(
-        world: lt.WBWorld.materie, thema: ak1.aktenMaterie[3].themen[12]),
+        world: lt.WBWorld.materie,
+        thema: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'deutschland').themen[12]),
     'akten_schrank': () => ak2.AktenBereichScreen(
-        world: lt.WBWorld.vorhang, bereich: ak1.aktenVorhang[3]),
+        world: lt.WBWorld.materie,
+        bereich: ak1.alleAktenBereiche.firstWhere((b) => b.id == 'akten_schrank')),
     'botschaften_tor': () => vb2.BotschaftenScreen(geburt: () async => null),
     'botschaften_logen': () =>
         vb2.BotschaftKapitelScreen(kapitel: vb1.disneyKapitel[1]),

@@ -117,7 +117,7 @@ class _GedankenScreenState extends State<GedankenScreen> {
         child: WBSubPage(
           // A new step starts at the top of the page.
           key: ValueKey(_schritt),
-          world: WBWorld.energie,
+          world: WBWorld.ursprung,
           title: 'Gedanken übertragen',
           children: switch (_schritt) {
             GedankenSchritt.start => _start(),

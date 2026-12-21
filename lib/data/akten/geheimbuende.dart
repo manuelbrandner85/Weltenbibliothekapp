@@ -403,6 +403,285 @@ const _bGeheimbuende30 = AktenBild(
 );
 
 /// Secret societies: what is told and what edicts, trials and reports say.
+const akteSatanicPanic = AktenThema(
+  id: 'geheimbuende_panik',
+  titel: 'Die Satanic Panic',
+  zeit: '1980 bis 1994',
+  kurz: 'Zehntausende Vorwürfe und ein Bericht des FBI',
+  erzaehlt:
+      'In den 1980er Jahren berichteten Fernsehsendungen in den USA von '
+      'satanischen Kulten, die Kinder quälten und töteten. Am Anfang '
+      'stand 1980 das Buch einer Patientin und ihres Psychiaters, die '
+      'Erinnerungen in der Therapie wiedergefunden haben wollten. '
+      'Eltern, Therapeuten und manche Polizisten hielten die Berichte '
+      'für wahr, weil viele Kinder Ähnliches erzählten. Sie fragten, '
+      'warum sich so viele Menschen dasselbe ausdenken sollten. Andere '
+      'sprechen heute von einer modernen Hexenjagd. Bis in die Gegenwart '
+      'tauchen dieselben Bilder in neuen Erzählungen auf.',
+  unterlagen: 'Der FBI-Beamte Kenneth Lanning befasste sich elf Jahre lang '
+      'hauptberuflich mit sexueller Gewalt gegen Kinder. Im Januar 1992 '
+      'schrieb er, für organisierte satanische Kulte, die Tausende '
+      'Menschen töten, gebe es wenig oder keine bestätigenden Hinweise. '
+      'Zugleich betonte er, dass sexuelle Gewalt gegen Kinder häufig ist '
+      'und dass einzelne Täter Rituale als Drohung benutzen. Eine '
+      'Untersuchung für das Nationale Zentrum gegen Kindesmissbrauch '
+      'prüfte rund 12.000 Vorwürfe und fand Einzeltäter und Paare, aber '
+      'keinen vernetzten Kult. Der größte Prozess, der Fall der '
+      'McMartin-Vorschule in Kalifornien, dauerte sieben Jahre und '
+      'kostete 15 Millionen Dollar. Er endete 1990 ohne eine einzige '
+      'Verurteilung. Wer selbst Gewalt erlebt hat oder sich um ein Kind '
+      'sorgt, erreicht in Deutschland kostenlos das Hilfe-Telefon '
+      'Sexueller Missbrauch unter 0800 22 55 530.',
+  titelbild: AktenBild(
+    datei: 'akten/geheimbuende_20.webp',
+    breite: 764,
+    hoehe: 953,
+    text: 'Deckblatt des Leitfadens von Kenneth Lanning, Januar 1992.',
+    herkunft: 'FBI, 1992, gemeinfrei',
+    url: 'https://www.ojp.gov/pdffiles1/Digitization/136592NCJRS.pdf',
+  ),
+  stationen: [
+    AktenStation(
+      '1980',
+      'Ein Buch über wiedergefundene Erinnerungen löst die Debatte aus.',
+    ),
+    AktenStation(
+      'September 1983',
+      'Die Polizei in Manhattan Beach schreibt nach einer Anzeige an die '
+          'Eltern der Vorschule und bittet sie, ihre Kinder zu befragen.',
+    ),
+    AktenStation(
+      'Frühjahr 1984',
+      'Eine Beratungsstelle meldet 360 betroffene Kinder. Sieben '
+          'Beschäftigte werden angeklagt.',
+    ),
+    AktenStation(
+      '1987 bis 1990',
+      'Zwei Hauptverfahren. Alle Anklagepunkte enden mit Freispruch oder '
+          'Einstellung.',
+    ),
+    AktenStation(
+      'Januar 1992',
+      'Lannings Leitfaden erscheint an der FBI-Akademie in Quantico.',
+    ),
+    AktenStation(
+      '1994',
+      'Die Untersuchung der 12.000 Vorwürfe wird bekannt.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Wie die Kinder befragt wurden',
+      'Die Gespräche wurden gefilmt. Ein Psychologe sah sich die '
+          'Aufnahmen für das Gericht an und nannte die Methode lenkend und '
+          'drängend. Die Erwachsenen hätten vorgegeben, worum es geht. Viele '
+          'Kinder nahmen ihre Aussagen später zurück. Der Fall hat '
+          'verändert, wie Kinder in solchen Verfahren befragt werden.',
+      quellen: [
+        _saMc,
+      ],
+    ),
+    AktenAbschnitt(
+      'Was Lanning Ermittlern riet',
+      'Er empfahl, zuzuhören und jede Aussage ernst zu nehmen, aber jede '
+          'einzeln zu prüfen. Zwischen „alles ist wahr“ und „alles ist '
+          'gelogen“ liege viel: Ängste, Missverständnisse, Täuschung durch '
+          'Täter und Einfluss von Befragern. Er warnte, dass echte Täter '
+          'davonkommen, wenn Ermittler nach einem Kult suchen statt nach der '
+          'Tat.',
+      quellen: [
+        _saLan,
+        _saAbs,
+      ],
+    ),
+    AktenAbschnitt(
+      'Die offene Beweisfrage',
+      'Lanning schrieb auch, niemand könne mit letzter Sicherheit '
+          'zeigen, dass so etwas nie geschehen ist. Die Beweislast liege '
+          'aber bei dem, der es behauptet, wie in jedem Strafverfahren. Seit '
+          'mindestens acht Jahren habe die Polizei damals gezielt danach '
+          'gesucht.',
+      quellen: [
+        _saLan,
+      ],
+    ),
+    AktenAbschnitt(
+      'Was die Vorwürfe anrichteten',
+      'Ein Angeklagter saß fünf Jahre in Haft, ohne je verurteilt zu '
+          'werden. Die Vorschule schloss, das Haus wurde abgerissen. Auch '
+          'das Rollenspiel Dungeons & Dragons geriet unter Verdacht. 1990 '
+          'ließen Eltern unter dem Grundstück nach Tunneln graben. Ihr '
+          'Archäologe meinte Spuren gefunden zu haben, andere Grabungen '
+          'fanden nur Reste älterer Bebauung. Hier nennen wir bewusst keine '
+          'Namen von damals Beschuldigten.',
+      quellen: [
+        _saWiki,
+        _saMc,
+      ],
+    ),
+  ],
+  frage: 'Wie hört man einem Kind zu, ohne ihm die Antwort vorzugeben?',
+  quellen: [
+    _saLan,
+    _saAbs,
+    _saMc,
+    _saWiki,
+    _saHilfe,
+  ],
+);
+
+const akteWeltordnung = AktenThema(
+  id: 'geheimbuende_weltordnung',
+  titel: 'Die neue Weltordnung',
+  zeit: '1918 bis heute',
+  kurz: 'Wer das Wort benutzte, was gemeint war und wie daraus eine '
+      'Erzählung wurde.',
+  titelbild: _bGeheimbuende22,
+  erzaehlt:
+      'Unter dem Namen Neue Weltordnung läuft die Erzählung von einem '
+      'Plan im Verborgenen. Eine kleine Gruppe aus Geld und Politik wolle '
+      'die Staaten abschaffen und eine einzige Weltregierung errichten. '
+      'Dazu gehören in den Videos eine Armee und eine Steuer der UNO, das '
+      'Ende des Bargelds und eine kleinere Weltbevölkerung. Als '
+      'Mitwirkende gelten Illuminaten, Bilderberger und das '
+      'Weltwirtschaftsforum in Davos. Die Krisen der letzten Jahre seien '
+      'Schritte auf diesem Weg. Als Hinweis dienen Reden, in denen '
+      'Staatschefs selbst von einer neuen Weltordnung sprechen.',
+  unterlagen:
+      'Woodrow Wilson warb nach dem Ersten Weltkrieg für eine Ordnung mit '
+      'einem Bund der Nationen. Der Schriftsteller H. G. Wells nannte '
+      '1940 ein ganzes Buch so und forderte darin offen einen '
+      'sozialistischen Weltstaat mit Menschenrechten. George Bush sprach '
+      'am 11. September 1990 von einer neuen Weltordnung, gemeint war die '
+      'Zusammenarbeit nach dem Kalten Krieg. Ein Papier, in dem eine '
+      'Gruppe die Abschaffung der Staaten beschließt, ist nicht bekannt. '
+      'Teile der Erzählung tragen außerdem ältere judenfeindliche Muster '
+      'weiter. Eine ihrer Quellen ist eine Fälschung von 1903, die eine '
+      'Londoner Zeitung schon 1921 als solche nachwies.',
+  stationen: [
+    AktenStation(
+      '8. Januar 1918',
+      'Wilson nennt als letzten seiner Vierzehn Punkte einen Bund der '
+          'Nationen.',
+    ),
+    AktenStation(
+      'Januar 1940',
+      'H. G. Wells veröffentlicht The New World Order.',
+    ),
+    AktenStation(
+      '26. Juni 1945',
+      'In San Francisco wird die Charta der Vereinten Nationen '
+          'unterzeichnet.',
+    ),
+    AktenStation(
+      '7. Dezember 1988',
+      'Michail Gorbatschow wirbt vor der UNO für eine neue Ordnung der '
+          'Welt.',
+    ),
+    AktenStation(
+      '11. September 1990',
+      'George Bush spricht vor dem Kongress von einer neuen Weltordnung.',
+    ),
+    AktenStation(
+      '1991',
+      'Der Fernsehprediger Pat Robertson macht daraus in einem Buch einen '
+          'geheimen Plan.',
+    ),
+    AktenStation(
+      'September 2015',
+      'Die UNO beschließt die Agenda 2030.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Was Wilson, Bush und Kissinger meinten',
+      'Wilson dachte an einen Verein von Staaten, die sich gegenseitig '
+          'Schutz zusagen. Sein eigener Senat lehnte den Beitritt ab. Bush '
+          'zählte vier Ziele im Golfkrieg auf und nannte die neue Weltordnung '
+          'das fünfte: eine Zeit, in der das Recht statt des Dschungels gilt. '
+          'Henry Kissinger schrieb im Januar 2009 in der Finanzkrise, die '
+          'Alternative zu einer neuen internationalen Ordnung sei das Chaos. '
+          'Er meinte damit Absprachen über Geld und Handel, ähnlich wie 1944 '
+          'in Bretton Woods. Seine Telefonprotokolle liegen in der Welt Materie unter „Politik und Ämter“.',
+      quellen: [_qNwoWilson, _qNwoBush, _qNwoKiss, _qNwoPolitik],
+    ),
+    AktenAbschnitt(
+      'Das Buch von H. G. Wells',
+      'Wells war kein Politiker, er schrieb Romane wie Der Krieg der '
+          'Welten. Nach seiner Ansicht konnten einzelne Staaten mit modernen '
+          'Waffen nur noch Kriege führen. Er wollte Weltregeln, eine geplante '
+          'Wirtschaft und eine Erklärung der Menschenrechte. Viele würden '
+          'diese Ordnung hassen und im Protest gegen sie sterben, schrieb er. '
+          'Dieser Satz wird oft zitiert. Im selben Buch heißt es, kein '
+          'Einzelner und keine Gruppe werde je ihr Gründer sein.',
+      quellen: [_qNwoWells],
+      bilder: [_bGeheimbuende23],
+    ),
+    AktenAbschnitt(
+      'Wie daraus eine Erzählung wurde',
+      'In den USA warnten Gruppen wie die John Birch Society ab den '
+          '1960er Jahren vor einer Weltregierung hinter den Kulissen. Nach '
+          'Bushs Rede verbanden Prediger und Milizen den Ausdruck mit der '
+          'Endzeit. Filme, Radio und später das Netz trugen ihn weiter. '
+          'Historiker weisen auf eine ältere Schicht hin: das Bild einer '
+          'kleinen Gruppe, die im Geheimen alles lenkt, wurde lange gegen '
+          'Juden gerichtet. Dazu dienten die Protokolle der Weisen von Zion, '
+          'eine Fälschung aus Russland. Wer Macht kritisieren will, kommt '
+          'ohne dieses Bild aus.',
+      quellen: [_qNwoErz, _qNwoUshmm],
+    ),
+    AktenAbschnitt(
+      'Ein Satz aus einer Rede',
+      'In einem Video sagt Barack Obama, einfache Leute seien zu '
+          'kleingeistig, um sich selbst zu regieren, und müssten ihre Rechte '
+          'an einen allmächtigen Herrscher abgeben. Der Satz stammt aus '
+          'Brüssel, vom 26. März 2014. Im vollständigen Text beschreibt er '
+          'damit eine ältere Vorstellung von Macht, der er die Freiheit des '
+          'Einzelnen gegenüberstellt. Das Video lässt die Sätze davor und '
+          'danach weg.',
+      quellen: [_qNwoObama],
+    ),
+    AktenAbschnitt(
+      'Was UNO und Agenda 2030 selbst schreiben',
+      'Artikel 2 der Charta nennt die souveräne Gleichheit aller '
+          'Mitglieder. In innere Angelegenheiten darf die UNO nicht '
+          'eingreifen, ausgenommen sind Zwangsmaßnahmen des Sicherheitsrats. '
+          'Die Agenda 2030 enthält 17 Ziele und 169 Unterziele, etwa gegen '
+          'Hunger und Armut. In Absatz 18 bekräftigt sie die volle '
+          'Souveränität jedes Staates, in Absatz 74 nennt sie die Überprüfung '
+          'freiwillig. Kritiker wenden ein, dass solche Ziele über Fördergeld '
+          'und Gesetze trotzdem Druck ausüben. Darüber lässt sich anhand der '
+          'Texte streiten.',
+      quellen: [_qNwoCharta, _qNwoAgenda],
+    ),
+    AktenAbschnitt(
+      'Davos und der Satz vom Besitz',
+      'Das Weltwirtschaftsforum stellte im Juni 2020 unter dem Titel '
+          'Great Reset Vorschläge für die Zeit nach der Pandemie vor. Kritik '
+          'kam von vielen Seiten. Die Autorin Naomi Klein sah darin alte '
+          'Ideen des Forums in neuer Verpackung. Der Satz, man werde nichts '
+          'besitzen und glücklich sein, geht auf einen Text der dänischen '
+          'Politikerin Ida Auken von 2016 zurück. Sie schrieb, das sei nicht '
+          'ihre Wunschwelt, sie wolle eine Debatte anstoßen. Die Seiten des '
+          'Forums selbst konnten wir nicht abrufen. Die '
+          'Bilderberg-Konferenzen stehen bei den Treffen der Mächtigen.',
+      quellen: [_qNwoReset, _qNwoAuken],
+    ),
+  ],
+  frage:
+      'Ab welchem Punkt wird für dich aus Zusammenarbeit zwischen Staaten '
+      'zu viel Macht an einer Stelle?',
+  quellen: [
+    _qNwoBush,
+    _qNwoWells,
+    _qNwoWilson,
+    _qNwoKiss,
+    _qNwoErz,
+    _qNwoCharta,
+    _qNwoAgenda,
+  ],
+);
+
 const geheimbuendeBereich = AktenBereich(
   id: 'geheimbuende',
   titel: 'Geheimbünde',
@@ -1296,283 +1575,6 @@ const geheimbuendeBereich = AktenBereich(
         _p2Rel,
         _p2Fil,
         _p2Wiki,
-      ],
-    ),
-    AktenThema(
-      id: 'geheimbuende_panik',
-      titel: 'Die Satanic Panic',
-      zeit: '1980 bis 1994',
-      kurz: 'Zehntausende Vorwürfe und ein Bericht des FBI',
-      erzaehlt:
-          'In den 1980er Jahren berichteten Fernsehsendungen in den USA von '
-          'satanischen Kulten, die Kinder quälten und töteten. Am Anfang '
-          'stand 1980 das Buch einer Patientin und ihres Psychiaters, die '
-          'Erinnerungen in der Therapie wiedergefunden haben wollten. '
-          'Eltern, Therapeuten und manche Polizisten hielten die Berichte '
-          'für wahr, weil viele Kinder Ähnliches erzählten. Sie fragten, '
-          'warum sich so viele Menschen dasselbe ausdenken sollten. Andere '
-          'sprechen heute von einer modernen Hexenjagd. Bis in die Gegenwart '
-          'tauchen dieselben Bilder in neuen Erzählungen auf.',
-      unterlagen: 'Der FBI-Beamte Kenneth Lanning befasste sich elf Jahre lang '
-          'hauptberuflich mit sexueller Gewalt gegen Kinder. Im Januar 1992 '
-          'schrieb er, für organisierte satanische Kulte, die Tausende '
-          'Menschen töten, gebe es wenig oder keine bestätigenden Hinweise. '
-          'Zugleich betonte er, dass sexuelle Gewalt gegen Kinder häufig ist '
-          'und dass einzelne Täter Rituale als Drohung benutzen. Eine '
-          'Untersuchung für das Nationale Zentrum gegen Kindesmissbrauch '
-          'prüfte rund 12.000 Vorwürfe und fand Einzeltäter und Paare, aber '
-          'keinen vernetzten Kult. Der größte Prozess, der Fall der '
-          'McMartin-Vorschule in Kalifornien, dauerte sieben Jahre und '
-          'kostete 15 Millionen Dollar. Er endete 1990 ohne eine einzige '
-          'Verurteilung. Wer selbst Gewalt erlebt hat oder sich um ein Kind '
-          'sorgt, erreicht in Deutschland kostenlos das Hilfe-Telefon '
-          'Sexueller Missbrauch unter 0800 22 55 530.',
-      titelbild: AktenBild(
-        datei: 'akten/geheimbuende_20.webp',
-        breite: 764,
-        hoehe: 953,
-        text: 'Deckblatt des Leitfadens von Kenneth Lanning, Januar 1992.',
-        herkunft: 'FBI, 1992, gemeinfrei',
-        url: 'https://www.ojp.gov/pdffiles1/Digitization/136592NCJRS.pdf',
-      ),
-      stationen: [
-        AktenStation(
-          '1980',
-          'Ein Buch über wiedergefundene Erinnerungen löst die Debatte aus.',
-        ),
-        AktenStation(
-          'September 1983',
-          'Die Polizei in Manhattan Beach schreibt nach einer Anzeige an die '
-              'Eltern der Vorschule und bittet sie, ihre Kinder zu befragen.',
-        ),
-        AktenStation(
-          'Frühjahr 1984',
-          'Eine Beratungsstelle meldet 360 betroffene Kinder. Sieben '
-              'Beschäftigte werden angeklagt.',
-        ),
-        AktenStation(
-          '1987 bis 1990',
-          'Zwei Hauptverfahren. Alle Anklagepunkte enden mit Freispruch oder '
-              'Einstellung.',
-        ),
-        AktenStation(
-          'Januar 1992',
-          'Lannings Leitfaden erscheint an der FBI-Akademie in Quantico.',
-        ),
-        AktenStation(
-          '1994',
-          'Die Untersuchung der 12.000 Vorwürfe wird bekannt.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Wie die Kinder befragt wurden',
-          'Die Gespräche wurden gefilmt. Ein Psychologe sah sich die '
-              'Aufnahmen für das Gericht an und nannte die Methode lenkend und '
-              'drängend. Die Erwachsenen hätten vorgegeben, worum es geht. Viele '
-              'Kinder nahmen ihre Aussagen später zurück. Der Fall hat '
-              'verändert, wie Kinder in solchen Verfahren befragt werden.',
-          quellen: [
-            _saMc,
-          ],
-        ),
-        AktenAbschnitt(
-          'Was Lanning Ermittlern riet',
-          'Er empfahl, zuzuhören und jede Aussage ernst zu nehmen, aber jede '
-              'einzeln zu prüfen. Zwischen „alles ist wahr“ und „alles ist '
-              'gelogen“ liege viel: Ängste, Missverständnisse, Täuschung durch '
-              'Täter und Einfluss von Befragern. Er warnte, dass echte Täter '
-              'davonkommen, wenn Ermittler nach einem Kult suchen statt nach der '
-              'Tat.',
-          quellen: [
-            _saLan,
-            _saAbs,
-          ],
-        ),
-        AktenAbschnitt(
-          'Die offene Beweisfrage',
-          'Lanning schrieb auch, niemand könne mit letzter Sicherheit '
-              'zeigen, dass so etwas nie geschehen ist. Die Beweislast liege '
-              'aber bei dem, der es behauptet, wie in jedem Strafverfahren. Seit '
-              'mindestens acht Jahren habe die Polizei damals gezielt danach '
-              'gesucht.',
-          quellen: [
-            _saLan,
-          ],
-        ),
-        AktenAbschnitt(
-          'Was die Vorwürfe anrichteten',
-          'Ein Angeklagter saß fünf Jahre in Haft, ohne je verurteilt zu '
-              'werden. Die Vorschule schloss, das Haus wurde abgerissen. Auch '
-              'das Rollenspiel Dungeons & Dragons geriet unter Verdacht. 1990 '
-              'ließen Eltern unter dem Grundstück nach Tunneln graben. Ihr '
-              'Archäologe meinte Spuren gefunden zu haben, andere Grabungen '
-              'fanden nur Reste älterer Bebauung. Hier nennen wir bewusst keine '
-              'Namen von damals Beschuldigten.',
-          quellen: [
-            _saWiki,
-            _saMc,
-          ],
-        ),
-      ],
-      frage: 'Wie hört man einem Kind zu, ohne ihm die Antwort vorzugeben?',
-      quellen: [
-        _saLan,
-        _saAbs,
-        _saMc,
-        _saWiki,
-        _saHilfe,
-      ],
-    ),
-    AktenThema(
-      id: 'geheimbuende_weltordnung',
-      titel: 'Die neue Weltordnung',
-      zeit: '1918 bis heute',
-      kurz: 'Wer das Wort benutzte, was gemeint war und wie daraus eine '
-          'Erzählung wurde.',
-      titelbild: _bGeheimbuende22,
-      erzaehlt:
-          'Unter dem Namen Neue Weltordnung läuft die Erzählung von einem '
-          'Plan im Verborgenen. Eine kleine Gruppe aus Geld und Politik wolle '
-          'die Staaten abschaffen und eine einzige Weltregierung errichten. '
-          'Dazu gehören in den Videos eine Armee und eine Steuer der UNO, das '
-          'Ende des Bargelds und eine kleinere Weltbevölkerung. Als '
-          'Mitwirkende gelten Illuminaten, Bilderberger und das '
-          'Weltwirtschaftsforum in Davos. Die Krisen der letzten Jahre seien '
-          'Schritte auf diesem Weg. Als Hinweis dienen Reden, in denen '
-          'Staatschefs selbst von einer neuen Weltordnung sprechen.',
-      unterlagen:
-          'Woodrow Wilson warb nach dem Ersten Weltkrieg für eine Ordnung mit '
-          'einem Bund der Nationen. Der Schriftsteller H. G. Wells nannte '
-          '1940 ein ganzes Buch so und forderte darin offen einen '
-          'sozialistischen Weltstaat mit Menschenrechten. George Bush sprach '
-          'am 11. September 1990 von einer neuen Weltordnung, gemeint war die '
-          'Zusammenarbeit nach dem Kalten Krieg. Ein Papier, in dem eine '
-          'Gruppe die Abschaffung der Staaten beschließt, ist nicht bekannt. '
-          'Teile der Erzählung tragen außerdem ältere judenfeindliche Muster '
-          'weiter. Eine ihrer Quellen ist eine Fälschung von 1903, die eine '
-          'Londoner Zeitung schon 1921 als solche nachwies.',
-      stationen: [
-        AktenStation(
-          '8. Januar 1918',
-          'Wilson nennt als letzten seiner Vierzehn Punkte einen Bund der '
-              'Nationen.',
-        ),
-        AktenStation(
-          'Januar 1940',
-          'H. G. Wells veröffentlicht The New World Order.',
-        ),
-        AktenStation(
-          '26. Juni 1945',
-          'In San Francisco wird die Charta der Vereinten Nationen '
-              'unterzeichnet.',
-        ),
-        AktenStation(
-          '7. Dezember 1988',
-          'Michail Gorbatschow wirbt vor der UNO für eine neue Ordnung der '
-              'Welt.',
-        ),
-        AktenStation(
-          '11. September 1990',
-          'George Bush spricht vor dem Kongress von einer neuen Weltordnung.',
-        ),
-        AktenStation(
-          '1991',
-          'Der Fernsehprediger Pat Robertson macht daraus in einem Buch einen '
-              'geheimen Plan.',
-        ),
-        AktenStation(
-          'September 2015',
-          'Die UNO beschließt die Agenda 2030.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Was Wilson, Bush und Kissinger meinten',
-          'Wilson dachte an einen Verein von Staaten, die sich gegenseitig '
-              'Schutz zusagen. Sein eigener Senat lehnte den Beitritt ab. Bush '
-              'zählte vier Ziele im Golfkrieg auf und nannte die neue Weltordnung '
-              'das fünfte: eine Zeit, in der das Recht statt des Dschungels gilt. '
-              'Henry Kissinger schrieb im Januar 2009 in der Finanzkrise, die '
-              'Alternative zu einer neuen internationalen Ordnung sei das Chaos. '
-              'Er meinte damit Absprachen über Geld und Handel, ähnlich wie 1944 '
-              'in Bretton Woods. Seine Telefonprotokolle liegen im Akten-Schrank.',
-          quellen: [_qNwoWilson, _qNwoBush, _qNwoKiss, _qNwoPolitik],
-        ),
-        AktenAbschnitt(
-          'Das Buch von H. G. Wells',
-          'Wells war kein Politiker, er schrieb Romane wie Der Krieg der '
-              'Welten. Nach seiner Ansicht konnten einzelne Staaten mit modernen '
-              'Waffen nur noch Kriege führen. Er wollte Weltregeln, eine geplante '
-              'Wirtschaft und eine Erklärung der Menschenrechte. Viele würden '
-              'diese Ordnung hassen und im Protest gegen sie sterben, schrieb er. '
-              'Dieser Satz wird oft zitiert. Im selben Buch heißt es, kein '
-              'Einzelner und keine Gruppe werde je ihr Gründer sein.',
-          quellen: [_qNwoWells],
-          bilder: [_bGeheimbuende23],
-        ),
-        AktenAbschnitt(
-          'Wie daraus eine Erzählung wurde',
-          'In den USA warnten Gruppen wie die John Birch Society ab den '
-              '1960er Jahren vor einer Weltregierung hinter den Kulissen. Nach '
-              'Bushs Rede verbanden Prediger und Milizen den Ausdruck mit der '
-              'Endzeit. Filme, Radio und später das Netz trugen ihn weiter. '
-              'Historiker weisen auf eine ältere Schicht hin: das Bild einer '
-              'kleinen Gruppe, die im Geheimen alles lenkt, wurde lange gegen '
-              'Juden gerichtet. Dazu dienten die Protokolle der Weisen von Zion, '
-              'eine Fälschung aus Russland. Wer Macht kritisieren will, kommt '
-              'ohne dieses Bild aus.',
-          quellen: [_qNwoErz, _qNwoUshmm],
-        ),
-        AktenAbschnitt(
-          'Ein Satz aus einer Rede',
-          'In einem Video sagt Barack Obama, einfache Leute seien zu '
-              'kleingeistig, um sich selbst zu regieren, und müssten ihre Rechte '
-              'an einen allmächtigen Herrscher abgeben. Der Satz stammt aus '
-              'Brüssel, vom 26. März 2014. Im vollständigen Text beschreibt er '
-              'damit eine ältere Vorstellung von Macht, der er die Freiheit des '
-              'Einzelnen gegenüberstellt. Das Video lässt die Sätze davor und '
-              'danach weg.',
-          quellen: [_qNwoObama],
-        ),
-        AktenAbschnitt(
-          'Was UNO und Agenda 2030 selbst schreiben',
-          'Artikel 2 der Charta nennt die souveräne Gleichheit aller '
-              'Mitglieder. In innere Angelegenheiten darf die UNO nicht '
-              'eingreifen, ausgenommen sind Zwangsmaßnahmen des Sicherheitsrats. '
-              'Die Agenda 2030 enthält 17 Ziele und 169 Unterziele, etwa gegen '
-              'Hunger und Armut. In Absatz 18 bekräftigt sie die volle '
-              'Souveränität jedes Staates, in Absatz 74 nennt sie die Überprüfung '
-              'freiwillig. Kritiker wenden ein, dass solche Ziele über Fördergeld '
-              'und Gesetze trotzdem Druck ausüben. Darüber lässt sich anhand der '
-              'Texte streiten.',
-          quellen: [_qNwoCharta, _qNwoAgenda],
-        ),
-        AktenAbschnitt(
-          'Davos und der Satz vom Besitz',
-          'Das Weltwirtschaftsforum stellte im Juni 2020 unter dem Titel '
-              'Great Reset Vorschläge für die Zeit nach der Pandemie vor. Kritik '
-              'kam von vielen Seiten. Die Autorin Naomi Klein sah darin alte '
-              'Ideen des Forums in neuer Verpackung. Der Satz, man werde nichts '
-              'besitzen und glücklich sein, geht auf einen Text der dänischen '
-              'Politikerin Ida Auken von 2016 zurück. Sie schrieb, das sei nicht '
-              'ihre Wunschwelt, sie wolle eine Debatte anstoßen. Die Seiten des '
-              'Forums selbst konnten wir nicht abrufen. Die '
-              'Bilderberg-Konferenzen haben im Akten-Schrank ein eigenes Thema.',
-          quellen: [_qNwoReset, _qNwoAuken],
-        ),
-      ],
-      frage:
-          'Ab welchem Punkt wird für dich aus Zusammenarbeit zwischen Staaten '
-          'zu viel Macht an einer Stelle?',
-      quellen: [
-        _qNwoBush,
-        _qNwoWells,
-        _qNwoWilson,
-        _qNwoKiss,
-        _qNwoErz,
-        _qNwoCharta,
-        _qNwoAgenda,
       ],
     ),
     AktenThema(

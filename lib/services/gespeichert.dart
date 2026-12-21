@@ -4,6 +4,7 @@
 
 import 'package:flutter/widgets.dart' show BuildContext;
 
+import '../data/karten_umzug.dart';
 import '../utils/suche.dart';
 
 enum GespeichertArt {
@@ -78,7 +79,15 @@ List<GespeicherterEintrag> gespeichertFilter(
   var welt = '${daten?['world'] ?? ''}';
   if (!welten.contains(welt)) welt = '';
   if (id.startsWith('map_')) {
-    final teil = id.substring(4).split('_').first;
+    final rest = id.substring(4);
+    final teil = rest.split('_').first;
+    // Places that moved to another map.
+    final alt = welten.contains(teil)
+        ? rest.replaceFirst('_', '|')
+        : 'materie|$rest';
+    if (kartenUmzug[alt] case final neu?) {
+      return (neu.split('|').first, GespeichertArt.ort);
+    }
     return (
       welt.isNotEmpty ? welt : (welten.contains(teil) ? teil : 'materie'),
       GespeichertArt.ort,

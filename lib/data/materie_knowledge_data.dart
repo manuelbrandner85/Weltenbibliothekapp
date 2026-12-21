@@ -7,7 +7,7 @@ import '../models/knowledge_extended_models.dart';
 final List<KnowledgeEntry> materieKnowledgeDatabase = [
   KnowledgeEntry(
     id: 'mat_001',
-    world: 'materie',
+    world: 'vorhang',
     title: 'MK-Ultra: Die Versuche der CIA mit dem menschlichen Geist',
     description:
         'Zwanzig Jahre lang ließ die CIA an ahnungslosen Menschen Drogen und '
@@ -28,7 +28,7 @@ Ein Teil der Versuchspersonen hatte zugestimmt. Andere wussten von nichts. Mensc
 Oft wird beides vermischt. Der Church-Ausschuss des Senats deckte 1975 viele Übergriffe der Geheimdienste auf, auch die Drogenversuche. Die eigene große Anhörung zu MK-Ultra fand erst im August 1977 statt, nachdem die Finanzakten aufgetaucht waren.
 
 ## Was sich daraus sagen lässt
-Die Versuche gab es, ebenso den Schaden, den sie angerichtet haben. Dass die CIA am Ende eine verlässliche Gedankensteuerung gefunden hätte, geht aus den erhaltenen Papieren nicht hervor. Gottlieb selbst hielt die Ergebnisse für wenig brauchbar. Weil die meisten Unterlagen vernichtet sind, bleibt ein Teil der Geschichte für immer offen. In unserer Akte im Bereich Vorhang findest du die Dokumente dazu.
+Die Versuche gab es, ebenso den Schaden, den sie angerichtet haben. Dass die CIA am Ende eine verlässliche Gedankensteuerung gefunden hätte, geht aus den erhaltenen Papieren nicht hervor. Gottlieb selbst hielt die Ergebnisse für wenig brauchbar. Weil die meisten Unterlagen vernichtet sind, bleibt ein Teil der Geschichte für immer offen. In der Akte zur Gedankenkontrolle findest du die Dokumente dazu.
 ''',
     category: 'Geheimdienste',
     type: 'research',
@@ -104,7 +104,7 @@ Der Church-Ausschuss des Senats untersuchte das Programm 1975 und 1976 und kam z
   ),
   KnowledgeEntry(
     id: 'mat_004',
-    world: 'materie',
+    world: 'vorhang',
     title: 'Gladio: Die geheimen Armeen der NATO-Staaten',
     description:
         'In vielen Ländern Westeuropas gab es verborgene Gruppen, die nach '
@@ -135,7 +135,7 @@ Wenn du etwas über Gladio liest, frag dich bei jedem Satz: Geht es um die gehei
   ),
   KnowledgeEntry(
     id: 'mat_005',
-    world: 'materie',
+    world: 'vorhang',
     title: 'Wer bestimmt, was in der Zeitung steht?',
     description:
         'Edward Herman und Noam Chomsky beschrieben 1988 fünf Filter, durch '

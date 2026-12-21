@@ -49,8 +49,8 @@ void main() {
       'Mysterienschulen',
       'Selbstversuch nach Geheimakte',
       'Traumwissen der Völker',
-      'Nahtod-Archiv',
       'Vergessene Meister',
+      'Samadhi und Qigong',
     ]) {
       await _bis(t, find.text(s));
       expect(find.text(s), findsOneWidget);

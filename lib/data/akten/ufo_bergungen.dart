@@ -1,4 +1,5 @@
 import 'akten_modell.dart';
+import 'geheime_orte.dart';
 
 const _qDebrief = AktenQuelle(
   'The Debrief: Der erste Artikel über David Grusch, 5. Juni 2023',
@@ -337,11 +338,9 @@ const ufoBergungenBereich = AktenBereich(
       'Fluggeräts gibt es bis heute nicht. Gelöschte Akten gibt es dagegen '
       'genug.',
   foto: 'assets/images/tools/materie_fluege.webp',
-  hinweis:
-      'Roswell und Area 51 findest du auch auf der Karte der Welt Materie. Um '
-      'Foo-Fighter und Flugscheiben der Kriegszeit geht es bei den geheimen '
-      'Orten.',
+  hinweis: 'Roswell, Area 51 und viele andere Orte findest du auch auf der Karte der Welt Materie. Berühmte Sichtungen haben mit „Ufo-Sichtungen“ einen eigenen Bereich.',
   themen: [
+    akteFlugscheiben,
     AktenThema(
       id: 'ufo_bergungen_grusch',
       titel: 'David Grusch sagt unter Eid aus',

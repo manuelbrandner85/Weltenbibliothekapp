@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:weltenbibliothek/data/akten/akten_katalog.dart';
 import 'package:weltenbibliothek/data/wissen/artikel_beilage.dart';
 import 'package:weltenbibliothek/data/wissen/artikel_beilagen_energie.dart';
 import 'package:weltenbibliothek/data/wissen/artikel_beilagen_materie.dart';
@@ -33,7 +34,7 @@ void main() {
       ...energieBeilagen.keys,
       ...ursprungBeilagen.keys,
     }, ids);
-    expect(artikel.where((a) => a.world == 'ursprung'), hasLength(6));
+    expect(artikel.where((a) => a.world == 'ursprung'), hasLength(10));
   });
 
   test('the reading time follows from the length', () {

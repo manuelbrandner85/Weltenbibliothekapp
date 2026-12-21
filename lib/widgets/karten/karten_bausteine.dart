@@ -18,14 +18,7 @@ import '../youtube_player_inline.dart';
 import 'karten_ort_seite.dart';
 
 /// The file with this id, or null.
-AktenThema? kartenAkte(String id) {
-  for (final b in alleAktenBereiche) {
-    for (final t in b.themen) {
-      if (t.id == id) return t;
-    }
-  }
-  return null;
-}
+AktenThema? kartenAkte(String id) => akteMitId(id);
 
 /// Sources with a link, book titles as plain lines.
 class KartenQuellen extends StatelessWidget {

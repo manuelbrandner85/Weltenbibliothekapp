@@ -66,14 +66,7 @@ List<UnseenEntry> relatedUnseen(UnseenEntry e) {
 }
 
 /// Dossier with this id, or null.
-AktenThema? aktenThema(String id) {
-  for (final b in alleAktenBereiche) {
-    for (final t in b.themen) {
-      if (t.id == id) return t;
-    }
-  }
-  return null;
-}
+AktenThema? aktenThema(String id) => akteMitId(id);
 
 /// One riddle or famous case for the week of [day], the same for everybody.
 Object caseOfTheWeek(DateTime day) {

@@ -658,154 +658,560 @@ const _bAktenSchrank20 = AktenBild(
       'l_01.jpg',
 );
 
-const aktenSchrankBereich = AktenBereich(
-  id: 'akten_schrank',
-  titel: 'Akten-Schrank',
-  kurz: 'Mächtige Häuser und öffentliche Ämter, gelesen in Protokollen, '
-      'Urteilen und freigegebenen Papieren',
-  einleitung:
-      'Über einzelne Personen und Einrichtungen wird viel behauptet. In '
-      'diesem Schrank liegt nur, was sich an öffentlichen Papieren prüfen '
-      'lässt: Gesprächsprotokolle, Gerichtsurteile, Berichte von '
-      'Untersuchungsausschüssen und eigene Aussagen im Wortlaut. Bei lebenden '
-      'Menschen geht es allein um ihr Amt und ihre Arbeit, und ihre Antwort '
-      'auf die Kritik steht immer daneben.',
-  foto: 'assets/images/tools/vorhang_leaks.webp',
-  hinweis:
-      'Bei lebenden Personen nennen die Themen nur amtliche oder gerichtliche '
-      'Dokumente, Presseberichte darüber und eigene öffentliche Aussagen. '
-      'Stand ist Dezember 2026, laufende Verfahren können sich '
-      'weiterentwickeln.',
-  themen: [
-    AktenThema(
-      id: 'akten_schrank_vatikanarchiv',
-      titel: 'Das Vatikanische Archiv',
-      zeit: '1612 bis heute',
-      kurz:
-          'Fünfundachtzig Kilometer Regale unter dem Vatikan. Warum es geheim '
-          'hieß, wer hineindarf und was die Akten über Pius den Zwölften '
-          'zeigen.',
-      titelbild: _bAktenSchrank1,
-      erzaehlt: 'In Romanen, Filmen und vielen Videos ist das Geheimarchiv des '
-          'Vatikans der Ort, an dem die Kirche versteckt, was die Welt nicht '
-          'wissen darf. Dort sollen unterdrückte Evangelien liegen, Berichte '
-          'über Außerirdische, ein Gerät zum Blick in die Vergangenheit und '
-          'die ganze Wahrheit über die Templer. Schon der alte Name gilt '
-          'Erzählern als Eingeständnis. Andere fragen enger und mit guten '
-          'Gründen, was die Päpste über den Völkermord an den Juden wussten '
-          'und warum die Akten dazu so lange verschlossen blieben. Diese '
-          'Frage stellten auch Historiker und jüdische Verbände '
-          'jahrzehntelang.',
-      unterlagen:
-          'Das Archiv hat seine Geschichte selbst veröffentlicht. Paul der '
-          'Fünfte ließ es ab 1611 einrichten, der erste Verwalter trat am 31. '
-          'Januar 1612 sein Amt an. Das lateinische Wort secretum meinte das '
-          'private Archiv des Papstes, so erklärte es Franziskus 2019, als er '
-          'den Namen in Vatikanisches Apostolisches Archiv änderte. Seit 1881 '
-          'dürfen Forschende aller Bekenntnisse hinein, heute reichen die '
-          'freigegebenen Bestände bis zum Tod Pius des Zwölften im Oktober '
-          '1958. Spätere Akten bleiben geschlossen, und wer lesen will, '
-          'braucht einen Hochschulabschluss und ein Empfehlungsschreiben. Die '
-          'Öffnung von 2020 hat die Debatte über Pius den Zwölften mit neuen '
-          'Papieren versorgt und nicht beendet.',
-      stationen: [
-        AktenStation(
-          '31. Januar 1612',
-          'Baldassarre Ansidei wird erster Kustos des neuen Archivs.',
-        ),
-        AktenStation(
-          '1810',
-          'Napoleon lässt 3.239 Kisten nach Paris bringen, ein Teil der Akten '
-              'geht auf dem Rückweg verloren.',
-        ),
-        AktenStation(
-          '1881',
-          'Leo der Dreizehnte öffnet das Archiv für die Forschung.',
-        ),
-        AktenStation(
-          '14. Dezember 1942',
-          'Der Jesuit Lothar König schreibt an den Sekretär des Papstes über '
-              'die Mordlager.',
-        ),
-        AktenStation(
-          '22. Oktober 2019',
-          'Aus dem Geheimarchiv wird das Apostolische Archiv.',
-        ),
-        AktenStation(
-          '2. März 2020',
-          'Die Akten aus der Zeit Pius des Zwölften werden zugänglich.',
-        ),
-        AktenStation(
-          'September 2023',
-          'Der Archivar Giovanni Coco macht den Brief von 1942 öffentlich.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Warum es geheim hieß',
-          'Im Motu proprio vom 22. Oktober 2019 schreibt Franziskus, der Name '
-              'sei in den modernen Sprachen missverstanden worden und klinge nach '
-              'Verborgenem. An Fürstenhöfen war secretum die übliche Bezeichnung '
-              'für das eigene Archiv des Herrschers, ein Geheimsekretär war '
-              'einfach sein persönlicher Schreiber. Die ältesten Nachweise des '
-              'Namens für das Vatikanarchiv stammen aus der Mitte des 17. '
-              'Jahrhunderts. Auf derselben Seite erinnert der Papst daran, dass '
-              'der Gelehrte Leibniz das Archiv 1702 ein gemeinsames Archiv '
-              'Europas nannte.',
-          quellen: [_qMotu, _qAavh],
-        ),
-        AktenAbschnitt(
-          'Verluste, die wirklich geschahen',
-          'Als Napoleon das Archiv nach Paris schaffen ließ, füllte es '
-              'Tausende Kisten. Nach seinem Sturz war der Rücktransport teuer. '
-              'Das Archiv schreibt selbst, dass die päpstlichen Beauftragten '
-              'Hunderte Dokumente als nutzlos vernichten und Tausende als '
-              'Altpapier verkaufen ließen. Auch Prozessakten der Inquisition '
-              'gehören zu den Verlusten, darunter die zu Giordano Bruno, von '
-              'denen nur eine Zusammenfassung wieder auftauchte. Wer heute eine '
-              'Lücke findet, hat es also nicht unbedingt mit Absicht zu tun.',
-          quellen: [_qAavh, _qWpaav],
-        ),
-        AktenAbschnitt(
-          'Der Brief vom Dezember 1942',
-          'Lothar König, ein deutscher Jesuit im Widerstand, schrieb an '
-              'Robert Leiber, den Sekretär von Pius dem Zwölften. Er nannte das '
-              'Lager Belzec, in dem täglich bis zu 6.000 Menschen ermordet '
-              'würden, vor allem Polen und Juden, und er erwähnte Auschwitz. '
-              'Giovanni Coco, der den Brief fand, hält ihn für den Rest eines '
-              'längeren Briefwechsels. Damit steht fest, dass genaue Nachrichten '
-              'im engsten Umfeld des Papstes ankamen. Ob Pius den Brief selbst '
-              'las, sagt das Papier nicht. In seiner Weihnachtsansprache 1942 '
-              'sprach er von Hunderttausenden, die allein wegen ihrer Abstammung '
-              'dem Tod geweiht seien, ohne Juden und Täter beim Namen zu nennen.',
-          quellen: [_qKoenig, _qUsccb],
-        ),
-        AktenAbschnitt(
-          'Wer heute hineindarf',
-          'Der Besuch kostet nichts. Verlangt werden ein Abschluss auf '
-              'Masterniveau, ein Empfehlungsschreiben und ein Forschungsvorhaben. '
-              'Drei Akten können bis mittags bestellt werden, Telefone, Kameras '
-              'und sogar Datenbrillen sind in den Lesesälen verboten. Bei der '
-              'Ankündigung der Öffnung sagte Franziskus 2019, die Kirche habe '
-              'keine Angst vor der Geschichte. Für die Zeit nach 1958 gibt es '
-              'bisher keinen allgemeinen Zugang.',
-          quellen: [_qAavz, _qPius],
-        ),
-      ],
-      frage: 'Sollte ein Archiv von solcher Bedeutung für jeden Menschen '
-          'offenstehen, auch ohne Abschluss und Empfehlung?',
-      quellen: [_qAavh, _qAavz, _qMotu, _qPius, _qKoenig, _qUsccb, _qWpaav],
+const akteVatikanArchiv = AktenThema(
+  id: 'akten_schrank_vatikanarchiv',
+  titel: 'Das Vatikanische Archiv',
+  zeit: '1612 bis heute',
+  kurz:
+      'Fünfundachtzig Kilometer Regale unter dem Vatikan. Warum es geheim '
+      'hieß, wer hineindarf und was die Akten über Pius den Zwölften '
+      'zeigen.',
+  titelbild: _bAktenSchrank1,
+  erzaehlt: 'In Romanen, Filmen und vielen Videos ist das Geheimarchiv des '
+      'Vatikans der Ort, an dem die Kirche versteckt, was die Welt nicht '
+      'wissen darf. Dort sollen unterdrückte Evangelien liegen, Berichte '
+      'über Außerirdische, ein Gerät zum Blick in die Vergangenheit und '
+      'die ganze Wahrheit über die Templer. Schon der alte Name gilt '
+      'Erzählern als Eingeständnis. Andere fragen enger und mit guten '
+      'Gründen, was die Päpste über den Völkermord an den Juden wussten '
+      'und warum die Akten dazu so lange verschlossen blieben. Diese '
+      'Frage stellten auch Historiker und jüdische Verbände '
+      'jahrzehntelang.',
+  unterlagen:
+      'Das Archiv hat seine Geschichte selbst veröffentlicht. Paul der '
+      'Fünfte ließ es ab 1611 einrichten, der erste Verwalter trat am 31. '
+      'Januar 1612 sein Amt an. Das lateinische Wort secretum meinte das '
+      'private Archiv des Papstes, so erklärte es Franziskus 2019, als er '
+      'den Namen in Vatikanisches Apostolisches Archiv änderte. Seit 1881 '
+      'dürfen Forschende aller Bekenntnisse hinein, heute reichen die '
+      'freigegebenen Bestände bis zum Tod Pius des Zwölften im Oktober '
+      '1958. Spätere Akten bleiben geschlossen, und wer lesen will, '
+      'braucht einen Hochschulabschluss und ein Empfehlungsschreiben. Die '
+      'Öffnung von 2020 hat die Debatte über Pius den Zwölften mit neuen '
+      'Papieren versorgt und nicht beendet.',
+  stationen: [
+    AktenStation(
+      '31. Januar 1612',
+      'Baldassarre Ansidei wird erster Kustos des neuen Archivs.',
     ),
-    AktenThema(
-      id: 'akten_schrank_bilderberg',
-      titel: 'Die Bilderberg-Konferenzen',
-      zeit: '1954 bis heute',
-      kurz: 'Einmal im Jahr treffen sich rund 130 Mächtige hinter '
-          'verschlossenen Türen. Was die Veranstalter selbst veröffentlichen '
-          'und was in alten Konferenzmappen steht.',
-      titelbild: _bAktenSchrank2,
-      erzaehlt:
-          'In vielen Büchern und Videos ist Bilderberg der Ort, an dem die '
+    AktenStation(
+      '1810',
+      'Napoleon lässt 3.239 Kisten nach Paris bringen, ein Teil der Akten '
+          'geht auf dem Rückweg verloren.',
+    ),
+    AktenStation(
+      '1881',
+      'Leo der Dreizehnte öffnet das Archiv für die Forschung.',
+    ),
+    AktenStation(
+      '14. Dezember 1942',
+      'Der Jesuit Lothar König schreibt an den Sekretär des Papstes über '
+          'die Mordlager.',
+    ),
+    AktenStation(
+      '22. Oktober 2019',
+      'Aus dem Geheimarchiv wird das Apostolische Archiv.',
+    ),
+    AktenStation(
+      '2. März 2020',
+      'Die Akten aus der Zeit Pius des Zwölften werden zugänglich.',
+    ),
+    AktenStation(
+      'September 2023',
+      'Der Archivar Giovanni Coco macht den Brief von 1942 öffentlich.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Warum es geheim hieß',
+      'Im Motu proprio vom 22. Oktober 2019 schreibt Franziskus, der Name '
+          'sei in den modernen Sprachen missverstanden worden und klinge nach '
+          'Verborgenem. An Fürstenhöfen war secretum die übliche Bezeichnung '
+          'für das eigene Archiv des Herrschers, ein Geheimsekretär war '
+          'einfach sein persönlicher Schreiber. Die ältesten Nachweise des '
+          'Namens für das Vatikanarchiv stammen aus der Mitte des 17. '
+          'Jahrhunderts. Auf derselben Seite erinnert der Papst daran, dass '
+          'der Gelehrte Leibniz das Archiv 1702 ein gemeinsames Archiv '
+          'Europas nannte.',
+      quellen: [_qMotu, _qAavh],
+    ),
+    AktenAbschnitt(
+      'Verluste, die wirklich geschahen',
+      'Als Napoleon das Archiv nach Paris schaffen ließ, füllte es '
+          'Tausende Kisten. Nach seinem Sturz war der Rücktransport teuer. '
+          'Das Archiv schreibt selbst, dass die päpstlichen Beauftragten '
+          'Hunderte Dokumente als nutzlos vernichten und Tausende als '
+          'Altpapier verkaufen ließen. Auch Prozessakten der Inquisition '
+          'gehören zu den Verlusten, darunter die zu Giordano Bruno, von '
+          'denen nur eine Zusammenfassung wieder auftauchte. Wer heute eine '
+          'Lücke findet, hat es also nicht unbedingt mit Absicht zu tun.',
+      quellen: [_qAavh, _qWpaav],
+    ),
+    AktenAbschnitt(
+      'Der Brief vom Dezember 1942',
+      'Lothar König, ein deutscher Jesuit im Widerstand, schrieb an '
+          'Robert Leiber, den Sekretär von Pius dem Zwölften. Er nannte das '
+          'Lager Belzec, in dem täglich bis zu 6.000 Menschen ermordet '
+          'würden, vor allem Polen und Juden, und er erwähnte Auschwitz. '
+          'Giovanni Coco, der den Brief fand, hält ihn für den Rest eines '
+          'längeren Briefwechsels. Damit steht fest, dass genaue Nachrichten '
+          'im engsten Umfeld des Papstes ankamen. Ob Pius den Brief selbst '
+          'las, sagt das Papier nicht. In seiner Weihnachtsansprache 1942 '
+          'sprach er von Hunderttausenden, die allein wegen ihrer Abstammung '
+          'dem Tod geweiht seien, ohne Juden und Täter beim Namen zu nennen.',
+      quellen: [_qKoenig, _qUsccb],
+    ),
+    AktenAbschnitt(
+      'Wer heute hineindarf',
+      'Der Besuch kostet nichts. Verlangt werden ein Abschluss auf '
+          'Masterniveau, ein Empfehlungsschreiben und ein Forschungsvorhaben. '
+          'Drei Akten können bis mittags bestellt werden, Telefone, Kameras '
+          'und sogar Datenbrillen sind in den Lesesälen verboten. Bei der '
+          'Ankündigung der Öffnung sagte Franziskus 2019, die Kirche habe '
+          'keine Angst vor der Geschichte. Für die Zeit nach 1958 gibt es '
+          'bisher keinen allgemeinen Zugang.',
+      quellen: [_qAavz, _qPius],
+    ),
+  ],
+  frage: 'Sollte ein Archiv von solcher Bedeutung für jeden Menschen '
+      'offenstehen, auch ohne Abschluss und Empfehlung?',
+  quellen: [_qAavh, _qAavz, _qMotu, _qPius, _qKoenig, _qUsccb, _qWpaav],
+);
+
+const akteVatikanFinanzen = AktenThema(
+  id: 'akten_schrank_vatikanfinanzen',
+  titel: 'Die Finanzen des Vatikans',
+  zeit: '1929 bis 2026',
+  kurz: 'Eine Bank im Turm, ein Toter unter einer Brücke und ein Haus in '
+      'London.',
+  titelbild: _bAktenSchrank11,
+  erzaehlt:
+      'Über das Geld der Kirche wird viel erzählt. Von einem Goldschatz '
+      'ist die Rede, von einer Vatikan AG und von Konten, über die Geld '
+      'der Mafia gelaufen sei. Der Bankier Roberto Calvi habe zu viel '
+      'gewusst und sei deshalb ermordet worden. In Rom gehöre dem Vatikan '
+      'jedes vierte Haus. Für Deutschland nennen Videos 850.000 Hektar '
+      'Land in Kirchenbesitz und mehr als 14 Milliarden Euro im Jahr vom '
+      'Staat. Die veröffentlichten Bilanzen seien so gemacht, dass die '
+      'Kirche arm aussehe.',
+  unterlagen:
+      'Seit einigen Jahren legt der Vatikan Zahlen vor. Die Vatikanbank '
+      'IOR betreute Ende 2025 rund 5,9 Milliarden Euro ihrer Kunden und '
+      'machte 51 Millionen Euro Gewinn. Die Güterverwaltung APSA meldet '
+      'für 2025 ein Reinvermögen von 2,7 Milliarden Euro und etwa 5.500 '
+      'Immobilien, davon 4.281 in Italien. Das sind nur zwei Stellen von '
+      'mehreren. Bistümer und Orden in aller Welt rechnen für sich. '
+      'Calvis Tod wurde 2002 in einem Gutachten als Mord eingestuft, '
+      'verurteilt wurde dafür niemand. Im Verfahren um ein Haus in London '
+      'gab es 2023 Schuldsprüche, das Berufungsgericht ordnete im März '
+      '2026 einen neuen Prozess an.',
+  stationen: [
+    AktenStation(
+      '1929',
+      'In den Lateranverträgen zahlt Italien dem Papst 750 Millionen Lire '
+          'und Staatspapiere über eine Milliarde Lire.',
+    ),
+    AktenStation(
+      '27. Juni 1942',
+      'Pius XII. gründet das Institut für die religiösen Werke, kurz IOR.',
+    ),
+    AktenStation(
+      '18. Juni 1982',
+      'Roberto Calvi wird tot unter der Blackfriars Bridge in London '
+          'gefunden.',
+    ),
+    AktenStation(
+      '1. Oktober 2013',
+      'Das IOR veröffentlicht zum ersten Mal einen Jahresbericht.',
+    ),
+    AktenStation(
+      '16. Dezember 2023',
+      'Erstes Urteil im Prozess um das Haus in London.',
+    ),
+    AktenStation(
+      '17. März 2026',
+      'Das Berufungsgericht des Vatikans ordnet einen neuen Prozess an.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Eine gefälschte Schenkung am Anfang',
+      'Im Mittelalter stützten Päpste ihren Anspruch auf Land und Vorrang '
+          'auch auf eine Urkunde. Darin überträgt Kaiser Konstantin dem Papst '
+          'Silvester Rom, Italien und den Westen des Reiches, zum Dank für '
+          'die Heilung vom Aussatz. Entstanden ist der Text erst im 8. oder '
+          'frühen 9. Jahrhundert. Kaiser Otto III. nannte ihn 1001 eine '
+          'Erfindung. Nikolaus von Kues und um 1440 Lorenzo Valla wiesen die '
+          'Fälschung nach. Valla zeigte, dass Wörter wie Satrap nicht in eine '
+          'römische Urkunde jener Zeit passen. Seit dem 17. Jahrhundert hält '
+          'auch die Kirche das Schriftstück für unecht. Der Kirchenstaat '
+          'selbst ging auf Gebiete zurück, die der Frankenkönig Pippin im 8. '
+          'Jahrhundert übertrug.',
+      quellen: [_qVfSchenk, _qVfSchenkt, _qVfValla],
+      bilder: [_bAktenSchrank21],
+    ),
+    AktenAbschnitt(
+      'Die Bank im Turm',
+      'Das IOR sitzt im Turm Nikolaus’ V. am Apostolischen Palast. Es '
+          'führt Konten für Orden, Bistümer und Mitarbeiter, nicht für '
+          'jedermann. 2012 prüfte der Europarat die Regeln gegen Geldwäsche '
+          'und sah neun von 16 Kernpunkten erfüllt. Danach ließ die Bank ihre '
+          'rund 19.000 Kunden durchleuchten und bat etwa 1.300 von ihnen, das '
+          'Konto zu schließen. Für 2025 überwies sie dem Papst 24,3 Millionen '
+          'Euro. Die Zahlen prüft ein außenstehendes Unternehmen.',
+      quellen: [_qVfIor, _qVfIor25],
+    ),
+    AktenAbschnitt(
+      'Banco Ambrosiano und Roberto Calvi',
+      'Die Mailänder Bank brach 1982 zusammen, es fehlten rund 1,3 '
+          'Milliarden Dollar. Das IOR war einer ihrer Hauptaktionäre. Der '
+          'Heilige Stuhl zahlte den Gläubigern später eine hohe Summe, ohne '
+          'eine Haftung anzuerkennen. Calvi hatte den Papst am 5. Juni 1982 '
+          'in einem Brief vor dem Zusammenbruch gewarnt. 13 Tage später hing '
+          'er unter der Brücke, mit Ziegelsteinen in der Kleidung und rund '
+          '14.000 Dollar bei sich. Ein Gericht in London ging erst von '
+          'Selbsttötung aus und ließ die Ursache 1983 offen. In Rom wurden '
+          '2007 fünf Angeklagte freigesprochen, 2011 wurde das rechtskräftig. '
+          'Welche Rolle die Loge P2 spielte, steht bei den Geheimbünden.',
+      quellen: [_qVfAmbro, _qVfCalvi],
+      bilder: [_bAktenSchrank12],
+    ),
+    AktenAbschnitt(
+      'Das Haus in der Sloane Avenue',
+      'Das Staatssekretariat steckte 350 Millionen Euro in ein Gebäude in '
+          'der Sloane Avenue in London. Nach dem ersten Urteil gingen dabei '
+          'mindestens 139 Millionen Euro verloren. Nach 86 Verhandlungstagen '
+          'verurteilte das Gericht neun Angeklagte, darunter einen Kardinal '
+          'zu fünfeinhalb Jahren Haft. Alle beteuern ihre Unschuld. Das '
+          'Berufungsgericht hielt einen Erlass von Papst Franziskus für '
+          'unwirksam, weil er nie veröffentlicht worden war. Der neue Prozess '
+          'sollte am 22. Juni 2026 beginnen. Ein rechtskräftiges Urteil ist '
+          'uns nicht bekannt, deshalb gilt für alle die Unschuldsvermutung.',
+      quellen: [_qVfProzess, _qVfNeu],
+    ),
+    AktenAbschnitt(
+      'Häuser, Gold und Aktien',
+      'Die APSA verwaltet Immobilien und Geldanlagen des Heiligen Stuhls. '
+          'Ein Grundstock stammt aus der Zahlung Italiens von 1929. Zu den '
+          '4.281 Einheiten in Italien kommen rund 1.200 in London, Paris, '
+          'Genf und Lausanne. Für die Arbeit der Kurie zahlte sie 2025 rund '
+          '22,7 Millionen Euro. Im Finanzvermögen macht Gold einen Anteil von '
+          '29 Prozent aus. 2025 lag das laufende Ergebnis bei 22,8 Millionen '
+          'Euro, im Jahr davor bei 62,2 Millionen. Den Anteil am gesamten '
+          'Häuserbestand Roms nennt der Bericht nicht.',
+      quellen: [_qVfApsa25, _qVfLatVertrag],
+      bilder: [_bAktenSchrank13],
+    ),
+    AktenAbschnitt(
+      'Und in Deutschland?',
+      'Eine gemeinsame Kasse der Kirche gibt es nicht. Das Geld verteilt '
+          'sich auf 27 Bistümer, mehr als 9.000 katholische Pfarreien und '
+          'ebenso eigenständige evangelische Gemeinden und Werke. Der größte '
+          'Posten ist die Kirchensteuer, die nur Mitglieder zahlen. Dazu '
+          'kommen Staatsleistungen der Länder, die auf Enteignungen um 1803 '
+          'zurückgehen. Das Grundgesetz verlangt ihre Ablösung, umgesetzt ist '
+          'sie nicht. Öffentliches Geld für Kindergärten, Schulen und Pflege '
+          'wird je nach Rechnung mitgezählt, daher gehen die Summen weit '
+          'auseinander. Ein gemeinsames Verzeichnis des Grundbesitzes haben '
+          'wir nicht gefunden.',
+      quellen: [_qVfBpb],
+    ),
+  ],
+  frage: 'Welche Zahlen müsste eine Kirche offenlegen, damit du ihre '
+      'Finanzen beurteilen könntest?',
+  quellen: [_qVfIor, _qVfIor25, _qVfApsa25, _qVfAmbro, _qVfCalvi, _qVfNeu],
+);
+
+const akteMutterTeresa = AktenThema(
+  id: 'akten_schrank_mutter_teresa',
+  titel: 'Mutter Teresa und die Spenden',
+  zeit: '1950 bis 2016',
+  kurz: 'Friedensnobelpreis, Heiligsprechung und die Frage, was mit dem '
+      'Geld geschah.',
+  titelbild: _bAktenSchrank16,
+  erzaehlt:
+      'Für viele Menschen ist Mutter Teresa das Vorbild für Hilfe ohne '
+      'Eigennutz. Kritiker zeichnen ein anderes Bild. Der Journalist '
+      'Christopher Hitchens warf ihr 1994 in einem Fernsehfilm vor, sie '
+      'habe nicht die Armut bekämpft, sondern das Leiden verklärt. '
+      'Forscher aus Montreal schrieben 2013, in ihren Häusern habe es an '
+      'Ärzten, Sauberkeit und Schmerzmitteln gefehlt, obwohl Hunderte '
+      'Millionen Dollar an Spenden eingegangen seien. Auf welche Konten '
+      'das Geld ging, sei meist geheim geblieben. Sie habe außerdem Geld '
+      'von fragwürdigen Gönnern angenommen. Andere antworten, wer so '
+      'urteile, habe selbst nie einen Sterbenden gepflegt.',
+  unterlagen: 'Die Vorwürfe sind nachzulesen, und ein Teil ist auch bei '
+      'wohlwollenden Stellen erwähnt. Die Nobelstiftung schreibt selbst, '
+      'es sei ihr vorgehalten worden, Sterbenden Schmerzmittel zu '
+      'verweigern und sich selbst im Krankenhaus behandeln zu lassen. Die '
+      'Forscher aus Montreal werteten 287 vorhandene Veröffentlichungen '
+      'aus, eigene Einsicht in die Bücher des Ordens hatten sie nicht. '
+      'Eine öffentliche Gesamtrechnung des Ordens haben wir nicht '
+      'gefunden. Ihr Biograf Navin Chawla erklärt, sie habe nie '
+      'Krankenhäuser bauen wollen, sondern einen Ort für Menschen, die '
+      'nirgends aufgenommen wurden. Bei ihrem Tod gehörten dem Orden über '
+      '4.000 Schwestern in 123 Ländern an. Der Vatikan hörte im Verfahren '
+      'auch Kritiker an und sah kein Hindernis für die Heiligsprechung.',
+  stationen: [
+    AktenStation(
+      '7. Oktober 1950',
+      'Rom erkennt die Gemeinschaft der Missionarinnen der Nächstenliebe '
+          'an.',
+    ),
+    AktenStation(
+      '1952',
+      'In Kolkata öffnet das erste Haus für Sterbende.',
+    ),
+    AktenStation(
+      '1979',
+      'Sie erhält den Friedensnobelpreis.',
+    ),
+    AktenStation(
+      '8. November 1994',
+      'Der britische Sender Channel 4 zeigt den Film Hell’s Angel.',
+    ),
+    AktenStation(
+      '5. September 1997',
+      'Mutter Teresa stirbt in Kolkata.',
+    ),
+    AktenStation(
+      'März 2013',
+      'Die Studie aus Montreal erscheint.',
+    ),
+    AktenStation(
+      '4. September 2016',
+      'Papst Franziskus spricht sie heilig.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Die Kritik an der Pflege',
+      'Hitchens stützte sich unter anderem auf eine frühere Helferin, die '
+          'von nicht sterilisierten Nadeln berichtete und davon, dass '
+          'Sterbende höchstens Aspirin oder Ibuprofen bekamen. Der Arzt Aroup '
+          'Chatterjee, in Kolkata aufgewachsen, führte über 100 Gespräche mit '
+          'Helfern, Schwestern und anderen Beteiligten. Er warf dem Orden '
+          'vor, die eigene Arbeit größer darzustellen, als sie war. Nach '
+          'seinen Worten besserten sich manche Mängel bei der Hygiene nach '
+          '1997. Die Studie zitiert Mutter Teresa mit dem Gedanken, im '
+          'angenommenen Leiden der Armen liege etwas Schönes.',
+      quellen: [_qMtHitchens, _qMtWiki, _qMtStudie],
+      bilder: [_bAktenSchrank14],
+    ),
+    AktenAbschnitt(
+      'Die Frage nach dem Geld',
+      'Die Forscher um Serge Larivée fragten, wohin die Spenden flossen, '
+          'wenn die Häuser so karg blieben. Eine Antwort geben sie nicht, und '
+          'eine Straftat werfen sie niemandem vor. Umstritten war auch die '
+          'Herkunft mancher Gelder. Sie nahm eine Auszeichnung des '
+          'Duvalier-Regimes in Haiti an. Für den amerikanischen Bankier '
+          'Charles Keating, der vor Gericht stand, bat sie den Richter '
+          'schriftlich um Milde.',
+      quellen: [_qMtStudie, _qMtWiki],
+    ),
+    AktenAbschnitt(
+      'Was andere dagegenhalten',
+      'Der Schriftsteller Simon Leys meinte, die Angriffe gälten vor '
+          'allem ihrem Christsein. Chawla sagt, ihre Krankenhausaufenthalte '
+          'seien gegen ihren Wunsch veranlasst worden. Auch die Autoren aus '
+          'Montreal sehen eine gute Seite: Ihr Vorbild habe wahrscheinlich '
+          'viele Helfer angeregt, deren Arbeit das Leid wirklich linderte. '
+          'Das Nobelkomitee ehrte sie 1979 für ihre Hilfe für die leidende '
+          'Menschheit.',
+      quellen: [_qMtWiki, _qMtStudie, _qMtNobel],
+      bilder: [_bAktenSchrank15],
+    ),
+    AktenAbschnitt(
+      'Der Weg zur Heiligsprechung',
+      'Für das Verfahren wurden 35.000 Seiten zusammengetragen und 113 '
+          'Zeugen befragt. Hitchens und Chatterjee kamen ebenfalls zu Wort. '
+          'Als erstes Wunder erkannte der Vatikan 2002 die Heilung der '
+          'Inderin Monica Besra an. Ihr Arzt widersprach und führte die '
+          'Genesung auf Medikamente zurück, die sie monatelang genommen '
+          'hatte. Als zweites galt die Heilung eines Mannes in Brasilien. '
+          'Nach ihrem Tod wurden auch Briefe bekannt, in denen sie von '
+          'jahrzehntelanger innerer Dunkelheit und Gottesferne schreibt.',
+      quellen: [_qMtWiki, _qMtVatikan, _qMtPredigt],
+    ),
+  ],
+  frage:
+      'Was zählt für dich mehr, die Hilfe, die jemand leistet, oder die, '
+      'die mit den Mitteln möglich gewesen wäre?',
+  quellen: [_qMtStudie, _qMtHitchens, _qMtWiki, _qMtNobel, _qMtVatikan],
+);
+
+const akteMissbrauch = AktenThema(
+  id: 'akten_schrank_missbrauch',
+  titel: 'Missbrauch in der katholischen Kirche',
+  zeit: '1936 bis 2026',
+  kurz: 'Was Untersuchungsberichte aus vier Ländern und ein Urteil aus '
+      'Argentinien festhalten.',
+  titelbild: _bAktenSchrank19,
+  erzaehlt:
+      'Ehemalige Schüler der Gehörlosenschule Antonio Provolo in Verona '
+      'berichten seit 2009 öffentlich, dass sie dort als Kinder von '
+      'Geistlichen missbraucht wurden. Ein Video zeigt, wie sie ihre '
+      'frühere Schule aufsuchen und Antworten verlangen. Wer auffiel, so '
+      'sagen sie, sei versetzt worden, manche nach Argentinien. Briefe an '
+      'den Vatikan seien lange ohne Antwort geblieben. Viele ziehen '
+      'daraus den Schluss, dass die Kirche Täter schützte und nicht die '
+      'Kinder. Vertreter der Kirche verweisen darauf, dass sich seither '
+      'vieles geändert habe und man im Umgang mit solchen Fällen erst '
+      'habe lernen müssen.',
+  unterlagen:
+      'In mehreren Ländern haben Kommissionen, Forscher und Gerichte '
+      'Akten ausgewertet. Für Deutschland fand die MHG-Studie in 38.156 '
+      'Personalakten Hinweise auf 1.670 beschuldigte Geistliche und 3.677 '
+      'betroffene Kinder und Jugendliche. Für Frankreich schätzte die '
+      'Kommission CIASE 216.000 Betroffene durch Geistliche und '
+      'Ordensleute seit 1950. Die Dubliner Kommission schrieb, sie habe '
+      'keinen Zweifel, dass Taten über lange Zeit vertuscht wurden, und '
+      'dass staatliche Stellen das erleichterten. Alle Berichte nennen '
+      'ihre Zahlen unvollständig oder geschätzt. Im Fall Provolo '
+      'verurteilte ein Gericht in Mendoza 2019 zwei Priester und einen '
+      'Angestellten, seit 2024 sind alle Rechtsmittel erledigt.',
+  stationen: [
+    AktenStation(
+      '20. Mai 2009',
+      'Der Ryan-Bericht über irische Heime und Schulen erscheint.',
+    ),
+    AktenStation(
+      'November 2009',
+      'Der Murphy-Bericht über das Erzbistum Dublin wird veröffentlicht.',
+    ),
+    AktenStation(
+      '14. August 2018',
+      'In Pennsylvania erscheint der Bericht der Grand Jury über sechs '
+          'Bistümer.',
+    ),
+    AktenStation(
+      'September 2018',
+      'Die MHG-Studie für die deutschen Bistümer wird vorgestellt.',
+    ),
+    AktenStation(
+      '25. November 2019',
+      'Urteil in Mendoza im Fall der Provolo-Schule.',
+    ),
+    AktenStation(
+      '17. Dezember 2019',
+      'Das päpstliche Geheimnis gilt für solche Verfahren nicht mehr.',
+    ),
+    AktenStation(
+      '5. Oktober 2021',
+      'Die Kommission CIASE legt ihren Bericht für Frankreich vor.',
+    ),
+    AktenStation(
+      '3. Dezember 2026',
+      'Die Kinderschutzkommission des Papstes veröffentlicht ihren '
+          'dritten Jahresbericht.',
+    ),
+  ],
+  abschnitte: [
+    AktenAbschnitt(
+      'Deutschland: die MHG-Studie',
+      'Ein Forschungsprojekt im Bereich der Bischofskonferenz wertete '
+          'Akten aller 27 Bistümer aus den Jahren 1946 bis 2014 aus. '
+          'Beschuldigt waren 4,4 Prozent der erfassten Geistlichen. Die '
+          'Studie nennt das eine untere Schätzgröße. Von den Beschuldigungen, '
+          'die aus Anträgen der Betroffenen bekannt und als plausibel '
+          'eingestuft waren, fand sich nur die Hälfte in den Akten. '
+          'Beschuldigte Priester wurden im Schnitt öfter versetzt als andere, '
+          'die neue Gemeinde erfuhr den Grund meist nicht. Bei 33,9 Prozent '
+          'der Beschuldigten ist ein kirchliches Verfahren vermerkt, bei 37,7 '
+          'Prozent eine Strafanzeige. Es fanden sich Hinweise, dass früher '
+          'Akten vernichtet oder verändert wurden.',
+      quellen: [_qKmMhg],
+    ),
+    AktenAbschnitt(
+      'Irland: Ryan und Murphy',
+      'Der Ryan-Bericht behandelt Heime und Schulen, die meist von Orden '
+          'geführt und vom Staat bezahlt wurden. 1.090 Frauen und Männer '
+          'sagten vor seinem vertraulichen Ausschuss aus, sie nannten 216 '
+          'Einrichtungen. Sexueller Missbrauch war demnach in den Heimen für '
+          'Jungen allgegenwärtig, in denen für Mädchen nicht systematisch. '
+          'Das Ministerium habe seine Aufsicht zu zaghaft geführt. Der '
+          'Murphy-Bericht prüfte für das Erzbistum Dublin Beschwerden über 46 '
+          'Priester, betroffen waren mehr als 320 Kinder. Im Vordergrund '
+          'stand demnach lange der gute Name der Kirche. Für die Zeit danach '
+          'hält er fest, dass Beschwerden inzwischen an die Polizei gehen.',
+      quellen: [_qKmRyan, _qKmMurphy],
+      bilder: [_bAktenSchrank18],
+    ),
+    AktenAbschnitt(
+      'Pennsylvania und Frankreich',
+      'In Pennsylvania wertete eine Grand Jury zwei Jahre lang kirchliche '
+          'Akten aus. Ihr Bericht nennt 301 Priester und mehr als 1.000 '
+          'betroffene Kinder in sechs Bistümern. Angeklagt wurden zwei '
+          'Priester, deren Taten noch nicht verjährt waren, beide bekannten '
+          'sich schuldig. 2019 hob der Staat die Verjährung im Strafrecht für '
+          'solche Taten auf. Der Bischof von Pittsburgh bestritt eine '
+          'Vertuschung, der Bischof von Erie räumte sie ein. Der Vatikan '
+          'verurteilte die Taten und wies darauf hin, dass der Bericht nach '
+          '2002 kaum noch Fälle fand. In Frankreich beruht die Zahl 216.000 '
+          'auf einer Umfrage unter 28.010 Erwachsenen, die Spanne reicht von '
+          '165.000 bis 270.000. Mit Angestellten und Ehrenamtlichen kommt die '
+          'Kommission auf 330.000.',
+      quellen: [_qKmPenn, _qKmCiase],
+      bilder: [_bAktenSchrank20],
+    ),
+    AktenAbschnitt(
+      'Verona und Mendoza',
+      'In Verona beauftragte das Bistum einen früheren Richter, der nicht '
+          'der Kirche angehörte, die Vorwürfe zu prüfen. Nach dem Ergebnis '
+          'von 2012 wurde ein Priester bestraft und einer verwarnt, gegen '
+          'zwei liefen die Untersuchungen weiter. Geprüft wurde ohne '
+          'Rücksicht auf die Verjährung. In Luján de Cuyo bei Mendoza betrieb '
+          'dieselbe Gemeinschaft eine weitere Schule für gehörlose Kinder. '
+          'Das Gericht stellte dort Taten zwischen 2005 und 2016 fest und '
+          'verhängte gegen zwei Priester 42 und 45 Jahre Haft, gegen einen '
+          'Angestellten 18 Jahre. Das Oberste Gericht der Provinz bestätigte '
+          'das 2020, der Oberste Gerichtshof Argentiniens wies 2023 und 2024 '
+          'die letzten Beschwerden ab. Einer der Priester war 2021 gestorben.',
+      quellen: [_qKmAvv, _qKmMza, _qKmCsjn, _qKmNacion],
+    ),
+    AktenAbschnitt(
+      'Was der Vatikan seit 2019 geändert hat',
+      'Seit Mai 2019 müssen Geistliche und Ordensleute einen Verdacht der '
+          'kirchlichen Stelle melden. Geregelt ist auch, wie gegen Bischöfe '
+          'ermittelt wird, die Verfahren behindern. Die Fassung von 2023 '
+          'bezieht Laien an der Spitze internationaler Vereinigungen ein. Wer '
+          'Anzeige erstattet oder aussagt, darf nicht zum Schweigen '
+          'verpflichtet werden. Eine Meldung an die Polizei verlangt Rom '
+          'dort, wo das Gesetz des Landes sie vorschreibt. Seit Dezember 2021 '
+          'steht Missbrauch im Kirchenrecht unter den Straftaten gegen Würde '
+          'und Freiheit des Menschen. Die päpstliche Kommission beklagte 2026 '
+          'trotzdem lange Verfahren, die für Betroffene undurchsichtig '
+          'bleiben, und forderte ein Ende der Vertuschung.',
+      quellen: [_qKmVos, _qKmGeheim, _qKmBuch, _qKmCan, _qKmBericht],
+    ),
+    AktenAbschnitt(
+      'Hilfe',
+      'Hilfe-Telefon Sexueller Missbrauch: 0800 22 55 530, kostenfrei und '
+          'anonym, montags, mittwochs und freitags von 9 bis 14 Uhr, '
+          'dienstags und donnerstags von 15 bis 20 Uhr. Dort kannst du auch '
+          'anrufen, wenn du dir um ein Kind Sorgen machst oder nur unsicher '
+          'bist. Bei akuter Gefahr gilt der Notruf 110.',
+      quellen: [_qKmHilfe],
+    ),
+  ],
+  frage:
+      'Woran würdest du erkennen, dass eine Einrichtung mit Hinweisen auf '
+      'Missbrauch ehrlich umgeht?',
+  quellen: [
+    _qKmMhg,
+    _qKmRyan,
+    _qKmMurphy,
+    _qKmPenn,
+    _qKmCiase,
+    _qKmNacion,
+    _qKmVos,
+    _qKmGeheim,
+  ],
+);
+
+/// Sections of a file that was told twice, now part of the other one.
+const bilderbergMappen = <AktenAbschnitt>[
+  AktenAbschnitt('Die Erzählung von der Weltregierung', 'In vielen Büchern und Videos ist Bilderberg der Ort, an dem die '
           'Weltregierung tagt. Dort werde beschlossen, wer Kanzler oder '
           'Präsident wird, wann Kriege beginnen und wie die Währungen '
           'aussehen. Die Erzähler verweisen darauf, dass Minister, Bankchefs, '
@@ -814,9 +1220,8 @@ const aktenSchrankBereich = AktenBereich(
           'gibt. Als Zeugen nennen sie auch Teilnehmer: Der frühere '
           'US-Diplomat George McGhee sagte dem Biografen von Prinz Bernhard, '
           'man könne sagen, die Römischen Verträge seien auf diesen Tagungen '
-          'geboren worden.',
-      unterlagen:
-          'Die Treffen haben heute eine eigene Internetseite mit Ort, Themen '
+          'geboren worden.', bilder: [_bAktenSchrank2]),
+  AktenAbschnitt('Was die Veranstalter offenlegen', 'Die Treffen haben heute eine eigene Internetseite mit Ort, Themen '
           'und Teilnehmerliste, veröffentlicht kurz vor Beginn. Das 72. '
           'Treffen fand vom 9. bis 12. April 2026 in Washington statt, auf '
           'der Liste standen 14 Themen von künstlicher Intelligenz über die '
@@ -828,33 +1233,7 @@ const aktenSchrankBereich = AktenBereich(
           'Amtsträger sprechen dort vertraulich mit Unternehmern, und die '
           'Öffentlichkeit erfährt nicht, worüber genau. Für die ersten Jahre '
           'liegen dagegen Mitschriften und Berichte in Archiven, und sie '
-          'zeigen Streit und Debatten, keine Befehle.',
-      stationen: [
-        AktenStation(
-          '29. bis 31. Mai 1954',
-          'Erstes Treffen im Hotel De Bilderberg in Oosterbeek, Niederlande.',
-        ),
-        AktenStation(
-          '23. bis 25. September 1955',
-          'Treffen in Garmisch-Partenkirchen mit Themen von Atomwaffen bis '
-              'zur europäischen Einigung.',
-        ),
-        AktenStation(
-          'April 1976',
-          'Die Konferenz fällt wegen der Lockheed-Affäre um Prinz Bernhard '
-              'aus.',
-        ),
-        AktenStation(
-          'Bis in die 1990er Jahre',
-          'Vor jedem Treffen gibt es eine Pressekonferenz, dann wird sie '
-              'eingestellt.',
-        ),
-        AktenStation(
-          'April 2026',
-          '72. Treffen in Washington.',
-        ),
-      ],
-      abschnitte: [
+          'zeigen Streit und Debatten, keine Befehle.'),
         AktenAbschnitt(
           'Wie es begann',
           'Den Anstoß gab der polnische Berater Józef Retinger, der sich '
@@ -904,10 +1283,8 @@ const aktenSchrankBereich = AktenBereich(
               'Verwaltung und zwei Drittel aus Europa.',
           quellen: [_qBilfaq, _qBilpr],
         ),
-      ],
-      frage: 'Sollten Minister öffentlich machen müssen, was sie auf privaten '
-          'Treffen mit Unternehmern besprechen?',
-      quellen: [
+];
+const bilderbergMappenQuellen = <AktenQuelle>[
         _qBilpr,
         _qBilfaq,
         _qBilhist,
@@ -915,8 +1292,26 @@ const aktenSchrankBereich = AktenBereich(
         _qBileis,
         _qBilspr,
         _qWpbil,
-      ],
-    ),
+      ];
+
+const aktenSchrankBereich = AktenBereich(
+  id: 'akten_schrank',
+  titel: 'Politik und Ämter',
+  kurz: 'Kissinger, NSSM 200, RKI, Drosten, Lauterbach und von der Leyen, gelesen in Protokollen, Urteilen und freigegebenen Papieren',
+  einleitung:
+      'Über einzelne Personen und Einrichtungen wird viel behauptet. Hier '
+      'liegt nur, was sich an öffentlichen Papieren prüfen '
+      'lässt: Gesprächsprotokolle, Gerichtsurteile, Berichte von '
+      'Untersuchungsausschüssen und eigene Aussagen im Wortlaut. Bei lebenden '
+      'Menschen geht es allein um ihr Amt und ihre Arbeit, und ihre Antwort '
+      'auf die Kritik steht immer daneben.',
+  foto: 'assets/images/tools/vorhang_leaks.webp',
+  hinweis:
+      'Bei lebenden Personen nennen die Themen nur amtliche oder gerichtliche '
+      'Dokumente, Presseberichte darüber und eigene öffentliche Aussagen. '
+      'Stand ist Dezember 2026, laufende Verfahren können sich '
+      'weiterentwickeln.',
+  themen: [
     AktenThema(
       id: 'akten_schrank_kissinger',
       titel: 'Henry Kissinger in seinen Telefonprotokollen',
@@ -1631,434 +2026,6 @@ const aktenSchrankBereich = AktenBereich(
           'Sollten Kurznachrichten von Amtsträgern genauso aufbewahrt werden '
           'wie Briefe und Akten?',
       quellen: [_qEugpm, _qEugurt, _qVdlwd, _qVdlpbs, _qVdlua],
-    ),
-    AktenThema(
-      id: 'akten_schrank_vatikanfinanzen',
-      titel: 'Die Finanzen des Vatikans',
-      zeit: '1929 bis 2026',
-      kurz: 'Eine Bank im Turm, ein Toter unter einer Brücke und ein Haus in '
-          'London.',
-      titelbild: _bAktenSchrank11,
-      erzaehlt:
-          'Über das Geld der Kirche wird viel erzählt. Von einem Goldschatz '
-          'ist die Rede, von einer Vatikan AG und von Konten, über die Geld '
-          'der Mafia gelaufen sei. Der Bankier Roberto Calvi habe zu viel '
-          'gewusst und sei deshalb ermordet worden. In Rom gehöre dem Vatikan '
-          'jedes vierte Haus. Für Deutschland nennen Videos 850.000 Hektar '
-          'Land in Kirchenbesitz und mehr als 14 Milliarden Euro im Jahr vom '
-          'Staat. Die veröffentlichten Bilanzen seien so gemacht, dass die '
-          'Kirche arm aussehe.',
-      unterlagen:
-          'Seit einigen Jahren legt der Vatikan Zahlen vor. Die Vatikanbank '
-          'IOR betreute Ende 2025 rund 5,9 Milliarden Euro ihrer Kunden und '
-          'machte 51 Millionen Euro Gewinn. Die Güterverwaltung APSA meldet '
-          'für 2025 ein Reinvermögen von 2,7 Milliarden Euro und etwa 5.500 '
-          'Immobilien, davon 4.281 in Italien. Das sind nur zwei Stellen von '
-          'mehreren. Bistümer und Orden in aller Welt rechnen für sich. '
-          'Calvis Tod wurde 2002 in einem Gutachten als Mord eingestuft, '
-          'verurteilt wurde dafür niemand. Im Verfahren um ein Haus in London '
-          'gab es 2023 Schuldsprüche, das Berufungsgericht ordnete im März '
-          '2026 einen neuen Prozess an.',
-      stationen: [
-        AktenStation(
-          '1929',
-          'In den Lateranverträgen zahlt Italien dem Papst 750 Millionen Lire '
-              'und Staatspapiere über eine Milliarde Lire.',
-        ),
-        AktenStation(
-          '27. Juni 1942',
-          'Pius XII. gründet das Institut für die religiösen Werke, kurz IOR.',
-        ),
-        AktenStation(
-          '18. Juni 1982',
-          'Roberto Calvi wird tot unter der Blackfriars Bridge in London '
-              'gefunden.',
-        ),
-        AktenStation(
-          '1. Oktober 2013',
-          'Das IOR veröffentlicht zum ersten Mal einen Jahresbericht.',
-        ),
-        AktenStation(
-          '16. Dezember 2023',
-          'Erstes Urteil im Prozess um das Haus in London.',
-        ),
-        AktenStation(
-          '17. März 2026',
-          'Das Berufungsgericht des Vatikans ordnet einen neuen Prozess an.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Eine gefälschte Schenkung am Anfang',
-          'Im Mittelalter stützten Päpste ihren Anspruch auf Land und Vorrang '
-              'auch auf eine Urkunde. Darin überträgt Kaiser Konstantin dem Papst '
-              'Silvester Rom, Italien und den Westen des Reiches, zum Dank für '
-              'die Heilung vom Aussatz. Entstanden ist der Text erst im 8. oder '
-              'frühen 9. Jahrhundert. Kaiser Otto III. nannte ihn 1001 eine '
-              'Erfindung. Nikolaus von Kues und um 1440 Lorenzo Valla wiesen die '
-              'Fälschung nach. Valla zeigte, dass Wörter wie Satrap nicht in eine '
-              'römische Urkunde jener Zeit passen. Seit dem 17. Jahrhundert hält '
-              'auch die Kirche das Schriftstück für unecht. Der Kirchenstaat '
-              'selbst ging auf Gebiete zurück, die der Frankenkönig Pippin im 8. '
-              'Jahrhundert übertrug.',
-          quellen: [_qVfSchenk, _qVfSchenkt, _qVfValla],
-          bilder: [_bAktenSchrank21],
-        ),
-        AktenAbschnitt(
-          'Die Bank im Turm',
-          'Das IOR sitzt im Turm Nikolaus’ V. am Apostolischen Palast. Es '
-              'führt Konten für Orden, Bistümer und Mitarbeiter, nicht für '
-              'jedermann. 2012 prüfte der Europarat die Regeln gegen Geldwäsche '
-              'und sah neun von 16 Kernpunkten erfüllt. Danach ließ die Bank ihre '
-              'rund 19.000 Kunden durchleuchten und bat etwa 1.300 von ihnen, das '
-              'Konto zu schließen. Für 2025 überwies sie dem Papst 24,3 Millionen '
-              'Euro. Die Zahlen prüft ein außenstehendes Unternehmen.',
-          quellen: [_qVfIor, _qVfIor25],
-        ),
-        AktenAbschnitt(
-          'Banco Ambrosiano und Roberto Calvi',
-          'Die Mailänder Bank brach 1982 zusammen, es fehlten rund 1,3 '
-              'Milliarden Dollar. Das IOR war einer ihrer Hauptaktionäre. Der '
-              'Heilige Stuhl zahlte den Gläubigern später eine hohe Summe, ohne '
-              'eine Haftung anzuerkennen. Calvi hatte den Papst am 5. Juni 1982 '
-              'in einem Brief vor dem Zusammenbruch gewarnt. 13 Tage später hing '
-              'er unter der Brücke, mit Ziegelsteinen in der Kleidung und rund '
-              '14.000 Dollar bei sich. Ein Gericht in London ging erst von '
-              'Selbsttötung aus und ließ die Ursache 1983 offen. In Rom wurden '
-              '2007 fünf Angeklagte freigesprochen, 2011 wurde das rechtskräftig. '
-              'Welche Rolle die Loge P2 spielte, steht bei den Geheimbünden.',
-          quellen: [_qVfAmbro, _qVfCalvi],
-          bilder: [_bAktenSchrank12],
-        ),
-        AktenAbschnitt(
-          'Das Haus in der Sloane Avenue',
-          'Das Staatssekretariat steckte 350 Millionen Euro in ein Gebäude in '
-              'der Sloane Avenue in London. Nach dem ersten Urteil gingen dabei '
-              'mindestens 139 Millionen Euro verloren. Nach 86 Verhandlungstagen '
-              'verurteilte das Gericht neun Angeklagte, darunter einen Kardinal '
-              'zu fünfeinhalb Jahren Haft. Alle beteuern ihre Unschuld. Das '
-              'Berufungsgericht hielt einen Erlass von Papst Franziskus für '
-              'unwirksam, weil er nie veröffentlicht worden war. Der neue Prozess '
-              'sollte am 22. Juni 2026 beginnen. Ein rechtskräftiges Urteil ist '
-              'uns nicht bekannt, deshalb gilt für alle die Unschuldsvermutung.',
-          quellen: [_qVfProzess, _qVfNeu],
-        ),
-        AktenAbschnitt(
-          'Häuser, Gold und Aktien',
-          'Die APSA verwaltet Immobilien und Geldanlagen des Heiligen Stuhls. '
-              'Ein Grundstock stammt aus der Zahlung Italiens von 1929. Zu den '
-              '4.281 Einheiten in Italien kommen rund 1.200 in London, Paris, '
-              'Genf und Lausanne. Für die Arbeit der Kurie zahlte sie 2025 rund '
-              '22,7 Millionen Euro. Im Finanzvermögen macht Gold einen Anteil von '
-              '29 Prozent aus. 2025 lag das laufende Ergebnis bei 22,8 Millionen '
-              'Euro, im Jahr davor bei 62,2 Millionen. Den Anteil am gesamten '
-              'Häuserbestand Roms nennt der Bericht nicht.',
-          quellen: [_qVfApsa25, _qVfLatVertrag],
-          bilder: [_bAktenSchrank13],
-        ),
-        AktenAbschnitt(
-          'Und in Deutschland?',
-          'Eine gemeinsame Kasse der Kirche gibt es nicht. Das Geld verteilt '
-              'sich auf 27 Bistümer, mehr als 9.000 katholische Pfarreien und '
-              'ebenso eigenständige evangelische Gemeinden und Werke. Der größte '
-              'Posten ist die Kirchensteuer, die nur Mitglieder zahlen. Dazu '
-              'kommen Staatsleistungen der Länder, die auf Enteignungen um 1803 '
-              'zurückgehen. Das Grundgesetz verlangt ihre Ablösung, umgesetzt ist '
-              'sie nicht. Öffentliches Geld für Kindergärten, Schulen und Pflege '
-              'wird je nach Rechnung mitgezählt, daher gehen die Summen weit '
-              'auseinander. Ein gemeinsames Verzeichnis des Grundbesitzes haben '
-              'wir nicht gefunden.',
-          quellen: [_qVfBpb],
-        ),
-      ],
-      frage: 'Welche Zahlen müsste eine Kirche offenlegen, damit du ihre '
-          'Finanzen beurteilen könntest?',
-      quellen: [_qVfIor, _qVfIor25, _qVfApsa25, _qVfAmbro, _qVfCalvi, _qVfNeu],
-    ),
-    AktenThema(
-      id: 'akten_schrank_mutter_teresa',
-      titel: 'Mutter Teresa und die Spenden',
-      zeit: '1950 bis 2016',
-      kurz: 'Friedensnobelpreis, Heiligsprechung und die Frage, was mit dem '
-          'Geld geschah.',
-      titelbild: _bAktenSchrank16,
-      erzaehlt:
-          'Für viele Menschen ist Mutter Teresa das Vorbild für Hilfe ohne '
-          'Eigennutz. Kritiker zeichnen ein anderes Bild. Der Journalist '
-          'Christopher Hitchens warf ihr 1994 in einem Fernsehfilm vor, sie '
-          'habe nicht die Armut bekämpft, sondern das Leiden verklärt. '
-          'Forscher aus Montreal schrieben 2013, in ihren Häusern habe es an '
-          'Ärzten, Sauberkeit und Schmerzmitteln gefehlt, obwohl Hunderte '
-          'Millionen Dollar an Spenden eingegangen seien. Auf welche Konten '
-          'das Geld ging, sei meist geheim geblieben. Sie habe außerdem Geld '
-          'von fragwürdigen Gönnern angenommen. Andere antworten, wer so '
-          'urteile, habe selbst nie einen Sterbenden gepflegt.',
-      unterlagen: 'Die Vorwürfe sind nachzulesen, und ein Teil ist auch bei '
-          'wohlwollenden Stellen erwähnt. Die Nobelstiftung schreibt selbst, '
-          'es sei ihr vorgehalten worden, Sterbenden Schmerzmittel zu '
-          'verweigern und sich selbst im Krankenhaus behandeln zu lassen. Die '
-          'Forscher aus Montreal werteten 287 vorhandene Veröffentlichungen '
-          'aus, eigene Einsicht in die Bücher des Ordens hatten sie nicht. '
-          'Eine öffentliche Gesamtrechnung des Ordens haben wir nicht '
-          'gefunden. Ihr Biograf Navin Chawla erklärt, sie habe nie '
-          'Krankenhäuser bauen wollen, sondern einen Ort für Menschen, die '
-          'nirgends aufgenommen wurden. Bei ihrem Tod gehörten dem Orden über '
-          '4.000 Schwestern in 123 Ländern an. Der Vatikan hörte im Verfahren '
-          'auch Kritiker an und sah kein Hindernis für die Heiligsprechung.',
-      stationen: [
-        AktenStation(
-          '7. Oktober 1950',
-          'Rom erkennt die Gemeinschaft der Missionarinnen der Nächstenliebe '
-              'an.',
-        ),
-        AktenStation(
-          '1952',
-          'In Kolkata öffnet das erste Haus für Sterbende.',
-        ),
-        AktenStation(
-          '1979',
-          'Sie erhält den Friedensnobelpreis.',
-        ),
-        AktenStation(
-          '8. November 1994',
-          'Der britische Sender Channel 4 zeigt den Film Hell’s Angel.',
-        ),
-        AktenStation(
-          '5. September 1997',
-          'Mutter Teresa stirbt in Kolkata.',
-        ),
-        AktenStation(
-          'März 2013',
-          'Die Studie aus Montreal erscheint.',
-        ),
-        AktenStation(
-          '4. September 2016',
-          'Papst Franziskus spricht sie heilig.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Die Kritik an der Pflege',
-          'Hitchens stützte sich unter anderem auf eine frühere Helferin, die '
-              'von nicht sterilisierten Nadeln berichtete und davon, dass '
-              'Sterbende höchstens Aspirin oder Ibuprofen bekamen. Der Arzt Aroup '
-              'Chatterjee, in Kolkata aufgewachsen, führte über 100 Gespräche mit '
-              'Helfern, Schwestern und anderen Beteiligten. Er warf dem Orden '
-              'vor, die eigene Arbeit größer darzustellen, als sie war. Nach '
-              'seinen Worten besserten sich manche Mängel bei der Hygiene nach '
-              '1997. Die Studie zitiert Mutter Teresa mit dem Gedanken, im '
-              'angenommenen Leiden der Armen liege etwas Schönes.',
-          quellen: [_qMtHitchens, _qMtWiki, _qMtStudie],
-          bilder: [_bAktenSchrank14],
-        ),
-        AktenAbschnitt(
-          'Die Frage nach dem Geld',
-          'Die Forscher um Serge Larivée fragten, wohin die Spenden flossen, '
-              'wenn die Häuser so karg blieben. Eine Antwort geben sie nicht, und '
-              'eine Straftat werfen sie niemandem vor. Umstritten war auch die '
-              'Herkunft mancher Gelder. Sie nahm eine Auszeichnung des '
-              'Duvalier-Regimes in Haiti an. Für den amerikanischen Bankier '
-              'Charles Keating, der vor Gericht stand, bat sie den Richter '
-              'schriftlich um Milde.',
-          quellen: [_qMtStudie, _qMtWiki],
-        ),
-        AktenAbschnitt(
-          'Was andere dagegenhalten',
-          'Der Schriftsteller Simon Leys meinte, die Angriffe gälten vor '
-              'allem ihrem Christsein. Chawla sagt, ihre Krankenhausaufenthalte '
-              'seien gegen ihren Wunsch veranlasst worden. Auch die Autoren aus '
-              'Montreal sehen eine gute Seite: Ihr Vorbild habe wahrscheinlich '
-              'viele Helfer angeregt, deren Arbeit das Leid wirklich linderte. '
-              'Das Nobelkomitee ehrte sie 1979 für ihre Hilfe für die leidende '
-              'Menschheit.',
-          quellen: [_qMtWiki, _qMtStudie, _qMtNobel],
-          bilder: [_bAktenSchrank15],
-        ),
-        AktenAbschnitt(
-          'Der Weg zur Heiligsprechung',
-          'Für das Verfahren wurden 35.000 Seiten zusammengetragen und 113 '
-              'Zeugen befragt. Hitchens und Chatterjee kamen ebenfalls zu Wort. '
-              'Als erstes Wunder erkannte der Vatikan 2002 die Heilung der '
-              'Inderin Monica Besra an. Ihr Arzt widersprach und führte die '
-              'Genesung auf Medikamente zurück, die sie monatelang genommen '
-              'hatte. Als zweites galt die Heilung eines Mannes in Brasilien. '
-              'Nach ihrem Tod wurden auch Briefe bekannt, in denen sie von '
-              'jahrzehntelanger innerer Dunkelheit und Gottesferne schreibt.',
-          quellen: [_qMtWiki, _qMtVatikan, _qMtPredigt],
-        ),
-      ],
-      frage:
-          'Was zählt für dich mehr, die Hilfe, die jemand leistet, oder die, '
-          'die mit den Mitteln möglich gewesen wäre?',
-      quellen: [_qMtStudie, _qMtHitchens, _qMtWiki, _qMtNobel, _qMtVatikan],
-    ),
-    AktenThema(
-      id: 'akten_schrank_missbrauch',
-      titel: 'Missbrauch in der katholischen Kirche',
-      zeit: '1936 bis 2026',
-      kurz: 'Was Untersuchungsberichte aus vier Ländern und ein Urteil aus '
-          'Argentinien festhalten.',
-      titelbild: _bAktenSchrank19,
-      erzaehlt:
-          'Ehemalige Schüler der Gehörlosenschule Antonio Provolo in Verona '
-          'berichten seit 2009 öffentlich, dass sie dort als Kinder von '
-          'Geistlichen missbraucht wurden. Ein Video zeigt, wie sie ihre '
-          'frühere Schule aufsuchen und Antworten verlangen. Wer auffiel, so '
-          'sagen sie, sei versetzt worden, manche nach Argentinien. Briefe an '
-          'den Vatikan seien lange ohne Antwort geblieben. Viele ziehen '
-          'daraus den Schluss, dass die Kirche Täter schützte und nicht die '
-          'Kinder. Vertreter der Kirche verweisen darauf, dass sich seither '
-          'vieles geändert habe und man im Umgang mit solchen Fällen erst '
-          'habe lernen müssen.',
-      unterlagen:
-          'In mehreren Ländern haben Kommissionen, Forscher und Gerichte '
-          'Akten ausgewertet. Für Deutschland fand die MHG-Studie in 38.156 '
-          'Personalakten Hinweise auf 1.670 beschuldigte Geistliche und 3.677 '
-          'betroffene Kinder und Jugendliche. Für Frankreich schätzte die '
-          'Kommission CIASE 216.000 Betroffene durch Geistliche und '
-          'Ordensleute seit 1950. Die Dubliner Kommission schrieb, sie habe '
-          'keinen Zweifel, dass Taten über lange Zeit vertuscht wurden, und '
-          'dass staatliche Stellen das erleichterten. Alle Berichte nennen '
-          'ihre Zahlen unvollständig oder geschätzt. Im Fall Provolo '
-          'verurteilte ein Gericht in Mendoza 2019 zwei Priester und einen '
-          'Angestellten, seit 2024 sind alle Rechtsmittel erledigt.',
-      stationen: [
-        AktenStation(
-          '20. Mai 2009',
-          'Der Ryan-Bericht über irische Heime und Schulen erscheint.',
-        ),
-        AktenStation(
-          'November 2009',
-          'Der Murphy-Bericht über das Erzbistum Dublin wird veröffentlicht.',
-        ),
-        AktenStation(
-          '14. August 2018',
-          'In Pennsylvania erscheint der Bericht der Grand Jury über sechs '
-              'Bistümer.',
-        ),
-        AktenStation(
-          'September 2018',
-          'Die MHG-Studie für die deutschen Bistümer wird vorgestellt.',
-        ),
-        AktenStation(
-          '25. November 2019',
-          'Urteil in Mendoza im Fall der Provolo-Schule.',
-        ),
-        AktenStation(
-          '17. Dezember 2019',
-          'Das päpstliche Geheimnis gilt für solche Verfahren nicht mehr.',
-        ),
-        AktenStation(
-          '5. Oktober 2021',
-          'Die Kommission CIASE legt ihren Bericht für Frankreich vor.',
-        ),
-        AktenStation(
-          '3. Dezember 2026',
-          'Die Kinderschutzkommission des Papstes veröffentlicht ihren '
-              'dritten Jahresbericht.',
-        ),
-      ],
-      abschnitte: [
-        AktenAbschnitt(
-          'Deutschland: die MHG-Studie',
-          'Ein Forschungsprojekt im Bereich der Bischofskonferenz wertete '
-              'Akten aller 27 Bistümer aus den Jahren 1946 bis 2014 aus. '
-              'Beschuldigt waren 4,4 Prozent der erfassten Geistlichen. Die '
-              'Studie nennt das eine untere Schätzgröße. Von den Beschuldigungen, '
-              'die aus Anträgen der Betroffenen bekannt und als plausibel '
-              'eingestuft waren, fand sich nur die Hälfte in den Akten. '
-              'Beschuldigte Priester wurden im Schnitt öfter versetzt als andere, '
-              'die neue Gemeinde erfuhr den Grund meist nicht. Bei 33,9 Prozent '
-              'der Beschuldigten ist ein kirchliches Verfahren vermerkt, bei 37,7 '
-              'Prozent eine Strafanzeige. Es fanden sich Hinweise, dass früher '
-              'Akten vernichtet oder verändert wurden.',
-          quellen: [_qKmMhg],
-        ),
-        AktenAbschnitt(
-          'Irland: Ryan und Murphy',
-          'Der Ryan-Bericht behandelt Heime und Schulen, die meist von Orden '
-              'geführt und vom Staat bezahlt wurden. 1.090 Frauen und Männer '
-              'sagten vor seinem vertraulichen Ausschuss aus, sie nannten 216 '
-              'Einrichtungen. Sexueller Missbrauch war demnach in den Heimen für '
-              'Jungen allgegenwärtig, in denen für Mädchen nicht systematisch. '
-              'Das Ministerium habe seine Aufsicht zu zaghaft geführt. Der '
-              'Murphy-Bericht prüfte für das Erzbistum Dublin Beschwerden über 46 '
-              'Priester, betroffen waren mehr als 320 Kinder. Im Vordergrund '
-              'stand demnach lange der gute Name der Kirche. Für die Zeit danach '
-              'hält er fest, dass Beschwerden inzwischen an die Polizei gehen.',
-          quellen: [_qKmRyan, _qKmMurphy],
-          bilder: [_bAktenSchrank18],
-        ),
-        AktenAbschnitt(
-          'Pennsylvania und Frankreich',
-          'In Pennsylvania wertete eine Grand Jury zwei Jahre lang kirchliche '
-              'Akten aus. Ihr Bericht nennt 301 Priester und mehr als 1.000 '
-              'betroffene Kinder in sechs Bistümern. Angeklagt wurden zwei '
-              'Priester, deren Taten noch nicht verjährt waren, beide bekannten '
-              'sich schuldig. 2019 hob der Staat die Verjährung im Strafrecht für '
-              'solche Taten auf. Der Bischof von Pittsburgh bestritt eine '
-              'Vertuschung, der Bischof von Erie räumte sie ein. Der Vatikan '
-              'verurteilte die Taten und wies darauf hin, dass der Bericht nach '
-              '2002 kaum noch Fälle fand. In Frankreich beruht die Zahl 216.000 '
-              'auf einer Umfrage unter 28.010 Erwachsenen, die Spanne reicht von '
-              '165.000 bis 270.000. Mit Angestellten und Ehrenamtlichen kommt die '
-              'Kommission auf 330.000.',
-          quellen: [_qKmPenn, _qKmCiase],
-          bilder: [_bAktenSchrank20],
-        ),
-        AktenAbschnitt(
-          'Verona und Mendoza',
-          'In Verona beauftragte das Bistum einen früheren Richter, der nicht '
-              'der Kirche angehörte, die Vorwürfe zu prüfen. Nach dem Ergebnis '
-              'von 2012 wurde ein Priester bestraft und einer verwarnt, gegen '
-              'zwei liefen die Untersuchungen weiter. Geprüft wurde ohne '
-              'Rücksicht auf die Verjährung. In Luján de Cuyo bei Mendoza betrieb '
-              'dieselbe Gemeinschaft eine weitere Schule für gehörlose Kinder. '
-              'Das Gericht stellte dort Taten zwischen 2005 und 2016 fest und '
-              'verhängte gegen zwei Priester 42 und 45 Jahre Haft, gegen einen '
-              'Angestellten 18 Jahre. Das Oberste Gericht der Provinz bestätigte '
-              'das 2020, der Oberste Gerichtshof Argentiniens wies 2023 und 2024 '
-              'die letzten Beschwerden ab. Einer der Priester war 2021 gestorben.',
-          quellen: [_qKmAvv, _qKmMza, _qKmCsjn, _qKmNacion],
-        ),
-        AktenAbschnitt(
-          'Was der Vatikan seit 2019 geändert hat',
-          'Seit Mai 2019 müssen Geistliche und Ordensleute einen Verdacht der '
-              'kirchlichen Stelle melden. Geregelt ist auch, wie gegen Bischöfe '
-              'ermittelt wird, die Verfahren behindern. Die Fassung von 2023 '
-              'bezieht Laien an der Spitze internationaler Vereinigungen ein. Wer '
-              'Anzeige erstattet oder aussagt, darf nicht zum Schweigen '
-              'verpflichtet werden. Eine Meldung an die Polizei verlangt Rom '
-              'dort, wo das Gesetz des Landes sie vorschreibt. Seit Dezember 2021 '
-              'steht Missbrauch im Kirchenrecht unter den Straftaten gegen Würde '
-              'und Freiheit des Menschen. Die päpstliche Kommission beklagte 2026 '
-              'trotzdem lange Verfahren, die für Betroffene undurchsichtig '
-              'bleiben, und forderte ein Ende der Vertuschung.',
-          quellen: [_qKmVos, _qKmGeheim, _qKmBuch, _qKmCan, _qKmBericht],
-        ),
-        AktenAbschnitt(
-          'Hilfe',
-          'Hilfe-Telefon Sexueller Missbrauch: 0800 22 55 530, kostenfrei und '
-              'anonym, montags, mittwochs und freitags von 9 bis 14 Uhr, '
-              'dienstags und donnerstags von 15 bis 20 Uhr. Dort kannst du auch '
-              'anrufen, wenn du dir um ein Kind Sorgen machst oder nur unsicher '
-              'bist. Bei akuter Gefahr gilt der Notruf 110.',
-          quellen: [_qKmHilfe],
-        ),
-      ],
-      frage:
-          'Woran würdest du erkennen, dass eine Einrichtung mit Hinweisen auf '
-          'Missbrauch ehrlich umgeht?',
-      quellen: [
-        _qKmMhg,
-        _qKmRyan,
-        _qKmMurphy,
-        _qKmPenn,
-        _qKmCiase,
-        _qKmNacion,
-        _qKmVos,
-        _qKmGeheim,
-      ],
     ),
   ],
 );
