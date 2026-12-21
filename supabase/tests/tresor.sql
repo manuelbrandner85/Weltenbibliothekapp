@@ -425,7 +425,9 @@ DO $$ BEGIN
                        SELECT 1 FROM tresor_room_items o WHERE o.id = 'epstein-flug-' || z)),
     'every route ends at a known place';
 END $$;
-SET test.uid = '00000000-0000-0000-0000-0000000000c3';
+-- Clara was let in above, Dora was not: she stands for a locked out admin.
+UPDATE profiles SET role = 'admin' WHERE id = '00000000-0000-0000-0000-0000000000d4';
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
 SET ROLE authenticated;
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_room_items) = 0, 'an admin who is not unlocked sees nothing';
