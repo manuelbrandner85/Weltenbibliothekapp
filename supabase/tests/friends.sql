@@ -322,8 +322,13 @@ BEGIN
   ASSERT EXISTS (SELECT 1 FROM dm_visible(pg_temp.u(24), c) x WHERE x.kind = 'info'), 'he sees his line';
   ASSERT NOT EXISTS (SELECT 1 FROM dm_visible(pg_temp.u(23), c) x WHERE x.kind = 'info'), 'she does not';
   ASSERT dm_react(pg_temp.u(23), m, 'H') ? 'error', 'no reaction to somebody I blocked';
+  r := dm_send(pg_temp.u(24), c, 'text', 'antwort', NULL, NULL, NULL, m);
+  ASSERT r #>> '{message,reply_to_content}' = 'nachher', 'his quote shows his text';
+  ASSERT dm_message(pg_temp.u(24), m) ->> 'edited_at' IS NOT NULL, 'edited for him';
+  ASSERT dm_message(pg_temp.u(23), m) ->> 'edited_at' IS NULL, 'not for her';
   -- after the block is gone both go on as before
   DELETE FROM user_blocks WHERE blocker = pg_temp.u(23);
+  ASSERT NOT (dm_view(pg_temp.u(24), c) ->> 'vanish')::boolean, 'one setting after the block';
   PERFORM dm_chat_set(pg_temp.u(23), c, '{"vanish":true}');
   PERFORM dm_chat_set(pg_temp.u(24), c, '{"vanish":false}');
   ASSERT NOT (dm_view(pg_temp.u(23), c) ->> 'vanish')::boolean AND NOT (dm_view(pg_temp.u(24), c) ->> 'vanish')::boolean, 'one setting again';

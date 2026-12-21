@@ -101,6 +101,7 @@ CREATE TABLE IF NOT EXISTS public.dm_receipts (
 -- block is felt by nobody.
 ALTER TABLE public.dm_messages ADD COLUMN IF NOT EXISTS own_content text
   CHECK (own_content IS NULL OR char_length(own_content) <= 4000);
+ALTER TABLE public.dm_messages ADD COLUMN IF NOT EXISTS own_edited_at timestamptz;
 ALTER TABLE public.dm_members ADD COLUMN IF NOT EXISTS own_vanish boolean;
 
 -- Voice messages turned into text per person and day.
@@ -524,13 +525,14 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     'username', person_label(p.username, p.display_name), 'avatar_url', p.avatar_url,
     'message', CASE WHEN x.profile_id = p_me THEN COALESCE(x.own_content, x.content) ELSE x.content END, 'message_type', x.kind, 'media_url', x.media_url,
     'seconds', x.seconds, 'wave', x.wave, 'transcript', x.transcript,
-    'created_at', x.created_at, 'edited_at', COALESCE(x.edited_at, CASE WHEN x.profile_id = p_me AND x.own_content IS NOT NULL THEN x.created_at END), 'deleted', x.deleted_at IS NOT NULL,
+    'created_at', x.created_at, 'edited_at', COALESCE(CASE WHEN x.profile_id = p_me THEN x.own_edited_at END, x.edited_at), 'deleted', x.deleted_at IS NOT NULL,
     'expires_at', x.expires_at, 'reply_to_id', q.id,
     'reply_to_sender_name', CASE WHEN q.id IS NOT NULL THEN person_label(qp.username, qp.display_name) END,
     'reply_to_content', CASE WHEN q.id IS NULL THEN NULL
       WHEN q.deleted_at IS NOT NULL THEN 'Nachricht gelöscht'
       WHEN q.kind = 'voice' THEN 'Sprachnachricht'
-      WHEN q.kind = 'image' THEN 'Bild' WHEN q.kind = 'gif' THEN 'GIF' ELSE left(q.content, 200) END,
+      WHEN q.kind = 'image' THEN 'Bild' WHEN q.kind = 'gif' THEN 'GIF'
+      ELSE left(CASE WHEN q.profile_id = p_me THEN COALESCE(q.own_content, q.content) ELSE q.content END, 200) END,
     'reactions', COALESCE((SELECT jsonb_object_agg(g.emoji, g.names) FROM (
         SELECT r.emoji, jsonb_agg(person_label(rp.username, rp.display_name) ORDER BY r.created_at) AS names
           FROM dm_reactions r JOIN profiles rp ON rp.id = r.profile_id
@@ -656,6 +658,7 @@ BEGIN
   -- After a block nothing new reaches the other person, also not this way.
   UPDATE dm_messages x SET content = CASE WHEN v_quiet THEN x.content ELSE v_text END,
          own_content = CASE WHEN v_quiet THEN v_text END,
+         own_edited_at = CASE WHEN v_quiet THEN now() END,
          edited_at = CASE WHEN v_quiet THEN x.edited_at ELSE now() END
    WHERE x.id = p_id AND x.profile_id = p_me AND x.kind = 'text' AND x.deleted_at IS NULL
      AND EXISTS (SELECT 1 FROM dm_members m WHERE m.chat_id = x.chat_id AND m.profile_id = p_me);
@@ -677,7 +680,7 @@ BEGIN
   SELECT x.media_url INTO v_file FROM dm_messages x
    WHERE x.id = p_id AND x.profile_id = p_me AND x.kind <> 'info' FOR UPDATE;
   IF NOT FOUND THEN RETURN jsonb_build_object('error', 'Löschen kannst du nur deine eigenen Nachrichten.'); END IF;
-  UPDATE dm_messages SET content = '', own_content = NULL, media_url = NULL, wave = NULL, transcript = NULL, seconds = NULL,
+  UPDATE dm_messages SET content = '', own_content = NULL, own_edited_at = NULL, media_url = NULL, wave = NULL, transcript = NULL, seconds = NULL,
          deleted_at = COALESCE(deleted_at, now())
    WHERE id = p_id;
   DELETE FROM dm_reactions WHERE message_id = p_id;
@@ -866,6 +869,20 @@ BEGIN
   END IF;
   RETURN jsonb_build_object('ok', true, 'files', v_files);
 END $$;
+
+-- When a block ends, both have one setting for vanishing messages again.
+CREATE OR REPLACE FUNCTION public.dm_unblocked() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  UPDATE public.dm_members m SET own_vanish = NULL FROM public.dm_chats c
+   WHERE c.id = m.chat_id AND m.own_vanish IS NOT NULL
+     AND c.pair = LEAST(OLD.blocker, OLD.blocked)::text || ':' || GREATEST(OLD.blocker, OLD.blocked)::text;
+  RETURN OLD;
+END $$;
+REVOKE ALL ON FUNCTION public.dm_unblocked() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS dm_unblocked ON public.user_blocks;
+CREATE TRIGGER dm_unblocked AFTER DELETE ON public.user_blocks
+  FOR EACH ROW EXECUTE FUNCTION public.dm_unblocked();
 
 -- ── 9. Report, text of a voice message, tidying ───────────────────────────
 CREATE OR REPLACE FUNCTION public.dm_report(p_me uuid, p_id uuid, p_code text, p_note text) RETURNS jsonb
