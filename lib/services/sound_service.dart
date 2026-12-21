@@ -32,14 +32,12 @@ class SoundService {
   };
   static final Map<String, Uint8List> _wavs = {};
 
-  static BytesSource _signal(String name, {double pitch = 1.0}) => BytesSource(
-        _wavs.putIfAbsent(
-            '$name@$pitch',
-            () => signalWav([
-                  for (final hz in _signals[name]!) hz * pitch,
-                ])),
-        mimeType: 'audio/wav',
-      );
+  static BytesSource _signal(String name, {double pitch = 1.0}) =>
+      BytesSource(_wavs.putIfAbsent(
+          '$name@$pitch',
+          () => signalWav([
+                for (final hz in _signals[name]!) hz * pitch,
+              ])));
 
   /// Initialisiere Sound Service (optional, wird lazy initialisiert)
   Future<void> initialize() async {
