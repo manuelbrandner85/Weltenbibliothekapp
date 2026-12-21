@@ -169,10 +169,13 @@ class HeilArztKasten extends StatelessWidget {
   Widget build(BuildContext context) => LehrKasten(
         titel: 'Wichtig',
         text: heilArztSatz,
-        unten: LehrKnopf(
-          'Krebsinformationsdienst öffnen',
-          onTap: () =>
-              oeffneQuelle(context, 'https://www.krebsinformationsdienst.de/'),
+        unten: Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: LehrKnopf(
+            'Krebsinformationsdienst öffnen',
+            onTap: () =>
+                oeffneQuelle(context, 'https://www.krebsinformationsdienst.de/'),
+          ),
         ),
       );
 }

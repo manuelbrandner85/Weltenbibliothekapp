@@ -26,6 +26,12 @@ Future<void> _font(String family, String file) async {
 Future<void> werkstattSetUp({Map<String, Object> prefs = const {}}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues(prefs);
+  // Pictures are cached on disk; tests have no real folders.
+  final tmp = Directory.systemTemp.createTempSync('shots');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (call) async => tmp.path);
   await _font('Roboto', 'Roboto-Regular.ttf');
   await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
   await loadWBSymbols();

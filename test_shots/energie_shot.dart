@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart' show debugNetworkImageHttpClientProvider;
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/widgets/cinematic/wb_remote_asset.dart';
@@ -18,12 +17,6 @@ Future<void> energieSetUp(String key,
   GoogleFonts.config.allowRuntimeFetching = false;
   await werkstattSetUp(prefs: prefs);
   await interAlsAsset();
-  // Pictures are cached on disk; tests have no real folders.
-  final tmp = Directory.systemTemp.createTempSync('energie_shots');
-  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-      .setMockMethodCallHandler(
-          const MethodChannel('plugins.flutter.io/path_provider'),
-          (call) async => tmp.path);
   final ordner = Directory('pages_extra/energie/$key');
   if (!ordner.existsSync()) return;
   for (final f in ordner.listSync()) {
