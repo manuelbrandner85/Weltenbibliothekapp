@@ -4,8 +4,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../screens/shared/abschluss_pruefung_screen.dart';
 import '../services/vorhang_module_overview.dart';
-import '../theme/wb_cinematic_tokens.dart'
-    show WBCinematicContext, WBWorld;
+import '../theme/wb_cinematic_tokens.dart' show WBCinematicContext, WBWorld;
 import 'lektion/lektion_sperre.dart';
 import 'wb/wb_world_home.dart';
 import 'wb_section_header.dart';
