@@ -154,7 +154,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                     ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
                         'Tippe auf eine Zeile, um dorthin zu springen.'
                     : 'Text der Aufnahme auf $sprache. '
-                'Tippe auf eine Zeile, um dorthin zu springen.',
+                        'Tippe auf eine Zeile, um dorthin zu springen.',
                 style: verborgenSub),
           ),
           IconButton(
