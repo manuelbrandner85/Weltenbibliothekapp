@@ -265,12 +265,16 @@ function reachReq(tok, id = YOU) {
 
 /// Fake backend: [db] is the answer of call_reach_state, [inRoom] the
 /// identities in wb-energie-live.
-function backend(db, inRoom = [], seen = []) {
+function backend(db, inRoom = [], seen = [], shown = true) {
   return async (url, init) => {
     seen.push(String(url));
     if (String(url).endsWith('/rest/v1/rpc/call_reach_state')) {
       assert.deepEqual(JSON.parse(init.body), { p_me: ME, p_target: YOU });
       return new Response(JSON.stringify(db), { status: 200 });
+    }
+    if (String(url).endsWith('/rest/v1/rpc/person_shown')) {
+      assert.deepEqual(JSON.parse(init.body), { p_me: ME, p_other: YOU });
+      return new Response(JSON.stringify(shown), { status: 200 });
     }
     if (String(url).includes('ListParticipants')) {
       const room = JSON.parse(init.body).room;
@@ -314,6 +318,14 @@ test('reach: live when the person is in a world live room', async () => {
   assert.deepEqual(body, { state: 'live' });
   assert.deepEqual(Object.keys(body), ['state']);
   assert.equal(seen.filter((u) => u.includes('ListParticipants')).length, 4);
+});
+
+test('reach: whoever hides being online is not shown as live', async () => {
+  const seen = [];
+  globalThis.fetch = backend('ok', [YOU], seen, false);
+  const res = await worker.fetch(reachReq(await token(ME)), env(LK), ctx);
+  assert.deepEqual(await res.json(), { state: 'free' });
+  assert.equal(seen.filter((u) => u.includes('ListParticipants')).length, 0);
 });
 
 test('reach: an anonymous identity in the live room does not count', async () => {

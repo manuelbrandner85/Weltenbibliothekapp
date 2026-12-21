@@ -159,6 +159,9 @@ export async function handleFriendRoutes(request, env, ctx, url, path, method) {
   try {
     if (isGet) {
       const q = url.searchParams;
+      if (path !== '/api/dm/badge' && !(await allowed(env.DM_READ_LIMITER, `dmget:${me}`))) {
+        return errorResponse('Zu viele Abrufe in kurzer Zeit. Bitte kurz warten.', 429);
+      }
       if (path === '/api/friends') return jsonResponse({ me, ...(await rpc(env, 'friend_list', { p_me: me })) });
       if (path === '/api/dm/chats') return jsonResponse({ me, ...(await rpc(env, 'dm_list', { p_me: me })) });
       if (path === '/api/dm/badge') return jsonResponse(await rpc(env, 'dm_badge', { p_me: me }));
@@ -335,6 +338,8 @@ async function transcribe(env, me, id, origin) {
   const take = await rpc(env, 'dm_transcript_take', { p_me: me, p_id: id, p_limit: TRANSCRIPTS_PER_DAY });
   const no = refused(take, 429);
   if (no) return no;
+  const noWords = () => errorResponse('In dieser Sprachnachricht wurden keine Worte erkannt.', 422);
+  if (take.transcript === '') return noWords();
   if (take.transcript != null) return jsonResponse({ text: take.transcript });
   // A fault does not cost one of the uses of the day.
   const giveBack = () => rpc(env, 'dm_transcript_save', { p_me: me, p_id: id, p_text: null }).catch(() => null);
@@ -348,11 +353,9 @@ async function transcribe(env, me, id, origin) {
     const audio = Buffer.from(await file.arrayBuffer()).toString('base64');
     const res = await env.AI.run(WHISPER_MODEL, { audio, vad_filter: true });
     const text = String(res?.text || '').replace(/\s+/g, ' ').trim();
-    if (!text) {
-      await giveBack();
-      return errorResponse('In dieser Sprachnachricht wurden keine Worte erkannt.', 422);
-    }
+    // Kept also without words: the same file is never worked on twice.
     await rpc(env, 'dm_transcript_save', { p_me: me, p_id: id, p_text: text });
+    if (!text) return noWords();
     return jsonResponse({ text });
   } catch (e) {
     console.error('dm transcript', e?.message);

@@ -134,7 +134,11 @@ REVOKE ALL ON FUNCTION public.dm_may_see(uuid, uuid, timestamptz, boolean, times
 GRANT EXECUTE ON FUNCTION public.dm_is_member(uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.dm_may_see(uuid, uuid, timestamptz, boolean, timestamptz) TO authenticated, service_role;
 
-GRANT SELECT ON public.dm_messages, public.dm_reactions, public.dm_receipts TO authenticated;
+-- The app only takes the event as a sign to load again through the worker.
+-- So nothing but the ids can be read here: no text, no held mark, no read tick.
+GRANT SELECT (id, chat_id, created_at) ON public.dm_messages TO authenticated;
+GRANT SELECT (message_id, profile_id, chat_id) ON public.dm_reactions TO authenticated;
+GRANT SELECT (chat_id, profile_id) ON public.dm_receipts TO authenticated;
 DROP POLICY IF EXISTS dm_messages_read ON public.dm_messages;
 CREATE POLICY dm_messages_read ON public.dm_messages FOR SELECT TO authenticated
   USING (public.dm_may_see(chat_id, profile_id, created_at, held, expires_at));
@@ -184,6 +188,13 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
             JOIN profiles x ON x.id = p.id OR x.id = p.auth_uid WHERE p.id = p_id) END
 $$;
 
+-- May p_me see whether p_other is here: not when it is hidden, not after a block.
+CREATE OR REPLACE FUNCTION public.person_shown(p_me uuid, p_other uuid) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT COALESCE((SELECT s.show_online FROM reach_settings s WHERE s.profile_id = p_other), true)
+     AND NOT public.has_blocked(p_other, p_me)
+$$;
+
 -- ── 4. Friends ────────────────────────────────────────────────────────────
 CREATE OR REPLACE FUNCTION public.are_friends(p_a uuid, p_b uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
@@ -210,7 +221,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     'state', public.friend_state(p_me, p.id),
     'seen_at', s.seen, 'online', COALESCE(s.seen > now() - interval '3 minutes', false),
     'blocked', public.has_blocked(p_me, p.id))
-  FROM profiles p, LATERAL (SELECT public.person_seen(p.id) AS seen) s
+  FROM profiles p, LATERAL (SELECT CASE WHEN public.person_shown(p_me, p.id) THEN public.person_seen(p.id) END AS seen) s
   WHERE p.id = p_other AND NOT COALESCE(p.is_banned, false)
 $$;
 
@@ -403,7 +414,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
    WHERE c.id = p_chat AND c.kind = 'direct' AND m.profile_id <> p_me LIMIT 1
 $$;
 
--- Messages of a chat as one member sees them.
+-- Messages of a chat as one member sees them. In a group nothing of people
+-- this member has blocked.
 CREATE OR REPLACE FUNCTION public.dm_visible(p_me uuid, p_chat uuid) RETURNS SETOF dm_messages
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT x.* FROM dm_messages x JOIN dm_members m ON m.chat_id = x.chat_id AND m.profile_id = p_me
@@ -411,6 +423,9 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
      AND (x.profile_id = p_me OR (NOT x.held AND x.created_at >= m.joined_at))
      AND (m.cleared_at IS NULL OR x.created_at > m.cleared_at)
      AND (x.expires_at IS NULL OR x.expires_at > now())
+     AND (x.kind = 'info' OR NOT EXISTS (
+       SELECT 1 FROM user_blocks b JOIN dm_chats c ON c.id = p_chat AND c.kind = 'group'
+        WHERE b.blocker = p_me AND b.blocked = x.profile_id))
 $$;
 
 CREATE OR REPLACE FUNCTION public.dm_view(p_me uuid, p_chat uuid) RETURNS jsonb
@@ -512,7 +527,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     'reactions', COALESCE((SELECT jsonb_object_agg(g.emoji, g.names) FROM (
         SELECT r.emoji, jsonb_agg(person_label(rp.username, rp.display_name) ORDER BY r.created_at) AS names
           FROM dm_reactions r JOIN profiles rp ON rp.id = r.profile_id
-         WHERE r.message_id = x.id GROUP BY r.emoji) g), '{}'::jsonb),
+         WHERE r.message_id = x.id AND NOT has_blocked(p_me, r.profile_id) GROUP BY r.emoji) g), '{}'::jsonb),
     'my_reaction', (SELECT r.emoji FROM dm_reactions r WHERE r.message_id = x.id AND r.profile_id = p_me))
   FROM dm_messages x
   LEFT JOIN profiles p ON p.id = x.profile_id
@@ -616,6 +631,13 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE v_text text := left(btrim(COALESCE(p_content, '')), 4000);
 BEGIN
   IF v_text = '' THEN RETURN jsonb_build_object('error', 'Die Nachricht ist leer.'); END IF;
+  -- After a block nothing new reaches the other person, also not this way.
+  IF EXISTS (SELECT 1 FROM dm_messages x JOIN dm_chats c ON c.id = x.chat_id AND c.kind = 'direct'
+              WHERE x.id = p_id AND x.profile_id = p_me AND NOT x.held
+                AND (dm_refusal(p_me, dm_other(p_me, c.id)) IS NOT NULL
+                     OR has_blocked(dm_other(p_me, c.id), p_me))) THEN
+    RETURN jsonb_build_object('error', 'Diese Nachricht lässt sich nicht mehr ändern.');
+  END IF;
   UPDATE dm_messages x SET content = v_text, edited_at = now()
    WHERE x.id = p_id AND x.profile_id = p_me AND x.kind = 'text' AND x.deleted_at IS NULL
      AND EXISTS (SELECT 1 FROM dm_members m WHERE m.chat_id = x.chat_id AND m.profile_id = p_me);
@@ -691,7 +713,8 @@ BEGIN
   END IF;
   IF jsonb_typeof(p_set->'vanish') = 'boolean' THEN
     v_on := (p_set->>'vanish')::boolean;
-    UPDATE dm_chats SET vanish = v_on WHERE id = p_chat AND vanish <> v_on;
+    UPDATE dm_chats SET vanish = v_on WHERE id = p_chat AND vanish <> v_on
+       AND NOT COALESCE(has_blocked(dm_other(p_me, p_chat), p_me), false);
     IF FOUND THEN
       INSERT INTO dm_messages (chat_id, profile_id, kind, content) VALUES (p_chat, p_me, 'info',
         CASE WHEN v_on THEN 'Neue Nachrichten verschwinden ab jetzt nach 24 Stunden.'
@@ -887,7 +910,7 @@ DECLARE f text;
 BEGIN
   FOR f IN SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
             WHERE n.nspname = 'public' AND p.proname IN (
-              'person_seen', 'are_friends', 'friend_state', 'friend_person', 'reach_settings_of', 'friend_list',
+              'person_seen', 'person_shown', 'are_friends', 'friend_state', 'friend_person', 'reach_settings_of', 'friend_list',
               'friend_find', 'friend_ask', 'friend_answer', 'friend_remove', 'reach_settings_set', 'reach_allowed',
               'dm_refusal', 'dm_other', 'dm_visible', 'dm_view', 'dm_got', 'dm_list', 'dm_badge', 'dm_open',
               'dm_message', 'dm_messages_of', 'dm_send', 'dm_edit', 'dm_file_free', 'dm_delete', 'dm_react',

@@ -204,7 +204,10 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       const db = await rpc(env, 'call_reach_state', { p_me: me, p_target: target }).catch(() => 'no');
       if (db !== 'dnd' && db !== 'ok') return free();
       // In a live room people are known by their sign-in.
-      const live = db === 'ok' ? await targetInLive(env, asked) : false;
+      // Whoever hides being online, or has blocked the caller, is not shown there.
+      const shown = db === 'ok'
+        && await rpc(env, 'person_shown', { p_me: me, p_other: target }).catch(() => false) === true;
+      const live = shown ? await targetInLive(env, asked) : false;
       return jsonResponse({ state: reachState({ db, live }) });
     }
     if (path === '/api/call/state') {

@@ -230,11 +230,25 @@ END $$;
 -- Row level security: what an app with a sign-in reads directly.
 SELECT dm_send(pg_temp.u(1), (SELECT id FROM dm_chats WHERE pair LIKE '%000000000002'), 'text', 'direkt', NULL, NULL, NULL, NULL);
 GRANT USAGE ON SCHEMA public TO authenticated, anon;
+SELECT set_config('test.ben', (SELECT count(*) FROM dm_members m, LATERAL dm_visible(m.profile_id, m.chat_id) x
+  WHERE m.profile_id = pg_temp.u(2))::text, false);
 SET ROLE authenticated;
 SELECT set_config('test.uid', '00000000-0000-0000-0000-000000000012', false);
 DO $$ BEGIN
-  ASSERT (SELECT count(*) FROM dm_messages WHERE content = 'direkt') = 1, 'ben reads through his sign-in';
-  ASSERT (SELECT count(*) FROM dm_messages WHERE content = 'bist du da') = 0, 'not the chats of others';
+  ASSERT (SELECT count(*) FROM dm_messages) > 0, 'ben gets the live events through his sign-in';
+  ASSERT (SELECT count(*) FROM dm_messages) = current_setting('test.ben')::int, 'not the chats of others';
+  BEGIN
+    PERFORM content FROM public.dm_messages;
+    RAISE EXCEPTION 'open';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+  BEGIN
+    PERFORM held FROM public.dm_messages;
+    RAISE EXCEPTION 'open';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+  BEGIN
+    PERFORM read_at FROM public.dm_receipts;
+    RAISE EXCEPTION 'open';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 END $$;
 SELECT set_config('test.uid', '00000000-0000-0000-0000-000000000008', false);
 DO $$ BEGIN
@@ -276,4 +290,38 @@ BEGIN
   r := friend_ask(pg_temp.u(22), pg_temp.u(21));
   ASSERT r->>'tell' IS NULL AND NOT r ? 'error', r::text;
   ASSERT NOT are_friends(pg_temp.u(21), pg_temp.u(22)), 'asking back does not get around a block';
+END $$;
+
+-- 23 gina, 24 hugo, 25 ida: gina blocks hugo while they share a chat and a group.
+INSERT INTO profiles (id, username, role, auth_uid, is_banned, last_seen_at) VALUES
+  (pg_temp.u(23), 'gina', 'user', NULL, false, now()), (pg_temp.u(24), 'hugo', 'user', NULL, false, now()),
+  (pg_temp.u(25), 'ida', 'user', NULL, false, now());
+DO $$
+DECLARE c uuid; g uuid; m uuid; n uuid; r jsonb;
+BEGIN
+  PERFORM friend_ask(pg_temp.u(25), pg_temp.u(23)); PERFORM friend_answer(pg_temp.u(23), pg_temp.u(25), true);
+  PERFORM friend_ask(pg_temp.u(25), pg_temp.u(24)); PERFORM friend_answer(pg_temp.u(24), pg_temp.u(25), true);
+  g := (dm_group_create(pg_temp.u(25), 'Runde', ARRAY[pg_temp.u(23), pg_temp.u(24)]) #>> '{chat,id}')::uuid;
+  c := (dm_open(pg_temp.u(24), pg_temp.u(23)) #>> '{chat,id}')::uuid;
+  m := (dm_send(pg_temp.u(24), c, 'text', 'vorher', NULL, NULL, NULL, NULL) #>> '{message,id}')::uuid;
+  n := (dm_send(pg_temp.u(23), c, 'text', 'von gina', NULL, NULL, NULL, NULL) #>> '{message,id}')::uuid;
+  ASSERT friend_person(pg_temp.u(24), pg_temp.u(23)) ->> 'online' = 'true', 'seen before the block';
+  INSERT INTO user_blocks (blocker, blocked) VALUES (pg_temp.u(23), pg_temp.u(24));
+
+  ASSERT friend_person(pg_temp.u(24), pg_temp.u(23)) ->> 'seen_at' IS NULL, 'not seen after the block';
+  ASSERT friend_person(pg_temp.u(25), pg_temp.u(23)) ->> 'online' = 'true', 'others still see her';
+  ASSERT NOT person_shown(pg_temp.u(24), pg_temp.u(23)) AND person_shown(pg_temp.u(25), pg_temp.u(23)), 'shown';
+  ASSERT dm_edit(pg_temp.u(24), m, 'nachher') ? 'error', 'no new text through an old message';
+  ASSERT dm_message(pg_temp.u(23), m) ->> 'message' = 'vorher', 'the text stays';
+  r := dm_react(pg_temp.u(24), n, 'H');
+  ASSERT r #>> '{message,reactions,H,0}' = 'hugo', 'he sees his own reaction';
+  ASSERT dm_message(pg_temp.u(23), n) ->> 'reactions' = '{}', 'she does not';
+  PERFORM dm_chat_set(pg_temp.u(24), c, '{"vanish":true}');
+  ASSERT NOT (SELECT vanish FROM dm_chats WHERE id = c), 'he changes nothing in the chat';
+  ASSERT NOT EXISTS (SELECT 1 FROM dm_messages WHERE chat_id = c AND kind = 'info'), 'and writes no line';
+
+  m := (dm_send(pg_temp.u(24), g, 'text', 'in der runde', NULL, NULL, NULL, NULL) #>> '{message,id}')::uuid;
+  ASSERT dm_message(pg_temp.u(23), m) IS NULL, 'nothing of him in the group for her';
+  ASSERT dm_message(pg_temp.u(25), m) ->> 'message' = 'in der runde', 'the others read it';
+  ASSERT EXISTS (SELECT 1 FROM dm_visible(pg_temp.u(23), g) x WHERE x.kind = 'info'), 'the group itself stays';
 END $$;
