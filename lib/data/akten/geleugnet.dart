@@ -384,12 +384,10 @@ const _bGeleugnet1 = AktenBild(
   datei: 'akten/geleugnet_1.webp',
   breite: 1280,
   hoehe: 871,
-  text:
-      'Das Geheime Zusatzprotokoll vom 23. August 1939. In der Sowjetunion '
+  text: 'Das Geheime Zusatzprotokoll vom 23. August 1939. In der Sowjetunion '
       'galt dieses Papier lange als Fälschung.',
   herkunft: 'ThoralfSchade, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Hitler_Stalin_Pakt_Geheimes_Zus'
+  url: 'https://commons.wikimedia.org/wiki/File:Hitler_Stalin_Pakt_Geheimes_Zus'
       'atzprotokoll.jpg',
 );
 
@@ -397,12 +395,10 @@ const _bGeleugnet2 = AktenBild(
   datei: 'akten/geleugnet_2.webp',
   breite: 968,
   hoehe: 1400,
-  text:
-      'Seite aus dem Moskauer Archiv zum Beschluss vom März 1940. Das Papier '
+  text: 'Seite aus dem Moskauer Archiv zum Beschluss vom März 1940. Das Papier '
       'blieb jahrzehntelang geheim.',
   herkunft: 'NKWD der Sowjetunion, 5. März 1940, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Katyn_-_decision_of_massacre_p3'
+  url: 'https://commons.wikimedia.org/wiki/File:Katyn_-_decision_of_massacre_p3'
       '.jpg',
 );
 
@@ -410,13 +406,11 @@ const _bGeleugnet3 = AktenBild(
   datei: 'akten/geleugnet_3.webp',
   breite: 1280,
   hoehe: 995,
-  text:
-      'Boris Jelzin mit George Bush und Barbara Bush am Weißen Haus, Juni '
+  text: 'Boris Jelzin mit George Bush und Barbara Bush am Weißen Haus, Juni '
       '1992. Wenige Monate vorher hatte er Bush gesagt, dass die Vorwürfe '
       'stimmten.',
   herkunft: 'David Valdez, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:President_and_Mrs._Bush_show_Ru'
+  url: 'https://commons.wikimedia.org/wiki/File:President_and_Mrs._Bush_show_Ru'
       'ssian_President_Boris_Yeltsin_the_South_Grounds_of_the_White_House_and_'
       'stop_at_the..._-_NARA_-_186451.jpg',
 );
@@ -425,8 +419,7 @@ const _bGeleugnet4 = AktenBild(
   datei: 'akten/geleugnet_4.webp',
   breite: 1280,
   hoehe: 941,
-  text:
-      'Brennende Öltanks am Suezkanal bei Port Said, aufgenommen am 5. '
+  text: 'Brennende Öltanks am Suezkanal bei Port Said, aufgenommen am 5. '
       'November 1956 beim britisch-französischen Angriff.',
   herkunft: 'Fleet Air Arm (britische Marine), gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Port_Said_from_air.jpg',
@@ -436,8 +429,7 @@ const _bGeleugnet5 = AktenBild(
   datei: 'akten/geleugnet_5.webp',
   breite: 933,
   hoehe: 1400,
-  text:
-      'Pinchas Lawon, 1954 Verteidigungsminister Israels. Er bestritt, von '
+  text: 'Pinchas Lawon, 1954 Verteidigungsminister Israels. Er bestritt, von '
       'der Aktion gewusst zu haben.',
   herkunft: 'Théodore Brauner, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Pinhas_Lavon.jpg',
@@ -447,12 +439,10 @@ const _bGeleugnet6 = AktenBild(
   datei: 'akten/geleugnet_6.webp',
   breite: 1280,
   hoehe: 978,
-  text:
-      'Eine U-2 mit erfundenen Kennzeichen der NASA. Sie sollte im Mai 1960 '
+  text: 'Eine U-2 mit erfundenen Kennzeichen der NASA. Sie sollte im Mai 1960 '
       'die Geschichte vom Wetterflug stützen.',
   herkunft: 'NASA, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:U-2_Spy_Plane_With_Fictitious_N'
+  url: 'https://commons.wikimedia.org/wiki/File:U-2_Spy_Plane_With_Fictitious_N'
       'ASA_Markings_-_GPN-2000-000112.jpg',
 );
 
@@ -460,12 +450,10 @@ const _bGeleugnet7 = AktenBild(
   datei: 'akten/geleugnet_7.webp',
   breite: 1000,
   hoehe: 727,
-  text:
-      'John F. Kennedy begrüßt am 29. Dezember 1962 Mitglieder der Brigade '
+  text: 'John F. Kennedy begrüßt am 29. Dezember 1962 Mitglieder der Brigade '
       '2506, die er in den Kampf geschickt hatte.',
   herkunft: 'Cecil Stoughton, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Kennedy_greet_2506_Brigade_(196'
+  url: 'https://commons.wikimedia.org/wiki/File:Kennedy_greet_2506_Brigade_(196'
       '2-12-29).jpg',
 );
 
@@ -473,13 +461,11 @@ const _bGeleugnet8 = AktenBild(
   datei: 'akten/geleugnet_8.webp',
   breite: 1280,
   hoehe: 947,
-  text:
-      'Ein nordvietnamesisches Torpedoboot unter Beschuss des Zerstörers '
+  text: 'Ein nordvietnamesisches Torpedoboot unter Beschuss des Zerstörers '
       'Maddox am 2. August 1964. Dieser erste Angriff fand statt, der zweite '
       'nicht.',
   herkunft: 'U.S. Navy, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:North_Vietnamese_P-4_under_fire'
+  url: 'https://commons.wikimedia.org/wiki/File:North_Vietnamese_P-4_under_fire'
       '_from_USS_Maddox_(2_August_1964).jpg',
 );
 
@@ -491,8 +477,7 @@ const _bGeleugnet9 = AktenBild(
       'Martin Luther King bei Präsident Lyndon B. Johnson im Weißen Haus, 18. '
       'März 1966. Zu dieser Zeit lief das geheime Programm des FBI noch.',
   herkunft: 'Yoichi Okamoto, Weißes Haus, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Martin_Luther_King,_Jr._and_Lyn'
+  url: 'https://commons.wikimedia.org/wiki/File:Martin_Luther_King,_Jr._and_Lyn'
       'don_Johnson_2.jpg',
 );
 
@@ -500,12 +485,10 @@ const _bGeleugnet10 = AktenBild(
   datei: 'akten/geleugnet_10.webp',
   breite: 1280,
   hoehe: 956,
-  text:
-      'Ein Tonbandgerät aus dem Oval Office. Mit solchen Geräten zeichnete '
+  text: 'Ein Tonbandgerät aus dem Oval Office. Mit solchen Geräten zeichnete '
       'Nixon seine eigenen Gespräche auf.',
   herkunft: 'Unbekannter Fotograf, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Tape_recorder_from_President_Ni'
+  url: 'https://commons.wikimedia.org/wiki/File:Tape_recorder_from_President_Ni'
       'xon\'s_Oval_Office.jpg',
 );
 
@@ -513,12 +496,10 @@ const _bGeleugnet11 = AktenBild(
   datei: 'akten/geleugnet_11.webp',
   breite: 1280,
   hoehe: 1277,
-  text:
-      'Ronald Reagan am 4. März 1987 im Oval Office, bei der Rede, in der er '
+  text: 'Ronald Reagan am 4. März 1987 im Oval Office, bei der Rede, in der er '
       'seine frühere Aussage zurücknahm.',
   herkunft: 'Fotostab des Weißen Hauses, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_making_'
+  url: 'https://commons.wikimedia.org/wiki/File:President_Ronald_Reagan_making_'
       'an_address_to_the_nation_on_the_Iran-Contra_Controversy_in_Oval_Office_'
       '(cropped).jpg',
 );
@@ -552,8 +533,7 @@ const _bGeleugnet14 = AktenBild(
       'Transparent und Kreuze, die Angehörige beim jährlichen Gedenkmarsch in '
       'Derry tragen, 2007. Darauf stehen die Namen der Opfer.',
   herkunft: 'SeanMack, CC BY 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Bloody_Sunday_Banner_and_Crosse'
+  url: 'https://commons.wikimedia.org/wiki/File:Bloody_Sunday_Banner_and_Crosse'
       's.jpg',
 );
 
@@ -561,13 +541,11 @@ const _bGeleugnet15 = AktenBild(
   datei: 'akten/geleugnet_15.webp',
   breite: 600,
   hoehe: 450,
-  text:
-      'Folie aus der Rede vor den Vereinten Nationen: angebliche rollende '
+  text: 'Folie aus der Rede vor den Vereinten Nationen: angebliche rollende '
       'Biowaffenlabore. Der Zeuge dafür hatte sie erfunden.',
   herkunft:
       'US-Außenministerium, 5. Februar 2003, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Powell_UN_Iraq_presentation,_al'
+  url: 'https://commons.wikimedia.org/wiki/File:Powell_UN_Iraq_presentation,_al'
       'leged_Mobile_Production_Facilities.jpg',
 );
 
@@ -575,13 +553,11 @@ const _bGeleugnet16 = AktenBild(
   datei: 'akten/geleugnet_16.webp',
   breite: 1140,
   hoehe: 752,
-  text:
-      'Eingezäunter See bei Stare Kiejkuty in Polen, 2008. Zwei frühere '
+  text: 'Eingezäunter See bei Stare Kiejkuty in Polen, 2008. Zwei frühere '
       'Gefangene gaben an, in der Anlage dort von der CIA festgehalten worden '
       'zu sein.',
   herkunft: 'mamik, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Stare_Kiejkuty_-_fotopolska.eu_'
+  url: 'https://commons.wikimedia.org/wiki/File:Stare_Kiejkuty_-_fotopolska.eu_'
       '(121752).jpg',
 );
 
@@ -589,13 +565,11 @@ const _bGeleugnet17 = AktenBild(
   datei: 'akten/geleugnet_17.webp',
   breite: 1280,
   hoehe: 853,
-  text:
-      'Das Datenzentrum der NSA in Utah, fotografiert am 27. Juni 2014 aus '
+  text: 'Das Datenzentrum der NSA in Utah, fotografiert am 27. Juni 2014 aus '
       'einem Luftschiff.',
   herkunft:
       'Parker Higgins (Electronic Frontier Foundation), CC0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:EFF_photograph_of_NSA\'s_Utah_D'
+  url: 'https://commons.wikimedia.org/wiki/File:EFF_photograph_of_NSA\'s_Utah_D'
       'ata_Center.jpg',
 );
 
@@ -615,8 +589,7 @@ const _bGeleugnet19 = AktenBild(
   datei: 'akten/geleugnet_19.webp',
   breite: 1166,
   hoehe: 792,
-  text:
-      'Generalstaatsanwälte mehrerer US-Staaten geben am 20. Juni 1997 eine '
+  text: 'Generalstaatsanwälte mehrerer US-Staaten geben am 20. Juni 1997 eine '
       'Einigung mit der Tabakindustrie bekannt.',
   herkunft: 'Scott J. Ferrell, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:State_AGs_Tobacco.png',
@@ -626,8 +599,7 @@ const _bGeleugnet20 = AktenBild(
   datei: 'akten/geleugnet_20.webp',
   breite: 1280,
   hoehe: 560,
-  text:
-      'Einfahrt zum Werk Washington Works in West Virginia, 2014. Hier wurde '
+  text: 'Einfahrt zum Werk Washington Works in West Virginia, 2014. Hier wurde '
       'PFOA jahrzehntelang verwendet.',
   herkunft: 'Snoopywv, CC BY-SA 3.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Dupont_Washington_Works.JPG',
@@ -637,21 +609,18 @@ const _bGeleugnet21 = AktenBild(
   datei: 'akten/geleugnet_21.webp',
   breite: 1280,
   hoehe: 853,
-  text:
-      'Ein VW Golf TDI auf der Automesse in Washington, Januar 2010. '
+  text: 'Ein VW Golf TDI auf der Automesse in Washington, Januar 2010. '
       'Volkswagen warb damals mit sauberem Diesel.',
   herkunft:
       'Mario Roberto Durán Ortiz (Mariordo), CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:VW_Golf_TDI_Clean_Diesel_WAS_20'
+  url: 'https://commons.wikimedia.org/wiki/File:VW_Golf_TDI_Clean_Diesel_WAS_20'
       '10_8982.JPG',
 );
 
 const geleugnetBereich = AktenBereich(
   id: 'geleugnet',
   titel: 'Erst geleugnet, dann bestätigt',
-  kurz:
-      '21 Fälle, in denen Regierungen, Geheimdienste oder Konzerne etwas '
+  kurz: '21 Fälle, in denen Regierungen, Geheimdienste oder Konzerne etwas '
       'abstritten oder verschwiegen und es später zugeben mussten.',
   einleitung:
       'Nicht jede Vermutung stimmt. Aber manche stimmte, und die Zuständigen '
@@ -668,8 +637,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_pakt',
       titel: 'Das geheime Zusatzprotokoll von 1939',
       zeit: '1939 bis 1989',
-      kurz:
-          'Hitler und Stalin teilten Osteuropa auf dem Papier auf. Die '
+      kurz: 'Hitler und Stalin teilten Osteuropa auf dem Papier auf. Die '
           'sowjetische Seite nannte das Papier jahrzehntelang eine Fälschung.',
       titelbild: _bGeleugnet1,
       erzaehltTitel: 'Was verborgen wurde',
@@ -696,8 +664,7 @@ const geleugnetBereich = AktenBereich(
           'Geschichte. Es beschleunigte ihre Loslösung von Moskau.',
       wende: AktenWende(
         geleugnetWann: '1945 bis 1989',
-        geleugnet:
-            'Die sowjetische Geschichtswissenschaft nannte das Geheime '
+        geleugnet: 'Die sowjetische Geschichtswissenschaft nannte das Geheime '
             'Zusatzprotokoll eine Fälschung.',
         bestaetigtWann: '1989',
         bestaetigt:
@@ -753,8 +720,7 @@ const geleugnetBereich = AktenBereich(
         'Welche weiteren Absprachen dieser Zeit sind bis heute nicht '
             'zugänglich?',
       ],
-      frage:
-          'Wie lange darf ein Staat über ein Papier schweigen, das andere '
+      frage: 'Wie lange darf ein Staat über ein Papier schweigen, das andere '
           'Völker ihre Freiheit kostete?',
       quellen: [_hDok],
     ),
@@ -762,13 +728,11 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_katyn',
       titel: 'Katyn: fast 50 Jahre die falschen Täter',
       zeit: '1940 bis 1990',
-      kurz:
-          'Der sowjetische Geheimdienst erschoss polnische Offiziere. Moskau '
+      kurz: 'Der sowjetische Geheimdienst erschoss polnische Offiziere. Moskau '
           'schob die Tat den Deutschen zu und trug das sogar in Nürnberg vor.',
       titelbild: _bGeleugnet2,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Im Frühjahr 1940 erschoss der sowjetische Geheimdienst NKWD '
+      erzaehlt: 'Im Frühjahr 1940 erschoss der sowjetische Geheimdienst NKWD '
           'Tausende gefangene polnische Offiziere, Polizisten und Gebildete. '
           'Den Beschluss vom 5. März 1940 unterschrieb Stalin selbst. Als '
           'deutsche Truppen 1943 die Gräber im Wald von Katyn fanden, wies '
@@ -848,8 +812,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'TASS, amtliche Erklärung',
           rolle: 'Sowjetische Nachrichtenagentur',
-          text:
-              'Die sowjetische Seite spricht ihr tiefes Bedauern über die '
+          text: 'Die sowjetische Seite spricht ihr tiefes Bedauern über die '
               'Tragödie von Katyn aus und erklärt, dass dies eines der '
               'schwersten Verbrechen des Stalinismus war.',
           original:
@@ -871,13 +834,11 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_swerdlowsk',
       titel: 'Swerdlowsk: Milzbrand aus der Fabrik',
       zeit: '1979 bis 1992',
-      kurz:
-          'Mindestens 64 Menschen starben. Moskau sprach von verdorbenem '
+      kurz: 'Mindestens 64 Menschen starben. Moskau sprach von verdorbenem '
           'Fleisch. In Wahrheit kam der Erreger aus einer Militäranlage.',
       titelbild: _bGeleugnet3,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Anfang April 1979 starben in Swerdlowsk, dem heutigen '
+      erzaehlt: 'Anfang April 1979 starben in Swerdlowsk, dem heutigen '
           'Jekaterinburg, Menschen an Milzbrand. Der Geheimdienst KGB '
           'beschlagnahmte die Krankenakten. Nach Darstellung des früheren '
           'Biowaffenforschers Kanatschan Alibekow hatte in einer '
@@ -960,8 +921,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Boris Jelzin',
           rolle: 'Präsident Russlands, über sein Gespräch mit George Bush',
-          text:
-              'Wir täuschen Sie immer noch, Mr. Bush. Wir haben versprochen, '
+          text: 'Wir täuschen Sie immer noch, Mr. Bush. Wir haben versprochen, '
               'bakteriologische Waffen zu beseitigen. Aber einige unserer '
               'Experten taten alles, um zu verhindern, dass ich die Wahrheit '
               'erfahre.',
@@ -978,8 +938,7 @@ const geleugnetBereich = AktenBereich(
             'verschwunden.',
         'Was genau wurde an diesem Tag in der Anlage gemacht?',
       ],
-      frage:
-          'Wem hättest du 1980 geglaubt, wenn beide Seiten im Kalten Krieg '
+      frage: 'Wem hättest du 1980 geglaubt, wenn beide Seiten im Kalten Krieg '
           'einander Lügen vorwarfen?',
       quellen: [_wNsa, _wPbs],
     ),
@@ -987,13 +946,11 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_suez',
       titel: 'Suez 1956: das vernichtete Protokoll',
       zeit: '1956 bis 1996',
-      kurz:
-          'Drei Staaten sprachen einen Krieg ab. Der britische Premier '
+      kurz: 'Drei Staaten sprachen einen Krieg ab. Der britische Premier '
           'bestritt das im Parlament und ließ das Papier vernichten.',
       titelbild: _bGeleugnet4,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Im Oktober 1956 trafen sich Vertreter von Großbritannien, '
+      erzaehlt: 'Im Oktober 1956 trafen sich Vertreter von Großbritannien, '
           'Frankreich und Israel heimlich in Sèvres bei Paris. Der Plan: '
           'Israel greift die ägyptische Armee nahe dem Suezkanal an. Dieser '
           'Angriff dient London und Paris als Vorwand, selbst einzugreifen. '
@@ -1015,8 +972,7 @@ const geleugnetBereich = AktenBereich(
           'Geschichte.',
       wende: AktenWende(
         geleugnetWann: '20. Dezember 1956',
-        geleugnet:
-            'Premierminister Eden sagte im Unterhaus, der Vorwurf einer '
+        geleugnet: 'Premierminister Eden sagte im Unterhaus, der Vorwurf einer '
             'unehrenhaften Absprache sei völlig unwahr.',
         bestaetigtWann: '1996',
         bestaetigt:
@@ -1068,11 +1024,9 @@ const geleugnetBereich = AktenBereich(
       zeugen: [
         AktenZeuge(
           name: 'Anthony Eden',
-          rolle:
-              'Britischer Premierminister, vor dem Unterhaus, zum Vorwurf '
+          rolle: 'Britischer Premierminister, vor dem Unterhaus, zum Vorwurf '
               'einer Absprache',
-          text:
-              '… ist völlig unwahr, und ich weise das mit größtem Nachdruck '
+          text: '… ist völlig unwahr, und ich weise das mit größtem Nachdruck '
               'zurück.',
           original: 'is completely untrue, and I most emphatically deny it.',
           wann: '20. Dezember 1956',
@@ -1084,8 +1038,7 @@ const geleugnetBereich = AktenBereich(
             'davon?',
         'Was geschah mit dem französischen Exemplar?',
       ],
-      frage:
-          'Wäre die Absprache je bewiesen worden, wenn auch Israel sein '
+      frage: 'Wäre die Absprache je bewiesen worden, wenn auch Israel sein '
           'Exemplar vernichtet hätte?',
       quellen: [_sShl, _sHans],
     ),
@@ -1093,8 +1046,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_lawon',
       titel: 'Die Lawon-Affäre: Bomben unter falscher Flagge',
       zeit: '1954 bis 2005',
-      kurz:
-          'Agenten des israelischen Militärgeheimdienstes legten 1954 Bomben '
+      kurz: 'Agenten des israelischen Militärgeheimdienstes legten 1954 Bomben '
           'in Ägypten, um andere beschuldigen zu lassen. Die Rolle des '
           'Staates blieb lange unausgesprochen.',
       titelbild: _bGeleugnet5,
@@ -1123,8 +1075,7 @@ const geleugnetBereich = AktenBereich(
           'amtlichen Bestreitens.',
       wende: AktenWende(
         geleugnetWann: 'Ab 1954',
-        geleugnet:
-            'Israel gab seine Beteiligung öffentlich nicht zu. Die '
+        geleugnet: 'Israel gab seine Beteiligung öffentlich nicht zu. Die '
             'Militärzensur hielt Einzelheiten zurück.',
         bestaetigtWann: '30. März 2005',
         bestaetigt:
@@ -1183,8 +1134,7 @@ const geleugnetBereich = AktenBereich(
             'und lässt sie offen.',
         'Welche Papiere der ersten Untersuchung waren gefälscht, und von wem?',
       ],
-      frage:
-          'Kann ein Staat Menschen ehren und trotzdem die Frage nach dem '
+      frage: 'Kann ein Staat Menschen ehren und trotzdem die Frage nach dem '
           'Befehl offenlassen?',
       quellen: [_lIdf, _lJew, _lJta, _lSta],
     ),
@@ -1192,13 +1142,11 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_u2',
       titel: 'U-2: das Wetterflugzeug, das keines war',
       zeit: '1956 bis 1960',
-      kurz:
-          'Washington sprach von einem verirrten Wetterflug. Dann zeigte '
+      kurz: 'Washington sprach von einem verirrten Wetterflug. Dann zeigte '
           'sich, dass der Pilot in Moskau lebte.',
       titelbild: _bGeleugnet6,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Ab dem 4. Juli 1956 flogen Spionageflugzeuge vom Typ U-2 über '
+      erzaehlt: 'Ab dem 4. Juli 1956 flogen Spionageflugzeuge vom Typ U-2 über '
           'Moskau und Leningrad, in gut 21 Kilometern Höhe. Am 1. Mai 1960 '
           'wurde eine dieser Maschinen abgeschossen. Der Pilot Francis Gary '
           'Powers sollte mehr als 4.600 Kilometer quer über das Land fliegen. '
@@ -1208,8 +1156,7 @@ const geleugnetBereich = AktenBereich(
           'NASA. Was man nicht wusste: Moskau hatte den Piloten lebend '
           'gefasst.',
       unterlagenTitel: 'Was gesagt wurde und was herauskam',
-      unterlagen:
-          'US-Stellen erklärten, die Maschine sei auf einem normalen '
+      unterlagen: 'US-Stellen erklärten, die Maschine sei auf einem normalen '
           'Wetterflug gewesen. Die Sauerstoffversorgung sei ausgefallen, der '
           'Pilot ohnmächtig geworden und über die Grenze getrieben. Am 7. Mai '
           'gab Nikita Chruschtschow bekannt, dass der Pilot lebte. Am 11. Mai '
@@ -1220,8 +1167,7 @@ const geleugnetBereich = AktenBereich(
           'es richtig begonnen hatte.',
       wende: AktenWende(
         geleugnetWann: 'Anfang Mai 1960',
-        geleugnet:
-            'US-Stellen sprachen von einem Wetterflug, dessen Pilot '
+        geleugnet: 'US-Stellen sprachen von einem Wetterflug, dessen Pilot '
             'ohnmächtig geworden sei.',
         bestaetigtWann: '11. Mai 1960',
         bestaetigt:
@@ -1285,8 +1231,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_schweinebucht',
       titel: 'Schweinebucht: die erfundenen Überläufer',
       zeit: '1961 bis 2000',
-      kurz:
-          'Die USA bestritten vor den Vereinten Nationen, hinter den '
+      kurz: 'Die USA bestritten vor den Vereinten Nationen, hinter den '
           'Luftangriffen auf Kuba zu stecken. Ihr eigener Botschafter fühlte '
           'sich getäuscht.',
       titelbild: _bGeleugnet7,
@@ -1302,8 +1247,7 @@ const geleugnetBereich = AktenBereich(
           'Zügen. Am 16. April schrieb er ein wütendes Telegramm nach '
           'Washington.',
       unterlagenTitel: 'Was gesagt wurde und was herauskam',
-      unterlagen:
-          'Vor den Vereinten Nationen hieß es, die Angriffe seien von '
+      unterlagen: 'Vor den Vereinten Nationen hieß es, die Angriffe seien von '
           'Überläufern der kubanischen Luftwaffe geflogen worden. Kennedy '
           'schrieb noch am 18. April an Chruschtschow, die USA planten kein '
           'militärisches Eingreifen in Kuba. Am selben Tag rechnete sein '
@@ -1315,8 +1259,7 @@ const geleugnetBereich = AktenBereich(
           'Jahr 2000.',
       wende: AktenWende(
         geleugnetWann: 'April 1961',
-        geleugnet:
-            'Botschafter Stevenson sagte vor den Vereinten Nationen, '
+        geleugnet: 'Botschafter Stevenson sagte vor den Vereinten Nationen, '
             'kubanische Überläufer hätten die Angriffe geflogen.',
         bestaetigtWann: 'April 1961 und 2000',
         bestaetigt:
@@ -1377,8 +1320,7 @@ const geleugnetBereich = AktenBereich(
           name: 'Adlai Stevenson',
           rolle:
               'US-Botschafter bei den Vereinten Nationen, geheimes Telegramm',
-          text:
-              'Niemand wird glauben, dass die Bombenangriffe auf Kuba von '
+          text: 'Niemand wird glauben, dass die Bombenangriffe auf Kuba von '
               'außen ohne unsere Mittäterschaft organisiert werden konnten.',
           original:
               'No one will believe the bombing attacks on Cuba from outside '
@@ -1392,8 +1334,7 @@ const geleugnetBereich = AktenBereich(
         'Glaubte die CIA wirklich an einen Erfolg, oder rechnete sie mit '
             'dem Eingreifen der US-Armee?',
       ],
-      frage:
-          'Was sagt es über ein Geheimunternehmen, wenn sogar der eigene '
+      frage: 'Was sagt es über ein Geheimunternehmen, wenn sogar der eigene '
           'Botschafter getäuscht wird?',
       quellen: [_bMile, _bUn, _bStev, _bBundy, _bChru, _bNsa, _bMill],
     ),
@@ -1485,8 +1426,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Lyndon B. Johnson',
           rolle: 'Präsident der USA, Fernsehansprache',
-          text:
-              'Der erste Angriff auf den Zerstörer Maddox am 2. August wurde '
+          text: 'Der erste Angriff auf den Zerstörer Maddox am 2. August wurde '
               'heute wiederholt, von mehreren feindlichen Schiffen, die zwei '
               'US-Zerstörer mit Torpedos angriffen.',
           original:
@@ -1501,8 +1441,7 @@ const geleugnetBereich = AktenBereich(
         'Wann erfuhr Johnson, dass die Belege wackelten?',
         'Warum blieb Hanyoks Aufsatz mehrere Jahre geheim?',
       ],
-      frage:
-          'Wie viele Beweise sollte ein Land verlangen, bevor es in einen '
+      frage: 'Wie viele Beweise sollte ein Land verlangen, bevor es in einen '
           'Krieg zieht?',
       quellen: [_tRede, _tNsa, _tEss],
     ),
@@ -1510,8 +1449,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_king',
       titel: 'Das FBI und der Brief an Martin Luther King',
       zeit: '1956 bis 1976',
-      kurz:
-          'Ein Brief ohne Absender drängte King, seinem Leben ein Ende zu '
+      kurz: 'Ein Brief ohne Absender drängte King, seinem Leben ein Ende zu '
           'machen. Geschrieben hatte ihn das FBI.',
       titelbild: _bGeleugnet9,
       erzaehltTitel: 'Was verborgen wurde',
@@ -1538,8 +1476,7 @@ const geleugnetBereich = AktenBereich(
           'Selbstjustiz“ gegen Bürgerrechte.',
       wende: AktenWende(
         geleugnetWann: '1964 bis 1971',
-        geleugnet:
-            'Der Brief trug keinen Absender, und das FBI hielt seine '
+        geleugnet: 'Der Brief trug keinen Absender, und das FBI hielt seine '
             'Störprogramme geheim.',
         bestaetigtWann: '1976',
         bestaetigt:
@@ -1598,12 +1535,10 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Church-Ausschuss',
           rolle: 'Untersuchungsausschuss des US-Senats',
-          text:
-              'Viele der eingesetzten Methoden wären in einer demokratischen '
+          text: 'Viele der eingesetzten Methoden wären in einer demokratischen '
               'Gesellschaft selbst dann unerträglich, wenn alle Ziele an '
               'Gewalttaten beteiligt gewesen wären.',
-          original:
-              'Many of the techniques used would be intolerable in a '
+          original: 'Many of the techniques used would be intolerable in a '
               'democratic society even if all of the targets had been '
               'involved in violent activity',
           wann: '1976',
@@ -1612,8 +1547,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Brief ohne Absender',
           rolle: 'Vom FBI an Martin Luther King geschickt',
-          text:
-              'Es gibt nur noch eines, das du tun kannst. Du weißt, was es '
+          text: 'Es gibt nur noch eines, das du tun kannst. Du weißt, was es '
               'ist.',
           original:
               'there is only one thing left for you to do. You know what it '
@@ -1634,13 +1568,11 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_watergate',
       titel: 'Watergate: das Band, das alles bewies',
       zeit: '1972 bis 1974',
-      kurz:
-          'Der Präsident erklärte, er habe die Justiz nie behindert. Sein '
+      kurz: 'Der Präsident erklärte, er habe die Justiz nie behindert. Sein '
           'eigenes Tonband sagte das Gegenteil.',
       titelbild: _bGeleugnet10,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Am 17. Juni 1972 wurden Einbrecher im Watergate-Gebäude in '
+      erzaehlt: 'Am 17. Juni 1972 wurden Einbrecher im Watergate-Gebäude in '
           'Washington gefasst, im Büro der Demokratischen Partei. Sechs Tage '
           'später saß Präsident Richard Nixon mit seinem Stabschef H. R. '
           'Haldeman zusammen. Das FBI kam der Herkunft des Geldes näher, das '
@@ -1717,8 +1649,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Richard Nixon',
           rolle: 'Präsident der USA',
-          text:
-              'Die Leute müssen wissen, ob ihr Präsident ein Gauner ist oder '
+          text: 'Die Leute müssen wissen, ob ihr Präsident ein Gauner ist oder '
               'nicht. Nun, ich bin kein Gauner.',
           original:
               'people have got to know whether or not their President is a '
@@ -1729,8 +1660,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'H. R. Haldeman',
           rolle: 'Stabschef im Weißen Haus, zu Nixon',
-          text:
-              'Der Weg, damit umzugehen, ist jetzt, dass wir Walters bei Pat '
+          text: 'Der Weg, damit umzugehen, ist jetzt, dass wir Walters bei Pat '
               'Gray anrufen lassen und er einfach sagt: „Haltet euch da '
               'verdammt noch mal raus.“',
           original:
@@ -1742,8 +1672,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Richard Nixon',
           rolle: 'Präsident der USA, schriftliche Erklärung',
-          text:
-              'Teile der Bänder dieser Gespräche vom 23. Juni stehen im '
+          text: 'Teile der Bänder dieser Gespräche vom 23. Juni stehen im '
               'Widerspruch zu einigen meiner früheren Aussagen.',
           original:
               'portions of the tapes of these June 23 conversations are at '
@@ -1757,8 +1686,7 @@ const geleugnetBereich = AktenBereich(
         'Was enthielten die Aufnahmen, die nie vollständig freigegeben '
             'oder gelöscht wurden?',
       ],
-      frage:
-          'Hätte man dem Präsidenten geglaubt, wenn er sich nicht selbst '
+      frage: 'Hätte man dem Präsidenten geglaubt, wenn er sich nicht selbst '
           'aufgenommen hätte?',
       quellen: [_nRede, _nTape, _nStat, _nRuek, _nList],
     ),
@@ -1766,13 +1694,11 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_iran',
       titel: 'Iran-Contra: „kein Tausch gegen Geiseln“',
       zeit: '1985 bis 1993',
-      kurz:
-          'Präsident Reagan versprach, es habe keinen Handel Waffen gegen '
+      kurz: 'Präsident Reagan versprach, es habe keinen Handel Waffen gegen '
           'Geiseln gegeben. Vier Monate später nahm er das zurück.',
       titelbild: _bGeleugnet11,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Die Regierung Reagan verkaufte ab 1985 heimlich Waffen an den '
+      erzaehlt: 'Die Regierung Reagan verkaufte ab 1985 heimlich Waffen an den '
           'Iran. Das widersprach der eigenen Politik. Im Libanon wurden '
           'amerikanische Geiseln festgehalten, und der Iran sollte bei ihrer '
           'Freilassung helfen. Gleichzeitig unterstützten Mitarbeiter des '
@@ -1848,8 +1774,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Ronald Reagan',
           rolle: 'Präsident der USA, erste Rede',
-          text:
-              'Wir haben keine Waffen oder irgendetwas anderes gegen Geiseln '
+          text: 'Wir haben keine Waffen oder irgendetwas anderes gegen Geiseln '
               'getauscht, ich wiederhole: nicht getauscht, und wir werden es '
               'nicht tun.',
           original:
@@ -1861,8 +1786,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Ronald Reagan',
           rolle: 'Präsident der USA, zweite Rede',
-          text:
-              'Mein Herz und meine besten Absichten sagen mir immer noch, '
+          text: 'Mein Herz und meine besten Absichten sagen mir immer noch, '
               'dass das wahr ist, aber die Tatsachen und die Beweise sagen '
               'mir, dass es nicht so ist.',
           original:
@@ -1886,8 +1810,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_celler_loch',
       titel: 'Das Celler Loch: die Bombe vom Verfassungsschutz',
       zeit: '1978 bis 1986',
-      kurz:
-          'An der Gefängnismauer in Celle explodierte eine Bombe. Alle '
+      kurz: 'An der Gefängnismauer in Celle explodierte eine Bombe. Alle '
           'dachten an die RAF. Gelegt hatte sie der Staat.',
       titelbild: _bGeleugnet12,
       erzaehltTitel: 'Was verborgen wurde',
@@ -1967,8 +1890,7 @@ const geleugnetBereich = AktenBereich(
         'Wer gab dem Reporter 1986 den Hinweis, und warum gerade kurz vor '
             'der Landtagswahl?',
       ],
-      frage:
-          'Darf der Staat einen Anschlag vortäuschen, um echte Anschläge zu '
+      frage: 'Darf der Staat einen Anschlag vortäuschen, um echte Anschläge zu '
           'verhindern?',
       quellen: [_eTaz, _eTaz87, _eBt],
     ),
@@ -1976,8 +1898,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_rainbow',
       titel: 'Rainbow Warrior: Agenten einer befreundeten Regierung',
       zeit: '1985 bis 1986',
-      kurz:
-          'Frankreichs Geheimdienst sprengte ein Schiff von Greenpeace. Ein '
+      kurz: 'Frankreichs Geheimdienst sprengte ein Schiff von Greenpeace. Ein '
           'Fotograf ertrank. Paris wusste angeblich von nichts.',
       titelbild: _bGeleugnet13,
       erzaehltTitel: 'Was verborgen wurde',
@@ -2060,8 +1981,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Laurent Fabius',
           rolle: 'Premierminister Frankreichs, im Fernsehen',
-          text:
-              'Agenten der DGSE haben dieses Schiff versenkt. Sie handelten '
+          text: 'Agenten der DGSE haben dieses Schiff versenkt. Sie handelten '
               'auf Befehl.',
           original:
               'Agents of the DGSE (Secret Service) sank this boat. They acted '
@@ -2074,12 +1994,10 @@ const geleugnetBereich = AktenBereich(
         'Wer an der Spitze Frankreichs gab den Befehl?',
         'Was geschah mit den übrigen Beteiligten, die nie vor Gericht standen?',
       ],
-      geld:
-          'Neuseeland verlangte mindestens neun Millionen Dollar. Frankreich '
+      geld: 'Neuseeland verlangte mindestens neun Millionen Dollar. Frankreich '
           'hielt das für viel zu hoch. Festgesetzt wurden sieben Millionen '
           'Dollar.',
-      frage:
-          'Wie würdest du reagieren, wenn ein befreundeter Staat in deiner '
+      frage: 'Wie würdest du reagieren, wenn ein befreundeter Staat in deiner '
           'Stadt eine Bombe legte?',
       quellen: [_rUn, _rGre],
     ),
@@ -2087,8 +2005,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_bloody_sunday',
       titel: 'Bloody Sunday: 38 Jahre bis zur Entschuldigung',
       zeit: '1972 bis 2010',
-      kurz:
-          'Britische Soldaten erschossen in Derry unbewaffnete Menschen. Der '
+      kurz: 'Britische Soldaten erschossen in Derry unbewaffnete Menschen. Der '
           'erste amtliche Bericht nahm die Soldaten in Schutz.',
       titelbild: _bGeleugnet14,
       erzaehltTitel: 'Was verborgen wurde',
@@ -2166,8 +2083,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Lord Widgery',
           rolle: 'Oberster Richter, erster amtlicher Bericht',
-          text:
-              'Es gibt keinen Grund anzunehmen, dass die Soldaten das Feuer '
+          text: 'Es gibt keinen Grund anzunehmen, dass die Soldaten das Feuer '
               'eröffnet hätten, wenn nicht zuerst auf sie geschossen worden '
               'wäre.',
           original:
@@ -2179,11 +2095,9 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'David Cameron',
           rolle: 'Britischer Premierminister, vor dem Unterhaus',
-          text:
-              'Was am Bloody Sunday geschah, war ungerechtfertigt und nicht '
+          text: 'Was am Bloody Sunday geschah, war ungerechtfertigt und nicht '
               'zu rechtfertigen. Es war falsch.',
-          original:
-              'What happened on Bloody Sunday was both unjustified and '
+          original: 'What happened on Bloody Sunday was both unjustified and '
               'unjustifiable. It was wrong.',
           wann: '15. Juni 2010',
           quelle: _jCam,
@@ -2208,8 +2122,7 @@ const geleugnetBereich = AktenBereich(
           'den Vereinten Nationen wurden daraus Tatsachen.',
       titelbild: _bGeleugnet15,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Im Jahr 2000 erzählte ein irakischer Chemieingenieur in '
+      erzaehlt: 'Im Jahr 2000 erzählte ein irakischer Chemieingenieur in '
           'Deutschland dem Bundesnachrichtendienst von Lastwagen, auf denen '
           'Saddam Hussein Biowaffen herstellen lasse. Er bekam den Decknamen '
           'Curveball. Der BND gab die Berichte an die Amerikaner weiter. Dort '
@@ -2298,8 +2211,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Curveball',
           rolle: 'Früherer Informant des Bundesnachrichtendienstes',
-          text:
-              'Ich hatte die Chance, etwas zu erfinden, um das Regime zu '
+          text: 'Ich hatte die Chance, etwas zu erfinden, um das Regime zu '
               'stürzen.',
           original:
               'I had the chance to fabricate something to topple the regime.',
@@ -2320,8 +2232,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_cia_gefaengnisse',
       titel: 'Die geheimen Gefängnisse der CIA',
       zeit: '2002 bis 2014',
-      kurz:
-          'Die US-Regierung wollte die Berichte über geheime Gefängnisse '
+      kurz: 'Die US-Regierung wollte die Berichte über geheime Gefängnisse '
           'nicht kommentieren. Neun Monate später gab der Präsident das '
           'Programm zu.',
       titelbild: _bGeleugnet16,
@@ -2406,8 +2317,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'George W. Bush',
           rolle: 'Präsident der USA',
-          text:
-              'Zusätzlich zu den Terroristen, die in Guantanamo festgehalten '
+          text: 'Zusätzlich zu den Terroristen, die in Guantanamo festgehalten '
               'werden, wurde eine kleine Zahl mutmaßlicher Anführer und '
               'Helfer von Terroristen, die im Krieg gefasst wurden, außerhalb '
               'der Vereinigten Staaten festgehalten und verhört, in einem '
@@ -2423,8 +2333,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Geheimdienstausschuss des US-Senats',
           rolle: 'Ergebnis Nummer 1 des Berichts',
-          text:
-              'Der Einsatz der verschärften Verhörmethoden durch die CIA war '
+          text: 'Der Einsatz der verschärften Verhörmethoden durch die CIA war '
               'kein wirksames Mittel, um Erkenntnisse zu gewinnen oder '
               'Gefangene zur Zusammenarbeit zu bringen.',
           original:
@@ -2439,8 +2348,7 @@ const geleugnetBereich = AktenBereich(
         'Was steht in den Teilen des Berichts, die geheim geblieben sind?',
         'Wer in Europa wusste, was auf eigenem Boden geschah?',
       ],
-      frage:
-          'Kann ein Land seine Werte verteidigen, indem es sie heimlich '
+      frage: 'Kann ein Land seine Werte verteidigen, indem es sie heimlich '
           'aussetzt?',
       quellen: [_aBush, _aSen, _aGua, _aEgmr],
     ),
@@ -2465,8 +2373,7 @@ const geleugnetBereich = AktenBereich(
           'der Sitzung hält Frage und Antwort Wort für Wort fest. Wyden hakte '
           'noch einmal nach, und Clapper blieb dabei.',
       unterlagenTitel: 'Was gesagt wurde und was herauskam',
-      unterlagen:
-          'Die NSA hatte schon vorher erklärt, Akten über Millionen '
+      unterlagen: 'Die NSA hatte schon vorher erklärt, Akten über Millionen '
           'Amerikaner gebe es nicht. Am 6. Juni 2013 druckte der Guardian den '
           'geheimen Beschluss eines Gerichts. Danach musste der Anbieter '
           'Verizon täglich Daten zu allen Gesprächen seiner Kunden an die NSA '
@@ -2477,12 +2384,10 @@ const geleugnetBereich = AktenBereich(
           'Terror.',
       wende: AktenWende(
         geleugnetWann: '12. März 2013',
-        geleugnet:
-            'Geheimdienstchef Clapper verneinte, dass die NSA Daten von '
+        geleugnet: 'Geheimdienstchef Clapper verneinte, dass die NSA Daten von '
             'Millionen Amerikanern sammle.',
         bestaetigtWann: '6. Juni 2013',
-        bestaetigt:
-            'Der Guardian druckte den Gerichtsbeschluss, der genau das '
+        bestaetigt: 'Der Guardian druckte den Gerichtsbeschluss, der genau das '
             'anordnete.',
         quelle: _xGua,
       ),
@@ -2529,8 +2434,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'Ron Wyden und James Clapper',
           rolle: 'Senator und Geheimdienstchef, öffentliche Anhörung',
-          text:
-              'Frage: „Sammelt die NSA irgendeine Art von Daten über '
+          text: 'Frage: „Sammelt die NSA irgendeine Art von Daten über '
               'Millionen oder Hunderte Millionen Amerikaner?“ Antwort: „Nein, '
               'Sir.“ „Nicht?“ „Nicht wissentlich.“',
           original:
@@ -2555,8 +2459,7 @@ const geleugnetBereich = AktenBereich(
         'Wie viele Abgeordnete kannten den Umfang der Sammlung und schwiegen?',
         'Welche Programme sind bis heute nicht bekannt?',
       ],
-      frage:
-          'Was soll ein Senator tun, wenn er die Wahrheit kennt, sie aber '
+      frage: 'Was soll ein Senator tun, wenn er die Wahrheit kennt, sie aber '
           'nicht sagen darf?',
       quellen: [_xAnh, _xGua, _xCbs],
     ),
@@ -2564,14 +2467,12 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_kunduz',
       titel: 'Kunduz: „ausschließlich Taliban“',
       zeit: '2009 bis 2011',
-      kurz:
-          'Nach einem Luftangriff, den ein deutscher Oberst angefordert '
+      kurz: 'Nach einem Luftangriff, den ein deutscher Oberst angefordert '
           'hatte, sprach der Minister nur von toten Taliban. Das hielt nicht '
           'lange.',
       titelbild: _bGeleugnet18,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'In der Nacht zum 4. September 2009 steckten bei Kunduz zwei '
+      erzaehlt: 'In der Nacht zum 4. September 2009 steckten bei Kunduz zwei '
           'entführte Tanklaster auf einer Sandbank fest. Der deutsche Oberst '
           'vor Ort ließ sie aus der Luft bombardieren. Viele Menschen '
           'starben, darunter Bewohner der umliegenden Dörfer. Die Bundeswehr '
@@ -2593,12 +2494,10 @@ const geleugnetBereich = AktenBereich(
           'legte 2011 seinen Bericht vor.',
       wende: AktenWende(
         geleugnetWann: '6. September 2009',
-        geleugnet:
-            'Verteidigungsminister Jung sagte, es seien ausschließlich '
+        geleugnet: 'Verteidigungsminister Jung sagte, es seien ausschließlich '
             'terroristische Taliban getötet worden.',
         bestaetigtWann: 'Ab dem 7. September 2009',
-        bestaetigt:
-            'Jung schwächte die Aussage ab. Die Ermittler des '
+        bestaetigt: 'Jung schwächte die Aussage ab. Die Ermittler des '
             'Generalbundesanwalts stellten Zivilisten unter den Opfern fest.',
         quelle: _dBt,
       ),
@@ -2655,8 +2554,7 @@ const geleugnetBereich = AktenBereich(
         'Wer im Ministerium wusste wann von zivilen Opfern?',
         'Wie viele Dorfbewohner starben in dieser Nacht?',
       ],
-      frage:
-          'Wie schnell muss eine Regierung zugeben, dass die erste Meldung '
+      frage: 'Wie schnell muss eine Regierung zugeben, dass die erste Meldung '
           'nicht stimmte?',
       quellen: [_dBt, _dPl],
     ),
@@ -2664,8 +2562,7 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_tabak',
       titel: 'Tabak: „Ich glaube, Nikotin macht nicht süchtig“',
       zeit: '1994 bis 2017',
-      kurz:
-          'Sieben Konzernchefs verneinten vor dem Kongress, dass Nikotin '
+      kurz: 'Sieben Konzernchefs verneinten vor dem Kongress, dass Nikotin '
           'süchtig macht. Ein Gericht verurteilte die Branche später wegen '
           'jahrzehntelanger Täuschung.',
       titelbild: _bGeleugnet19,
@@ -2759,8 +2656,7 @@ const geleugnetBereich = AktenBereich(
             'früher ehrlich gewesen wären?',
         'Wiederholt sich das Muster heute bei neuen Produkten mit Nikotin?',
       ],
-      geld:
-          '2016 gaben Philip Morris und R. J. Reynolds laut American Lung '
+      geld: '2016 gaben Philip Morris und R. J. Reynolds laut American Lung '
           'Association über 90 Millionen Dollar aus, um in drei Abstimmungen '
           'höhere Tabaksteuern zu verhindern.',
       frage: 'Wie viel ist ein Satz wert, der mit „Ich glaube“ anfängt?',
@@ -2770,14 +2666,12 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_pfas',
       titel: 'PFAS: das Gift im Trinkwasser',
       zeit: '1981 bis 2005',
-      kurz:
-          'DuPont fand eine Chemikalie im Blut von Schwangeren und im '
+      kurz: 'DuPont fand eine Chemikalie im Blut von Schwangeren und im '
           'Trinkwasser der Nachbarn. Die Behörde erfuhr es erst durch einen '
           'Anwalt.',
       titelbild: _bGeleugnet20,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Im Werk Washington Works in West Virginia benutzte DuPont die '
+      erzaehlt: 'Im Werk Washington Works in West Virginia benutzte DuPont die '
           'Chemikalie PFOA, unter anderem für Teflon-Produkte. 1981 fand die '
           'Firma den Stoff im Blut schwangerer Arbeiterinnen. Mindestens eine '
           'Frau hatte ihn an ihr ungeborenes Kind weitergegeben. Mitte der '
@@ -2858,8 +2752,7 @@ const geleugnetBereich = AktenBereich(
         AktenZeuge(
           name: 'US-Umweltbehörde EPA',
           rolle: 'Mitteilung zum Vergleich mit DuPont',
-          text:
-              'die höchste Verwaltungsstrafe, die die EPA je nach einem '
+          text: 'die höchste Verwaltungsstrafe, die die EPA je nach einem '
               'Umweltgesetz des Bundes erwirkt hat',
           original:
               'the largest civil administrative penalty EPA has ever obtained '
@@ -2873,12 +2766,10 @@ const geleugnetBereich = AktenBereich(
         'Bei welchen Stoffen liegen heute Daten in Firmenarchiven, die '
             'niemand kennt?',
       ],
-      geld:
-          '10,25 Millionen Dollar Strafe und 6,25 Millionen Dollar für '
+      geld: '10,25 Millionen Dollar Strafe und 6,25 Millionen Dollar für '
           'Umweltprojekte. Das Gesetz erlaubte bis zu 27.500 Dollar für jeden '
           'Tag, an dem eine Meldung fehlte.',
-      frage:
-          'Wer sollte prüfen, was Firmen über ihre eigenen Stoffe '
+      frage: 'Wer sollte prüfen, was Firmen über ihre eigenen Stoffe '
           'herausfinden?',
       quellen: [_pEpa4, _pEpa5, _pMemo, _pWas],
     ),
@@ -2886,14 +2777,12 @@ const geleugnetBereich = AktenBereich(
       id: 'geleugnet_diesel',
       titel: 'Der Abgasbetrug von Volkswagen',
       zeit: '2006 bis 2017',
-      kurz:
-          'Auf dem Prüfstand sauber, auf der Straße bis zu 40-mal '
+      kurz: 'Auf dem Prüfstand sauber, auf der Straße bis zu 40-mal '
           'schmutziger. Volkswagen wusste es und führte die Behörden in die '
           'Irre.',
       titelbild: _bGeleugnet21,
       erzaehltTitel: 'Was verborgen wurde',
-      erzaehlt:
-          'Volkswagen warb in den USA mit sauberem Diesel. In den Autos '
+      erzaehlt: 'Volkswagen warb in den USA mit sauberem Diesel. In den Autos '
           'steckte eine Software, die erkannte, ob der Wagen auf dem '
           'Prüfstand stand. Nur dann arbeitete die Abgasreinigung voll. Auf '
           'der Straße stießen die Autos bis zu 40-mal so viel Stickoxid aus '
@@ -2968,11 +2857,9 @@ const geleugnetBereich = AktenBereich(
         'Wie weit nach oben reichte das Wissen in der Firma?',
         'Wie viele Menschen wurden durch die zusätzlichen Abgase krank?',
       ],
-      geld:
-          '2,8 Milliarden Dollar Strafe im US-Strafverfahren. Dazu kamen '
+      geld: '2,8 Milliarden Dollar Strafe im US-Strafverfahren. Dazu kamen '
           'zivile Vergleiche und Rückkäufe.',
-      frage:
-          'Wem traust du bei Messwerten: dem Hersteller, dem Staat oder '
+      frage: 'Wem traust du bei Messwerten: dem Hersteller, dem Staat oder '
           'unabhängigen Forschern?',
       quellen: [_vDoj, _vEpa],
     ),

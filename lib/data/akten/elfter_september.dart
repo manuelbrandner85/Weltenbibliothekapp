@@ -162,8 +162,7 @@ const _bSept1 = AktenBild(
   hoehe: 840,
   text: 'New York, 14. September 2001: In den Trümmern brennt es noch immer.',
   herkunft: 'US-Marine, Jim Watson, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:US_Navy_010914-N-1350W-002_fire'
+  url: 'https://commons.wikimedia.org/wiki/File:US_Navy_010914-N-1350W-002_fire'
       's_burning_amidst_WTC_rubble.jpg',
 );
 
@@ -171,12 +170,10 @@ const _bSept2 = AktenBild(
   datei: 'akten/sept_2.webp',
   breite: 1024,
   hoehe: 675,
-  text:
-      'Die Zentrale der CIA in Langley. Hier blieb die Meldung über zwei der '
+  text: 'Die Zentrale der CIA in Langley. Hier blieb die Meldung über zwei der '
       'späteren Täter liegen.',
   herkunft: 'Carol M. Highsmith, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Aerial_view_of_CIA_headquarters'
+  url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_CIA_headquarters'
       ',_Langley,_Virginia_14760v.jpg',
 );
 
@@ -184,12 +181,10 @@ const _bSept3 = AktenBild(
   datei: 'akten/sept_3.webp',
   breite: 1280,
   hoehe: 720,
-  text:
-      'Das Hauptquartier des FBI in Washington. Dort landete die Warnung aus '
+  text: 'Das Hauptquartier des FBI in Washington. Dort landete die Warnung aus '
       'Phoenix.',
   herkunft: 'ajay_suresh, CC BY 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:FBI_Headquarters_-_J._Edgar_Hoo'
+  url: 'https://commons.wikimedia.org/wiki/File:FBI_Headquarters_-_J._Edgar_Hoo'
       'ver_Building_(53840035941)_b.jpg',
 );
 
@@ -206,8 +201,7 @@ const _bSept6 = AktenBild(
   datei: 'akten/sept_6.webp',
   breite: 1107,
   hoehe: 730,
-  text:
-      'Zeichnung der Prüfbehörde NIST: So soll der Einsturz im Inneren '
+  text: 'Zeichnung der Prüfbehörde NIST: So soll der Einsturz im Inneren '
       'abgelaufen sein.',
   herkunft: 'NIST, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Wtc7_collapse_progression.png',
@@ -219,8 +213,7 @@ const _bSept9 = AktenBild(
   hoehe: 834,
   text: 'Das beschädigte Pentagon wenige Tage nach dem Anschlag.',
   herkunft: 'TSGT CEDRIC H. RUDISILL, USAF, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Pentagon_dur'
+  url: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Pentagon_dur'
       'ing_rescue_operations_post-September_11_attack.JPEG',
 );
 
@@ -228,12 +221,10 @@ const _bSept10 = AktenBild(
   datei: 'akten/sept_10.webp',
   breite: 1280,
   hoehe: 541,
-  text:
-      'Der Sitz des Militärgeheimdienstes DIA. Der Offizier Anthony Shaffer '
+  text: 'Der Sitz des Militärgeheimdienstes DIA. Der Offizier Anthony Shaffer '
       'arbeitete für diesen Dienst.',
   herkunft: 'MSGT KEN HAMMOND, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Defense_Intelligence_Agency_hea'
+  url: 'https://commons.wikimedia.org/wiki/File:Defense_Intelligence_Agency_hea'
       'dquarters.JPEG',
 );
 
@@ -268,8 +259,7 @@ const _bSept15 = AktenBild(
   datei: 'akten/sept_15.webp',
   breite: 997,
   hoehe: 1400,
-  text:
-      'Der Abschlussbericht der Kommission. Die Antwort auf die Börsenwetten '
+  text: 'Der Abschlussbericht der Kommission. Die Antwort auf die Börsenwetten '
       'steht darin nur in einer Fußnote.',
   herkunft: '9/11-Kommission, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:911report_cover_HIGHRES.png',
@@ -279,8 +269,7 @@ const _bSept16 = AktenBild(
   datei: 'akten/sept_16.webp',
   breite: 1400,
   hoehe: 933,
-  text:
-      'Manhattan aus dem All. An der Südspitze liegen die Börse und die Wall '
+  text: 'Manhattan aus dem All. An der Südspitze liegen die Börse und die Wall '
       'Street.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/iss065e484582',
@@ -290,8 +279,7 @@ const _bSept17 = AktenBild(
   datei: 'akten/sept_17.webp',
   breite: 1280,
   hoehe: 970,
-  text:
-      'Die 25 Tonnen schwere Stahltür im Berg Cheyenne Mountain, der Festung '
+  text: 'Die 25 Tonnen schwere Stahltür im Berg Cheyenne Mountain, der Festung '
       'der Luftverteidigung NORAD.',
   herkunft: 'USAF photo., gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:NORADBlast-Doors.jpg',
@@ -301,8 +289,7 @@ const _bSept18 = AktenBild(
   datei: 'akten/sept_18.webp',
   breite: 1400,
   hoehe: 933,
-  text:
-      'Ein F-15 der Nationalgarde, aufgenommen 2025. Solche Jäger starteten '
+  text: 'Ein F-15 der Nationalgarde, aufgenommen 2025. Solche Jäger starteten '
       'am 11. September vom Stützpunkt Otis.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/AFRC2025-0190-14',
@@ -312,8 +299,7 @@ const _bSept19 = AktenBild(
   datei: 'akten/sept_19.webp',
   breite: 1400,
   hoehe: 925,
-  text:
-      'New York am 11. September 2001, von der Raumstation aus gesehen. Die '
+  text: 'New York am 11. September 2001, von der Raumstation aus gesehen. Die '
       'Rauchfahne zieht aufs Meer hinaus.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/iss003e5388',
@@ -323,14 +309,12 @@ const _bSept21 = AktenBild(
   datei: 'akten/sept_21.webp',
   breite: 1280,
   hoehe: 909,
-  text:
-      'Ein Feuerwehrmann fordert in den Trümmern zehn weitere Helfer an, 14. '
+  text: 'Ein Feuerwehrmann fordert in den Trümmern zehn weitere Helfer an, 14. '
       'September 2001.',
   herkunft:
       'U.S. Navy Photo by Journalist 1st Class Preston Keres, gemeinfrei, '
       'Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:WTC-Fireman_requests_10_more_co'
+  url: 'https://commons.wikimedia.org/wiki/File:WTC-Fireman_requests_10_more_co'
       'lleagues.jpg',
 );
 
@@ -340,8 +324,7 @@ const _bSept22 = AktenBild(
   hoehe: 694,
   text: 'Ein Feuerwehrmann vor einem brennenden Gebäude am World Trade Center.',
   herkunft: 'Mike Goad, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Fire_fighter_at_base_of_burning'
+  url: 'https://commons.wikimedia.org/wiki/File:Fire_fighter_at_base_of_burning'
       '_building_following_September_11th_terrorist_attack_(29318323962).jpg',
 );
 
@@ -353,8 +336,7 @@ const _bSept24 = AktenBild(
       'Ein Helfer greift am 11. September in einen verschütteten Polizeiwagen.',
   herkunft:
       'New York District Attorney\'s office, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Rescue_worker_reaching_into_a_N'
+  url: 'https://commons.wikimedia.org/wiki/File:Rescue_worker_reaching_into_a_N'
       'ew_York_Police_car_covered_with_debris_(28802606564).jpg',
 );
 
@@ -371,8 +353,7 @@ const _bSept26 = AktenBild(
   datei: 'akten/sept_26.webp',
   breite: 767,
   hoehe: 1024,
-  text:
-      'Max Cleland bei einer Veranstaltung in Atlanta. Er verließ die '
+  text: 'Max Cleland bei einer Veranstaltung in Atlanta. Er verließ die '
       'Kommission im Streit.',
   herkunft: 'TimothyJ from Atlanta, USA, CC BY 2.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Max_Cleland_(2233340757).jpg',
@@ -384,8 +365,7 @@ const _bSept27 = AktenBild(
   hoehe: 343,
   text: 'Thomas Kean, Präsident Bush und Lee Hamilton, Juli 2004.',
   herkunft: 'The Bush White House, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:George_W._Bush,_Lee_Hamilton,_a'
+  url: 'https://commons.wikimedia.org/wiki/File:George_W._Bush,_Lee_Hamilton,_a'
       'nd_Thomas_Kean.jpg',
 );
 
@@ -397,8 +377,7 @@ const _bSept28 = AktenBild(
       'Das alte Hauptgebäude der CIA. Der Dienst löschte 2005 Videobänder von '
       'Verhören.',
   herkunft: 'The Central Intelligence Agency, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Original_Headquarters_Building_'
+  url: 'https://commons.wikimedia.org/wiki/File:Original_Headquarters_Building_'
       '(OHB)_-_Flickr_-_The_Central_Intelligence_Agency_(2).jpg',
 );
 
@@ -423,8 +402,7 @@ const elfterSeptemberBereich = AktenBereich(
       id: 'elfter_september_warnungen',
       titel: 'Die Warnungen und die 28 Seiten',
       zeit: '1999 bis 2021',
-      kurz:
-          'Was vorher bekannt war, wer schwieg und was erst nach vierzehn '
+      kurz: 'Was vorher bekannt war, wer schwieg und was erst nach vierzehn '
           'Jahren frei wurde.',
       titelbild: _bSept1,
       erzaehlt:
@@ -569,8 +547,7 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Tagesbericht für den Präsidenten',
           rolle: 'Geheimpapier der CIA',
           wann: '6. August 2001',
-          text:
-              'Muster verdächtiger Vorgänge in diesem Land, die zu '
+          text: 'Muster verdächtiger Vorgänge in diesem Land, die zu '
               'Vorbereitungen für Entführungen oder andere Angriffe passen, '
               'darunter das Auskundschaften von Bundesgebäuden in New York.',
           original:
@@ -583,12 +560,10 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Bob Graham',
           rolle: 'Senator und Mitleiter der Untersuchung im Kongress',
           wann: '2003',
-          text:
-              '… ein Muster aus Verzögern und übertriebener Berufung auf die '
+          text: '… ein Muster aus Verzögern und übertriebener Berufung auf die '
               'nationale Sicherheit, um den Menschen das Wissen über ihre '
               'Verwundbarkeit vorzuenthalten.',
-          original:
-              'a pattern of delay and excessive use of national security '
+          original: 'a pattern of delay and excessive use of national security '
               'standards to deny the people the knowledge of their '
               'vulnerability.',
           quelle: _qSeiten,
@@ -601,8 +576,7 @@ const elfterSeptemberBereich = AktenBereich(
             'Auftrag?',
         'Was steht unter den Schwärzungen, die geblieben sind?',
       ],
-      frage:
-          'War es ein Versagen vieler Einzelner, oder wollte jemand nicht '
+      frage: 'War es ein Versagen vieler Einzelner, oder wollte jemand nicht '
           'hinsehen?',
       quellen: [_qPdb, _qPdbseite, _qKap8, _qOig, _qMihdhar, _qSeiten, _qVault],
     ),
@@ -610,8 +584,7 @@ const elfterSeptemberBereich = AktenBereich(
       id: 'elfter_september_gebaeude_7',
       titel: 'Gebäude 7: der dritte Turm',
       zeit: '11. September 2001',
-      kurz:
-          'Kein Flugzeug traf ihn. Um 17.20 Uhr stürzte er trotzdem ein, '
+      kurz: 'Kein Flugzeug traf ihn. Um 17.20 Uhr stürzte er trotzdem ein, '
           'einen Teil davon im freien Fall.',
       titelbild: _bSept5,
       erzaehlt:
@@ -648,8 +621,7 @@ const elfterSeptemberBereich = AktenBereich(
           'Knall zu hören.',
       wende: AktenWende(
         geleugnetWann: 'August 2008',
-        geleugnet:
-            'NIST schreibt im Entwurf nur, der Einsturz habe 40 Prozent '
+        geleugnet: 'NIST schreibt im Entwurf nur, der Einsturz habe 40 Prozent '
             'länger gedauert als ein freier Fall.',
         bestaetigtWann: 'November 2008',
         bestaetigt:
@@ -747,8 +719,7 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Leroy Hulsey und sein Team',
           rolle: 'Bauingenieure der Universität von Alaska',
           wann: 'März 2020',
-          text:
-              'Das wichtigste Ergebnis unserer Studie ist, dass Feuer den '
+          text: 'Das wichtigste Ergebnis unserer Studie ist, dass Feuer den '
               'Einsturz von WTC 7 am 11. September nicht verursacht hat, '
               'anders als NIST und private Ingenieurbüros es folgerten.',
           original:
@@ -771,8 +742,7 @@ const elfterSeptemberBereich = AktenBereich(
           quelle: _qNist,
         ),
       ],
-      geld:
-          'Die Studie aus Alaska kostete rund 300.000 Dollar und wurde aus '
+      geld: 'Die Studie aus Alaska kostete rund 300.000 Dollar und wurde aus '
           'Spenden an AE911Truth bezahlt. Über die Versicherung der '
           'zerstörten Türme wurde jahrelang vor Gericht gestritten. Für '
           'Gebäude 7 gab es einen eigenen Vertrag.',
@@ -788,8 +758,7 @@ const elfterSeptemberBereich = AktenBereich(
       id: 'elfter_september_able_danger',
       titel: 'Able Danger: Hatten sie den Namen schon?',
       zeit: '1999 bis 2006',
-      kurz:
-          'Offiziere sagen, sie hätten den Anführer der Täter schon 2000 '
+      kurz: 'Offiziere sagen, sie hätten den Anführer der Täter schon 2000 '
           'gefunden. Dann wurden die Daten gelöscht.',
       titelbild: _bSept9,
       erzaehlt:
@@ -929,11 +898,9 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Arlen Specter',
           rolle: 'Vorsitzender des Rechtsausschusses im Senat',
           wann: '21. September 2005',
-          text:
-              'Für mich sieht das so aus, als könnte es eine Behinderung der '
+          text: 'Für mich sieht das so aus, als könnte es eine Behinderung der '
               'Arbeit des Ausschusses sein.',
-          original:
-              'That looks to me as if it may be obstruction of the '
+          original: 'That looks to me as if it may be obstruction of the '
               'Committee\'s activities',
           quelle: _qSenat,
         ),
@@ -941,8 +908,7 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Geheimdienstausschuss des US-Senats',
           rolle: 'Ergebnis nach sechzehn Monaten Prüfung',
           wann: 'Dezember 2006',
-          text:
-              'Able Danger hat weder Mohammed Atta noch einen anderen '
+          text: 'Able Danger hat weder Mohammed Atta noch einen anderen '
               'Entführer zu irgendeinem Zeitpunkt vor dem 11. September 2001 '
               'erkannt.',
           original:
@@ -957,8 +923,7 @@ const elfterSeptemberBereich = AktenBereich(
             'vor diesem Ausschuss sprechen?',
         'Kann sich eine ganze Gruppe von Offizieren gemeinsam falsch erinnern?',
       ],
-      frage:
-          'Wem glaubst du mehr: mehreren Offizieren oder dem Bericht ihres '
+      frage: 'Wem glaubst du mehr: mehreren Offizieren oder dem Bericht ihres '
           'Ministeriums?',
       quellen: [_qAble, _qSenat],
     ),
@@ -966,12 +931,10 @@ const elfterSeptemberBereich = AktenBereich(
       id: 'elfter_september_geld',
       titel: 'Das Geld und die Wetten an der Börse',
       zeit: 'September 2001',
-      kurz:
-          'Kurz vor den Anschlägen setzten Anleger auf fallende Kurse. Wer '
+      kurz: 'Kurz vor den Anschlägen setzten Anleger auf fallende Kurse. Wer '
           'war das?',
       titelbild: _bSept13,
-      erzaehlt:
-          'Am 6. September 2001 kaufte jemand auffällig viele '
+      erzaehlt: 'Am 6. September 2001 kaufte jemand auffällig viele '
           'Verkaufsoptionen auf United Airlines. Eine Verkaufsoption ist eine '
           'Wette: Fällt der Kurs, verdienst du. Am 10. September geschah '
           'dasselbe bei American Airlines. Einen Tag später flogen Maschinen '
@@ -1099,8 +1062,7 @@ const elfterSeptemberBereich = AktenBereich(
           quelle: _qKap5,
         ),
       ],
-      geld:
-          'Die Anschläge kosteten nach Rechnung der Kommission 400.000 bis '
+      geld: 'Die Anschläge kosteten nach Rechnung der Kommission 400.000 bis '
           '500.000 Dollar. Bezahlt wurden damit Miete, Flugstunden und '
           'Reisen. Der Schaden ging in die Milliarden.',
       offen: [
@@ -1116,12 +1078,10 @@ const elfterSeptemberBereich = AktenBereich(
       id: 'elfter_september_luftabwehr',
       titel: 'Luftabwehr, Übungen und falsche Aussagen',
       zeit: '11. September 2001',
-      kurz:
-          'Warum kam kein Jäger rechtzeitig, und warum stimmte die erste '
+      kurz: 'Warum kam kein Jäger rechtzeitig, und warum stimmte die erste '
           'Erklärung nicht?',
       titelbild: _bSept17,
-      erzaehlt:
-          'Vier entführte Flugzeuge, fast zwei Stunden, die stärkste '
+      erzaehlt: 'Vier entführte Flugzeuge, fast zwei Stunden, die stärkste '
           'Luftwaffe der Welt. Und kein einziges wurde abgefangen. Wie kann '
           'das sein? Kritiker nennen einen Verdacht: Jemand habe die Abwehr '
           'absichtlich gelähmt. Sie zeigen auf die Übungen. Genau an diesem '
@@ -1274,8 +1234,7 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Michael Bronner',
           rolle: 'Reporter, hörte die Bänder der Luftabwehr ab',
           wann: '2006',
-          text:
-              'Wie die Bänder in aller Deutlichkeit zeigen, waren Teile der '
+          text: 'Wie die Bänder in aller Deutlichkeit zeigen, waren Teile der '
               'Aussagen von Scott und Arnold irreführend und andere schlicht '
               'falsch.',
           original:
@@ -1432,8 +1391,7 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Prüfstelle der Umweltbehörde',
           rolle: 'Bericht über die Mitteilungen nach dem Anschlag',
           wann: '21. August 2003',
-          text:
-              '… hatte sie nicht genug Daten und Auswertungen, um eine so '
+          text: '… hatte sie nicht genug Daten und Auswertungen, um eine so '
               'pauschale Aussage zu machen',
           original:
               'it did not have sufficient data and analyses to make such a '
@@ -1458,8 +1416,7 @@ const elfterSeptemberBereich = AktenBereich(
       id: 'elfter_september_kommission',
       titel: 'Zum Scheitern eingerichtet',
       zeit: '2002 bis 2009',
-      kurz:
-          'Die schärfste Kritik am Bericht kommt von den Leuten, die ihn '
+      kurz: 'Die schärfste Kritik am Bericht kommt von den Leuten, die ihn '
           'geschrieben haben.',
       titelbild: _bSept25,
       erzaehlt:
@@ -1593,8 +1550,7 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'Max Cleland',
           rolle: 'früherer Senator, trat aus der Kommission aus',
           wann: '23. März 2004',
-          text:
-              'Die Wahrheit ist: Das Weiße Haus hat von Anfang an vertuscht '
+          text: 'Die Wahrheit ist: Das Weiße Haus hat von Anfang an vertuscht '
               'und auf Zeit gespielt.',
           original:
               'Truth of the matter is, the White House has played cover-up '
@@ -1605,8 +1561,7 @@ const elfterSeptemberBereich = AktenBereich(
           name: 'John Farmer',
           rolle: 'Chefjurist der Kommission',
           wann: '2006',
-          text:
-              'Ich war erschüttert, wie anders die Wahrheit war als das, was '
+          text: 'Ich war erschüttert, wie anders die Wahrheit war als das, was '
               'man uns beschrieben hatte.',
           original:
               'I was shocked at how different the truth was from the way it '
@@ -1614,8 +1569,7 @@ const elfterSeptemberBereich = AktenBereich(
           quelle: _qKritik,
         ),
       ],
-      geld:
-          'Drei Millionen Dollar gab es am Anfang. Zum Vergleich: Die '
+      geld: 'Drei Millionen Dollar gab es am Anfang. Zum Vergleich: Die '
           'Ermittlungen gegen Präsident Clinton kosteten nach verbreiteten '
           'Angaben ein Vielfaches davon. Erst nach Protest wurde das Budget '
           'auf rund 15 Millionen erhöht.',
@@ -1624,8 +1578,7 @@ const elfterSeptemberBereich = AktenBereich(
         'Was sagten Bush und Cheney wirklich? Eine Aufnahme gibt es nicht.',
         'Warum gab es nie eine zweite, besser ausgestattete Untersuchung?',
       ],
-      frage:
-          'Wie viel Vertrauen verdient ein Bericht, dessen Leiter sich '
+      frage: 'Wie viel Vertrauen verdient ein Bericht, dessen Leiter sich '
           'behindert fühlten?',
       quellen: [_qKommission, _qKritik, _qCleland, _qBaender, _qVanity],
     ),
