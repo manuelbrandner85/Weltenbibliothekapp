@@ -15,7 +15,8 @@ const qigongBilder = <String, AktenBild>{
     datei: 'energie/qigong/b1_himmel.webp',
     breite: 1345,
     hoehe: 920,
-    text: 'Den Himmel stützen: beide Hände über dem Kopf, die Handflächen nach oben.',
+    text:
+        'Den Himmel stützen: beide Hände über dem Kopf, die Handflächen nach oben.',
     herkunft: 'Joan Inglada, gemeinfrei, Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/File:1-brokajxo.jpg',
   ),
@@ -23,7 +24,8 @@ const qigongBilder = <String, AktenBild>{
     datei: 'energie/qigong/b2_bogen.webp',
     breite: 1150,
     hoehe: 787,
-    text: 'Den Bogen spannen: tiefer Stand, ein Arm zur Seite, die andere Hand an der Schulter.',
+    text:
+        'Den Bogen spannen: tiefer Stand, ein Arm zur Seite, die andere Hand an der Schulter.',
     herkunft: 'Joan Inglada, gemeinfrei, Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/File:2-brokajxo.jpg',
   ),
@@ -31,7 +33,8 @@ const qigongBilder = <String, AktenBild>{
     datei: 'energie/qigong/b3_trennen.webp',
     breite: 850,
     hoehe: 1090,
-    text: 'Himmel und Erde trennen: eine Hand oben, die andere neben der Hüfte.',
+    text:
+        'Himmel und Erde trennen: eine Hand oben, die andere neben der Hüfte.',
     herkunft: 'Joan Inglada, gemeinfrei, Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/File:3-brokajxo.jpg',
   ),
@@ -39,7 +42,8 @@ const qigongBilder = <String, AktenBild>{
     datei: 'energie/qigong/b4_eule.webp',
     breite: 760,
     hoehe: 900,
-    text: 'Nach hinten schauen: der Kopf dreht sich zur Seite, die Hüfte bleibt vorne.',
+    text:
+        'Nach hinten schauen: der Kopf dreht sich zur Seite, die Hüfte bleibt vorne.',
     herkunft: 'Joan Inglada, gemeinfrei, Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/File:4-brokajxo.jpg',
   ),
@@ -47,7 +51,8 @@ const qigongBilder = <String, AktenBild>{
     datei: 'energie/qigong/b5_wiegen.webp',
     breite: 1000,
     hoehe: 684,
-    text: 'Den Oberkörper wiegen: breiter Stand, der Oberkörper neigt sich zur Seite.',
+    text:
+        'Den Oberkörper wiegen: breiter Stand, der Oberkörper neigt sich zur Seite.',
     herkunft: 'Joan Inglada, gemeinfrei, Wikimedia Commons',
     url: 'https://commons.wikimedia.org/wiki/File:5-brokajxo.jpg',
   ),

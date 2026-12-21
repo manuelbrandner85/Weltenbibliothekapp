@@ -173,8 +173,8 @@ class HeilArztKasten extends StatelessWidget {
           padding: const EdgeInsets.only(top: 12),
           child: LehrKnopf(
             'Krebsinformationsdienst öffnen',
-            onTap: () =>
-                oeffneQuelle(context, 'https://www.krebsinformationsdienst.de/'),
+            onTap: () => oeffneQuelle(
+                context, 'https://www.krebsinformationsdienst.de/'),
           ),
         ),
       );

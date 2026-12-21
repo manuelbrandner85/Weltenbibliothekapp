@@ -31,7 +31,8 @@ const mystikBildTeresa = AktenBild(
   text: 'Teresa mit Feder und Buch, gemalt um 1877, rund 300 Jahre nach ihrem '
       'Tod.',
   herkunft: 'Eduardo Balaca, Museo del Prado, gemeinfrei, Wikimedia Commons',
-  url: 'https://commons.wikimedia.org/wiki/File:Santa_Teresa_de_Jes%C3%BAs_(Museo_del_Prado).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Santa_Teresa_de_Jes%C3%BAs_(Museo_del_Prado).jpg',
 );
 
 const mystikBildJohannes = AktenBild(
@@ -40,8 +41,10 @@ const mystikBildJohannes = AktenBild(
   hoehe: 804,
   text: 'Johannes vom Kreuz auf einem Gemälde von 1656, das Zurbarán '
       'zugeschrieben wird.',
-  herkunft: 'Francisco de Zurbarán zugeschrieben, gemeinfrei, Wikimedia Commons',
-  url: 'https://commons.wikimedia.org/wiki/File:Zurbar%C3%A1n_(atribuido)-John_of_the_Cross-1656.jpg',
+  herkunft:
+      'Francisco de Zurbarán zugeschrieben, gemeinfrei, Wikimedia Commons',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Zurbar%C3%A1n_(atribuido)-John_of_the_Cross-1656.jpg',
 );
 
 const mystikBildBoehme = AktenBild(
@@ -78,9 +81,11 @@ const mystikBildMilarepa = AktenBild(
   breite: 832,
   hoehe: 1200,
   text: 'Milarepa auf einem Rollbild aus Bhutan, um 1900.',
-  herkunft: 'Unbekannte Hand, Kloster Dhodeydrag, Thimphu, gemeinfrei, Wikimedia '
+  herkunft:
+      'Unbekannte Hand, Kloster Dhodeydrag, Thimphu, gemeinfrei, Wikimedia '
       'Commons',
-  url: 'https://commons.wikimedia.org/wiki/File:Bhutanese_painted_thanka_of_Milarepa_(1052-1135),_Late_19th-early_20th_Century,_Dhodeydrag_Gonpa,_Thimphu,_Bhutan.jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Bhutanese_painted_thanka_of_Milarepa_(1052-1135),_Late_19th-early_20th_Century,_Dhodeydrag_Gonpa,_Thimphu,_Bhutan.jpg',
 );
 
 const mystikBildRumi = AktenBild(
@@ -90,7 +95,8 @@ const mystikBildRumi = AktenBild(
   text: 'So stellte sich der persische Maler Hossein Behzad 1957 den Dichter '
       'Rumi vor.',
   herkunft: 'Hossein Behzad, gemeinfrei, Wikimedia Commons',
-  url: 'https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_(cropped).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_(cropped).jpg',
 );
 
 const mystikBildRamakrishna = AktenBild(
