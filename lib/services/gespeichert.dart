@@ -82,9 +82,8 @@ List<GespeicherterEintrag> gespeichertFilter(
     final rest = id.substring(4);
     final teil = rest.split('_').first;
     // Places that moved to another map.
-    final alt = welten.contains(teil)
-        ? rest.replaceFirst('_', '|')
-        : 'materie|$rest';
+    final alt =
+        welten.contains(teil) ? rest.replaceFirst('_', '|') : 'materie|$rest';
     if (kartenUmzug[alt] case final neu?) {
       return (neu.split('|').first, GespeichertArt.ort);
     }

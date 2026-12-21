@@ -17,7 +17,8 @@ const netzwerkeBereich = ErklaertBereich(
       'und wer davon erfährt.',
   verweise: [
     Verweis('Machtkarte', 'werkzeug', 'materie/Machtkarte'),
-    Verweis('Bilderberg, Davos, Bohemian Grove und Le Cercle', 'akte', 'elitentreffen'),
+    Verweis('Bilderberg, Davos, Bohemian Grove und Le Cercle', 'akte',
+        'elitentreffen'),
     Verweis('Wer gehört zu wem?', 'werkzeug', 'materie/Wer gehört zu wem?'),
     Verweis('Lobby-Radar', 'werkzeug', 'materie/Lobby-Radar'),
   ],

@@ -60,7 +60,8 @@ const allVorhangCenters = <KartenOrt>[
     badge: 'Bilderberg',
     founded: 'Mai 1954, Hotel de Bilderberg in Oosterbeek (Niederlande)',
     influence: 'Politik, Wirtschaft, Militär, Medien',
-    description: '''Einmal im Jahr treffen sich rund 120 bis 150 Geladene aus Europa und Nordamerika für drei Tage in einem abgeschirmten Hotel. Eingeladen hatte 1954 Prinz Bernhard der Niederlande, die Idee kam von Józef Retinger. Es gibt keine Mitglieder, keine Abstimmungen und keine Erklärung am Ende.
+    description:
+        '''Einmal im Jahr treffen sich rund 120 bis 150 Geladene aus Europa und Nordamerika für drei Tage in einem abgeschirmten Hotel. Eingeladen hatte 1954 Prinz Bernhard der Niederlande, die Idee kam von Józef Retinger. Es gibt keine Mitglieder, keine Abstimmungen und keine Erklärung am Ende.
 
 Anders als oft erzählt wird, veröffentlicht die Konferenz heute vorab die Themen und die Teilnehmerliste. Was im Saal gesagt wird, bleibt vertraulich: Wer teilnimmt, darf Gehörtes verwenden, aber nicht sagen, von wem es stammt. Genau das ist der Kern der Kritik. Minister und Konzernchefs reden dort über öffentliche Fragen, ohne dass die Öffentlichkeit erfährt, was besprochen wurde.
 
@@ -135,7 +136,8 @@ Worauf sich das stützt
       'Bilderberg-Gruppe',
       'Bilderberg-Treffen - Verschiedene Orte',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/960px-Bilderberg_-_Oosterbeek.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bilderberg_-_Oosterbeek.jpg/960px-Bilderberg_-_Oosterbeek.jpg',
     stichworte: [
       'Bilderberg',
       'Elite',
@@ -693,7 +695,8 @@ Worauf sich das stützt
     badge: 'Order 322',
     founded: '1832 an der Universität Yale',
     influence: 'Amerikanische Oberschicht',
-    description: '''Jedes Jahr nimmt der Bund 15 Studenten des letzten Studienjahres auf. Sie treffen sich in einem fensterlosen Bau auf dem Campus, den alle „das Grab“ nennen. Was dort geschieht, erzählen die Mitglieder nicht.
+    description:
+        '''Jedes Jahr nimmt der Bund 15 Studenten des letzten Studienjahres auf. Sie treffen sich in einem fensterlosen Bau auf dem Campus, den alle „das Grab“ nennen. Was dort geschieht, erzählen die Mitglieder nicht.
 
 Aus dem kleinen Kreis gingen auffällig viele Mächtige hervor: drei US-Präsidenten, Senatoren, Richter und Bankiers. 2004 traten mit George W. Bush und John Kerry sogar zwei Mitglieder gegeneinander zur Präsidentschaftswahl an. Beide wurden im Fernsehen darauf angesprochen und wichen aus. Das stärkste Argument der Kritiker ist nicht ein geheimes Ritual, sondern diese Dichte an Beziehungen.
 
@@ -741,7 +744,8 @@ Seit den 1990er-Jahren sind auch Frauen dabei. Viele sehen in dem Bund eine gehe
     akten: [
       'geheimbuende_skull',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yale_Skull_and_Bones_facade_from_angle.JPG/960px-Yale_Skull_and_Bones_facade_from_angle.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Yale_Skull_and_Bones_facade_from_angle.JPG/960px-Yale_Skull_and_Bones_facade_from_angle.JPG',
     alteNamen: [
       'Skull and Bones - Yale University',
     ],
@@ -762,7 +766,8 @@ Seit den 1990er-Jahren sind auch Frauen dabei. Viele sehen in dem Bund eine gehe
     badge: 'Bohemian Club',
     founded: 'Lager im Wald seit 1878, heutiger Platz bei Monte Rio seit 1899',
     influence: 'Treffen mächtiger Männer',
-    description: '''Jeden Juli verbringen Mitglieder des Bohemian Club aus San Francisco gut zwei Wochen in einem Mammutbaumwald in Kalifornien. Zugelassen sind nur Männer. Mehrere US-Präsidenten, Konzernchefs und auch Helmut Schmidt waren zu Gast. Auf die Aufnahme wartet man oft 15 Jahre und länger.
+    description:
+        '''Jeden Juli verbringen Mitglieder des Bohemian Club aus San Francisco gut zwei Wochen in einem Mammutbaumwald in Kalifornien. Zugelassen sind nur Männer. Mehrere US-Präsidenten, Konzernchefs und auch Helmut Schmidt waren zu Gast. Auf die Aufnahme wartet man oft 15 Jahre und länger.
 
 Zur Eröffnung wird vor einer großen Steineule ein Theaterstück aufgeführt, bei dem eine Puppe verbrannt wird, die für die Sorgen steht. Aufnahmen davon machten im Jahr 2000 die Runde und sorgten für viele Deutungen. Politisch wichtig war ein Treffen im September 1942: Hier plante eine Gruppe um Ernest Lawrence wesentliche Schritte des Manhattan-Projekts.
 
@@ -805,7 +810,8 @@ Worauf sich das stützt
       'Mary Moore Bohemian Grove Action Network - Documented Research',
       'Historical Bohemian Club Records',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/960px-Owl_Shrine.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Owl_Shrine.jpg/960px-Owl_Shrine.jpg',
     alteNamen: [
       'Bohemian Grove - Kalifornien',
     ],

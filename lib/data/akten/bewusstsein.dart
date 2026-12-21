@@ -327,16 +327,14 @@ const akteQigong = AktenThema(
   kurz: 'Eine bemalte Seide aus einem Grab, ein neues Wort von 1949 und '
       'Übungen, die Millionen machen.',
   titelbild: _bBewusstsein9,
-  erzaehlt:
-      'Durch jeden Menschen fließt Qi, die Lebenskraft. So lehrt es die '
+  erzaehlt: 'Durch jeden Menschen fließt Qi, die Lebenskraft. So lehrt es die '
       'chinesische Überlieferung. Stockt sie, werde man krank oder '
       'unruhig, fließt sie, sei man gesund. Langsame Bewegung, Atem und '
       'Vorstellung sollen sie lenken. Meister berichten, sie könnten Qi '
       'auch nach außen abgeben und andere damit berühren, ohne sie '
       'anzufassen. Viele Übende spüren Wärme, Kribbeln oder ein Feld '
       'zwischen den Händen.',
-  unterlagen:
-      'Die Wurzeln sind alt, das Wort in seiner heutigen Bedeutung ist '
+  unterlagen: 'Die Wurzeln sind alt, das Wort in seiner heutigen Bedeutung ist '
       'jung. In Mawangdui fand man 1973 eine Seide mit gezeichneten '
       'Übungen aus dem 2. Jahrhundert v. Chr. Um 1949 fasste der Kader '
       'Liu Guizhen verschiedene Übungen unter dem Namen Qigong zusammen, '
@@ -404,8 +402,7 @@ const akteTonband = AktenThema(
   id: 'bewusstsein_tonband',
   titel: 'Stimmen auf Tonband',
   zeit: '1959 bis heute',
-  kurz:
-      'Friedrich Jürgenson wollte Vogelstimmen aufnehmen und hörte seinen '
+  kurz: 'Friedrich Jürgenson wollte Vogelstimmen aufnehmen und hörte seinen '
       'Namen.',
   titelbild: _bBewusstsein3,
   erzaehlt:
@@ -593,12 +590,10 @@ const akteMandela = AktenThema(
   id: 'bewusstsein_mandela',
   titel: 'Der Mandela-Effekt',
   zeit: '2009 bis heute',
-  kurz:
-      'Viele Menschen erinnern sich an dasselbe, und trotzdem zeigt jedes '
+  kurz: 'Viele Menschen erinnern sich an dasselbe, und trotzdem zeigt jedes '
       'Archiv etwas anderes.',
   titelbild: _bBewusstsein8,
-  erzaehlt:
-      'Fiona Broome erinnerte sich an Fernsehbilder von der Beerdigung '
+  erzaehlt: 'Fiona Broome erinnerte sich an Fernsehbilder von der Beerdigung '
       'Nelson Mandelas in den 1980er Jahren. Er sei im Gefängnis '
       'gestorben, da war sie sicher. Als sie das erzählte, meldeten sich '
       'Hunderte mit derselben Erinnerung. Sie vermutete, wir könnten '
@@ -685,7 +680,8 @@ const bewusstseinBereich = AktenBereich(
   id: 'bewusstsein',
   titel: 'Bewusstsein',
   kurz: 'Simulation, Platons Höhle und die Frage, wer wahrnimmt.',
-  einleitung: 'Was ist wirklich, und wer nimmt es wahr? Philosophen und Forscher haben darauf sehr verschiedene Antworten gegeben. Zu manchen Themen findest du einen kleinen Versuch, den du ohne Vorwissen zu Hause machen kannst.',
+  einleitung:
+      'Was ist wirklich, und wer nimmt es wahr? Philosophen und Forscher haben darauf sehr verschiedene Antworten gegeben. Zu manchen Themen findest du einen kleinen Versuch, den du ohne Vorwissen zu Hause machen kannst.',
   foto: 'assets/images/tools/energie_gespeichert.webp',
   hinweis: 'Die Versuche sind harmlos und ersetzen keine Behandlung. Wenn dir '
       'dabei unwohl wird, hör einfach auf. Bei seelischer Belastung ist die '

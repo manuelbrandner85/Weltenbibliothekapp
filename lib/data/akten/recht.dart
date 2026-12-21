@@ -354,14 +354,19 @@ const _bRecht8 = AktenBild(
 
 /// Sections of a file that was told twice, now part of the other one.
 const landkriegsordnungTeile = <AktenAbschnitt>[
-  AktenAbschnitt('Artikel 23 und die Landkriegsordnung', 'Im Jahr 1990 wurde Artikel 23 des Grundgesetzes gestrichen, und '
+  AktenAbschnitt(
+      'Artikel 23 und die Landkriegsordnung',
+      'Im Jahr 1990 wurde Artikel 23 des Grundgesetzes gestrichen, und '
           'damit, so heißt es, habe die Bundesrepublik ihren Geltungsbereich '
           'verloren. Das Grundgesetz sei ohnehin keine Verfassung, das sage '
           'sein eigener Artikel 146. Das Bundesverfassungsgericht habe 1973 '
           'sogar erklärt, das Deutsche Reich bestehe fort. Deutschland sei '
           'bis heute besetzt, deshalb gelte die Haager Landkriegsordnung. Wer '
-          'sich auf sie beruft, müsse deutsche Gesetze nicht beachten.', bilder: [_bRecht3]),
-  AktenAbschnitt('Was Urteil und Vertrag dazu sagen', 'Der alte Artikel 23 nannte die westdeutschen Länder und regelte '
+          'sich auf sie beruft, müsse deutsche Gesetze nicht beachten.',
+      bilder: [_bRecht3]),
+  AktenAbschnitt(
+      'Was Urteil und Vertrag dazu sagen',
+      'Der alte Artikel 23 nannte die westdeutschen Länder und regelte '
           'den Beitritt weiterer Teile. Mit der Wiedervereinigung wurde er '
           'gestrichen, weil er erfüllt war. Das Urteil von 1973, Aktenzeichen '
           '2 BvF 1/73, sagt tatsächlich, das Deutsche Reich sei nicht '
@@ -371,60 +376,61 @@ const landkriegsordnungTeile = <AktenAbschnitt>[
           'Zwei-plus-Vier-Vertrag vom 12. September 1990. Artikel 146 erlaubt '
           'eine neue Verfassung und sagt zugleich, dass das Grundgesetz bis '
           'dahin gilt.'),
-        AktenAbschnitt(
-          'Versteigerung in Duisburg',
-          'Ein Grundstückseigentümer schrieb dem Amtsgericht 28 Seiten. Das '
-              'Grundgesetz sei am 17. Juli 1990 außer Kraft getreten, also sei '
-              'die Zwangsversteigerung seines Grundstücks rechtswidrig. Das '
-              'Gericht wies ihn unter dem Aktenzeichen 46 K 361/04 ab und legte '
-              'ihm die Kosten auf. Das Grundgesetz sei unverändert in Kraft, und '
-              'die Bundesrepublik sei als Staat mit dem früheren Reich identisch. '
-              'Wer vor einer Versteigerung steht, sollte früh mit der Gläubigerin '
-              'und einer Schuldnerberatung sprechen.',
-          quellen: [_qAgdu],
-        ),
-        AktenAbschnitt(
-          'Wann ein Gebiet besetzt ist',
-          'Die Landkriegsordnung schützt Menschen im Krieg. Nach Artikel 42 '
-              'gilt ein Gebiet nur dann als besetzt, wenn es tatsächlich in der '
-              'Gewalt eines feindlichen Heeres steht. Artikel 43 verpflichtet die '
-              'Besatzungsmacht, die öffentliche Ordnung aufrechtzuerhalten und '
-              'die Landesgesetze möglichst zu achten. Selbst unter einer '
-              'Besatzung wären Gesetze also nicht aufgehoben. Für Streit mit '
-              'einer Behörde im heutigen Deutschland enthält der Text keine Regel.',
-          quellen: [_qHlko],
-          bilder: [_bRecht10],
-        ),
-        AktenAbschnitt(
-          'Was ein Gericht 2024 dazu schrieb',
-          'Eine Selbständige schrieb ihrer Behörde, Artikel 23 sei '
-              'gestrichen, deshalb hätten die Gesetze keinen Geltungsbereich. Die '
-              'Behörde hatte ihr das Gewerbe untersagt. Das Verwaltungsgericht '
-              'Ansbach bestätigte das am 26. Januar 2024, Aktenzeichen AN 4 K '
-              '23.2588. Die Geltung des deutschen Rechts sei eine reale und im '
-              'Alltag erfahrbare Praxis, heißt es im Urteil. Das Gericht nennt '
-              'den Verweis auf die Landkriegsordnung als typisches Muster solcher '
-              'Schreiben. Für die Klägerin blieb es beim Verbot jeder '
-              'selbständigen Tätigkeit.',
-          quellen: [_qAnsb],
-        ),
-        AktenAbschnitt(
-          'Die offene Frage nach der Verfassung',
-          'Artikel 146 lässt eine Verfassung zu, die das deutsche Volk in '
-              'freier Entscheidung beschließt. Bisher ist das nicht geschehen, '
-              'die Einheit kam über den Beitritt nach Artikel 23. Wer das '
-              'bedauert, vertritt eine politische Meinung, die jeder haben darf. '
-              'Man kann sie mit Petitionen, Wahlen und Parteien verfolgen. An der '
-              'Gültigkeit eines Bescheids ändert sie nichts.',
-          quellen: [_qGg146, _qEinigung1, _qZweiv],
-        ),
+  AktenAbschnitt(
+    'Versteigerung in Duisburg',
+    'Ein Grundstückseigentümer schrieb dem Amtsgericht 28 Seiten. Das '
+        'Grundgesetz sei am 17. Juli 1990 außer Kraft getreten, also sei '
+        'die Zwangsversteigerung seines Grundstücks rechtswidrig. Das '
+        'Gericht wies ihn unter dem Aktenzeichen 46 K 361/04 ab und legte '
+        'ihm die Kosten auf. Das Grundgesetz sei unverändert in Kraft, und '
+        'die Bundesrepublik sei als Staat mit dem früheren Reich identisch. '
+        'Wer vor einer Versteigerung steht, sollte früh mit der Gläubigerin '
+        'und einer Schuldnerberatung sprechen.',
+    quellen: [_qAgdu],
+  ),
+  AktenAbschnitt(
+    'Wann ein Gebiet besetzt ist',
+    'Die Landkriegsordnung schützt Menschen im Krieg. Nach Artikel 42 '
+        'gilt ein Gebiet nur dann als besetzt, wenn es tatsächlich in der '
+        'Gewalt eines feindlichen Heeres steht. Artikel 43 verpflichtet die '
+        'Besatzungsmacht, die öffentliche Ordnung aufrechtzuerhalten und '
+        'die Landesgesetze möglichst zu achten. Selbst unter einer '
+        'Besatzung wären Gesetze also nicht aufgehoben. Für Streit mit '
+        'einer Behörde im heutigen Deutschland enthält der Text keine Regel.',
+    quellen: [_qHlko],
+    bilder: [_bRecht10],
+  ),
+  AktenAbschnitt(
+    'Was ein Gericht 2024 dazu schrieb',
+    'Eine Selbständige schrieb ihrer Behörde, Artikel 23 sei '
+        'gestrichen, deshalb hätten die Gesetze keinen Geltungsbereich. Die '
+        'Behörde hatte ihr das Gewerbe untersagt. Das Verwaltungsgericht '
+        'Ansbach bestätigte das am 26. Januar 2024, Aktenzeichen AN 4 K '
+        '23.2588. Die Geltung des deutschen Rechts sei eine reale und im '
+        'Alltag erfahrbare Praxis, heißt es im Urteil. Das Gericht nennt '
+        'den Verweis auf die Landkriegsordnung als typisches Muster solcher '
+        'Schreiben. Für die Klägerin blieb es beim Verbot jeder '
+        'selbständigen Tätigkeit.',
+    quellen: [_qAnsb],
+  ),
+  AktenAbschnitt(
+    'Die offene Frage nach der Verfassung',
+    'Artikel 146 lässt eine Verfassung zu, die das deutsche Volk in '
+        'freier Entscheidung beschließt. Bisher ist das nicht geschehen, '
+        'die Einheit kam über den Beitritt nach Artikel 23. Wer das '
+        'bedauert, vertritt eine politische Meinung, die jeder haben darf. '
+        'Man kann sie mit Petitionen, Wahlen und Parteien verfolgen. An der '
+        'Gültigkeit eines Bescheids ändert sie nichts.',
+    quellen: [_qGg146, _qEinigung1, _qZweiv],
+  ),
 ];
 const landkriegsordnungTeileQuellen = <AktenQuelle>[_qBvgrund, _qZweiv, _qAgdu];
 
 const rechtBereich = AktenBereich(
   id: 'recht',
   titel: 'Recht: Behauptung und Urteil',
-  kurz: 'Sieben weit verbreitete Sätze über Staat, Ausweis und Bescheide. Daneben steht, was im Gesetz steht und was Gerichte dazu entschieden haben.',
+  kurz:
+      'Sieben weit verbreitete Sätze über Staat, Ausweis und Bescheide. Daneben steht, was im Gesetz steht und was Gerichte dazu entschieden haben.',
   einleitung:
       'Viele dieser Behauptungen beginnen mit einer echten Beobachtung: einem '
       'merkwürdigen Wort, einer fehlenden Unterschrift, einer GmbH im Besitz '
@@ -433,7 +439,8 @@ const rechtBereich = AktenBereich(
       'nachschlagen kannst, und einen Weg, der vor Behörden und Gerichten '
       'tatsächlich offensteht.',
   foto: 'assets/images/tools/vorhang_decoder.webp',
-  hinweis: 'Das Grundgesetz, Artikel 146 und die Landkriegsordnung stehen in der Deutschland-Akte. '
+  hinweis:
+      'Das Grundgesetz, Artikel 146 und die Landkriegsordnung stehen in der Deutschland-Akte. '
       'Dieser Bereich beschreibt Gesetze und Urteile allgemein. Er ersetzt '
       'keine Rechtsberatung im Einzelfall. Bei einem Bescheid zählt vor allem '
       'die Frist. Hilfe geben Anwaltskanzleien, Verbraucherzentralen, '

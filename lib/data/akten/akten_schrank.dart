@@ -662,8 +662,7 @@ const akteVatikanArchiv = AktenThema(
   id: 'akten_schrank_vatikanarchiv',
   titel: 'Das Vatikanische Archiv',
   zeit: '1612 bis heute',
-  kurz:
-      'Fünfundachtzig Kilometer Regale unter dem Vatikan. Warum es geheim '
+  kurz: 'Fünfundachtzig Kilometer Regale unter dem Vatikan. Warum es geheim '
       'hieß, wer hineindarf und was die Akten über Pius den Zwölften '
       'zeigen.',
   titelbild: _bAktenSchrank1,
@@ -677,8 +676,7 @@ const akteVatikanArchiv = AktenThema(
       'und warum die Akten dazu so lange verschlossen blieben. Diese '
       'Frage stellten auch Historiker und jüdische Verbände '
       'jahrzehntelang.',
-  unterlagen:
-      'Das Archiv hat seine Geschichte selbst veröffentlicht. Paul der '
+  unterlagen: 'Das Archiv hat seine Geschichte selbst veröffentlicht. Paul der '
       'Fünfte ließ es ab 1611 einrichten, der erste Verwalter trat am 31. '
       'Januar 1612 sein Amt an. Das lateinische Wort secretum meinte das '
       'private Archiv des Papstes, so erklärte es Franziskus 2019, als er '
@@ -785,8 +783,7 @@ const akteVatikanFinanzen = AktenThema(
   kurz: 'Eine Bank im Turm, ein Toter unter einer Brücke und ein Haus in '
       'London.',
   titelbild: _bAktenSchrank11,
-  erzaehlt:
-      'Über das Geld der Kirche wird viel erzählt. Von einem Goldschatz '
+  erzaehlt: 'Über das Geld der Kirche wird viel erzählt. Von einem Goldschatz '
       'ist die Rede, von einer Vatikan AG und von Konten, über die Geld '
       'der Mafia gelaufen sei. Der Bankier Roberto Calvi habe zu viel '
       'gewusst und sei deshalb ermordet worden. In Rom gehöre dem Vatikan '
@@ -929,8 +926,7 @@ const akteMutterTeresa = AktenThema(
   kurz: 'Friedensnobelpreis, Heiligsprechung und die Frage, was mit dem '
       'Geld geschah.',
   titelbild: _bAktenSchrank16,
-  erzaehlt:
-      'Für viele Menschen ist Mutter Teresa das Vorbild für Hilfe ohne '
+  erzaehlt: 'Für viele Menschen ist Mutter Teresa das Vorbild für Hilfe ohne '
       'Eigennutz. Kritiker zeichnen ein anderes Bild. Der Journalist '
       'Christopher Hitchens warf ihr 1994 in einem Fernsehfilm vor, sie '
       'habe nicht die Armut bekämpft, sondern das Leiden verklärt. '
@@ -1034,8 +1030,7 @@ const akteMutterTeresa = AktenThema(
       quellen: [_qMtWiki, _qMtVatikan, _qMtPredigt],
     ),
   ],
-  frage:
-      'Was zählt für dich mehr, die Hilfe, die jemand leistet, oder die, '
+  frage: 'Was zählt für dich mehr, die Hilfe, die jemand leistet, oder die, '
       'die mit den Mitteln möglich gewesen wäre?',
   quellen: [_qMtStudie, _qMtHitchens, _qMtWiki, _qMtNobel, _qMtVatikan],
 );
@@ -1047,8 +1042,7 @@ const akteMissbrauch = AktenThema(
   kurz: 'Was Untersuchungsberichte aus vier Ländern und ein Urteil aus '
       'Argentinien festhalten.',
   titelbild: _bAktenSchrank19,
-  erzaehlt:
-      'Ehemalige Schüler der Gehörlosenschule Antonio Provolo in Verona '
+  erzaehlt: 'Ehemalige Schüler der Gehörlosenschule Antonio Provolo in Verona '
       'berichten seit 2009 öffentlich, dass sie dort als Kinder von '
       'Geistlichen missbraucht wurden. Ein Video zeigt, wie sie ihre '
       'frühere Schule aufsuchen und Antworten verlangen. Wer auffiel, so '
@@ -1058,8 +1052,7 @@ const akteMissbrauch = AktenThema(
       'Kinder. Vertreter der Kirche verweisen darauf, dass sich seither '
       'vieles geändert habe und man im Umgang mit solchen Fällen erst '
       'habe lernen müssen.',
-  unterlagen:
-      'In mehreren Ländern haben Kommissionen, Forscher und Gerichte '
+  unterlagen: 'In mehreren Ländern haben Kommissionen, Forscher und Gerichte '
       'Akten ausgewertet. Für Deutschland fand die MHG-Studie in 38.156 '
       'Personalakten Hinweise auf 1.670 beschuldigte Geistliche und 3.677 '
       'betroffene Kinder und Jugendliche. Für Frankreich schätzte die '
@@ -1194,8 +1187,7 @@ const akteMissbrauch = AktenThema(
       quellen: [_qKmHilfe],
     ),
   ],
-  frage:
-      'Woran würdest du erkennen, dass eine Einrichtung mit Hinweisen auf '
+  frage: 'Woran würdest du erkennen, dass eine Einrichtung mit Hinweisen auf '
       'Missbrauch ehrlich umgeht?',
   quellen: [
     _qKmMhg,
@@ -1211,7 +1203,9 @@ const akteMissbrauch = AktenThema(
 
 /// Sections of a file that was told twice, now part of the other one.
 const bilderbergMappen = <AktenAbschnitt>[
-  AktenAbschnitt('Die Erzählung von der Weltregierung', 'In vielen Büchern und Videos ist Bilderberg der Ort, an dem die '
+  AktenAbschnitt(
+      'Die Erzählung von der Weltregierung',
+      'In vielen Büchern und Videos ist Bilderberg der Ort, an dem die '
           'Weltregierung tagt. Dort werde beschlossen, wer Kanzler oder '
           'Präsident wird, wann Kriege beginnen und wie die Währungen '
           'aussehen. Die Erzähler verweisen darauf, dass Minister, Bankchefs, '
@@ -1220,8 +1214,11 @@ const bilderbergMappen = <AktenAbschnitt>[
           'gibt. Als Zeugen nennen sie auch Teilnehmer: Der frühere '
           'US-Diplomat George McGhee sagte dem Biografen von Prinz Bernhard, '
           'man könne sagen, die Römischen Verträge seien auf diesen Tagungen '
-          'geboren worden.', bilder: [_bAktenSchrank2]),
-  AktenAbschnitt('Was die Veranstalter offenlegen', 'Die Treffen haben heute eine eigene Internetseite mit Ort, Themen '
+          'geboren worden.',
+      bilder: [_bAktenSchrank2]),
+  AktenAbschnitt(
+      'Was die Veranstalter offenlegen',
+      'Die Treffen haben heute eine eigene Internetseite mit Ort, Themen '
           'und Teilnehmerliste, veröffentlicht kurz vor Beginn. Das 72. '
           'Treffen fand vom 9. bis 12. April 2026 in Washington statt, auf '
           'der Liste standen 14 Themen von künstlicher Intelligenz über die '
@@ -1234,70 +1231,71 @@ const bilderbergMappen = <AktenAbschnitt>[
           'Öffentlichkeit erfährt nicht, worüber genau. Für die ersten Jahre '
           'liegen dagegen Mitschriften und Berichte in Archiven, und sie '
           'zeigen Streit und Debatten, keine Befehle.'),
-        AktenAbschnitt(
-          'Wie es begann',
-          'Den Anstoß gab der polnische Berater Józef Retinger, der sich '
-              'sorgte, dass Westeuropa und Amerika auseinanderdriften. Er gewann '
-              'Prinz Bernhard der Niederlande als Vorsitzenden. Eingeladen wurden '
-              'je Land möglichst ein konservativer und ein liberaler Kopf. 1976 '
-              'trat der Prinz zurück, nachdem bekannt geworden war, dass er sich '
-              'vom Flugzeugbauer Lockheed hatte bezahlen lassen. Das Treffen '
-              'dieses Jahres wurde abgesagt.',
-          quellen: [_qBilhist, _qWpbil],
-        ),
-        AktenAbschnitt(
-          'Die Mappen von Garmisch',
-          'In der Bibliothek des Präsidenten Eisenhower liegen neun Mappen '
-              'über die Konferenz von 1955, aufbewahrt von seinem Berater Joseph '
-              'Dodge. Das Findbuch nennt ihren Inhalt: Notizen zu Atomwaffen, '
-              'Abrüstung, China und Deutschland, Vorträge über europäische '
-              'Fragen, Papiere zur Umtauschbarkeit der Währungen, den '
-              'Schlussbericht und die Teilnehmerliste. Wer die Themen der frühen '
-              'Jahre lesen will, findet sie auch auf der Seite der Veranstalter. '
-              'Die europäische Einigung stand damals tatsächlich mehrfach auf dem '
-              'Programm.',
-          quellen: [_qBileis, _qBil50],
-        ),
-        AktenAbschnitt(
-          'Was in den Mitschriften steht',
-          'Für die ersten drei Konferenzen 1954 und 1955 sind wortgetreue '
-              'Mitschriften erhalten. Ein Aufsatz von 2024 hat sie ausgewertet. '
-              'In Oosterbeek stritten die Teilnehmer vor allem über Senator '
-              'Joseph McCarthy. Der frühere italienische Regierungschef Alcide De '
-              'Gasperi verglich dessen Methoden mit dem Faschismus, Amerikaner '
-              'verteidigten sich. Einig war man sich in der Furcht vor der '
-              'Sowjetunion. Der Aufsatz beschreibt die Treffen als Ort, an dem '
-              'ein Gefühl von Gemeinschaft entstand, und darin liegt wohl ihr '
-              'eigentlicher Einfluss.',
-          quellen: [_qBilspr],
-        ),
-        AktenAbschnitt(
-          'Wer heute einlädt und bezahlt',
-          'Ein Lenkungsausschuss wählt die Gäste aus, den Vorsitz teilen sich '
-              'Henri de Castries und Marie-Josée Kravis. Bewerben kann man sich '
-              'nicht. Das kleine Sekretariat wird aus Beiträgen der '
-              'Ausschussmitglieder bezahlt, das Treffen selbst von den '
-              'Mitgliedern im Gastland. Über Journalisten heißt es, einzelne '
-              'nähmen persönlich teil, berichten dürfe aber niemand. Nach Angaben '
-              'der Veranstalter kommen etwa ein Viertel der Gäste aus Politik und '
-              'Verwaltung und zwei Drittel aus Europa.',
-          quellen: [_qBilfaq, _qBilpr],
-        ),
+  AktenAbschnitt(
+    'Wie es begann',
+    'Den Anstoß gab der polnische Berater Józef Retinger, der sich '
+        'sorgte, dass Westeuropa und Amerika auseinanderdriften. Er gewann '
+        'Prinz Bernhard der Niederlande als Vorsitzenden. Eingeladen wurden '
+        'je Land möglichst ein konservativer und ein liberaler Kopf. 1976 '
+        'trat der Prinz zurück, nachdem bekannt geworden war, dass er sich '
+        'vom Flugzeugbauer Lockheed hatte bezahlen lassen. Das Treffen '
+        'dieses Jahres wurde abgesagt.',
+    quellen: [_qBilhist, _qWpbil],
+  ),
+  AktenAbschnitt(
+    'Die Mappen von Garmisch',
+    'In der Bibliothek des Präsidenten Eisenhower liegen neun Mappen '
+        'über die Konferenz von 1955, aufbewahrt von seinem Berater Joseph '
+        'Dodge. Das Findbuch nennt ihren Inhalt: Notizen zu Atomwaffen, '
+        'Abrüstung, China und Deutschland, Vorträge über europäische '
+        'Fragen, Papiere zur Umtauschbarkeit der Währungen, den '
+        'Schlussbericht und die Teilnehmerliste. Wer die Themen der frühen '
+        'Jahre lesen will, findet sie auch auf der Seite der Veranstalter. '
+        'Die europäische Einigung stand damals tatsächlich mehrfach auf dem '
+        'Programm.',
+    quellen: [_qBileis, _qBil50],
+  ),
+  AktenAbschnitt(
+    'Was in den Mitschriften steht',
+    'Für die ersten drei Konferenzen 1954 und 1955 sind wortgetreue '
+        'Mitschriften erhalten. Ein Aufsatz von 2024 hat sie ausgewertet. '
+        'In Oosterbeek stritten die Teilnehmer vor allem über Senator '
+        'Joseph McCarthy. Der frühere italienische Regierungschef Alcide De '
+        'Gasperi verglich dessen Methoden mit dem Faschismus, Amerikaner '
+        'verteidigten sich. Einig war man sich in der Furcht vor der '
+        'Sowjetunion. Der Aufsatz beschreibt die Treffen als Ort, an dem '
+        'ein Gefühl von Gemeinschaft entstand, und darin liegt wohl ihr '
+        'eigentlicher Einfluss.',
+    quellen: [_qBilspr],
+  ),
+  AktenAbschnitt(
+    'Wer heute einlädt und bezahlt',
+    'Ein Lenkungsausschuss wählt die Gäste aus, den Vorsitz teilen sich '
+        'Henri de Castries und Marie-Josée Kravis. Bewerben kann man sich '
+        'nicht. Das kleine Sekretariat wird aus Beiträgen der '
+        'Ausschussmitglieder bezahlt, das Treffen selbst von den '
+        'Mitgliedern im Gastland. Über Journalisten heißt es, einzelne '
+        'nähmen persönlich teil, berichten dürfe aber niemand. Nach Angaben '
+        'der Veranstalter kommen etwa ein Viertel der Gäste aus Politik und '
+        'Verwaltung und zwei Drittel aus Europa.',
+    quellen: [_qBilfaq, _qBilpr],
+  ),
 ];
 const bilderbergMappenQuellen = <AktenQuelle>[
-        _qBilpr,
-        _qBilfaq,
-        _qBilhist,
-        _qBil50,
-        _qBileis,
-        _qBilspr,
-        _qWpbil,
-      ];
+  _qBilpr,
+  _qBilfaq,
+  _qBilhist,
+  _qBil50,
+  _qBileis,
+  _qBilspr,
+  _qWpbil,
+];
 
 const aktenSchrankBereich = AktenBereich(
   id: 'akten_schrank',
   titel: 'Politik und Ämter',
-  kurz: 'Kissinger, NSSM 200, RKI, Drosten, Lauterbach und von der Leyen, gelesen in Protokollen, Urteilen und freigegebenen Papieren',
+  kurz:
+      'Kissinger, NSSM 200, RKI, Drosten, Lauterbach und von der Leyen, gelesen in Protokollen, Urteilen und freigegebenen Papieren',
   einleitung:
       'Über einzelne Personen und Einrichtungen wird viel behauptet. Hier '
       'liegt nur, was sich an öffentlichen Papieren prüfen '

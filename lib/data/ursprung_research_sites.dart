@@ -412,7 +412,8 @@ const allUrsprungSites = <KartenOrt>[
     badge: 'Göbekli Tepe',
     founded: 'um 9500 v. Chr., Grabung ab 1995',
     influence: 'Bauten vor dem Ackerbau',
-    description: '''Klaus Schmidt erkannte 1994, dass die Steine auf diesem Hügel bearbeitete Pfeiler sind. Sie sind bis zu fünfeinhalb Meter hoch, tragen Reliefs von Füchsen, Schlangen und Geiern und wurden von Menschen aufgestellt, die noch jagten und sammelten. Schmidt sah darin ein Heiligtum.
+    description:
+        '''Klaus Schmidt erkannte 1994, dass die Steine auf diesem Hügel bearbeitete Pfeiler sind. Sie sind bis zu fünfeinhalb Meter hoch, tragen Reliefs von Füchsen, Schlangen und Geiern und wurden von Menschen aufgestellt, die noch jagten und sammelten. Schmidt sah darin ein Heiligtum.
 
 Inzwischen fanden Forscher Wohnbauten und Zisternen. Vielleicht lebten hier also doch Menschen dauerhaft. Freigelegt ist nur ein kleiner Teil.
 
@@ -447,7 +448,8 @@ Klaus Schmidt Ausgrabungen (1995-2014); Radiokarbondatierung auf rund 9600 v.Chr
     auch: [
       'energie|Göbekli Tepe',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/G%C3%B6bekli_Tepe%2C_Urfa.jpg/960px-G%C3%B6bekli_Tepe%2C_Urfa.jpg',
     alteNamen: [
       'Göbekli Tepe - Ältester Tempel',
     ],
@@ -573,7 +575,8 @@ Klaus Schmidt Ausgrabungen (1995-2014); Radiokarbondatierung auf rund 9600 v.Chr
     badge: 'Gizeh',
     founded: 'um 2600 v. Chr., Durchleuchtung seit 2015',
     influence: 'Verborgene Räume in der Cheops-Pyramide',
-    description: '''Die Cheops-Pyramide bestand aus über zwei Millionen Blöcken. 2017 fanden Forscher mithilfe von Teilchen aus dem Weltall einen Hohlraum über der Großen Galerie, mindestens 30 Meter lang. Wozu er da ist, weiß niemand. 2023 filmten sie mit einer dünnen Kamera einen neun Meter langen Gang hinter dem Eingang.
+    description:
+        '''Die Cheops-Pyramide bestand aus über zwei Millionen Blöcken. 2017 fanden Forscher mithilfe von Teilchen aus dem Weltall einen Hohlraum über der Großen Galerie, mindestens 30 Meter lang. Wozu er da ist, weiß niemand. 2023 filmten sie mit einer dünnen Kamera einen neun Meter langen Gang hinter dem Eingang.
 
 Wie gebaut wurde, ist zum Teil bekannt: In Wadi al-Dscharf lag das Tagebuch des Aufsehers Merer, der Kalksteine per Schiff nach Gizeh brachte. Offen bleibt, wie die Rampen aussahen. Im März 2025 meldete ein italienisches Team riesige Säulen unter der Chephren-Pyramide. Fachleute bezweifeln, dass ihr Radar so tief schauen kann.
 
@@ -617,7 +620,8 @@ Radiokarbondatierung ~2550 v.Chr.; 2,3 Millionen Steinblöcke; Präzision: Abwei
     auch: [
       'energie|Pyramiden von Gizeh',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grande-galerie.jpg/960px-Grande-galerie.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grande-galerie.jpg/960px-Grande-galerie.jpg',
     stichworte: [
       'Gizeh',
       'Pyramiden',
@@ -651,7 +655,8 @@ Radiokarbondatierung ~2550 v.Chr.; 2,3 Millionen Steinblöcke; Präzision: Abwei
     badge: 'Stonehenge',
     founded: 'etwa 3000 bis 1500 v. Chr.',
     influence: 'Steinkreis und Sonnenlauf',
-    description: '''Am längsten Tag des Jahres geht die Sonne über der Achse des Steinkreises auf, am kürzesten geht sie auf der Gegenseite unter. Die kleineren Blausteine holten die Erbauer aus Wales, über 200 Kilometer weit. 2024 zeigte eine Untersuchung, dass der sechs Tonnen schwere Altarstein sogar aus dem Nordosten Schottlands kommt.
+    description:
+        '''Am längsten Tag des Jahres geht die Sonne über der Achse des Steinkreises auf, am kürzesten geht sie auf der Gegenseite unter. Die kleineren Blausteine holten die Erbauer aus Wales, über 200 Kilometer weit. 2024 zeigte eine Untersuchung, dass der sechs Tonnen schwere Altarstein sogar aus dem Nordosten Schottlands kommt.
 
 Verbrannte Knochen im Kreis sprechen für einen Ort der Toten, der Sonnenlauf für ein Fest im Jahreskreis.
 
@@ -688,7 +693,8 @@ Radiokarbondatierung 3000-2000 v.Chr.; Sarsen-Steine 25 Tonnen; Blausteine aus P
     auch: [
       'energie|Stonehenge',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg',
     alteNamen: [
       'Stonehenge Megalithen',
     ],
@@ -745,7 +751,8 @@ Radiokarbondatierung 3000-2000 v.Chr.; Sarsen-Steine 25 Tonnen; Blausteine aus P
     badge: 'Puma Punku',
     founded: 'nach 536 n. Chr., Kultur von Tiwanaku',
     influence: 'Steinblöcke mit scharfen Kanten',
-    description: '''Auf fast 4000 Metern Höhe liegen Blöcke aus Andesit und Sandstein, die wie Bauteile aus einer Serie wirken. Der größte wiegt rund 130 Tonnen. Holzkohle aus der untersten Erdschicht ergab ein Alter von etwa 1500 Jahren.
+    description:
+        '''Auf fast 4000 Metern Höhe liegen Blöcke aus Andesit und Sandstein, die wie Bauteile aus einer Serie wirken. Der größte wiegt rund 130 Tonnen. Holzkohle aus der untersten Erdschicht ergab ein Alter von etwa 1500 Jahren.
 
 Erich von Däniken sah hier fremde Besucher am Werk. Forscher haben Steine aus dem 3D-Drucker zusammengesetzt und gezeigt, dass die Teile nach festen Maßen gearbeitet wurden.
 
@@ -770,7 +777,8 @@ eine Sandsteinplatte von rund 130 Tonnen, die bekannten H-Blöcke aus Andesit si
       'Brien Foerster Research (2010-2024)',
       'Archaeological Survey of Tiwanaku (1903-2020)',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puma_Punku_H_profile_wall.JPG/960px-Puma_Punku_H_profile_wall.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Puma_Punku_H_profile_wall.JPG/960px-Puma_Punku_H_profile_wall.JPG',
     alteNamen: [
       'Puma Punku - Bolivien',
     ],
@@ -800,7 +808,8 @@ eine Sandsteinplatte von rund 130 Tonnen, die bekannten H-Blöcke aus Andesit si
     badge: 'Nazca',
     founded: 'etwa 500 v. Chr. bis 500 n. Chr.',
     influence: 'Riesenbilder in der Wüste',
-    description: '''In der Wüste an der Südküste Perus haben Menschen dunkle Steine zur Seite geräumt, bis heller Boden sichtbar wurde. So entstanden kilometerlange Linien, ein Kolibri, ein Affe, eine Spinne. Maria Reiche, eine Lehrerin aus Dresden, vermaß sie jahrzehntelang und rettete sie vor der Zerstörung.
+    description:
+        '''In der Wüste an der Südküste Perus haben Menschen dunkle Steine zur Seite geräumt, bis heller Boden sichtbar wurde. So entstanden kilometerlange Linien, ein Kolibri, ein Affe, eine Spinne. Maria Reiche, eine Lehrerin aus Dresden, vermaß sie jahrzehntelang und rettete sie vor der Zerstörung.
 
 2024 fanden japanische Forscher mit künstlicher Intelligenz 303 weitere Figuren. Viele davon liegen an Fußwegen und lassen sich vom Boden aus erkennen. Das spricht für Wege, auf denen man ging und betete.
 
@@ -836,7 +845,8 @@ Worauf sich das stützt
     auch: [
       'energie|Nazca-Linien',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG/960px-L%C3%ADneas_de_Nazca%2C_Nazca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_49.JPG',
     alteNamen: [
       'Nazca-Linien - Peru',
     ],
@@ -865,7 +875,8 @@ Worauf sich das stützt
     badge: 'Rapa Nui',
     founded: 'Besiedlung etwa um 1200 n. Chr.',
     influence: 'Fast 900 Steinfiguren',
-    description: '''Auf der abgelegenen Insel im Pazifik stehen fast 900 Moai. Die Rapanui erzählen, die Figuren seien zu ihren Plätzen gegangen. Versuche zeigen, wie das gemeint sein kann: Mit Seilen lässt sich eine aufrechte Figur Schritt für Schritt vorwärts wackeln.
+    description:
+        '''Auf der abgelegenen Insel im Pazifik stehen fast 900 Moai. Die Rapanui erzählen, die Figuren seien zu ihren Plätzen gegangen. Versuche zeigen, wie das gemeint sein kann: Mit Seilen lässt sich eine aufrechte Figur Schritt für Schritt vorwärts wackeln.
 
 Lange hieß es, die Bewohner hätten ihre Insel selbst zugrunde gerichtet. Untersuchungen alten Erbguts von 2024 fanden keinen Zusammenbruch vor der Ankunft der Europäer. Den größten Schaden brachten Sklavenjäger und Krankheiten im 19. Jahrhundert.
 
@@ -901,7 +912,8 @@ Worauf sich das stützt
       'Easter Island / Rapa Nui',
       'Osterinsel Moai - Rapa Nui',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/AhuTongariki.JPG/960px-AhuTongariki.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/AhuTongariki.JPG/960px-AhuTongariki.JPG',
     stichworte: [
       'Osterinsel',
       'Moai',
@@ -3260,7 +3272,8 @@ Platon Dialoge "Timaios" & "Kritias" (360 v.Chr.); Archäologen fanden bisher ke
     akten: [
       'versunkene_welten_atlantis',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Atlantis_Kircher_Mundus_subterraneus_1678.jpg/960px-Atlantis_Kircher_Mundus_subterraneus_1678.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Atlantis_Kircher_Mundus_subterraneus_1678.jpg/960px-Atlantis_Kircher_Mundus_subterraneus_1678.jpg',
     stichworte: [
       'Atlantis',
       'Platon',
@@ -3275,7 +3288,8 @@ Platon Dialoge "Timaios" & "Kritias" (360 v.Chr.); Archäologen fanden bisher ke
   KartenOrt(
     name: 'Sumerische Zivilisation - Uruk',
     badge: '',
-    founded: 'Erste Hochkultur der Menschheit in Mesopotamien (ca. 4000 v.Chr.)',
+    founded:
+        'Erste Hochkultur der Menschheit in Mesopotamien (ca. 4000 v.Chr.)',
     description: '''Was Forschung und Behörden sagen
 Sumer in Mesopotamien (heute Irak) gilt als erste Hochkultur. Entstehung um 4000 v.Chr. Erfindung der Keilschrift (~3200 v.Chr.). Stadt Uruk war das erste urbane Zentrum (50.000 Einwohner). Entwicklung von Recht, Verwaltung, Astronomie, Mathematik.
 
@@ -3304,7 +3318,8 @@ Keilschrift-Tafeln 3200 v.Chr.; Uruk größte Stadt der Welt (~3000 v.Chr.); Gil
     akten: [
       'verborgene_religion_anunnaki',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg/960px-Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg/960px-Part_of_front_of_Inanna_temple_of_Kara_Indasch_from_Uruk_Vorderasiatisches_Museum_Berlin.jpg',
     stichworte: [
       'Sumer',
       'Mesopotamien',
@@ -3347,7 +3362,8 @@ Torah/Altes Testament (Exodus-Buch); keine ägyptischen Quellen; archäologische
     videos: [
       'r8gpsQr9bRM',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/David_Roberts-IsraelitesLeavingEgypt_1828.jpg/960px-David_Roberts-IsraelitesLeavingEgypt_1828.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/David_Roberts-IsraelitesLeavingEgypt_1828.jpg/960px-David_Roberts-IsraelitesLeavingEgypt_1828.jpg',
     stichworte: [
       'Exodus',
       'Moses',
@@ -3363,7 +3379,8 @@ Torah/Altes Testament (Exodus-Buch); keine ägyptischen Quellen; archäologische
   KartenOrt(
     name: 'Geburt Buddha - Lumbini',
     badge: '',
-    founded: 'Geburt von Siddhartha Gautama, Begründer des Buddhismus (ca. 563 v.Chr.)',
+    founded:
+        'Geburt von Siddhartha Gautama, Begründer des Buddhismus (ca. 563 v.Chr.)',
     description: '''Was Forschung und Behörden sagen
 Siddhartha Gautama wurde als Prinz in Lumbini (Nepal) geboren. Verließ mit 29 Jahren den Palast, suchte Erleuchtung. Erlangung der Erleuchtung unter Bodhi-Baum in Bodh Gaya (ca. 528 v.Chr.). Gründung des Buddhismus. 45 Jahre Lehrtätigkeit. Tod mit 80 Jahren.
 
@@ -3389,7 +3406,8 @@ Ashoka-Säule in Lumbini (249 v.Chr., UNESCO Weltkulturerbe); Pali-Kanon (buddhi
     videos: [
       'FXrvnMa0qNg',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/BRP_Lumbini_Mayadevi_temple.jpg/960px-BRP_Lumbini_Mayadevi_temple.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/BRP_Lumbini_Mayadevi_temple.jpg/960px-BRP_Lumbini_Mayadevi_temple.jpg',
     stichworte: [
       'Buddha',
       'Buddhismus',
@@ -3431,7 +3449,8 @@ Evangelien (Matthäus, Markus, Lukas, Johannes, ca. 70-100 n.Chr.); Tacitus "Ann
       'WNzdq1FmP2M',
       'oUzail_XJsc',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg/960px-Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg/960px-Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg',
     stichworte: [
       'Jesus',
       'Christentum',
@@ -3447,7 +3466,8 @@ Evangelien (Matthäus, Markus, Lukas, Johannes, ca. 70-100 n.Chr.); Tacitus "Ann
   KartenOrt(
     name: 'Offenbarung Mohammed - Mekka',
     badge: '',
-    founded: 'Erste Offenbarung des Korans an den Propheten Mohammed (610 n.Chr.)',
+    founded:
+        'Erste Offenbarung des Korans an den Propheten Mohammed (610 n.Chr.)',
     description: '''Was der Islam überliefert
 Mohammed erhielt 610 n.Chr. in der Höhle Hira bei Mekka die erste Offenbarung durch Erzengel Gabriel. Beginn der Verkündung des Islam. Hidschra (Auswanderung nach Medina) 622 n.Chr. markiert Beginn islamischer Zeitrechnung. Tod 632 n.Chr. Heute 1,9 Milliarden Muslime weltweit.
 
@@ -3474,7 +3494,8 @@ Koran (Sammlung unter Kalif Uthman, 650 n.Chr.); Hadith-Sammlungen (Bukhari, Mus
       'b9FPG071aG8',
       '8iCXOd4TzQU',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Makkah-1910.jpg/960px-Makkah-1910.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Makkah-1910.jpg/960px-Makkah-1910.jpg',
     stichworte: [
       'Mohammed',
       'Islam',

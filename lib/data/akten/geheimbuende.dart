@@ -408,8 +408,7 @@ const akteSatanicPanic = AktenThema(
   titel: 'Die Satanic Panic',
   zeit: '1980 bis 1994',
   kurz: 'Zehntausende Vorwürfe und ein Bericht des FBI',
-  erzaehlt:
-      'In den 1980er Jahren berichteten Fernsehsendungen in den USA von '
+  erzaehlt: 'In den 1980er Jahren berichteten Fernsehsendungen in den USA von '
       'satanischen Kulten, die Kinder quälten und töteten. Am Anfang '
       'stand 1980 das Buch einer Patientin und ihres Psychiaters, die '
       'Erinnerungen in der Therapie wiedergefunden haben wollten. '
@@ -537,8 +536,7 @@ const akteWeltordnung = AktenThema(
   kurz: 'Wer das Wort benutzte, was gemeint war und wie daraus eine '
       'Erzählung wurde.',
   titelbild: _bGeheimbuende22,
-  erzaehlt:
-      'Unter dem Namen Neue Weltordnung läuft die Erzählung von einem '
+  erzaehlt: 'Unter dem Namen Neue Weltordnung läuft die Erzählung von einem '
       'Plan im Verborgenen. Eine kleine Gruppe aus Geld und Politik wolle '
       'die Staaten abschaffen und eine einzige Weltregierung errichten. '
       'Dazu gehören in den Videos eine Armee und eine Steuer der UNO, das '
@@ -668,8 +666,7 @@ const akteWeltordnung = AktenThema(
       quellen: [_qNwoReset, _qNwoAuken],
     ),
   ],
-  frage:
-      'Ab welchem Punkt wird für dich aus Zusammenarbeit zwischen Staaten '
+  frage: 'Ab welchem Punkt wird für dich aus Zusammenarbeit zwischen Staaten '
       'zu viel Macht an einer Stelle?',
   quellen: [
     _qNwoBush,

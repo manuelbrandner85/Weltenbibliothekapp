@@ -352,8 +352,8 @@ List<SuchTreffer> _erklaert() => [
           untertitel: mitWelt(weltDerErklaerung(b), b.kurz),
           welt: weltDerErklaerung(b),
           worte: b.einleitung,
-          oeffnen: suchSeite(
-              () => ErklaertBereichScreen(world: weltAus(weltDerErklaerung(b)), bereich: b)),
+          oeffnen: suchSeite(() => ErklaertBereichScreen(
+              world: weltAus(weltDerErklaerung(b)), bereich: b)),
         ),
         for (final t in b.themen)
           SuchTreffer(
@@ -505,8 +505,8 @@ List<SuchTreffer> _orte() {
           id: '${m.layerId}/${m.name}',
           alteIds: [
             for (final n in m.alteNamen) '${m.layerId}/$n',
-            for (final k in kartenOrtFrueher(
-                MapLayers.byId(m.layerId).world, m.name))
+            for (final k
+                in kartenOrtFrueher(MapLayers.byId(m.layerId).world, m.name))
               _alteOrtId(k),
           ],
           titel: m.name,

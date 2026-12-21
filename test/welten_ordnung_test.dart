@@ -44,8 +44,8 @@ void main() {
       final ort = kartenOrtFinden(neu.first, neu.last);
       expect(ort, isNotNull, reason: e.value);
       expect(kartenOrtFinden(alt.first, alt.last), same(ort), reason: e.key);
-      expect(kartenOrteDerWelt(alt.first).any((o) => o.name == alt.last),
-          isFalse,
+      expect(
+          kartenOrteDerWelt(alt.first).any((o) => o.name == alt.last), isFalse,
           reason: e.key);
       expect(
           favoritEinordnen('map_${alt.first}_${alt.last}', null,

@@ -308,8 +308,7 @@ const akteFlugscheiben = AktenThema(
   id: 'geheime_orte_flugscheiben',
   titel: 'Foo-Fighter und Flugscheiben',
   zeit: '1944 bis 1961',
-  kurz:
-      'Leuchtende Kugeln am Nachthimmel, Ingenieure mit Bauplänen im Kopf '
+  kurz: 'Leuchtende Kugeln am Nachthimmel, Ingenieure mit Bauplänen im Kopf '
       'und ein Papier der CIA.',
   titelbild: _bGeheimeOrte22,
   erzaehlt: 'Piloten der Alliierten meldeten Ende 1944 Lichter, die ihren '
@@ -320,8 +319,7 @@ const akteFlugscheiben = AktenThema(
       'sprechen von Maschinen mit den Namen Haunebu und Vril. Manche '
       'lassen sie in die Antarktis oder ins All entkommen. Als '
       'Bestätigung wird oft ein Papier der CIA von 1953 gezeigt.',
-  unterlagen:
-      'Die Lichter wurden wirklich gemeldet, vor allem von der 415. '
+  unterlagen: 'Die Lichter wurden wirklich gemeldet, vor allem von der 415. '
       'Nachtjagdstaffel der USA ab November 1944. Das alliierte '
       'Hauptquartier gab am 13. Dezember 1944 eine Mitteilung dazu '
       'heraus, am Tag darauf stand sie in der New York Times. Die '
@@ -439,8 +437,7 @@ const akteWetterwaffe = AktenThema(
   titel: 'Wetter als Waffe',
   zeit: '1947 bis 1978',
   kurz: 'Regen über Laos, ein Hurrikan und ein Vertrag',
-  erzaehlt:
-      'Viele Videos erzählen, Staaten könnten Regen, Dürre und Stürme '
+  erzaehlt: 'Viele Videos erzählen, Staaten könnten Regen, Dürre und Stürme '
       'längst gezielt einsetzen. Als Anfang gilt ihnen der Hurrikan vom '
       'Oktober 1947, der nach einem Versuch der US-Armee seine Richtung '
       'änderte. Der Nobelpreisträger Irving Langmuir war selbst '
@@ -448,8 +445,7 @@ const akteWetterwaffe = AktenThema(
       'zweites Beispiel nennen sie den Vietnamkrieg, in dem Flugzeuge '
       'heimlich Wolken impften. Und sie fragen, warum es einen Vertrag '
       'gegen Wetterwaffen gibt, wenn es solche Waffen nicht geben soll.',
-  unterlagen:
-      'Ein Schreiben an den US-Außenminister von 1967 beschreibt den '
+  unterlagen: 'Ein Schreiben an den US-Außenminister von 1967 beschreibt den '
       'Versuch in Laos: 82 Prozent der geimpften Wolken brachten Regen, '
       'und das Verteidigungsministerium verlangte strengste '
       'Geheimhaltung. Es warnt auch vor dem Vorwurf der '

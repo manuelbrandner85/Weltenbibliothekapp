@@ -57,8 +57,7 @@ const besondereOrte = <BesondererOrt>[
       url: 'https://commons.wikimedia.org/wiki/File:Stonehenge_1877.JPG',
     ),
     verweise: [
-      Verweis('Auf der Weltkarte ansehen', 'ort',
-          'historisch/Stonehenge'),
+      Verweis('Auf der Weltkarte ansehen', 'ort', 'historisch/Stonehenge'),
     ],
   ),
   BesondererOrt(
@@ -311,8 +310,7 @@ const besondereOrte = <BesondererOrt>[
           'PG',
     ),
     verweise: [
-      Verweis('Auf der Weltkarte ansehen', 'ort',
-          'historisch/Göbekli Tepe'),
+      Verweis('Auf der Weltkarte ansehen', 'ort', 'historisch/Göbekli Tepe'),
     ],
   ),
   BesondererOrt(
@@ -393,8 +391,7 @@ const besondereOrte = <BesondererOrt>[
           'zca%2C_Per%C3%BA%2C_2015-07-29%2C_DD_52.JPG',
     ),
     verweise: [
-      Verweis(
-          'Auf der Weltkarte ansehen', 'ort', 'historisch/Nazca-Linien'),
+      Verweis('Auf der Weltkarte ansehen', 'ort', 'historisch/Nazca-Linien'),
     ],
   ),
   BesondererOrt(
@@ -624,8 +621,7 @@ const besondereOrte = <BesondererOrt>[
       url: 'https://commons.wikimedia.org/wiki/File:Ahu_Tongariki_cropped.jpg',
     ),
     verweise: [
-      Verweis('Auf der Weltkarte ansehen', 'ort',
-          'historisch/Osterinsel'),
+      Verweis('Auf der Weltkarte ansehen', 'ort', 'historisch/Osterinsel'),
     ],
   ),
   BesondererOrt(

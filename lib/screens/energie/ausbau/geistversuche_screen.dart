@@ -26,8 +26,7 @@ Future<void> oeffneGvUebung(BuildContext context, GvUebung u) =>
       context,
       MaterialPageRoute<void>(
         builder: (_) => switch (u) {
-          GvUebung.fernwahrnehmung =>
-            const RvTrainerScreen(),
+          GvUebung.fernwahrnehmung => const RvTrainerScreen(),
           GvUebung.gateway => const GatewayRoomScreen(),
           GvUebung.gedanken => const GedankenScreen(),
           GvUebung.zufall => const ZufallScreen(),

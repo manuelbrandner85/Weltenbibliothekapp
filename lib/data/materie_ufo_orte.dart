@@ -22,7 +22,8 @@ const materieUfoOrte = <KartenOrt>[
     badge: 'AATIP',
     founded: '2007 bis 2012, 22 Millionen Dollar',
     influence: 'Unbekannte Objekte am Himmel',
-    description: 'Senator Harry Reid setzte 2007 durch, dass das Verteidigungsministerium Geld für die Untersuchung unbekannter Flugobjekte bekam. Der Auftrag ging an die Firma des Unternehmers Robert Bigelow. Öffentlich wurde das erst im Dezember 2017 durch die New York Times.\n\nDazu erschienen Aufnahmen von Kampfpiloten, darunter das „Tic Tac“ von 2004. 2020 gab das Pentagon drei dieser Videos amtlich frei. Luis Elizondo sagt, er habe das Programm geleitet. Das Ministerium widersprach dem zeitweise. Was auf den Videos zu sehen ist, gilt amtlich bis heute als nicht eindeutig geklärt.',
+    description:
+        'Senator Harry Reid setzte 2007 durch, dass das Verteidigungsministerium Geld für die Untersuchung unbekannter Flugobjekte bekam. Der Auftrag ging an die Firma des Unternehmers Robert Bigelow. Öffentlich wurde das erst im Dezember 2017 durch die New York Times.\n\nDazu erschienen Aufnahmen von Kampfpiloten, darunter das „Tic Tac“ von 2004. 2020 gab das Pentagon drei dieser Videos amtlich frei. Luis Elizondo sagt, er habe das Programm geleitet. Das Ministerium widersprach dem zeitweise. Was auf den Videos zu sehen ist, gilt amtlich bis heute als nicht eindeutig geklärt.',
     category: 'ufo',
     land: 'USA',
     lat: 38.871,
@@ -43,7 +44,8 @@ const materieUfoOrte = <KartenOrt>[
     alteNamen: [
       'AATIP / AAWSAP — Pentagon UAP-Programme',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg/960px-The_Pentagon%2C_Headquarters_of_the_US_Department_of_Defense_%28cropped2%29.jpg',
   ),
   KartenOrt(
     name: 'AARO, heutige UFO-Stelle der USA',
@@ -58,7 +60,8 @@ const materieUfoOrte = <KartenOrt>[
     badge: 'AARO',
     founded: 'Juli 2022 im Pentagon',
     influence: 'Meldungen aus Militär und Luftfahrt',
-    description: 'Seit 2022 sammelt dieses Büro Meldungen über unbekannte Objekte in der Luft, im Wasser und im All. Die meisten lassen sich erklären: Ballons, Drohnen, Vögel, Satelliten. Ein kleiner Teil bleibt offen, meist weil die Daten nicht reichen.\n\nIm März 2024 erschien ein Bericht über alle US-Untersuchungen seit 1945. Darin heißt es, man habe keinen Beleg für außerirdische Technik gefunden. Der frühere Geheimdienstmann David Grusch hatte 2023 vor dem Kongress unter Eid das Gegenteil gesagt. Er berief sich auf Kollegen und durfte Einzelheiten nur hinter verschlossenen Türen nennen.',
+    description:
+        'Seit 2022 sammelt dieses Büro Meldungen über unbekannte Objekte in der Luft, im Wasser und im All. Die meisten lassen sich erklären: Ballons, Drohnen, Vögel, Satelliten. Ein kleiner Teil bleibt offen, meist weil die Daten nicht reichen.\n\nIm März 2024 erschien ein Bericht über alle US-Untersuchungen seit 1945. Darin heißt es, man habe keinen Beleg für außerirdische Technik gefunden. Der frühere Geheimdienstmann David Grusch hatte 2023 vor dem Kongress unter Eid das Gegenteil gesagt. Er berief sich auf Kollegen und durfte Einzelheiten nur hinter verschlossenen Türen nennen.',
     category: 'ufo',
     land: 'USA',
     lat: 38.8735,
@@ -74,7 +77,8 @@ const materieUfoOrte = <KartenOrt>[
     alteNamen: [
       'AARO — All-Domain Anomaly Resolution Office',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jon_T._Kosloski.jpg/960px-Jon_T._Kosloski.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jon_T._Kosloski.jpg/960px-Jon_T._Kosloski.jpg',
   ),
   KartenOrt(
     name: 'MUFON',
@@ -89,7 +93,8 @@ const materieUfoOrte = <KartenOrt>[
     badge: 'MUFON',
     founded: '30. Mai 1969 in Quincy, Illinois',
     influence: 'Freiwillige untersuchen UFO-Meldungen',
-    description: 'Wer in den USA etwas Seltsames am Himmel sieht, kann es hier melden. Freiwillige mit eigener Ausbildung besuchen Zeugen, messen nach und legen den Fall in einer Datenbank ab. Rund 4000 Menschen machen mit, es gibt auch Gruppen in anderen Ländern.\n\nViele Meldungen klären die Helfer selbst auf, etwa als Flugzeug oder Planet. Andere bleiben liegen. Kritiker wünschen sich strengere Prüfung, Anhänger schätzen, dass überhaupt jemand zuhört. In Deutschland arbeitet ein eigener Verein mit Wissenschaftlern, der früher MUFON-CES hieß.',
+    description:
+        'Wer in den USA etwas Seltsames am Himmel sieht, kann es hier melden. Freiwillige mit eigener Ausbildung besuchen Zeugen, messen nach und legen den Fall in einer Datenbank ab. Rund 4000 Menschen machen mit, es gibt auch Gruppen in anderen Ländern.\n\nViele Meldungen klären die Helfer selbst auf, etwa als Flugzeug oder Planet. Andere bleiben liegen. Kritiker wünschen sich strengere Prüfung, Anhänger schätzen, dass überhaupt jemand zuhört. In Deutschland arbeitet ein eigener Verein mit Wissenschaftlern, der früher MUFON-CES hieß.',
     category: 'ufo',
     land: 'USA',
     lat: 39.110,
@@ -108,7 +113,8 @@ const materieUfoOrte = <KartenOrt>[
     badge: 'CUFOS',
     founded: '1973 bei Chicago, J. Allen Hynek',
     influence: 'Der Astronom, der seine Meinung änderte',
-    description: 'J. Allen Hynek beriet zwanzig Jahre lang die US-Luftwaffe. Er sollte UFO-Meldungen erklären und tat das oft: Venus, Wetterballon, Sumpfgas. Mit der Zeit störte ihn, dass einige gut beobachtete Fälle einfach abgelegt wurden.\n\n1973 gründete er ein eigenes Zentrum. Von ihm stammt die Einteilung der „nahen Begegnungen“: gesehen, Spuren hinterlassen, Wesen gesehen. Steven Spielberg machte daraus 1977 einen Filmtitel, Hynek ist darin kurz zu sehen. Das Archiv mit vielen Tausend Fällen gibt es noch.',
+    description:
+        'J. Allen Hynek beriet zwanzig Jahre lang die US-Luftwaffe. Er sollte UFO-Meldungen erklären und tat das oft: Venus, Wetterballon, Sumpfgas. Mit der Zeit störte ihn, dass einige gut beobachtete Fälle einfach abgelegt wurden.\n\n1973 gründete er ein eigenes Zentrum. Von ihm stammt die Einteilung der „nahen Begegnungen“: gesehen, Spuren hinterlassen, Wesen gesehen. Steven Spielberg machte daraus 1977 einen Filmtitel, Hynek ist darin kurz zu sehen. Das Archiv mit vielen Tausend Fällen gibt es noch.',
     category: 'ufo',
     land: 'USA',
     lat: 41.901,
@@ -124,14 +130,16 @@ const materieUfoOrte = <KartenOrt>[
     alteNamen: [
       'CUFOS — J. Allen Hynek Center',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Allen_Hynek_Jacques_Vallee_1.jpg/960px-Allen_Hynek_Jacques_Vallee_1.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Allen_Hynek_Jacques_Vallee_1.jpg/960px-Allen_Hynek_Jacques_Vallee_1.jpg',
   ),
   KartenOrt(
     name: 'Skinwalker-Ranch',
     badge: 'Skinwalker',
     founded: 'Berichte ab 1994, Untersuchungen ab 1996',
     influence: 'Lichter, Tiere, Messgeräte',
-    description: 'Die Familie Sherman kaufte 1994 eine Ranch in Utah und erzählte zwei Jahre später von Lichtern, riesigen Wölfen und verstümmelten Rindern. Der Unternehmer Robert Bigelow übernahm das Land und ließ Wissenschaftler jahrelang wachen. Ein eindeutiger Beweis gelang ihnen nicht.\n\nÜber Bigelow kam die Ranch in das UFO-Programm des Pentagons. Seit 2016 gehört sie Brandon Fugal, seit 2020 läuft eine Fernsehserie mit Raketen und Messgeräten. Der Name kommt aus Erzählungen der Navajo über Hexer in Tiergestalt. Das Gelände selbst ist gesperrt.',
+    description:
+        'Die Familie Sherman kaufte 1994 eine Ranch in Utah und erzählte zwei Jahre später von Lichtern, riesigen Wölfen und verstümmelten Rindern. Der Unternehmer Robert Bigelow übernahm das Land und ließ Wissenschaftler jahrelang wachen. Ein eindeutiger Beweis gelang ihnen nicht.\n\nÜber Bigelow kam die Ranch in das UFO-Programm des Pentagons. Seit 2016 gehört sie Brandon Fugal, seit 2020 läuft eine Fernsehserie mit Raketen und Messgeräten. Der Name kommt aus Erzählungen der Navajo über Hexer in Tiergestalt. Das Gelände selbst ist gesperrt.',
     category: 'ufo',
     land: 'USA',
     lat: 40.252,
@@ -150,14 +158,16 @@ const materieUfoOrte = <KartenOrt>[
     alteNamen: [
       'Skinwalker Ranch',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skinwalker_Ranch_%2810393732103%29.jpg/960px-Skinwalker_Ranch_%2810393732103%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Skinwalker_Ranch_%2810393732103%29.jpg/960px-Skinwalker_Ranch_%2810393732103%29.jpg',
   ),
   KartenOrt(
     name: 'Wald von Rendlesham',
     badge: 'Rendlesham',
     founded: '26. und 28. Dezember 1980',
     influence: 'Englands bekanntester UFO-Fall',
-    description: 'Nach Weihnachten 1980 sahen US-Soldaten Lichter in einem Wald an der englischen Ostküste. Zwei Nächte später ging Oberstleutnant Charles Halt selbst hinein. Er nahm seine Suche auf Tonband auf und schrieb danach einen kurzen Bericht an das Ministerium. Beides kannst du heute anhören und nachlesen.\n\nJames Penniston sagte später, er habe ein dreieckiges Fluggerät berührt. Der Astronom Ian Ridpath zeigte, dass in derselben Blickrichtung ein Leuchtturm blinkt und in jener Nacht ein heller Meteor fiel. Halt hält dagegen, er habe den Leuchtturm gekannt.',
+    description:
+        'Nach Weihnachten 1980 sahen US-Soldaten Lichter in einem Wald an der englischen Ostküste. Zwei Nächte später ging Oberstleutnant Charles Halt selbst hinein. Er nahm seine Suche auf Tonband auf und schrieb danach einen kurzen Bericht an das Ministerium. Beides kannst du heute anhören und nachlesen.\n\nJames Penniston sagte später, er habe ein dreieckiges Fluggerät berührt. Der Astronom Ian Ridpath zeigte, dass in derselben Blickrichtung ein Leuchtturm blinkt und in jener Nacht ein heller Meteor fiel. Halt hält dagegen, er habe den Leuchtturm gekannt.',
     category: 'ufo',
     land: 'Großbritannien',
     lat: 52.090,
@@ -177,14 +187,16 @@ const materieUfoOrte = <KartenOrt>[
     alteNamen: [
       'Rendlesham Forest',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/RAF_Woodbridge_East_Gate.jpg/960px-RAF_Woodbridge_East_Gate.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/RAF_Woodbridge_East_Gate.jpg/960px-RAF_Woodbridge_East_Gate.jpg',
   ),
   KartenOrt(
     name: 'Hessdalen',
     badge: 'Hessdalen',
     founded: 'Lichter seit 1981 gemeldet, Mittelnorwegen',
     influence: 'Lichter, die Forscher messen',
-    description: 'In einem Tal in Mittelnorwegen tauchen seit 1981 Lichter auf, weiß, gelb oder rot, manchmal minutenlang. Anfangs sahen Bewohner sie mehrmals pro Woche. Seit 1998 steht hier eine automatische Messstation, Studenten aus Norwegen und Italien kommen regelmäßig.\n\nDie Forscher haben die Lichter fotografiert und mit Radar erfasst. Eine Erklärung ist Staub mit Eisen und Zink aus den Bergen, der in der Luft glüht. Bewiesen ist keine Erklärung. Hessdalen ist einer der wenigen Orte, an denen solche Lichter mit Geräten erforscht werden.',
+    description:
+        'In einem Tal in Mittelnorwegen tauchen seit 1981 Lichter auf, weiß, gelb oder rot, manchmal minutenlang. Anfangs sahen Bewohner sie mehrmals pro Woche. Seit 1998 steht hier eine automatische Messstation, Studenten aus Norwegen und Italien kommen regelmäßig.\n\nDie Forscher haben die Lichter fotografiert und mit Radar erfasst. Eine Erklärung ist Staub mit Eisen und Zink aus den Bergen, der in der Luft glüht. Bewiesen ist keine Erklärung. Hessdalen ist einer der wenigen Orte, an denen solche Lichter mit Geräten erforscht werden.',
     category: 'ufo',
     land: 'Norwegen',
     lat: 62.9261,
@@ -222,7 +234,8 @@ const materieUfoOrte = <KartenOrt>[
     badge: 'Marfa',
     founded: 'erste Berichte 1957, bei Marfa in Texas',
     influence: 'Lichter in der Wüste',
-    description: 'Östlich von Marfa gibt es einen Aussichtsplatz, von dem man nachts Lichter über der Ebene schweben sieht. Sie teilen sich, verschwinden und tauchen wieder auf. Die Stadt feiert sie jedes Jahr mit einem Fest.\n\nStudenten der Universität Texas beobachteten 2004 vier Nächte lang mit Kameras. Sie fanden, dass die meisten Lichter Scheinwerfer von Autos auf einer weit entfernten Straße sind, verzerrt durch Luftschichten. Ob das alle Lichter erklärt, bleibt offen. Erste Berichte von 1957 sind älter als viel Verkehr auf dieser Straße.',
+    description:
+        'Östlich von Marfa gibt es einen Aussichtsplatz, von dem man nachts Lichter über der Ebene schweben sieht. Sie teilen sich, verschwinden und tauchen wieder auf. Die Stadt feiert sie jedes Jahr mit einem Fest.\n\nStudenten der Universität Texas beobachteten 2004 vier Nächte lang mit Kameras. Sie fanden, dass die meisten Lichter Scheinwerfer von Autos auf einer weit entfernten Straße sind, verzerrt durch Luftschichten. Ob das alle Lichter erklärt, bleibt offen. Erste Berichte von 1957 sind älter als viel Verkehr auf dieser Straße.',
     category: 'ufo',
     land: 'USA',
     lat: 30.3119,
@@ -252,14 +265,16 @@ const materieUfoOrte = <KartenOrt>[
       'Wikipedia: Marfa-Lichter | https://de.wikipedia.org/wiki/Marfa-Lichter',
       'Texas State Historical Association: Marfa Lights | https://www.tshaonline.org/handbook/entries/marfa-lights',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Marfa_Mystery_Lights_%283525821502%29.jpg/960px-The_Marfa_Mystery_Lights_%283525821502%29.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Marfa_Mystery_Lights_%283525821502%29.jpg/960px-The_Marfa_Mystery_Lights_%283525821502%29.jpg',
   ),
   KartenOrt(
     name: 'Varginha',
     badge: 'Varginha',
     founded: 'Januar 1996, Minas Gerais',
     influence: 'Das Wesen von Varginha',
-    description: 'Am 20. Januar 1996 sagten drei junge Frauen, sie hätten in Varginha ein Wesen mit roten Augen und brauner Haut gesehen. Bald hieß es, Feuerwehr und Armee hätten Außerirdische gefangen und in ein Krankenhaus gebracht. Ein Polizist starb kurz darauf an einer Infektion.\n\nDie Armee untersuchte den Fall und erklärte 1997, die Frauen hätten einen verwirrten Mann gesehen, der mit Schlamm bedeckt war. Viele in der Stadt glauben das nicht. Varginha hat heute einen Wasserturm in Form eines Ufos und eine Bushaltestelle mit Ufo.',
+    description:
+        'Am 20. Januar 1996 sagten drei junge Frauen, sie hätten in Varginha ein Wesen mit roten Augen und brauner Haut gesehen. Bald hieß es, Feuerwehr und Armee hätten Außerirdische gefangen und in ein Krankenhaus gebracht. Ein Polizist starb kurz darauf an einer Infektion.\n\nDie Armee untersuchte den Fall und erklärte 1997, die Frauen hätten einen verwirrten Mann gesehen, der mit Schlamm bedeckt war. Viele in der Stadt glauben das nicht. Varginha hat heute einen Wasserturm in Form eines Ufos und eine Bushaltestelle mit Ufo.',
     category: 'ufo',
     land: 'Brasilien',
     lat: -21.5514,
@@ -290,14 +305,16 @@ const materieUfoOrte = <KartenOrt>[
       'Wikipedia: Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
       'Wikipedia (englisch): Varginha UFO incident | https://en.wikipedia.org/wiki/Varginha_UFO_incident',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Nave_espacial_iluminada_Varginha.JPG/960px-Nave_espacial_iluminada_Varginha.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Nave_espacial_iluminada_Varginha.JPG/960px-Nave_espacial_iluminada_Varginha.JPG',
   ),
   KartenOrt(
     name: 'Ariel-Schule in Ruwa',
     badge: 'Ruwa',
     founded: '16. September 1994, Ruwa bei Harare',
     influence: '62 Kinder erzählen das Gleiche',
-    description: 'In einer Pause sagten 62 Schulkinder, ein silbernes Fahrzeug sei neben dem Schulhof gelandet, Wesen mit großen Augen seien herausgekommen. Viele malten danach ähnliche Bilder. Einige sagten, die Wesen hätten ihnen Gedanken über die Zerstörung der Erde gezeigt.\n\nDer Harvard-Psychiater John Mack befragte die Kinder kurz danach. Er war überzeugt, dass sie ehrlich sprachen. Skeptiker halten eine Massenerregung für möglich, angeregt durch Meldungen über einen Meteor in den Tagen davor. Viele der Kinder bleiben als Erwachsene bei ihrer Geschichte.',
+    description:
+        'In einer Pause sagten 62 Schulkinder, ein silbernes Fahrzeug sei neben dem Schulhof gelandet, Wesen mit großen Augen seien herausgekommen. Viele malten danach ähnliche Bilder. Einige sagten, die Wesen hätten ihnen Gedanken über die Zerstörung der Erde gezeigt.\n\nDer Harvard-Psychiater John Mack befragte die Kinder kurz danach. Er war überzeugt, dass sie ehrlich sprachen. Skeptiker halten eine Massenerregung für möglich, angeregt durch Meldungen über einen Meteor in den Tagen davor. Viele der Kinder bleiben als Erwachsene bei ihrer Geschichte.',
     category: 'ufo',
     land: 'Simbabwe',
     lat: -17.8897,
@@ -336,7 +353,8 @@ const materieUfoOrte = <KartenOrt>[
     badge: 'Kecksburg',
     founded: '9. Dezember 1965, Pennsylvania',
     influence: 'Die Eichel aus dem Wald',
-    description: 'Am Abend des 9. Dezember 1965 sahen Menschen in mehreren Staaten einen Feuerball. Bei Kecksburg soll etwas in den Wald gestürzt sein. Zeugen beschrieben ein Objekt in Form einer Eichel mit Schriftzeichen. Soldaten sperrten das Gebiet und brachten etwas auf einem Lastwagen weg, sagen sie.\n\nDie Luftwaffe meldete, es sei nichts gefunden worden. Fachleute halten den Feuerball für einen Meteor. Andere vermuten eine abgestürzte sowjetische Raumsonde. Die NASA gab nach einer Klage 2009 Akten heraus, sie lösten den Fall nicht.',
+    description:
+        'Am Abend des 9. Dezember 1965 sahen Menschen in mehreren Staaten einen Feuerball. Bei Kecksburg soll etwas in den Wald gestürzt sein. Zeugen beschrieben ein Objekt in Form einer Eichel mit Schriftzeichen. Soldaten sperrten das Gebiet und brachten etwas auf einem Lastwagen weg, sagen sie.\n\nDie Luftwaffe meldete, es sei nichts gefunden worden. Fachleute halten den Feuerball für einen Meteor. Andere vermuten eine abgestürzte sowjetische Raumsonde. Die NASA gab nach einer Klage 2009 Akten heraus, sie lösten den Fall nicht.',
     category: 'ufo',
     land: 'USA',
     lat: 40.1847,
@@ -367,14 +385,16 @@ const materieUfoOrte = <KartenOrt>[
       'Wikipedia (englisch): Kecksburg UFO incident | https://en.wikipedia.org/wiki/Kecksburg_UFO_incident',
     ],
     videos: ['H0G0YGZfnDM'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Kecksburg_UFO.JPG/960px-Kecksburg_UFO.JPG',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Kecksburg_UFO.JPG/960px-Kecksburg_UFO.JPG',
   ),
   KartenOrt(
     name: 'Westall',
     badge: 'Westall',
     founded: '6. April 1966, Vorort von Melbourne',
     influence: 'Hunderte Schüler als Zeugen',
-    description: 'Am Vormittag des 6. April 1966 sahen Schüler und Lehrer der Westall-Schule ein graues, rundes Objekt, das in einem Feld landete und wieder aufstieg. Mehr als 200 Menschen sollen es gesehen haben. Kleine Flugzeuge kreisten darum.\n\nDie Schule soll den Kindern verboten haben, darüber zu reden. Akten des Militärs wurden nie gefunden. Ein Forscher meinte 2022, es könnte ein Ballon aus einem geheimen Messprogramm gewesen sein. Die Zeugen von damals treffen sich bis heute, an dem Feld steht ein Spielplatz mit Ufo.',
+    description:
+        'Am Vormittag des 6. April 1966 sahen Schüler und Lehrer der Westall-Schule ein graues, rundes Objekt, das in einem Feld landete und wieder aufstieg. Mehr als 200 Menschen sollen es gesehen haben. Kleine Flugzeuge kreisten darum.\n\nDie Schule soll den Kindern verboten haben, darüber zu reden. Akten des Militärs wurden nie gefunden. Ein Forscher meinte 2022, es könnte ein Ballon aus einem geheimen Messprogramm gewesen sein. Die Zeugen von damals treffen sich bis heute, an dem Feld steht ein Spielplatz mit Ufo.',
     category: 'ufo',
     land: 'Australien',
     lat: -37.9411,
@@ -412,7 +432,8 @@ const materieUfoOrte = <KartenOrt>[
     badge: 'Socorro',
     founded: '24. April 1964, New Mexico',
     influence: 'Der Polizist Lonnie Zamora',
-    description: 'Der Polizist Lonnie Zamora verfolgte einen Raser, als er eine Flamme und ein glänzendes eiförmiges Objekt sah, daneben zwei kleine Gestalten. Das Objekt stieg mit Lärm auf und flog weg. Am Boden fanden sich Abdrücke und versengte Büsche.\n\nDas Projekt Blue Book der Luftwaffe untersuchte den Fall und konnte ihn nicht erklären. Zamora galt als ehrlich und nüchtern. Später tauchten Hinweise auf einen Streich von Studenten auf, auch ein geheimer Test einer Mondfähre wurde vermutet. Gesichert ist keine dieser Erklärungen.',
+    description:
+        'Der Polizist Lonnie Zamora verfolgte einen Raser, als er eine Flamme und ein glänzendes eiförmiges Objekt sah, daneben zwei kleine Gestalten. Das Objekt stieg mit Lärm auf und flog weg. Am Boden fanden sich Abdrücke und versengte Büsche.\n\nDas Projekt Blue Book der Luftwaffe untersuchte den Fall und konnte ihn nicht erklären. Zamora galt als ehrlich und nüchtern. Später tauchten Hinweise auf einen Streich von Studenten auf, auch ein geheimer Test einer Mondfähre wurde vermutet. Gesichert ist keine dieser Erklärungen.',
     category: 'ufo',
     land: 'USA',
     lat: 34.0514,
@@ -450,14 +471,16 @@ const materieUfoOrte = <KartenOrt>[
       'Wikipedia (englisch): Lonnie Zamora incident | https://en.wikipedia.org/wiki/Lonnie_Zamora_incident',
     ],
     videos: ['MUztj1zorQg'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg/960px-Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg/960px-Lonnie_Zamora-tuig_van_24_April_1964_te_Secorro%2C_NM%2C_a.jpg',
   ),
   KartenOrt(
     name: 'Shag Harbour',
     badge: 'Shag Harbour',
     founded: '4. Oktober 1967, Nova Scotia',
     influence: 'Licht stürzt ins Meer',
-    description: 'Fischer und Polizisten sahen in der Nacht, wie Lichter über dem Meer kreisten und etwas ins Wasser stürzte. Sie fuhren hinaus und fanden einen gelben Schaum auf dem Wasser, aber kein Wrack. Die Marine suchte tagelang mit Tauchern.\n\nDie kanadische Regierung nannte den Fall in ihren Akten ungeklärt. Das ist ungewöhnlich, weil Behörden solche Fälle meist mit Flugzeugen oder Meteoren erklären. Gefunden wurde nichts. Shag Harbour hat heute ein kleines Museum zu dem Vorfall.',
+    description:
+        'Fischer und Polizisten sahen in der Nacht, wie Lichter über dem Meer kreisten und etwas ins Wasser stürzte. Sie fuhren hinaus und fanden einen gelben Schaum auf dem Wasser, aber kein Wrack. Die Marine suchte tagelang mit Tauchern.\n\nDie kanadische Regierung nannte den Fall in ihren Akten ungeklärt. Das ist ungewöhnlich, weil Behörden solche Fälle meist mit Flugzeugen oder Meteoren erklären. Gefunden wurde nichts. Shag Harbour hat heute ein kleines Museum zu dem Vorfall.',
     category: 'ufo',
     land: 'Kanada',
     lat: 43.4942,
@@ -487,14 +510,16 @@ const materieUfoOrte = <KartenOrt>[
       'Wikipedia (englisch): Shag Harbour UFO incident | https://en.wikipedia.org/wiki/Shag_Harbour_UFO_incident',
     ],
     videos: ['UZaMbXghrpM'],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Shag_Harbour.jpg/960px-Shag_Harbour.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Shag_Harbour.jpg/960px-Shag_Harbour.jpg',
   ),
   KartenOrt(
     name: 'Projekt Blue Book in Wright-Patterson',
     badge: 'Blue Book',
     founded: '1952 bis 1969, Luftwaffenstützpunkt Wright-Patterson bei Dayton',
     influence: 'Die Ufo-Akten der Luftwaffe',
-    description: 'Von Wright-Patterson aus untersuchte die Luftwaffe der USA mehr als 12.000 Ufo-Berichte. Die meisten erklärte sie mit Flugzeugen, Ballons, Sternen oder Wetter. 701 Fälle blieben ungeklärt.\n\nDer Astronom J. Allen Hynek war zwanzig Jahre lang Berater. Er begann als Skeptiker und warf der Luftwaffe später vor, Fälle vorschnell abzutun. 1969 endete das Projekt nach dem Bericht der Universität Colorado. Hartnäckig hält sich die Behauptung, im Hangar 18 des Stützpunkts lägen Trümmer aus Roswell. Belege dafür gibt es nicht.',
+    description:
+        'Von Wright-Patterson aus untersuchte die Luftwaffe der USA mehr als 12.000 Ufo-Berichte. Die meisten erklärte sie mit Flugzeugen, Ballons, Sternen oder Wetter. 701 Fälle blieben ungeklärt.\n\nDer Astronom J. Allen Hynek war zwanzig Jahre lang Berater. Er begann als Skeptiker und warf der Luftwaffe später vor, Fälle vorschnell abzutun. 1969 endete das Projekt nach dem Bericht der Universität Colorado. Hartnäckig hält sich die Behauptung, im Hangar 18 des Stützpunkts lägen Trümmer aus Roswell. Belege dafür gibt es nicht.',
     category: 'ufo',
     land: 'USA',
     lat: 39.8231,
@@ -531,14 +556,16 @@ const materieUfoOrte = <KartenOrt>[
       'Wikipedia: Project Blue Book | https://de.wikipedia.org/wiki/Project_Blue_Book',
       'National Archives: Project Blue Book | https://www.archives.gov/research/military/air-force/ufos',
     ],
-    imageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg/960px-Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg',
+    imageUrl:
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg/960px-Wright-Patterson_Air_Force_Base_from_70%C2%BA.jpg',
   ),
   KartenOrt(
     name: 'GEIPAN in Toulouse',
     badge: 'GEIPAN',
     founded: '1977 bei der Raumfahrtbehörde CNES gegründet, Toulouse',
     influence: 'Staatliche Ufo-Stelle Frankreichs',
-    description: 'Frankreich ist eines der wenigen Länder, das dauerhaft eine Stelle für Ufo-Berichte unterhält. Das GEIPAN gehört zur Raumfahrtbehörde CNES. Jeder kann melden, was er gesehen hat. Fachleute prüfen die Berichte und stellen sie mit ihrer Einschätzung ins Netz.\n\nRund drei Prozent der Fälle stuft das GEIPAN als ungeklärt ein. Bekannt ist der Fall Trans-en-Provence 1981, bei dem Pflanzen an einer Landestelle verändert gewesen sein sollen. Das GEIPAN betont, ungeklärt heiße nicht außerirdisch, sondern dass die Daten nicht reichen.',
+    description:
+        'Frankreich ist eines der wenigen Länder, das dauerhaft eine Stelle für Ufo-Berichte unterhält. Das GEIPAN gehört zur Raumfahrtbehörde CNES. Jeder kann melden, was er gesehen hat. Fachleute prüfen die Berichte und stellen sie mit ihrer Einschätzung ins Netz.\n\nRund drei Prozent der Fälle stuft das GEIPAN als ungeklärt ein. Bekannt ist der Fall Trans-en-Provence 1981, bei dem Pflanzen an einer Landestelle verändert gewesen sein sollen. Das GEIPAN betont, ungeklärt heiße nicht außerirdisch, sondern dass die Daten nicht reichen.',
     category: 'ufo',
     land: 'Frankreich',
     lat: 43.5618,

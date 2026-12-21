@@ -146,7 +146,8 @@ const geheimtechnikBereich = AktenBereich(
       'gebaut wurde, was Erfinder behaupten und was Akten und Messungen dazu '
       'sagen.',
   foto: 'assets/images/tools/materie_fluege.webp',
-  hinweis: 'Die Anlage HAARP ist hier als Technik beschrieben. Nikola Tesla und das Wasserauto von Stan Meyer findest du im Bereich Tesla.',
+  hinweis:
+      'Die Anlage HAARP ist hier als Technik beschrieben. Nikola Tesla und das Wasserauto von Stan Meyer findest du im Bereich Tesla.',
   themen: [
     AktenThema(
       id: 'geheimtechnik_schwarzkasse',

@@ -312,7 +312,8 @@ const verboteneArchaeologieBereich = AktenBereich(
       'Fachwelt. Manchmal hat sie die besseren Karten. Und manchmal musste '
       'sie sich korrigieren, zum Beispiel bei den Wikingern in Amerika.',
   foto: 'assets/images/tools/ursprung_zeitleiste.webp',
-  hinweis: 'Mehr zum Eis des Südpols findest du unter „Versunkene Welten“, den Mechanismus von Antikythera Zahnrad für Zahnrad unter „Rätselhafte Geräte“. Zu Göbekli Tepe gibt es außerdem einen Beitrag bei den großen Fragen.',
+  hinweis:
+      'Mehr zum Eis des Südpols findest du unter „Versunkene Welten“, den Mechanismus von Antikythera Zahnrad für Zahnrad unter „Rätselhafte Geräte“. Zu Göbekli Tepe gibt es außerdem einen Beitrag bei den großen Fragen.',
   themen: [
     AktenThema(
       id: 'verbotene_archaeologie_cremo',

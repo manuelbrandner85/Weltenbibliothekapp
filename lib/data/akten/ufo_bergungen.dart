@@ -338,7 +338,8 @@ const ufoBergungenBereich = AktenBereich(
       'Fluggeräts gibt es bis heute nicht. Gelöschte Akten gibt es dagegen '
       'genug.',
   foto: 'assets/images/tools/materie_fluege.webp',
-  hinweis: 'Roswell, Area 51 und viele andere Orte findest du auch auf der Karte der Welt Materie. Berühmte Sichtungen haben mit „Ufo-Sichtungen“ einen eigenen Bereich.',
+  hinweis:
+      'Roswell, Area 51 und viele andere Orte findest du auch auf der Karte der Welt Materie. Berühmte Sichtungen haben mit „Ufo-Sichtungen“ einen eigenen Bereich.',
   themen: [
     akteFlugscheiben,
     AktenThema(

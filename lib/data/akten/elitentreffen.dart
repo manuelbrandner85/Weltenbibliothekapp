@@ -147,7 +147,8 @@ const elitentreffenBereich = AktenBereich(
       'Kalifornien: Hier liest du, wer sich dort trifft, was die Kritiker '
       'vermuten und was die Veranstalter selbst dazu sagen.',
   foto: 'assets/images/tools/vorhang_lobby.webp',
-  hinweis: 'Wo die Runden, Banken und Medienhäuser sitzen, zeigt die Machtkarte. Stiftungen und die Frage, wem die Medien gehören, findest du unter „Netzwerke der Macht“. Geheimbünde haben einen eigenen Bereich.',
+  hinweis:
+      'Wo die Runden, Banken und Medienhäuser sitzen, zeigt die Machtkarte. Stiftungen und die Frage, wem die Medien gehören, findest du unter „Netzwerke der Macht“. Geheimbünde haben einen eigenen Bereich.',
   themen: [
     AktenThema(
       id: 'elitentreffen_bilderberg',
@@ -296,7 +297,8 @@ const elitentreffenBereich = AktenBereich(
           '29. Mai 1954',
           'Erstes Treffen im Hotel De Bilderberg.',
         ),
-        AktenStation('September 1955', 'Treffen in Garmisch-Partenkirchen mit Themen von Atomwaffen bis zur europäischen Einigung.'),
+        AktenStation('September 1955',
+            'Treffen in Garmisch-Partenkirchen mit Themen von Atomwaffen bis zur europäischen Einigung.'),
         AktenStation(
           '1957',
           'Erstes Treffen in den USA, mit Geld der Ford-Stiftung.',
@@ -306,7 +308,8 @@ const elitentreffenBereich = AktenBereich(
           'Prinz Bernhard tritt nach der Lockheed-Affäre zurück, das '
               'Treffen fällt aus.',
         ),
-        AktenStation('Bis in die 1990er Jahre', 'Vor jedem Treffen gibt es eine Pressekonferenz, dann wird sie eingestellt.'),
+        AktenStation('Bis in die 1990er Jahre',
+            'Vor jedem Treffen gibt es eine Pressekonferenz, dann wird sie eingestellt.'),
         AktenStation(
           'November 2009',
           'Abendessen mit Herman Van Rompuy bei Brüssel.',
@@ -341,7 +344,15 @@ const elitentreffenBereich = AktenBereich(
             'freigegeben wird?',
         'Wer schlägt die Gäste vor, und wer lehnt sie ab?',
       ],
-      quellen: [_biOwn, _biWiki, _biSpook, _biNds, _biSwp, _biAcue, ...bilderbergMappenQuellen],
+      quellen: [
+        _biOwn,
+        _biWiki,
+        _biSpook,
+        _biNds,
+        _biSwp,
+        _biAcue,
+        ...bilderbergMappenQuellen
+      ],
     ),
     AktenThema(
       id: 'elitentreffen_davos',

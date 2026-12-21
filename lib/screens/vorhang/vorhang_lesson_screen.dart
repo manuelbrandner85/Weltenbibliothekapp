@@ -1248,8 +1248,7 @@ class _VorhangLessonScreenState extends State<VorhangLessonScreen> {
               ),
             ),
           ),
-        if (showMeta)
-          LektionBild(world: _welt, code: widget.moduleCode),
+        if (showMeta) LektionBild(world: _welt, code: widget.moduleCode),
         // Theory-only: reading time + collapsible table of contents.
         if (showMeta) _buildTheoryMeta(text),
         ..._richTextBloecke(text),

@@ -10,16 +10,7 @@ import '../models/location_category.dart';
 final List<MaterieLocationDetail> allMaterieLocations = [
   // ANTIKE ZIVILISATIONEN (10.000 Jahre Geschichte!)
 
-
-
-
-
-
   // RELIGIONEN & SPIRITUALITÄT
-
-
-
-
 
   MaterieLocationDetail(
     name: 'Ermordung Julius Caesar',
@@ -729,8 +720,10 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Roswell UFO Crash - New Mexico',
-    description: 'Mysteriöser Absturz bei Roswell (Juli 1947) - US-Militär behauptet zuerst "Fliegende Untertasse", dann "Wetterballon"',
-    detailedInfo: '''Im Juli 1947 stürzte ein unbekanntes Objekt auf einer Ranch nahe Roswell, New Mexico ab. Die US-Luftwaffe gab zunächst eine Pressemitteilung heraus, dass eine "fliegende Untertasse" geborgen wurde - nur um dies 24 Stunden später zu widerrufen und zu behaupten, es sei nur ein Wetterballon gewesen. Dieser Vorfall wurde zum berühmtesten UFO-Fall der Geschichte.
+    description:
+        'Mysteriöser Absturz bei Roswell (Juli 1947) - US-Militär behauptet zuerst "Fliegende Untertasse", dann "Wetterballon"',
+    detailedInfo:
+        '''Im Juli 1947 stürzte ein unbekanntes Objekt auf einer Ranch nahe Roswell, New Mexico ab. Die US-Luftwaffe gab zunächst eine Pressemitteilung heraus, dass eine "fliegende Untertasse" geborgen wurde - nur um dies 24 Stunden später zu widerrufen und zu behaupten, es sei nur ein Wetterballon gewesen. Dieser Vorfall wurde zum berühmtesten UFO-Fall der Geschichte.
 
 Was Forschung und Behörden sagen
 Im Juni/Juli 1947 stürzte ein Wetterballon des geheimen Project Mogul auf der Foster-Ranch ab. Farmer Mac Brazel fand Trümmer und meldete dies dem Sheriff, der die Luftwaffe informierte. Die Roswell Army Air Field (RAAF) veröffentlichte am 8. Juli 1947 eine Pressemitteilung über die Bergung einer "fliegenden Untertasse". Einen Tag später widerrief General Roger Ramey dies und erklärte, es sei ein Wetterballon gewesen. Project Mogul war ein geheimes Programm zur Überwachung sowjetischer Atomtests mit Hochaltitude-Ballons. Die Verwirrung entstand durch Geheimhaltung und übereifrige Presseoffiziere. Es gab keine Außerirdischen.
@@ -809,8 +802,10 @@ Der Farmer Mac Brazel fand Folie, Stäbe und Klebeband auf seinem Land. Am 8. Ju
 
   MaterieLocationDetail(
     name: 'Area 51 Gründung - Nevada',
-    description: 'Geheime Militärbasis Area 51 gegründet (1955) - Entwicklung von Spionageflugzeugen, UFO-Erzählungen, "Dreamland"',
-    detailedInfo: '''1955 gründete die CIA eine hochgeheime Testanlage in der Nevada-Wüste, bekannt als Area 51 oder "Dreamland". Offiziell für die Entwicklung von Spionageflugzeugen wie der U-2 und SR-71 Blackbird gedacht, wurde die Basis zum Mittelpunkt von UFO-Erzählungen, Geschichten über außerirdische Technik und Regierungsvertuschungen.
+    description:
+        'Geheime Militärbasis Area 51 gegründet (1955) - Entwicklung von Spionageflugzeugen, UFO-Erzählungen, "Dreamland"',
+    detailedInfo:
+        '''1955 gründete die CIA eine hochgeheime Testanlage in der Nevada-Wüste, bekannt als Area 51 oder "Dreamland". Offiziell für die Entwicklung von Spionageflugzeugen wie der U-2 und SR-71 Blackbird gedacht, wurde die Basis zum Mittelpunkt von UFO-Erzählungen, Geschichten über außerirdische Technik und Regierungsvertuschungen.
 
 Was Forschung und Behörden sagen
 Area 51 wurde 1955 von der CIA und Lockheed als Testgelände für das U-2 Spionageflugzeug ausgewählt. Die abgelegene Lage am Groom Lake (trockener Salzsee) bot perfekte Bedingungen für geheime Flugtests. Später wurden hier auch die SR-71 Blackbird, F-117 Stealth Fighter und andere fortschrittliche Flugzeuge getestet. Viele UFO-Sichtungen in der Region waren in Wahrheit Tests von experimentellen Flugzeugen. Die Geheimhaltung war notwendig, um technologische Überlegenheit gegenüber der Sowjetunion zu bewahren. Die CIA gab die Existenz von Area 51 erst 2013 offiziell zu.
@@ -963,8 +958,10 @@ Worauf sich das stützt
 
   MaterieLocationDetail(
     name: 'Pentagon UFO Videos veröffentlicht',
-    description: 'US-Militär veröffentlicht drei UFO-Videos (2017/2020) - "UAPs", US-Kongress Anhörungen, Offizielle Anerkennung',
-    detailedInfo: '''Zwischen 2017 und 2020 veröffentlichte das US-Verteidigungsministerium drei authentische Videos von unidentifizierten Flugobjekten (UAPs - Unidentified Aerial Phenomena), die von US-Navy-Piloten aufgenommen wurden. Diese Videos zeigen Objekte mit Flugmanövern, die mit bekannter Technologie nicht erklärbar sind. Die Veröffentlichung markierte einen Wendepunkt in der offiziellen Haltung zu UFOs.
+    description:
+        'US-Militär veröffentlicht drei UFO-Videos (2017/2020) - "UAPs", US-Kongress Anhörungen, Offizielle Anerkennung',
+    detailedInfo:
+        '''Zwischen 2017 und 2020 veröffentlichte das US-Verteidigungsministerium drei authentische Videos von unidentifizierten Flugobjekten (UAPs - Unidentified Aerial Phenomena), die von US-Navy-Piloten aufgenommen wurden. Diese Videos zeigen Objekte mit Flugmanövern, die mit bekannter Technologie nicht erklärbar sind. Die Veröffentlichung markierte einen Wendepunkt in der offiziellen Haltung zu UFOs.
 
 Was Forschung und Behörden sagen
 Im Dezember 2017 veröffentlichte die New York Times zwei Videos ("FLIR1" oder "Tic Tac" von 2004 und "Gimbal" von 2015), aufgenommen von Piloten der F/A-18. Das dritte Video ("GoFast") kam im März 2018 dazu. Das Pentagon erklärte 2020 alle drei Videos für echt und erklärte, sie zeigen "unidentifizierte Luft-Phänomene" (UAPs). 2020 richtete das Pentagon die UAP Task Force ein, um solche Sichtungen zu untersuchen. Im Juni 2021 veröffentlichte der Director of National Intelligence einen Bericht über 144 UAP-Sichtungen zwischen 2004-2021 - nur 1 konnte erklärt werden (Luftballon). Die übrigen 143 bleiben ungeklärt. In 18 Fällen berichteten die Beobachter von ungewöhnlichen Flugbewegungen.
@@ -2250,7 +2247,6 @@ Worauf sich das stützt
 
   // Geheimgesellschaften
 
-
   // UFO-Hotspots
 
   // Deep State
@@ -2785,7 +2781,6 @@ Worauf sich das stützt
     ],
   ),
 
-
   MaterieLocationDetail(
     name: 'Bermuda-Dreieck - Atlantik',
     description:
@@ -2911,9 +2906,6 @@ Carlos Allende Briefe an Morris K. Jessup (1955), Office of Naval Research Unter
       'Wikipedia: Philadelphia-Experiment | https://de.wikipedia.org/wiki/Philadelphia-Experiment',
     ],
   ),
-
-
-
 
   MaterieLocationDetail(
     name: 'Little St. James - Epstein Island',

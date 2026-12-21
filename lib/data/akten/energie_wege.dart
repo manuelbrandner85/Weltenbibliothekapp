@@ -10,7 +10,6 @@ const energieWegeBereich = AktenBereich(
   einleitung:
       'Ein Zustand völliger Sammlung und eine Bewegungskunst aus China. Hier liest du, woher beide kommen, was Übende berichten und was Forscher gemessen haben.',
   foto: 'assets/images/tools/energie_gespeichert.webp',
-  hinweis:
-      'Zum Mitmachen gibt es in Spirit das Werkzeug „Qigong und Tai Chi“.',
+  hinweis: 'Zum Mitmachen gibt es in Spirit das Werkzeug „Qigong und Tai Chi“.',
   themen: [akteSamadhi, akteQigong],
 );

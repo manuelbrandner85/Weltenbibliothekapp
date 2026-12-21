@@ -238,8 +238,7 @@ const akteMkUltra = AktenThema(
   titel: 'MK-Ultra in den Akten',
   zeit: '1953 bis 2024',
   kurz: 'Was übrig blieb, als die Ordner vernichtet waren',
-  erzaehlt:
-      'Viele Videos erzählen, MK-Ultra habe nie geendet. Die CIA habe '
+  erzaehlt: 'Viele Videos erzählen, MK-Ultra habe nie geendet. Die CIA habe '
       'gelernt, Menschen umzuprogrammieren, und nutze das bis heute, '
       'etwa bei Attentätern oder Künstlern. Als stärkstes Argument gilt, '
       'dass der Geheimdienst die Akten vernichten ließ. Wer nichts zu '
