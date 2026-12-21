@@ -578,7 +578,7 @@ const hauntedTexts = <String, String>{
   'en:Preston Manor, Brighton':
       'Ein Herrenhaus in Brighton. Eine „Weiße Dame“ soll eine ausgeschlossene Nonne gewesen sein.',
   'en:The Red Lion, Southampton':
-      'Ein altes Gasthaus in Southampton. 1415 sollen hier Verschwörer verurteilt worden sein. Ein trauriger Zug soll noch aus dem Haus gehen.',
+      'Ein altes Gasthaus in Southampton. 1415 sollen hier die Männer des Southampton-Komplotts verurteilt worden sein. Ein trauriger Zug soll noch aus dem Haus gehen.',
   'en:Ringlestone Inn':
       'Ein abgelegenes altes Gasthaus in Kent. Es ist für seltsame Geräusche aus dem Keller bekannt.',
   'Rochester Castle':

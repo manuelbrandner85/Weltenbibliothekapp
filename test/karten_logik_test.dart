@@ -145,7 +145,7 @@ void main() {
     test('the instruction lists the names and the Freemason rule', () {
       final t = kartenFuehrerAnweisung(orte, 'Freimaurer in London');
       expect(t, contains('Bletchley Park; Stonehenge; Avebury'));
-      expect(t, contains('keine Verschwörungserzählungen'));
+      expect(t, contains('nichts Unbewiesenes als Tatsache'));
     });
   });
 

@@ -36,6 +36,25 @@ void main() {
   test('side of a fact check', () {
     expect(verdictSide('Falsch'), -1);
     expect(verdictSide('Teilweise falsch'), 0);
+    expect(verdictSide('Größtenteils falsch'), -1);
     expect(verdictSide('Richtig'), 1);
+  });
+
+  test('a verdict gets a neutral label and keeps its own words', () {
+    expect(verdictLabel('Falsch'), 'Offiziell bestritten');
+    expect(verdictLabel('Nicht belegt'), 'Offiziell bestritten');
+    expect(verdictLabel('Unbewiesen'), 'Mehrere Versionen');
+    expect(verdictLabel('Wahr'), 'Bestätigt');
+    expect(verdictLabel('Gefälscht'), 'Nachgewiesene Fälschung');
+    expect(verdictLabel('KI-Analyse'), 'KI-Analyse');
+    expect(quellenlageZeile('Correctiv', 'Falsch', claim: 'Mondlandung'),
+        'Offiziell bestritten. Correctiv schreibt: „Falsch“');
+  });
+
+  test('health dangers and hate keep the clear word', () {
+    expect(verdictLabel('Falsch', claim: 'Bleichmittel heilt Krebs'), 'Falsch');
+    expect(quellenlageZeile('dpa', 'Falsch', claim: 'Impfung macht krank'),
+        'Geprüft von dpa: Falsch');
+    expect(verdictLabel('Falsch', claim: 'Die Juden lenken alles'), 'Falsch');
   });
 }

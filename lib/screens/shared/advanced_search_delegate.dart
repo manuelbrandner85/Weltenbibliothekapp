@@ -775,7 +775,7 @@ List<String> topSearchTerms(Iterable<String> values, {int max = 6}) {
 
 /// German label of a knowledge category id (the data uses both spellings).
 String searchCategoryLabel(String category) => switch (category) {
-      'conspiracy' => 'Verschwörungen',
+      'conspiracy' => 'Verborgene Hintergründe',
       'research' => 'Forschung',
       'forbiddenKnowledge' || 'forbidden_knowledge' => 'Verbotenes Wissen',
       'ancientWisdom' || 'ancient_wisdom' => 'Alte Weisheit',

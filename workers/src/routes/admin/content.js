@@ -4,6 +4,7 @@ import { containsFilter, logAudit } from '../../lib/admin-helpers.js';
 import { articleImage } from '../../lib/article-images.js';
 import { insertAll, readAll } from '../../lib/rest-pages.js';
 import { AI_BUSY_MSG, aiJson } from '../../lib/ai.js';
+import { TON } from '../../lib/ton.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { getFcmAccessToken } from '../../lib/fcm.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -154,7 +155,8 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
               'Du bist Redakteur der App Weltenbibliothek.',
               `Der Artikel erscheint in der Welt ${world}: ${WELT_THEMEN[world]}.`,
               'Schreibe einen fundierten, gut lesbaren Artikel in einfacher Sprache mit richtigen Umlauten.',
-              'Keine reißerischen Überschriften, keine Floskeln. Trenne Belegtes von Vermutungen und nenne Zweifel.',
+              'Keine reißerischen Überschriften, keine Floskeln. Trenne Belegtes von Vermutungen.',
+              ...(world === 'materie' || world === 'vorhang' ? [TON] : []),
               'Erfinde keine Zahlen, Zitate, Quellen oder Internetadressen.',
               'Antworte als JSON-Objekt:',
               '{ "title" (höchstens 90 Zeichen), "excerpt" (1 bis 2 Sätze, worum es geht),',
@@ -183,6 +185,7 @@ export async function handleAdminContent(request, env, ctx, url, path, method, c
             const system = [
               'Du baust einen bestehenden Artikel der App Weltenbibliothek spürbar aus.',
               'Vertiefe die Gedanken, ergänze Beispiele, behalte Thema und Stil bei. Richtige Umlaute.',
+              ...(world === 'materie' || world === 'vorhang' ? [TON] : []),
               'Erfinde keine Zahlen, Zitate, Quellen oder Internetadressen. Keine Tabellen.',
               'Antworte als JSON-Objekt: { "title", "excerpt", "content" (Markdown), "category", "tags" (Array) }. Deutsch.',
             ].join('\n');

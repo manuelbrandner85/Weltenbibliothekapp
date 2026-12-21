@@ -366,7 +366,7 @@ const Map<String, List<SkillDefinition>> worldSkillDefinitions = {
         world: 'materie'),
     SkillDefinition(
         key: 'faktencheck_1',
-        nameDe: 'Faktencheck',
+        nameDe: 'Quellenlage',
         descriptionDe: 'Behauptungen kritisch prüfen',
         iconEmoji: '✅',
         world: 'materie',
@@ -639,9 +639,9 @@ const List<Map<String, String>> _destinyCardPool = [
   },
   {
     'type': 'challenge',
-    'title': 'Faktencheck-Duell',
+    'title': 'Quellen-Duell',
     'message':
-        'Überprüfe eine populäre Behauptung mit dem Faktencheck-Tool. Teile das Ergebnis. +30 XP.'
+        'Überprüfe eine populäre Behauptung mit „Stimmt das?“. Teile das Ergebnis. +30 XP.'
   },
   {
     'type': 'challenge',

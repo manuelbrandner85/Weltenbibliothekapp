@@ -1,6 +1,7 @@
 import { frageKis } from '../lib/ki-kette.js';
 import { fundstellenBlock, wissenKontext } from '../lib/wissen.js';
 import { wegAusBody, wegBlock } from '../lib/mentor-weg.js';
+import { TON } from '../lib/ton.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
 
@@ -163,6 +164,7 @@ Empfehle immer weiterführende Quellen und Bücher.`,
             (kontext.text ? `\nInhalt der Seite:\n${kontext.text}` : '') +
             '\nBeziehe dich darauf, wenn die Frage dazu passt.';
         }
+        if (world === 'materie' || world === 'vorhang') systemFull += `\n\n${TON}`;
         systemFull += wegBlock(weg);
         if (fundstellen.length) {
           systemFull += `\n\nFundstellen aus der Weltenbibliothek:\n${fundstellenBlock(fundstellen, 500)}` +
@@ -285,7 +287,8 @@ Antworte in exakt diesem JSON-Format:
   "verdict": "Wahr|Teilweise wahr|Falsch|Unbewiesen|Irreführend|Umstritten",
   "explanation": "Detaillierte Erklärung (3-5 Sätze)",
   "sources": [{"claim": "...", "source": "...", "rating": "...", "url": ""}]
-}`;
+}
+Das "verdict" bleibt ehrlich. Für die "explanation" gilt: ${TON}`;
 
           const aiReply = (await frageKis(env, [{ role: 'user', content: fcPrompt }], { maxTokens: 800, temperature: 0.3, privat: true })).wert || '';
 

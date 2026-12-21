@@ -277,7 +277,7 @@ const _qJsWare = AktenQuelle(
 );
 
 const _qJsErz = AktenQuelle(
-  'Wikipedia (englisch): Erzählungen über eine Verschwörung der Jesuiten',
+  'Wikipedia (englisch): Erzählungen über ein Komplott der Jesuiten',
   'https://en.wikipedia.org/wiki/Jesuit_conspiracy_theories',
 );
 
@@ -870,7 +870,7 @@ const geheimbuendeBereich = AktenBereich(
         ),
         AktenAbschnitt(
           'Eine Fälschung und ihr Prozess',
-          'Die NS-Propaganda behauptete eine Verschwörung von Juden und '
+          'Die NS-Propaganda behauptete ein Komplott von Juden und '
               'Freimaurern und stützte sich auf die „Protokolle der Weisen von '
               'Zion“. Jüdische Gemeinden klagten in Bern gegen Verbreiter der '
               'Schrift. Der Richter Walter Meyer stufte sie 1935 als Fälschung '
@@ -1186,7 +1186,7 @@ const geheimbuendeBereich = AktenBereich(
           'der die Ziele kamen. Im „Plan der demokratischen Wiedergeburt“ '
           'ging es um Einfluss auf Medien, Gewerkschaften und Verfassung. '
           'Das Gericht in Rom sprach die Angeklagten zwischen 1994 und 1996 '
-          'vom Vorwurf der Verschwörung gegen den Staat frei.',
+          'vom Vorwurf des Komplotts gegen den Staat frei.',
       titelbild: AktenBild(
         datei: 'akten/geheimbuende_12.webp',
         breite: 864,

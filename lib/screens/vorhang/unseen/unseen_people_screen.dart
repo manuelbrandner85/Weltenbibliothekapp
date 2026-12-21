@@ -522,8 +522,9 @@ class _AskArchiveScreenState extends State<AskArchiveScreen> {
       systemPrompt: 'Beantworte die Frage klar und direkt in höchstens fünf '
           'einfachen deutschen Sätzen und nur mit den Einträgen. Weiche nicht '
           'aus, auch wenn die Frage unbequem ist: Sag zuerst die Antwort, '
-          'dann was dafür spricht und was dagegen spricht. Trenne Belegtes '
-          'von Behauptetem und sag, wer etwas behauptet. Erfinde nichts. '
+          'dann die verborgene Seite und wer sie vertritt, dann die '
+          'offizielle Version. Belehre nicht. Stelle Unbewiesenes nie als '
+          'Tatsache hin. Erfinde nichts. '
           'Passen die Einträge nicht zur Frage, antworte: Dazu steht nichts '
           'im Archiv.',
       maxTokens: 380,

@@ -1613,7 +1613,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                   SkandaleCard(items: s.skandale, loading: s.skandaleLoading),
                   items: s.skandale, loading: s.skandaleLoading),
               KbSource(
-                  'Faktenchecks',
+                  'Quellenlage',
                   FactCheckCard(
                       checks: s.factChecks, loading: s.factCheckLoading),
                   items: s.factChecks,
@@ -1790,7 +1790,7 @@ class _KaninchenbauScreenState extends State<KaninchenbauScreen> {
                       icon: Icons.travel_explore,
                       label: 'Tiefer graben',
                       sub:
-                          'Originalquellen, Widersprüche, Gegenseite, Geldgeber',
+                          'Originalquellen, Widersprüche, andere Seite, Geldgeber',
                       onTap: () => Navigator.push<void>(
                         context,
                         MaterialPageRoute(

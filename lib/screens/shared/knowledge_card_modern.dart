@@ -316,7 +316,7 @@ class KnowledgeCardModern extends StatelessWidget {
   String _getCategoryName(String category) {
     switch (category.toLowerCase()) {
       case 'conspiracy':
-        return 'Verschwörung';
+        return 'Verborgene Hintergründe';
       case 'research':
         return 'Forschung';
       case 'forbidden_knowledge':

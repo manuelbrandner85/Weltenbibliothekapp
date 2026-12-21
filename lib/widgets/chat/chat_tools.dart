@@ -38,7 +38,7 @@ class _Tool {
 final _tools = <String, List<_Tool>>{
   'materie': [
     const _Tool(Icons.fact_check, 'Stimmt das?',
-        'Behauptung oder Link mit Faktenchecks vergleichen', _claim),
+        'Behauptung oder Link mit veröffentlichten Prüfungen vergleichen', _claim),
     const _Tool(Icons.public, 'Die Welt heute',
         'Eine aktuelle Meldung mit Quelle teilen', _news),
     const _Tool(Icons.location_on, 'Ort auf der Karte',

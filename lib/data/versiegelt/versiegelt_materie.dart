@@ -210,7 +210,7 @@ const versiegeltMaterie = <VersiegelteAkte>[
     zeit: '1586',
     kurz:
         'Ein Geheimschreiber hängte an einen Brief der schottischen Königin ein '
-        'paar Zeilen an. Sie sollten Verschwörer verraten.',
+        'paar Zeilen an. Sie sollten die Beteiligten verraten.',
     erzaehlt:
         'Oft heißt es, der ganze Brief Maria Stuarts sei gefälscht gewesen '
         'und sie sei unschuldig gestorben.',
@@ -254,7 +254,7 @@ const versiegeltMaterie = <VersiegelteAkte>[
     ],
     originale: [
       OriginalWerk(
-        titel: 'Maria Stuart und die Babington-Verschwörung, Quellenband',
+        titel: 'Maria Stuart und das Babington-Komplott, Quellenband',
         herkunft: 'archive.org, gemeinfrei',
         url: 'https://archive.org/details/maryqueenofscots00polluoft',
         manifest:
@@ -265,7 +265,7 @@ const versiegeltMaterie = <VersiegelteAkte>[
       ),
     ],
     quellen: [
-      AktenQuelle('Wikipedia über die Babington-Verschwörung (englisch)',
+      AktenQuelle('Wikipedia über das Babington-Komplott (englisch)',
           'https://en.wikipedia.org/wiki/Babington_Plot'),
     ],
   ),

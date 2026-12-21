@@ -279,12 +279,12 @@ class FundDeutungBlock extends StatelessWidget {
                   color: Colors.white,
                   fontSize: 17,
                   fontWeight: FontWeight.w600)),
-          Text(d.stand,
+          Text('Quellenlage: ${d.stand}',
               style: TextStyle(color: fundAkzent(context), fontSize: 14)),
           const SizedBox(height: 4),
           Text('Dafür: ${d.dafuer}', style: fundText),
           const SizedBox(height: 4),
-          Text('Dagegen: ${d.dagegen}', style: fundText),
+          Text('Die andere Seite: ${d.dagegen}', style: fundText),
         ]),
       );
 }

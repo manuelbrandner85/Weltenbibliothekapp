@@ -1,4 +1,4 @@
-/// ✅ FAKTEN-CHECK — Aggregierte Fact-Checks von Snopes/Politifact/Correctiv etc.
+/// Quellenlage — Aggregierte Fact-Checks von Snopes/Politifact/Correctiv etc.
 ///
 /// Quelle: Google Fact Check Tools API (mit Key) oder Fallback-Such-Links.
 library;
@@ -7,6 +7,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../../services/claim_check.dart';
 import '../models/thread.dart';
 import '../widgets/kb_design.dart';
 import '../widgets/kb_result_list.dart';
@@ -36,7 +37,7 @@ class FactCheckCard extends StatelessWidget {
               const Icon(Icons.fact_check, color: Color(0xFF66BB6A), size: 18),
               const SizedBox(width: 8),
               const Text(
-                'Fakten-Check',
+                'Quellenlage',
                 style: TextStyle(
                   color: Colors.white70,
                   fontSize: 14,
@@ -48,7 +49,7 @@ class FactCheckCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Was sagen die Fact-Checker?',
+            'Was Prüfredaktionen dazu schreiben',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
@@ -85,13 +86,14 @@ class FactCheckCard extends StatelessWidget {
   Widget _buildEmpty() => Padding(
         padding: const EdgeInsets.all(20),
         child: WBEmptyText(
-          'Keine Fact-Checks gefunden.',
+          'Keine Prüfungen gefunden.',
           style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
         ),
       );
 
   Widget _buildCheck(BuildContext context, FactCheck c) {
-    final color = _verdictColor(c.verdict);
+    final color = _verdictColor(c);
+    final label = verdictLabel(c.verdict, claim: c.claim);
     return InkWell(
       onTap: c.url == null ? null : () => _open(c.url!),
       borderRadius: BorderRadius.circular(KbDesign.radiusSm),
@@ -120,7 +122,7 @@ class FactCheckCard extends StatelessWidget {
                     color: color.withValues(alpha: 0.18),
                   ),
                   child: Text(
-                    c.verdict,
+                    label,
                     style: TextStyle(
                       color: color,
                       fontSize: 12,
@@ -153,6 +155,16 @@ class FactCheckCard extends StatelessWidget {
                 height: 1.3,
               ),
             ),
+            if (label != c.verdict) ...[
+              const SizedBox(height: 4),
+              Text(
+                'Im Wortlaut: „${c.verdict}“',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.6),
+                  fontSize: 14,
+                ),
+              ),
+            ],
             if (c.claimant != null && c.claimant!.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(
@@ -170,21 +182,14 @@ class FactCheckCard extends StatelessWidget {
     );
   }
 
-  Color _verdictColor(String verdict) {
-    final v = verdict.toLowerCase();
-    if (v.contains('false') || v.contains('falsch') || v.contains('wrong')) {
-      return const Color(0xFFEF5350);
-    }
-    if (v.contains('true') || v.contains('wahr') || v.contains('correct')) {
-      return const Color(0xFF66BB6A);
-    }
-    if (v.contains('mixed') ||
-        v.contains('partly') ||
-        v.contains('teilweise')) {
-      return const Color(0xFFFFB74D);
-    }
-    return const Color(0xFF42A5F5);
-  }
+  // Red only where a clear warning is needed (health, hate).
+  Color _verdictColor(FactCheck c) => switch (verdictSide(c.verdict)) {
+        1 => const Color(0xFF66BB6A),
+        -1 => brauchtKlareWarnung(c.claim)
+            ? const Color(0xFFEF5350)
+            : const Color(0xFF42A5F5),
+        _ => const Color(0xFFFFB74D),
+      };
 
   Future<void> _open(String url) async {
     HapticFeedback.lightImpact();

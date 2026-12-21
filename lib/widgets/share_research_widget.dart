@@ -401,7 +401,7 @@ class ShareResearchWidget extends StatelessWidget {
 
     buffer.writeln('═' * 40);
     buffer.writeln('Erstellt mit Weltenbibliothek v7.5');
-    buffer.writeln('Alternative Narrative & Verschwörungstheorien');
+    buffer.writeln('Andere Versionen und verborgene Hintergründe');
 
     return buffer.toString();
   }

@@ -140,7 +140,7 @@ class VorhangSymbolsService {
       meanings: [
         'Göttliche Vorsehung und Allwissenheit',
         'Wachsamkeit und Schutz',
-        'In Verschwörungs-Narrativen: verborgene Kontrolle / Überwachung',
+        'In der anderen Version: verborgene Kontrolle / Überwachung',
       ],
       origin:
           'Christliche Ikonografie (Auge der Vorsehung, 17. Jh.). Auf dem Siegel '

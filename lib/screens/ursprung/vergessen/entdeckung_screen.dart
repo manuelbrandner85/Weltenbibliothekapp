@@ -110,7 +110,7 @@ class _EntdeckungRatenScreenState extends State<EntdeckungRatenScreen> {
             style: FilledButton.styleFrom(minimumSize: const Size(140, 52)),
             onPressed: () => _rate(false),
             icon: const Icon(Icons.cancel_outlined, size: 19),
-            label: const Text('Widerlegt'),
+            label: const Text('Verworfen'),
           ),
         ]),
       ] else ...[
@@ -118,7 +118,8 @@ class _EntdeckungRatenScreenState extends State<EntdeckungRatenScreen> {
           liveRegion: true,
           child: Text(
             '${wahl == wahr ? 'Richtig.' : 'Nein.'} '
-            '${wahr ? 'Sie wurde bestätigt.' : 'Sie wurde widerlegt.'}',
+            'Spätere Nachprüfungen haben sie '
+            '${wahr ? '' : 'nicht '}bestätigt.',
             style: TextStyle(
                 color: akzent, fontSize: 20, fontWeight: FontWeight.w600),
           ),
@@ -168,9 +169,10 @@ class EntdeckungListeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FundListeScreen(
-        titel: 'Bestätigt oder widerlegt',
+        titel: 'Bestätigt oder verworfen',
         einleitung: 'Erst die Ideen, die verlacht wurden und stimmten. '
-            'Danach die, an die viele glaubten und die falsch waren.',
+            'Danach die, an die viele glaubten und die der Nachprüfung '
+            'nicht standhielten.',
         funde: verworfeneEntdeckungen,
       );
 }

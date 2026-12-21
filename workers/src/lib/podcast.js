@@ -3,6 +3,8 @@
 // The speaker list must match tools/podcast/sprecher.json (the voices the
 // GitHub workflow builds); the test checks that.
 
+import { TON } from './ton.js';
+
 export const PODCAST_WELTEN = ['materie', 'energie', 'vorhang', 'ursprung'];
 export const WELT_NAME = { materie: 'Materie', energie: 'Energie', vorhang: 'Vorhang', ursprung: 'Ursprung' };
 export const SPRECHER = ['Lena', 'Jonas', 'Mira', 'Paul', 'Sophie', 'Ben', 'Clara', 'Felix', 'Hanna', 'Theo', 'Manuel', 'Trendonix'];
@@ -12,7 +14,7 @@ export const EIGENE_STIMMEN = ['Manuel', 'Trendonix'];
 export const FORMATE = {
   gespraech: 'ein lockeres Zwiegespräch, in dem sich die Sprecher Fragen stellen und abwechselnd erklären',
   interview: 'ein Interview: die erste Person fragt, die anderen antworten als gut vorbereitete Kenner',
-  pro_contra: 'ein faires Pro und Contra: eine Seite stellt die Behauptungen vor, die andere die Gegenbelege, am Ende eine ruhige Einordnung',
+  pro_contra: 'ein faires Pro und Contra: eine Seite erzählt die andere Version und wer sie vertritt, die andere die offizielle Version, am Ende eine ruhige Einordnung',
   nachrichten: 'eine ruhige Nachrichtensendung mit kurzen Meldungen und einer kurzen Einordnung je Meldung',
   erzaehlung: 'eine ruhige Erzählung von einer einzigen Person, die die Hörer direkt anspricht und Schritt für Schritt erklärt',
 };
@@ -106,8 +108,9 @@ export function baueSkriptAnfrage({ welt, thema, folge, format, minuten, ton, sp
     'staunen („Oh, wirklich?“), werden ernst oder nachdenklich („Hm, das ist schwierig.“), wenn es passt; nicht übertrieben.',
     'Schreib hinter den Namen in eckigen Klammern das Gefühl der Zeile, eines von: ' + GEFUEHLE.join(', ') + '.',
     'Setz jedes englische Wort und jeden englischen Namen in «» (zum Beispiel «Deep State», «Area 51»), deutsche Wörter nie.',
-    'Halte dich an die Quellen. Erfinde keine Zitate, Zahlen oder Namen. Was unsicher oder umstritten ist, sag ehrlich so.',
-    'Stelle Behauptungen als Behauptungen dar und nenne, was dafür und was dagegen spricht. Keine Urteile über Gruppen von Menschen.',
+    'Halte dich an die Quellen. Erfinde keine Zitate, Zahlen oder Namen. Was unsicher ist, sag ehrlich so.',
+    TON,
+    'Keine Urteile über Gruppen von Menschen.',
   ].join(' ');
   const user = [
     `Format: ${FORMATE[format] || FORMATE.gespraech}.`,

@@ -398,11 +398,12 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
         _error('widersprueche'),
 
         // Counter side.
-        const RtHeading(Icons.balance, 'Gegenseite',
-            sub: 'Das stärkste Gegenargument, nur aus den Quellen.'),
+        const RtHeading(Icons.balance, 'Die andere Seite',
+            sub: 'Was am stärksten dagegen vorgebracht wird, nur aus den '
+                'Quellen.'),
         if (_counter == null)
           RtLoadButton(
-            label: 'Gegenseite zeigen',
+            label: 'Die andere Seite zeigen',
             busy: _busy.contains('gegenseite'),
             onPressed: () => _run('gegenseite', () async {
               final topic = _topic;
@@ -548,7 +549,7 @@ class _TieferGrabenScreenState extends State<TieferGrabenScreen> {
     if (c.isEmpty) {
       return Text(
           c.note.isEmpty
-              ? 'In den gefundenen Quellen steht keine Gegenposition.'
+              ? 'In den gefundenen Quellen steht keine andere Seite.'
               : c.note,
           style: rtGrey);
     }

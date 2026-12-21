@@ -277,7 +277,7 @@ const symbolGruppen = <SymbolGruppe>[
   ),
   SymbolGruppe(
     'verschwoerung',
-    'Verschwörungserzählungen',
+    'Verborgene Hintergründe',
     symboleVerschwoerung,
     icon: Icons.visibility_off_outlined,
     asset: 'assets/images/icons3d/cab_ufo.webp',

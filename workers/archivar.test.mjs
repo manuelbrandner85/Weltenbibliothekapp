@@ -93,10 +93,12 @@ test('answers are kept per title, page and question', async () => {
 test('uncomfortable questions get a plain answer with both sides', async () => {
   const p = archivarPrompt({ titel: 'A', seite: 1, frage: 'War das Folter?' });
   assert.match(p, /ohne auszuweichen/);
-  assert.match(p, /dagegen spricht/);
+  assert.match(p, /beide Seiten/);
+  assert.match(p, /offizielle Version/);
   const { ASK_MODES } = await import('./src/routes/ai.js');
   assert.match(ASK_MODES.archiv, /Weiche nicht aus/);
-  assert.match(ASK_MODES.archiv, /dafür spricht und was dagegen spricht/);
+  assert.match(ASK_MODES.archiv, /verborgene Seite.*wer das vertritt.*offizielle Version/);
+  assert.match(ASK_MODES.archiv, /Unbewiesenes nie als Tatsache/);
   assert.doesNotMatch(ASK_MODES.archiv, /kein Urteil/);
   assert.match(ASK_MODES.archiv, /Erfinde nichts/);
 });

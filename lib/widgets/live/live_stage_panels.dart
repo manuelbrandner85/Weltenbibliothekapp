@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../config/wb_design.dart';
+import '../../services/claim_check.dart' show quellenlageZeile;
 import '../../services/live_room.dart' show liveRoomLabel, worldNames;
 import '../../services/live_stage.dart';
 import '../../services/live_stage_service.dart';
@@ -180,12 +181,11 @@ class LiveStageCards extends StatelessWidget {
             cards.add(_Card(
               accent: _gold,
               icon: Icons.fact_check_rounded,
-              title: 'Faktencheck: ${f.claim}',
+              title: 'Quellenlage: ${f.claim}',
               body: [
                 f.summary,
                 if (f.publisher.isNotEmpty)
-                  'Geprüft von ${f.publisher}'
-                      '${f.verdict.isEmpty ? '' : ': ${f.verdict}'}',
+                  quellenlageZeile(f.publisher, f.verdict, claim: f.claim),
               ].join('\n'),
               actions: [
                 if (f.url != null)
@@ -891,7 +891,7 @@ class _LiveControlRoomState extends State<LiveControlRoom> {
                   ),
                   ActionChip(
                     avatar: const Icon(Icons.fact_check_rounded, size: 18),
-                    label: const Text('Faktencheck einblenden'),
+                    label: const Text('Quellenlage einblenden'),
                     onPressed: () => widget.onOpenTool?.call('fakten'),
                   ),
                   ActionChip(
