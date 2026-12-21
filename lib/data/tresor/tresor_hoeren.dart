@@ -142,8 +142,7 @@ List<TresorHoerTeil> tresorHoerfassung(
       final satz = <String>[
         if (s.teil == 'andere') 'Die andere Version.',
         if (s.teil == 'offiziell') 'Die offizielle Version.',
-        if (s.teil == 'nachricht')
-          '${tresorFormen[s.form] ?? 'Nachricht'}.',
+        if (s.teil == 'nachricht') '${tresorFormen[s.form] ?? 'Nachricht'}.',
         _satz(s.titel),
         if (s.wert.isNotEmpty) _satz(s.wert),
         if (s.von.isNotEmpty) 'Von ${_satz(s.von)}',

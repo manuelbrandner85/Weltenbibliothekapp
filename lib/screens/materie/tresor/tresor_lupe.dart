@@ -192,8 +192,8 @@ class TresorVorherNachher extends StatelessWidget {
                 child: CircleAvatar(
                   radius: 20,
                   backgroundColor: Color(0xFFEBBE3A),
-                  child: Icon(Icons.swap_horiz_rounded,
-                      color: Color(0xFF1A140D)),
+                  child:
+                      Icon(Icons.swap_horiz_rounded, color: Color(0xFF1A140D)),
                 ),
               ),
             ),

@@ -82,8 +82,8 @@ void main() {
 
     test('the newer of two overlapping marks lies on top', () {
       final alt = _marke('alt', zitat: 'Der Plan', zeit: DateTime(2026));
-      final neu = _marke('neu',
-          start: 4, zitat: 'Plan liegt', zeit: DateTime(2026, 2));
+      final neu =
+          _marke('neu', start: 4, zitat: 'Plan liegt', zeit: DateTime(2026, 2));
       final l = tresorTextLaeufe('Der Plan liegt vor.', [neu, alt]);
       expect(l.map((x) => '${x.text}|${x.marke?.id}'),
           ['Der |alt', 'Plan liegt|neu', ' vor.|null']);
@@ -104,7 +104,9 @@ void main() {
         _marke('k0', akte: 'b', ort: 'kapitel:A', start: 1),
         _marke('a', akte: 'a'),
         _marke('kurz', akte: 'b'),
-      ], titel: const {'b': 'Aal'});
+      ], titel: const {
+        'b': 'Aal'
+      });
       expect(g.map((x) => x.titel), ['Aal', 'Akte a']);
       expect(g.first.marken.map((m) => m.id), ['kurz', 'k0', 'k', 's']);
       final export = tresorHeftExport([_marke('1').mit(notiz: ' x ')]);
@@ -205,8 +207,12 @@ void main() {
     test('the spoken file has everything in order', () {
       final teile = tresorHoerfassung(_akte, const [
         TresorStueck(
-            id: 'm', teil: 'nachricht', titel: 'Memo', text: 'Inhalt.',
-            form: 'brief', von: 'Lemnitzer'),
+            id: 'm',
+            teil: 'nachricht',
+            titel: 'Memo',
+            text: 'Inhalt.',
+            form: 'brief',
+            von: 'Lemnitzer'),
         TresorStueck(id: 'f', teil: 'frage', titel: 'Warum?', text: 'Offen'),
       ]);
       expect(teile.map((t) => t.titel), [

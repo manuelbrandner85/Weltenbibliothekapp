@@ -305,8 +305,8 @@ class _TresorScreenState extends State<TresorScreen> {
               context, TresorFolgenScreen(akten: alle, service: s))),
       TresorWerkzeug(Icons.menu_book_rounded, 'Mein Ermittlungsheft',
           'Deine Markierungen und Notizen',
-          onTap: () => verborgenGeh(
-              context, TresorHeftScreen(akten: alle, service: s))),
+          onTap: () =>
+              verborgenGeh(context, TresorHeftScreen(akten: alle, service: s))),
     ];
     return LayoutBuilder(builder: (context, c) {
       final spalten = c.maxWidth > 560 ? 4 : 2;

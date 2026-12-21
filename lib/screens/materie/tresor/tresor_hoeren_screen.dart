@@ -91,15 +91,14 @@ class _TresorHoerenScreenState extends State<TresorHoerenScreen> {
     if (widget.vorschau) return;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setStringList(
-          _merkSchluessel, ['$_teil', '$_stueck', '$_tempo']);
+      await prefs
+          .setStringList(_merkSchluessel, ['$_teil', '$_stueck', '$_tempo']);
     } catch (_) {
       // Only the place to go on from is lost.
     }
   }
 
-  RuheStimme get _s =>
-      _stimme ??= RuheStimme(tempo: tresorStimmTempo(_tempo));
+  RuheStimme get _s => _stimme ??= RuheStimme(tempo: tresorStimmTempo(_tempo));
 
   Future<void> _lauf() async {
     final runde = ++_runde;
@@ -194,11 +193,11 @@ class _TresorHoerenScreenState extends State<TresorHoerenScreen> {
   Widget build(BuildContext context) {
     final e = widget.akte;
     final teil = _teil < _teile.length ? _teile[_teil] : null;
-    final minuten = (_teile.fold<double>(
-                0, (a, t) => a + tresorSprechDauer(t.text)) /
-            60 /
-            _tempo)
-        .ceil();
+    final minuten =
+        (_teile.fold<double>(0, (a, t) => a + tresorSprechDauer(t.text)) /
+                60 /
+                _tempo)
+            .ceil();
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Akte anhören',

@@ -172,8 +172,7 @@ class TresorTextLauf {
 /// Cuts the piece [stueck] into runs. [stueck] stands at [versatz] inside
 /// [quelle], the text the positions of [marken] refer to. Where marks
 /// overlap, the one changed last lies on top.
-List<TresorTextLauf> tresorTextLaeufe(
-    String stueck, List<TresorMarke> marken,
+List<TresorTextLauf> tresorTextLaeufe(String stueck, List<TresorMarke> marken,
     {String? quelle, int versatz = 0}) {
   final ganz = quelle ?? stueck;
   if (stueck.isEmpty) return const [];
@@ -196,8 +195,8 @@ List<TresorTextLauf> tresorTextLaeufe(
   var anfang = 0;
   for (var i = 1; i <= stueck.length; i++) {
     if (i == stueck.length || oben[i] != oben[anfang]) {
-      laeufe.add(TresorTextLauf(
-          stueck.substring(anfang, i), anfang, oben[anfang]));
+      laeufe.add(
+          TresorTextLauf(stueck.substring(anfang, i), anfang, oben[anfang]));
       anfang = i;
     }
   }

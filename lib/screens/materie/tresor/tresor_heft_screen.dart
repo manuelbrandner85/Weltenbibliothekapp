@@ -165,8 +165,7 @@ class _TresorHeftScreenState extends State<TresorHeftScreen> {
           final liste = tresorImFach(stuecke, f);
           final i = liste.indexWhere((s) => s.id == m.ortName);
           if (i >= 0) {
-            verborgenGeh(
-                context, TresorFachScreen(akte, f, stuecke, start: i));
+            verborgenGeh(context, TresorFachScreen(akte, f, stuecke, start: i));
             return;
           }
         }
@@ -174,10 +173,13 @@ class _TresorHeftScreenState extends State<TresorHeftScreen> {
             'Markierung bleibt hier im Heft.');
       case 'kapitel':
         tresorSprung = TresorSprungZiel(akte.id, m.ort, m.start);
-        verborgenGeh(context,
-            TresorAkteScreen(akte, service: widget.service, stufe: TresorStufe.ganz));
+        verborgenGeh(
+            context,
+            TresorAkteScreen(akte,
+                service: widget.service, stufe: TresorStufe.ganz));
       default:
-        final original = m.ortName == 'Im Original' || m.ortName == 'Auf Deutsch';
+        final original =
+            m.ortName == 'Im Original' || m.ortName == 'Auf Deutsch';
         verborgenGeh(
             context,
             TresorAkteScreen(akte,
@@ -208,8 +210,8 @@ class _TresorHeftScreenState extends State<TresorHeftScreen> {
         content: Text('Gespeichert auf dem Handy: $name'),
         action: SnackBarAction(
             label: 'Öffnen',
-            onPressed: () => unawaited(OpenFilex.open(datei.path,
-                type: 'application/pdf'))),
+            onPressed: () =>
+                unawaited(OpenFilex.open(datei.path, type: 'application/pdf'))),
       ));
     } catch (_) {
       messenger.showSnackBar(const SnackBar(
@@ -292,9 +294,8 @@ class _TresorHeftScreenState extends State<TresorHeftScreen> {
                     style:
                         FilledButton.styleFrom(minimumSize: const Size(48, 48)),
                     icon: const Icon(Icons.picture_as_pdf_rounded, size: 18),
-                    label: Text(_druckt
-                        ? 'Wird gespeichert …'
-                        : 'Als PDF speichern'),
+                    label: Text(
+                        _druckt ? 'Wird gespeichert …' : 'Als PDF speichern'),
                   ),
                   OutlinedButton.icon(
                     onPressed: () => unawaited(_teilen()),
@@ -401,7 +402,8 @@ class _TresorHeftScreenState extends State<TresorHeftScreen> {
                       ),
                       IconButton(
                         tooltip: 'Farbe und Notiz ändern',
-                        onPressed: () => unawaited(zeigeTresorMarke(context, m)),
+                        onPressed: () =>
+                            unawaited(zeigeTresorMarke(context, m)),
                         icon: const Icon(Icons.edit_note_rounded,
                             color: Colors.white70),
                       ),

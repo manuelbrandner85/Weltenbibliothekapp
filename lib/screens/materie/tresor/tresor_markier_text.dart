@@ -121,7 +121,8 @@ class _TresorMarkierTextState extends State<TresorMarkierText> {
       buttonItems: [
         if (sel.isValid && !sel.isCollapsed) ...[
           ContextMenuButtonItem(
-              label: 'Markieren', onPressed: () => unawaited(_neu(akte, st, false))),
+              label: 'Markieren',
+              onPressed: () => unawaited(_neu(akte, st, false))),
           ContextMenuButtonItem(
               label: 'Notiz', onPressed: () => unawaited(_neu(akte, st, true))),
         ],
@@ -156,9 +157,8 @@ class _TresorMarkierTextState extends State<TresorMarkierText> {
                     ? null
                     : TextStyle(
                         backgroundColor: tresorMarkFarbe(l.marke!.farbe),
-                        decoration: l.marke!.hatNotiz
-                            ? TextDecoration.underline
-                            : null,
+                        decoration:
+                            l.marke!.hatNotiz ? TextDecoration.underline : null,
                         decorationStyle: TextDecorationStyle.dotted,
                       ),
               ),
@@ -280,7 +280,8 @@ Future<void> zeigeTresorMarke(BuildContext context, TresorMarke marke,
                     unawaited(dienst.setzen(
                         marke.mit(farbe: farbe, notiz: notiz.text.trim())));
                   },
-                  style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                  style:
+                      FilledButton.styleFrom(minimumSize: const Size(48, 48)),
                   icon: const Icon(Icons.check_rounded),
                   label: const Text('Speichern'),
                 ),

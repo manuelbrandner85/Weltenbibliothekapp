@@ -23,7 +23,8 @@ Color _standFarbe(String stand) {
 
 /// The oldest and the newest release of one paper that have a picture of
 /// the page, for the slider; null when there are not two.
-(TresorVersion, TresorVersion)? tresorSchieberPaar(List<TresorVersion> fassungen) {
+(TresorVersion, TresorVersion)? tresorSchieberPaar(
+    List<TresorVersion> fassungen) {
   final mitBild = [
     for (final v in fassungen)
       if (v.hatBild) v,

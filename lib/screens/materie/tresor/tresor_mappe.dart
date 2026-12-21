@@ -542,74 +542,73 @@ class _TresorMappenDeckelState extends State<TresorMappenDeckel>
   Widget build(BuildContext context) {
     final akte = widget.akte;
     return Stack(fit: StackFit.expand, children: [
-        if (akte == null)
-          widget.child
-        else
-          NotificationListener<ScrollMetricsNotification>(
+      if (akte == null)
+        widget.child
+      else
+        NotificationListener<ScrollMetricsNotification>(
+          onNotification: (n) {
+            if (n.depth == 0) _ende(n.metrics);
+            return false;
+          },
+          child: NotificationListener<ScrollUpdateNotification>(
             onNotification: (n) {
               if (n.depth == 0) _ende(n.metrics);
               return false;
             },
-            child: NotificationListener<ScrollUpdateNotification>(
-              onNotification: (n) {
-                if (n.depth == 0) _ende(n.metrics);
-                return false;
-              },
-              child: TresorAkteBezug(akte: akte, child: widget.child),
+            child: TresorAkteBezug(akte: akte, child: widget.child),
+          ),
+        ),
+      if (akte != null && _auf.isCompleted)
+        Positioned(
+          right: 16,
+          bottom: 16 + MediaQuery.paddingOf(context).bottom,
+          child: AnimatedSlide(
+            offset: _amEnde ? const Offset(0, 2) : Offset.zero,
+            duration: const Duration(milliseconds: 220),
+            child: FloatingActionButton.extended(
+              heroTag: null,
+              onPressed: () => verborgenGeh(context, TresorHoerenScreen(akte)),
+              backgroundColor: verborgenGold,
+              foregroundColor: const Color(0xFF1A140D),
+              icon: const Icon(Icons.headphones),
+              label: const Text('Akte anhören'),
             ),
           ),
-        if (akte != null && _auf.isCompleted)
-          Positioned(
-            right: 16,
-            bottom: 16 + MediaQuery.paddingOf(context).bottom,
-            child: AnimatedSlide(
-              offset: _amEnde ? const Offset(0, 2) : Offset.zero,
-              duration: const Duration(milliseconds: 220),
-              child: FloatingActionButton.extended(
-                heroTag: null,
-                onPressed: () =>
-                    verborgenGeh(context, TresorHoerenScreen(akte)),
-                backgroundColor: verborgenGold,
-                foregroundColor: const Color(0xFF1A140D),
-                icon: const Icon(Icons.headphones),
-                label: const Text('Akte anhören'),
-              ),
-            ),
-          ),
-        if (!_auf.isCompleted)
-          ExcludeSemantics(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => _auf.value = 1,
-              child: AnimatedBuilder(
-                animation: _auf,
-                child: _deckel(),
-                builder: (_, deckel) {
-                  final t = Curves.easeInOutCubic
-                      .transform(((_auf.value - 0.3) / 0.7).clamp(0.0, 1.0));
-                  return Stack(fit: StackFit.expand, children: [
-                    Opacity(
-                      opacity: (1 - t * 1.4).clamp(0.0, 1.0),
-                      child: TresorFlaechenBild(tresorBild('leder')),
-                    ),
-                    Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(18),
-                        child: Transform(
-                          alignment: Alignment.centerLeft,
-                          transform: Matrix4.identity()
-                            ..setEntry(3, 2, 0.0009)
-                            ..rotateY(t * math.pi / 2),
-                          child: deckel,
-                        ),
+        ),
+      if (!_auf.isCompleted)
+        ExcludeSemantics(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _auf.value = 1,
+            child: AnimatedBuilder(
+              animation: _auf,
+              child: _deckel(),
+              builder: (_, deckel) {
+                final t = Curves.easeInOutCubic
+                    .transform(((_auf.value - 0.3) / 0.7).clamp(0.0, 1.0));
+                return Stack(fit: StackFit.expand, children: [
+                  Opacity(
+                    opacity: (1 - t * 1.4).clamp(0.0, 1.0),
+                    child: TresorFlaechenBild(tresorBild('leder')),
+                  ),
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Transform(
+                        alignment: Alignment.centerLeft,
+                        transform: Matrix4.identity()
+                          ..setEntry(3, 2, 0.0009)
+                          ..rotateY(t * math.pi / 2),
+                        child: deckel,
                       ),
                     ),
-                  ]);
-                },
-              ),
+                  ),
+                ]);
+              },
             ),
           ),
-      ]);
+        ),
+    ]);
   }
 
   void _ende(ScrollMetrics m) {

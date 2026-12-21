@@ -74,7 +74,9 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
   /// Length of the tape: from the player, or estimated from the text.
   double get _dauer {
     final p = _player;
-    if (p != null && p.value.isInitialized && p.value.duration > Duration.zero) {
+    if (p != null &&
+        p.value.isInitialized &&
+        p.value.duration > Duration.zero) {
       return p.value.duration.inMilliseconds / 1000;
     }
     return tresorDauerSchaetzung(_teile);
@@ -288,8 +290,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
           TextSpan(
               text: text.substring(von, bis),
               style: const TextStyle(
-                  color: Color(0xFF1A140D),
-                  backgroundColor: verborgenGold)),
+                  color: Color(0xFF1A140D), backgroundColor: verborgenGold)),
           TextSpan(text: text.substring(bis)),
         ]),
         style: stil);
@@ -306,9 +307,8 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
       pegel: _pegel,
       anteil: dauer <= 0 ? 0 : (_sekunde / dauer).clamp(0.0, 1.0).toDouble(),
       dauer: dauer,
-      onSprung: bereit || !widget.abspielen
-          ? (a) => _springeZu(a * dauer)
-          : null,
+      onSprung:
+          bereit || !widget.abspielen ? (a) => _springeZu(a * dauer) : null,
     );
   }
 
@@ -362,19 +362,19 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
         if (_teile.isNotEmpty)
           Expanded(child: _band(bereit))
         else
-        Expanded(
-          child: Slider(
-            value: dauer <= 0 ? 0 : _sekunde.clamp(0, dauer).toDouble(),
-            max: dauer <= 0 ? 1 : dauer,
-            onChanged: !bereit
-                ? null
-                : (v) {
-                    setState(() => _sekunde = v);
-                    unawaited(
-                        p.seekTo(Duration(milliseconds: (v * 1000).round())));
-                  },
+          Expanded(
+            child: Slider(
+              value: dauer <= 0 ? 0 : _sekunde.clamp(0, dauer).toDouble(),
+              max: dauer <= 0 ? 1 : dauer,
+              onChanged: !bereit
+                  ? null
+                  : (v) {
+                      setState(() => _sekunde = v);
+                      unawaited(
+                          p.seekTo(Duration(milliseconds: (v * 1000).round())));
+                    },
+            ),
           ),
-        ),
         Text(
             dauer <= 0
                 ? (_teile.isEmpty ? '' : tresorZeitText(_dauer))
@@ -454,7 +454,9 @@ class _Band extends CustomPainter {
       canvas.drawRRect(r, (i + 0.5) / pegel.length <= anteil ? gold : grau);
     }
     final kx = anteil * size.width;
-    canvas.drawLine(Offset(kx, 0), Offset(kx, size.height),
+    canvas.drawLine(
+        Offset(kx, 0),
+        Offset(kx, size.height),
         Paint()
           ..color = Colors.white
           ..strokeWidth = 2);
