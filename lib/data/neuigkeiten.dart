@@ -11,6 +11,54 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-21-04",
+      "titel": "Neue Akten",
+      "items": [
+        {
+          "titel": "Erst geleugnet, dann bestätigt",
+          "was": "21 Fälle, die Regierungen und Firmen abstritten und später selbst zugaben. Mit Datum, Papieren und Bildern.",
+          "wo": "Vorhang, Akten",
+          "foto": "materie_faelle"
+        },
+        {
+          "titel": "Schattenregierung und Eliten-Treffen",
+          "was": "Gladio, Bilderberg, Bohemian Grove und die Netze im Hintergrund. Dazu 11. September und Gedankenkontrolle.",
+          "wo": "Vorhang, Akten",
+          "foto": "vorhang_lobby"
+        },
+        {
+          "titel": "Mondlandung, UFO-Bergungen, Geheimtechnik",
+          "was": "Was Zeugen erzählen, was in den Akten steht und welche Fragen offen sind. Verbotene Archäologie findest du im Ursprung.",
+          "wo": "Materie, Akten",
+          "foto": "materie_fluege"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-03",
+      "titel": "24 neue Werkzeuge in der Welt Energie",
+      "items": [
+        {
+          "titel": "Sternenhimmel, Pilgerwege, Lichtkreis",
+          "was": "Halte dein Handy zum Himmel und sieh, was dort steht. Geh von zu Hause aus den Jakobsweg. Zünde ein Licht an, das alle auf der Erde leuchten sehen.",
+          "wo": "Energie, Spirit",
+          "foto": "ursprung_sterne"
+        },
+        {
+          "titel": "Für Körper und Ruhe",
+          "was": "Qigong, Reiki, Druckpunkte, Atem mit Pulsmessung, Ayurveda, Klartraum-Schule und lange Geschichten zum Einschlafen.",
+          "wo": "Energie, Spirit",
+          "foto": "ursprung_atem"
+        },
+        {
+          "titel": "Verborgenes Wissen und Rituale",
+          "was": "Geheime Versuche mit dem Geist, unterdrückte Heilmethoden und 14 Mystiker. Dazu dein Altar, Räuchern, Sigillen und Lenormand-Karten.",
+          "wo": "Energie, Spirit",
+          "foto": "ursprung_gateway"
+        }
+      ]
+    },
+    {
       "id": "2026-12-21-02",
       "titel": "Freunde und Direktnachrichten",
       "items": [

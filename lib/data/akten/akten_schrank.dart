@@ -132,11 +132,6 @@ const _qF118 = AktenQuelle(
   'https://history.state.gov/historicaldocuments/frus1969-76ve14p1/d118',
 );
 
-const _qWpnssm = AktenQuelle(
-  'Wikipedia (englisch): National Security Study Memorandum 200',
-  'https://en.wikipedia.org/wiki/National_Security_Study_Memorandum_200',
-);
-
 const _qNsdm = AktenQuelle(
   'Ford Presidential Library: National Security Decision Memorandum 314, '
       'Abbild',
@@ -404,9 +399,9 @@ const _qVfApsa25 = AktenQuelle(
       '_Articolo%20Vatican%20News_Bilancio%20APSA.pdf',
 );
 
-const _qVfLateran = AktenQuelle(
-  'Wikipedia (englisch): Die Lateranverträge',
-  'https://en.wikipedia.org/wiki/Lateran_Treaty',
+const _qVfLatVertrag = AktenQuelle(
+  'Lateranverträge von 1929, Wortlaut (Vatikan, italienisch)',
+  'https://www.vatican.va/roman_curia/secretariat_state/archivio/documents/rc_seg-st_19290211_patti-lateranensi_it.html',
 );
 
 const _qVfBpb = AktenQuelle(
@@ -1123,7 +1118,7 @@ const aktenSchrankBereich = AktenBereich(
               'empfahl sie, dass Familien im Jahr 2000 weltweit im Schnitt etwa '
               'zwei Kinder haben. Damals lebten 3,9 Milliarden Menschen auf der '
               'Erde, für das Jahr 2000 rechnete die Studie mit 6,4 Milliarden.',
-          quellen: [_qF118, _qWpnssm],
+          quellen: [_qF118],
         ),
         AktenAbschnitt(
           'Was Präsident Ford beschloss',
@@ -1144,13 +1139,13 @@ const aktenSchrankBereich = AktenBereich(
               'Kulturen und Religionen grundsätzlich gestritten wird. Die '
               'Geschichte zeigt, wie Geheimhaltung auch dort Argwohn schafft, wo '
               'der Text weniger enthält als vermutet.',
-          quellen: [_qWpnssm, _qF118],
+          quellen: [_qF118],
         ),
       ],
       frage:
           'Darf ein Staat die Familienplanung in einem anderen Land fördern, '
           'und woran würdest du erkennen, dass die Grenze überschritten ist?',
-      quellen: [_qNssm, _qF118, _qF122, _qNsdm, _qWpnssm],
+      quellen: [_qNssm, _qF118, _qF122, _qNsdm],
     ),
     AktenThema(
       id: 'akten_schrank_rki',
@@ -1758,7 +1753,7 @@ const aktenSchrankBereich = AktenBereich(
               '29 Prozent aus. 2025 lag das laufende Ergebnis bei 22,8 Millionen '
               'Euro, im Jahr davor bei 62,2 Millionen. Den Anteil am gesamten '
               'Häuserbestand Roms nennt der Bericht nicht.',
-          quellen: [_qVfApsa25, _qVfLateran],
+          quellen: [_qVfApsa25, _qVfLatVertrag],
           bilder: [_bAktenSchrank13],
         ),
         AktenAbschnitt(

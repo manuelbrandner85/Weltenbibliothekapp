@@ -102,10 +102,11 @@ class KaninchenbauService {
   }
 
   /// JSON von unserem Server. Wirft, wenn keine Quelle geantwortet hat.
-  Future<Map<String, dynamic>> _workerJson(String path, String topic) async {
+  Future<Map<String, dynamic>> _workerJson(String path, String topic,
+      {String extra = ''}) async {
     final data = await kbGetJson(
       Uri.parse('${ApiConfig.workerUrl}$path'
-          '?topic=${Uri.encodeQueryComponent(topic)}'),
+          '?topic=${Uri.encodeQueryComponent(topic)}$extra'),
       seconds: 40,
     ) as Map<String, dynamic>;
     if (data['unavailable'] == true) {
@@ -121,8 +122,51 @@ class KaninchenbauService {
     return _shared(key, () => _workerJson('/api/kaninchenbau/deep', topic));
   }
 
+  /// Große Medien, andere Stimmen und Archive: je Gruppe ein Abruf, weil der
+  /// Server die Zahl der Quellen je Anfrage klein hält.
+  static const _rssGruppen = {
+    'medien': 'große Medien',
+    'stimmen': 'andere Stimmen',
+    'archive': 'Archive',
+  };
+
   Future<Map<String, dynamic>> _fetchRss(String topic) =>
-      _shared('rss:$topic', () => _workerJson('/api/rss/aggregate', topic));
+      _shared('rss:$topic', () async {
+        final answers = await Future.wait([
+          for (final gruppe in _rssGruppen.keys)
+            _workerJson('/api/rss/aggregate', topic, extra: '&gruppe=$gruppe')
+                .then<Map<String, dynamic>?>((data) => data)
+                .catchError((Object e) {
+              debugPrint('RSS $gruppe: $e');
+              return null;
+            }),
+        ]);
+        return mergeRss(answers);
+      });
+
+  /// Führt die Gruppen zusammen, neueste zuerst. Wirft, wenn keine antwortet.
+  @visibleForTesting
+  static Map<String, dynamic> mergeRss(List<Map<String, dynamic>?> answers) {
+    if (answers.every((a) => a == null)) {
+      throw const KbSourceException('nicht erreichbar');
+    }
+    final items = [
+      for (final a in answers)
+        ...(a?['items'] as List? ?? const []).cast<Map<dynamic, dynamic>>(),
+    ]..sort((a, b) => kbText(b['date']).compareTo(kbText(a['date'])));
+    final namen = _rssGruppen.values.toList();
+    return {
+      'items': items,
+      'total': items.length,
+      'failed': [
+        for (var i = 0; i < answers.length; i++)
+          if (answers[i] == null)
+            namen[i]
+          else
+            ...kbTexts(answers[i]!['failed']),
+      ],
+    };
+  }
 
   // ── Thema -> Wikidata-Eintrag ─────────────────────────────────────────────
   Future<_Entity?> _resolveEntity(String topic) =>
@@ -600,7 +644,8 @@ LIMIT 1000
                 )));
       });
 
-  /// RSS-Aggregator via Worker — 11 Quellen nach Topic gefiltert.
+  /// RSS-Aggregator via Worker: über 20 Quellen in drei Gruppen,
+  /// nach Thema gefiltert.
   Future<List<RssItem>> fetchRssAggregate(String topic) => guardKb(() async {
         final data = await _fetchRss(topic);
         final failed = kbTexts(data['failed']);
@@ -820,8 +865,21 @@ LIMIT 1000
           'freigegebene CIA-Dokumente'),
       KbLink(
           'Suchlink National Security Archive',
-          'https://nsarchive.gwu.edu/search/site/$q',
+          'https://nsarchive.gwu.edu/virtual-reading-room?search_api_fulltext=$q',
           'freigegebene Regierungsdokumente'),
+      KbLink(
+          'Suchlink The Black Vault',
+          'https://www.theblackvault.com/documentarchive/?s=$q',
+          'freigegebene US-Akten nach Thema'),
+      KbLink('Suchlink FBI Vault',
+          'https://vault.fbi.gov/search?SearchableText=$q', 'Akten des FBI'),
+      KbLink('Suchlink MuckRock', 'https://www.muckrock.com/search/?q=$q',
+          'Anfragen an US-Behörden und ihre Antworten'),
+      KbLink(
+          'Suchlink Mary Ferrell Foundation',
+          'https://www.maryferrell.org/search?q=$q',
+          'Akten zu den Morden an John F. Kennedy, Robert F. Kennedy und '
+              'Martin Luther King'),
       KbLink(
           'Suchlink ICIJ Offshore Leaks',
           'https://offshoreleaks.icij.org/search?q=$q&c=&j=',

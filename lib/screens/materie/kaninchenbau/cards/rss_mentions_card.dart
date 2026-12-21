@@ -1,7 +1,7 @@
-/// 📰 ECHTE MEDIEN-MENTIONS — RSS aus 11 Quellen, gefiltert nach Topic.
+/// 📰 ECHTE MEDIEN-MENTIONS — RSS aus über 20 Quellen, gefiltert nach Topic.
 ///
 /// Quelle: Worker /api/rss/aggregate.
-/// Lens-Tags: establishment, alt-left, alt-right, state-russia, wire …
+/// Lens-Tags: establishment, alt, stimmen, archiv, wire …
 library;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -58,7 +58,7 @@ class RssMentionsCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Live-Nachrichten aus 11 Quellen, von Tagesschau bis NachDenkSeiten',
+            'Live aus über 20 Quellen: große Medien, andere Stimmen und Archive',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
@@ -177,20 +177,20 @@ class RssMentionsCard extends StatelessWidget {
   }
 
   Color _lensColor(String lens) {
-    if (lens.contains('alt')) return const Color(0xFFFF7043);
+    if (lens == 'archiv') return const Color(0xFFFFD54F);
+    if (lens == 'stimmen' || lens.contains('alt')) {
+      return const Color(0xFFFF7043);
+    }
     if (lens.contains('state')) return const Color(0xFFEF5350);
     if (lens.contains('wire')) return const Color(0xFF80CBC4);
     return const Color(0xFF90CAF9);
   }
 
   String _lensLabel(String lens) {
-    if (lens.contains('alt-left')) return 'ALT LINKS';
-    if (lens.contains('alt-right')) return 'ALT RECHTS';
-    if (lens.contains('alt')) return 'ALTERNATIV';
-    if (lens.contains('state-russia')) return 'STAATSMEDIEN';
-    if (lens.contains('wire')) return 'NACHRICHTENAGENTUR';
-    if (lens.contains('left')) return 'ESTABLISHMENT LINKS';
-    if (lens.contains('right')) return 'ESTABLISHMENT RECHTS';
-    return 'ESTABLISHMENT';
+    if (lens == 'archiv') return 'Archive';
+    if (lens == 'stimmen' || lens.contains('alt')) return 'Andere Stimmen';
+    if (lens.contains('state-russia')) return 'Staatsmedien';
+    if (lens.contains('wire')) return 'Nachrichtenagentur';
+    return 'Große Medien';
   }
 }

@@ -25,6 +25,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../config/api_config.dart';
 import 'push_preferences_service.dart';
+import 'energie/klartraum_erinnerung.dart';
 import 'sperrfrist_erinnerung.dart';
 import 'neumond_wuensche.dart';
 import 'raunacht_tagebuch.dart';
@@ -346,6 +347,11 @@ class PushNotificationManager with WidgetsBindingObserver {
       await NeumondErinnerung.plane();
     } catch (e) {
       if (kDebugMode) debugPrint('new moon reminder failed: $e');
+    }
+    try {
+      await KlartraumErinnerung.plane();
+    } catch (e) {
+      if (kDebugMode) debugPrint('lucid dream reminder failed: $e');
     }
     try {
       await SperrfristErinnerung.plane();

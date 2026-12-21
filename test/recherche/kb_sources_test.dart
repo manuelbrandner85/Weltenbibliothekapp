@@ -68,6 +68,28 @@ void main() {
     });
   });
 
+  test('Nachrichten: drei Gruppen, neueste zuerst, Ausfall wird genannt', () {
+    final r = KaninchenbauService.mergeRss([
+      {
+        'items': [
+          {'title': 'alt', 'date': '2026-12-01T00:00:00.000Z'},
+        ],
+        'failed': ['Welt'],
+      },
+      null,
+      {
+        'items': [
+          {'title': 'neu', 'date': '2026-12-02T00:00:00.000Z'},
+        ],
+      },
+    ]);
+    expect([for (final i in r['items'] as List) (i as Map)['title']],
+        ['neu', 'alt']);
+    expect(r['failed'], ['Welt', 'andere Stimmen']);
+    expect(() => KaninchenbauService.mergeRss([null, null, null]),
+        throwsA(isA<KbSourceException>()));
+  });
+
   test('Abstimmungen: Stimme, Fraktion und Mandat', () {
     final v = AwVote.fromJson(const {
       'title': 'Reform',

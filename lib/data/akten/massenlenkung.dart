@@ -5,9 +5,9 @@ const _cpCreel = AktenQuelle(
   'https://archive.org/stream/howweadvertameri00creerich/howweadvertameri00creerich_djvu.txt',
 );
 
-const _cpWiki = AktenQuelle(
-  'Wikipedia (englisch): Committee on Public Information',
-  'https://en.wikipedia.org/wiki/Committee_on_Public_Information',
+const _cpNara = AktenQuelle(
+  'US-Nationalarchiv: Akten des Committee on Public Information',
+  'https://www.archives.gov/research/guide-fed-records/groups/063.html',
 );
 
 const _beProp = AktenQuelle(
@@ -131,6 +131,11 @@ const _nuMaier = AktenQuelle(
 const _nuBit = AktenQuelle(
   'Wikipedia (englisch): Behavioural Insights Team',
   'https://en.wikipedia.org/wiki/Behavioural_Insights_Team',
+);
+
+const _nuBitSelbst = AktenQuelle(
+  'Behavioural Insights Team: Unsere Geschichte (englisch)',
+  'https://www.bi.team/our-history/',
 );
 
 const _qHybEu = AktenQuelle(
@@ -312,7 +317,7 @@ const massenlenkungBereich = AktenBereich(
               'Rede.',
           quellen: [
             _cpCreel,
-            _cpWiki,
+            _cpNara,
           ],
           bilder: [
             AktenBild(
@@ -365,7 +370,7 @@ const massenlenkungBereich = AktenBereich(
       frage: 'Ab wann wird aus Aufklärung Werbung, und woran merkst du es?',
       quellen: [
         _cpCreel,
-        _cpWiki,
+        _cpNara,
       ],
     ),
     AktenThema(
@@ -1227,6 +1232,7 @@ const massenlenkungBereich = AktenBereich(
               'gehört sie der Stiftung Nesta. Nach eigenen Angaben hat es mehr '
               'als 1.800 Projekte in vielen Ländern betreut.',
           quellen: [
+            _nuBitSelbst,
             _nuBit,
           ],
         ),

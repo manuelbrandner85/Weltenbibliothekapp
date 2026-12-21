@@ -16,11 +16,6 @@ const _qCampbell = AktenQuelle(
   'https://arxiv.org/abs/1703.00058',
 );
 
-const _qWikiSimulation = AktenQuelle(
-  'Wikipedia, Simulation hypothesis',
-  'https://en.wikipedia.org/wiki/Simulation_hypothesis',
-);
-
 const _qPlatonStaat = AktenQuelle(
   'Platon, Der Staat, Buch 7, Übersetzung Benjamin Jowett, Project Gutenberg',
   'https://www.gutenberg.org/cache/epub/1497/pg1497.txt',
@@ -356,7 +351,7 @@ const bewusstseinBereich = AktenBereich(
       frage:
           'Würde sich an deinem morgigen Tag etwas ändern, wenn du wüsstest, '
           'dass die Welt berechnet ist?',
-      quellen: [_qWikiSimulation],
+      quellen: [_qBostrom, _qBeane, _qCampbell],
     ),
     AktenThema(
       id: 'bewusstsein_hoehle',

@@ -14,7 +14,11 @@ void main() {
     for (final t in titles) {
       final photo = spiritToolPhoto(t);
       expect(photo, isNotNull, reason: t);
-      expect(File(photo!).existsSync(), isTrue, reason: photo);
+      // Newer photos are published with the pages instead of the bundle.
+      final path = photo!.startsWith('pages:')
+          ? photo.replaceFirst('pages:', 'pages_extra/')
+          : photo;
+      expect(File(path).existsSync(), isTrue, reason: path);
     }
     expect(kSpiritToolPhotos.values.toSet(), hasLength(titles.length));
   });

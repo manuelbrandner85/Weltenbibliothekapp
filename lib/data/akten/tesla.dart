@@ -85,6 +85,11 @@ const _qWkisa = AktenQuelle(
   'https://en.wikipedia.org/wiki/Invention_Secrecy_Act',
 );
 
+const _qFr2012 = AktenQuelle(
+  'US-Patentamt im Federal Register, 20. April 2012',
+  'https://www.govinfo.gov/content/pkg/FR-2012-04-20/html/2012-9503.htm',
+);
+
 const _qUsc = AktenQuelle(
   'US-Gesetz, Titel 35, Paragraf 181',
   'https://www.law.cornell.edu/uscode/text/35/181',
@@ -887,7 +892,7 @@ const teslaBereich = AktenBereich(
               'teilweise zu. Am 1. Dezember 2015 endete der Fall mit einem '
               'Vergleich über 63.000 Dollar. Ihr Fall zeigt beides: Die Sperre '
               'gibt es, und man kann sich vor Gericht dagegen wehren.',
-          quellen: [_qFas, _qWkisa],
+          quellen: [_qFas],
         ),
         AktenAbschnitt(
           'Geht es um Energie',
@@ -899,7 +904,7 @@ const teslaBereich = AktenBereich(
               'der eine Maschine mit mehr Abgabe als Aufnahme von Energie '
               'beschreibt. Ausschließen lässt sich über geheime Akten naturgemäß '
               'nichts.',
-          quellen: [_qUsc, _qWkisa],
+          quellen: [_qUsc, _qFr2012],
         ),
       ],
       frage: 'Wie viel Geheimhaltung würdest du einem Staat bei Erfindungen '

@@ -82,10 +82,9 @@ const _qGg146 = AktenQuelle(
   'https://www.gesetze-im-internet.de/gg/art_146.html',
 );
 
-const _qWdart23 = AktenQuelle(
-  'Wikipedia: Artikel 23 des Grundgesetzes',
-  'https://de.wikipedia.org/wiki/Artikel_23_des_Grundgesetzes_f%C3%BCr_die_Bu'
-      'ndesrepublik_Deutschland',
+const _qEinigung1 = AktenQuelle(
+  'Einigungsvertrag, Artikel 1',
+  'https://www.gesetze-im-internet.de/einigvtr/art_1.html',
 );
 
 const _qZweiv = AktenQuelle(
@@ -619,7 +618,7 @@ const rechtBereich = AktenBereich(
               'bedauert, vertritt eine politische Meinung, die jeder haben darf. '
               'Man kann sie mit Petitionen, Wahlen und Parteien verfolgen. An der '
               'Gültigkeit eines Bescheids ändert sie nichts.',
-          quellen: [_qGg146, _qWdart23, _qZweiv],
+          quellen: [_qGg146, _qEinigung1, _qZweiv],
         ),
       ],
       frage: 'Würdest du über eine neue Verfassung abstimmen wollen, und was '

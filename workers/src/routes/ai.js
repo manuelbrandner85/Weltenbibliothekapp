@@ -6,6 +6,35 @@ import { rateLimitKey } from '../../media.mjs';
 
 export const ASK_MAX_CHARS = 12000;
 
+// Pictures of /api/crystal/identify other than stones.
+const FORMEN_BILD = {
+  kaffeesatz: 'the inside of a cup or a saucer with coffee grounds or tea leaves',
+  wachs: 'a piece of wax or metal that was poured into cold water and hardened',
+};
+
+export function formenPrompt(art) {
+  return `The photo shows ${FORMEN_BILD[art]}. Like finding pictures in clouds, name up to 6 things the shapes resemble `
+    + '(animals, plants, objects, signs). Reply ONLY with JSON: {"formen": [{"name": "...", "x": 0.0-1.0, "y": 0.0-1.0}]}. '
+    + 'name: one simple German noun in the singular, e.g. "Vogel", "Herz", "Baum". x and y: centre of the shape, from the '
+    + 'left and from the top of the photo. Do not interpret and do not describe people. If the photo shows something else, '
+    + 'reply {"formen": []}.';
+}
+
+/** Reads the answer; anything that is no shape with a place is left out. */
+export function leseFormen(antwort) {
+  let roh;
+  try {
+    roh = JSON.parse(String(antwort).match(/\{[\s\S]*\}/)?.[0] ?? '{}').formen;
+  } catch (_) {
+    return [];
+  }
+  return (Array.isArray(roh) ? roh : [])
+    .filter((f) => f && typeof f.name === 'string' && /\p{L}/u.test(f.name)
+      && [f.x, f.y].every((n) => typeof n === 'number' && n >= 0 && n <= 1))
+    .slice(0, 6)
+    .map((f) => ({ name: f.name.trim().slice(0, 40), x: f.x, y: f.y }));
+}
+
 // Fixed instructions per mode of /api/ai/ask.
 export const ASK_MODES = {
   standard: 'Du bist ein hilfreicher Assistent der Weltenbibliothek. Antworte präzise auf Deutsch.',
@@ -51,7 +80,8 @@ export function askMode(mode, system) {
 import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
-import { fetchSource, parseFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
+import { NEWS_FEEDS } from '../lib/news_feeds.js';
+import { fetchSource, loadTopicFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
 
 // Hosts behind /api/osint/proxy with the seconds an answer is kept.
 const PROXY_HOSTS = {
@@ -111,8 +141,18 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
     if (path === '/api/crystal/identify' && method === 'POST') {
       if (!env.AI) return errorResponse('Workers AI nicht konfiguriert', 503);
       try {
-        const { imageBase64 } = await request.json();
+        const { imageBase64, art } = await request.json();
         if (!imageBase64) return errorResponse('imageBase64 fehlt', 400);
+        // The same way for coffee grounds and wax figures: { art } → { formen }
+        if (Object.hasOwn(FORMEN_BILD, String(art))) {
+          const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+          if (!(await allowed(env.AI_ASK_LIMITER, `formen:${rateLimitKey(ip)}`))) {
+            return errorResponse('Das waren viele Bilder kurz nacheinander. Bitte warte eine Minute.', 429);
+          }
+          const antwort = await runWorkersAiVision(
+            env, String(imageBase64).replace(/^data:[^,]*,/, ''), 'image/jpeg', formenPrompt(art), 400);
+          return jsonResponse({ formen: leseFormen(antwort), model: 'gemma-4-26b' });
+        }
         const raw = (await runWorkersAiVision(
           env,
           String(imageBase64).replace(/^data:[^,]*,/, ''),
@@ -459,34 +499,27 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
       }
     }
 
-    // ── RSS-Aggregator: 20+ Quellen, gefiltert nach Topic ──
+    // ── RSS-Aggregator, gefiltert nach Topic ──
+    // gruppe: medien (Standard, auch für ältere App-Versionen), stimmen, archive
     if (path === '/api/rss/aggregate' && method === 'GET') {
       const topic = (url.searchParams.get('topic') || '').trim();
       if (!topic) return errorResponse('topic fehlt', 400);
-      const feeds = [
-        { name: 'Spiegel', url: 'https://www.spiegel.de/schlagzeilen/index.rss', lens: 'establishment-left' },
-        { name: 'FAZ', url: 'https://www.faz.net/rss/aktuell/', lens: 'establishment-right' },
-        { name: 'Welt', url: 'https://www.welt.de/feeds/latest.rss', lens: 'establishment-right' },
-        { name: 'Tichys', url: 'https://www.tichyseinblick.de/feed/', lens: 'alt-right' },
-        { name: 'NachDenkSeiten', url: 'https://www.nachdenkseiten.de/?feed=rss2', lens: 'alt-left' },
-        { name: 'Telepolis', url: 'https://www.telepolis.de/news-atom.xml', lens: 'alt' },
-        { name: 'BBC', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', lens: 'establishment' },
-        { name: 'Guardian', url: 'https://www.theguardian.com/world/rss', lens: 'establishment-left' },
-      ];
+      const gruppe = url.searchParams.get('gruppe') || 'medien';
+      const feeds = Object.hasOwn(NEWS_FEEDS, gruppe) ? NEWS_FEEDS[gruppe] : null;
+      if (!feeds) return errorResponse('Unbekannte Gruppe', 400);
       // The feeds only hold the latest headlines; tagesschau can be searched.
-      const loaders = [
-        ...feeds.map((f) => async () => parseFeed(await fetchSource(f.url, { as: 'text', timeout: 8000, ttl: 900 }), topic, f)),
-        async () => parseTagesschau(await fetchSource(
+      const loaders = feeds.map((f) => [f.name, () => loadTopicFeed(f, topic)]);
+      if (gruppe === 'medien') {
+        loaders.push(['Tagesschau', async () => parseTagesschau(await fetchSource(
           `https://www.tagesschau.de/api2u/search/?searchText=${encodeURIComponent(topic)}&pageSize=30&resultPage=0`, { ttl: 900 },
-        ), 1, 30).items.map((i) => ({ ...i, source: 'Tagesschau', lens: 'establishment' })),
-      ];
-      const names = [...feeds.map((f) => f.name), 'Tagesschau'];
-      const results = await Promise.allSettled(loaders.map((load) => load()));
-      const failed = names.filter((_, i) => results[i].status === 'rejected');
+        ), 1, 30).items.map((i) => ({ ...i, source: 'Tagesschau', lens: 'establishment' }))]);
+      }
+      const results = await Promise.allSettled(loaders.map(([, load]) => load()));
+      const failed = loaders.filter((_, i) => results[i].status === 'rejected').map(([name]) => name);
       const items = results.flatMap((r) => r.value || []).sort((a, b) => b.date.localeCompare(a.date));
-      const unavailable = failed.length === names.length;
+      const unavailable = failed.length === loaders.length;
       return jsonResponse({
-        topic, count: items.length, total: items.length, items, failed,
+        topic, gruppe, count: items.length, total: items.length, items, failed,
         ...(unavailable ? { unavailable, error: 'Quelle gerade nicht erreichbar' } : {}),
       });
     }

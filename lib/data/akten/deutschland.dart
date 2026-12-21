@@ -180,11 +180,6 @@ const _qNsaua = AktenQuelle(
   'https://dserver.bundestag.de/btd/18/128/1812850.pdf',
 );
 
-const _qWpnsa = AktenQuelle(
-  'Wikipedia: NSA-Untersuchungsausschuss',
-  'https://de.wikipedia.org/wiki/NSA-Untersuchungsausschuss',
-);
-
 const _qBnd2020 = AktenQuelle(
   'Bundesverfassungsgericht, Pressemitteilung 37/2020 zum BND-Urteil vom 19. '
       'Mai 2020',
@@ -455,6 +450,11 @@ const _qKonkordat = AktenQuelle(
 const _qKonkwiki = AktenQuelle(
   'Wikipedia, Reichskonkordat',
   'https://de.wikipedia.org/wiki/Reichskonkordat',
+);
+
+const _qSorge = AktenQuelle(
+  'Vatikan, Enzyklika „Mit brennender Sorge“, 14. März 1937',
+  'https://www.vatican.va/content/pius-xi/de/encyclicals/documents/hf_p-xi_enc_14031937_mit-brennender-sorge.html',
 );
 
 const _qBv6 = AktenQuelle(
@@ -1447,7 +1447,7 @@ const deutschlandBereich = AktenBereich(
               'recht, der Bundesgerichtshof hob das 2017 auf. Im Bericht schreibt '
               'die Mehrheit, Snowden habe seine Aussage an die Einreise geknüpft. '
               'Das Sondervotum sieht die Verantwortung bei der Regierung.',
-          quellen: [_qNsaua, _qWpnsa],
+          quellen: [_qNsaua],
         ),
         AktenAbschnitt(
           'Das Urteil von 2020',
@@ -1463,7 +1463,7 @@ const deutschlandBereich = AktenBereich(
       ],
       frage: 'Wo ziehst du die Grenze zwischen Schutz vor Anschlägen und dem '
           'Recht, unbeobachtet zu sprechen?',
-      quellen: [_qNsaua, _qBnd2020, _qWpnsa],
+      quellen: [_qNsaua, _qBnd2020],
     ),
     AktenThema(
       id: 'deutschland_treuhand',
@@ -2445,7 +2445,7 @@ const deutschlandBereich = AktenBereich(
               'auf Schutz. Der NS-Staat brach ihn bald. 1937 klagte Papst Pius '
               'XI. in der Enzyklika „Mit brennender Sorge“ über die Verstöße. Ob '
               'der Abschluss richtig war, ist unter Historikern umstritten.',
-          quellen: [_qKonkordat, _qKonkwiki],
+          quellen: [_qKonkordat, _qSorge, _qKonkwiki],
         ),
         AktenAbschnitt(
           'Was Karlsruhe 1957 sagte',
@@ -2462,7 +2462,7 @@ const deutschlandBereich = AktenBereich(
       ],
       frage: 'Wo sollte für dich die Grenze zwischen Staat und Kirche heute '
           'verlaufen?',
-      quellen: [_qKulturk, _qJesuit, _qKonkordat, _qBv6, _qKonkwiki],
+      quellen: [_qKulturk, _qJesuit, _qKonkordat, _qBv6, _qSorge, _qKonkwiki],
     ),
   ],
 );

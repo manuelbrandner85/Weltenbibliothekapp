@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_text.dart' show loadWBSymbols;
 
+import 'kartennetz.dart';
+
 Future<void> _font(String family, String file) async {
   final path = '${Platform.environment['FLUTTER_ROOT']}'
       '/bin/cache/artifacts/material_fonts/$file';
@@ -25,10 +27,21 @@ Future<void> _font(String family, String file) async {
 /// Call once in `setUpAll`.
 Future<void> werkstattSetUp({Map<String, Object> prefs = const {}}) async {
   TestWidgetsFlutterBinding.ensureInitialized();
+  kartenOhneNetz();
   SharedPreferences.setMockInitialValues(prefs);
   await _font('Roboto', 'Roboto-Regular.ttf');
   await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
   await loadWBSymbols();
+}
+
+/// For pages with cached network pictures: call after [werkstattSetUp].
+void bilderOrdner() {
+  // Pictures are cached on disk; tests have no real folders.
+  final tmp = Directory.systemTemp.createTempSync('shots');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (call) async => tmp.path);
 }
 
 /// Renders [screen] on a phone-sized view and writes
