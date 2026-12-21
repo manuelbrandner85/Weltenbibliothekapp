@@ -129,7 +129,7 @@ class _Erklaerung extends StatelessWidget {
               const SizedBox(height: 6),
               Text(e.text, style: lehrText),
               const SizedBox(height: 8),
-              const Text('Was dagegen spricht',
+              const Text('Die andere Seite',
                   style: TextStyle(color: lehrGold, fontSize: 14)),
               const SizedBox(height: 2),
               Text(e.gegen, style: lehrText),

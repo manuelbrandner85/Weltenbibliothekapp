@@ -66,7 +66,7 @@ List<RtAkteSection> rtAkteSections(RtAkte a) {
       '${a.conflicts.length} Widersprüche zwischen Quellen.',
     if (lexikon.isNotEmpty) '${_lead(lexikon.first.excerpt)} (Wikipedia)',
     if (a.counter != null && a.counter!.argument.isNotEmpty)
-      'Stärkstes Gegenargument: ${a.counter!.argument}',
+      'Die andere Seite: ${a.counter!.argument}',
   ];
 
   final dated = items.where((i) => i.date.length >= 4).toList()
@@ -98,7 +98,7 @@ List<RtAkteSection> rtAkteSections(RtAkte a) {
     for (final i in items)
       '${i.kindLabel}: ${_short(i.title, 160)} – ${i.source} – ${i.url}',
     if (a.counter != null)
-      for (final p in a.counter!.points) 'Gegenseite: ${p.source} – ${p.url}',
+      for (final p in a.counter!.points) 'Die andere Seite: ${p.source} – ${p.url}',
   ];
 
   return [

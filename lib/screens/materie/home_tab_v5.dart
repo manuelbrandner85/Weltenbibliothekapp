@@ -145,7 +145,7 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           photo: wbToolPhoto('materie_versionen'),
           icon: Icons.travel_explore,
           label: 'Tiefer graben',
-          sub: 'Originale, Gegenseite, Geldgeber',
+          sub: 'Originale, andere Seite, Geldgeber',
           onTap: () => _go(const TieferGrabenScreen()),
         ),
         WBWay(

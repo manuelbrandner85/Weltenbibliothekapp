@@ -353,7 +353,7 @@ class MentorService {
           .timeout(const Duration(seconds: 20));
 
       if (res.statusCode != 200) {
-        throw Exception('Faktencheck fehlgeschlagen (${res.statusCode})');
+        throw Exception('Prüfung fehlgeschlagen (${res.statusCode})');
       }
 
       return FactCheckResponse.fromJson(jsonDecode(res.body));

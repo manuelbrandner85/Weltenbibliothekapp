@@ -74,10 +74,10 @@ class _LiveFactPanelState extends State<LiveFactPanel> {
     try {
       final f = stageFactFrom(await checkClaim(claim));
       msg = f == null
-          ? 'Dazu gibt es keine veröffentlichten Faktenchecks zum Einblenden.'
+          ? 'Dazu gibt es keine veröffentlichten Prüfungen zum Einblenden.'
           : (stage.showFact(f) ?? 'Für alle eingeblendet.');
     } catch (_) {
-      msg = 'Die Faktenchecks ließen sich gerade nicht laden.';
+      msg = 'Die Prüfungen ließen sich gerade nicht laden.';
     }
     if (!mounted) return;
     setState(() => _sharing = false);
@@ -115,7 +115,7 @@ class _LiveFactPanelState extends State<LiveFactPanel> {
       children: [
         Text(
           'Schreib eine Aussage aus dem Gespräch. Wir suchen veröffentlichte '
-          'Faktenchecks dazu, mit Quelle und Link.',
+          'Prüfungen dazu, mit Quelle und Link.',
           style: _soft(),
         ),
         const SizedBox(height: 8),
@@ -137,7 +137,7 @@ class _LiveFactPanelState extends State<LiveFactPanel> {
             ),
             onPressed: _ask,
             icon: const Icon(Icons.fact_check_rounded, size: 18),
-            label: const Text('Faktencheck suchen'),
+            label: const Text('Quellenlage suchen'),
           ),
         ),
         if (asked != null && (widget.stage?.isLeader ?? false))

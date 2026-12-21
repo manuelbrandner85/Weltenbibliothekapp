@@ -65,7 +65,8 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
                         style:
                             const TextStyle(color: Colors.white, fontSize: 14)),
                     PlainText(
-                      'Geprüft von ${c.publisher}: ${c.verdict}',
+                      quellenlageZeile(c.publisher, c.verdict,
+                          claim: c.claim),
                       style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 14,
@@ -99,7 +100,7 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
           if (r == null) {
             return const Padding(
               padding: EdgeInsets.symmetric(vertical: 12),
-              child: Text('Suche Faktenchecks …', style: grey),
+              child: Text('Suche veröffentlichte Prüfungen …', style: grey),
             );
           }
           if (r.empty) {
@@ -107,7 +108,7 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Dazu gibt es noch keinen veröffentlichten Faktencheck. '
+                  'Dazu gibt es noch keine veröffentlichte Prüfung. '
                   'Das heißt nicht, dass es stimmt oder falsch ist.',
                   style: grey,
                 ),
@@ -120,9 +121,9 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _side('Dafür spricht', r.pro),
-                _side('Dagegen spricht', r.contra),
-                if (r.open.isNotEmpty) _side('Noch offen', r.open),
+                _side('Die andere Version', r.pro),
+                _side('Die offizielle Version', r.contra),
+                if (r.open.isNotEmpty) _side('Mehrere Versionen', r.open),
                 const SizedBox(height: 8),
                 const Text(
                     'Achte darauf, ob wirklich deine Aussage geprüft wurde. '
@@ -225,7 +226,8 @@ class _OriginalSourcesViewState extends State<OriginalSourcesView> {
                 MaterialPageRoute(
                     builder: (_) => TieferGrabenScreen(topic: widget.claim)),
               ),
-              child: const Text('Mehr dazu: Gegenseite, Widersprüche, Spuren'),
+              child:
+                  const Text('Mehr dazu: andere Seite, Widersprüche, Spuren'),
             ),
           ));
           return Material(

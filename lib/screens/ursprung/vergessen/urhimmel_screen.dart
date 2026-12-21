@@ -239,9 +239,9 @@ class _AugenblickZeile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stand = switch (a.stand) {
-      UrStand.belegt => 'Belegt',
-      UrStand.umstritten => 'Umstritten',
-      UrStand.widerlegt => 'Widerlegt',
+      UrStand.belegt => 'Messungen liegen vor',
+      UrStand.umstritten => 'Mehrere Versionen',
+      UrStand.widerlegt => 'Offiziell bestritten',
     };
     return Semantics(
       button: true,
@@ -263,7 +263,7 @@ class _AugenblickZeile extends StatelessWidget {
                             color: Colors.white,
                             fontSize: 16,
                             fontWeight: FontWeight.w600)),
-                    Text('$stand, ${jahrText(a.jahr)}',
+                    Text('${jahrText(a.jahr)}. Quellenlage: $stand',
                         style: TextStyle(color: akzent, fontSize: 14)),
                     const SizedBox(height: 2),
                     Text(a.text, style: fundText),

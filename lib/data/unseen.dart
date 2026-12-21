@@ -1455,7 +1455,7 @@ const unseenNearDeath = [
       ]),
   UnseenEntry(
       'Erklärungen aus der Medizin',
-      'Was dagegen spricht',
+      'Die offizielle Version',
       'Tunnel und Licht könnten aus dem Gehirn selbst kommen.',
       'Wenig Sauerstoff, Traumschlaf im Wachen und Botenstoffe können ähnliche Bilder auslösen. 2022 zeigte eine Hirnmessung bei einem Sterbenden kurz vor und nach dem Herzstillstand mehr Gamma-Wellen. Ganz erklärt ist das Erlebnis damit nicht.',
       quellen: [

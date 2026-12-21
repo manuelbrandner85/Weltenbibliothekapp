@@ -1810,7 +1810,7 @@ class _WeltLiveChatScreenState extends State<WeltLiveChatScreen>
               title: const Text('Quellenlage anhängen',
                   style: TextStyle(color: Colors.white)),
               subtitle: const Text(
-                  'Prüft die Aussage mit Faktenchecks und Originalquellen',
+                  'Zeigt Prüfungen und Originalquellen zur Aussage',
                   style: TextStyle(color: Colors.white54)),
               onTap: () {
                 Navigator.pop(context);

@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt; // 🎤 L2
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../services/claim_check.dart';
 import '../../services/mentor_service.dart';
 import '../../widgets/wb_cached_image.dart';
 import '../ursprung/mentor_session_screen.dart';
@@ -229,7 +230,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
       builder: (ctx) => WBAlertDialog(
         backgroundColor: _bgColor.withValues(alpha: 0.95),
         title: Text(
-          'Faktencheck',
+          'Quellenlage',
           style: TextStyle(color: _primaryColor, fontWeight: FontWeight.bold),
         ),
         content: TextField(
@@ -274,7 +275,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
       _messages.add(
         MentorChatMessage(
           role: 'user',
-          content: '📋 Faktencheck: "$claim"',
+          content: '📋 Quellenlage: "$claim"',
           type: 'factcheck',
         ),
       );
@@ -293,6 +294,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
             content: result.explanation,
             type: 'factcheck',
             metadata: {
+              'claim': claim,
               'verdict': result.verdict,
               'sources': result.sources
                   .map(
@@ -316,7 +318,8 @@ class _MentorChatScreenState extends State<MentorChatScreen>
         _messages.add(
           MentorChatMessage(
             role: 'assistant',
-            content: '⚠️ Faktencheck fehlgeschlagen: ${wbErrorText(e)}',
+            content: '⚠️ Die Quellenlage ließ sich nicht prüfen: '
+                '${wbErrorText(e)}',
           ),
         );
         _isLoading = false;
@@ -752,7 +755,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                 children: [
                   _buildActionChip(
                     Icons.checklist,
-                    'Faktencheck',
+                    'Quellenlage',
                     _showFactCheckDialog,
                   ),
                   const SizedBox(width: 8),
@@ -970,17 +973,17 @@ class _MentorChatScreenState extends State<MentorChatScreen>
 
   // ── FactCheck Card ──
   Widget _buildFactCheckCard(MentorChatMessage msg) {
-    final verdict = msg.metadata?['verdict'] ?? 'Unbekannt';
+    final verdict = '${msg.metadata?['verdict'] ?? 'Unbekannt'}';
+    final claim = '${msg.metadata?['claim'] ?? msg.content}';
+    final label = verdictLabel(verdict, claim: claim);
     final sources = msg.metadata?['sources'] as List<dynamic>? ?? [];
 
-    Color verdictColor;
-    if (verdict.contains('Wahr') || verdict.contains('Korrekt')) {
-      verdictColor = Colors.green;
-    } else if (verdict.contains('Falsch')) {
-      verdictColor = Colors.red;
-    } else {
-      verdictColor = Colors.orange;
-    }
+    // Red only where a clear warning is needed (health, hate).
+    final Color verdictColor = switch (verdictSide(verdict)) {
+      1 => Colors.green,
+      -1 => brauchtKlareWarnung(claim) ? Colors.red : Colors.lightBlue,
+      _ => Colors.orange,
+    };
 
     return Container(
       margin: const EdgeInsets.only(top: 4, bottom: 4, right: 24),
@@ -999,7 +1002,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
               const Icon(Icons.fact_check, color: Colors.white70, size: 18),
               const SizedBox(width: 8),
               const Text(
-                'Faktencheck',
+                'Quellenlage',
                 style: TextStyle(
                   color: Colors.white54,
                   fontSize: 14,
@@ -1021,7 +1024,7 @@ class _MentorChatScreenState extends State<MentorChatScreen>
                   ),
                 ),
                 child: Text(
-                  verdict,
+                  label,
                   style: TextStyle(
                     color: verdictColor,
                     fontSize: 14,
@@ -1032,6 +1035,16 @@ class _MentorChatScreenState extends State<MentorChatScreen>
             ],
           ),
           const SizedBox(height: 12),
+          if (label != verdict) ...[
+            Text(
+              'Im Wortlaut: „$verdict“',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.6),
+                fontSize: 14,
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
 
           // Explanation
           SelectableText(
