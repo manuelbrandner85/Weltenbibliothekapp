@@ -97,13 +97,22 @@ class TresorVersion {
 
 /// One piece of a recording's transcript.
 class TresorAbschnitt {
-  const TresorAbschnitt(this.sekunde, this.text);
+  const TresorAbschnitt(this.sekunde, this.text, [this.deutsch = '']);
   final double sekunde;
+
+  /// The words as spoken.
   final String text;
+
+  /// German translation, empty when there is none.
+  final String deutsch;
+
+  /// German where there is one, unless the original is asked for.
+  String anzeige({bool original = false}) =>
+      original || deutsch.isEmpty ? text : deutsch;
 
   static List<TresorAbschnitt> ausListe(Object? v) => [
         for (final m in _liste(v))
-          TresorAbschnitt(_d(m['t']) ?? 0, _s(m['text'])),
+          TresorAbschnitt(_d(m['t']) ?? 0, _s(m['text']), _s(m['de'])),
       ];
 }
 

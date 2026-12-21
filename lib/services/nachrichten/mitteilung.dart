@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';
+import '../../screens/materie/tresor/tresor_screen.dart';
 import '../../screens/mein_wissen/forschungsraeume_screen.dart';
 import '../../screens/mein_wissen/themen_wache_screen.dart';
 import '../../screens/shared/guild_detail_screen.dart';
@@ -19,6 +20,7 @@ import '../app_suche/app_suche_netz.dart';
 import '../app_suche/app_suche_quellen.dart';
 import '../chat/private_room_service.dart';
 import '../live_room.dart';
+import '../tresor_service.dart';
 import 'neues_im_bestand.dart';
 
 /// [data] is the map of the server, title and text are only used for the list.
@@ -82,6 +84,7 @@ class Mitteilung {
           'Livestream',
         'live_reminder' => 'Termin',
         'werkstatt' => 'Werkstatt',
+        'tresor' => 'Neu im Tresor',
         'neu_buch' => 'Neues Buch',
         'neu_akte' => 'Neue Akte',
         'neu_ort' => 'Neuer Ort',
@@ -108,6 +111,7 @@ class Mitteilung {
         'live_reminder' =>
           Icons.sensors_rounded,
         'werkstatt' => Icons.construction_rounded,
+        'tresor' => Icons.lock_rounded,
         'neu_buch' => Icons.menu_book_rounded,
         'neu_akte' => Icons.folder_open_rounded,
         'neu_ort' => Icons.place_outlined,
@@ -250,6 +254,10 @@ Future<bool> oeffneMitteilung(
       if (name.isEmpty) return false;
       await UserQuickProfileSheet.show(context, username: name);
       return true;
+    case 'tresor':
+      final akte = await TresorService.instance
+          .akteFuerHinweis('${data['entry_id'] ?? ''}');
+      return akte == null ? false : seite(TresorAkteScreen(akte));
     case 'neu_buch':
     case 'neu_akte':
     case 'neu_ort':

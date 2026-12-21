@@ -3,6 +3,28 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weltenbibliothek/data/tresor/tresor_interaktiv.dart';
 import 'package:weltenbibliothek/data/tresor/tresor_modell.dart';
+import 'package:weltenbibliothek/services/nachrichten/mitteilung.dart';
+import 'package:weltenbibliothek/services/tresor_service.dart';
+
+/// A Tresor without a server: [darf] is its answer, [liste] its entries.
+class _Tresor extends TresorService {
+  _Tresor({required this.darf, this.liste = const [], this.kaputt = false});
+  bool darf;
+  final List<TresorAkte> liste;
+  final bool kaputt;
+  int gelesen = 0;
+
+  @override
+  Future<TresorStatus> status() async => TresorStatus(darf: darf);
+
+  @override
+  Future<List<TresorAkte>> eintraege({bool neu = false}) async {
+    gelesen++;
+    expect(neu, isTrue, reason: 'a new entry is not in the kept list');
+    if (kaputt) throw const TresorFehler('kein Netz');
+    return liste;
+  }
+}
 
 TresorAkte _akte(String id,
         {String welt = 'materie',
@@ -175,6 +197,37 @@ void main() {
     expect(g['A']!.last.stand, 'ohne Schwärzung');
   });
 
+  group('Hinweis antippen', () {
+    test('opens the entry with access', () async {
+      final s = _Tresor(darf: true, liste: [_akte('a'), _akte('b')]);
+      expect((await s.akteFuerHinweis('b'))?.id, 'b');
+      expect(await s.akteFuerHinweis('weg'), isNull);
+      expect(await s.akteFuerHinweis(''), isNull);
+    });
+
+    test('nothing without access, asked anew on every tap', () async {
+      final s = _Tresor(darf: true, liste: [_akte('a')]);
+      expect(await s.akteFuerHinweis('a'), isNotNull);
+      s.darf = false;
+      expect(await s.akteFuerHinweis('a'), isNull);
+      expect(s.gelesen, 1, reason: 'no reading without access');
+    });
+
+    test('no crash without internet', () async {
+      final s = _Tresor(darf: true, kaputt: true);
+      expect(await s.akteFuerHinweis('a'), isNull);
+    });
+
+    test('the list knows the kind', () {
+      const m = Mitteilung({
+        'title': 'Neu im Tresor',
+        'data': {'type': 'tresor', 'entry_id': 'a'}
+      });
+      expect(m.artName, 'Neu im Tresor');
+      expect(m.hatZiel, isTrue);
+    });
+  });
+
   group('Mitlesen', () {
     const teile = [
       TresorAbschnitt(0.7, 'eins'),
@@ -182,6 +235,17 @@ void main() {
       TresorAbschnitt(18.8, 'drei'),
       TresorAbschnitt(33.1, 'vier'),
     ];
+
+    test('German first, original on demand', () {
+      final t = TresorAbschnitt.ausListe([
+        {'t': 1.5, 'text': 'our security.', 'de': 'unsere Sicherheit.'},
+        {'t': 3, 'text': 'and concealment.'},
+      ]);
+      expect(t.first.anzeige(), 'unsere Sicherheit.');
+      expect(t.first.anzeige(original: true), 'our security.');
+      expect(t.last.anzeige(), 'and concealment.',
+          reason: 'without a translation the original shows');
+    });
 
     test('piece at a second', () {
       expect(tresorAbschnittBei(teile, 0), -1);

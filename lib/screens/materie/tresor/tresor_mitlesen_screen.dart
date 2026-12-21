@@ -32,9 +32,13 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
   late double _sekunde = widget.startSekunde;
   int _aktuell = -1;
   bool _folgen = true;
+
+  /// The text shows in German; the original only when asked for.
+  bool _original = false;
   final _keys = <int, GlobalKey>{};
 
   List<TresorAbschnitt> get _teile => widget.akte.transkript;
+  bool get _hatDeutsch => _teile.any((t) => t.deutsch.isNotEmpty);
 
   @override
   void initState() {
@@ -103,9 +107,21 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
     super.dispose();
   }
 
+  void _sprache(bool original) {
+    if (original == _original) return;
+    setState(() => _original = original);
+    // Lines change their height, so bring the current one back into view.
+    if (_folgen && _aktuell > 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _zeigeZeile(_aktuell);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final e = widget.akte;
+    final sprache = tresorSprachen[e.sprache] ?? e.sprache;
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Abspielen und mitlesen',
@@ -116,10 +132,28 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
         const SizedBox(height: 12),
         _spieler(),
         const SizedBox(height: 10),
+        if (_hatDeutsch) ...[
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            ChoiceChip(
+              label: const Text('Deutsch'),
+              selected: !_original,
+              onSelected: (_) => _sprache(false),
+            ),
+            ChoiceChip(
+              label: Text('Original ($sprache)'),
+              selected: _original,
+              onSelected: (_) => _sprache(true),
+            ),
+          ]),
+          const SizedBox(height: 8),
+        ],
         Row(children: [
           Expanded(
             child: Text(
-                'Text der Aufnahme auf ${tresorSprachen[e.sprache] ?? e.sprache}. '
+                _hatDeutsch && !_original
+                    ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
+                        'Tippe auf eine Zeile, um dorthin zu springen.'
+                    : 'Text der Aufnahme auf $sprache. '
                 'Tippe auf eine Zeile, um dorthin zu springen.',
                 style: verborgenSub),
           ),
@@ -150,10 +184,11 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
   Widget _zeile(int i) {
     final t = _teile[i];
     final an = i == _aktuell;
+    final text = t.anzeige(original: _original);
     return Semantics(
       key: _keys.putIfAbsent(i, GlobalKey.new),
       button: true,
-      label: 'Bei ${tresorZeitText(t.sekunde)}: ${t.text}',
+      label: 'Bei ${tresorZeitText(t.sekunde)}: $text',
       excludeSemantics: true,
       child: InkWell(
         onTap: () => unawaited(_springe(i)),
@@ -178,7 +213,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                       color: an ? verborgenGold : null)),
             ),
             Expanded(
-              child: Text(t.text,
+              child: Text(text,
                   style: verborgenText.copyWith(
                       color: an ? Colors.white : const Color(0xFFCFCBD3),
                       fontWeight: an ? FontWeight.w600 : FontWeight.w400)),

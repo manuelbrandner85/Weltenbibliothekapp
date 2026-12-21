@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:weltenbibliothek/data/tresor/tresor_modell.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_analyse_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_bausteine.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_chat_screen.dart';
@@ -17,12 +18,29 @@ import 'package:weltenbibliothek/screens/materie/tresor/tresor_vergleich_screen.
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_zeitleiste_screen.dart';
 import 'package:weltenbibliothek/screens/shared/admin/tresor_admin_section.dart';
 import 'package:weltenbibliothek/screens/shared/unified_world_map_screen.dart';
+import 'package:weltenbibliothek/services/nachrichten/mitteilung.dart';
 import 'package:weltenbibliothek/services/tresor_service.dart';
 
 import 'tresor_fixture.dart';
 import 'tresor_interaktiv_fixture.dart';
 import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
+
+/// Answers without a server; [darf] says whether the person is unlocked.
+class _HinweisTresor extends TresorService {
+  _HinweisTresor(this.darf);
+  final bool darf;
+
+  @override
+  Future<TresorStatus> status() async => TresorStatus(darf: darf);
+
+  @override
+  Future<List<TresorAkte>> eintraege({bool neu = false}) async =>
+      tresorInteraktivAkten;
+
+  @override
+  Future<Set<String>> themen() async => {};
+}
 
 void main() {
   setUpAll(() async {
@@ -143,6 +161,54 @@ void main() {
     testWidgets(name, (tester) async {
       await werkstattShot(tester, 'tresor_$name', seite,
           height: hoehe, folder: '');
+    });
+  }
+
+  testWidgets('mitlesen_original', (tester) async {
+    await werkstattShot(
+        tester,
+        'tresor_mitlesen_original',
+        TresorMitlesenScreen(kennedyRede, abspielen: false, startSekunde: 40),
+        height: 3600,
+        folder: '', open: () async {
+      expect(find.textContaining('Ich möchte über unsere'), findsOneWidget);
+      expect(find.textContaining('I want to talk'), findsNothing);
+      await tester.tap(find.text('Original (Englisch)'));
+    }, check: () {
+      expect(find.textContaining('I want to talk'), findsOneWidget);
+      expect(find.textContaining('Ich möchte über unsere'), findsNothing);
+    });
+  });
+
+  for (final darf in [true, false]) {
+    testWidgets('hinweis_tippen_$darf', (tester) async {
+      final vorher = TresorService.instance;
+      TresorService.instance = _HinweisTresor(darf);
+      addTearDown(() => TresorService.instance = vorher);
+      bool? offen;
+      await werkstattShot(
+          tester,
+          'tresor_hinweis_${darf ? 'offen' : 'gesperrt'}',
+          Builder(
+              builder: (context) => Scaffold(
+                      body: Center(
+                          child: TextButton(
+                    onPressed: () async {
+                      // The future ends when the page closes again.
+                      final f = oeffneMitteilung(context,
+                          {'type': 'tresor', 'entry_id': kennedyRede.id});
+                      offen = await f;
+                    },
+                    child: const Text('Hinweis'),
+                  )))),
+          height: 2340,
+          folder: '',
+          open: () => tester.tap(find.text('Hinweis')),
+          check: () {
+            expect(find.byType(TresorAkteScreen),
+                darf ? findsOneWidget : findsNothing);
+            expect(offen, darf ? isNull : isFalse);
+          });
     });
   }
 

@@ -74,6 +74,20 @@ class TresorService {
     }
   }
 
+  /// The entry a notice is about. Asks the server for access on every tap
+  /// and reads the list anew; null without access or without the entry.
+  Future<TresorAkte?> akteFuerHinweis(String id) async {
+    if (id.isEmpty || !(await status()).darf) return null;
+    try {
+      for (final e in await eintraege(neu: true)) {
+        if (e.id == id) return e;
+      }
+    } on TresorFehler {
+      return null;
+    }
+    return null;
+  }
+
   Future<List<TresorAkte>> eintraege({bool neu = false}) async {
     final da = _eintraege;
     if (da != null && !neu) return da;

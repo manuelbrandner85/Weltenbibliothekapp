@@ -45,9 +45,12 @@ $$;
 
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
+\ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 -- Every push runs all files again, in order.
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
+\ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
+\ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 
 CREATE FUNCTION refused(p_sql text) RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
@@ -67,6 +70,12 @@ DO $$ BEGIN
   -- v232 runs after v231, so the versions survive the second run.
   ASSERT jsonb_array_length((SELECT versions FROM tresor_entries WHERE id = 'jfk-2025')) = 6, 'versions survive';
   ASSERT jsonb_array_length((SELECT transcript FROM tresor_entries WHERE id = 'kennedy-rede-1961')) >= 50, 'transcript';
+  ASSERT (SELECT count(*) FROM tresor_entries e, jsonb_array_elements(e.transcript) AS s(st)
+    WHERE e.id = 'kennedy-rede-1961' AND length(st ->> 'de') > 10 AND st ->> 'text' <> ''
+      AND (st ->> 't') IS NOT NULL) = 96, 'every part in German, English and with its time';
+  ASSERT (SELECT transcript -> 0 ->> 'de' FROM tresor_entries WHERE id = 'kennedy-rede-1961') LIKE 'Ich möchte%'
+     AND (SELECT transcript -> 95 ->> 'de' FROM tresor_entries WHERE id = 'kennedy-rede-1961') LIKE '%frei und unabhängig.',
+    'German parts in the right order';
   ASSERT (SELECT media_url FROM tresor_entries WHERE id = 'kennedy-rede-1961') LIKE 'https://archive.org/%', 'media';
   ASSERT (SELECT count(*) FROM tresor_cases) >= 6, 'cases';
   ASSERT (SELECT count(DISTINCT world) FROM tresor_cases) >= 3, 'cases in several worlds';
