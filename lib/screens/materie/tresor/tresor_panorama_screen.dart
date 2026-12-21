@@ -357,8 +357,12 @@ class _Marke extends StatelessWidget {
 
 /// Three figures and a bar: read, solved, investigated in one room.
 class TresorRaumStandKarte extends StatelessWidget {
-  const TresorRaumStandKarte(this.stand, {super.key, this.onOffen});
+  const TresorRaumStandKarte(this.stand,
+      {super.key, this.onOffen, this.titel = 'Dein Stand in diesem Raum'});
   final TresorRaumStand stand;
+
+  /// Heading of the card.
+  final String titel;
 
   /// Opens what is still open.
   final VoidCallback? onOffen;
@@ -385,7 +389,7 @@ class TresorRaumStandKarte extends StatelessWidget {
               const Icon(Icons.insights, color: verborgenGold, size: 20),
               const SizedBox(width: 8),
               Expanded(
-                child: Text('Dein Stand in diesem Raum',
+                child: Text(titel,
                     style: verborgenName.copyWith(fontSize: 15)),
               ),
               Text('${(stand.anteil * 100).round()} %',
@@ -406,7 +410,7 @@ class TresorRaumStandKarte extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               _zahl('${stand.gelesen}/${stand.akten}', 'Akten gelesen'),
               _zahl('${stand.geloest}/${stand.faelle}', 'Fälle gelöst'),
-              _zahl('${stand.ermittelt}/${stand.akten}', 'Spuren gefunden'),
+              _zahl('${stand.ermittelt}/${stand.akten}', 'Selbst ermittelt'),
             ]),
             if (onOffen != null) ...[
               const SizedBox(height: 6),
@@ -599,7 +603,7 @@ class _TresorFortschrittScreenState extends State<TresorFortschrittScreen> {
     final gruppen = tresorGruppen(widget.akten);
     final gesamt = tresorRaumStand(widget.akten, stand, faelle: _faelle);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      TresorRaumStandKarte(gesamt),
+      TresorRaumStandKarte(gesamt, titel: 'Dein Stand im ganzen Tresor'),
       Padding(
         padding: const EdgeInsets.only(top: 8),
         child: Text(
@@ -659,7 +663,7 @@ class _TresorFortschrittScreenState extends State<TresorFortschrittScreen> {
                       const SizedBox(height: 4),
                       Text(
                           'Gelesen ${s.gelesen}/${s.akten} · Fälle ${s.geloest}/${s.faelle} · '
-                          'Spuren ${s.ermittelt}/${s.akten}',
+                          'Ermittelt ${s.ermittelt}/${s.akten}',
                           style: verborgenSub.copyWith(fontSize: 12.5)),
                     ]),
               ),

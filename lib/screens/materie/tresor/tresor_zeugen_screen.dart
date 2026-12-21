@@ -241,9 +241,14 @@ class _TresorZeugeScreenState extends State<TresorZeugeScreen> {
   List<String> _vorschlaege(List<TresorBeweis> zitate) {
     final out = <String>[];
     for (final z in zitate) {
-      final t = z.stueck.titel;
-      if (t.isEmpty) continue;
-      out.add('Was sagten Sie zu: $t?');
+      final an = z.stueck.an.trim();
+      final t = z.stueck.titel.trim();
+      // Who was spoken to reads more natural than the title of the piece.
+      final frage = an.isNotEmpty
+          ? 'Was sagten Sie zu $an?'
+          : (t.isEmpty ? '' : 'Worum ging es bei „$t“?');
+      if (frage.isEmpty || out.contains(frage)) continue;
+      out.add(frage);
       if (out.length == 3) break;
     }
     out.add('Was wussten Sie davon?');

@@ -87,8 +87,11 @@ void main() {
             faelle: const [],
             alle: ermittelnAlle,
             antworten: a.take(3).toList()),
-        height: 6400,
+        height: 4200,
         folder: '',
+        // The list builds lazily: scroll to the wrong answer first.
+        open: () => tester.scrollUntilVisible(find.text('Daneben.'), 400,
+            scrollable: find.byType(Scrollable).first),
         check: () => expect(find.text('Daneben.'), findsOneWidget));
   });
 
@@ -102,8 +105,11 @@ void main() {
             alle: ermittelnAlle,
             antworten: _antworten(),
             urteil: 'umstritten'),
-        height: 9800,
+        height: 4600,
         folder: '',
+        open: () => tester.scrollUntilVisible(
+            find.text('Was die Quellen sagen'), 400,
+            scrollable: find.byType(Scrollable).first),
         check: () {
           expect(find.text('Was die Quellen sagen'), findsOneWidget);
           expect(find.textContaining('Die Quellenlage ist: Akten liegen vor'),

@@ -35,7 +35,11 @@ TextPainter _schrift(String text, double breite,
     text: TextSpan(
         text: text,
         style: TextStyle(
-            color: farbe, fontSize: groesse, fontWeight: dicke, height: 1.2)),
+            fontFamily: 'Roboto',
+            color: farbe,
+            fontSize: groesse,
+            fontWeight: dicke,
+            height: 1.2)),
     textDirection: TextDirection.ltr,
     textAlign: ausrichtung,
     maxLines: zeilen,
@@ -474,7 +478,9 @@ class _WissenMaler extends CustomPainter {
       final px = x(j.toDouble());
       c.drawLine(Offset(px, unten), Offset(px, unten + 5), achse);
       final t = _schrift('$j', 60, groesse: 11, farbe: tresorTinteLeise);
-      t.paint(c, Offset(px - t.width / 2, unten + 7));
+      // The first and last year stay on the paper.
+      final lx = math.max(2.0, math.min(px - t.width / 2, s.width - t.width - 2));
+      t.paint(c, Offset(lx, unten + 7));
     }
     for (final m in bild.marken) {
       final px = x(m);
