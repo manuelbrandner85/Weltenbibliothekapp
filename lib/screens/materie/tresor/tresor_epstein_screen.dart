@@ -269,12 +269,14 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
           const SizedBox(height: 6),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-                value: z.millionen / hoch,
-                minHeight: 6,
-                color: verborgenGold,
-                backgroundColor: Colors.white12,
-                semanticsLabel: 'Größe im Vergleich'),
+            // The amount above says the same in words.
+            child: ExcludeSemantics(
+              child: LinearProgressIndicator(
+                  value: z.millionen / hoch,
+                  minHeight: 6,
+                  color: verborgenGold,
+                  backgroundColor: Colors.white12),
+            ),
           ),
           const SizedBox(height: 10),
           Row(children: [

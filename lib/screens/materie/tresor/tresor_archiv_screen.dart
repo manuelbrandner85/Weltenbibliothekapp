@@ -284,11 +284,11 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
           top: false,
           child: Column(children: [
             if (_laedt || uebersetzt)
-              LinearProgressIndicator(
-                  minHeight: 3,
-                  color: verborgenGold,
-                  semanticsLabel:
-                      _laedt ? 'Seite lädt' : 'Seite wird übersetzt'),
+              Semantics(
+                label: _laedt ? 'Seite lädt' : 'Seite wird übersetzt',
+                child: const LinearProgressIndicator(
+                    minHeight: 3, color: verborgenGold),
+              ),
             if (_deutsch && _hinweis != null)
               Container(
                 width: double.infinity,
