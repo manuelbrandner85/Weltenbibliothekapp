@@ -4202,7 +4202,7 @@ Worauf sich das stützt
     videoUrls: const ['mu3sZtjPmfE'],
     sources: const [
       'Wikipedia: Justizpalast (Nürnberg) | https://de.wikipedia.org/wiki/Justizpalast_(N%C3%BCrnberg)',
-      'Memorium Nürnberger Prozesse | https://museums.nuernberg.de/memorium-nuernberger-prozesse/',
+      'Memorium Nürnberger Prozesse | https://museen.nuernberg.de/memorium-nuernberger-prozesse',
     ],
     date: DateTime(1945),
     leute: const [
@@ -4286,7 +4286,7 @@ Worauf sich das stützt
     videoUrls: const ['Segmz0KJPqc'],
     sources: const [
       'Wikipedia: Reichstagsbrand | https://de.wikipedia.org/wiki/Reichstagsbrand',
-      'Deutscher Bundestag: Der Reichstagsbrand | https://www.bundestag.de/besuche/architektur/reichstag/geschichte/brand',
+      'Deutsches Historisches Museum: Der Reichstagsbrand | https://www.dhm.de/lemo/kapitel/ns-regime/etablierung-der-ns-herrschaft/reichstagsbrand',
     ],
     date: DateTime(1933),
     leute: const [
@@ -4556,7 +4556,7 @@ Worauf sich das stützt
     ],
     sources: const [
       'Wikipedia: Lockerbie-Anschlag | https://de.wikipedia.org/wiki/Lockerbie-Anschlag',
-      'BBC: Lockerbie bombing timeline | https://www.bbc.com/news/uk-scotland-south-scotland-11935295',
+      'FBI: Pan Am 103 Bombing | https://www.fbi.gov/history/cases-and-criminals/pan-am-103-bombing',
     ],
     date: DateTime(1988),
     leute: const [

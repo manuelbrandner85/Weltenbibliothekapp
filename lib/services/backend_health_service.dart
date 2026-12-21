@@ -62,13 +62,13 @@ class BackendHealthService {
     return _checkWithCache('community', () async {
       try {
         final response = await http
-            .get(Uri.parse('$communityApiUrl/api/health'))
+            .get(Uri.parse('$communityApiUrl/health'))
             .timeout(const Duration(seconds: 5));
 
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
           return HealthStatus(
-            isHealthy: data['status'] == 'healthy',
+            isHealthy: data['status'] == 'ok',
             version: data['version'] ?? 'unknown',
             message: 'Health endpoint: OK',
           );
@@ -86,13 +86,13 @@ class BackendHealthService {
     return _checkWithCache('main', () async {
       try {
         final response = await http
-            .get(Uri.parse('$mainApiUrl/api/health'))
+            .get(Uri.parse('$mainApiUrl/health'))
             .timeout(const Duration(seconds: 5));
 
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
           return HealthStatus(
-            isHealthy: data['status'] == 'healthy',
+            isHealthy: data['status'] == 'ok',
             version: data['version']?.toString() ?? 'unknown',
             message: 'All services online',
           );

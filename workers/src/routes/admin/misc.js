@@ -754,66 +754,6 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
         }
       }
 
-      // ── POST /api/devices/register  (v5.44.3 FCM-Token Persistenz) ──
-      // Body: { fcm_token, platform: 'android'|'ios'|'web', profile_id?,
-      //         legacy_user_id?, app_version?, device_model? }
-      // Mindestens eines von profile_id ODER legacy_user_id muss gesetzt sein.
-      // Upsert auf fcm_token - 1 Token = 1 Device (egal welcher User).
-      if (method === 'POST' && path === '/api/devices/register') {
-        try {
-          const body = await request.json().catch(() => ({}));
-          const fcmToken = String(body.fcm_token || '').trim();
-          const platform = String(body.platform || '').toLowerCase();
-          const profileId = body.profile_id || null;
-          const legacyUserId = body.legacy_user_id || null;
-          if (!fcmToken) return errorResponse('fcm_token fehlt', 400);
-          if (!['android', 'ios', 'web'].includes(platform)) {
-            return errorResponse('platform muss android|ios|web sein', 400);
-          }
-          if (!profileId && !legacyUserId) {
-            return errorResponse(
-              'profile_id ODER legacy_user_id muss gesetzt sein', 400
-            );
-          }
-
-          const upsertRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/user_devices?on_conflict=fcm_token`,
-            {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'apikey': env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY,
-                'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_ANON_KEY}`,
-                'Prefer': 'resolution=merge-duplicates,return=representation',
-              },
-              body: JSON.stringify({
-                fcm_token: fcmToken,
-                // Nur gesendete Kennungen schreiben, die andere bleibt erhalten.
-                ...(profileId && { profile_id: profileId }),
-                ...(legacyUserId && { legacy_user_id: legacyUserId }),
-                platform,
-                app_version: body.app_version || null,
-                device_model: body.device_model || null,
-                last_seen_at: new Date().toISOString(),
-              }),
-            }
-          );
-          if (!upsertRes.ok) {
-            const t = await upsertRes.text().catch(() => '');
-            return errorResponse(
-              `Device-Register fehlgeschlagen: ${upsertRes.status} ${t.slice(0, 200)}`
-            );
-          }
-          const data = await upsertRes.json().catch(() => []);
-          return jsonResponse({
-            success: true,
-            device: Array.isArray(data) ? data[0] : data,
-          });
-        } catch (e) {
-          return errorResponse(`Device-Register-Fehler: ${e.message}`);
-        }
-      }
-
       // ── Fallback GET ─────────────────────────────────────────
       if (method === 'GET') {
         if (path.includes('/users')) {

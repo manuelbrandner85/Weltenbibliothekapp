@@ -2,13 +2,50 @@ import { extractJson } from '../lib/ai.js';
 import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
+import { readImageMeta } from '../lib/image-meta.js';
+import { checkPreviewUrl, hostIsPublic, readBytesLimited } from '../lib/link-preview.js';
 import { USER_AGENT } from '../lib/research.js';
+import { loadBtc, loadEth } from '../lib/wallets.js';
 
 import { searchYouTube } from '../lib/youtube_search.js';
 // Tools that this group answers before the table tools of the media group.
 export const OSINT_TOOL_PATHS = new Set(
   ['image-analysis', 'crypto', 'domain', 'phone', 'ai-detect', 'geo'].map((n) => `/api/tools/${n}`),
 );
+
+const IMAGE_HEAD_BYTES = 262144;
+
+/** Type, size and first bytes of an image address; follows redirects itself. */
+async function loadImageHead(raw) {
+  let target = checkPreviewUrl(raw);
+  if (!target) return { error: 'Ungültige URL', status: 400 };
+  for (let hop = 0; hop <= 3; hop++) {
+    if (!(await hostIsPublic(target.hostname))) return { error: 'Ungültige URL', status: 400 };
+    const r = await fetch(target.toString(), {
+      redirect: 'manual',
+      headers: { 'User-Agent': USER_AGENT, Accept: 'image/*,*/*;q=0.5', Range: `bytes=0-${IMAGE_HEAD_BYTES - 1}` },
+      signal: AbortSignal.timeout(12000),
+    });
+    const next = r.status >= 300 && r.status < 400 ? r.headers.get('location') : null;
+    if (next) {
+      target = checkPreviewUrl(new URL(next, target).toString());
+      if (!target) return { error: 'Ungültige URL', status: 400 };
+      continue;
+    }
+    if (r.status === 404 || r.status === 410) return { error: 'Unter dieser Adresse gibt es kein Bild.', status: 404 };
+    if (!r.ok) return { error: `Bildanalyse-Fehler: HTTP ${r.status}`, status: 424 };
+    const contentType = r.headers.get('content-type') || 'unbekannt';
+    if (/^text\//i.test(contentType)) return { error: 'Unter dieser Adresse liegt eine Webseite, kein Bild.', status: 400 };
+    const total = /\/(\d+)$/.exec(r.headers.get('content-range') || '')?.[1] || r.headers.get('content-length');
+    return {
+      contentType,
+      sizeBytes: total ? parseInt(total, 10) : null,
+      lastModified: r.headers.get('last-modified') || null,
+      bytes: await readBytesLimited(r, IMAGE_HEAD_BYTES),
+    };
+  }
+  return { error: 'Bildanalyse-Fehler: zu viele Weiterleitungen', status: 424 };
+}
 
 // Route group moved verbatim from the fetch() if-chain in api-worker.js.
 // Returns NO_MATCH when none of its routes matched so the caller continues
@@ -19,50 +56,19 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
     // OSINT TOOLS — 7 Standalone-Tools (kein Key nötig)
     // ══════════════════════════════════════════════════════════
 
-    // A — Bildanalyse: EXIF via exif.tools API, Fallback HEAD-Request
+    // A — Bildanalyse: size, type and camera data from the first bytes.
     if (path === '/api/tools/image-analysis' && method === 'GET') {
       try {
-        const imageUrl = url.searchParams.get('url') || '';
-        if (!imageUrl.startsWith('http')) return errorResponse('Ungültige URL', 400);
-
-        // HEAD-Request für Content-Type und Größe
-        const headResp = await fetch(imageUrl, { method: 'HEAD' });
-        const contentType = headResp.headers.get('content-type') || 'unbekannt';
-        const contentLength = headResp.headers.get('content-length');
-        const lastModified  = headResp.headers.get('last-modified') || null;
-        const sizeBytes = contentLength ? parseInt(contentLength, 10) : null;
+        const head = await loadImageHead(url.searchParams.get('url') || '');
+        if (head.error) return errorResponse(head.error, head.status);
+        const { contentType, sizeBytes, lastModified, bytes } = head;
         const sizeFormatted = sizeBytes
           ? sizeBytes > 1048576
             ? `${(sizeBytes / 1048576).toFixed(2)} MB`
             : `${(sizeBytes / 1024).toFixed(1)} KB`
           : null;
-
-        let exifData = {};
-        try {
-          const exifResp = await fetch(
-            `https://exif.tools/api?url=${encodeURIComponent(imageUrl)}`,
-            { headers: { 'User-Agent': USER_AGENT } }
-          );
-          if (exifResp.ok) {
-            const exifJson = await exifResp.json();
-            // exif.tools gibt flaches JSON zurück; relevante Felder extrahieren
-            const keep = ['ImageWidth','ImageHeight','Make','Model','DateTime','GPSLatitude',
-              'GPSLongitude','Software','ExposureTime','FNumber','ISO','Flash','Orientation'];
-            for (const k of keep) {
-              if (exifJson[k] !== undefined) exifData[k] = exifJson[k];
-            }
-          }
-        } catch (_) { /* EXIF optional */ }
-
-        return jsonResponse({
-          contentType,
-          size: sizeFormatted,
-          sizeBytes,
-          lastModified,
-          width:  exifData['ImageWidth']  || null,
-          height: exifData['ImageHeight'] || null,
-          exif: exifData,
-        });
+        const { width, height, exif } = readImageMeta(bytes);
+        return jsonResponse({ contentType, size: sizeFormatted, sizeBytes, lastModified, width, height, exif });
       } catch (e) {
         return errorResponse(`Bildanalyse-Fehler: ${e.message}`, 424);
       }
@@ -103,63 +109,9 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
           || /^bc1[ac-hj-np-z02-9]{6,87}$/.test(address);
         const isEth = /^0x[0-9a-fA-F]{40}$/.test(address);
 
-        if (isBtc) {
-          const r = await fetch(
-            `https://blockchain.info/rawaddr/${address}?limit=10`,
-            { headers: { 'User-Agent': USER_AGENT } }
-          );
-          if (!r.ok) return errorResponse('BTC-API nicht erreichbar', 424);
-          const d = await r.json();
-          const satoshi = d.final_balance || 0;
-          const btc = (satoshi / 1e8).toFixed(8);
-          const txs = (d.txs || []).map(tx => {
-            const myOut = (tx.out || []).filter(o => o.addr === address).reduce((s, o) => s + o.value, 0);
-            const myIn  = (tx.inputs || []).filter(i => i.prev_out?.addr === address).reduce((s, i) => s + i.prev_out.value, 0);
-            const net = (myOut - myIn) / 1e8;
-            return {
-              hash: tx.hash?.slice(0, 16) + '…',
-              amount: `${net >= 0 ? '+' : ''}${net.toFixed(8)} BTC`,
-              date: tx.time ? new Date(tx.time * 1000).toISOString().split('T')[0] : null,
-            };
-          });
-          return jsonResponse({
-            coin: 'Bitcoin (BTC)',
-            balance: `${btc} BTC`,
-            balanceUsd: null,
-            txCount: d.n_tx || 0,
-            firstSeen: null,
-            lastSeen: null,
-            transactions: txs,
-          });
-        } else if (isEth) {
-          const [addrResp, txResp] = await Promise.all([
-            fetch(`https://eth.blockscout.com/api/v2/addresses/${address}`,
-              { headers: { 'User-Agent': USER_AGENT } }),
-            fetch(`https://eth.blockscout.com/api/v2/addresses/${address}/transactions?filter=to%20%7C%20from&limit=5`,
-              { headers: { 'User-Agent': USER_AGENT } }),
-          ]);
-          if (!addrResp.ok) return errorResponse('ETH-API nicht erreichbar', 424);
-          const addrData = await addrResp.json();
-          const txData   = txResp.ok ? await txResp.json() : { items: [] };
-          const weiBalance = BigInt(addrData.coin_balance || '0');
-          const ethBalance = (Number(weiBalance) / 1e18).toFixed(6);
-          const txs = (txData.items || []).map(tx => ({
-            hash: (tx.hash || '').slice(0, 16) + '…',
-            amount: `${tx.from?.hash?.toLowerCase() === address.toLowerCase() ? '-' : '+'}${(Number(tx.value || '0') / 1e18).toFixed(6)} ETH`,
-            date: tx.timestamp ? tx.timestamp.split('T')[0] : null,
-          }));
-          return jsonResponse({
-            coin: 'Ethereum (ETH)',
-            balance: `${ethBalance} ETH`,
-            balanceUsd: null,
-            txCount: addrData.transaction_count || 0,
-            firstSeen: null,
-            lastSeen: null,
-            transactions: txs,
-          });
-        } else {
-          return errorResponse('Adresse nicht erkannt (BTC oder ETH erwartet)', 400);
-        }
+        if (isBtc) return jsonResponse(await loadBtc(address));
+        if (isEth) return jsonResponse(await loadEth(address));
+        return errorResponse('Adresse nicht erkannt (BTC oder ETH erwartet)', 400);
       } catch (e) {
         return errorResponse(`Krypto-Fehler: ${e.message}`, 424);
       }
@@ -449,9 +401,16 @@ export async function handleOsintToolRoutes(request, env, ctx, url, path, method
       if (!q) return jsonResponse({ images: [] });
       try {
         const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrwhat=text&gsrsearch=${encodeURIComponent(q)}&gsrlimit=10&prop=imageinfo&iiprop=url|mime&iiurlwidth=800&format=json&origin=*`;
-        const r = await fetch(apiUrl, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(8000) });
-        if (!r.ok) return jsonResponse({ images: [] });
-        const data = await r.json();
+        const load = async () => {
+          const r = await fetch(apiUrl, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(8000) });
+          return r.ok ? r.json() : { error: { code: `HTTP ${r.status}` } };
+        };
+        // A busy search answers with an error instead of hits: try once more.
+        let data = await load();
+        if (data?.error) {
+          await new Promise((done) => setTimeout(done, 1500));
+          data = await load();
+        }
         const pages = Object.values(data?.query?.pages || {});
         const images = pages
           .filter(p => p.imageinfo?.[0]?.mime?.startsWith('image/') && !p.imageinfo[0].mime.includes('svg'))

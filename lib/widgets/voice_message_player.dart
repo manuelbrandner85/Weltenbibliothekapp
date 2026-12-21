@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
+import '../services/chat/voice_wave.dart';
 import '../services/phone_sound.dart';
 
 /// Chat Voice Message Player Widget
@@ -16,11 +17,24 @@ class ChatVoicePlayer extends StatefulWidget {
   final Duration duration;
   final Color accentColor;
 
+  /// Real loudness of the message (voice_wave.dart), null = drawn bars.
+  final String? wave;
+
+  /// Several voice messages in a row: the player whose [queueId] is set in
+  /// [queue] starts by itself, [onDone] says that this one has ended.
+  final ValueNotifier<String?>? queue;
+  final String? queueId;
+  final VoidCallback? onDone;
+
   const ChatVoicePlayer({
     super.key,
     required this.audioUrl,
     required this.duration,
     this.accentColor = const Color(0xFFA951FB),
+    this.wave,
+    this.queue,
+    this.queueId,
+    this.onDone,
   });
 
   @override
@@ -51,6 +65,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
     super.initState();
     _totalDuration = widget.duration;
     _setupAudioPlayer();
+    widget.queue?.addListener(_onQueue);
     if (!_speedLoaded) {
       _speedLoaded = true;
       SharedPreferences.getInstance().then((p) {
@@ -58,6 +73,21 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
         if (v != null && speeds.contains(v)) _speed = v;
         if (mounted) setState(() {});
       }).catchError((Object _) {});
+    }
+  }
+
+  void _onQueue() {
+    if (!mounted || widget.queue?.value != widget.queueId) return;
+    widget.queue!.value = null;
+    if (!_isPlaying) _togglePlayPause();
+  }
+
+  @override
+  void didUpdateWidget(ChatVoicePlayer old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.queue, widget.queue)) {
+      old.queue?.removeListener(_onQueue);
+      widget.queue?.addListener(_onQueue);
     }
   }
 
@@ -103,6 +133,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
   @override
   void dispose() {
     if (identical(_active, this)) _active = null;
+    widget.queue?.removeListener(_onQueue);
     _positionSubscription?.cancel();
     _durationSubscription?.cancel();
     _stateSubscription?.cancel();
@@ -142,12 +173,17 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
             _isPlaying = false;
           }
         });
+        if (state == PlayerState.completed) widget.onDone?.call();
       }
     });
   }
 
   /// The whole file first: some phones play nothing while it still loads.
   Future<Source> _source() async {
+    // A recording that is still on this phone.
+    if (!widget.audioUrl.startsWith('http')) {
+      return DeviceFileSource(widget.audioUrl);
+    }
     try {
       final file = await DefaultCacheManager()
           .getSingleFile(widget.audioUrl)
@@ -280,6 +316,7 @@ class _ChatVoicePlayerState extends State<ChatVoicePlayer> {
                       progress: progress.clamp(0.0, 1.0),
                       isPlaying: _isPlaying,
                       accentColor: widget.accentColor,
+                      bars: barsOf(widget.wave),
                     ),
                   ),
                 ),
@@ -359,10 +396,14 @@ class _WaveformBar extends StatefulWidget {
   final bool isPlaying;
   final Color accentColor;
 
+  /// Real loudness from 0 to 1, null = a drawn profile.
+  final List<double>? bars;
+
   const _WaveformBar(
       {required this.progress,
       required this.isPlaying,
-      required this.accentColor});
+      required this.accentColor,
+      this.bars});
 
   @override
   State<_WaveformBar> createState() => _WaveformBarState();
@@ -403,6 +444,13 @@ class _WaveformBarState extends State<_WaveformBar>
 
   @override
   Widget build(BuildContext context) {
+    // As many bars as the bubble has room for: 4 px each, 2 of them drawn.
+    return LayoutBuilder(
+        builder: (_, box) => _bars(
+            fitBars(widget.bars ?? _profile, math.max(8, box.maxWidth ~/ 4))));
+  }
+
+  Widget _bars(List<double> profile) {
     return AnimatedBuilder(
       animation: _ctrl,
       builder: (_, __) {
@@ -410,13 +458,13 @@ class _WaveformBarState extends State<_WaveformBar>
           height: 28,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
-            children: List.generate(_profile.length, (i) {
-              final fraction = i / _profile.length;
+            children: List.generate(profile.length, (i) {
+              final fraction = i / profile.length;
               final played = fraction <= widget.progress;
               final nearCursor =
                   widget.isPlaying && (fraction - widget.progress).abs() < 0.08;
               final breathe = nearCursor ? (1.0 + _ctrl.value * 0.3) : 1.0;
-              final height = (_profile[i] * 24 * breathe).clamp(4.0, 28.0);
+              final height = (profile[i] * 24 * breathe).clamp(4.0, 28.0);
               return Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 1),

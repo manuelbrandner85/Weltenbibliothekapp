@@ -174,7 +174,7 @@ class MeteorShower {
 }
 
 const String kMeteorSource = 'IMO Meteor Shower Calendar';
-const String kMeteorUrl = 'https://www.imo.net/resources/calendar/';
+const String kMeteorUrl = 'https://www.imo.net/calendar/';
 
 const List<MeteorShower> kMeteorShowers = [
   MeteorShower(

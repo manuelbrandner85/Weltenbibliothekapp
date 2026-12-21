@@ -98,7 +98,8 @@ class CallDetailScreen extends StatelessWidget {
                                   fontSize: 24,
                                   fontWeight: FontWeight.w600)),
                           const SizedBox(height: 2),
-                          Text('Zuletzt ${callWhen(newest.when, now)} Uhr',
+                          Text(
+                              'Zuletzt ${callWhen(newest.when, now).replaceFirst('Heute', 'heute').replaceFirst('Gestern', 'gestern')} Uhr',
                               style: const TextStyle(
                                   color: CallInk.text2, fontSize: 14)),
                         ],

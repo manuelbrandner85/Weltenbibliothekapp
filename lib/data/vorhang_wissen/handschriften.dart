@@ -71,7 +71,7 @@ final handschriften = <OriginalEintrag>[
       ),
     ],
     quellen: const [
-      ('Wikipedia, Splendor solis', '${_wiki}Splendor_solis'),
+      ('Wikipedia, Splendor Solis', '${_wiki}Splendor_Solis'),
       ('Wikipedia, Splendor Solis (englisch)', '${_wikiEn}Splendor_Solis'),
     ],
   ),
@@ -208,7 +208,6 @@ final handschriften = <OriginalEintrag>[
       ),
     ],
     quellen: const [
-      ('Wikipedia, Clavicula Salomonis', '${_wiki}Clavicula_Salomonis'),
       ('Wikipedia, Key of Solomon (englisch)', '${_wikiEn}Key_of_Solomon'),
     ],
     hinweis: 'Du liest hier ein Zeugnis der Geschichte. Dass die Rituale '

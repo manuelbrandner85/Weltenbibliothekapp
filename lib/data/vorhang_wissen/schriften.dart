@@ -271,7 +271,7 @@ final schriften = <OriginalEintrag>[
       OriginalWerk(
         titel: 'Diskos von Phaistos',
         herkunft: 'Wikimedia Commons, Urheber stehen bei jedem Bild',
-        url: 'https://commons.wikimedia.org/wiki/Category:Phaistos_Disc',
+        url: 'https://commons.wikimedia.org/wiki/Category:Phaistos_disk',
         seiten: [
           _seite('phaistos_a', 'Olaf Tausch, CC BY 3.0'),
           _seite('phaistos_b', 'Olaf Tausch, CC BY 3.0'),

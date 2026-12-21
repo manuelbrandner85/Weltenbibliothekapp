@@ -11,8 +11,7 @@ import '../../services/calls/call_favourites.dart';
 import '../../services/calls/call_log_groups.dart';
 import '../../services/calls/call_quiet.dart';
 import '../../services/calls/call_reminders.dart';
-import '../../services/chat/private_room_service.dart';
-import '../shared/private_rooms_screen.dart';
+import '../freunde/freunde_teile.dart' show openDirectChat;
 import 'call_detail_screen.dart';
 import 'call_list_parts.dart';
 import 'call_people_sheet.dart';
@@ -286,9 +285,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
   Future<void> _remind(CallMember m, {bool video = false}) =>
       showReminderSheet(context, m, video: video, reminders: _reminders);
 
-  Future<void> _write(CallMember m) => openPrivateRooms(context,
-      world: 'materie',
-      startWith: PrivateRoomMember(id: m.id, name: m.name, avatar: m.avatar));
+  Future<void> _write(CallMember m) => openDirectChat(context, m.id);
 
   /// Everything about the people of one call.
   Future<void> _openDetails(CallLogEntry e) async {

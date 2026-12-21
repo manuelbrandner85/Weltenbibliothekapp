@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:audioplayers/audioplayers.dart'
     if (dart.library.html) '../stubs/audioplayers_stub.dart';
 
+import 'tone_wav.dart';
+
 /// v15.13 - Production-Ready Sound Service
 /// Provides tap sounds, unlock sounds, and other audio feedback
 ///
@@ -19,15 +21,23 @@ class SoundService {
   final List<AudioPlayer> _playerPool = [];
   static const int _maxPlayers = 5;
 
-  // Sound-Assets (URLs oder lokale Assets)
-  static const Map<String, String> _soundAssets = {
-    'tap': 'https://www.soundjay.com/buttons/sounds/button-09.mp3',
-    'unlock': 'https://www.soundjay.com/buttons/sounds/button-30.mp3',
-    'achievement': 'https://www.soundjay.com/buttons/sounds/beep-07.mp3',
-    'game_score': 'https://www.soundjay.com/buttons/sounds/beep-01b.mp3',
-    'game_bonus': 'https://www.soundjay.com/buttons/sounds/beep-02.mp3',
-    'game_fail': 'https://www.soundjay.com/buttons/sounds/beep-03.mp3',
+  // The sounds are computed on the phone, so they also work offline.
+  static const Map<String, List<double>> _signals = {
+    'tap': [880],
+    'unlock': [523.25, 659.25, 783.99, 1046.5],
+    'achievement': [659.25, 783.99, 1046.5],
+    'game_score': [783.99],
+    'game_bonus': [783.99, 1046.5],
+    'game_fail': [392, 293.66],
   };
+  static final Map<String, Uint8List> _wavs = {};
+
+  static BytesSource _signal(String name, {double pitch = 1.0}) =>
+      BytesSource(_wavs.putIfAbsent(
+          '$name@$pitch',
+          () => signalWav([
+                for (final hz in _signals[name]!) hz * pitch,
+              ])));
 
   /// Initialisiere Sound Service (optional, wird lazy initialisiert)
   Future<void> initialize() async {
@@ -56,9 +66,7 @@ class SoundService {
         return;
       }
 
-      // Play sound (pitch currently not supported by audioplayers)
-      // Alternative: Use different sound files for different pitches
-      await player.play(UrlSource(_soundAssets['tap']!));
+      await player.play(_signal('tap', pitch: pitch));
       player.setVolume(0.5); // Moderate volume
 
       if (kDebugMode) {
@@ -77,7 +85,7 @@ class SoundService {
       final player = _instance._getAvailablePlayer();
       if (player == null) return;
 
-      await player.play(UrlSource(_soundAssets['unlock']!));
+      await player.play(_signal('unlock'));
       player.setVolume(0.7); // Louder for important events
 
       if (kDebugMode) {
@@ -96,7 +104,7 @@ class SoundService {
       final player = _instance._getAvailablePlayer();
       if (player == null) return;
 
-      await player.play(UrlSource(_soundAssets['achievement']!));
+      await player.play(_signal('achievement'));
       player.setVolume(0.8); // High volume for achievements
 
       if (kDebugMode) {
@@ -116,28 +124,26 @@ class SoundService {
       if (player == null) return;
 
       // Map game sound types to assets
-      String? soundUrl;
+      String sound;
       switch (type.toLowerCase()) {
         case 'score':
         case 'point':
-          soundUrl = _soundAssets['game_score'];
+          sound = 'game_score';
           break;
         case 'bonus':
         case 'powerup':
-          soundUrl = _soundAssets['game_bonus'];
+          sound = 'game_bonus';
           break;
         case 'fail':
         case 'gameover':
-          soundUrl = _soundAssets['game_fail'];
+          sound = 'game_fail';
           break;
         default:
-          soundUrl = _soundAssets['tap'];
+          sound = 'tap';
       }
 
-      if (soundUrl != null) {
-        await player.play(UrlSource(soundUrl));
-        player.setVolume(0.6);
-      }
+      await player.play(_signal(sound));
+      player.setVolume(0.6);
 
       if (kDebugMode) {
         debugPrint('🔊 Playing game sound: $type');

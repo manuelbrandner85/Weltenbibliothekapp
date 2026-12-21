@@ -2295,7 +2295,7 @@ const allUrsprungSites = <KartenOrt>[
     ],
     quellen: [
       'Wikipedia: Nabta Playa | https://en.wikipedia.org/wiki/Nabta_Playa',
-      'Nature: Megaliths and Neolithic astronomy in southern Egypt (1998) | https://doi.org/10.1038/32898',
+      'Nature: Megaliths and Neolithic astronomy in southern Egypt (1998) | https://doi.org/10.1038/33131',
     ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Calendar_aswan.JPG/960px-Calendar_aswan.JPG',
@@ -2958,7 +2958,7 @@ const allUrsprungSites = <KartenOrt>[
     ],
     quellen: [
       'Wikipedia: National Ainu Museum | https://en.wikipedia.org/wiki/National_Ainu_Museum',
-      'Upopoy, eigene Seite | https://ainu-upopoy.jp/en/',
+      'Upopoy, eigene Seite | https://ainu-upopoy.go.jp/en/',
     ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/National_Ainu_Museum_20260822a.jpg/960px-National_Ainu_Museum_20260822a.jpg',
@@ -3000,7 +3000,7 @@ const allUrsprungSites = <KartenOrt>[
     ],
     quellen: [
       'Wikipedia: Kysyl | https://de.wikipedia.org/wiki/Kysyl',
-      'Wikipedia: Tuwinischer Kehlgesang | https://de.wikipedia.org/wiki/Ch%C3%B6%C3%B6mej',
+      'Wikipedia: Obertongesang (Chöömej) | https://de.wikipedia.org/wiki/Obertongesang',
     ],
     imageUrl:
         'https://upload.wikimedia.org/wikipedia/commons/7/74/Jurte_der_tuvinischen_Reiternomaden_in_der_Steppe_bei_Kyzyl.jpg',

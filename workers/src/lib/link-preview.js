@@ -162,9 +162,9 @@ export async function hostIsPublic(host, fetchImpl = fetch) {
   return addrs.length > 0 && addrs.every((a) => !isPrivateAddress(a));
 }
 
-/** Reads at most [max] bytes of a body as text. */
-export async function readLimited(res, max = PREVIEW_MAX_BYTES) {
-  if (!res.body) return '';
+/** Reads at most [max] bytes of a body. */
+export async function readBytesLimited(res, max) {
+  if (!res.body) return new Uint8Array(0);
   const reader = res.body.getReader();
   const chunks = [];
   let size = 0;
@@ -185,7 +185,12 @@ export async function readLimited(res, max = PREVIEW_MAX_BYTES) {
     all.set(c, off);
     off += c.length;
   }
-  return new TextDecoder('utf-8', { fatal: false }).decode(all);
+  return all;
+}
+
+/** Reads at most [max] bytes of a body as text. */
+export async function readLimited(res, max = PREVIEW_MAX_BYTES) {
+  return new TextDecoder('utf-8', { fatal: false }).decode(await readBytesLimited(res, max));
 }
 
 function decodeEntities(s) {

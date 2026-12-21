@@ -17,6 +17,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../providers/livekit_call_provider.dart';
 import '../screens/calls/call_sheets.dart' show startCall;
+import '../screens/freunde/freunde_teile.dart'
+    show openDirectChat, openFriendById;
 import '../services/calls/call_api.dart' show CallMember;
 import '../services/chat/user_block_service.dart';
 import '../services/livestream_invite_service.dart';
@@ -199,6 +201,27 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
             foregroundColor: widget.accent.computeLuminance() > 0.4
                 ? Colors.black
                 : Colors.white,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
+          ),
+        ),
+      );
+
+  Widget _friendButton(IconData icon, String label,
+          Future<void> Function(BuildContext context, String id) open) =>
+      Expanded(
+        child: OutlinedButton.icon(
+          onPressed: () {
+            final nav = Navigator.of(context);
+            final id = _userId!;
+            nav.pop();
+            open(nav.context, id);
+          },
+          icon: Icon(icon, size: 18),
+          label: Text(label),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: widget.accent,
+            side: BorderSide(color: widget.accent.withValues(alpha: 0.5)),
             padding: const EdgeInsets.symmetric(vertical: 12),
             shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
           ),
@@ -400,6 +423,14 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
               _callButton(Icons.phone_rounded, 'Anrufen', video: false),
               const SizedBox(width: 10),
               _callButton(Icons.videocam_rounded, 'Videoanruf', video: true),
+            ]),
+            const SizedBox(height: 10),
+            Row(children: [
+              _friendButton(Icons.chat_bubble_outline_rounded, 'Nachricht',
+                  (c, id) => openDirectChat(c, id)),
+              const SizedBox(width: 10),
+              _friendButton(Icons.person_add_rounded, 'Freund werden',
+                  (c, id) => openFriendById(c, id)),
             ]),
           ],
           if (hasActiveCall) ...[

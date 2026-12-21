@@ -62,23 +62,28 @@ CREATE INDEX IF NOT EXISTS idx_user_devices_legacy_user_id
 CREATE INDEX IF NOT EXISTS idx_user_devices_platform
   ON public.user_devices (platform);
 
--- Auto-update last_seen_at on UPDATE
+-- Auto-update last_seen_at on UPDATE (same as v260; this file runs on every deploy)
+CREATE OR REPLACE FUNCTION public.user_devices_touch()
+RETURNS trigger LANGUAGE plpgsql SET search_path = '' AS $fn$
+BEGIN
+  NEW.last_seen_at := now();
+  RETURN NEW;
+END
+$fn$;
+
 DROP TRIGGER IF EXISTS user_devices_last_seen ON public.user_devices;
 CREATE TRIGGER user_devices_last_seen
   BEFORE UPDATE ON public.user_devices
-  FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+  FOR EACH ROW EXECUTE FUNCTION public.user_devices_touch();
 
 -- RLS aktivieren (Worker nutzt Service-Role-Key)
 ALTER TABLE public.user_devices ENABLE ROW LEVEL SECURITY;
 
--- Default-Policies: User darf NUR seine eigenen Devices sehen (via legacy_user_id
--- header oder auth.uid). Schreiben nur via Service-Role (Worker).
+-- Default-Policies: User darf NUR seine eigenen Devices sehen. Lesen und
+-- Schreiben laufen ueber den Worker (Service-Role).
 DROP POLICY IF EXISTS user_devices_read_own ON public.user_devices;
 CREATE POLICY user_devices_read_own ON public.user_devices
-  FOR SELECT USING (
-    profile_id = auth.uid()
-    OR legacy_user_id IS NOT NULL  -- temporaer permissiv fuer InvisibleAuth-Phase
-  );
+  FOR SELECT USING (profile_id = (SELECT auth.uid()));
 
 -- ── 5. admin_audit_log: Trigger fuer profile.role Aenderungen ──────────────
 -- Bestehende admin_audit_log Tabelle (v87 cluster_m_admin) wird genutzt.

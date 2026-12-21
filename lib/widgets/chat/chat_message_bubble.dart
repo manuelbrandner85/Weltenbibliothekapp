@@ -41,6 +41,10 @@ class ChatMessageBubble extends StatelessWidget {
     this.onQuoteTap,
     this.onModerate,
     this.timeText,
+    this.voiceQueue,
+    this.onVoiceDone,
+    this.voiceFooter,
+    this.showName = true,
   });
 
   final Map<String, dynamic> msg;
@@ -69,6 +73,16 @@ class ChatMessageBubble extends StatelessWidget {
 
   /// Formatted time; null = HH:MM of the message.
   final String? timeText;
+
+  /// Voice messages in a row play one after the other, see ChatVoicePlayer.
+  final ValueNotifier<String?>? voiceQueue;
+  final VoidCallback? onVoiceDone;
+
+  /// Under a voice message, e.g. its words.
+  final Widget? voiceFooter;
+
+  /// False between two people, where the name says nothing new.
+  final bool showName;
 
   static const double avatarSize = 32;
 
@@ -106,6 +120,7 @@ class ChatMessageBubble extends StatelessWidget {
 
   /// Seconds of a voice message from its text "🎤 Sprachnachricht (12s)".
   static int voiceSecondsOf(Map<String, dynamic> m) {
+    if (m['seconds'] is num) return (m['seconds'] as num).toInt();
     final t = (m['message'] ?? m['content'] ?? '').toString();
     final match = RegExp(r'\((\d+)\s*s?\)').firstMatch(t);
     return int.tryParse(match?.group(1) ?? '') ?? 0;
@@ -207,8 +222,15 @@ class ChatMessageBubble extends StatelessWidget {
       if (msg['is_pending'] == true) {
         children.add(Icon(Icons.access_time_rounded,
             size: 13, color: muted, semanticLabel: 'wird gesendet'));
+      } else if (msg['tick'] == 'sent') {
+        // Direct messages also know whether the other phone has them.
+        children.add(Icon(Icons.check_rounded,
+            size: 15, color: muted, semanticLabel: 'gesendet'));
+      } else if (msg['tick'] == 'got') {
+        children.add(Icon(Icons.done_all,
+            size: 15, color: muted, semanticLabel: 'zugestellt'));
       } else {
-        final read = readersOf(msg, ownUserId) > 0;
+        final read = msg['tick'] == 'read' || readersOf(msg, ownUserId) > 0;
         children.add(Icon(Icons.done_all,
             size: 15,
             color: read ? style.nameColor : muted,
@@ -267,9 +289,11 @@ class ChatMessageBubble extends StatelessWidget {
     final url = mediaUrlOf(msg);
     final text = (msg['message'] ?? msg['content'] ?? '').toString();
     final isVoice = type == 'voice' && url != null;
-    final isImage = type == 'image' && url != null;
-    final tool =
-        isVoice || isImage ? null : chatToolCard(msg, style.key, style.accent);
+    final isImage = (type == 'image' || type == 'gif') && url != null;
+    final tool = isVoice || isImage
+        ? null
+        : chatToolCard(
+            msg, style.key == 'neutral' ? 'materie' : style.key, style.accent);
     final isText = !isVoice && !isImage && tool == null;
     final status = _status();
 
@@ -277,7 +301,7 @@ class ChatMessageBubble extends StatelessWidget {
     final inset =
         isImage ? const EdgeInsets.fromLTRB(8, 4, 8, 0) : EdgeInsets.zero;
     final children = <Widget>[
-      if (!own && !grouped)
+      if (!own && !grouped && showName)
         Padding(padding: inset, child: _nameLine(name, senderId)),
       if (hasQuote)
         Padding(
@@ -327,8 +351,13 @@ class ChatMessageBubble extends StatelessWidget {
               duration: Duration(seconds: voiceSecondsOf(msg)),
               // On the tinted own bubble the light name colour stands out.
               accentColor: own ? style.nameColor : style.accent,
+              wave: msg['wave']?.toString(),
+              queue: voiceQueue,
+              queueId: msg['id']?.toString(),
+              onDone: onVoiceDone,
             )
           : tool!);
+      if (isVoice && voiceFooter != null) children.add(voiceFooter!);
       children.add(const SizedBox(height: 4));
       children.add(Align(alignment: Alignment.bottomRight, child: status));
     }

@@ -1,3 +1,4 @@
+import { tidyDirectChats } from '../routes/friends.js';
 import { runWerkstattWache } from './werkstatt-wache.js';
 import { queueScheduledAnnouncements } from './announcements.js';
 import { publishDueArticles } from './articles.js';
@@ -71,6 +72,13 @@ export async function runScheduled(event, env, ctx) {
       await queueLiveReminders(pushAuth);
     } catch (e) {
       console.error('cron live-reminder failed:', e.message);
+    }
+    // Direct messages that vanish after 24 hours, with their files.
+    try {
+      const n = await tidyDirectChats(env);
+      if (n) console.log('cron direct chats: files removed', n);
+    } catch (e) {
+      console.error('cron direct chats failed:', e.message);
     }
     // Beobachten (v154): a few watched persons and topics per tick.
     try {

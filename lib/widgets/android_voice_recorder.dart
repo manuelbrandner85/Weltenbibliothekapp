@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:io' if (dart.library.html) '../stubs/dart_io_stub.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../services/chat/voice_wave.dart';
 import '../services/live_audio_state.dart';
 import '../services/phone_sound.dart';
 import '../services/voice_message_sender.dart' show VoiceRecording;
@@ -215,7 +216,8 @@ class _AndroidVoiceRecorderState extends State<AndroidVoiceRecorder> {
       });
       return;
     }
-    Navigator.of(context).pop(VoiceRecording(_path!, elapsed));
+    Navigator.of(context)
+        .pop(VoiceRecording(_path!, elapsed, wave: waveOf(_loudness)));
   }
 
   Future<void> _cancel() async {
