@@ -505,15 +505,6 @@ class _UserTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (user.world != null)
-                  _MiniPill(
-                    // AUDIT-FIX C7: Symbol + Buchstabe statt nur color/letter
-                    // damit Farbenblinde die Welt erkennen.
-                    label:
-                        '${wbWorldEmoji(user.world)} ${wbWorldName(user.world).isEmpty ? '?' : wbWorldName(user.world)[0]}',
-                    color: wbWorldColor(user.world),
-                    tooltip: '${wbWorldName(user.world)}-Welt',
-                  ),
                 // v115: Gesperrt-Badge
                 if (user.isSuspended)
                   const _MiniPill(

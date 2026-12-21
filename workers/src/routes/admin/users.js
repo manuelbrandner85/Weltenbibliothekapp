@@ -331,7 +331,7 @@ export async function handleAdminUsers(request, env, ctx, url, path, method, cal
           const days = Math.max(1, Math.min(365, parseInt(url.searchParams.get('days') || '7', 10) || 7));
           const world = statWorld(path.split('/')[4]);
           const [people, msgs, acts] = await Promise.all([
-            fetchNamedProfiles(svcHeaders, { world }),
+            fetchNamedProfiles(svcHeaders),
             chatMessageTotals(svcHeaders, { world, days }),
             interactionCount(svcHeaders, { world, days }),
           ]);
