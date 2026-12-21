@@ -14,6 +14,7 @@ import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 
 class TresorAnalyseScreen extends StatefulWidget {
   const TresorAnalyseScreen(this.akte, {super.key, this.service, this.analyse});
@@ -62,6 +63,7 @@ class _TresorAnalyseScreenState extends State<TresorAnalyseScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Was steht hier wirklich?',
+      grund: tresorGrund,
       children: [
         Text(e.titel, style: verborgenName.copyWith(fontSize: 20)),
         const SizedBox(height: 4),

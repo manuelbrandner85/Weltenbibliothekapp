@@ -12,6 +12,7 @@ import '../../../services/tresor_service.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 
 class TresorFolgenScreen extends StatefulWidget {
   const TresorFolgenScreen({super.key, this.akten, this.service, this.themen});
@@ -92,6 +93,7 @@ class _TresorFolgenScreenState extends State<TresorFolgenScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Hinweise auf Neues',
+      grund: tresorGrund,
       children: [
         const Text(
             'Folge einem Thema, und die Glocke der App meldet sich, sobald dazu '

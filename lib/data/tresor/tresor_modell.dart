@@ -5,6 +5,8 @@
 // The fields for people, time, place, evidence, versions and transcripts are
 // already here so a timeline, a network of people and a map can use them.
 
+import 'tresor_interaktiv.dart' show tresorBildErlaubt;
+
 /// What one entry is.
 const tresorArten = <String, String>{
   'dokument': 'Dokumente',
@@ -192,6 +194,9 @@ class TresorAkte {
     this.personen = const [],
     this.sortierung = 0,
     this.medienUrl,
+    this.bildUrl = '',
+    this.bildQuelle = '',
+    this.geschichte = '',
   });
 
   final String id;
@@ -228,6 +233,17 @@ class TresorAkte {
 
   /// Direct address of the recording, for playing it with the transcript.
   final String? medienUrl;
+
+  /// A real photo with its credit; empty when there is none.
+  final String bildUrl;
+  final String bildQuelle;
+
+  /// The whole story in German, long.
+  final String geschichte;
+
+  /// A photo shows only from a trusted place and with its credit.
+  bool get hatBild =>
+      bildQuelle.trim().isNotEmpty && tresorBildErlaubt(bildUrl);
 
   bool get hatOrt => lat != null && lng != null;
 
@@ -279,15 +295,29 @@ class TresorAkte {
       sortierung: (m['sort'] as num?)?.toInt() ?? 0,
       medienUrl:
           _s(m['media_url']).startsWith('https://') ? _s(m['media_url']) : null,
+      bildUrl: _s(m['image_url']),
+      bildQuelle: _s(m['image_credit']),
+      geschichte: _s(m['story']),
     );
   }
 }
 
 /// What the server says about the person asking.
 class TresorStatus {
-  const TresorStatus({this.darf = false, this.root = false, this.ich = ''});
+  const TresorStatus(
+      {this.darf = false,
+      this.root = false,
+      this.ich = '',
+      this.anfrage = '',
+      this.fehler = false});
   final bool darf;
   final bool root;
+
+  /// Request of the person: '' (may ask), 'offen' or 'nein'.
+  final String anfrage;
+
+  /// The server did not answer, so nothing is known.
+  final bool fehler;
 
   /// Profile id of the person asking, empty without access.
   final String ich;
@@ -300,13 +330,10 @@ class TresorStatus {
     return TresorStatus(
         darf: root || v['allowed'] == true,
         root: root,
-        ich: v['me'] == null ? '' : '${v['me']}');
+        ich: v['me'] == null ? '' : '${v['me']}',
+        anfrage: v['request'] == null ? '' : '${v['request']}');
   }
 }
-
-/// Whether the door to the Tresor shows on the start page. Without an answer
-/// of the server it stays hidden.
-bool zeigeTresorTuer(TresorStatus? status) => status?.darf ?? false;
 
 /// Entries of one world and one kind; null means all.
 List<TresorAkte> tresorFiltern(List<TresorAkte> alle,

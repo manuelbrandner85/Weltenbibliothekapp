@@ -12,6 +12,7 @@ import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 import 'tresor_screen.dart';
 
 const _beispiele = [
@@ -76,6 +77,7 @@ class _TresorFragenScreenState extends State<TresorFragenScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Frag den Tresor',
+      grund: tresorGrund,
       children: [
         const Text(
             'Die KI liest nur die Akten im Tresor und nennt zu jeder Aussage '

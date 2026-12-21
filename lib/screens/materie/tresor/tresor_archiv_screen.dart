@@ -15,6 +15,7 @@ import '../../../services/tresor_service.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import 'tresor_raum.dart';
 
 const _icons = <String, IconData>{
   'mails': Icons.mail_rounded,
@@ -38,6 +39,7 @@ class TresorArchivScreen extends StatelessWidget {
   Widget build(BuildContext context) => WBSubPage(
         world: WBWorld.materie,
         title: 'Epstein-Archiv',
+        grund: tresorGrund,
         children: [
           const Text(
               'Das ganze Archiv von jmail.world, auf Deutsch. Jede Seite wird '

@@ -9,6 +9,9 @@ const tresorRaumTeile = <String, String>{
   'mail': 'E-Mails',
 };
 
+/// Files of this section are on the shelves of the Epstein room.
+const tresorEpsteinRubrik = 'Epstein-Akten';
+
 /// One message of a conversation, in German and as it was written.
 class TresorRaumBrief {
   const TresorRaumBrief(this.wer, this.wann, this.deutsch, this.original);

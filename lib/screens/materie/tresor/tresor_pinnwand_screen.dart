@@ -15,6 +15,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'tresor_bausteine.dart';
 import 'tresor_netz_screen.dart';
+import 'tresor_raum.dart';
 import 'tresor_screen.dart';
 
 const _faden = Color(0xFFD9473F);
@@ -193,6 +194,7 @@ class _ListeState extends State<TresorPinnwandListeScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Pinnwand',
+      grund: tresorGrund,
       onRefresh: widget.bretter == null ? _laden : null,
       children: [
         const Text(
@@ -733,11 +735,14 @@ class _BrettState extends State<TresorPinnwandScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: const Color(0xFFE7C15A),
+        foregroundColor: const Color(0xFF1C1405),
         onPressed: () => unawaited(_hinzufuegen()),
         icon: const Icon(Icons.push_pin_rounded),
         label: const Text('Anheften'),
       ),
-      body: SafeArea(
+      body: TresorWand(
+          child: SafeArea(
         child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
@@ -800,7 +805,7 @@ class _BrettState extends State<TresorPinnwandScreen> {
             ),
           ),
         ]),
-      ),
+      )),
     );
   }
 

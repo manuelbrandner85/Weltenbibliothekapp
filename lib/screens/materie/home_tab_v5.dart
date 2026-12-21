@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/akten/akten_katalog.dart';
 import '../../data/erklaert/netzwerke.dart';
+import '../../data/tresor/tresor_look.dart';
 import '../../data/tresor/tresor_modell.dart';
 import '../../services/ambient_service.dart';
 import '../../services/tresor_service.dart';
@@ -43,7 +44,7 @@ class MaterieHomeTabV5 extends StatefulWidget {
 class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
   String _insight = '';
 
-  /// Only the root admin and the people he unlocked see the Tresor.
+  /// Everybody sees the door; only unlocked people get in.
   TresorStatus? _tresor;
 
   @override
@@ -240,14 +241,17 @@ class _MaterieHomeTabV5State extends State<MaterieHomeTabV5> {
           sub: 'Geschwärztes, geheime Patente, Tonbänder, Anträge',
           onTap: () => _go(const VerborgeneAktenScreen()),
         ),
-        if (zeigeTresorTuer(_tresor))
-          WBWay(
-            photo: wbToolPhoto('vorhang_leaks'),
-            icon: Icons.lock_outline_rounded,
-            label: 'Tresor',
-            sub: 'Epstein-Akten, Machenschaften, Leaks, verbotene Bücher',
-            onTap: () => _go(const TresorScreen()),
-          ),
+        WBWay(
+          photo: tresorBild('kachel'),
+          icon: Icons.lock_outline_rounded,
+          label: 'Tresor',
+          sub: tresorKachelSatz(_tresor),
+          gold: true,
+          onTap: () => Navigator.push<void>(
+            context,
+            MaterialPageRoute(builder: (_) => const TresorScreen()),
+          ).then((_) => _ladeTresor()),
+        ),
         WBWay(
           photo: wbToolPhoto('materie_seekabel'),
           icon: Icons.layers_outlined,

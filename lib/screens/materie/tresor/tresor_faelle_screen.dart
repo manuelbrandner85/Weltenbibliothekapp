@@ -15,6 +15,7 @@ import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 import 'tresor_screen.dart';
 
 String _geloestKey(String id) => 'tresor_fall_geloest_$id';
@@ -65,6 +66,11 @@ class _TresorFaelleScreenState extends State<TresorFaelleScreen> {
           for (final f in faelle)
             if (prefs.getBool(_geloestKey(f.id)) ?? false) f.id,
         };
+        // Cases solved before the ranks existed count as well.
+        for (final id in geloest) {
+          unawaited(_service.fallGeloest(id));
+        }
+        geloest = {...geloest, ..._service.fortschritt.value.geloest};
       }
       if (!mounted) return;
       setState(() {
@@ -83,6 +89,7 @@ class _TresorFaelleScreenState extends State<TresorFaelleScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Fälle lösen',
+      grund: tresorGrund,
       children: [
         if (_fehler != null)
           Text(_fehler!, style: verborgenText)
@@ -168,6 +175,8 @@ class _TresorFallScreenState extends State<TresorFallScreen> {
       (widget.punkteGeben ?? _punkteGeben)(widget.fall, _lauf.punkte);
       unawaited(SharedPreferences.getInstance()
           .then((p) => p.setBool(_geloestKey(widget.fall.id), true)));
+      unawaited((widget.service ?? TresorService.instance)
+          .fallGeloest(widget.fall.id));
     }
   }
 
@@ -185,6 +194,7 @@ class _TresorFallScreenState extends State<TresorFallScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: f.titel,
+      grund: tresorGrund,
       children: [
         Text(f.einleitung, style: verborgenText),
         const SizedBox(height: 14),

@@ -12,6 +12,7 @@ import '../../../services/tresor_service.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 import 'tresor_screen.dart';
 
 class TresorZeitleisteScreen extends StatefulWidget {
@@ -82,6 +83,7 @@ class _TresorZeitleisteState extends State<TresorZeitleisteScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Zeitleiste',
+      grund: tresorGrund,
       children: [
         if (_fehler != null)
           Text(_fehler!, style: verborgenText)

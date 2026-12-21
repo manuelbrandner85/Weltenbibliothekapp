@@ -15,22 +15,22 @@ TresorAkte _akte(String id, String welt, String rubrik, String art, int sort,
         sortierung: sort);
 
 void main() {
-  group('door on the start page', () {
-    test('hidden without an answer of the server', () {
-      expect(zeigeTresorTuer(null), isFalse);
-      expect(zeigeTresorTuer(TresorStatus.zu), isFalse);
-      expect(zeigeTresorTuer(TresorStatus.aus('kaputt')), isFalse);
+  group('who gets in', () {
+    test('nobody without an answer of the server', () {
+      expect(TresorStatus.zu.darf, isFalse);
+      expect(TresorStatus.aus('kaputt').darf, isFalse);
     });
 
     test('ordinary members stay outside', () {
-      expect(
-          zeigeTresorTuer(TresorStatus.aus({'allowed': false, 'root': false})),
-          isFalse);
+      final s = TresorStatus.aus(
+          {'allowed': false, 'root': false, 'request': 'offen'});
+      expect(s.darf, isFalse);
+      expect(s.anfrage, 'offen');
     });
 
-    test('root admin and unlocked people see it', () {
-      expect(zeigeTresorTuer(TresorStatus.aus({'root': true})), isTrue);
-      expect(zeigeTresorTuer(TresorStatus.aus({'allowed': true})), isTrue);
+    test('root admin and unlocked people', () {
+      expect(TresorStatus.aus({'root': true}).darf, isTrue);
+      expect(TresorStatus.aus({'allowed': true}).darf, isTrue);
       expect(TresorStatus.aus({'allowed': true}).root, isFalse);
     });
   });

@@ -1,10 +1,12 @@
 // The Tresor: overview, entries, the unlock list of the root admin and the
 // interactive tools.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:weltenbibliothek/data/tresor/tresor_look.dart';
 import 'package:weltenbibliothek/data/tresor/tresor_modell.dart';
 import 'package:weltenbibliothek/data/tresor/tresor_raum.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_analyse_screen.dart';
@@ -15,11 +17,13 @@ import 'package:weltenbibliothek/screens/materie/tresor/tresor_epstein_screen.da
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_faelle_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_folgen_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_fragen_screen.dart';
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_mappe.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_mitlesen_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_netz_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_pinnwand_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_suche_screen.dart';
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_tuer.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_vergleich_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_zeitleiste_screen.dart';
 import 'package:weltenbibliothek/screens/shared/admin/tresor_admin_section.dart';
@@ -27,6 +31,8 @@ import 'package:weltenbibliothek/screens/shared/unified_world_map_screen.dart';
 import 'package:weltenbibliothek/services/nachrichten/mitteilung.dart';
 import 'package:weltenbibliothek/services/tresor_archiv_service.dart';
 import 'package:weltenbibliothek/services/tresor_service.dart';
+import 'package:weltenbibliothek/services/tresor_ton.dart';
+import 'package:weltenbibliothek/widgets/cinematic/wb_remote_asset.dart';
 
 import 'tresor_epstein_fixture.dart';
 import 'tresor_fixture.dart';
@@ -41,11 +47,20 @@ final _raum = [
 
 /// Answers without a server; [darf] says whether the person is unlocked.
 class _HinweisTresor extends TresorService {
-  _HinweisTresor(this.darf);
+  _HinweisTresor(this.darf, {this.anfrage = ''});
   final bool darf;
+  final String anfrage;
+  String? gesendet;
 
   @override
-  Future<TresorStatus> status() async => TresorStatus(darf: darf);
+  Future<TresorStatus> status() async =>
+      TresorStatus(darf: darf, anfrage: anfrage);
+
+  @override
+  Future<String> anfragen(String text) async {
+    gesendet = text;
+    return 'offen';
+  }
 
   @override
   Future<List<TresorAkte>> eintraege({bool neu = false}) async =>
@@ -55,11 +70,32 @@ class _HinweisTresor extends TresorService {
   Future<Set<String>> themen() async => {};
 }
 
+final _mitBild = TresorAkte(
+  id: 'beispiel',
+  welt: 'materie',
+  rubrik: 'Leaks',
+  art: 'dokument',
+  titel: 'Beispiel für eine Akte mit Foto',
+  url: 'https://www.archives.gov/',
+  kurz: 'So sieht eine Akte mit einem echten Foto und seinem Bildnachweis aus.',
+  analyse: tresorBeispiel[2].analyse,
+  gegen: tresorBeispiel[2].gegen,
+  bildUrl: '${WBRemoteAsset.pagesBase}/tresor/raum_leaks.webp',
+  bildQuelle: 'Nur zur Vorschau',
+  geschichte: [for (final e in tresorBeispiel) e.analyse].join('\n\n'),
+);
+
 void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
     await interAlsAsset();
+    tresorTonErlaubt = false;
+    tresorBilderAusNetz = false;
+    for (final f in Directory('pages_extra/tresor').listSync()) {
+      final name = f.uri.pathSegments.last.split('.').first;
+      WBRemoteAsset.legeHin(tresorBild(name), File(f.path).readAsBytesSync());
+    }
   });
 
   TresorAkteScreen akte(String id) => TresorAkteScreen(
@@ -68,7 +104,48 @@ void main() {
   final alle = tresorInteraktivAkten;
 
   final seiten = <String, (Widget, double)>{
-    'uebersicht': (TresorScreen(eintraege: tresorBeispiel), 5200),
+    'uebersicht': (
+      TresorScreen(
+          eintraege: tresorBeispiel,
+          heute: DateTime(2026, 12, 21),
+          stand: TresorFortschritt(gelesen: {
+            for (final e in tresorBeispiel.take(5)) e.id,
+          }, geloest: const {
+            'fall-epstein-abkommen'
+          })),
+      9000
+    ),
+    'raum': (
+      TresorRaumScreen(tresorGruppen(tresorBeispiel).first,
+          vorschau: true,
+          stand: TresorFortschritt(gelesen: {tresorBeispiel.first.id})),
+      3400
+    ),
+    for (final t in [0.0, 0.3, 0.5, 0.62, 0.76, 0.9])
+      'tuer_${(t * 100).round()}': (TresorTuer(onFertig: () {}, stand: t), 2340),
+    'mappe_zu': (
+      TresorAkteScreen(alle.first, vorschau: true, deckel: 0),
+      2340
+    ),
+    'mappe_auf': (
+      TresorAkteScreen(alle.first, vorschau: true, deckel: 0.68),
+      2340
+    ),
+    'akte_geschichte': (
+      TresorAkteScreen(_mitBild, vorschau: true, stufe: TresorStufe.ganz),
+      3000
+    ),
+    'akte_foto': (TresorAkteScreen(_mitBild, vorschau: true), 3000),
+    'akte_original': (
+      TresorAkteScreen(alle.firstWhere((e) => e.auszug.isNotEmpty),
+          vorschau: true, stufe: TresorStufe.original),
+      3000
+    ),
+    'verschlossen': (TresorScreen(service: _HinweisTresor(false)), 2340),
+    'angefragt': (
+      TresorScreen(service: _HinweisTresor(false, anfrage: 'offen')),
+      2340
+    ),
     'kennedy_akte': (akte('kennedy-rede-1961'), 3400),
     'netz': (
       TresorNetzScreen(
@@ -181,6 +258,9 @@ void main() {
         body: SafeArea(
           child: TresorAdminSection(
             accent: const Color(0xFFEBBE3A),
+            demoAnfragen: [
+              TresorAnfrage('5', 'Emil (emil)', 'Ich forsche seit Jahren zu MKUltra.', DateTime(2026, 12, 21)),
+            ],
             demoTreffer: const [
               TresorTreffer('3', 'Dora', 'Dora M.', '', false),
               TresorTreffer('4', 'DORA', 'Dora K.', '', true),
@@ -249,6 +329,37 @@ void main() {
           });
     });
   }
+
+  testWidgets('zugang_anfragen', (tester) async {
+    final s = _HinweisTresor(false);
+    await werkstattShot(
+        tester, 'tresor_zugang_anfragen', TresorScreen(service: s),
+        height: 2340,
+        folder: '',
+        open: () async {
+          await tester.tap(find.text('Zugang anfragen'));
+          await tester.pump(const Duration(milliseconds: 400));
+          await tester.enterText(find.byType(TextField), 'Bitte');
+          await tester.tap(find.text('Anfrage senden'));
+        },
+        check: () {
+          expect(s.gesendet, 'Bitte');
+          expect(find.text('Zugang angefragt'), findsOneWidget);
+        });
+  });
+
+  testWidgets('tuer_laeuft_und_oeffnet', (tester) async {
+    await werkstattShot(tester, 'tresor_tuer_offen',
+        TresorScreen(service: _HinweisTresor(true)),
+        height: 2340, folder: '', open: () async {
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+    }, check: () {
+      expect(find.byType(TresorTuer), findsNothing);
+      expect(find.text('Die Archivräume', skipOffstage: false), findsWidgets);
+    });
+  });
 
   testWidgets('ampel', (tester) async {
     await werkstattShot(tester, 'tresor_ampel', akte('protokolle-original'),

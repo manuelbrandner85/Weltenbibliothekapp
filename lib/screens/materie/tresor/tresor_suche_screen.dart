@@ -12,6 +12,7 @@ import '../../../services/tresor_service.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 import 'tresor_screen.dart';
 
 class TresorSucheScreen extends StatefulWidget {
@@ -100,6 +101,7 @@ class _TresorSucheScreenState extends State<TresorSucheScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Volltextsuche',
+      grund: tresorGrund,
       children: [
         TextField(
           controller: _feld,

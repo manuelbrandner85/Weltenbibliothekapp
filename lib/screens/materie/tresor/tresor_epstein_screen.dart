@@ -9,6 +9,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/tresor/tresor_archiv.dart';
+import '../../../data/tresor/tresor_modell.dart';
 import '../../../data/tresor/tresor_raum.dart';
 import '../../../services/tresor_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
@@ -18,6 +19,8 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'tresor_archiv_screen.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
+import 'tresor_screen.dart';
 
 class TresorEpsteinScreen extends StatefulWidget {
   const TresorEpsteinScreen(
@@ -25,12 +28,16 @@ class TresorEpsteinScreen extends StatefulWidget {
       this.zeilen,
       this.service,
       this.teil = 'zeit',
+      this.akten = const [],
       this.kacheln = true});
 
   /// Fixed rows for preview pictures.
   final List<TresorRaumZeile>? zeilen;
   final TresorService? service;
   final String teil;
+
+  /// The files of this case, as in every other room.
+  final List<TresorAkte> akten;
 
   /// False in preview pictures, which must not load from the net.
   final bool kacheln;
@@ -71,7 +78,13 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Der Fall Epstein',
+      grund: tresorGrund,
       children: [
+        const TresorRaumKarte(
+            rubrik: 'Jeffrey Epstein',
+            raum: 'epstein',
+            satz: 'Was belegt ist, mit Quelle zu jedem Punkt'),
+        const SizedBox(height: 14),
         TresorWerkzeug(Icons.mail_rounded, 'Das ganze Archiv öffnen',
             'Alle E-Mails, Fotos, Dokumente und Flüge auf Deutsch',
             onTap: () => verborgenGeh(context, const TresorArchivScreen())),
@@ -88,9 +101,20 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
               selected: t.key == _teil,
               onSelected: (_) => setState(() => _teil = t.key),
             ),
+          if (widget.akten.isNotEmpty)
+            ChoiceChip(
+              label: Text('Akten (${widget.akten.length})'),
+              selected: _teil == 'akten',
+              onSelected: (_) => setState(() => _teil = 'akten'),
+            ),
         ]),
         const SizedBox(height: 14),
-        if (_fehler != null) ...[
+        if (_teil == 'akten')
+          for (final e in widget.akten)
+            TresorAkteZeile(e,
+                onTap: () => verborgenGeh(
+                    context, TresorAkteScreen(e, service: widget.service)))
+        else if (_fehler != null) ...[
           Text(_fehler!, style: verborgenText),
           const SizedBox(height: 8),
           Align(
@@ -369,6 +393,7 @@ class _TresorBriefState extends State<TresorBriefScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'E-Mails im Fall Epstein',
+      grund: tresorGrund,
       children: [
         Text(z.wann, style: verborgenSub.copyWith(color: verborgenGold)),
         Text(z.titel, style: verborgenName.copyWith(fontSize: 22)),
