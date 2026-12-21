@@ -41,10 +41,8 @@ class LenormandScreen extends StatefulWidget {
 
 class _LenormandScreenState extends State<LenormandScreen>
     with TickerProviderStateMixin {
-  late final _mischen = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 2400));
-  late final _wenden = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1600));
+  late final AnimationController _mischen;
+  late final AnimationController _wenden;
   final _frage = EntwurfController('lenormand_frage');
   final _oben = GlobalKey();
 
@@ -58,6 +56,11 @@ class _LenormandScreenState extends State<LenormandScreen>
   @override
   void initState() {
     super.initState();
+    // Not lazy: leaving the page without a draw would create them in dispose.
+    _mischen = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 2400));
+    _wenden = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 1600));
     unawaited(_frage.laden());
     final l = widget.legung;
     if (l != null) {
