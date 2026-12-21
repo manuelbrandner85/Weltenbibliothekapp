@@ -2,8 +2,9 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
 import worker from './api-worker.js';
+import { NEWS_FEEDS } from './src/lib/news_feeds.js';
 import {
-  littleSisName, normalizeTopicForSearch, parseAmount, parseCuria, parseEuVotes, parseFeed, parseGleif, parseHudoc,
+  feedTopics, littleSisName, normalizeTopicForSearch, parseAmount, parseCuria, parseEuVotes, parseFeed, parseGleif, parseHudoc,
   parseIodaEvents, parseKpIndex, parseLittleSisRelations, parseLobbyRegister, parseOffshore, parseWorldBank, pickEntity,
   safePhrase, searchUnSanctions, USER_AGENT,
 } from './src/lib/research.js';
@@ -126,6 +127,36 @@ test('news feeds: topic in title or teaser, readable text and dates', () => {
   assert.deepEqual(items.map((i) => i.url), ['https://a.example/1', 'https://a.example/2']);
   assert.equal(items[0].title, 'Neues von der NASA & mehr');
   assert.equal(items[0].date, '2026-12-07T10:00:00.000Z');
+});
+
+test('news feeds: whole articles, several spellings, numeric entities, date from the address', () => {
+  const xml = `<rss><item><title>Records &amp;#x27;released&amp;#x27; &#8211; part 2</title><link>https://m.example/news/2026/dec/16/x/</link><content:encoded>About the Moon landing</content:encoded></item></rss>`;
+  assert.deepEqual(feedTopics('Mondlandung Akten'), ['Mondlandung Akten', 'Mondlandung']);
+  assert.deepEqual(feedTopics('Mondlandung', true), ['Mondlandung', 'Moon landing']);
+  assert.equal(parseFeed(xml, 'moon landing', { name: 'M', lens: 'archiv' }).length, 0);
+  const [i] = parseFeed(xml, feedTopics('Mondlandung', true), { name: 'M', lens: 'archiv', full: true });
+  assert.equal(parseFeed(xml.replace('About', 'who knows'), 'who', { name: 'M', lens: 'archiv', full: true }).length, 0);
+  assert.equal(parseFeed(xml.replace('About', 'The WHO'), 'who', { name: 'M', lens: 'archiv', full: true }).length, 1);
+  assert.deepEqual([i.title, i.date, 'hit' in i], ["Records 'released' \u2013 part 2", '2026-12-16T00:00:00.000Z', false]);
+});
+
+test('news groups: other voices and archives are asked on their own, old apps get the media', async () => {
+  const calls = answer((target) => (target.includes('tagesschau')
+    ? json({ searchResults: [] })
+    : new Response('<rss><item><title>CIA papers</title><link>https://x.test/1</link></item></rss>')));
+  const names = (b) => [...new Set(b.items.map((i) => i.source))].sort();
+  const old = (await get('/api/rss/aggregate?topic=CIA')).body;
+  assert.equal(calls.length, NEWS_FEEDS.medien.length + 1);
+  assert.deepEqual(names(old), NEWS_FEEDS.medien.map((f) => f.name).sort());
+  for (const [gruppe, lens] of [['stimmen', 'stimmen'], ['archive', 'archiv']]) {
+    const { body } = await get(`/api/rss/aggregate?topic=CIA&gruppe=${gruppe}`);
+    assert.deepEqual(names(body), NEWS_FEEDS[gruppe].map((f) => f.name).sort());
+    assert.ok(body.items.every((i) => i.lens === lens));
+  }
+  assert.ok(calls.some((c) => c.target === 'https://corbettreport.com/?feed=rss2&s=Central%20Intelligence%20Agency'));
+  assert.equal((await get('/api/rss/aggregate?topic=CIA&gruppe=toString')).status, 400);
+  answer(() => new Response('', { status: 500 }));
+  assert.equal((await get('/api/rss/aggregate?topic=CIA&gruppe=archive')).body.unavailable, true);
 });
 
 test('outage events carry place and duration', () => {

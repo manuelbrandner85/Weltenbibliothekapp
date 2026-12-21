@@ -328,9 +328,9 @@ const _qJsStern = AktenQuelle(
   'https://www.vaticanobservatory.org/about/',
 );
 
-const _qJsSternw = AktenQuelle(
-  'Wikipedia (englisch): Die Vatikanische Sternwarte',
-  'https://en.wikipedia.org/wiki/Vatican_Observatory',
+const _qJsSternGesch = AktenQuelle(
+  'Vatikanische Sternwarte: Die Geschichte seit 1582',
+  'https://www.vaticanobservatory.org/about/history/',
 );
 
 const _qJsSecchi = AktenQuelle(
@@ -1721,7 +1721,7 @@ const geheimbuendeBereich = AktenBereich(
               'neu. Sie sitzt heute in Castel Gandolfo, wo Jesuiten und andere '
               'Geistliche forschen. Seit 1993 betreibt sie auch ein Teleskop auf '
               'dem Mount Graham in Arizona.',
-          quellen: [_qJsStern, _qJsSternw, _qJsSecchi],
+          quellen: [_qJsStern, _qJsSternGesch, _qJsSecchi],
           bilder: [_bGeheimbuende30],
         ),
       ],

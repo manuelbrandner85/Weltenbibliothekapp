@@ -181,6 +181,21 @@ const _sources = <_Source>[
     category: 'USA',
   ),
 
+  _Source(
+    title: 'Mary Ferrell Foundation',
+    description: 'Akten zu den Morden an Kennedy und Martin Luther King',
+    url: 'https://www.maryferrell.org',
+    icon: Icons.folder_copy_outlined,
+    category: 'USA',
+  ),
+  _Source(
+    title: 'MuckRock',
+    description: 'Fragt US-Behörden und veröffentlicht die Antworten',
+    url: 'https://www.muckrock.com',
+    icon: Icons.mark_email_read_outlined,
+    category: 'USA',
+  ),
+
   // Government Archives - International
   _Source(
     title: 'Britisches Nationalarchiv',
@@ -380,6 +395,99 @@ const _sources = <_Source>[
     url: 'https://www.occrp.org',
     icon: Icons.visibility,
     category: 'Redaktionen',
+  ),
+
+  // Other voices
+  _Source(
+    title: 'Multipolar',
+    description: 'Deutsches Online-Magazin, klagte die RKI-Protokolle frei',
+    url: 'https://multipolar-magazin.de',
+    icon: Icons.article,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'Overton-Magazin',
+    description: 'Beiträge zu Politik und Gesellschaft',
+    url: 'https://overton-magazin.de',
+    icon: Icons.article,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'NachDenkSeiten',
+    description: 'Tägliche Hinweise und Kommentare zur Politik',
+    url: 'https://www.nachdenkseiten.de',
+    icon: Icons.lightbulb_outline,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'Manova',
+    description: 'Artikel und Essays, früher Rubikon',
+    url: 'https://www.manova.news',
+    icon: Icons.edit_note,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'Apolut',
+    description: 'Nachrichten, Interviews und Podcasts',
+    url: 'https://apolut.net',
+    icon: Icons.podcasts,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'Nexus-Magazin',
+    description: 'Grenzwissen, Medizin und Geschichte',
+    url: 'https://www.nexus-magazin.de',
+    icon: Icons.auto_awesome,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'uncut-news',
+    description: 'Tägliche Meldungen aus der Schweiz',
+    url: 'https://uncut-news.ch',
+    icon: Icons.newspaper,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'WhoWhatWhy',
+    description: 'Recherchen aus den USA, getragen von Spenden',
+    url: 'https://whowhatwhy.org',
+    icon: Icons.help_outline,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'Kennedys and King',
+    description: 'Forschung zu den politischen Morden der 1960er-Jahre',
+    url: 'https://www.kennedysandking.com',
+    icon: Icons.history_edu,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'The Corbett Report',
+    description: 'Sendungen und Dokumentarfilme mit Quellenliste',
+    url: 'https://corbettreport.com',
+    icon: Icons.mic_none,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'AE911Truth',
+    description: 'Architekten und Ingenieure zu Gebäude 7 in New York',
+    url: 'https://www.ae911truth.org',
+    icon: Icons.apartment,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'Graham Hancock',
+    description: 'Autor zu versunkenen Kulturen, mit Gastbeiträgen',
+    url: 'https://grahamhancock.com',
+    icon: Icons.travel_explore,
+    category: 'Andere Stimmen',
+  ),
+  _Source(
+    title: 'MUFON',
+    description: 'Sammelt seit 1969 Berichte über Ufo-Sichtungen',
+    url: 'https://mufon.com',
+    icon: Icons.nights_stay_outlined,
+    category: 'Andere Stimmen',
   ),
 ];
 

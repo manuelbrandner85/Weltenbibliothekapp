@@ -51,7 +51,8 @@ export function askMode(mode, system) {
 import { frageKis } from '../lib/ki-kette.js';
 import { NO_MATCH } from '../lib/dispatch.js';
 import { errorResponse, jsonResponse } from '../lib/http.js';
-import { fetchSource, parseFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
+import { NEWS_FEEDS } from '../lib/news_feeds.js';
+import { fetchSource, loadTopicFeed, parseTagesschau, USER_AGENT } from '../lib/research.js';
 
 // Hosts behind /api/osint/proxy with the seconds an answer is kept.
 const PROXY_HOSTS = {
@@ -459,34 +460,27 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
       }
     }
 
-    // ── RSS-Aggregator: 20+ Quellen, gefiltert nach Topic ──
+    // ── RSS-Aggregator, gefiltert nach Topic ──
+    // gruppe: medien (Standard, auch für ältere App-Versionen), stimmen, archive
     if (path === '/api/rss/aggregate' && method === 'GET') {
       const topic = (url.searchParams.get('topic') || '').trim();
       if (!topic) return errorResponse('topic fehlt', 400);
-      const feeds = [
-        { name: 'Spiegel', url: 'https://www.spiegel.de/schlagzeilen/index.rss', lens: 'establishment-left' },
-        { name: 'FAZ', url: 'https://www.faz.net/rss/aktuell/', lens: 'establishment-right' },
-        { name: 'Welt', url: 'https://www.welt.de/feeds/latest.rss', lens: 'establishment-right' },
-        { name: 'Tichys', url: 'https://www.tichyseinblick.de/feed/', lens: 'alt-right' },
-        { name: 'NachDenkSeiten', url: 'https://www.nachdenkseiten.de/?feed=rss2', lens: 'alt-left' },
-        { name: 'Telepolis', url: 'https://www.telepolis.de/news-atom.xml', lens: 'alt' },
-        { name: 'BBC', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', lens: 'establishment' },
-        { name: 'Guardian', url: 'https://www.theguardian.com/world/rss', lens: 'establishment-left' },
-      ];
+      const gruppe = url.searchParams.get('gruppe') || 'medien';
+      const feeds = Object.hasOwn(NEWS_FEEDS, gruppe) ? NEWS_FEEDS[gruppe] : null;
+      if (!feeds) return errorResponse('Unbekannte Gruppe', 400);
       // The feeds only hold the latest headlines; tagesschau can be searched.
-      const loaders = [
-        ...feeds.map((f) => async () => parseFeed(await fetchSource(f.url, { as: 'text', timeout: 8000, ttl: 900 }), topic, f)),
-        async () => parseTagesschau(await fetchSource(
+      const loaders = feeds.map((f) => [f.name, () => loadTopicFeed(f, topic)]);
+      if (gruppe === 'medien') {
+        loaders.push(['Tagesschau', async () => parseTagesschau(await fetchSource(
           `https://www.tagesschau.de/api2u/search/?searchText=${encodeURIComponent(topic)}&pageSize=30&resultPage=0`, { ttl: 900 },
-        ), 1, 30).items.map((i) => ({ ...i, source: 'Tagesschau', lens: 'establishment' })),
-      ];
-      const names = [...feeds.map((f) => f.name), 'Tagesschau'];
-      const results = await Promise.allSettled(loaders.map((load) => load()));
-      const failed = names.filter((_, i) => results[i].status === 'rejected');
+        ), 1, 30).items.map((i) => ({ ...i, source: 'Tagesschau', lens: 'establishment' }))]);
+      }
+      const results = await Promise.allSettled(loaders.map(([, load]) => load()));
+      const failed = loaders.filter((_, i) => results[i].status === 'rejected').map(([name]) => name);
       const items = results.flatMap((r) => r.value || []).sort((a, b) => b.date.localeCompare(a.date));
-      const unavailable = failed.length === names.length;
+      const unavailable = failed.length === loaders.length;
       return jsonResponse({
-        topic, count: items.length, total: items.length, items, failed,
+        topic, gruppe, count: items.length, total: items.length, items, failed,
         ...(unavailable ? { unavailable, error: 'Quelle gerade nicht erreichbar' } : {}),
       });
     }

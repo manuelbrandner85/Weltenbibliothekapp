@@ -93,7 +93,12 @@ const first = (v) => (Array.isArray(v) ? v[0] : v) ?? '';
 const list = (v) => (Array.isArray(v) ? v : []);
 export const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ')
   .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&#(x[0-9a-f]{1,6}|\d{1,7});/gi, (all, n) => {
+    const code = /^x/i.test(n) ? parseInt(n.slice(1), 16) : Number(n);
+    return code > 31 && code <= 0x10ffff ? String.fromCodePoint(code) : ' ';
+  })
+  .replace(/&amp;/g, '&')
   .replace(/\s+/g, ' ').trim();
 const page = (items, total, hasMore) => ({ items, total: total ?? items.length, hasMore: !!hasMore });
 
@@ -553,23 +558,53 @@ export function parseGdelt(d) {
   })).filter((a) => a.title && a.url));
 }
 
-// RSS/Atom entries whose title or teaser contains the topic as a word.
+// RSS/Atom entries whose title or teaser contains the topic as a word, for a
+// feed with `full` the whole entry. `topic` is one word or a list of variants.
 export function parseFeed(xml, topic, feed) {
   const clean = (s) => stripHtml(stripHtml(String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '')));
-  const esc = topic.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`(?<![\\p{L}\\p{N}])${esc}`, 'iu');
-  return [...xml.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)].map(([block]) => {
+  const word = (list, flags) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list.length ? list
+    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') : '(?!)'})`, flags);
+  // In whole articles "WHO" must not find every "who".
+  const words = [].concat(topic);
+  const short = feed.full ? words.filter((t) => /^\p{L}{2,3}$/u.test(t)) : [];
+  const re = word(words.filter((t) => !short.includes(t)), 'iu');
+  const caps = word(short.flatMap((t) => [t.toUpperCase(), ...(t === t.toLowerCase() ? [] : [t])]), 'u');
+  const hit = (t) => re.test(t) || caps.test(t);
+  return [...xml.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)].filter(([block]) => !feed.full || hit(block)).map(([block]) => {
     const pick = (t) => (block.match(new RegExp(`<(?:${t})[^>]*>([\\s\\S]*?)</(?:${t})>`)) || [])[1];
-    const when = Date.parse(clean(pick('pubDate|published|updated|dc:date')));
+    const link = clean(pick('link')) || (block.match(/<link[^>]*href="([^"]+)"/) || [])[1] || '';
+    // MuckRock gives no date, but its addresses do: /2026/dec/16/.
+    const [, y, m, d] = link.match(/\/(\d{4})\/([a-z]{3})\/(\d\d?)\//) || [];
+    const when = Date.parse(clean(pick('pubDate|published|updated|dc:date')) || (y ? `${d} ${m} ${y} 00:00 UTC` : ''));
+    const title = clean(pick('title'));
+    const snippet = clean(pick('description|summary'));
     return {
-      title: clean(pick('title')),
-      snippet: clean(pick('description|summary')),
-      url: clean(pick('link')) || (block.match(/<link[^>]*href="([^"]+)"/) || [])[1] || '',
+      title,
+      snippet: feed.full ? snippet.slice(0, 400) : snippet,
+      url: link,
       date: Number.isNaN(when) ? '' : new Date(when).toISOString(),
       source: feed.name,
       lens: feed.lens,
+      hit: feed.full || hit(title) || hit(snippet),
     };
-  }).filter((i) => i.title && i.url && (re.test(i.title) || re.test(i.snippet)));
+  }).filter((i) => i.title && i.url && i.hit).map(({ hit: _, ...i }) => i);
+}
+
+// Spellings under which a feed is searched: as typed, without filler words
+// and, for English sites, translated ("Mondlandung" -> "Moon landing").
+export function feedTopics(topic, en = false) {
+  const words = [topic, normalizeTopicForSearch(topic)];
+  if (en) words.push(getEnglishTopic(topic).replace(/ (conspiracy theory|assassination|attacks|meeting)$/i, ''));
+  const seen = new Set();
+  return words.filter((w) => w && !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase()));
+}
+
+// Entries of one news feed that mention the topic, at most 30.
+export async function loadTopicFeed(feed, topic) {
+  const topics = feedTopics(topic, feed.en);
+  const target = feed.search ? feed.search + encodeURIComponent(topics[topics.length - 1]) : feed.url;
+  const xml = await fetchSource(target, { as: 'text', timeout: 8000, ttl: feed.ttl || 900 });
+  return parseFeed(xml, topics, feed).slice(0, 30);
 }
 
 // Items of several feeds, newest first. A feed with `only` covers many

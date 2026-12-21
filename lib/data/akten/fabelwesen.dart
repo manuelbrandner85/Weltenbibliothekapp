@@ -95,6 +95,11 @@ const _qWikiCardiff = AktenQuelle(
   'https://en.wikipedia.org/wiki/Cardiff_Giant',
 );
 
+const _qCardiffMuseum = AktenQuelle(
+  'Farmers’ Museum in Cooperstown: The Cardiff Giant',
+  'https://www.farmersmuseum.org/cardiff-giant',
+);
+
 const _qWikiTeutobochus = AktenQuelle(
   'Wikipedia, Teutobochus',
   'https://en.wikipedia.org/wiki/Teutobochus',
@@ -107,9 +112,9 @@ const _qNatgeo = AktenQuelle(
       'ax',
 );
 
-const _qWikiWadlow = AktenQuelle(
-  'Wikipedia, Robert Wadlow',
-  'https://en.wikipedia.org/wiki/Robert_Wadlow',
+const _qGuinness = AktenQuelle(
+  'Guinness World Records: Robert Wadlow, der größte Mensch',
+  'https://www.guinnessworldrecords.com/world-records/tallest-man-ever',
 );
 
 const _bFabelwesen1 = AktenBild(
@@ -854,7 +859,7 @@ const fabelwesenBereich = AktenBereich(
               'Figur war aus Gips gehauen und ein Jahr zuvor vergraben worden. P. '
               'T. Barnum ließ eine Kopie anfertigen, als man ihm das Stück nicht '
               'verkaufte. Beide sind bis heute ausgestellt.',
-          quellen: [_qWikiCardiff],
+          quellen: [_qCardiffMuseum, _qWikiCardiff],
         ),
         AktenAbschnitt(
           'König Teutobochus',
@@ -883,7 +888,7 @@ const fabelwesenBereich = AktenBereich(
       ],
       frage: 'Woran erkennst du, ob ein Foto seine eigene Geschichte erzählt '
           'oder eine fremde?',
-      quellen: [_qWikiWadlow],
+      quellen: [_qGuinness],
     ),
   ],
 );

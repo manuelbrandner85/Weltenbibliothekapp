@@ -10,6 +10,11 @@ const _qIberien = AktenQuelle(
   'https://en.wikipedia.org/wiki/2025_Iberian_Peninsula_blackout',
 );
 
+const _qEntsoe = AktenQuelle(
+  'Verband der Netzbetreiber ENTSO-E zum Ausfall vom 28. April 2025',
+  'https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/',
+);
+
 const _qBbkStrom = AktenQuelle(
   'BBK, Vorsorge und Handeln bei Stromausfall',
   'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/strom'
@@ -263,7 +268,7 @@ const vorsorgeBereich = AktenBereich(
               'Spanien und ein Mensch in Portugal starben vermutlich durch '
               'Umstände des Ausfalls. Genannt werden Brände durch Kerzen und die '
               'Abgase von Generatoren.',
-          quellen: [_qIberien],
+          quellen: [_qEntsoe, _qIberien],
         ),
         AktenAbschnitt(
           'Was das Bundesamt rät',
