@@ -322,14 +322,14 @@ class RealSourceEnhancer {
         lowercaseQuery.contains('nsa')) {
       return [
         {
-          'url': 'https://file.wikileaks.org/file/cia-contractors-2008.pdf',
-          'title': 'CIA Contractors 2008',
+          'url': 'https://file.wikileaks.org/file/us-intel-wikileaks.pdf',
+          'title': 'US-Geheimdienst über WikiLeaks, 2008',
           'type': 'pdf',
           'source': 'WikiLeaks'
         },
         {
-          'url': 'https://file.wikileaks.org/file/cia-afghanistan-2009.pdf',
-          'title': 'CIA Afghanistan Assessment 2009',
+          'url': 'https://file.wikileaks.org/file/cia-afghanistan.pdf',
+          'title': 'CIA über Afghanistan, 2010',
           'type': 'pdf',
           'source': 'WikiLeaks'
         },

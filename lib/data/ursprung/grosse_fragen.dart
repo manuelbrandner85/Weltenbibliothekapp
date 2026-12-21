@@ -128,9 +128,9 @@ const grosseFragen = <GrosseFrage>[
             'fest. War es vorher nirgends? Oder wussten wir es nur nicht?',
         quellen: [
           AktenQuelle(
-              'Stanford-Lexikon der Philosophie: Messung in der '
+              'Stanford-Lexikon der Philosophie: Offene Fragen der '
                   'Quantenphysik, englisch',
-              'https://plato.stanford.edu/entries/qt-measurement/'),
+              'https://plato.stanford.edu/entries/qt-issues/'),
         ],
       ),
       AktenAbschnitt(

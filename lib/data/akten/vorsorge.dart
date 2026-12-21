@@ -12,8 +12,8 @@ const _qIberien = AktenQuelle(
 
 const _qBbkStrom = AktenQuelle(
   'BBK, Vorsorge und Handeln bei Stromausfall',
-  'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Tipps-Notsituationen/Stromausf'
-      'all/stromausfall_node.html',
+  'https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Stromausfall/strom'
+      'ausfall_node.html',
 );
 
 const _qRatgeber = AktenQuelle(
@@ -38,8 +38,8 @@ const _qNetzagentur = AktenQuelle(
 
 const _qBleWasser = AktenQuelle(
   'BLE, So kann Mineralwasser gelagert werden',
-  'https://www.ernaehrungsvorsorge.de/empfehlungen-tipps/so-kann-mineralwasse'
-      'r-gelagert-werden',
+  'https://www.ernaehrungsvorsorge.de/private-vorsorge/empfehlungen-tipps/so-k'
+      'ann-mineralwasser-gelagert-werden',
 );
 
 const _qAbkochen = AktenQuelle(
@@ -67,8 +67,8 @@ const _qUba = AktenQuelle(
 
 const _qBlePflege = AktenQuelle(
   'BLE, So pflegen Sie Ihren Lebensmittelvorrat',
-  'https://www.ernaehrungsvorsorge.de/empfehlungen-tipps/so-pflegen-sie-ihren'
-      '-lebensmittelvorrat',
+  'https://www.ernaehrungsvorsorge.de/private-vorsorge/empfehlungen-tipps/so-p'
+      'flegen-sie-ihren-lebensmittelvorrat',
 );
 
 const _qBleVorrat = AktenQuelle(

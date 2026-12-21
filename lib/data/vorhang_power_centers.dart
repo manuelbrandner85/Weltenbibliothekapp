@@ -3356,7 +3356,7 @@ const allVorhangCenters = <KartenOrt>[
     ],
     quellen: [
       'Wikipedia: Deutsche Bundesbank | https://de.wikipedia.org/wiki/Deutsche_Bundesbank',
-      'Bundesbank: Die Goldreserven | https://www.bundesbank.de/de/aufgaben/themen/goldreserven',
+      'Bundesbank: Die Goldreserven | https://www.bundesbank.de/de/aufgaben/themen/entwicklung-der-goldbestaende-645380',
     ],
     videos: ['YVhFJmIjLPM'],
     imageUrl:
@@ -4087,7 +4087,7 @@ const allVorhangCenters = <KartenOrt>[
     ],
     quellen: [
       'Wikipedia: Massachusetts Institute of Technology | https://de.wikipedia.org/wiki/Massachusetts_Institute_of_Technology',
-      'MIT: Bericht zu den Epstein-Spenden 2020 | https://news.mit.edu/2020/goodwin-procter-report-mit-epstein-0110',
+      'MIT: Bericht zu den Epstein-Spenden 2020 | https://news.mit.edu/2020/mit-releases-results-fact-finding-report-jeffrey-epstein-0110',
     ],
     imageUrl:
         'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/MIT_Dome_night1_Edit.jpg/960px-MIT_Dome_night1_Edit.jpg',

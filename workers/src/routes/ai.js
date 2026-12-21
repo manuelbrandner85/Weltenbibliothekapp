@@ -465,10 +465,8 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
         { name: 'Tichys', url: 'https://www.tichyseinblick.de/feed/', lens: 'alt-right' },
         { name: 'NachDenkSeiten', url: 'https://www.nachdenkseiten.de/?feed=rss2', lens: 'alt-left' },
         { name: 'Telepolis', url: 'https://www.telepolis.de/news-atom.xml', lens: 'alt' },
-        { name: 'Multipolar', url: 'https://multipolar-magazin.de/atom-feed.php', lens: 'alt' },
         { name: 'BBC', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', lens: 'establishment' },
         { name: 'Guardian', url: 'https://www.theguardian.com/world/rss', lens: 'establishment-left' },
-        { name: 'RT DE', url: 'https://de.rt.com/feeds/all.rss', lens: 'state-russia' },
       ];
       // The feeds only hold the latest headlines; tagesschau can be searched.
       const loaders = [

@@ -67,7 +67,7 @@ const _sources = <_Source>[
     title: 'Protokolle des RKI-Krisenstabs',
     description: 'Die Sitzungen der Corona-Zeit, 2024 veröffentlicht',
     url:
-        'https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/C/COVID-19-Pandemie/COVID-19-Krisenstabsprotokolle.html',
+        'https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/C/COVID-19-Pandemie/Protokolle/COVID-19-Krisenstabsprotokolle.html',
     icon: Icons.biotech,
     category: 'Deutschland',
   ),
