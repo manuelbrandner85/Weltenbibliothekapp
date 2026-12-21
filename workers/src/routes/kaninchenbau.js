@@ -264,7 +264,7 @@ Höchstens fünf Mittel je Text. Wenn ein Text sachlich ist, bleibt "means" leer
       // Fallback: Faktenanalyse der Gratis-KIs (kein Google-Key nötig)
       {
         try {
-          const prompt = `Du bist ein Faktenprüfer. Analysiere die folgende Suchanfrage auf bekannte Falschinformationen und Fakten auf Deutsch.
+          const prompt = `Du bist ein Faktenprüfer. Welche bekannten Behauptungen gibt es zu dieser Suchanfrage, wer vertritt sie und was sagen Prüfungen dazu? Antworte auf Deutsch, ohne zu belehren. Benutze das Wort Verschwörung nicht.
 Suchanfrage: "${q}"
 
 Antworte NUR als gültiges JSON-Array mit bis zu 5 Einträgen im Format:

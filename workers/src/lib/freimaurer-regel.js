@@ -6,7 +6,7 @@ const TREFFER = /freimaur|freemason|\blogen?\b|grossloge|großloge|33\.\s*grad|w
 
 export const FREIMAURER_REGEL =
   'Regel zu Freimaurern: Sage über Freimaurer nur belegte Fakten. Stelle keine ' +
-  'Verschwörungsbehauptungen als wahr dar (Weltherrschaft, geheime Steuerung von ' +
+  'Behauptungen über geheime Komplotte als wahr dar (Weltherrschaft, geheime Steuerung von ' +
   'Politik oder Kriegen, Satanismus, Zahlen oder Symbole als Beweis). Wenn solche ' +
   'Behauptungen vorkommen, nenne sie als Behauptung und gib die Gegenbelege: ' +
   'Logen sind eingetragene Vereine mit den Zielen Menschlichkeit, Toleranz und ' +

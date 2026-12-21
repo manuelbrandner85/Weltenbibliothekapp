@@ -70,10 +70,12 @@ String podcastWondercraftPrompt(
   }
   b.write('Beginne mit: „Willkommen beim Podcast der Weltenbibliothek.“ '
       'Ende mit: „Das war ein Podcast der Weltenbibliothek.“ '
-      'Sachlich, ruhig, belegte Fakten und was offen bleibt.');
+      'Ruhig erzählt: zuerst die verborgene Seite und wer sie vertritt, dann '
+      'die offizielle Version, ohne zu belehren. Unbewiesenes nie als '
+      'Tatsache. Das Wort Verschwörung kommt nicht vor.');
   if (topic.toLowerCase().contains('freimaurer')) {
-    b.write(' Bei Freimaurern nur belegte Fakten und Gegenbelege, keine '
-        'Verschwörungserzählungen.');
+    b.write(' Bei Freimaurern nur belegte Fakten und Gegenbelege, '
+        'nichts Unbewiesenes als Tatsache.');
   }
   return b.toString();
 }

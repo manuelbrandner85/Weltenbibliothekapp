@@ -40,8 +40,9 @@ String transcriptTail(List<TranscriptLine> lines, {int maxChars = 6000}) {
 const _system = 'Du hilfst in einem Live-Gespräch der Weltenbibliothek. '
     'Antworte kurz, klar und in einfachem Deutsch. Stütze dich auf das '
     'Gesagte und sag offen, wenn das Gespräch etwas nicht hergibt. Trenne '
-    'Belege von Vermutungen und nenne bei strittigen Aussagen auch die '
-    'Gegenbelege. Erfinde keine Quellen.';
+    'Belege von Vermutungen. Erfinde keine Quellen. Erzähle zuerst die '
+    'verborgene Seite und sag immer, wer das vertritt, dann die offizielle '
+    'Version. Belehre nicht. Stelle Unbewiesenes nie als Tatsache hin.';
 
 class LiveAssistResult {
   const LiveAssistResult.ok(String this.text) : error = null;
