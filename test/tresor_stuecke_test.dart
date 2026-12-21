@@ -42,8 +42,13 @@ void main() {
         kurz: 'k',
         gegen: 'g');
     expect(tresorLangeKapitel(akte, const [], kurz), same(kurz));
-    expect([for (final k in tresorLangeKapitel(akte, alle, kurz)) k.titel],
-        ['Der Plan auf dem Schreibtisch', 'Wie er ans Licht kam', 'Die andere Seite']);
+    expect([
+      for (final k in tresorLangeKapitel(akte, alle, kurz)) k.titel
+    ], [
+      'Der Plan auf dem Schreibtisch',
+      'Wie er ans Licht kam',
+      'Die andere Seite'
+    ]);
   });
 
   test('a recording plays without a transcript', () {

@@ -58,8 +58,8 @@ class TresorBeweisTisch extends StatelessWidget {
         if (tresorImFach(stuecke, f).isNotEmpty) f,
     ];
     if (faecher.isEmpty) return const SizedBox.shrink();
-    void oeffne(TresorFach f, [int start = 0]) => verborgenGeh(
-        context, TresorFachScreen(akte, f, stuecke, start: start));
+    void oeffne(TresorFach f, [int start = 0]) =>
+        verborgenGeh(context, TresorFachScreen(akte, f, stuecke, start: start));
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const TresorTitel('Beweisstücke'),
       if (zahlen.isNotEmpty) ...[
@@ -228,17 +228,16 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         child: GestureDetector(
           onTap: () =>
               verborgenGeh(context, TresorBildGross(s.titel, s.bildUrl)),
-          child: SizedBox(
-              height: hoehe, width: double.infinity, child: _Abzug(s)),
+          child:
+              SizedBox(height: hoehe, width: double.infinity, child: _Abzug(s)),
         ),
       );
 
   Widget _bildnachweis(TresorStueck s) =>
       Text('Bild: ${s.bildQuelle}', style: _leise.copyWith(fontSize: 13));
 
-  Widget _zeit(TresorStueck s) => s.zeit.isEmpty
-      ? const SizedBox.shrink()
-      : Text(s.zeit, style: _leise);
+  Widget _zeit(TresorStueck s) =>
+      s.zeit.isEmpty ? const SizedBox.shrink() : Text(s.zeit, style: _leise);
 
   Widget _foto(TresorStueck s) => _papier([
         if (s.hatBild) ...[_bild(s, 230), const SizedBox(height: 12)],
@@ -320,8 +319,8 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
                 ? 'Auf Deutsch zeigen'
                 : 'Im Original zeigen '
                     '(${tresorSprachen[s.sprache] ?? s.sprache})',
-            () => setState(() =>
-                original ? _original.remove(s.id) : _original.add(s.id))),
+            () => setState(
+                () => original ? _original.remove(s.id) : _original.add(s.id))),
       if (s.einordnung.isNotEmpty) ...[
         const SizedBox(height: 10),
         Text(s.einordnung, style: _leise),
