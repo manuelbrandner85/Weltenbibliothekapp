@@ -357,7 +357,7 @@ void main() {
       }
     }, check: () {
       expect(find.byType(TresorTuer), findsNothing);
-      expect(find.text('Die Archivräume', skipOffstage: false), findsWidgets);
+      expect(find.text('Frag den Tresor'), findsOneWidget);
     });
   });
 
