@@ -386,6 +386,12 @@ const kModulIntros = <ModulIntro>[
       'Sterne und Planeten über dir.', 'energie/spirit_sternenhimmel_live.webp'),
   ModulIntro('energie', 'energie:spirit:zeichen_im_alltag', 'Zeichen im Alltag',
       'Sammeln, nachlesen, Muster sehen.', 'energie/spirit_zeichen_im_alltag.webp'),
+  ModulIntro('energie', 'energie:spirit:geheime_versuche_mit_dem_geist', 'Geheime Versuche mit dem Geist',
+      'CIA-Akten lesen und selbst testen.', 'energie/spirit_geheime_versuche_mit_dem_geist.webp'),
+  ModulIntro('energie', 'energie:spirit:unterdrueckte_heilmethoden', 'Unterdrückte Heilmethoden',
+      'Neun Akten, beide Versionen.', 'energie/spirit_unterdrueckte_heilmethoden.webp'),
+  ModulIntro('energie', 'energie:spirit:mystiker_und_eingeweihte', 'Mystiker und Eingeweihte',
+      '14 Stimmen, ihre Worte und Übungen.', 'energie/spirit_mystiker_und_eingeweihte.webp'),
   // Vorhang
   ModulIntro('vorhang', 'vorhang:dein_tag', 'Dein Tag',
       'Aufgabe, Wetter und kleine Übungen.', 'vorhang/dein_tag.webp'),

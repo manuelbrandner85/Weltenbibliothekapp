@@ -841,4 +841,22 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
         'Halte fest, was dir begegnet ist. Ab acht Einträgen zählt die App aus, wann sich deine Zeichen häufen.',
     words: 'zeichen omen 11:11 uhrzeit engelzahlen feder rabe elster synchronizität zufall bedeutung schmetterling kleeblatt fügung doppelte zahlen',
   ),
+  'Geheime Versuche mit dem Geist': SpiritToolInfo(
+    subtitle: 'CIA-Akten lesen und selbst testen',
+    help:
+        'Lies die freigegebenen Akten über Fernwahrnehmung, Gateway und Telepathie. Danach testest du selbst: Gedanken übertragen zu zweit oder den Zufall lenken.',
+    words: 'cia stargate fernwahrnehmung remote viewing gateway monroe mkultra telepathie gedankenübertragung gedanken lesen sechster sinn hellsehen psychokinese telekinese kulagina kirlian aura swann price mcmoneagle puthoff princeton pear ganzfeld mars pyramiden zufall test geheim akten sowjetunion',
+  ),
+  'Unterdrückte Heilmethoden': SpiritToolInfo(
+    subtitle: 'Neun Akten, beide Versionen',
+    help:
+        'Neun Fälle von Tesla bis Hamer mit den echten Papieren. Du liest beide Versionen, beantwortest fünf Fragen und bildest dir dein eigenes Urteil.',
+    words: 'heilmethoden heilung unterdrückt verboten krebs tesla reich orgon wilhelm rife frequenz schauberger wasser lakhovsky gerson hoxsey priore hamer germanische medizin fda patente gericht alternative heilkunde',
+  ),
+  'Mystiker und Eingeweihte': SpiritToolInfo(
+    subtitle: '14 Stimmen, ihre Worte und Übungen',
+    help:
+        'Lies das Leben von vierzehn Mystikern, schau ihre Worte im alten Buch an und übe mit ihnen. Ein kurzer Test zeigt, wer gerade zu dir spricht.',
+    words: 'mystiker mystik eingeweihte heilige hildegard bingen rumi eckhart teresa avila johannes kreuz böhme rabia milarepa ramakrishna swedenborg blavatsky theosophie gurdjieff steiner anthroposophie crowley sufi weisheit wort des tages test quiz gebet stille',
+  ),
 };

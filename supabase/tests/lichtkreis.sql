@@ -1,6 +1,9 @@
 -- Laeuft in GitHub Actions gegen eine leere Test-Datenbank.
 \set ON_ERROR_STOP on
-CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;
+DO $$ BEGIN CREATE ROLE anon; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE authenticated; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE service_role; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+ALTER ROLE service_role BYPASSRLS;
 CREATE SCHEMA auth;
 GRANT USAGE ON SCHEMA auth TO authenticated;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);
@@ -58,6 +61,14 @@ DO $$ BEGIN
   INSERT INTO lichtkreis_lichter (fuer, ort) VALUES ('Viertes', 'CH');
   RAISE EXCEPTION 'vier an einem Tag';
 EXCEPTION WHEN program_limit_exceeded THEN NULL; END $$;
+-- Taking one away gives no new one for today, and the counter stays closed.
+DO $$ BEGIN
+  DELETE FROM lichtkreis_lichter WHERE fuer = 'Drittes';
+  INSERT INTO lichtkreis_lichter (fuer, ort) VALUES ('Viertes', 'CH');
+  RAISE EXCEPTION 'Limit durch Loeschen umgangen';
+EXCEPTION WHEN program_limit_exceeded THEN NULL; END $$;
+DO $$ BEGIN DELETE FROM lichtkreis_zaehler; RAISE EXCEPTION 'Zaehler offen';
+EXCEPTION WHEN insufficient_privilege THEN NULL; END $$;
 
 -- A second person lights along once, cannot remove, can report.
 SET test.uid = '00000000-0000-0000-0000-0000000000b2';
@@ -93,7 +104,7 @@ DO $$ DECLARE l jsonb := lichtkreis_liste(); BEGIN
   RAISE EXCEPTION 'Gast hat angezuendet';
 EXCEPTION WHEN invalid_authorization_specification THEN NULL; END $$;
 
--- A block hides for the one who blocks; the other side notices nothing.
+-- A block hides lights with a name for the one who blocks; the other side notices nothing.
 RESET ROLE;
 INSERT INTO user_blocks VALUES ('00000000-0000-0000-0000-0000000000b2', '00000000-0000-0000-0000-0000000000a1');
 DO $$ BEGIN
@@ -103,8 +114,10 @@ END $$;
 SET ROLE authenticated;
 SET test.uid = '00000000-0000-0000-0000-0000000000b2';
 DO $$ BEGIN
-  ASSERT jsonb_array_length(lichtkreis_liste()->'lichter') = 0, 'blockiert ist unsichtbar';
-  ASSERT (SELECT count(*) FROM lichtkreis_lichter) = 0, 'auch direkt';
+  ASSERT (SELECT string_agg(x->>'fuer', ',') FROM jsonb_array_elements(lichtkreis_liste()->'lichter') x)
+    = 'Oma Lisa', 'mit Namen weg, namenlos verraet nichts';
+  ASSERT (SELECT string_agg(fuer, ',' ORDER BY fuer) FROM lichtkreis_lichter)
+    = 'Drittes,Oma Lisa', 'auch direkt';
 END $$;
 SET test.uid = '00000000-0000-0000-0000-0000000000a1';
 DO $$ BEGIN ASSERT jsonb_array_length(lichtkreis_liste()->'lichter') = 3, 'merkt nichts'; END $$;

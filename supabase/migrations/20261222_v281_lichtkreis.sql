@@ -27,6 +27,19 @@ CREATE TABLE IF NOT EXISTS public.lichtkreis_mit (
 );
 CREATE INDEX IF NOT EXISTS lichtkreis_mit_person ON public.lichtkreis_mit (user_id, created_at DESC);
 
+-- How much a profile lit per day. Members cannot read or change it, so taking
+-- a light away does not give a new one for the same day.
+CREATE TABLE IF NOT EXISTS public.lichtkreis_zaehler (
+  profil uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  tag date NOT NULL,
+  art text NOT NULL CHECK (art IN ('licht', 'mit')),
+  anzahl int NOT NULL DEFAULT 1,
+  PRIMARY KEY (profil, tag, art)
+);
+ALTER TABLE public.lichtkreis_zaehler ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.lichtkreis_zaehler FROM anon, authenticated;
+GRANT ALL ON public.lichtkreis_zaehler TO service_role;
+
 ALTER TABLE public.lichtkreis_lichter ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.lichtkreis_mit ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.lichtkreis_lichter, public.lichtkreis_mit FROM anon, authenticated;
@@ -38,12 +51,13 @@ GRANT SELECT (licht_id, created_at), INSERT (licht_id), DELETE
 GRANT ALL ON public.lichtkreis_lichter, public.lichtkreis_mit TO service_role;
 
 -- ── 2. Who may see and remove what ────────────────────────────────────────
--- True for lights of a person I have blocked. It only answers what I decided
--- myself; the blocked person sees and notices nothing.
+-- True for lights with the name of a person I have blocked; the blocked person
+-- notices nothing. A light without a name is never hidden this way, otherwise
+-- blocking somebody would show who lit it. Those can be reported one by one.
 CREATE OR REPLACE FUNCTION public.lichtkreis_verborgen(p_licht uuid) RETURNS boolean
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
   SELECT EXISTS (SELECT 1 FROM public.lichtkreis_lichter l
-    WHERE l.id = p_licht AND public.has_blocked(auth.uid(), l.user_id))
+    WHERE l.id = p_licht AND l.name <> '' AND public.has_blocked(auth.uid(), l.user_id))
 $$;
 REVOKE ALL ON FUNCTION public.lichtkreis_verborgen(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.lichtkreis_verborgen(uuid) TO authenticated;
@@ -94,7 +108,8 @@ REVOKE ALL ON FUNCTION public.lichtkreis_konto() FROM PUBLIC, anon, authenticate
 
 CREATE OR REPLACE FUNCTION public.lichtkreis_stempel() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
-DECLARE v_name text; me uuid := auth.uid();
+DECLARE v_name text; me uuid := auth.uid(); v_heute int;
+  v_mit boolean := TG_TABLE_NAME = 'lichtkreis_mit';
 BEGIN
   IF me IS NULL THEN RETURN NEW; END IF; -- service role
   v_name := public.lichtkreis_konto();
@@ -104,22 +119,23 @@ BEGIN
   IF public.member_blocked(me, false) THEN
     RAISE EXCEPTION 'member is restricted' USING ERRCODE = '42501';
   END IF;
-  -- One after the other, so that two quick taps cannot pass the limit.
-  PERFORM pg_advisory_xact_lock(hashtext('lichtkreis:' || public.my_profile_id()::text));
-  IF TG_TABLE_NAME = 'lichtkreis_mit' THEN
+  -- The row is locked until the end, so two quick taps cannot pass the limit.
+  INSERT INTO public.lichtkreis_zaehler AS z (profil, tag, art)
+    VALUES (public.my_profile_id(), (now() AT TIME ZONE 'Europe/Berlin')::date,
+      CASE WHEN v_mit THEN 'mit' ELSE 'licht' END)
+    ON CONFLICT (profil, tag, art) DO UPDATE SET anzahl = z.anzahl + 1
+    RETURNING anzahl INTO v_heute;
+  IF v_mit THEN
     IF NOT EXISTS (SELECT 1 FROM public.lichtkreis_lichter l
         WHERE l.id = NEW.licht_id AND l.expires_at > now()) THEN
       RAISE EXCEPTION 'light is gone' USING ERRCODE = 'P0002';
     END IF;
-    IF (SELECT count(*) FROM public.lichtkreis_mit m
-        WHERE m.user_id = me AND m.created_at > now() - interval '1 day') >= 200 THEN
+    IF v_heute > 200 THEN
       RAISE EXCEPTION 'too many today' USING ERRCODE = '54000';
     END IF;
     RETURN NEW;
   END IF;
-  IF (SELECT count(*) FROM public.lichtkreis_lichter l
-      WHERE (l.user_id = me OR public.person_profile(l.user_id) = public.my_profile_id())
-        AND l.created_at > now() - interval '1 day') >= 3 THEN
+  IF v_heute > 3 THEN
     RAISE EXCEPTION 'too many lights today' USING ERRCODE = '54000';
   END IF;
   NEW.fuer := btrim(regexp_replace(NEW.fuer, '\s+', ' ', 'g'));
@@ -132,6 +148,7 @@ BEGIN
   NEW.created_at := now();
   NEW.expires_at := now() + interval '7 days';
   DELETE FROM public.lichtkreis_lichter l WHERE l.expires_at < now() - interval '1 day';
+  DELETE FROM public.lichtkreis_zaehler z WHERE z.tag < current_date - 7;
   RETURN NEW;
 END $$;
 REVOKE ALL ON FUNCTION public.lichtkreis_stempel() FROM PUBLIC, anon, authenticated;
@@ -159,7 +176,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
           'entfernbar', public.lichtkreis_entfernbar(l.id)) AS x
         FROM public.lichtkreis_lichter l
        WHERE auth.uid() IS NOT NULL AND l.expires_at > now()
-         AND NOT public.has_blocked(auth.uid(), l.user_id)
+         AND NOT (l.name <> '' AND public.has_blocked(auth.uid(), l.user_id))
          AND NOT EXISTS (SELECT 1 FROM public.reported_messages r
            WHERE r.message_id = l.id::text AND r.room_id = 'Lichtkreis'
              AND r.reporter_id = auth.uid()::text AND r.status = 'open')

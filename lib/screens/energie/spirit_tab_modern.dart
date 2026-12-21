@@ -118,6 +118,9 @@ import 'ausbau/reiki_screen.dart';
 import 'ausbau/sigillen_screen.dart';
 import 'ausbau/sternenhimmel_screen.dart';
 import 'ausbau/zeichen_screen.dart';
+import 'ausbau/geistversuche_screen.dart';
+import 'ausbau/heilmethoden_screen.dart';
+import 'ausbau/mystiker_screen.dart';
 
 /// All Spirit tools by title; texts are in spirit_tool_info.dart.
 final List<Map<String, dynamic>> _spiritTools = [
@@ -1042,6 +1045,27 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFFB9A04E),
     'category': 'orakel',
     'screen': const ZeichenScreen(),
+  },
+  {
+    'icon': Icons.psychology,
+    'title': 'Geheime Versuche mit dem Geist',
+    'color': const Color(0xFF7A7F96),
+    'category': 'wissen',
+    'screen': const GeistversucheScreen(),
+  },
+  {
+    'icon': Icons.healing,
+    'title': 'Unterdrückte Heilmethoden',
+    'color': const Color(0xFF7E9A7A),
+    'category': 'wissen',
+    'screen': const HeilmethodenScreen(),
+  },
+  {
+    'icon': Icons.auto_stories,
+    'title': 'Mystiker und Eingeweihte',
+    'color': const Color(0xFFB48A5A),
+    'category': 'wissen',
+    'screen': const MystikerScreen(),
   },
 ];
 
