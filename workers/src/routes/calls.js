@@ -114,6 +114,12 @@ async function rpc(env, name, args) {
   return r.json();
 }
 
+/// Closes old calls whose apps are gone, so nobody looks busy for ever.
+/// Tidying must never stop a call or the list.
+async function tidyPeople(env, ids) {
+  await rpc(env, 'call_tidy_people', { p_ids: ids }).catch(() => 0);
+}
+
 function pushAuthOf(env) {
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   return { apikey: key, Authorization: `Bearer ${key}` };
@@ -172,6 +178,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
   try {
     if (path === '/api/call/history') {
       const lim = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '60', 10) || 60, 1), 200);
+      await tidyPeople(env, [me]);
       const calls = await rpc(env, 'call_history', { p_me: me, p_limit: lim });
       return jsonResponse({ calls: Array.isArray(calls) ? out(calls) : [] });
     }
@@ -236,6 +243,7 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
       }
       let call;
       if (path === '/api/call/start') {
+        await tidyPeople(env, [me, ...targets]);
         call = await rpc(env, 'call_start', { p_me: me, p_targets: targets, p_video: body?.video === true });
       } else {
         if (!UUID_RE.test(callId)) return errorResponse('Kein Anruf.', 400);

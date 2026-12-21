@@ -116,3 +116,83 @@ String callTitle(CallLogEntry e) {
   if (names.length <= 2) return names.join(' und ');
   return '${names.take(2).join(', ')} und ${names.length - 2} weitere';
 }
+
+/// What the list shows.
+enum CallLogFilter {
+  all('Alle'),
+  missed('Verpasst'),
+  incoming('Eingehend'),
+  outgoing('Ausgehend'),
+  video('Video');
+
+  const CallLogFilter(this.label);
+  final String label;
+
+  bool fits(CallLogEntry e) => switch (this) {
+        CallLogFilter.all => true,
+        CallLogFilter.missed => e.missed,
+        CallLogFilter.incoming => !e.outgoing && !e.missed,
+        CallLogFilter.outgoing => e.outgoing,
+        CallLogFilter.video => e.video,
+      };
+}
+
+/// The calls that fit the filter and whose people match [search].
+List<CallLogEntry> filterCallLog(
+    List<CallLogEntry> all, CallLogFilter filter, String search) {
+  final q = search.trim().toLowerCase();
+  return [
+    for (final e in all)
+      if (filter.fits(e) &&
+          (q.isEmpty || e.others.any((m) => m.name.toLowerCase().contains(q))))
+        e
+  ];
+}
+
+/// Calls, talking time and missed calls together.
+class CallSums {
+  CallSums(Iterable<CallLogEntry> calls)
+      : count = calls.length,
+        seconds = calls.fold(0, (n, e) => n + e.seconds),
+        missed = calls.where((e) => e.missed).length;
+  final int count;
+  final int seconds;
+  final int missed;
+}
+
+/// The calls of the last seven days.
+List<CallLogEntry> lastWeek(List<CallLogEntry> all, DateTime now) {
+  final from = now.subtract(const Duration(days: 7));
+  return all.where((e) => e.when.isAfter(from)).toList();
+}
+
+/// "0 Min.", "42 Min.", "3 Std. 5 Min.".
+String talkTime(int seconds) {
+  if (seconds > 0 && seconds < 60) return '1 Min.';
+  final h = seconds ~/ 3600;
+  final m = (seconds % 3600) ~/ 60;
+  if (h == 0) return '$m Min.';
+  return m == 0 ? '$h Std.' : '$h Std. $m Min.';
+}
+
+/// Whom I call with most, without the ones in [without].
+List<CallMember> frequentPeople(List<CallLogEntry> all,
+    {Set<String> without = const {}, int max = 8}) {
+  final count = <String, int>{};
+  final who = <String, CallMember>{};
+  for (final e in all) {
+    if (e.others.length != 1) continue;
+    final m = e.others.first;
+    if (m.id.isEmpty || without.contains(m.id)) continue;
+    count[m.id] = (count[m.id] ?? 0) + 1;
+    who.putIfAbsent(m.id, () => m);
+  }
+  final ids = who.keys.toList()
+    ..sort((a, b) => count[b]!.compareTo(count[a]!));
+  return [for (final id in ids.take(max)) who[id]!];
+}
+
+/// Every call with exactly the people of [e], newest first.
+List<CallLogEntry> callsWithSame(List<CallLogEntry> all, CallLogEntry e) =>
+    all.where((x) => peopleKey(x) == peopleKey(e)).toList()
+      ..sort((a, b) => b.when.compareTo(a.when));

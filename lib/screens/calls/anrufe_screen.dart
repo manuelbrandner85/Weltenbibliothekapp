@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:weltenbibliothek/widgets/wb_skeleton.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +9,12 @@ import '../../services/calls/call_api.dart';
 import '../../services/calls/call_controller.dart';
 import '../../services/calls/call_favourites.dart';
 import '../../services/calls/call_log_groups.dart';
+import '../../services/calls/call_quiet.dart';
 import '../../services/calls/call_reminders.dart';
+import '../../services/chat/private_room_service.dart';
+import '../shared/private_rooms_screen.dart';
+import 'call_detail_screen.dart';
+import 'call_list_parts.dart';
 import 'call_people_sheet.dart';
 import 'call_screen.dart';
 import 'call_sheets.dart';
@@ -51,8 +58,9 @@ String callLine(CallLogEntry e) {
   return kind.isEmpty ? how : '$kind · $how';
 }
 
-/// The call log: favourites on top, planned callbacks, then the calls by
-/// day. Calls back with one tap; the ringing permission is asked here.
+/// The call log: a look at the week, favourites, planned callbacks, then
+/// the calls by day with filters and search. A tap opens everything about
+/// a person, the gold button calls back.
 class AnrufeScreen extends StatefulWidget {
   const AnrufeScreen({
     super.key,
@@ -60,6 +68,7 @@ class AnrufeScreen extends StatefulWidget {
     this.initial,
     this.favourites,
     this.reminders,
+    this.quiet,
     this.now,
   });
 
@@ -69,6 +78,7 @@ class AnrufeScreen extends StatefulWidget {
   final List<CallLogEntry>? initial;
   final CallFavourites? favourites;
   final CallReminders? reminders;
+  final CallQuiet? quiet;
 
   /// For previews: a fixed "now".
   final DateTime? now;
@@ -83,8 +93,19 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
       widget.favourites ?? CallFavourites.instance;
   late final CallReminders _reminders =
       widget.reminders ?? CallReminders.instance;
+  late final CallQuiet _quiet = widget.quiet ?? CallQuiet.instance;
   List<CallLogEntry>? _list;
   String? _error;
+  CallLogFilter _filter = CallLogFilter.all;
+  final TextEditingController _search = TextEditingController();
+  bool _searching = false;
+
+  /// Ids being chosen; null while nothing is being chosen.
+  Set<String>? _chosen;
+
+  /// Removed on screen, still to be removed on the server: there is a
+  /// moment to undo it.
+  final Set<String> _hidden = {};
   bool _canRingFull = true;
 
   /// Text of the reminder link on an open missed call.
@@ -108,8 +129,22 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
       _checkRinging();
       _favs.refresh();
       _reminders.load();
+      _quiet.load();
     }
   }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  /// My calls without the ones just removed.
+  List<CallLogEntry> get _mine =>
+      [...?_list].where((e) => !_hidden.contains(e.id)).toList();
+
+  List<CallLogEntry> get _shown =>
+      filterCallLog(_mine, _filter, _searching ? _search.text : '');
 
   Future<void> _checkRinging() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
@@ -165,38 +200,57 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// Asks, then removes the calls of one line from my log. True = gone.
-  Future<bool> _forgetOnServer(CallLogRow row) async {
-    if (!await _ask(
-        row.count == 1
-            ? 'Aus der Liste entfernen?'
-            : '${row.count} Anrufe entfernen?',
-        'Der Anruf verschwindet nur aus deiner Liste. Die anderen sehen ihn weiter.',
-        'Entfernen')) {
-      return false;
-    }
-    try {
-      var all = true;
-      for (final id in row.ids) {
-        if (!await _api.forget(id)) all = false;
-      }
-      if (!all) {
-        _say('Ein laufender Anruf kann erst nach dem Ende entfernt werden.');
-      }
-      return all;
-    } on CallError catch (err) {
-      _say(err.message);
-      return false;
-    }
+  /// Takes calls off the list at once; the server follows when nobody
+  /// pressed "Rückgängig".
+  void _remove(List<String> ids) {
+    if (ids.isEmpty) return;
+    setState(() {
+      _hidden.addAll(ids);
+      _chosen = null;
+    });
+    final timer = Timer(const Duration(seconds: 5), () => _forget(ids));
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        duration: const Duration(seconds: 4),
+        persist: false,
+        content: Text(ids.length == 1
+            ? 'Anruf entfernt.'
+            : '${ids.length} Anrufe entfernt.'),
+        action: SnackBarAction(
+          label: 'Rückgängig',
+          onPressed: () {
+            if (!timer.isActive) return;
+            timer.cancel();
+            if (mounted) setState(() => _hidden.removeAll(ids));
+          },
+        ),
+      ));
   }
 
-  void _drop(CallLogRow row) {
-    final ids = row.ids.toSet();
-    setState(() => _list?.removeWhere((x) => ids.contains(x.id)));
-  }
-
-  Future<void> _forget(CallLogRow row) async {
-    if (await _forgetOnServer(row) && mounted) _drop(row);
+  /// Runs on even when the page was left meanwhile.
+  Future<void> _forget(List<String> ids) async {
+    final kept = <String>[];
+    String? problem;
+    for (final id in ids) {
+      try {
+        if (!await _api.forget(id)) {
+          kept.add(id);
+          problem ??= 'Dieser Anruf läuft gerade noch. Du kannst ihn danach '
+              'entfernen.';
+        }
+      } on CallError catch (e) {
+        kept.add(id);
+        problem = e.message;
+      }
+    }
+    if (!mounted) return;
+    final gone = ids.where((id) => !kept.contains(id)).toSet();
+    setState(() {
+      _list = _list?.where((e) => !gone.contains(e.id)).toList();
+      _hidden.removeAll(ids);
+    });
+    if (problem != null) _say(problem);
   }
 
   /// Empties my whole call log (finished calls; the others keep theirs).
@@ -231,6 +285,79 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
 
   Future<void> _remind(CallMember m, {bool video = false}) =>
       showReminderSheet(context, m, video: video, reminders: _reminders);
+
+  Future<void> _write(CallMember m) => openPrivateRooms(context,
+      world: 'materie',
+      startWith:
+          PrivateRoomMember(id: m.id, name: m.name, avatar: m.avatar));
+
+  /// Everything about the people of one call.
+  Future<void> _openDetails(CallLogEntry e) async {
+    final calls = callsWithSame(_mine, e);
+    if (calls.isEmpty) return;
+    final people = e.others.where((m) => m.id.isNotEmpty).toList();
+    final pick = await Navigator.of(context).push(
+      MaterialPageRoute<CallDetailAction>(
+        builder: (_) => CallDetailScreen(
+          calls: calls,
+          now: _now,
+          favourites: _favs,
+          onFavourite: _toggleFavourite,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    switch (pick) {
+      case CallDetailAction.call:
+        await _call(people, video: false);
+      case CallDetailAction.video:
+        await _call(people, video: true);
+      case CallDetailAction.message:
+        await _write(people.first);
+      case CallDetailAction.remind:
+        await _remind(people.first);
+      case CallDetailAction.removeAll:
+        _remove([for (final c in calls) c.id]);
+      case null:
+        break;
+    }
+  }
+
+  Future<void> _chooseQuiet() async {
+    final until = await showModalBottomSheet<DateTime>(
+      context: context,
+      backgroundColor: CallInk.sheet,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (_) => SafeArea(top: false, child: QuietChoiceSheet(now: _now)),
+    );
+    if (until != null) await _setQuiet(until);
+  }
+
+  Future<void> _setQuiet(DateTime? until) async {
+    try {
+      await _quiet.set(until);
+      _say(until == null
+          ? 'Du bist wieder erreichbar.'
+          : 'Nicht stören bis ${quietUntil(until, _now)}.');
+    } on CallError catch (e) {
+      _say(e.message);
+    }
+  }
+
+  void _choose(CallLogRow row) {
+    final chosen = _chosen;
+    if (chosen == null) return;
+    setState(() => chosen.containsAll(row.ids)
+        ? chosen.removeAll(row.ids)
+        : chosen.addAll(row.ids));
+  }
+
+  void _toggleSearch() => setState(() {
+        _searching = !_searching;
+        _search.clear();
+      });
 
   /// Long press on a line: everything that can be done with it.
   Future<void> _options(CallLogRow row) async {
@@ -274,6 +401,12 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
             ],
             if (one != null) ...[
               SheetChoice(
+                icon: Icons.chat_bubble_outline_rounded,
+                label: 'Nachricht schreiben',
+                detail: 'In einem privaten Raum, nur ihr beide',
+                onTap: () => Navigator.pop(ctx, 'write'),
+              ),
+              SheetChoice(
                 icon: fav ? Icons.star_rounded : Icons.star_border_rounded,
                 label: fav ? 'Aus den Favoriten nehmen' : 'Zu den Favoriten',
                 onTap: () => Navigator.pop(ctx, 'fav'),
@@ -285,6 +418,11 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
                 onTap: () => Navigator.pop(ctx, 'remind'),
               ),
             ],
+            SheetChoice(
+              icon: Icons.checklist,
+              label: 'Mehrere auswählen',
+              onTap: () => Navigator.pop(ctx, 'choose'),
+            ),
             SheetChoice(
               icon: Icons.delete_outline_rounded,
               label: row.count == 1
@@ -307,8 +445,12 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
         if (one != null) await _toggleFavourite(one);
       case 'remind':
         if (one != null) await _remind(one, video: e.video);
+      case 'write':
+        if (one != null) await _write(one);
+      case 'choose':
+        setState(() => _chosen = {...row.ids});
       case 'forget':
-        await _forget(row);
+        _remove(row.ids);
     }
   }
 
@@ -316,14 +458,81 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'direct_messages',
         page: true,
-        child: _openPage(context),
+        child: PopScope(
+          // Back first ends choosing or searching.
+          canPop: _chosen == null && !_searching,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            if (_chosen != null) {
+              setState(() => _chosen = null);
+            } else {
+              _toggleSearch();
+            }
+          },
+          child: _openPage(context),
+        ),
       );
 
+  List<Widget> _barActions(List<CallLogEntry> list) {
+    if (_chosen != null) {
+      return [
+        IconButton(
+          tooltip: 'Auswahl beenden',
+          onPressed: () => setState(() => _chosen = null),
+          icon: const Icon(Icons.close_rounded, color: CallInk.text2),
+        ),
+      ];
+    }
+    return [
+      if (list.isNotEmpty)
+        IconButton(
+          tooltip: 'Name suchen',
+          onPressed: _toggleSearch,
+          icon: const Icon(Icons.search_rounded, color: CallInk.text2),
+        ),
+      IconButton(
+        tooltip: 'Nicht stören',
+        onPressed: _chooseQuiet,
+        icon: const Icon(Icons.bedtime_rounded, color: CallInk.text2),
+      ),
+      if (list.isNotEmpty)
+        PopupMenuButton<String>(
+          tooltip: 'Mehr',
+          color: CallInk.sheet,
+          icon: const Icon(Icons.more_vert_rounded, color: CallInk.text2),
+          onSelected: (v) {
+            if (v == 'choose') setState(() => _chosen = {});
+            if (v == 'all') _forgetAll();
+          },
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: 'choose', child: Text('Mehrere auswählen')),
+            PopupMenuItem(value: 'all', child: Text('Anrufliste löschen')),
+          ],
+        ),
+    ];
+  }
+
   Widget _openPage(BuildContext context) {
-    final list = _list;
-    final open = list == null ? 0 : openMissedCount(list);
+    final list = _mine;
+    final shown = _shown;
+    final open = openMissedCount(list);
+    final chosen = _chosen;
+    final plain = chosen == null && !_searching;
+    final week = CallSums(lastWeek(list, _now));
     return Scaffold(
       backgroundColor: CallInk.page,
+      bottomNavigationBar: chosen == null
+          ? null
+          : CallSelectionBar(
+              count: chosen.length,
+              all: shown.isNotEmpty &&
+                  chosen.containsAll(shown.map((e) => e.id)),
+              onAll: () => setState(() => _chosen =
+                  chosen.containsAll(shown.map((e) => e.id))
+                      ? {}
+                      : {for (final e in shown) e.id}),
+              onDelete: () => _remove(chosen.toList()),
+            ),
       body: RefreshIndicator(
         color: CallInk.gold,
         onRefresh: () async {
@@ -338,21 +547,13 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
               backgroundColor: CallInk.page,
               surfaceTintColor: Colors.transparent,
               foregroundColor: CallInk.text,
-              actions: [
-                if (list?.isNotEmpty ?? false)
-                  IconButton(
-                    tooltip: 'Anrufliste löschen',
-                    onPressed: _forgetAll,
-                    icon: const Icon(Icons.delete_sweep_rounded,
-                        color: CallInk.text2),
-                  ),
-              ],
+              actions: _barActions(list),
               flexibleSpace: FlexibleSpaceBar(
                 titlePadding:
                     const EdgeInsetsDirectional.only(start: 20, bottom: 14),
                 expandedTitleScale: 1.6,
-                title: const Text('Anrufe',
-                    style: TextStyle(
+                title: Text(chosen == null ? 'Anrufe' : 'Auswählen',
+                    style: const TextStyle(
                         color: CallInk.text,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.2)),
@@ -395,7 +596,8 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
                 ),
               ),
             ),
-            SliverToBoxAdapter(
+            if (plain)
+              SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: Row(
@@ -428,14 +630,67 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
                   },
                 ),
               ),
-            SliverToBoxAdapter(child: _remindersSection()),
-            SliverToBoxAdapter(child: _favouritesSection()),
-            ..._content(),
+            if (plain) ...[
+              SliverToBoxAdapter(child: _quietSection()),
+              if (week.count > 0)
+                SliverToBoxAdapter(
+                  child: CallSumsCard(title: 'Letzte sieben Tage', sums: week),
+                ),
+              SliverToBoxAdapter(child: _remindersSection()),
+              SliverToBoxAdapter(child: _favouritesSection()),
+              SliverToBoxAdapter(child: _frequentSection(list)),
+            ],
+            if (_searching)
+              SliverToBoxAdapter(
+                child: CallSearchField(
+                  controller: _search,
+                  onChange: (_) => setState(() {}),
+                  onClose: _toggleSearch,
+                ),
+              ),
+            if (list.isNotEmpty)
+              SliverToBoxAdapter(
+                child: CallFilterBar(
+                  value: _filter,
+                  onChange: (f) => setState(() => _filter = f),
+                ),
+              ),
+            ..._content(list, shown),
           ],
         ),
       ),
     );
   }
+
+  Widget _quietSection() => ValueListenableBuilder<DateTime?>(
+        valueListenable: _quiet.until,
+        builder: (_, until, __) => until == null || !until.isAfter(_now)
+            ? const SizedBox.shrink()
+            : CallQuietBanner(
+                until: until, now: _now, onEnd: () => _setQuiet(null)),
+      );
+
+  /// People I call often who are no favourites yet.
+  Widget _frequentSection(List<CallLogEntry> list) =>
+      ValueListenableBuilder<List<FavouritePerson>>(
+        valueListenable: _favs.people,
+        builder: (_, favs, __) {
+          final people =
+              frequentPeople(list, without: {for (final f in favs) f.id});
+          if (people.length < 2) return const SizedBox.shrink();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _SectionLabel('Häufig'),
+              FrequentPeople(
+                people: people,
+                onOpen: (p) => _openDetails(list.firstWhere(
+                    (e) => e.others.length == 1 && e.others.first.id == p.id)),
+              ),
+            ],
+          );
+        },
+      );
 
   Widget _remindersSection() => ValueListenableBuilder<List<CallReminder>>(
         valueListenable: _reminders.list,
@@ -540,7 +795,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
     }
   }
 
-  List<Widget> _content() {
+  List<Widget> _content(List<CallLogEntry> list, List<CallLogEntry> shown) {
     if (_error != null && _list == null) {
       return [
         SliverFillRemaining(
@@ -553,8 +808,7 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
         ),
       ];
     }
-    final list = _list;
-    if (list == null) {
+    if (_list == null) {
       return const [
         SliverFillRemaining(
           hasScrollBody: false,
@@ -574,21 +828,41 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
         ),
       ];
     }
+    if (shown.isEmpty) {
+      return [
+        SliverToBoxAdapter(
+          child: _Message(
+            text: _searching && _search.text.trim().isNotEmpty
+                ? 'Kein Anruf mit „${_search.text.trim()}“ gefunden.'
+                : 'Hier ist nichts. Unter „Alle“ findest du die anderen Anrufe.',
+          ),
+        ),
+      ];
+    }
     final now = _now;
-    final days = groupCallLog(list, now);
+    final days = groupCallLog(shown, now);
     return [
       for (final day in days) ...[
         SliverToBoxAdapter(child: _SectionLabel(day.label)),
-        SliverList.builder(
-          itemCount: day.rows.length,
-          itemBuilder: (_, i) => _row(day.rows[i], list),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          sliver: DecoratedSliver(
+            decoration: callCard(),
+            sliver: SliverList.separated(
+              itemCount: day.rows.length,
+              separatorBuilder: (_, __) =>
+                  const Divider(height: 1, indent: 72, color: CallInk.line),
+              itemBuilder: (_, i) => _row(day.rows[i], list),
+            ),
+          ),
         ),
       ],
       const SliverToBoxAdapter(
         child: Padding(
           padding: EdgeInsets.fromLTRB(20, 16, 20, 40),
           child: Text(
-            'Zum Entfernen zur Seite wischen. Lange drücken zeigt alle Möglichkeiten.',
+            'Antippen zeigt alles zu einer Person. Zum Entfernen zur Seite '
+            'wischen, lange drücken zeigt alle Möglichkeiten.',
             style: TextStyle(color: CallInk.text3, fontSize: 12, height: 1.4),
           ),
         ),
@@ -601,12 +875,15 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
     final people = e.others.where((m) => m.id.isNotEmpty).toList();
     final one = people.length == 1 ? people.first : null;
     final open = missedIsOpen(e, all);
+    final chosen = _chosen;
     return Dismissible(
+      direction: chosen == null
+          ? DismissDirection.horizontal
+          : DismissDirection.none,
       key: ValueKey('call-${row.ids.join('-')}'),
       background: const _SwipeDelete(alignment: Alignment.centerLeft),
       secondaryBackground: const _SwipeDelete(alignment: Alignment.centerRight),
-      confirmDismiss: (_) => _forgetOnServer(row),
-      onDismissed: (_) => _drop(row),
+      onDismissed: (_) => _remove(row.ids),
       child: AnimatedBuilder(
         animation: Listenable.merge([_favs.people, _reminders.list]),
         builder: (_, __) => _CallRow(
@@ -615,9 +892,10 @@ class _AnrufeScreenState extends State<AnrufeScreen> {
           remindLabel: one == null ? null : _remindLabel(one.id),
           favourite: one != null && _favs.isFavourite(one.id),
           canStar: one != null,
-          onTap: () => _call(people, video: false),
+          chosen: chosen?.containsAll(row.ids),
+          onTap: () => chosen == null ? _openDetails(e) : _choose(row),
           onCall: () => _call(people, video: e.video),
-          onLongPress: () => _options(row),
+          onLongPress: () => chosen == null ? _options(row) : _choose(row),
           onStar: one == null ? null : () => _toggleFavourite(one),
           onRemind:
               open && one != null ? () => _remind(one, video: e.video) : null,
@@ -655,8 +933,12 @@ class _CallRow extends StatelessWidget {
     this.onStar,
     this.onRemind,
     this.remindLabel,
+    this.chosen,
   });
   final CallLogRow row;
+
+  /// Null = nothing is being chosen right now.
+  final bool? chosen;
   final bool open;
   final String? remindLabel;
   final bool favourite;
@@ -687,10 +969,20 @@ class _CallRow extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
           child: Row(
             children: [
+              if (chosen != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: Icon(
+                      chosen!
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked_rounded,
+                      semanticLabel: chosen! ? 'Ausgewählt' : 'Nicht ausgewählt',
+                      color: chosen! ? CallInk.gold : CallInk.text3),
+                ),
               CallAvatar(
                   name: title,
                   url: e.others.length == 1 ? e.others.first.avatar : null,
-                  size: 44),
+                  size: 48),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -740,7 +1032,7 @@ class _CallRow extends StatelessWidget {
                         ),
                       ],
                     ),
-                    if (onRemind != null)
+                    if (onRemind != null && chosen == null)
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: GestureDetector(
@@ -759,7 +1051,7 @@ class _CallRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (canStar)
+              if (canStar && chosen == null)
                 IconButton(
                   tooltip: favourite
                       ? 'Aus den Favoriten nehmen'
@@ -772,7 +1064,7 @@ class _CallRow extends StatelessWidget {
                       size: 22,
                       color: favourite ? CallInk.gold : CallInk.text3),
                 ),
-              _CallButton(video: e.video, onTap: onCall),
+              if (chosen == null) _CallButton(video: e.video, onTap: onCall),
             ],
           ),
         ),
@@ -917,7 +1209,10 @@ class _SwipeDelete extends StatelessWidget {
   final Alignment alignment;
   @override
   Widget build(BuildContext context) => Container(
-        color: const Color(0xFF5E2424),
+        decoration: BoxDecoration(
+          color: const Color(0xFF5E2424),
+          borderRadius: BorderRadius.circular(20),
+        ),
         alignment: alignment,
         padding: const EdgeInsets.symmetric(horizontal: 24),
         child: const Row(
