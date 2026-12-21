@@ -389,8 +389,7 @@ class TresorRaumStandKarte extends StatelessWidget {
               const Icon(Icons.insights, color: verborgenGold, size: 20),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(titel,
-                    style: verborgenName.copyWith(fontSize: 15)),
+                child: Text(titel, style: verborgenName.copyWith(fontSize: 15)),
               ),
               Text('${(stand.anteil * 100).round()} %',
                   style: verborgenName.copyWith(color: verborgenGold)),

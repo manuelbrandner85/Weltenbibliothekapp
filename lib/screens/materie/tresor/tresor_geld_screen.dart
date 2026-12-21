@@ -479,7 +479,8 @@ class _WissenMaler extends CustomPainter {
       c.drawLine(Offset(px, unten), Offset(px, unten + 5), achse);
       final t = _schrift('$j', 60, groesse: 11, farbe: tresorTinteLeise);
       // The first and last year stay on the paper.
-      final lx = math.max(2.0, math.min(px - t.width / 2, s.width - t.width - 2));
+      final lx =
+          math.max(2.0, math.min(px - t.width / 2, s.width - t.width - 2));
       t.paint(c, Offset(lx, unten + 7));
     }
     for (final m in bild.marken) {
