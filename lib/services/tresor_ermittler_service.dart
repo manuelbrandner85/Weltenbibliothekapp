@@ -17,7 +17,8 @@ import 'points_service.dart';
 import 'tresor_service.dart';
 
 class TresorErmittlerService {
-  TresorErmittlerService({SupabaseClient? db, http.Client? client, TresorService? tresor})
+  TresorErmittlerService(
+      {SupabaseClient? db, http.Client? client, TresorService? tresor})
       : _dbFix = db,
         _client = client,
         _tresorFix = tresor;
@@ -98,8 +99,7 @@ class TresorErmittlerService {
   }
 
   /// Cases to solve, read once.
-  Future<List<TresorFall>> faelle() async =>
-      _faelle ??= await tresor.faelle();
+  Future<List<TresorFall>> faelle() async => _faelle ??= await tresor.faelle();
 
   /// Recorded words of [p] in all files. The server finds senders with the
   /// surname; only those that really are the person stay.
@@ -118,8 +118,7 @@ class TresorErmittlerService {
           .order('entry_id')
           .order('sort')
           .limit(300);
-      return _zitate[p.id] =
-          tresorZitateVon(p, _liste(rows), andere: andere);
+      return _zitate[p.id] = tresorZitateVon(p, _liste(rows), andere: andere);
     } catch (_) {
       throw const TresorFehler(_keinNetz);
     }

@@ -52,26 +52,34 @@ TresorAkte _akte(String id,
 List<TresorBeweis> _beweise() => [
       _b('z1', 'zeit',
           titel: 'Anfang', zeit: '1. Mai 1961', data: {'datum': '1961-05-01'}),
-      _b('z2', 'zeit',
-          titel: 'Mitte',
-          zeit: '3. Juni 1962',
-          data: {
-            'datum': '1962-06-03',
-            'wissen': [
-              {'wer': 'CIA', 'ab': '1962-06-03', 'was': 'Der Plan'},
-            ],
-          }),
+      _b('z2', 'zeit', titel: 'Mitte', zeit: '3. Juni 1962', data: {
+        'datum': '1962-06-03',
+        'wissen': [
+          {'wer': 'CIA', 'ab': '1962-06-03', 'was': 'Der Plan'},
+        ],
+      }),
       _b('z3', 'zeit',
           titel: 'Ende', zeit: '9. Juli 1963', data: {'datum': '1963-07-09'}),
       _b('n1', 'nachricht',
           titel: 'Brief eins', data: {'von': 'Präsident Kennedy'}),
       _b('n2', 'nachricht',
-          titel: 'Brief zwei', data: {'von': 'Robert F. Kennedy, Justizminister'}),
+          titel: 'Brief zwei',
+          data: {'von': 'Robert F. Kennedy, Justizminister'}),
       _b('n3', 'nachricht', titel: 'Brief drei', data: {'von': 'Dean Rusk'}),
       _b('g1', 'geld', data: {
         'fluesse': [
-          {'von': 'CIA', 'an': 'Gruppe', 'betrag': 3000000, 'waehrung': 'Dollar'},
-          {'von': 'CIA', 'an': 'Zeitung', 'betrag': 700000, 'waehrung': 'Dollar'},
+          {
+            'von': 'CIA',
+            'an': 'Gruppe',
+            'betrag': 3000000,
+            'waehrung': 'Dollar'
+          },
+          {
+            'von': 'CIA',
+            'an': 'Zeitung',
+            'betrag': 700000,
+            'waehrung': 'Dollar'
+          },
           {'von': '', 'an': 'Niemand', 'betrag': 5},
           {'von': 'X', 'an': 'Y', 'betrag': -1},
         ],
@@ -161,7 +169,8 @@ void main() {
 
   group('Selbst ermitteln', () {
     final akte = _akte('a1', beleg: 'umstritten', personen: const [
-      TresorPerson(id: 'jfk', name: 'John F. Kennedy', rolleHier: 'Auftraggeber'),
+      TresorPerson(
+          id: 'jfk', name: 'John F. Kennedy', rolleHier: 'Auftraggeber'),
     ]);
     final andere = [
       _akte('a2', personen: const [
@@ -183,21 +192,21 @@ void main() {
     );
 
     test('gleiche Akte, gleiche Ermittlung, Urteil am Ende', () {
-      final x = tresorErmittlungBauen(akte, _beweise(),
-          faelle: [fall], alle: andere);
-      final y = tresorErmittlungBauen(akte, _beweise(),
-          faelle: [fall], alle: andere);
+      final x =
+          tresorErmittlungBauen(akte, _beweise(), faelle: [fall], alle: andere);
+      final y =
+          tresorErmittlungBauen(akte, _beweise(), faelle: [fall], alle: andere);
       expect(x.schritte.length, y.schritte.length);
-      expect(x.fragen.map((f) => f.antworten),
-          y.fragen.map((f) => f.antworten));
+      expect(
+          x.fragen.map((f) => f.antworten), y.fragen.map((f) => f.antworten));
       expect(x.schritte.last.istUrteil, isTrue);
       expect(x.schritte.where((s) => s.istUrteil), hasLength(1));
       expect(x.spuren.first.art, 'Ausgangslage');
     });
 
     test('jede Frage hat genau eine richtige Antwort aus den Daten', () {
-      final e = tresorErmittlungBauen(akte, _beweise(),
-          faelle: [fall], alle: andere);
+      final e =
+          tresorErmittlungBauen(akte, _beweise(), faelle: [fall], alle: andere);
       expect(e.fragen.where((f) => f.vonHand), hasLength(1));
       for (final f in e.fragen) {
         expect(f.richtig, inInclusiveRange(0, f.antworten.length - 1));
@@ -228,8 +237,8 @@ void main() {
     });
 
     test('eine Antwort zählt einmal, das Urteil entscheidet mit', () {
-      final e = tresorErmittlungBauen(akte, _beweise(),
-          faelle: [fall], alle: andere);
+      final e =
+          tresorErmittlungBauen(akte, _beweise(), faelle: [fall], alle: andere);
       final lauf = TresorErmittlungsLauf(e);
       var sicher = 0;
       while (!lauf.aktuell.istUrteil && sicher++ < 50) {
@@ -255,8 +264,8 @@ void main() {
     });
 
     test('zu wenig richtig besteht nicht', () {
-      final e = tresorErmittlungBauen(akte, _beweise(),
-          faelle: [fall], alle: andere);
+      final e =
+          tresorErmittlungBauen(akte, _beweise(), faelle: [fall], alle: andere);
       final lauf = TresorErmittlungsLauf(e);
       var sicher = 0;
       while (!lauf.aktuell.istUrteil && sicher++ < 50) {
@@ -283,10 +292,10 @@ void main() {
       expect(tresorIstVon(_rfk, 'Robert F. Kennedy, Justizminister'), isTrue);
       expect(tresorIstVon(_jfk, 'John F. Kennedy'), isTrue);
       // Only the surname: the title decides between the two brothers.
-      expect(
-          tresorIstVon(_jfk, 'Präsident Kennedy', andere: [_jfk, _rfk]), isTrue);
-      expect(
-          tresorIstVon(_rfk, 'Präsident Kennedy', andere: [_jfk, _rfk]), isFalse);
+      expect(tresorIstVon(_jfk, 'Präsident Kennedy', andere: [_jfk, _rfk]),
+          isTrue);
+      expect(tresorIstVon(_rfk, 'Präsident Kennedy', andere: [_jfk, _rfk]),
+          isFalse);
       expect(tresorIstVon(_jfk, 'Kennedy', andere: [_jfk, _rfk]), isFalse);
       expect(tresorIstVon(_jfk, 'Kennedy'), isTrue);
       expect(tresorIstVon(_reagan, 'Nancy Reagan'), isFalse);
@@ -315,7 +324,8 @@ void main() {
       ];
       final z = tresorZitateVon(_jfk, alle, andere: [_jfk, _rfk]);
       expect(z.map((b) => b.stueck.id), ['q1', 'q2']);
-      final passt = tresorZitateZurFrage('Was war mit den Raketen auf Kuba?', z);
+      final passt =
+          tresorZitateZurFrage('Was war mit den Raketen auf Kuba?', z);
       expect(passt.map((b) => b.stueck.id), ['q1']);
       expect(tresorZitateZurFrage('Wie war das Wetter?', z), isEmpty);
       expect(tresorZitateZurFrage('', z), isEmpty);
@@ -364,7 +374,9 @@ void main() {
             welt: 'materie',
             titel: 'F2',
             einleitung: '',
-            schritte: [TresorFallSchritt('?', ['a'], 0, '', 'a3')],
+            schritte: [
+              TresorFallSchritt('?', ['a'], 0, '', 'a3')
+            ],
             loesung: '',
             beleg: 'anderswo'),
         TresorFall(
@@ -541,7 +553,8 @@ void main() {
 
     test('Ermittlungen mit Zugriffsschutz und wiederholbar', () {
       final sql = lies('20261223_v305_tresor_ermitteln.sql');
-      expect(sql, contains('CREATE TABLE IF NOT EXISTS public.tresor_investigations'));
+      expect(sql,
+          contains('CREATE TABLE IF NOT EXISTS public.tresor_investigations'));
       expect(sql, contains('ENABLE ROW LEVEL SECURITY'));
       expect(sql, contains('DROP POLICY IF EXISTS'));
       expect(sql, contains('public.tresor_allowed()'));

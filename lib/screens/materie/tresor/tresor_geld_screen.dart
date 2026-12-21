@@ -52,7 +52,9 @@ void _kassenbuch(Canvas c, Size s, {double abstand = 26}) {
   for (var y = abstand; y < s.height; y += abstand) {
     c.drawLine(Offset(0, y), Offset(s.width, y), p);
   }
-  c.drawLine(Offset(s.width * 0.07, 0), Offset(s.width * 0.07, s.height),
+  c.drawLine(
+      Offset(s.width * 0.07, 0),
+      Offset(s.width * 0.07, s.height),
       Paint()
         ..color = _rand
         ..strokeWidth = 1.2);
@@ -158,15 +160,13 @@ class _GeldMaler extends CustomPainter {
             ..color = const Color(0x886E3F12));
       final name = _schrift(k.name, breite - 10, groesse: 12, zeilen: 3);
       final summe = _schrift(k.summe, breite - 10,
-          groesse: 10.5,
-          farbe: _tinteBlau,
-          dicke: FontWeight.w500,
-          zeilen: 2);
+          groesse: 10.5, farbe: _tinteBlau, dicke: FontWeight.w500, zeilen: 2);
       final hoehe = name.height + 2 + summe.height;
       var y = r.top + math.max(3, (r.height - hoehe) / 2);
       name.paint(c, Offset(r.left + 5, y));
       y += name.height + 2;
-      if (y + summe.height <= r.bottom + 2) summe.paint(c, Offset(r.left + 5, y));
+      if (y + summe.height <= r.bottom + 2)
+        summe.paint(c, Offset(r.left + 5, y));
     }
 
     for (final k in layout.links) {
@@ -223,12 +223,8 @@ class _TresorGeldBildState extends State<TresorGeldBild> {
               'Die Liste darunter nennt jede einzeln.',
           child: GestureDetector(
             onTapUp: (d) {
-              final b = tresorGeldBandBei(
-                  layout,
-                  d.localPosition.dx,
-                  d.localPosition.dy - _oben,
-                  spalte,
-                  breite - spalte);
+              final b = tresorGeldBandBei(layout, d.localPosition.dx,
+                  d.localPosition.dy - _oben, spalte, breite - spalte);
               if (b == null) return;
               setState(() => _gewaehlt = b);
               unawaited(zeigeTresorGeldFluss(context, b.fluss).then((_) {
@@ -525,9 +521,7 @@ class _WissenMaler extends CustomPainter {
                 aktiv ? const Color(0xFFE05A3A) : const Color(0xFFC0392B),
                 const Color(0xFF6E1A10),
               ]));
-        c.drawCircle(
-            Offset(px - 2.4, y - 2.4),
-            2,
+        c.drawCircle(Offset(px - 2.4, y - 2.4), 2,
             Paint()..color = const Color(0x88FFFFFF));
       }
     }
@@ -567,8 +561,7 @@ class _TresorWissenBildState extends State<TresorWissenBild> {
               final i = (d.localPosition.dy / _spurHoehe).floor();
               if (i < 0 || i >= bild.spuren.length) return;
               final spur = bild.spuren[i];
-              final innen =
-                  breite - _WissenMaler.links - _WissenMaler.rechts;
+              final innen = breite - _WissenMaler.links - _WissenMaler.rechts;
               // The nearest pin of that lane.
               TresorWissen? best;
               var abstand = double.infinity;
@@ -602,8 +595,18 @@ class _TresorWissenBildState extends State<TresorWissenBild> {
 /// German date of 1976-07-14, 1984-06 or 1961.
 String tresorDatumText(String ab) {
   const monate = [
-    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
-    'September', 'Oktober', 'November', 'Dezember',
+    'Januar',
+    'Februar',
+    'März',
+    'April',
+    'Mai',
+    'Juni',
+    'Juli',
+    'August',
+    'September',
+    'Oktober',
+    'November',
+    'Dezember',
   ];
   final t = ab.split('-');
   final j = t.first;

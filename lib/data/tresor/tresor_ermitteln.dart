@@ -193,11 +193,12 @@ TresorGeldLayout tresorGeldLayout(List<TresorGeldFluss> fluesse,
   final logs = [for (final f in fluesse) math.log(f.betrag) / math.ln10];
   final lo = logs.reduce(math.min);
   final hi = logs.reduce(math.max);
-  double dickeVon(int i) =>
-      hi - lo < 0.001 ? (duenn + dick) / 2 : duenn + (dick - duenn) * (logs[i] - lo) / (hi - lo);
+  double dickeVon(int i) => hi - lo < 0.001
+      ? (duenn + dick) / 2
+      : duenn + (dick - duenn) * (logs[i] - lo) / (hi - lo);
 
-  List<TresorGeldKnoten> stapel(List<String> namen, String Function(TresorGeldFluss) seite,
-      Map<String, double> unten) {
+  List<TresorGeldKnoten> stapel(List<String> namen,
+      String Function(TresorGeldFluss) seite, Map<String, double> unten) {
     final out = <TresorGeldKnoten>[];
     var y = 0.0;
     for (final n in namen) {
@@ -241,7 +242,8 @@ TresorGeldLayout tresorGeldLayout(List<TresorGeldFluss> fluesse,
   final versatzL = (hoehe - hl) / 2;
   final versatzR = (hoehe - hr) / 2;
   List<TresorGeldKnoten> verschoben(List<TresorGeldKnoten> k, double d) => [
-        for (final x in k) TresorGeldKnoten(x.name, x.oben + d, x.hoehe, x.summe)
+        for (final x in k)
+          TresorGeldKnoten(x.name, x.oben + d, x.hoehe, x.summe)
       ];
   final baender = <TresorGeldBand>[];
   final fuellL = <String, double>{};
@@ -400,7 +402,8 @@ TresorWissensBild tresorWissensBild(List<TresorWissen> wissen,
   }
   final spuren = [
     for (final g in gruppen.entries)
-      TresorWissensSpur(g.key, g.value..sort((a, b) => a.wert!.compareTo(b.wert!))),
+      TresorWissensSpur(
+          g.key, g.value..sort((a, b) => a.wert!.compareTo(b.wert!))),
   ]..sort((a, b) {
       final z = a.ab.compareTo(b.ab);
       return z != 0 ? z : a.wer.compareTo(b.wer);
@@ -566,8 +569,10 @@ TresorErmittlung tresorErmittlungBauen(
   List<TresorAkte> alle = const [],
 }) {
   final samen = tresorSamen(akte.id);
-  List<TresorBeweis> teil(String t) =>
-      [for (final b in beweise) if (b.stueck.teil == t) b];
+  List<TresorBeweis> teil(String t) => [
+        for (final b in beweise)
+          if (b.stueck.teil == t) b
+      ];
 
   final zeit = teil('zeit')
     ..sort((a, b) => (tresorDatumWert(a.datum) ?? 0)
@@ -599,7 +604,8 @@ TresorErmittlung tresorErmittlungBauen(
   for (final f in faelle) {
     for (final st in f.schritte) {
       if (st.akte != akte.id || fragen.length >= 3) continue;
-      fragen.add(TresorVerhoer(st.frage, st.antworten, st.richtig, st.erklaerung,
+      fragen.add(TresorVerhoer(
+          st.frage, st.antworten, st.richtig, st.erklaerung,
           fallId: f.id, quelleTitel: akte.herkunft, quelleUrl: akte.url));
     }
   }
@@ -658,13 +664,9 @@ TresorErmittlung tresorErmittlungBauen(
     final falsch = _andere(absender.toList(), b.stueck.von, samen ~/ 13);
     if (falsch.isNotEmpty) {
       final antworten = _mischen(b.stueck.von, falsch, samen ~/ 17);
-      fragen.add(TresorVerhoer(
-          'Von wem stammt: „${b.stueck.titel}“?',
-          antworten,
-          antworten.indexOf(b.stueck.von),
-          b.stueck.text,
-          quelleTitel: b.stueck.quelleTitel,
-          quelleUrl: b.stueck.quelleUrl));
+      fragen.add(TresorVerhoer('Von wem stammt: „${b.stueck.titel}“?',
+          antworten, antworten.indexOf(b.stueck.von), b.stueck.text,
+          quelleTitel: b.stueck.quelleTitel, quelleUrl: b.stueck.quelleUrl));
     }
   }
 
@@ -896,17 +898,103 @@ List<TresorBeweis> tresorZitateVon(TresorPerson p, List<TresorBeweis> beweise,
     ];
 
 const _fuellwoerter = {
-  'der', 'die', 'das', 'und', 'oder', 'ein', 'eine', 'einen', 'einem', 'einer',
-  'ist', 'sind', 'war', 'waren', 'hat', 'haben', 'hast', 'hatte', 'hattest',
-  'du', 'sie', 'ihr', 'ich', 'wir', 'es', 'er', 'mit', 'von', 'zu', 'zum',
-  'zur', 'auf', 'aus', 'bei', 'für', 'über', 'was', 'wie', 'wer', 'wann',
-  'warum', 'wieso', 'weshalb', 'wo', 'den', 'dem', 'des', 'nicht', 'auch',
-  'noch', 'schon', 'dass', 'denn', 'dann', 'als', 'an', 'im', 'in', 'um',
-  'so', 'sich', 'sein', 'seine', 'deine', 'dein', 'dir', 'dich', 'mir',
-  'mich', 'uns', 'euch', 'man', 'the', 'and', 'of', 'to', 'you', 'what',
-  'did', 'were', 'have', 'has', 'is', 'are', 'that', 'this', 'for',
-  'damals', 'eigentlich', 'genau', 'davon', 'darüber', 'dazu', 'gesagt',
-  'sagen', 'sagst', 'sagte',
+  'der',
+  'die',
+  'das',
+  'und',
+  'oder',
+  'ein',
+  'eine',
+  'einen',
+  'einem',
+  'einer',
+  'ist',
+  'sind',
+  'war',
+  'waren',
+  'hat',
+  'haben',
+  'hast',
+  'hatte',
+  'hattest',
+  'du',
+  'sie',
+  'ihr',
+  'ich',
+  'wir',
+  'es',
+  'er',
+  'mit',
+  'von',
+  'zu',
+  'zum',
+  'zur',
+  'auf',
+  'aus',
+  'bei',
+  'für',
+  'über',
+  'was',
+  'wie',
+  'wer',
+  'wann',
+  'warum',
+  'wieso',
+  'weshalb',
+  'wo',
+  'den',
+  'dem',
+  'des',
+  'nicht',
+  'auch',
+  'noch',
+  'schon',
+  'dass',
+  'denn',
+  'dann',
+  'als',
+  'an',
+  'im',
+  'in',
+  'um',
+  'so',
+  'sich',
+  'sein',
+  'seine',
+  'deine',
+  'dein',
+  'dir',
+  'dich',
+  'mir',
+  'mich',
+  'uns',
+  'euch',
+  'man',
+  'the',
+  'and',
+  'of',
+  'to',
+  'you',
+  'what',
+  'did',
+  'were',
+  'have',
+  'has',
+  'is',
+  'are',
+  'that',
+  'this',
+  'for',
+  'damals',
+  'eigentlich',
+  'genau',
+  'davon',
+  'darüber',
+  'dazu',
+  'gesagt',
+  'sagen',
+  'sagst',
+  'sagte',
 };
 
 String _stamm(String w) {
@@ -927,8 +1015,7 @@ Set<String> tresorStaemme(String text) => {
     };
 
 /// Recorded words that fit [frage], the best first; none when nothing fits.
-List<TresorBeweis> tresorZitateZurFrage(
-    String frage, List<TresorBeweis> zitate,
+List<TresorBeweis> tresorZitateZurFrage(String frage, List<TresorBeweis> zitate,
     {int hoechstens = 3}) {
   final f = tresorStaemme(frage);
   if (f.isEmpty) return const [];
@@ -1010,7 +1097,8 @@ class TresorRaumStand {
 }
 
 /// Cases whose proof or questions lie in [akten].
-List<TresorFall> tresorFaelleIn(List<TresorAkte> akten, List<TresorFall> faelle) {
+List<TresorFall> tresorFaelleIn(
+    List<TresorAkte> akten, List<TresorFall> faelle) {
   final ids = {for (final a in akten) a.id};
   return [
     for (final f in faelle)
@@ -1071,14 +1159,14 @@ final tresorPanoramaPunkte = <String, List<TresorRegalPunkt>>{
       _plan('Regal mit Beweiskisten', 'Tisch mit Beweisbeuteln', 'Spind'),
   'buecher': _plan('Bücherwand', 'Lesepult', 'Stahlschrank'),
   'deutschland': _plan('Aktenschränke', 'Säcke mit Schnipseln', 'Schubladen'),
-  'epstein': _plan('Regal mit weißen Kisten', 'Tisch mit Mappen',
-      'Hoher Aktenschrank'),
+  'epstein': _plan(
+      'Regal mit weißen Kisten', 'Tisch mit Mappen', 'Hoher Aktenschrank'),
   'forschung': _plan('Werkbank', 'Tisch mit Bauplänen', 'Schrank mit Röhren'),
   'geheimdienste':
       _plan('Regal mit Bändern', 'Tonbandgerät', 'Schrank mit Zahlenschloss'),
   'geld': _plan('Goldregal', 'Tisch mit Kassenbuch', 'Stahlschrank'),
-  'kirche': _plan('Regal mit Pergamenten', 'Tisch mit Handschrift',
-      'Bücherregal rechts'),
+  'kirche': _plan(
+      'Regal mit Pergamenten', 'Tisch mit Handschrift', 'Bücherregal rechts'),
   'kulte': _plan('Dunkler Schrank', 'Runder Tisch', 'Regal mit Kisten'),
   'leaks': _plan('Schließfächer', 'Vitrine mit Datenträgern', 'Serverschrank'),
   'logen': _plan('Hoher Schrank', 'Schreibtisch mit Mappe', 'Bücherschrank'),
@@ -1118,7 +1206,8 @@ List<List<TresorAkte>> tresorAufRegale(List<TresorAkte> akten, int plaetze) {
   while (gruppen.length < plaetze) {
     var i = -1;
     for (var j = 0; j < gruppen.length; j++) {
-      if (gruppen[j].length > 1 && (i < 0 || gruppen[j].length > gruppen[i].length)) {
+      if (gruppen[j].length > 1 &&
+          (i < 0 || gruppen[j].length > gruppen[i].length)) {
         i = j;
       }
     }
@@ -1213,6 +1302,7 @@ String tresorSuchname(TresorPerson p) {
       if (!RegExp(r'^[ivx]+\.?$').hasMatch(x) && x != 'jr.') x,
   ];
   final n = echte.isEmpty ? t.last : echte.last;
-  return p.name.split(RegExp(r'\s+')).firstWhere((w) => w.toLowerCase() == n,
-      orElse: () => n);
+  return p.name
+      .split(RegExp(r'\s+'))
+      .firstWhere((w) => w.toLowerCase() == n, orElse: () => n);
 }

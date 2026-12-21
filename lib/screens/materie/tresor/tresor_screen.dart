@@ -315,16 +315,15 @@ class _TresorScreenState extends State<TresorScreen> {
           'Rollen, Akten und belegte Worte',
           onTap: () => verborgenGeh(
               context, TresorPersonenScreen(akten: alle, service: s))),
-      TresorWerkzeug(Icons.payments, 'Geldströme',
-          'Wer zahlte wem wie viel',
-          onTap: () => verborgenGeh(
-              context, TresorGeldScreen(akten: alle, service: s))),
-      TresorWerkzeug(Icons.visibility, 'Wer wusste was',
-          'Ab wann wer Bescheid wusste',
+      TresorWerkzeug(Icons.payments, 'Geldströme', 'Wer zahlte wem wie viel',
+          onTap: () =>
+              verborgenGeh(context, TresorGeldScreen(akten: alle, service: s))),
+      TresorWerkzeug(
+          Icons.visibility, 'Wer wusste was', 'Ab wann wer Bescheid wusste',
           onTap: () => verborgenGeh(
               context, TresorWissenScreen(akten: alle, service: s))),
-      TresorWerkzeug(Icons.insights, 'Ermittler-Fortschritt',
-          'Dein Stand in jedem Raum',
+      TresorWerkzeug(
+          Icons.insights, 'Ermittler-Fortschritt', 'Dein Stand in jedem Raum',
           onTap: () => verborgenGeh(
               context, TresorFortschrittScreen(akten: alle, service: s))),
     ];

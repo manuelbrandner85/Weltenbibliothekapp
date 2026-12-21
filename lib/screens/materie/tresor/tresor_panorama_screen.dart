@@ -228,8 +228,7 @@ class _TresorPanoramaScreenState extends State<TresorPanoramaScreen>
                                     punkt: punkte[i],
                                     anzahl: regale[i].length,
                                     puls: _puls,
-                                    onTap: () =>
-                                        _regal(punkte[i], regale[i])),
+                                    onTap: () => _regal(punkte[i], regale[i])),
                               ),
                         ]),
                       ),
@@ -305,9 +304,14 @@ class _Marke extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(colors: [
                       const Color(0xFFFFE7A3).withValues(alpha: 0.95),
-                      const Color(0xFFE7B045).withValues(alpha: 0.55 + 0.25 * t),
+                      const Color(0xFFE7B045)
+                          .withValues(alpha: 0.55 + 0.25 * t),
                       const Color(0x00E7B045),
-                    ], stops: const [0.18, 0.42, 1]),
+                    ], stops: const [
+                      0.18,
+                      0.42,
+                      1
+                    ]),
                   ),
                   child: Container(
                     width: 26,
@@ -362,8 +366,8 @@ class TresorRaumStandKarte extends StatelessWidget {
   Widget _zahl(String zahl, String text) => Expanded(
         child: Column(children: [
           Text(zahl,
-              style: verborgenName.copyWith(
-                  color: verborgenGold, fontSize: 20)),
+              style:
+                  verborgenName.copyWith(color: verborgenGold, fontSize: 20)),
           Text(text,
               textAlign: TextAlign.center,
               style: verborgenSub.copyWith(fontSize: 13)),
@@ -410,11 +414,11 @@ class TresorRaumStandKarte extends StatelessWidget {
                 alignment: Alignment.centerRight,
                 child: TextButton.icon(
                   onPressed: onOffen,
-                  icon: Icon(stand.fertig ? Icons.military_tech : Icons.flag_outlined,
+                  icon: Icon(
+                      stand.fertig ? Icons.military_tech : Icons.flag_outlined,
                       size: 18),
-                  label: Text(stand.fertig
-                      ? 'Alles erledigt'
-                      : 'Was noch offen ist'),
+                  label: Text(
+                      stand.fertig ? 'Alles erledigt' : 'Was noch offen ist'),
                 ),
               ),
             ],
@@ -477,7 +481,9 @@ class _TresorRaumErmittlerState extends State<TresorRaumErmittler> {
           onOffen: () => verborgenGeh(
               context,
               TresorOffenScreen(r,
-                  stand: s, service: widget.service, ermittler: widget.ermittler))),
+                  stand: s,
+                  service: widget.service,
+                  ermittler: widget.ermittler))),
     ]);
   }
 

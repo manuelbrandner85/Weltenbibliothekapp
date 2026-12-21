@@ -366,7 +366,8 @@ class _TresorZeugeScreenState extends State<TresorZeugeScreen> {
 
   Widget _antwort(_Antwort a) => Padding(
         padding: const EdgeInsets.only(top: 16),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Align(
             alignment: Alignment.centerRight,
             child: Container(
@@ -529,9 +530,7 @@ class _TresorDossierScreenState extends State<TresorDossierScreen> {
             onPressed: () => verborgenGeh(
                 context,
                 TresorNetzScreen(
-                    start: p.id,
-                    service: widget.service,
-                    akten: widget.akten)),
+                    start: p.id, service: widget.service, akten: widget.akten)),
             style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
             icon: const Icon(Icons.account_tree_outlined, size: 18),
             label: const Text('Im Personennetz'),
@@ -716,8 +715,7 @@ class _TresorPersonenScreenState extends State<TresorPersonenScreen> {
                       akten: widget.akten)),
             ),
           if (gezeigt.length > 150)
-            const Text('Für mehr Treffer genauer suchen.',
-                style: verborgenSub),
+            const Text('Für mehr Treffer genauer suchen.', style: verborgenSub),
         ],
         const SizedBox(height: 24),
       ],

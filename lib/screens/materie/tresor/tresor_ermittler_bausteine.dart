@@ -28,7 +28,8 @@ const tresorTinteKlein =
 
 /// Title and link of a source, in ink on paper or in light on leather.
 class TresorQuellenZeile extends StatelessWidget {
-  const TresorQuellenZeile(this.titel, this.url, {super.key, this.aufPapier = true});
+  const TresorQuellenZeile(this.titel, this.url,
+      {super.key, this.aufPapier = true});
   final String titel;
   final String url;
   final bool aufPapier;
@@ -89,7 +90,8 @@ class TresorSpurKarte extends StatelessWidget {
         angle: winkel,
         child: TresorPapier(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),

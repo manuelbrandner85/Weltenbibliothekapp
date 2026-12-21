@@ -281,8 +281,7 @@ class _TresorErmittelnScreenState extends State<TresorErmittelnScreen> {
             if (beantwortet) ...[
               Text(gewaehlt == f.richtig ? 'Richtig.' : 'Daneben.',
                   style: verborgenName.copyWith(
-                      color:
-                          gewaehlt == f.richtig ? tresorGruen : tresorRot)),
+                      color: gewaehlt == f.richtig ? tresorGruen : tresorRot)),
               const SizedBox(height: 4),
               Text(f.erklaerung, style: verborgenText),
               TresorQuellenZeile(f.quelleTitel, f.quelleUrl, aufPapier: false),
@@ -429,7 +428,11 @@ class _TresorErmittelnScreenState extends State<TresorErmittelnScreen> {
 /// Every file to investigate, by room; the ones not yet done first.
 class TresorErmittlungenScreen extends StatefulWidget {
   const TresorErmittlungenScreen(
-      {super.key, required this.akten, this.service, this.ermittler, this.stand});
+      {super.key,
+      required this.akten,
+      this.service,
+      this.ermittler,
+      this.stand});
   final List<TresorAkte> akten;
   final TresorService? service;
   final TresorErmittlerService? ermittler;
@@ -462,12 +465,14 @@ class _TresorErmittlungenScreenState extends State<TresorErmittlungenScreen> {
             onSelected: (_) => setState(() => _nurOffen = false)),
       ]),
       for (final g in gruppen)
-        if (g.eintraege.any((a) => !_nurOffen || !stand.ermittelt.contains(a.id))) ...[
+        if (g.eintraege
+            .any((a) => !_nurOffen || !stand.ermittelt.contains(a.id))) ...[
           TresorTitel(g.rubrik),
           for (final a in g.eintraege)
             if (!_nurOffen || !stand.ermittelt.contains(a.id))
               VerborgenZeile(
-                titel: stand.ermittelt.contains(a.id) ? '✓ ${a.titel}' : a.titel,
+                titel:
+                    stand.ermittelt.contains(a.id) ? '✓ ${a.titel}' : a.titel,
                 satz: stand.ermittelt.contains(a.id)
                     ? 'Ermittelt · noch einmal möglich'
                     : (a.kurz.isEmpty ? 'Jetzt ermitteln' : a.kurz),
