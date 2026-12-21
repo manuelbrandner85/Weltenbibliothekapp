@@ -18,12 +18,17 @@ CREATE TABLE public.notification_queue (id bigserial PRIMARY KEY, user_id uuid, 
 CREATE TABLE public.private_rooms (id uuid, name text, world text);
 CREATE TABLE public.private_room_members (room_id uuid, profile_id uuid, status text, added_by uuid,
   joined_at timestamptz DEFAULT now());
+-- as after v103 and v192
+CREATE TABLE public.reported_messages (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), message_id text NOT NULL,
+  room_id text, reporter_id text NOT NULL, reporter_name text, target_user text,
+  reason text NOT NULL DEFAULT 'other', notes text, status text NOT NULL DEFAULT 'open',
+  created_at timestamptz NOT NULL DEFAULT now(), world text, content_snapshot text, author_id text,
+  message_created_at timestamptz);
 CREATE PUBLICATION supabase_realtime;
 CREATE FUNCTION pg_temp.u(n int) RETURNS uuid LANGUAGE sql AS
   $$ SELECT ('00000000-0000-0000-0000-' || lpad(n::text, 12, '0'))::uuid $$;
 
 \ir ../migrations/20261219_v191_private_calls.sql
-\ir ../migrations/20261219_v192_meldungen_und_zahlen.sql
 \ir ../migrations/20261219_v202_person_label.sql
 \ir ../migrations/20261220_v225_blocks_and_comment_reports.sql
 \ir ../migrations/20261221_v251_friends_and_direct_chats.sql
