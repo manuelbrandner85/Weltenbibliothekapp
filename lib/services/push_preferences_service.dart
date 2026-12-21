@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'neumond_wuensche.dart';
+import 'energie/klartraum_erinnerung.dart';
 import 'sperrfrist_erinnerung.dart';
 
 /// 🔔 Push Preferences Service — User-toggleable Notification Filters
@@ -200,6 +201,11 @@ class PushPreferencesService {
       await NeumondErinnerung.plane();
     } catch (e) {
       if (kDebugMode) debugPrint('new moon reminder failed: $e');
+    }
+    try {
+      await KlartraumErinnerung.plane();
+    } catch (e) {
+      if (kDebugMode) debugPrint('lucid dream reminder failed: $e');
     }
     try {
       await SperrfristErinnerung.plane();

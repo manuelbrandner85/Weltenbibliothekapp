@@ -6,6 +6,35 @@ import { rateLimitKey } from '../../media.mjs';
 
 export const ASK_MAX_CHARS = 12000;
 
+// Pictures of /api/crystal/identify other than stones.
+const FORMEN_BILD = {
+  kaffeesatz: 'the inside of a cup or a saucer with coffee grounds or tea leaves',
+  wachs: 'a piece of wax or metal that was poured into cold water and hardened',
+};
+
+export function formenPrompt(art) {
+  return `The photo shows ${FORMEN_BILD[art]}. Like finding pictures in clouds, name up to 6 things the shapes resemble `
+    + '(animals, plants, objects, signs). Reply ONLY with JSON: {"formen": [{"name": "...", "x": 0.0-1.0, "y": 0.0-1.0}]}. '
+    + 'name: one simple German noun in the singular, e.g. "Vogel", "Herz", "Baum". x and y: centre of the shape, from the '
+    + 'left and from the top of the photo. Do not interpret and do not describe people. If the photo shows something else, '
+    + 'reply {"formen": []}.';
+}
+
+/** Reads the answer; anything that is no shape with a place is left out. */
+export function leseFormen(antwort) {
+  let roh;
+  try {
+    roh = JSON.parse(String(antwort).match(/\{[\s\S]*\}/)?.[0] ?? '{}').formen;
+  } catch (_) {
+    return [];
+  }
+  return (Array.isArray(roh) ? roh : [])
+    .filter((f) => f && typeof f.name === 'string' && /\p{L}/u.test(f.name)
+      && [f.x, f.y].every((n) => typeof n === 'number' && n >= 0 && n <= 1))
+    .slice(0, 6)
+    .map((f) => ({ name: f.name.trim().slice(0, 40), x: f.x, y: f.y }));
+}
+
 // Fixed instructions per mode of /api/ai/ask.
 export const ASK_MODES = {
   standard: 'Du bist ein hilfreicher Assistent der Weltenbibliothek. Antworte präzise auf Deutsch.',
@@ -112,8 +141,18 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
     if (path === '/api/crystal/identify' && method === 'POST') {
       if (!env.AI) return errorResponse('Workers AI nicht konfiguriert', 503);
       try {
-        const { imageBase64 } = await request.json();
+        const { imageBase64, art } = await request.json();
         if (!imageBase64) return errorResponse('imageBase64 fehlt', 400);
+        // The same way for coffee grounds and wax figures: { art } → { formen }
+        if (Object.hasOwn(FORMEN_BILD, String(art))) {
+          const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+          if (!(await allowed(env.AI_ASK_LIMITER, `formen:${rateLimitKey(ip)}`))) {
+            return errorResponse('Das waren viele Bilder kurz nacheinander. Bitte warte eine Minute.', 429);
+          }
+          const antwort = await runWorkersAiVision(
+            env, String(imageBase64).replace(/^data:[^,]*,/, ''), 'image/jpeg', formenPrompt(art), 400);
+          return jsonResponse({ formen: leseFormen(antwort), model: 'gemma-4-26b' });
+        }
         const raw = (await runWorkersAiVision(
           env,
           String(imageBase64).replace(/^data:[^,]*,/, ''),
