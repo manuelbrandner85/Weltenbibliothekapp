@@ -227,8 +227,17 @@ export async function handleCallRoutes(request, env, ctx, url, path, method) {
     if (path === '/api/call/start' || path === '/api/call/invite') {
       const asked = cleanTargets(body?.to);
       if (asked.length === 0) return errorResponse('Wen möchtest du anrufen?', 400);
-      const targets = await callTargets(env, asked, me);
+      let targets = await callTargets(env, asked, me);
       if (targets.length === 0) return errorResponse('Das bist du selbst.', 400);
+      // "Wer darf mich erreichen": the others of a group are still called.
+      const takes = await rpc(env, 'reach_allowed', { p_me: me, p_targets: targets, p_kind: 'call' }).catch(() => null);
+      if (Array.isArray(takes)) {
+        targets = targets.filter((t) => takes.includes(t));
+        if (targets.length === 0) {
+          return errorResponse(asked.length > 1 ? 'Diese Personen nehmen gerade keine Anrufe von dir an.'
+            : 'Diese Person nimmt keine Anrufe von dir an.', 403);
+        }
+      }
       if (env.LIVE_GUEST_LIMITER) {
         // Per caller, per network and per caller+person, so nobody can ring
         // someone over and over. How often a person rings in total is

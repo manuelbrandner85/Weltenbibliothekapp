@@ -43,6 +43,7 @@
  *   GET  /go/* | /out               → Short-URL-Redirect
  *   GET/POST /api/wissen/*          → Gedaechtnis der Bibliothek (src/routes/wissen.js)
  *   GET/POST /api/private/*         → Private Chat-Raeume (src/routes/private_rooms.js)
+ *   GET/POST /api/friends/*, /api/dm/* → Freunde und Direktnachrichten (src/routes/friends.js)
  *   GET /api/chat/link-preview      → Link-Vorschau mit SSRF-Schutz (src/lib/link-preview.js)
  */
 
@@ -72,6 +73,7 @@ import { handleCallRoutes } from './src/routes/calls.js';
 import { handleBlockRoutes } from './src/routes/blocks.js';
 import { handleCallExtraRoutes } from './src/routes/call_extras.js';
 import { handlePrivateRoomRoutes } from './src/routes/private_rooms.js';
+import { handleFriendRoutes } from './src/routes/friends.js';
 import { handleUpdateReportRoutes } from './src/routes/update_reports.js';
 import { handleUpdateStatusRoutes } from './src/routes/update_status.js';
 import { handleSavedRoutes } from './src/routes/saved.js';
@@ -191,6 +193,12 @@ async function routeRequest(request, env, ctx) {
     // Private chat rooms: only invited members.
     {
       const _r = await handlePrivateRoomRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    // Friends and direct chats.
+    {
+      const _r = await handleFriendRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 
