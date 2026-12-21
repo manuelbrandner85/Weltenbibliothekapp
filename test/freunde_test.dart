@@ -174,6 +174,8 @@ void main() {
     expect(barsOf(w)!.last, 1);
     expect(barsOf('zz--'), isNull);
     expect(barsOf(null), isNull);
+    expect(fitBars(const [0.1, 0.9, 0.3, 0.2, 0.5], 2), [0.9, 0.5]);
+    expect(fitBars(const [0.1, 0.9], 30), [0.1, 0.9]);
   });
 
   group('holding the microphone', () {
@@ -274,7 +276,8 @@ void main() {
     await finger.up();
     await tester.pump();
     expect(c.state, VoiceHoldState.locked);
-    await c.discard();
+    // Deletes the file: that needs the real clock.
+    await tester.runAsync(c.discard);
     await tester.pumpWidget(const SizedBox());
     c.dispose();
   });

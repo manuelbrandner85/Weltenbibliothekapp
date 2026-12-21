@@ -23,6 +23,17 @@ String? waveOf(List<double> decibels, {int bars = 48}) {
   return out.toString();
 }
 
+/// At most [most] bars; neighbours become one bar with the louder value.
+List<double> fitBars(List<double> bars, int most) {
+  if (most < 1 || bars.length <= most) return bars;
+  return [
+    for (var i = 0; i < most; i++)
+      bars
+          .sublist(i * bars.length ~/ most, (i + 1) * bars.length ~/ most)
+          .reduce(math.max)
+  ];
+}
+
 /// Bars from 0 to 1, null when [wave] is not one.
 List<double>? barsOf(String? wave) {
   if (wave == null || !RegExp(r'^[0-9a-f]{4,64}$').hasMatch(wave)) return null;

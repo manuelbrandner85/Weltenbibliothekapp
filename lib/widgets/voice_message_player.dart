@@ -444,7 +444,13 @@ class _WaveformBarState extends State<_WaveformBar>
 
   @override
   Widget build(BuildContext context) {
-    final profile = widget.bars ?? _profile;
+    // As many bars as the bubble has room for: 4 px each, 2 of them drawn.
+    return LayoutBuilder(
+        builder: (_, box) => _bars(fitBars(
+            widget.bars ?? _profile, math.max(8, box.maxWidth ~/ 4))));
+  }
+
+  Widget _bars(List<double> profile) {
     return AnimatedBuilder(
       animation: _ctrl,
       builder: (_, __) {
