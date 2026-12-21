@@ -175,8 +175,7 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
         Row(children: [
           Expanded(
             child: OutlinedButton(
-              onPressed:
-                  frei ? () => unawaited(_entscheiden(a, false)) : null,
+              onPressed: frei ? () => unawaited(_entscheiden(a, false)) : null,
               style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
               child: const Text('Nein'),
             ),

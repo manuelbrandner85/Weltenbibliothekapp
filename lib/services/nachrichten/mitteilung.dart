@@ -263,8 +263,8 @@ Future<bool> oeffneMitteilung(
           .akteFuerHinweis('${data['entry_id'] ?? ''}');
       return akte == null ? false : seite(TresorAkteScreen(akte));
     case 'tresor_anfrage':
-      return seite(const WorldAdminDashboard(
-          world: 'materie', initialTarget: 'tresor'));
+      return seite(
+          const WorldAdminDashboard(world: 'materie', initialTarget: 'tresor'));
     case 'tresor_antwort':
       return seite(const TresorScreen());
     case 'neu_buch':
