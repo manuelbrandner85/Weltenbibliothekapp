@@ -395,7 +395,7 @@ class _UpdateCenterSectionState extends State<_UpdateCenterSection> {
           ),
           Switch(
             value: immediate,
-            activeThumbColor: widget.accentBright,
+            activeColor: widget.accentBright,
             onChanged: _saving ? null : (v) => _setRollout(immediate: v),
           ),
         ]),
