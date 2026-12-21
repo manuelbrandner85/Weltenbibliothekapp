@@ -66,11 +66,11 @@ final _mitBild = TresorAkte(
   titel: 'Beispiel für eine Akte mit Foto',
   url: 'https://www.archives.gov/',
   kurz: 'So sieht eine Akte mit einem echten Foto und seinem Bildnachweis aus.',
-  analyse: kennedyRede.analyse,
-  gegen: kennedyRede.gegen,
+  analyse: tresorBeispiel[2].analyse,
+  gegen: tresorBeispiel[2].gegen,
   bildUrl: '${WBRemoteAsset.pagesBase}/tresor/raum_leaks.webp',
   bildQuelle: 'Nur zur Vorschau',
-  geschichte: [for (var i = 0; i < 4; i++) kennedyRede.analyse].join('\n\n'),
+  geschichte: [for (final e in tresorBeispiel) e.analyse].join('\n\n'),
 );
 
 void main() {
@@ -125,7 +125,7 @@ void main() {
     ),
     'akte_foto': (TresorAkteScreen(_mitBild, vorschau: true), 3000),
     'akte_original': (
-      TresorAkteScreen(kennedyRede,
+      TresorAkteScreen(alle.firstWhere((e) => e.auszug.isNotEmpty),
           vorschau: true, stufe: TresorStufe.original),
       3000
     ),

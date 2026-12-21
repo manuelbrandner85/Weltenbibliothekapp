@@ -511,8 +511,8 @@ class _TresorMappenDeckelState extends State<TresorMappenDeckel>
                 height: c.maxHeight * 0.143,
                 child: Center(
                   child: DefaultTextStyle(
-                    style: const TextStyle(
-                        color: Color(0xFF2B1D06),
+                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                        color: const Color(0xFF2B1D06),
                         fontSize: 15,
                         height: 1.2,
                         fontWeight: FontWeight.w700),

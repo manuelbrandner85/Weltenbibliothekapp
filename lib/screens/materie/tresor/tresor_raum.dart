@@ -52,7 +52,10 @@ class TresorWand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Stack(fit: StackFit.expand, children: [tresorGrund, child]);
+      Stack(fit: StackFit.expand, children: [
+        tresorGrund,
+        Theme(data: wbGoldThema(context), child: child),
+      ]);
 }
 
 /// A picture that fills its box; dark leather tone until it is there.
@@ -89,10 +92,11 @@ class TresorGoldKnopf extends StatelessWidget {
           foregroundColor: const Color(0xFF1C1405),
           disabledBackgroundColor: const Color(0xFF5B4C25),
           disabledForegroundColor: const Color(0xFFE9DDBB),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
         icon: Icon(icon, size: 20),
-        label: Text(text),
+        label: Text(text,
+            style:
+                const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
       );
 }
 
@@ -225,9 +229,9 @@ class TresorRangKarte extends StatelessWidget {
                     Text(
                         naechster == null
                             ? rang.satz
-                            : '${stand.gelesen.length} Akten gelesen, '
-                                '${stand.geloest.length} Fälle gelöst. Noch '
-                                '${naechster.ab - p} bis „${naechster.name}“.',
+                            : 'Akten gelesen: ${stand.gelesen.length} · '
+                                'Fälle gelöst: ${stand.geloest.length}\n'
+                                'Noch ${naechster.ab - p} bis „${naechster.name}“.',
                         style: verborgenSub),
                   ],
                 ),

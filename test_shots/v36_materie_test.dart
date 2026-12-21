@@ -105,7 +105,7 @@ void main() {
       tester,
       'v36_materie_start',
       Scaffold(body: MaterieHomeTabV5(onSwitchTab: (_) {})),
-      height: 4200,
+      height: 6200,
       folder: '',
     );
   });

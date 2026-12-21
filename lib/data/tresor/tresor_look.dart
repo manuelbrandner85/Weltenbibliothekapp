@@ -46,10 +46,11 @@ String tresorRaumBild(String rubrik) =>
     tresorBild('raum_${tresorRaum(rubrik)}');
 
 /// The entry of the week: the same for everybody, a new one every Monday.
-/// Null when there are no entries.
+/// Proven forgeries are not put on the front page. Null without entries.
 TresorAkte? tresorAkteDerWoche(List<TresorAkte> alle, DateTime heute) {
-  if (alle.isEmpty) return null;
-  final sortiert = [...alle]..sort((a, b) => a.id.compareTo(b.id));
+  final wahl = alle.where((e) => e.beleg != 'widerlegt');
+  if (wahl.isEmpty) return null;
+  final sortiert = [...wahl]..sort((a, b) => a.id.compareTo(b.id));
   // 1 January 2024 was a Monday. UTC, so summer time never shifts the day.
   final tage = DateTime.utc(heute.year, heute.month, heute.day)
       .difference(DateTime.utc(2024))

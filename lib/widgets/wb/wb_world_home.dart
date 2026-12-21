@@ -425,7 +425,7 @@ class WBSubPage extends StatelessWidget {
   final List<Widget> children;
   final Future<void> Function()? onRefresh;
 
-  /// Lies behind the list, for a room with its own wall.
+  /// Lies behind the list, for a golden room with its own wall.
   final Widget? grund;
 
   @override
@@ -451,7 +451,8 @@ class WBSubPage extends StatelessWidget {
           ? body
           : Stack(children: [
               Positioned.fill(child: wand),
-              Positioned.fill(child: body),
+              Positioned.fill(
+                  child: Theme(data: wbGoldThema(context), child: body)),
             ]),
     );
   }

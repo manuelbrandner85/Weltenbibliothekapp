@@ -85,6 +85,18 @@ void main() {
           montag);
     });
 
+    test('a proven forgery is never on the front page', () {
+      const falsch = TresorAkte(
+          id: 'f',
+          welt: 'materie',
+          rubrik: 'Leaks',
+          art: 'buch',
+          titel: 'f',
+          url: 'https://example.org/f',
+          beleg: 'widerlegt');
+      expect(tresorAkteDerWoche(const [falsch], DateTime(2027)), isNull);
+    });
+
     test('every entry gets its week', () {
       final gesehen = {
         for (var w = 0; w < 40; w++)

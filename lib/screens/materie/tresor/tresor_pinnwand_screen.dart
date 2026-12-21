@@ -735,6 +735,8 @@ class _BrettState extends State<TresorPinnwandScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: const Color(0xFFE7C15A),
+        foregroundColor: const Color(0xFF1C1405),
         onPressed: () => unawaited(_hinzufuegen()),
         icon: const Icon(Icons.push_pin_rounded),
         label: const Text('Anheften'),
