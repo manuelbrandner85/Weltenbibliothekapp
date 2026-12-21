@@ -282,4 +282,35 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries) = 0, 'signed out sees nothing';
 END $$;
 RESET ROLE;
+
+-- The Epstein room: read only by the unlocked, changed only by the root admin.
+\ir ../migrations/20261221_v246_tresor_epstein_raum.sql
+\ir ../migrations/20261221_v246_tresor_epstein_raum.sql
+DO $$ BEGIN
+  ASSERT (SELECT count(DISTINCT part) FROM tresor_room_items) = 5, 'all five parts filled';
+  ASSERT (SELECT count(*) FROM tresor_entries e JOIN tresor_room_items i USING (id)
+          WHERE i.part = 'mail' AND e.full_text <> '' AND e.excerpt <> '')
+       = (SELECT count(*) FROM tresor_room_items WHERE part = 'mail'), 'every message is a file';
+  ASSERT NOT EXISTS (SELECT 1 FROM tresor_room_items i, jsonb_array_elements_text(i.data -> 'ziele') z
+                     WHERE i.part = 'flug' AND NOT EXISTS (
+                       SELECT 1 FROM tresor_room_items o WHERE o.id = 'epstein-flug-' || z)),
+    'every route ends at a known place';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000c3';
+SET ROLE authenticated;
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_room_items) = 0, 'an admin who is not unlocked sees nothing';
+  BEGIN
+    INSERT INTO tresor_room_items (id, part, title, source_title, source_url)
+      VALUES ('x', 'zeit', 'x', 'x', 'https://example.org');
+    RAISE EXCEPTION 'insert must fail';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
+RESET ROLE;
+SET test.uid = '00000000-0000-0000-0000-0000000000f1';
+SET ROLE authenticated;
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_room_items) > 50, 'the root admin reads the room';
+END $$;
+RESET ROLE;
 SELECT 'tresor ok';

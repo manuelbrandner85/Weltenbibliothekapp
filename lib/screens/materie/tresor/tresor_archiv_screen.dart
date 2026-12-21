@@ -27,6 +27,7 @@ const _icons = <String, IconData>{
   'videos': Icons.play_circle_outline,
   'lexikon': Icons.menu_book,
   'ton': Icons.headphones,
+  'kalender': Icons.calendar_today,
 };
 
 /// Choice of the sections, with what the archive is and where it comes from.

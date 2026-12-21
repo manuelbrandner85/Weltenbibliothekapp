@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/api_config.dart';
 import '../data/tresor/tresor_interaktiv.dart';
 import '../data/tresor/tresor_modell.dart';
+import '../data/tresor/tresor_raum.dart';
 
 /// A message for the person, in German.
 class TresorFehler implements Exception {
@@ -58,6 +59,7 @@ class TresorService {
   List<TresorAkte>? _eintraege;
   List<TresorVerbindung>? _verbindungen;
   List<TresorPerson>? _personen;
+  final _raeume = <String, List<TresorRaumZeile>>{};
   TresorStatus? _status;
 
   static const _keinNetz =
@@ -106,6 +108,26 @@ class TresorService {
       ];
       _eintraege = liste;
       return liste;
+    } catch (_) {
+      throw const TresorFehler(_keinNetz);
+    }
+  }
+
+  /// Rows of one room, in order. Read once, like the entries.
+  Future<List<TresorRaumZeile>> raum(String id) async {
+    final da = _raeume[id];
+    if (da != null) return da;
+    try {
+      final rows = await _db
+          .from('tresor_room_items')
+          .select('id, part, date_text, title, body, source_title, '
+              'source_url, data')
+          .eq('room', id)
+          .order('sort');
+      final liste = [
+        for (final r in (rows as List).whereType<Map>()) TresorRaumZeile.aus(r),
+      ];
+      return _raeume[id] = liste;
     } catch (_) {
       throw const TresorFehler(_keinNetz);
     }

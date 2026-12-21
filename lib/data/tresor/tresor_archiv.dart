@@ -23,6 +23,8 @@ const tresorArchivTeile = <TresorArchivTeil>[
   TresorArchivTeil(
       'fluege', 'Flüge', 'Fluglisten und Strecken auf dem Globus', '/flights'),
   TresorArchivTeil(
+      'kalender', 'Kalender', 'Was an welchem Tag geschah', '/calendar'),
+  TresorArchivTeil(
       'kontakte', 'Kontakte', 'Wer mit ihm in Verbindung stand', '/jacebook'),
   TresorArchivTeil('bestellungen', 'Bestellungen',
       'Einkäufe, aus den E-Mails gelesen', '/jamazon'),

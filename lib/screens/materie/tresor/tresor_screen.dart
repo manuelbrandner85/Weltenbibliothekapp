@@ -16,7 +16,7 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/unified_world_map_screen.dart';
 import 'tresor_analyse_screen.dart';
-import 'tresor_archiv_screen.dart';
+import 'tresor_epstein_screen.dart';
 import 'tresor_bausteine.dart';
 import 'tresor_chat_screen.dart';
 import 'tresor_faelle_screen.dart';
@@ -168,9 +168,9 @@ class _TresorScreenState extends State<TresorScreen> {
   Widget _werkzeuge(List<TresorAkte> alle) {
     final s = widget.service;
     final werkzeuge = <Widget>[
-      TresorWerkzeug(Icons.email, 'Epstein-Archiv',
-          'Alle E-Mails, Fotos, Flüge und Dokumente auf Deutsch',
-          onTap: () => verborgenGeh(context, const TresorArchivScreen())),
+      TresorWerkzeug(Icons.email, 'Der Fall Epstein',
+          'Zeitleiste, Flüge, Geld, Prozesse und das ganze Archiv',
+          onTap: () => verborgenGeh(context, const TresorEpsteinScreen())),
       TresorWerkzeug(Icons.psychology_rounded, 'Frag den Tresor',
           'Antworten nur aus den Akten, mit Beleg',
           onTap: () => verborgenGeh(context, TresorFragenScreen(akten: alle))),
