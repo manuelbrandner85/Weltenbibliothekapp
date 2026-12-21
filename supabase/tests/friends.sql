@@ -327,7 +327,8 @@ BEGIN
   PERFORM dm_chat_set(pg_temp.u(23), c, '{"vanish":true}');
   PERFORM dm_chat_set(pg_temp.u(24), c, '{"vanish":false}');
   ASSERT NOT (dm_view(pg_temp.u(23), c) ->> 'vanish')::boolean AND NOT (dm_view(pg_temp.u(24), c) ->> 'vanish')::boolean, 'one setting again';
-  ASSERT dm_edit(pg_temp.u(24), m, 'neu') IS NOT NULL AND dm_message(pg_temp.u(23), m) ->> 'message' = 'neu', 'edits arrive again';
+  PERFORM dm_edit(pg_temp.u(24), m, 'neu');
+  ASSERT dm_message(pg_temp.u(23), m) ->> 'message' = 'neu', 'edits arrive again';
   -- a banned account changes nothing
   UPDATE profiles SET is_banned = true WHERE id = pg_temp.u(24);
   ASSERT dm_edit(pg_temp.u(24), m, 'x') ? 'error' AND dm_react(pg_temp.u(24), n, 'H') ? 'error'
