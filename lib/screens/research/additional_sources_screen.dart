@@ -185,14 +185,14 @@ const _sources = <_Source>[
     title: 'Mary Ferrell Foundation',
     description: 'Akten zu den Morden an Kennedy und Martin Luther King',
     url: 'https://www.maryferrell.org',
-    icon: Icons.folder_copy_outlined,
+    icon: Icons.folder_outlined,
     category: 'USA',
   ),
   _Source(
     title: 'MuckRock',
     description: 'Fragt US-Behörden und veröffentlicht die Antworten',
     url: 'https://www.muckrock.com',
-    icon: Icons.mark_email_read_outlined,
+    icon: Icons.mark_email_read_rounded,
     category: 'USA',
   ),
 
@@ -430,7 +430,7 @@ const _sources = <_Source>[
     title: 'Apolut',
     description: 'Nachrichten, Interviews und Podcasts',
     url: 'https://apolut.net',
-    icon: Icons.podcasts,
+    icon: Icons.headphones,
     category: 'Andere Stimmen',
   ),
   _Source(
@@ -472,7 +472,7 @@ const _sources = <_Source>[
     title: 'AE911Truth',
     description: 'Architekten und Ingenieure zu Gebäude 7 in New York',
     url: 'https://www.ae911truth.org',
-    icon: Icons.apartment,
+    icon: Icons.business_rounded,
     category: 'Andere Stimmen',
   ),
   _Source(
