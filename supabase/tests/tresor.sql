@@ -48,6 +48,7 @@ $$;
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 \ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
+\ir ../migrations/20261221_v244_tresor_energie_vorhang_ursprung.sql
 -- Every push runs all files again, in order.
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
@@ -55,8 +56,10 @@ $$;
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 \ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
+\ir ../migrations/20261221_v244_tresor_energie_vorhang_ursprung.sql
 \ir ../migrations/20261221_v242_tresor_vergleiche_aufnahmen.sql
 \ir ../migrations/20261221_v243_tresor_materie_deutschland.sql
+\ir ../migrations/20261221_v244_tresor_energie_vorhang_ursprung.sql
 
 CREATE FUNCTION refused(p_sql text) RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
@@ -116,6 +119,8 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries WHERE sort BETWEEN 4000 AND 7999
     AND (summary = '' OR story = '' OR analysis = '' OR counter = '' OR sources = '[]'::jsonb)) = 0, 'no gaps';
   ASSERT (SELECT count(DISTINCT section) FROM tresor_entries WHERE sort BETWEEN 5000 AND 6999) >= 5, 'theme rooms';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE sort BETWEEN 7000 AND 7999) = 76, 'files on pharma, church, cults and UFO';
+  ASSERT (SELECT count(DISTINCT section) FROM tresor_entries WHERE sort BETWEEN 7000 AND 7999) >= 8, 'more theme rooms';
 END $$;
 
 SET ROLE authenticated;
