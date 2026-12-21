@@ -119,14 +119,16 @@ class PilgerFortschritt extends StatelessWidget {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: (km / ganz).clamp(0.0, 1.0),
-              minHeight: 8,
-              color: geburtAkzent,
-              backgroundColor: Colors.white12,
-              semanticsLabel: 'Fortschritt auf dem Weg',
+          Semantics(
+            label: 'Fortschritt auf dem Weg',
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: (km / ganz).clamp(0.0, 1.0),
+                minHeight: 8,
+                color: geburtAkzent,
+                backgroundColor: Colors.white12,
+              ),
             ),
           ),
           const SizedBox(height: 6),

@@ -115,7 +115,7 @@ class _KlartraumErinnerungScreenState extends State<KlartraumErinnerungScreen> {
                 const Expanded(child: Text('Erinnern', style: teilTitel)),
                 Switch(
                   value: _an,
-                  activeThumbColor: geburtAkzent,
+                  activeColor: geburtAkzent,
                   onChanged: _plant ? null : _schalte,
                 ),
               ]),

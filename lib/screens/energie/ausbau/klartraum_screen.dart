@@ -100,16 +100,18 @@ class _KlartraumScreenState extends State<KlartraumScreen> {
             const SizedBox(height: 4),
             Text(klartraumTage[offen - 1].titel, style: teilTitel),
             const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: LinearProgressIndicator(
-                value: _stand.fertig / KlartraumStand.tage,
-                minHeight: 6,
-                backgroundColor: Colors.white12,
-                color: geburtAkzent,
-                semanticsLabel: 'Fortschritt im Kurs',
-                semanticsValue:
-                    '${_stand.fertig} von ${KlartraumStand.tage} Tagen',
+            Semantics(
+              label: 'Fortschritt im Kurs',
+              value: '${_stand.fertig} von ${KlartraumStand.tage} Tagen',
+              excludeSemantics: true,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: _stand.fertig / KlartraumStand.tage,
+                  minHeight: 6,
+                  backgroundColor: Colors.white12,
+                  color: geburtAkzent,
+                ),
               ),
             ),
             const SizedBox(height: 10),

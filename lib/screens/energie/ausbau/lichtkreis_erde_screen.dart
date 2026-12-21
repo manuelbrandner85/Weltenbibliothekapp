@@ -269,7 +269,7 @@ class _Maler extends CustomPainter {
     final da = l.id == gewaehlt;
     final kraft = math.min(1.0, z * 4);
     // More people, a slightly wider glow.
-    final r = (da ? 22 : 13) + math.min(8.0, math.sqrt(l.mit));
+    final double r = (da ? 22.0 : 13.0) + math.min(8.0, math.sqrt(l.mit));
     canvas
       ..drawCircle(
           o,
