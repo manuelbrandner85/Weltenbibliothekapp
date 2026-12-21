@@ -284,7 +284,7 @@ extension KnowledgeCategoryExtension on KnowledgeCategory {
   String get displayName {
     switch (this) {
       case KnowledgeCategory.conspiracy:
-        return 'Verschwörungstheorien';
+        return 'Verborgene Hintergründe';
       case KnowledgeCategory.ancientWisdom:
         return 'Alte Weisheit';
       case KnowledgeCategory.forbiddenKnowledge:

@@ -408,7 +408,7 @@ const ueberlieferungen = <String, Ueberlieferung>{
         'Unterbewusstsein.',
     herkunft:
         'Den ersten Bericht schrieb Ammianus Marcellinus. Im Jahr 371 ließen '
-        'Verschwörer gegen Kaiser Valens einen Ring an einem Faden über '
+        'die Männer eines Komplotts gegen Kaiser Valens einen Ring an einem Faden über '
         'einer Schale mit Buchstaben schwingen, um den Namen des nächsten '
         'Kaisers zu erfahren. Im Zweiten Weltkrieg versuchte die deutsche '
         'Marine sogar, mit Pendeln Schiffe zu finden.',

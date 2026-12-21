@@ -143,7 +143,7 @@ class AISearchSuggestionService {
   List<String> _getFallbackSuggestions() {
     return [
       'UFO Sichtungen',
-      'Verschwörungstheorien',
+      'Verborgene Hintergründe',
       'Geheimgesellschaften',
       'Alte Zivilisationen',
       'Meditation',

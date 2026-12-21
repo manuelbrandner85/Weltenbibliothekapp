@@ -1,4 +1,4 @@
-// Symbol-Lexikon, Gruppe „Verschwörungserzählungen“. Eigene Texte; Titel und Wikidata-Nummern sind
+// Symbol-Lexikon, Gruppe „Verborgene Hintergründe“. Eigene Texte; Titel und Wikidata-Nummern sind
 // gegen Wikipedia und Wikidata geprüft, Bilder von Wikimedia Commons.
 
 import 'symbol_modell.dart';
@@ -16,7 +16,7 @@ const symboleVerschwoerung = <Symbolzeichen>[
     bedeutung:
         'In Videos gilt der schwarze Würfel als Zeichen eines Saturnkults. '
         'Als Belege dienen Kunstwerke, die Kaaba und jüdische Gebetsriemen.',
-    heute: 'In Verschwörungsvideos.',
+    heute: 'In Videos über verborgene Hintergründe.',
     wo: 'Vor Gebäuden als Kunst, etwa in New York',
     erzaehlt: 'Alle schwarzen Würfel der Welt sollen zusammengehören.',
     bekannt:

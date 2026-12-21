@@ -391,7 +391,7 @@ const weltpolitikBereich = ErklaertBereich(
     ),
     ErklaertThema(
       id: 'kriegsgruende',
-      titel: 'Umstrittene Kriegsgründe',
+      titel: 'Kriegsgründe und was später herauskam',
       kurz: 'Von Tonkin bis Irak',
       gruppe: 'Krieg und Medien',
       titelbild: AktenBild(

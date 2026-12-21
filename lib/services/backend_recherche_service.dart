@@ -279,7 +279,7 @@ class BackendRechercheService {
       '$input - Mainstream vs. Alternative',
       '$input - Unabhängige Recherche',
       '$input - Kritische Analyse',
-      '$input - Verschwörungstheorien',
+      '$input - Verborgene Hintergründe',
     ];
   }
 }
