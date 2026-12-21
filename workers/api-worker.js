@@ -75,6 +75,7 @@ import { handlePrivateRoomRoutes } from './src/routes/private_rooms.js';
 import { handleUpdateReportRoutes } from './src/routes/update_reports.js';
 import { handleUpdateStatusRoutes } from './src/routes/update_status.js';
 import { handleSavedRoutes } from './src/routes/saved.js';
+import { handleTresorRoutes } from './src/routes/tresor.js';
 import { handleMediaRoutes } from './src/routes/media.js';
 import { handleMentorRoutes } from './src/routes/mentor.js';
 import { handleMiscRoutes } from './src/routes/misc.js';
@@ -206,6 +207,10 @@ async function routeRequest(request, env, ctx) {
     // Saved things that move along with the account.
     {
       const _r = await handleSavedRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+    {
+      const _r = await handleTresorRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 
