@@ -29,7 +29,8 @@ const gvBildGrillFlame = AktenBild(
       'geheim. Damals arbeitete McMoneagle dort als Seher. Ein freies Foto '
       'von ihm haben wir nicht gefunden.',
   herkunft: 'SRI International für die US-Armee, 1979, freigegebene Akte',
-  url: 'https://archive.org/details/cia-readingroom-document-cia-rdp96-00788r001300110001-6',
+  url:
+      'https://archive.org/details/cia-readingroom-document-cia-rdp96-00788r001300110001-6',
 );
 
 const gvBildMarsgesicht = AktenBild(
@@ -61,7 +62,8 @@ const gvBildPear = AktenBild(
       '2026. Robert Jahn war hier Dekan. Ein freies Foto aus dem Labor '
       'haben wir nicht gefunden.',
   herkunft: 'Ajay Suresh, CC BY 4.0, Wikimedia Commons',
-  url: 'https://commons.wikimedia.org/wiki/File:Princeton_Engineering_(55143710117).jpg',
+  url:
+      'https://commons.wikimedia.org/wiki/File:Princeton_Engineering_(55143710117).jpg',
 );
 
 const gvBildPearBericht = AktenBild(
@@ -70,8 +72,10 @@ const gvBildPearBericht = AktenBild(
   hoehe: 1400,
   text: '1985 prüfte ein Gutachter für die US-Armee die Versuche in '
       'Princeton. Unten beginnt sein Kapitel dazu.',
-  herkunft: 'John Palmer für die US-Armee, 1985, zur Veröffentlichung freigegeben',
-  url: 'https://archive.org/details/cia-readingroom-document-cia-rdp96-00789r003800360001-1',
+  herkunft:
+      'John Palmer für die US-Armee, 1985, zur Veröffentlichung freigegeben',
+  url:
+      'https://archive.org/details/cia-readingroom-document-cia-rdp96-00789r003800360001-1',
 );
 
 const gvBildWassiljew = AktenBild(
@@ -109,6 +113,8 @@ const gvBildGanzfeld = AktenBild(
   hoehe: 1400,
   text: 'Der Beginn des Kapitels über das Ganzfeld in einem Gutachten für die '
       'US-Armee.',
-  herkunft: 'John Palmer für die US-Armee, 1985, zur Veröffentlichung freigegeben',
-  url: 'https://archive.org/details/cia-readingroom-document-cia-rdp96-00789r003800360001-1',
+  herkunft:
+      'John Palmer für die US-Armee, 1985, zur Veröffentlichung freigegeben',
+  url:
+      'https://archive.org/details/cia-readingroom-document-cia-rdp96-00789r003800360001-1',
 );
