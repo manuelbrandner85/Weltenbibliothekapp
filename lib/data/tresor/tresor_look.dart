@@ -12,7 +12,14 @@ const _raeume = <String, List<String>>{
   'epstein': ['epstein'],
   'leaks': ['leak', 'enthüllung'],
   'buecher': ['bücher', 'buch'],
-  'medizin': ['medizin', 'mkultra', 'bewusstsein', 'versuche', 'gift', 'erreger'],
+  'medizin': [
+    'medizin',
+    'mkultra',
+    'bewusstsein',
+    'versuche',
+    'gift',
+    'erreger'
+  ],
   'pharma': ['pharma', 'impf', 'arznei'],
   'forschung': ['forschung', 'tesla', 'patent', 'erfind'],
   'ufo': ['ufo', 'uap', 'außerird'],

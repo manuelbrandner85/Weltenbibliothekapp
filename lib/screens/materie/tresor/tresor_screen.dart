@@ -214,38 +214,38 @@ class _TresorScreenState extends State<TresorScreen> {
       for (final g in tresorGruppen(gezeigt))
         // Its files wait in the big room above.
         if (art != null || g.rubrik != tresorEpsteinRubrik) ...[
-        const SizedBox(height: 14),
-        // A kind picks files out of every room, so they are listed directly.
-        if (art == null)
-          TresorRaumKarte(
-            rubrik: g.rubrik,
-            satz: [
-              if (_welt == null) tresorWelten[g.welt] ?? g.welt,
-              g.eintraege.length == 1
-                  ? '1 Akte'
-                  : '${g.eintraege.length} Akten',
-            ].join(' · '),
-            onTap: () => verborgenGeh(
-                context,
-                TresorRaumScreen(g,
-                    service: widget.service,
-                    vorschau: widget.vorschau,
-                    stand: widget.stand)),
-          )
-        else ...[
-          TresorTitel(
-              _welt == null
-                  ? '${tresorWelten[g.welt] ?? g.welt} · ${g.rubrik}'
-                  : g.rubrik,
-              oben: 4),
-          _mitStand((stand) => Column(children: [
-                for (final e in g.eintraege)
-                  TresorAkteZeile(e,
-                      gelesen: stand.gelesen.contains(e.id),
-                      onTap: () => _oeffne(e)),
-              ])),
+          const SizedBox(height: 14),
+          // A kind picks files out of every room, so they are listed directly.
+          if (art == null)
+            TresorRaumKarte(
+              rubrik: g.rubrik,
+              satz: [
+                if (_welt == null) tresorWelten[g.welt] ?? g.welt,
+                g.eintraege.length == 1
+                    ? '1 Akte'
+                    : '${g.eintraege.length} Akten',
+              ].join(' · '),
+              onTap: () => verborgenGeh(
+                  context,
+                  TresorRaumScreen(g,
+                      service: widget.service,
+                      vorschau: widget.vorschau,
+                      stand: widget.stand)),
+            )
+          else ...[
+            TresorTitel(
+                _welt == null
+                    ? '${tresorWelten[g.welt] ?? g.welt} · ${g.rubrik}'
+                    : g.rubrik,
+                oben: 4),
+            _mitStand((stand) => Column(children: [
+                  for (final e in g.eintraege)
+                    TresorAkteZeile(e,
+                        gelesen: stand.gelesen.contains(e.id),
+                        onTap: () => _oeffne(e)),
+                ])),
+          ],
         ],
-      ],
     ];
   }
 
