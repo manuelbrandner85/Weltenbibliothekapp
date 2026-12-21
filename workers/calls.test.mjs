@@ -71,10 +71,16 @@ test('calls need a signed-in person', async () => {
 });
 
 test('start asks the database and reports who rings', async () => {
+  let tidied = 0;
   const calls = [];
   globalThis.fetch = async (url, init) => {
     if (/\/(profiles|user_restrictions)\?/.test(String(url))) return new Response('[]');
     if (String(url).endsWith('/rpc/not_blocked_by')) return Response.json([YOU]);
+    if (String(url).endsWith('/rpc/call_tidy_people')) {
+      assert.deepEqual(JSON.parse(init.body), { p_ids: [ME, YOU] });
+      tidied += 1;
+      return new Response('broken', { status: 500 });
+    }
     calls.push(String(url));
     assert.ok(String(url).endsWith('/rest/v1/rpc/call_start'), String(url));
     const args = JSON.parse(init.body);
@@ -93,6 +99,8 @@ test('start asks the database and reports who rings', async () => {
   // Without the push secret nobody is reached, and nothing pretends so.
   assert.equal(body.reached, 0);
   assert.equal(calls.length, 1);
+  // Old calls are closed first; a failure there never stops the call.
+  assert.equal(tidied, 1);
 });
 
 test('a call to the sign-in of a connected account rings that account', async () => {

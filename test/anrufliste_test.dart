@@ -1,10 +1,16 @@
 // Call list upgrade: day groups, missed counts, callback reminders,
 // favourites with an offline queue, the reachability decision.
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:weltenbibliothek/screens/calls/anrufe_screen.dart';
+import 'package:weltenbibliothek/screens/calls/call_list_parts.dart';
 import 'package:weltenbibliothek/services/calls/call_api.dart';
 import 'package:weltenbibliothek/services/calls/call_favourites.dart';
 import 'package:weltenbibliothek/services/calls/call_log_groups.dart';
+import 'package:weltenbibliothek/services/calls/call_quiet.dart';
 import 'package:weltenbibliothek/services/calls/call_reach.dart';
 import 'package:weltenbibliothek/services/calls/call_reminders.dart';
 
@@ -42,6 +48,18 @@ class _FakeScheduler implements ReminderScheduler {
 
   @override
   Future<void> cancel(int id) async => planned.remove(id);
+}
+
+class _FakeQuiet implements QuietStore {
+  DateTime? stored;
+  bool online = true;
+  @override
+  Future<DateTime?> fetch() async => stored;
+  @override
+  Future<void> save(DateTime? until) async {
+    if (!online) throw StateError('offline');
+    stored = until;
+  }
 }
 
 class _FakeStore implements FavouriteStore {
@@ -268,6 +286,132 @@ void main() {
           'Mira hat gerade Nicht stören an');
       expect(reachTitle(ReachKind.live, 'Jonas Albrecht'),
           'Jonas ist gerade im Live');
+    });
+  });
+
+  group('filters, sums, quiet time', () {
+    final now = DateTime(2026, 12, 21, 15, 0);
+    final all = [
+      _e('1', now, state: 'missed', seconds: 0),
+      _e('2', now.subtract(const Duration(hours: 1)),
+          outgoing: true, seconds: 3900, video: true),
+      _e('3', now.subtract(const Duration(days: 9)),
+          others: [_m('b', 'Jonas Albrecht')], seconds: 60),
+    ];
+
+    test('filter and search', () {
+      List<String> ids(CallLogFilter f, [String q = '']) =>
+          filterCallLog(all, f, q).map((e) => e.id).toList();
+      expect(ids(CallLogFilter.all), ['1', '2', '3']);
+      expect(ids(CallLogFilter.missed), ['1']);
+      expect(ids(CallLogFilter.incoming), ['3']);
+      expect(ids(CallLogFilter.outgoing), ['2']);
+      expect(ids(CallLogFilter.video), ['2']);
+      expect(ids(CallLogFilter.all, ' JONAS '), ['3']);
+      expect(ids(CallLogFilter.missed, 'jonas'), isEmpty);
+    });
+
+    test('sums of the week and talking time', () {
+      final week = CallSums(lastWeek(all, now));
+      expect([week.count, week.seconds, week.missed], [2, 3900, 1]);
+      expect(talkTime(0), '0 Min.');
+      expect(talkTime(20), '1 Min.');
+      expect(talkTime(3900), '1 Std. 5 Min.');
+      expect(talkTime(7200), '2 Std.');
+    });
+
+    test('people called often, without favourites', () {
+      expect(frequentPeople(all).map((m) => m.id), ['a', 'b']);
+      expect(frequentPeople(all, without: {'a'}).map((m) => m.id), ['b']);
+      expect(callsWithSame(all, all.first).map((e) => e.id), ['1', '2']);
+    });
+
+    test('quiet time is shown only once it is stored', () async {
+      final store = _FakeQuiet();
+      final quiet = CallQuiet(store: store);
+      final until = nextMorning(now);
+      expect(until, DateTime(2026, 12, 22, 8));
+      expect(nextMorning(DateTime(2026, 12, 21, 3)), DateTime(2026, 12, 21, 8));
+      expect(quietUntil(until, now), 'morgen, 8:00 Uhr');
+      await quiet.set(until);
+      expect(store.stored, until);
+      store.online = false;
+      await expectLater(quiet.set(null), throwsA(isA<CallError>()));
+      expect(quiet.until.value, until);
+    });
+  });
+
+  group('removing calls on the page', () {
+    Future<void> open(WidgetTester tester, List<String> asked,
+        {required bool removed}) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = const Size(1080, 4000);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      final now = DateTime(2026, 12, 21, 15, 0);
+      await tester.pumpWidget(MaterialApp(
+        home: AnrufeScreen(
+          now: now,
+          api: CallApi(
+              client: MockClient((r) async {
+                asked.add(r.body);
+                return http.Response('{"removed": $removed}', 200);
+              }),
+              auth: () async => {}),
+          favourites: CallFavourites(store: _FakeStore()),
+          reminders: CallReminders(scheduler: null, clock: () => now),
+          quiet: CallQuiet(store: _FakeQuiet()),
+          initial: [
+            _e('1', DateTime(2026, 12, 20, 15, 20),
+                state: 'missed',
+                seconds: 0,
+                others: [_m('l', 'Laura Beispiel')]),
+          ],
+        ),
+      ));
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    Future<void> remove(WidgetTester tester) async {
+      await tester.longPress(find.text('Laura Beispiel'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('Aus der Liste entfernen'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('gone at once, then on the server', (tester) async {
+      final asked = <String>[];
+      await open(tester, asked, removed: true);
+      await remove(tester);
+      expect(find.text('Laura Beispiel'), findsNothing);
+      expect(asked, isEmpty);
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pump(const Duration(seconds: 1));
+      expect(asked.single, contains('"1"'));
+      expect(find.text('Laura Beispiel'), findsNothing);
+    });
+
+    testWidgets('undo keeps the call', (tester) async {
+      final asked = <String>[];
+      await open(tester, asked, removed: true);
+      await remove(tester);
+      await tester.tap(find.text('Rückgängig'));
+      await tester.pump(const Duration(seconds: 8));
+      expect(find.text('Laura Beispiel'), findsOneWidget);
+      expect(asked, isEmpty);
+    });
+
+    testWidgets('a running call comes back with a message', (tester) async {
+      final asked = <String>[];
+      await open(tester, asked, removed: false);
+      await remove(tester);
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Laura Beispiel'), findsOneWidget);
+      expect(find.textContaining('läuft gerade noch'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 10));
     });
   });
 }

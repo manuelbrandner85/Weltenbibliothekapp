@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/screens/calls/anrufe_screen.dart';
+import 'package:weltenbibliothek/screens/calls/call_detail_screen.dart';
+import 'package:weltenbibliothek/screens/calls/call_list_parts.dart';
 import 'package:weltenbibliothek/screens/calls/call_people_sheet.dart';
 import 'package:weltenbibliothek/screens/calls/call_screen.dart';
 import 'package:weltenbibliothek/screens/calls/call_sheets.dart';
 import 'package:weltenbibliothek/services/calls/call_favourites.dart';
+import 'package:weltenbibliothek/services/calls/call_quiet.dart';
 import 'package:weltenbibliothek/services/calls/call_reach.dart';
 import 'package:weltenbibliothek/services/calls/call_reminders.dart';
 import 'package:weltenbibliothek/services/livestream_invite_service.dart';
@@ -26,6 +29,13 @@ class _NoServer implements FavouriteStore {
   Future<List<FavouritePerson>?> fetch() async => null;
   @override
   Future<void> remove(String personId) async {}
+}
+
+class _QuietHere implements QuietStore {
+  @override
+  Future<DateTime?> fetch() async => null;
+  @override
+  Future<void> save(DateTime? until) async {}
 }
 
 class _People implements LivestreamInviteService {
@@ -153,6 +163,8 @@ void main() {
           now: now,
           favourites: _favs(),
           reminders: reminders,
+          quiet: CallQuiet(store: _QuietHere())
+            ..until.value = DateTime(2026, 12, 21, 8),
           initial: [
             CallLogEntry(
                 id: '1',
@@ -216,6 +228,37 @@ void main() {
           ],
         ),
         height: 3600,
+        folder: 'anruf');
+  });
+
+  testWidgets('one person and the quiet sheet', (tester) async {
+    final now = DateTime(2026, 12, 20, 15, 0);
+    CallLogEntry call(String id, DateTime when, int seconds,
+            {bool out = false, bool video = false, String my = 'left'}) =>
+        CallLogEntry(
+            id: id,
+            video: video,
+            outgoing: out,
+            myState: my,
+            seconds: seconds,
+            when: when,
+            others: [_m('a', 'Mira Sonnfeld', 'left')]);
+    await werkstattShot(
+        tester,
+        'anrufe_person',
+        CallDetailScreen(
+          now: now,
+          favourites: _favs(),
+          onFavourite: (_) {},
+          calls: [
+            call('1', DateTime(2026, 12, 20, 14, 48), 0, my: 'missed'),
+            call('2', DateTime(2026, 12, 19, 20, 5), 2412, out: true),
+            call('3', DateTime(2026, 12, 16, 20, 15), 1932, video: true),
+          ],
+        ),
+        folder: 'anruf');
+    await werkstattShot(
+        tester, 'anrufe_ruhe', _overPage(QuietChoiceSheet(now: now)),
         folder: 'anruf');
   });
 
