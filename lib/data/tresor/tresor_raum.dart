@@ -98,7 +98,6 @@ String tresorBetrag(double millionen) {
     return '${(millionen * 1000).round()}.000 \$';
   }
   final ganz = millionen == millionen.roundToDouble();
-  final zahl =
-      millionen.toStringAsFixed(ganz ? 0 : 1).replaceFirst('.', ',');
+  final zahl = millionen.toStringAsFixed(ganz ? 0 : 1).replaceFirst('.', ',');
   return '$zahl Mio. \$';
 }

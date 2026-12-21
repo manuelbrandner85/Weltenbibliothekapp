@@ -214,8 +214,8 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
                           label: o.titel,
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => tresorMeldung(
-                                context, '${o.titel}: ${o.text}'),
+                            onTap: () =>
+                                tresorMeldung(context, '${o.titel}: ${o.text}'),
                             child: Center(
                               child: Container(
                                 width: 16,
@@ -240,21 +240,20 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
       for (final o in orte)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(o.titel, style: verborgenName),
-                const SizedBox(height: 2),
-                Text(o.text, style: verborgenText),
-              ]),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(o.titel, style: verborgenName),
+            const SizedBox(height: 2),
+            Text(o.text, style: verborgenText),
+          ]),
         ),
       _quelle(orte.first),
     ];
   }
 
   List<Widget> _geld(List<TresorRaumZeile> zeilen) {
-    final hoch = zeilen.fold<double>(
-        1, (m, z) => z.millionen > m ? z.millionen : m);
+    final hoch =
+        zeilen.fold<double>(1, (m, z) => z.millionen > m ? z.millionen : m);
     return [
       const Text(
           'Der Balken zeigt, wie groß eine Summe im Vergleich zu den anderen '
@@ -264,8 +263,8 @@ class _TresorEpsteinState extends State<TresorEpsteinScreen> {
       for (final z in zeilen)
         _karte([
           Text(tresorBetrag(z.millionen),
-              style: verborgenName.copyWith(
-                  color: verborgenGold, fontSize: 22)),
+              style:
+                  verborgenName.copyWith(color: verborgenGold, fontSize: 22)),
           const SizedBox(height: 6),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
@@ -376,8 +375,10 @@ class _TresorBriefState extends State<TresorBriefScreen> {
         const SizedBox(height: 12),
         for (final b in z.briefe) _blase(b),
         const SizedBox(height: 6),
-        const Text('[…] zeigt gekürzte Stellen. Die ganze E-Mail steht in der '
-            'Quelle.', style: verborgenSub),
+        const Text(
+            '[…] zeigt gekürzte Stellen. Die ganze E-Mail steht in der '
+            'Quelle.',
+            style: verborgenSub),
         VerborgenZeile(
           titel: 'Ganze E-Mail auf Deutsch',
           satz: 'Im Archiv öffnen',
@@ -396,16 +397,15 @@ class _TresorBriefState extends State<TresorBriefScreen> {
     return Align(
       alignment: er ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
-        constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.82),
+        constraints:
+            BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.82),
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
         decoration: BoxDecoration(
           color: er ? const Color(0xFF33270F) : const Color(0xFF1C1E24),
           borderRadius: BorderRadius.circular(16),
         ),
-        child:
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(b.wer,
               style: verborgenSub.copyWith(
                   color: verborgenGold, fontWeight: FontWeight.w600)),

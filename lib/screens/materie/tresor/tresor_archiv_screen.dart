@@ -165,15 +165,15 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
 
   static String _neuesZeichen() {
     final r = Random.secure();
-    return [
-      for (var i = 0; i < 16; i++) r.nextInt(256).toRadixString(16)
-    ].join();
+    return [for (var i = 0; i < 16; i++) r.nextInt(256).toRadixString(16)]
+        .join();
   }
 
   void _einsetzen() {
     // Only pages of the archive itself get the script and its mark.
     unawaited(_seite.currentUrl().then((u) async {
-      if (tresorArchivEigen(u ?? '')) await _js(tresorUebersetzerFuer(_zeichen));
+      if (tresorArchivEigen(u ?? ''))
+        await _js(tresorUebersetzerFuer(_zeichen));
     }));
   }
 
