@@ -78,7 +78,9 @@ void main() {
     await tester.pumpWidget(const MaterialApp(
       home: Center(
         child: SizedBox(
-            width: 200, height: 100, child: WorldDotMap(48.2, 16.4, Colors.red)),
+            width: 200,
+            height: 100,
+            child: WorldDotMap(48.2, 16.4, Colors.red)),
       ),
     ));
     final bild = tester.widget<WBRemotePicture>(find.byType(WBRemotePicture));
