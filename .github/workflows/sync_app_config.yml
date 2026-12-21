@@ -197,3 +197,22 @@ jobs:
           fi
           echo "✅ app_config aktualisiert (HTTP $HTTP_CODE)"
           cat /tmp/resp.json | jq '.' 2>/dev/null || echo "(leere Antwort – ist bei HTTP 204 normal)"
+
+      - name: 📣 Release sofort an alle anbieten (Schalter rollout_immediate)
+        if: steps.release_check.outputs.exists == 'true'
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MANIFEST_SECRET: ${{ secrets.UPDATE_SIGNING_KEY }}
+          VERSION: ${{ steps.read.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MANIFEST_SECRET:-}" ]; then echo "Kein Schluessel -- nichts zu tun"; exit 0; fi
+          API="${SUPABASE_URL}/rest/v1/app_config?platform=eq.android"
+          AUTH=(-H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}")
+          curl -sSf --retry 8 --retry-delay 15 --retry-all-errors --max-time 15 "${AUTH[@]}" \
+            "$API&select=rollout_immediate,update_manifest,update_signature" -o /tmp/row.json
+          node .github/scripts/rollout_now.mjs "$VERSION" < /tmp/row.json > /tmp/neu.json
+          if [ ! -s /tmp/neu.json ]; then echo "Stufen sind schon aus oder nicht gewuenscht"; exit 0; fi
+          curl -sSf --retry 8 --retry-delay 15 --retry-all-errors --max-time 15 -X PATCH "${AUTH[@]}" \
+            -H "Content-Type: application/json" -d @/tmp/neu.json "$API"
+          echo "✅ $VERSION wird jetzt allen Geraeten angeboten"
