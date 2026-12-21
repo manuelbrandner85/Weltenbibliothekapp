@@ -8,7 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../data/buecher/buch_katalog.dart';
 import '../../models/community_post.dart';
 import '../../models/favorite.dart';
-import '../../services/app_suche/app_suche.dart';
+import '../../services/app_suche/app_suche_quellen.dart' show appSuche;
 import '../../services/buecher_service.dart';
 import '../../services/community_service.dart';
 import '../../services/favorites_service.dart';

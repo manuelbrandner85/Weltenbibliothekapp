@@ -298,4 +298,5 @@ const heilmethodenBild = AktenBild(
     breite: 1080,
     hoehe: 720,
     text: 'Alte Akten und ein Messgerät auf einem Holztisch',
-    herkunft: 'Nachgestellte Szene');
+    herkunft: 'Nachgestellte Szene',
+    url: '');

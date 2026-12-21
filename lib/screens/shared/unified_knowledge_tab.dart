@@ -71,7 +71,7 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   List<Buch> _savedBooks = const [];
   List<BuchStand> _readBooks = const [];
 
-  /// The curtain world reads its files here, it has no articles of its own.
+  /// Vorhang shows its files here, next to its articles.
   late final List<AktenBereich> _akten = widget.world == 'vorhang'
       ? const [vorhangMappen, ...aktenVorhang]
       : const [];
