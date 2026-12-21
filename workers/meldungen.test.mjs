@@ -8,7 +8,7 @@ import {
   loadReportInbox, parseReportId, updateReportStatus, clearReports,
 } from './src/lib/reports.js';
 import {
-  chatMessageTotals, fetchNamedProfiles, interactionCount, isNamedProfile, joinedWithinDays, statWorld,
+  chatMessageTotals, fetchNamedProfiles, interactionCount, isNamedProfile, joinedWithinDays, statWorld, worldActivity,
 } from './src/lib/admin-stats.js';
 import { handleMiscRoutes } from './src/routes/misc.js';
 
@@ -207,14 +207,30 @@ test('profiles are read page by page and filtered once', async () => {
   const fake = fakeSupabase({
     profiles: ({ url }) => {
       calls++;
-      assert.equal(url.searchParams.get('world'), 'eq.materie');
+      assert.equal(url.searchParams.get('world'), null, 'one profile for all worlds');
       return new Response(JSON.stringify(url.searchParams.get('offset') === '0' ? page(1000, 0) : page(10, 1000)));
     },
   });
   await withFetch(fake, async () => {
-    const named = await fetchNamedProfiles({}, { world: 'materie' });
+    const named = await fetchNamedProfiles({});
     assert.equal(calls, 2);
     assert.equal(named.length, 505);
+  });
+});
+
+test('worlds compare real activity, each person once per world', async () => {
+  const e = (profile_id, world, counted_on) => ({ profile_id, world, counted_on });
+  const fake = fakeSupabase({
+    point_events: () => new Response(JSON.stringify([
+      e('a', 'energie', '2026-12-19'), e('a', 'energie', '2026-12-19'), e('a', 'materie', '2026-12-18'),
+      e('b', 'energie', '2026-12-17')])),
+  });
+  await withFetch(fake, async () => {
+    const r = await worldActivity({}, { online: ['a'], now: Date.parse('2026-12-19T12:00:00Z') });
+    assert.deepEqual(r.worlds.energie, { users: 2, active_today: 1 });
+    assert.deepEqual(r.worlds.materie, { users: 1, active_today: 0 });
+    assert.deepEqual(r.worlds.vorhang, { users: 0, active_today: 0 });
+    assert.deepEqual(r.onlineWorlds, ['energie']);
   });
 });
 

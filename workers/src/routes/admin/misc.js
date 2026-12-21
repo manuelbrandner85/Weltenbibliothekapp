@@ -1,5 +1,5 @@
 import { callerLevel, canonicalUserId, checkOutranks, endAreaBlock, logAudit, resolveProfileUuid, roleLevel } from '../../lib/admin-helpers.js';
-import { berlinDay, fetchNamedProfiles, joinedWithinDays } from '../../lib/admin-stats.js';
+import { berlinDay, fetchNamedProfiles, joinedWithinDays, worldActivity } from '../../lib/admin-stats.js';
 import { readProgress } from '../../lib/module-progress.js';
 import { recordProfileSession } from '../../lib/auth.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
@@ -399,7 +399,6 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
           // Parallel fetch for all insights data.
           // People with a profile of their own, as in the user list.
           const DAY = 86400000;
-          const today = berlinDay(Date.now());
           const weekAgo = new Date(Date.now() - 7 * DAY).toISOString();
           const [named, activityRows, videos, articles] = await Promise.all([
             fetchNamedProfiles(svcHeaders),
@@ -422,12 +421,7 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
               count: named.filter((p) => berlinDay(Date.parse(p.created_at)) === day).length,
             });
           }
-          const worlds = {};
-          for (const p of named) {
-            const w = worlds[p.world || 'materie'] ||= { users: 0, active_today: 0 };
-            w.users++;
-            if (seen(p) && berlinDay(seen(p)) === today) w.active_today++;
-          }
+          const { worlds, onlineWorlds } = await worldActivity(svcHeaders, { online: online.map((p) => p.id) });
 
           // What people opened most this week, per world.
           const opened = {};
@@ -474,7 +468,7 @@ export async function handleAdminMisc(request, env, ctx, url, path, method, call
               ...(older.length ? { retention_7d: Math.round((back / older.length) * 100) } : {}),
             },
             online_now: online.length,
-            online_worlds: [...new Set(online.map((p) => p.world).filter(Boolean))],
+            online_worlds: onlineWorlds,
             heatmap,
             worlds,
             top_articles: articles.map((a) => ({ title: a.title, world: a.world, views: a.view_count })),
