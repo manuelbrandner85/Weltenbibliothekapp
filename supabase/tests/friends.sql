@@ -326,6 +326,10 @@ BEGIN
   ASSERT r #>> '{message,reply_to_content}' = 'nachher', 'his quote shows his text';
   ASSERT dm_message(pg_temp.u(24), m) ->> 'edited_at' IS NOT NULL, 'edited for him';
   ASSERT dm_message(pg_temp.u(23), m) ->> 'edited_at' IS NULL, 'not for her';
+  -- both blocked each other: ending the own block changes nothing for him
+  INSERT INTO user_blocks (blocker, blocked) VALUES (pg_temp.u(24), pg_temp.u(23));
+  DELETE FROM user_blocks WHERE blocker = pg_temp.u(24);
+  ASSERT (dm_view(pg_temp.u(24), c) ->> 'vanish')::boolean, 'his own setting stays';
   -- after the block is gone both go on as before
   DELETE FROM user_blocks WHERE blocker = pg_temp.u(23);
   ASSERT NOT (dm_view(pg_temp.u(24), c) ->> 'vanish')::boolean, 'one setting after the block';
