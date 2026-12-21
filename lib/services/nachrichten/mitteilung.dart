@@ -86,6 +86,8 @@ class Mitteilung {
         'live_reminder' => 'Termin',
         'werkstatt' => 'Werkstatt',
         'tresor' => 'Neu im Tresor',
+        'tresor_anfrage' => 'Anfrage zum Tresor',
+        'tresor_antwort' => 'Antwort zum Tresor',
         'neu_buch' => 'Neues Buch',
         'neu_akte' => 'Neue Akte',
         'neu_ort' => 'Neuer Ort',
@@ -112,7 +114,8 @@ class Mitteilung {
         'live_reminder' =>
           Icons.sensors_rounded,
         'werkstatt' => Icons.construction_rounded,
-        'tresor' => Icons.lock_rounded,
+        'tresor' || 'tresor_anfrage' => Icons.lock_rounded,
+        'tresor_antwort' => Icons.lock_open_rounded,
         'neu_buch' => Icons.menu_book_rounded,
         'neu_akte' => Icons.folder_open_rounded,
         'neu_ort' => Icons.place_outlined,
@@ -259,6 +262,11 @@ Future<bool> oeffneMitteilung(
       final akte = await TresorService.instance
           .akteFuerHinweis('${data['entry_id'] ?? ''}');
       return akte == null ? false : seite(TresorAkteScreen(akte));
+    case 'tresor_anfrage':
+      return seite(const WorldAdminDashboard(
+          world: 'materie', initialTarget: 'tresor'));
+    case 'tresor_antwort':
+      return seite(const TresorScreen());
     case 'neu_buch':
     case 'neu_akte':
     case 'neu_ort':

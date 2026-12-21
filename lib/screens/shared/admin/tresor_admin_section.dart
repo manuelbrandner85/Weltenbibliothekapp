@@ -1,6 +1,6 @@
 // Admin: who may open the Tresor. Only the root admin sees this section; the
 // database checks it again in every function (tresor_grant, tresor_revoke,
-// tresor_access_list).
+// tresor_access_list, tresor_request_list, tresor_decide).
 
 import 'dart:async';
 
@@ -16,13 +16,15 @@ class TresorAdminSection extends StatefulWidget {
       required this.accent,
       this.service,
       this.demo,
-      this.demoTreffer});
+      this.demoTreffer,
+      this.demoAnfragen});
   final Color accent;
   final TresorService? service;
 
   /// Fixed list for preview pictures; skips the database.
   final List<TresorFreigabe>? demo;
   final List<TresorTreffer>? demoTreffer;
+  final List<TresorAnfrage>? demoAnfragen;
 
   @override
   State<TresorAdminSection> createState() => _TresorAdminSectionState();
@@ -32,6 +34,7 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
   TresorService get _service => widget.service ?? TresorService.instance;
   final _name = TextEditingController();
   List<TresorFreigabe>? _liste;
+  List<TresorAnfrage> _anfragen = const [];
   List<TresorTreffer> _treffer = const [];
   String? _fehler;
   String? _suchFehler;
@@ -57,14 +60,19 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
   Future<void> _laden() async {
     final demo = widget.demo;
     if (demo != null) {
-      setState(() => _liste = demo);
+      setState(() {
+        _liste = demo;
+        _anfragen = widget.demoAnfragen ?? const [];
+      });
       return;
     }
     try {
       final l = await _service.freigaben();
+      final a = await _service.offeneAnfragen();
       if (mounted) {
         setState(() {
           _liste = l;
+          _anfragen = a;
           _fehler = null;
         });
       }
@@ -122,12 +130,79 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
     }
   }
 
+  Future<void> _entscheiden(TresorAnfrage a, bool ja) async {
+    setState(() => _arbeitetAn = a.userId);
+    try {
+      await _service.entscheiden(a.userId, ja);
+      if (mounted) {
+        _melde(ja
+            ? '${a.name} kann den Tresor jetzt öffnen.'
+            : 'Du hast die Anfrage von ${a.name} abgelehnt.');
+      }
+      await _laden();
+    } on TresorFehler catch (e) {
+      if (mounted) _melde(e.text);
+    } finally {
+      if (mounted) setState(() => _arbeitetAn = null);
+    }
+  }
+
+  Widget _anfrageKarte(TresorAnfrage a) {
+    final frei = _arbeitetAn == null;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: _card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: widget.accent.withValues(alpha: 0.6)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text('${a.name} möchte in den Tresor',
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600)),
+        if (a.text.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text('„${a.text}“',
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 15, height: 1.4)),
+        ],
+        const SizedBox(height: 4),
+        Text(_datum(a.seit), style: const TextStyle(color: Colors.white60)),
+        const SizedBox(height: 10),
+        Row(children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed:
+                  frei ? () => unawaited(_entscheiden(a, false)) : null,
+              style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+              child: const Text('Nein'),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: FilledButton(
+              onPressed: frei ? () => unawaited(_entscheiden(a, true)) : null,
+              style: FilledButton.styleFrom(
+                  backgroundColor: widget.accent,
+                  foregroundColor: const Color(0xFF1C1405),
+                  minimumSize: const Size(48, 48)),
+              child: const Text('Ja, freischalten'),
+            ),
+          ),
+        ]),
+      ]),
+    );
+  }
+
   Future<void> _sperren(TresorFreigabe f) async {
     final ja = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Tresor sperren?'),
-        content: Text('${f.name} sieht den Tresor danach nicht mehr.'),
+        content: Text('${f.name} kommt danach nicht mehr in den Tresor.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(c, false),
@@ -197,11 +272,21 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
       padding: const EdgeInsets.all(16),
       children: [
         const Text(
-          'Den Tresor sehen nur du und die Menschen, die du hier aus der Liste freischaltest. '
-          'Alle anderen sehen weder die Kachel noch die Akten.',
+          'Alle sehen die goldene Kachel und die verschlossene Tür. Die Akten '
+          'sehen nur du und die Menschen, die du hier freischaltest.',
           style: TextStyle(color: Colors.white70, fontSize: 15, height: 1.45),
         ),
         const SizedBox(height: 16),
+        if (_anfragen.isNotEmpty) ...[
+          Text('Anfragen (${_anfragen.length})',
+              style: TextStyle(
+                  color: widget.accent,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          for (final a in _anfragen) _anfrageKarte(a),
+          const SizedBox(height: 10),
+        ],
         Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
@@ -249,7 +334,7 @@ class _TresorAdminSectionState extends State<TresorAdminSection> {
             child: Center(child: CircularProgressIndicator()),
           )
         else if (liste.isEmpty)
-          const Text('Noch niemand. Nur du siehst den Tresor.',
+          const Text('Noch niemand. Nur du kommst in den Tresor.',
               style: TextStyle(color: Colors.white70, fontSize: 15))
         else
           for (final f in liste)

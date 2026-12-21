@@ -66,6 +66,11 @@ class _TresorFaelleScreenState extends State<TresorFaelleScreen> {
           for (final f in faelle)
             if (prefs.getBool(_geloestKey(f.id)) ?? false) f.id,
         };
+        // Cases solved before the ranks existed count as well.
+        for (final id in geloest) {
+          unawaited(_service.fallGeloest(id));
+        }
+        geloest = {...geloest, ..._service.fortschritt.value.geloest};
       }
       if (!mounted) return;
       setState(() {
@@ -170,6 +175,8 @@ class _TresorFallScreenState extends State<TresorFallScreen> {
       (widget.punkteGeben ?? _punkteGeben)(widget.fall, _lauf.punkte);
       unawaited(SharedPreferences.getInstance()
           .then((p) => p.setBool(_geloestKey(widget.fall.id), true)));
+      unawaited((widget.service ?? TresorService.instance)
+          .fallGeloest(widget.fall.id));
     }
   }
 
