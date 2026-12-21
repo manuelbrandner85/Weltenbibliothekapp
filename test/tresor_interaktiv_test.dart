@@ -168,7 +168,7 @@ void main() {
       ]);
       final a = tresorAmpel(e);
       expect(a.stufe, 'belegt');
-      expect(a.titel, 'Grün: belegt');
+      expect(a.titel, 'Akten liegen vor');
       expect(a.quellen.length, 2);
       expect(a.quellen.first.titel, 'Original: Nationalarchiv');
       expect(a.quellen.first.url, e.url);
@@ -177,9 +177,9 @@ void main() {
 
     test('yellow and red', () {
       expect(tresorAmpel(_akte('u', beleg: 'umstritten')).titel,
-          'Gelb: umstritten');
+          'Mehrere Versionen');
       final r = tresorAmpel(_akte('w', beleg: 'widerlegt'));
-      expect(r.titel, 'Rot: widerlegt');
+      expect(r.titel, 'Offiziell bestritten');
       expect(r.satz, contains('eine Quelle'));
       expect(r.quellen.single.titel, 'Das Original');
     });

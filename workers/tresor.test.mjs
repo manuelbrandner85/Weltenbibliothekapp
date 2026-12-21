@@ -16,13 +16,14 @@ const kiGut = (zaehler) => async (_, msgs) => {
   return { wert: Object.values(o).map((t) => `DE ${t}`) };
 };
 
-async function call(path, body, { offen = true, person = true, frageKis, entries = [], find = [], env = {} } = {}) {
+async function call(path, body, { offen = true, person = true, frageKis, entries = [], find = [], stuecke = [], env = {} } = {}) {
   const real = globalThis.fetch;
   const calls = [];
   globalThis.fetch = async (u, init = {}) => {
     calls.push({ url: String(u), auth: init.headers?.Authorization, body: init.body });
     if (/tresor_status/.test(u)) return json({ allowed: offen });
     if (/tresor_find/.test(u)) return json(find);
+    if (/tresor_exhibits/.test(u)) return json(stuecke);
     return json(entries);
   };
   try {
@@ -96,10 +97,13 @@ test('the answer comes from the files and names them', async () => {
   const ki = (antwort) => async (_, msgs, o) => { gesehen = msgs[1].content; return { wert: o.pruefe(antwort) }; };
   const gut = await call('/api/tresor/frage', { frage: 'Was war mit MKUltra?' }, { find, entries, frageKis: ki('Es war so [2].') });
   assert.deepEqual(gut.out, { antwort: 'Es war so [2].', quellen: [{ nr: 2, id: 'b2', titel: 'Zwei' }] });
-  assert.match(gesehen, /\[1\] Eins[\s\S]*Dagegen spricht: Zweifel[\s\S]*\[2\] Zwei/);
+  assert.match(gesehen, /\[1\] Eins[\s\S]*Die andere Seite: Zweifel[\s\S]*\[2\] Zwei/);
   for (const schlecht of ['Ohne Quelle.', 'Falsch [7].']) {
     assert.equal((await call('/api/tresor/frage', { frage: 'Was war mit MKUltra?' }, { find, entries, frageKis: ki(schlecht) })).status, 503);
   }
+  const stuecke = [{ entry_id: 'b2', part: 'kapitel', title: 'Lang', body: 'Tiefe' }, { entry_id: 'b2', part: 'andere', title: 'Zeuge', body: 'sagt' }];
+  await call('/api/tresor/frage', { frage: 'Was war mit MKUltra?' }, { find, entries, stuecke, frageKis: ki('Ja [2].') });
+  assert.match(gesehen, /\[2\] Zwei[\s\S]*Die andere Version: Zeuge\. sagt\nLang\. Tiefe/);
   const leer = await call('/api/tresor/frage', { frage: 'Was war mit Xyz?' }, { frageKis: ki('x [1]') });
   assert.match(leer.out.antwort, /nichts im Tresor/);
   assert.equal((await call('/api/tresor/frage', { frage: 'ab' }, {})).status, 400);

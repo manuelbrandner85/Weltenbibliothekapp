@@ -86,7 +86,7 @@ class _TresorAnalyseScreenState extends State<TresorAnalyseScreen> {
           if (a.kern.isNotEmpty) VerborgenSeite('Kernaussagen', a.kern),
           if (a.offen.isNotEmpty)
             VerborgenSeite('Geschwärzt oder offen', a.offen),
-          if (a.gegen.isNotEmpty) VerborgenSeite('Gegenbelege', a.gegen),
+          if (a.gegen.isNotEmpty) VerborgenSeite('Die offizielle Version', a.gegen),
           const Text(
               'Von einer KI aus den Angaben dieser Akte erstellt. Sie kann '
               'sich irren: Prüfe es im Original.',

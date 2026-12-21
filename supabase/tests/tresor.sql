@@ -444,4 +444,55 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_room_items) > 50, 'the root admin reads the room';
 END $$;
 RESET ROLE;
+
+-- The exhibits (v261): same readers, a source with every statement, found by
+-- the search, and a repeated fill changes nothing.
+\ir ../migrations/20261222_v261_tresor_exhibits.sql
+\ir ../migrations/20261222_v261_tresor_exhibits.sql
+DO $$
+DECLARE r jsonb := '[{"id":"northwoods-original-t1","e":"northwoods-original","p":"kapitel","s":10,"t":"Probe","b":"Der Quastenflosser im Kapitel","q":"Archiv","u":"https://example.org/a"},
+  {"id":"northwoods-original-t2","e":"northwoods-original","p":"nachricht","s":20,"t":"Brief","b":"Text","q":"Archiv","u":"https://example.org/a","x":{"form":"brief"}},
+  {"id":"gibt-es-nicht-t1","e":"gibt-es-nicht","p":"kapitel","s":10,"t":"Probe","u":"https://example.org/a"}]';
+BEGIN
+  ASSERT tresor_fill_exhibits(r) = 2, 'two rows, the one without a file is left out';
+  ASSERT tresor_fill_exhibits(r) = 0, 'a repeated fill changes nothing';
+  ASSERT tresor_fill_exhibits(jsonb_set(r, '{0,t}', '"Neu"')) = 1, 'a changed row is updated';
+END $$;
+DO $$ BEGIN
+  BEGIN
+    INSERT INTO tresor_exhibits (id, entry_id, part, title) VALUES ('q1', 'northwoods-original', 'kapitel', 'ohne Quelle');
+    RAISE EXCEPTION 'must fail without a source';
+  EXCEPTION WHEN check_violation THEN NULL; END;
+  BEGIN
+    INSERT INTO tresor_exhibits (id, entry_id, part, title, image_url)
+      VALUES ('q2', 'northwoods-original', 'bild', 'ohne Nachweis', 'https://upload.wikimedia.org/a.jpg');
+    RAISE EXCEPTION 'must fail without a credit';
+  EXCEPTION WHEN check_violation THEN NULL; END;
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
+SET ROLE authenticated;
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = 0, 'a locked out admin sees no exhibits';
+  ASSERT (SELECT count(*) FROM tresor_find('Quastenflosser')) = 0, 'and finds none';
+  BEGIN
+    PERFORM tresor_fill_exhibits('[]');
+    RAISE EXCEPTION 'fill must be refused';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+  BEGIN
+    INSERT INTO tresor_exhibits (id, entry_id, part, title, source_url)
+      VALUES ('q3', 'northwoods-original', 'kapitel', 'x', 'https://example.org');
+    RAISE EXCEPTION 'insert must be refused';
+  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
+RESET ROLE;
+SET test.uid = '00000000-0000-0000-0000-0000000000f1';
+SET ROLE authenticated;
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = 2, 'the root admin reads them';
+  ASSERT (SELECT id FROM tresor_find('Quastenflosser')) = 'northwoods-original', 'the search reaches the exhibits';
+  ASSERT (SELECT snippet FROM tresor_find('Quastenflosser')) LIKE '%«Quastenflosser»%', 'with the words marked';
+  ASSERT (SELECT count(*) FROM tresor_find('Kuba')) > 0, 'the files are still found';
+END $$;
+RESET ROLE;
+DELETE FROM tresor_exhibits;
 SELECT 'tresor ok';

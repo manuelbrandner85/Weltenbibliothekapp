@@ -11,6 +11,7 @@ import '../../../data/tresor/tresor_interaktiv.dart';
 import '../../../data/tresor/tresor_look.dart';
 import '../../../data/tresor/tresor_modell.dart';
 import '../../../data/tresor/tresor_raum.dart';
+import '../../../data/tresor/tresor_stuecke.dart';
 import '../../../services/tresor_service.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
@@ -29,6 +30,7 @@ import 'tresor_mitlesen_screen.dart';
 import 'tresor_netz_screen.dart';
 import 'tresor_pinnwand_screen.dart';
 import 'tresor_raum.dart';
+import 'tresor_stuecke_screen.dart';
 import 'tresor_suche_screen.dart';
 import 'tresor_tuer.dart';
 import 'tresor_vergleich_screen.dart';
@@ -418,7 +420,8 @@ class TresorAkteScreen extends StatefulWidget {
       this.service,
       this.vorschau = false,
       this.stufe = TresorStufe.kurz,
-      this.deckel});
+      this.deckel,
+      this.stuecke});
   final TresorAkte eintrag;
   final TresorService? service;
 
@@ -430,6 +433,9 @@ class TresorAkteScreen extends StatefulWidget {
   final TresorStufe stufe;
   final double? deckel;
 
+  /// Fixed exhibits for preview pictures; skips the database.
+  final List<TresorStueck>? stuecke;
+
   @override
   State<TresorAkteScreen> createState() => _TresorAkteScreenState();
 }
@@ -439,11 +445,24 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
   late TresorStufe _stufe = widget.stufe;
   String? _deutsch;
   bool _uebersetzt = false;
+  late List<TresorStueck> _stuecke = widget.stuecke ?? const [];
+  bool _stueckeFehler = false;
+
+  Future<void> _stueckeLaden() async {
+    if (_stueckeFehler) setState(() => _stueckeFehler = false);
+    try {
+      final s = await _service.stuecke(widget.eintrag.id);
+      if (mounted) setState(() => _stuecke = s);
+    } on TresorFehler {
+      if (mounted) setState(() => _stueckeFehler = true);
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     if (!widget.vorschau) {
+      unawaited(_stueckeLaden());
       unawaited(_service.akteGelesen(widget.eintrag.id));
     }
   }
@@ -490,7 +509,7 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
         Wrap(spacing: 8, runSpacing: 6, children: [
           Semantics(
             button: true,
-            label: 'Beleg-Ampel: Quellen zeigen',
+            label: 'Quellenlage zeigen',
             child: InkWell(
               borderRadius: BorderRadius.circular(20),
               onTap: () => unawaited(zeigeTresorAmpel(context, e)),
@@ -534,7 +553,21 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
           TresorStufe.ganz => _ganz(e),
           TresorStufe.original => _original(e),
         },
-        const SizedBox(height: 14),
+        if (_stuecke.isNotEmpty) TresorBeweisTisch(e, _stuecke),
+        if (_stueckeFehler)
+          Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Row(children: [
+              const Expanded(
+                child: Text('Die Beweisstücke laden gerade nicht.',
+                    style: verborgenSub),
+              ),
+              TextButton(
+                  onPressed: () => unawaited(_stueckeLaden()),
+                  child: const Text('Noch einmal')),
+            ]),
+          ),
+        const SizedBox(height: 18),
         Wrap(spacing: 10, runSpacing: 8, children: [
           FilledButton.icon(
             onPressed: () => oeffneQuelle(context, e.url),
@@ -608,7 +641,7 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
               // What is not proven never stands without its other side.
               if (e.beleg != 'belegt' && e.gegen.isNotEmpty) ...[
                 const SizedBox(height: 18),
-                TresorTinte('Was dagegen spricht', e.gegen),
+                TresorTinte('Die andere Seite', e.gegen),
               ],
               const SizedBox(height: 14),
               Align(
@@ -620,9 +653,12 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
       ];
 
   List<Widget> _ganz(TresorAkte e) {
-    final kapitel = tresorKapitel(e);
+    final kapitel = tresorLangeKapitel(e, _stuecke, tresorKapitel(e));
     // Without a longer text the short one is all there is.
-    return kapitel.isEmpty ? _kurz(e) : [TresorBlaettern(kapitel)];
+    return kapitel.isEmpty ? _kurz(e) : [
+            // Starts again at the first page once the long story is there.
+            TresorBlaettern(kapitel, key: ValueKey(kapitel.length)),
+          ];
   }
 
   List<Widget> _original(TresorAkte e) {

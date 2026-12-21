@@ -148,7 +148,7 @@ void main() {
       ], [
         'Die ganze Geschichte',
         'Was die Akten zeigen',
-        'Was dagegen spricht',
+        'Die andere Seite',
       ]);
       expect(tresorKapitel(_akte('a')), isEmpty);
     });

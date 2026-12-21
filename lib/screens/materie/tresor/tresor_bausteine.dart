@@ -12,12 +12,15 @@ import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 
 const tresorRot = Color(0xFFE57373);
+
+/// Files whose account the authorities dispute.
+const tresorBlau = Color(0xFF9DB8D2);
 const tresorGelb = Color(0xFFE6B450);
 const tresorGruen = Color(0xFF81C784);
 const tresorFlaeche = Color(0xFF15120E);
 
 Color tresorBelegFarbe(String beleg) => switch (beleg) {
-      'widerlegt' => tresorRot,
+      'widerlegt' => tresorBlau,
       'umstritten' => tresorGelb,
       _ => tresorGruen,
     };

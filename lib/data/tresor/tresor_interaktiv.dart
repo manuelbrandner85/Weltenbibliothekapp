@@ -261,6 +261,9 @@ class TresorAmpel {
   final List<TresorQuelle> quellen;
 }
 
+const _bestritten = 'Behörden, Gerichte oder Fachleute kommen zu einem '
+    'anderen Schluss als diese Erzählung.';
+
 TresorAmpel tresorAmpel(TresorAkte e) {
   final quellen = <TresorQuelle>[
     TresorQuelle(
@@ -273,18 +276,19 @@ TresorAmpel tresorAmpel(TresorAkte e) {
   return switch (e.beleg) {
     'widerlegt' => TresorAmpel(
         'widerlegt',
-        'Rot: widerlegt',
-        'Die Behauptung ist widerlegt oder das Papier gefälscht. Die '
-            'Belege dafür stehen in $zahl.',
+        'Offiziell bestritten',
+        '${e.einordnung.isEmpty ? _bestritten : e.einordnung} '
+            'Nachlesen kannst du es in $zahl.',
         quellen),
     'umstritten' => TresorAmpel(
         'umstritten',
-        'Gelb: umstritten',
-        'Die Akte ist echt, aber ihre Deutung ist umstritten. Lies die '
-            'Gegenseite und prüfe $zahl.',
+        'Mehrere Versionen',
+        'Es gibt Unterlagen, aber sie werden verschieden gedeutet. Lies '
+            'beide Versionen und mach dir selbst ein Bild. Nachlesen kannst '
+            'du es in $zahl.',
         quellen),
-    _ => TresorAmpel('belegt', 'Grün: belegt',
-        'Durch das Original belegt. Geprüft wird an $zahl.', quellen),
+    _ => TresorAmpel('belegt', 'Akten liegen vor',
+        'Das Original liegt vor. Nachlesen kannst du es in $zahl.', quellen),
   };
 }
 
@@ -708,7 +712,7 @@ String tresorAnalyseFrage(TresorAkte e, {int grenze = 9000}) {
       'und nichts über Minderjährige. Gliedere genau so:\n'
       'KERNAUSSAGEN: drei bis fünf Punkte, was wirklich drinsteht.\n'
       'GESCHWÄRZT ODER OFFEN: was fehlt, geschwärzt ist oder ungeklärt bleibt.\n'
-      'GEGENBELEGE: was dagegen spricht oder anders gedeutet wird.\n\n'
+      'GEGENBELEGE: was die offizielle Seite dazu sagt.\n\n'
       '$akte';
 }
 

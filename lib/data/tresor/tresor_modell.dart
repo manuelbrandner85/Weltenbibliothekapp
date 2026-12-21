@@ -40,9 +40,9 @@ const tresorWelten = <String, String>{
 
 /// How well an entry is backed.
 const tresorBelege = <String, String>{
-  'belegt': 'Belegt',
-  'umstritten': 'Umstritten',
-  'widerlegt': 'Widerlegt',
+  'belegt': 'Akten liegen vor',
+  'umstritten': 'Mehrere Versionen',
+  'widerlegt': 'Offiziell bestritten',
 };
 
 const tresorSprachen = <String, String>{

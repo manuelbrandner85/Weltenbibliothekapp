@@ -128,14 +128,14 @@ class TresorKapitel {
 }
 
 /// What stands on the pages of „Ganze Geschichte“: the story, what the files
-/// show and always what speaks against it.
+/// show and always the other side.
 List<TresorKapitel> tresorKapitel(TresorAkte e) => [
       if (e.geschichte.trim().isNotEmpty)
         TresorKapitel('Die ganze Geschichte', e.geschichte.trim()),
       if (e.analyse.trim().isNotEmpty)
         TresorKapitel('Was die Akten zeigen', e.analyse.trim()),
       if (e.gegen.trim().isNotEmpty)
-        TresorKapitel('Was dagegen spricht', e.gegen.trim()),
+        TresorKapitel('Die andere Seite', e.gegen.trim()),
     ];
 
 /// Line under the name on the start page.
