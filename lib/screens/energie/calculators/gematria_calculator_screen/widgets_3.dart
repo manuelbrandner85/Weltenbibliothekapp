@@ -602,7 +602,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
     _drawBigNumber(canvas, 'AUSDRUCK', _expressionNumber.toString(),
         w / 2 + 260, 1000, const Color(0xFF4CAF50));
 
-    _drawText(canvas, 'weltenbibliothek.app', w / 2, h - 60,
+    _drawText(canvas, 'Aus der App Weltenbibliothek', w / 2, h - 60,
         color: Colors.white54, size: 22);
 
     final picture = recorder.endRecording();
