@@ -97,6 +97,27 @@ import 'tarot_geburtskarte_screen.dart';
 import 'weltzeichen_screens.dart';
 import 'zahlen_screens.dart';
 import 'energie_recherche_screen.dart'; // 🔮 Spirituelle Recherche
+import 'ausbau/altar_screen.dart';
+import 'ausbau/ayurveda_screen.dart';
+import 'ausbau/einschlafreisen_screen.dart';
+import 'ausbau/fruehere_leben_screen.dart';
+import 'ausbau/geistfuehrer_screen.dart';
+import 'ausbau/herzatem_screen.dart';
+import 'ausbau/inneres_kind_screen.dart';
+import 'ausbau/kaffeesatz_screen.dart';
+import 'ausbau/klartraum_screen.dart';
+import 'ausbau/kraftort_heute_screen.dart';
+import 'ausbau/lenormand_screen.dart';
+import 'ausbau/lichtkreis_screen.dart';
+import 'ausbau/meridiane_screen.dart';
+import 'ausbau/ortslinien_screen.dart';
+import 'ausbau/pilgerweg_screen.dart';
+import 'ausbau/qigong_screen.dart';
+import 'ausbau/raeuchern_screen.dart';
+import 'ausbau/reiki_screen.dart';
+import 'ausbau/sigillen_screen.dart';
+import 'ausbau/sternenhimmel_screen.dart';
+import 'ausbau/zeichen_screen.dart';
 
 /// All Spirit tools by title; texts are in spirit_tool_info.dart.
 final List<Map<String, dynamic>> _spiritTools = [
@@ -874,6 +895,153 @@ final List<Map<String, dynamic>> _spiritTools = [
     'color': const Color(0xFF5C6BC0),
     'category': 'meditation',
     'screen': const AstralJournalScreen(),
+  },
+  {
+    'icon': Icons.local_fire_department,
+    'title': 'Dein Altar',
+    'color': const Color(0xFFD9A24E),
+    'category': 'energie',
+    'screen': const AltarScreen(),
+  },
+  {
+    'icon': Icons.spa,
+    'title': 'Ayurveda-Typ',
+    'color': const Color(0xFFC98A4B),
+    'category': 'psyche',
+    'screen': const AyurvedaScreen(),
+  },
+  {
+    'icon': Icons.bedtime,
+    'title': 'Einschlafreisen',
+    'color': const Color(0xFF5C6BA8),
+    'category': 'meditation',
+    'screen': const EinschlafreisenScreen(),
+  },
+  {
+    'icon': Icons.history,
+    'title': 'Frühere Leben',
+    'color': const Color(0xFF9C7B5C),
+    'category': 'psyche',
+    'screen': const FruehereLebenScreen(),
+  },
+  {
+    'icon': Icons.explore,
+    'title': 'Geistführer treffen',
+    'color': const Color(0xFF7FA58C),
+    'category': 'meditation',
+    'screen': const GeistfuehrerScreen(),
+  },
+  {
+    'icon': Icons.favorite,
+    'title': 'Atem und Herz',
+    'color': const Color(0xFFD0706A),
+    'category': 'meditation',
+    'screen': const HerzatemScreen(),
+  },
+  {
+    'icon': Icons.child_care,
+    'title': 'Inneres Kind und Schatten',
+    'color': const Color(0xFFC98BA0),
+    'category': 'psyche',
+    'screen': const InneresKindScreen(),
+  },
+  {
+    'icon': Icons.search,
+    'title': 'Kaffeesatz und Wachs lesen',
+    'color': const Color(0xFF8D6E54),
+    'category': 'orakel',
+    'screen': const KaffeesatzScreen(),
+  },
+  {
+    'icon': Icons.nights_stay,
+    'title': 'Klartraum-Schule',
+    'color': const Color(0xFF6C74C4),
+    'category': 'psyche',
+    'screen': const KlartraumScreen(),
+  },
+  {
+    'icon': Icons.place,
+    'title': 'Kraftort in deiner Nähe',
+    'color': const Color(0xFF6E9A6A),
+    'category': 'energie',
+    'screen': const KraftortHeuteScreen(),
+  },
+  {
+    'icon': Icons.style_rounded,
+    'title': 'Lenormand-Karten',
+    'color': const Color(0xFF9A6A8E),
+    'category': 'orakel',
+    'screen': const LenormandScreen(),
+  },
+  {
+    'icon': Icons.light_mode,
+    'title': 'Lichtkreis',
+    'color': const Color(0xFFE6B857),
+    'category': 'meditation',
+    'screen': const LichtkreisScreen(),
+  },
+  {
+    'icon': Icons.touch_app,
+    'title': 'Meridiane und Druckpunkte',
+    'color': const Color(0xFF6FA8A0),
+    'category': 'energie',
+    'screen': const MeridianeScreen(),
+  },
+  {
+    'icon': Icons.public,
+    'title': 'Deine Orte auf der Welt',
+    'color': const Color(0xFF4F93A8),
+    'category': 'astro',
+    'screen': const OrtslinienScreen(),
+  },
+  {
+    'icon': Icons.flag,
+    'title': 'Pilgerwege von zu Hause',
+    'color': const Color(0xFF93885A),
+    'category': 'energie',
+    'screen': const PilgerwegScreen(),
+  },
+  {
+    'icon': Icons.self_improvement,
+    'title': 'Qigong und Tai Chi',
+    'color': const Color(0xFF8FAE6B),
+    'category': 'energie',
+    'screen': const QigongScreen(),
+  },
+  {
+    'icon': Icons.local_fire_department,
+    'title': 'Räuchern',
+    'color': const Color(0xFFA48A78),
+    'category': 'energie',
+    'screen': const RaeuchernScreen(),
+  },
+  {
+    'icon': Icons.back_hand,
+    'title': 'Reiki und Handauflegen',
+    'color': const Color(0xFFE0A15A),
+    'category': 'energie',
+    'screen': const ReikiScreen(),
+  },
+  {
+    'icon': Icons.gesture,
+    'title': 'Sigillen',
+    'color': const Color(0xFFB07A4A),
+    'category': 'energie',
+    'screen': const SigillenScreen(),
+  },
+  {
+    'icon': Icons.star,
+    'title': 'Sternenhimmel live',
+    'color': const Color(0xFF5B7FC0),
+    'category': 'astro',
+    'screen': const SternenhimmelScreen(),
+  },
+  {
+    'icon': Icons.star_rounded,
+    'title': 'Zeichen im Alltag',
+    'color': const Color(0xFFB9A04E),
+    'category': 'orakel',
+    'screen': const ZeichenScreen(),
   },
 ];
 

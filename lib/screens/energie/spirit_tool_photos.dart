@@ -87,10 +87,33 @@ const Map<String, String> kSpiritToolPhotos = {
   'Tarot-Geburtskarte': 'medi_kerze',
   'Buchorakel': 'hd_lexikon',
   'Neumond-Wünsche': 'medi_pause',
+  'Dein Altar': 'pages:energie/altar/kopf.webp',
+  'Ayurveda-Typ': 'pages:energie/ayurveda/kopf.webp',
+  'Einschlafreisen': 'pages:energie/einschlafreisen/kopf.webp',
+  'Frühere Leben': 'pages:energie/fruehere_leben/kopf.webp',
+  'Geistführer treffen': 'pages:energie/geistfuehrer/kopf.webp',
+  'Atem und Herz': 'pages:energie/herzatem/kopf.webp',
+  'Inneres Kind und Schatten': 'pages:energie/inneres_kind/kopf.webp',
+  'Kaffeesatz und Wachs lesen': 'pages:energie/kaffeesatz/kopf.webp',
+  'Klartraum-Schule': 'pages:energie/klartraum/kopf.webp',
+  'Kraftort in deiner Nähe': 'pages:energie/kraftort_heute/kopf.webp',
+  'Lenormand-Karten': 'pages:energie/lenormand/kopf.webp',
+  'Lichtkreis': 'pages:energie/lichtkreis/kopf.webp',
+  'Meridiane und Druckpunkte': 'pages:energie/meridiane/kopf.webp',
+  'Deine Orte auf der Welt': 'pages:energie/ortslinien/kopf.webp',
+  'Pilgerwege von zu Hause': 'pages:energie/pilgerweg/kopf.webp',
+  'Qigong und Tai Chi': 'pages:energie/qigong/kopf.webp',
+  'Räuchern': 'pages:energie/raeuchern/kopf.webp',
+  'Reiki und Handauflegen': 'pages:energie/reiki/kopf.webp',
+  'Sigillen': 'pages:energie/sigillen/kopf.webp',
+  'Sternenhimmel live': 'pages:energie/sternenhimmel/kopf.webp',
+  'Zeichen im Alltag': 'pages:energie/zeichen/kopf.webp',
 };
 
 String? spiritToolPhoto(String title) {
   final slug = kSpiritToolPhotos[title];
   if (slug == null) return null;
+  // Published pictures of newer tools, see WBRemoteAsset.
+  if (slug.startsWith('pages:')) return slug;
   return 'assets/images/${slug.contains('/') ? slug : 'spirit/$slug'}.webp';
 }
