@@ -449,6 +449,34 @@ RESET ROLE;
 -- the search, and a repeated fill changes nothing.
 \ir ../migrations/20261222_v261_tresor_exhibits.sql
 \ir ../migrations/20261222_v261_tresor_exhibits.sql
+-- All generated parts load, twice, and every file gets its exhibits.
+\ir ../migrations/20261222_v290_tresor_exhibits_01.sql
+\ir ../migrations/20261222_v291_tresor_exhibits_02.sql
+\ir ../migrations/20261222_v292_tresor_exhibits_03.sql
+\ir ../migrations/20261222_v293_tresor_exhibits_04.sql
+\ir ../migrations/20261222_v294_tresor_exhibits_05.sql
+\ir ../migrations/20261222_v295_tresor_exhibits_06.sql
+\ir ../migrations/20261222_v296_tresor_exhibits_07.sql
+\ir ../migrations/20261222_v297_tresor_exhibits_08.sql
+\ir ../migrations/20261222_v298_tresor_exhibits_09.sql
+\ir ../migrations/20261222_v299_tresor_exhibits_10.sql
+CREATE TEMP TABLE before_repeat AS SELECT count(*) AS n FROM tresor_exhibits;
+\ir ../migrations/20261222_v290_tresor_exhibits_01.sql
+\ir ../migrations/20261222_v291_tresor_exhibits_02.sql
+\ir ../migrations/20261222_v292_tresor_exhibits_03.sql
+\ir ../migrations/20261222_v293_tresor_exhibits_04.sql
+\ir ../migrations/20261222_v294_tresor_exhibits_05.sql
+\ir ../migrations/20261222_v295_tresor_exhibits_06.sql
+\ir ../migrations/20261222_v296_tresor_exhibits_07.sql
+\ir ../migrations/20261222_v297_tresor_exhibits_08.sql
+\ir ../migrations/20261222_v298_tresor_exhibits_09.sql
+\ir ../migrations/20261222_v299_tresor_exhibits_10.sql
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT n FROM before_repeat), 'a repeated load adds nothing';
+  ASSERT (SELECT count(*) FROM tresor_exhibits) > 7500, 'no exhibit points to a file that does not exist';
+  ASSERT (SELECT count(DISTINCT entry_id) FROM tresor_exhibits) >= 285, 'nearly every file has exhibits';
+END $$;
+DELETE FROM tresor_exhibits;
 DO $$
 DECLARE r jsonb := '[{"id":"northwoods-original-t1","e":"northwoods-original","p":"kapitel","s":10,"t":"Probe","b":"Der Quastenflosser im Kapitel","q":"Archiv","u":"https://example.org/a"},
   {"id":"northwoods-original-t2","e":"northwoods-original","p":"nachricht","s":20,"t":"Brief","b":"Text","q":"Archiv","u":"https://example.org/a","x":{"form":"brief"}},
