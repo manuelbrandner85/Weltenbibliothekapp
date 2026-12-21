@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for t in signup unseen_stories points library research rooms names update_pause world_alerts identity badge_roles call_favourites update_status private_rooms area_blocks articles dashboard blocks saved guilds profile_columns chat_alerts tresor; do
+          for t in signup unseen_stories points library research rooms names update_pause world_alerts identity badge_roles call_favourites update_status private_rooms area_blocks articles dashboard blocks saved guilds profile_columns chat_alerts tresor devices; do
             psql -h localhost -U postgres -c "CREATE DATABASE $t"
             psql -h localhost -U postgres -d $t -f supabase/tests/$t.sql > out.txt 2>&1 || {
               echo "::error::$(grep -m1 -E 'ERROR|FATAL' out.txt)"; cat out.txt; exit 1; }

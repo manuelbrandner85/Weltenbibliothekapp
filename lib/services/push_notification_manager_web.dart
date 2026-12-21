@@ -134,7 +134,10 @@ class PushNotificationManager {
       await http
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/devices/register'),
-            headers: {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: jsonEncode({
               'fcm_token': deviceId,
               'platform': 'web',

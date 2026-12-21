@@ -518,7 +518,10 @@ class PushNotificationManager with WidgetsBindingObserver {
       final res = await http
           .post(
             Uri.parse('${ApiConfig.workerUrl}/api/devices/register'),
-            headers: const {'Content-Type': 'application/json'},
+            headers: {
+              'Content-Type': 'application/json',
+              ...await identityHeaders(),
+            },
             body: json.encode({
               'fcm_token': token,
               'platform': defaultTargetPlatform == TargetPlatform.iOS

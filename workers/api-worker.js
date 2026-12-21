@@ -84,6 +84,7 @@ import { handlePlanetRoutes } from './src/routes/planet.js';
 import { handleBotschaftenRoutes } from './src/routes/botschaften.js';
 import { handleProfileRoutes } from './src/routes/profile.js';
 import { handlePushRoutes } from './src/routes/push.js';
+import { handleDeviceRoutes } from './src/routes/devices.js';
 import { handleRechercheRoutes } from './src/routes/recherche.js';
 import { handleRechercheTiefRoutes } from './src/routes/recherche_tief.js';
 import { handleStatisticsRoutes } from './src/routes/statistics.js';
@@ -172,6 +173,11 @@ async function routeRequest(request, env, ctx) {
 
     {
       const _r = await handlePushRoutes(request, env, ctx, url, path, method);
+      if (_r !== NO_MATCH) return _r;
+    }
+
+    {
+      const _r = await handleDeviceRoutes(request, env, ctx, url, path, method);
       if (_r !== NO_MATCH) return _r;
     }
 
