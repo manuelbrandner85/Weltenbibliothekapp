@@ -12,6 +12,7 @@ import '../cinematic/wb_adaptive_backdrop.dart';
 import '../cinematic/wb_glass_app_bar.dart';
 import '../wissen/mentor_begleiter.dart';
 import 'wb_box_decoration.dart';
+import 'wb_gold_rahmen.dart';
 import 'wb_modul_intro.dart';
 import 'wb_panel.dart';
 import 'wb_photo_tile.dart';
@@ -27,6 +28,7 @@ class WBWay {
     required this.label,
     required this.sub,
     required this.onTap,
+    this.gold = false,
   });
 
   final String photo;
@@ -34,6 +36,9 @@ class WBWay {
   final String label;
   final String sub;
   final VoidCallback onTap;
+
+  /// Golden frame for the one thing that is exclusive.
+  final bool gold;
 }
 
 /// Row of the card "Heute".
@@ -205,17 +210,20 @@ class _WBWorldHomeState extends State<WBWorldHome> {
     );
   }
 
-  Widget _tile(WBWay w) => SizedBox(
-        height: wbIsWide(context) ? 220 : 172,
-        child: WBPhotoTile(
-          photo: w.photo,
-          world: widget.world,
-          icon: w.icon,
-          label: w.label,
-          sub: w.sub,
-          onTap: () => _open(w.label, w.onTap),
-        ),
-      );
+  Widget _tile(WBWay w) {
+    final tile = WBPhotoTile(
+      photo: w.photo,
+      world: widget.world,
+      icon: w.icon,
+      label: w.label,
+      sub: w.sub,
+      onTap: () => _open(w.label, w.onTap),
+    );
+    return SizedBox(
+      height: wbIsWide(context) ? 220 : 172,
+      child: w.gold ? WBGoldRahmen(child: tile) : tile,
+    );
+  }
 
   Widget _header(Color accent) {
     final name = widget.world.name;
@@ -409,12 +417,16 @@ class WBSubPage extends StatelessWidget {
     required this.title,
     required this.children,
     this.onRefresh,
+    this.grund,
   });
 
   final WBWorld world;
   final String title;
   final List<Widget> children;
   final Future<void> Function()? onRefresh;
+
+  /// Lies behind the list, for a room with its own wall.
+  final Widget? grund;
 
   @override
   Widget build(BuildContext context) {
@@ -428,12 +440,19 @@ class WBSubPage extends StatelessWidget {
       ),
       children: children,
     );
+    final body = onRefresh == null
+        ? list
+        : RefreshIndicator(onRefresh: onRefresh!, child: list);
+    final wand = grund;
     return WBScaffold(
       world: world,
       appBar: WBGlassAppBar(world: world, title: title),
-      body: onRefresh == null
-          ? list
-          : RefreshIndicator(onRefresh: onRefresh!, child: list),
+      body: wand == null
+          ? body
+          : Stack(children: [
+              Positioned.fill(child: wand),
+              Positioned.fill(child: body),
+            ]),
     );
   }
 }

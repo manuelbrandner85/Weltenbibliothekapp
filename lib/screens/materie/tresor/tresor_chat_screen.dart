@@ -13,6 +13,7 @@ import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 import 'tresor_screen.dart';
 
 class TresorChatScreen extends StatefulWidget {
@@ -162,7 +163,8 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
     return WBScaffold(
       world: WBWorld.materie,
       appBar: WBGlassAppBar(world: WBWorld.materie, title: 'Tresor-Chat'),
-      body: SafeArea(
+      body: TresorWand(
+        child: SafeArea(
         child: Column(children: [
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
@@ -193,7 +195,7 @@ class _TresorChatScreenState extends State<TresorChatScreen> {
           ),
           _eingabe(),
         ]),
-      ),
+      )),
     );
   }
 

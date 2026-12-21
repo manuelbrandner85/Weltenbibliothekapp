@@ -1,9 +1,13 @@
 // Preview pictures of Materie: tools by question, start page, calculated
 // chances, open questions, Macht-Netz, Quervergleich and the live point.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:weltenbibliothek/data/tresor/tresor_look.dart';
+import 'package:weltenbibliothek/widgets/cinematic/wb_remote_asset.dart';
 import 'package:weltenbibliothek/screens/materie/event_predictor_screen.dart';
 import 'package:weltenbibliothek/screens/materie/home_tab_v5.dart';
 import 'package:weltenbibliothek/screens/materie/power_network_mapper_screen.dart';
@@ -95,6 +99,8 @@ void main() {
   });
 
   testWidgets('start page', (tester) async {
+    WBRemoteAsset.legeHin(tresorBild('kachel'),
+        File('pages_extra/tresor/kachel.webp').readAsBytesSync());
     await werkstattShot(
       tester,
       'v36_materie_start',

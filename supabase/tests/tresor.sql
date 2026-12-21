@@ -46,11 +46,14 @@ $$;
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
+\ir ../migrations/20261221_v241_tresor_zugang.sql
 -- Every push runs all files again, in order.
 \ir ../migrations/20261220_v231_tresor.sql
 \ir ../migrations/20261220_v232_tresor_interaktiv.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
 \ir ../migrations/20261221_v240_tresor_rede_deutsch.sql
+\ir ../migrations/20261221_v241_tresor_zugang.sql
+\ir ../migrations/20261221_v241_tresor_zugang.sql
 
 CREATE FUNCTION refused(p_sql text) RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
@@ -276,10 +279,85 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_follows) = 0, 'locked again: own follows hidden';
 END $$;
 
+-- ── v241: asking for access, reading, photos ──────────────────────────────
+RESET ROLE;
+DELETE FROM test_notices;
+SET ROLE authenticated;
+-- Clara asks. The second tap changes nothing.
+SET test.uid = '00000000-0000-0000-0000-0000000000c3';
+DO $$ BEGIN
+  ASSERT tresor_status() ->> 'request' = '', 'nothing asked yet';
+  ASSERT (tresor_request(' Ich recherchiere zu MKULTRA. ') ->> 'ok')::boolean, 'Clara asks';
+  ASSERT (tresor_request('noch einmal') ->> 'again')::boolean, 'only one request';
+  ASSERT tresor_status() ->> 'request' = 'offen', 'status shows the open request';
+  ASSERT NOT (tresor_status() ->> 'allowed')::boolean, 'asking opens nothing';
+  ASSERT (SELECT count(*) FROM tresor_entries) = 0, 'still no entries';
+  ASSERT (SELECT count(*) FROM tresor_request_list()) = 0, 'list only for root';
+  ASSERT tresor_decide('00000000-0000-0000-0000-0000000000c3', true) ->> 'error' LIKE 'Nur der Hauptadmin%', 'nobody answers his own request';
+  ASSERT refused($q$UPDATE tresor_requests SET status = 'ja'$q$), 'no writing past the function';
+  ASSERT refused($q$INSERT INTO tresor_reads VALUES ('00000000-0000-0000-0000-0000000000c3', 'cryptome')$q$), 'no direct writing';
+  ASSERT refused($q$SELECT tresor_tell('00000000-0000-0000-0000-0000000000b2', 'x', 'x', 'x')$q$), 'nobody sends notices himself';
+  ASSERT NOT tresor_mark('akte', 'cryptome'), 'no reading without access';
+  ASSERT (SELECT count(*) FROM tresor_requests) = 1, 'sees the own request';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_requests) = 0, 'requests of others are private';
+  ASSERT (tresor_request('') ->> 'ok')::boolean, 'Dora asks without a word';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000b2';
+DO $$ BEGIN
+  ASSERT tresor_request('x') ->> 'error' LIKE '%schon offen%', 'Ben is in already';
+  ASSERT tresor_mark('akte', 'cryptome') AND tresor_mark('akte', 'cryptome'), 'read counts once';
+  ASSERT NOT tresor_mark('akte', 'gibt-es-nicht'), 'unknown entry';
+  ASSERT tresor_mark('fall', 'fall-northwoods'), 'solved case';
+  ASSERT tresor_progress() = '{"read": ["cryptome"], "solved": ["fall-northwoods"]}'::jsonb, 'progress of Ben';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000f1';
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_request_list()) = 2, 'root sees both requests';
+  ASSERT (SELECT message FROM tresor_request_list() WHERE username = 'Clara') = 'Ich recherchiere zu MKULTRA.', 'with the message';
+  ASSERT tresor_progress() ->> 'read' = '[]', 'progress is per person';
+  ASSERT (tresor_decide('00000000-0000-0000-0000-0000000000c3', true) ->> 'ok')::boolean, 'yes for Clara';
+  ASSERT (tresor_decide('00000000-0000-0000-0000-0000000000d4', false) ->> 'ok')::boolean, 'no for Dora';
+  ASSERT tresor_decide('00000000-0000-0000-0000-0000000000d4', true) ->> 'error' LIKE '%schon beantwortet%', 'answered once';
+  ASSERT (SELECT count(*) FROM tresor_request_list()) = 0, 'nothing left';
+  ASSERT refused($q$UPDATE tresor_entries SET image_url = 'https://tracker.example/p.png', image_credit = 'x' WHERE id = 'cryptome'$q$), 'no picture from unknown hosts';
+  ASSERT refused($q$UPDATE tresor_entries SET image_url = 'https://upload.wikimedia.org/a.jpg' WHERE id = 'cryptome'$q$), 'no picture without credit';
+  ASSERT NOT refused($q$UPDATE tresor_entries SET image_url = 'https://upload.wikimedia.org/a.jpg', image_credit = 'NARA, gemeinfrei', story = 'Lang.' WHERE id = 'cryptome'$q$), 'picture with credit';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000c3';
+DO $$ BEGIN
+  ASSERT (tresor_status() ->> 'allowed')::boolean, 'Clara is in';
+  ASSERT (SELECT count(*) FROM tresor_entries) >= 60, 'Clara reads';
+END $$;
+SET test.uid = '00000000-0000-0000-0000-0000000000d4';
+DO $$ BEGIN
+  ASSERT tresor_status() ->> 'request' = 'nein', 'Dora sees the answer';
+  ASSERT tresor_request('bitte') ->> 'error' LIKE '%zwei Wochen%', 'not at once again';
+END $$;
+RESET ROLE;
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM test_notices WHERE title = 'Anfrage für den Tresor'
+    AND user_id = '00000000-0000-0000-0000-0000000000a1') = 2, 'root is told once per request';
+  ASSERT (SELECT count(*) FROM test_notices WHERE title = 'Der Tresor ist offen'
+    AND user_id = '00000000-0000-0000-0000-0000000000c3') = 1, 'Clara is told';
+  ASSERT (SELECT count(*) FROM test_notices WHERE title = 'Der Tresor bleibt zu'
+    AND user_id = '00000000-0000-0000-0000-0000000000d4') = 1, 'Dora is told';
+  ASSERT (SELECT count(*) FROM test_notices) = 4, 'nobody else';
+  UPDATE tresor_requests SET decided_at = now() - interval '15 days' WHERE status = 'nein';
+END $$;
+SET ROLE authenticated;
+DO $$ BEGIN
+  ASSERT (tresor_request('noch einmal') ->> 'ok')::boolean, 'two weeks later she may ask again';
+  ASSERT tresor_status() ->> 'request' = 'offen', 'open again';
+END $$;
+
 -- ── Signed out ────────────────────────────────────────────────────────────
 SET test.uid = '';
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries) = 0, 'signed out sees nothing';
+  ASSERT tresor_request('x') ->> 'error' LIKE 'Bitte melde%', 'signed out cannot ask';
 END $$;
 RESET ROLE;
 SELECT 'tresor ok';

@@ -10,6 +10,7 @@ import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 
 Color _standFarbe(String stand) {
   final s = stand.toLowerCase();
@@ -29,6 +30,7 @@ class TresorVergleichScreen extends StatelessWidget {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Schwärzungen vergleichen',
+      grund: tresorGrund,
       children: [
         Text(akte.titel, style: verborgenName.copyWith(fontSize: 20)),
         const SizedBox(height: 6),

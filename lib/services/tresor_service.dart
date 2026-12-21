@@ -3,12 +3,14 @@
 
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/api_config.dart';
 import '../data/tresor/tresor_interaktiv.dart';
+import '../data/tresor/tresor_look.dart';
 import '../data/tresor/tresor_modell.dart';
 
 /// A message for the person, in German.
@@ -24,6 +26,15 @@ class TresorFreigabe {
   const TresorFreigabe(this.userId, this.name, this.seit);
   final String userId;
   final String name;
+  final DateTime? seit;
+}
+
+/// A member who asks for access.
+class TresorAnfrage {
+  const TresorAnfrage(this.userId, this.name, this.text, this.seit);
+  final String userId;
+  final String name;
+  final String text;
   final DateTime? seit;
 }
 
@@ -63,6 +74,9 @@ class TresorService {
   static const _keinNetz =
       'Der Tresor ist gerade nicht erreichbar. Bitte prüfe dein Internet.';
 
+  /// What the person has read and solved, for the ranks.
+  final fortschritt = ValueNotifier<TresorFortschritt>(const TresorFortschritt());
+
   /// Whether the person may open the Tresor. Any failure means no.
   Future<TresorStatus> status() async {
     try {
@@ -70,8 +84,89 @@ class TresorService {
       _status = st;
       return st;
     } catch (_) {
-      return TresorStatus.zu;
+      return const TresorStatus(fehler: true);
     }
+  }
+
+  /// Asks the root admin for access. Returns the state of the request.
+  Future<String> anfragen(String text) async {
+    try {
+      final r =
+          await _db.rpc('tresor_request', params: {'p_message': text.trim()});
+      await _antwort(r);
+      return r is Map ? '${r['request'] ?? 'offen'}' : 'offen';
+    } on TresorFehler {
+      rethrow;
+    } catch (_) {
+      throw const TresorFehler(
+          'Die Anfrage kam nicht an. Bitte prüfe dein Internet.');
+    }
+  }
+
+  /// Open requests, only for the root admin.
+  Future<List<TresorAnfrage>> offeneAnfragen() async {
+    try {
+      final rows = await _db.rpc('tresor_request_list') as List;
+      return [
+        for (final r in rows.whereType<Map>())
+          TresorAnfrage(
+            '${r['user_id']}',
+            _name(r),
+            '${r['message'] ?? ''}',
+            DateTime.tryParse('${r['created_at']}'),
+          ),
+      ];
+    } catch (_) {
+      throw const TresorFehler(_keinNetz);
+    }
+  }
+
+  /// Yes or no to a request. The person gets a notice either way.
+  Future<void> entscheiden(String userId, bool ja) async {
+    try {
+      await _antwort(await _db
+          .rpc('tresor_decide', params: {'p_user': userId, 'p_yes': ja}));
+    } on TresorFehler {
+      rethrow;
+    } catch (_) {
+      throw const TresorFehler(_keinNetz);
+    }
+  }
+
+  /// Loads what was read and solved. Without network the old state stays.
+  Future<void> fortschrittLaden() async {
+    try {
+      fortschritt.value =
+          TresorFortschritt.aus(await _db.rpc('tresor_progress'));
+    } catch (_) {
+      // The rank is not worth an error message.
+    }
+  }
+
+  Future<void> akteGelesen(String id) => _merken('akte', id);
+  Future<void> fallGeloest(String id) => _merken('fall', id);
+
+  Future<void> _merken(String art, String id) async {
+    final f = fortschritt.value;
+    if ((art == 'akte' ? f.gelesen : f.geloest).contains(id)) return;
+    try {
+      final ok =
+          await _db.rpc('tresor_mark', params: {'p_kind': art, 'p_id': id});
+      if (ok != true) return;
+      final n = fortschritt.value;
+      fortschritt.value = TresorFortschritt(
+        gelesen: art == 'akte' ? {...n.gelesen, id} : n.gelesen,
+        geloest: art == 'fall' ? {...n.geloest, id} : n.geloest,
+      );
+    } catch (_) {
+      // Counted the next time the entry is opened.
+    }
+  }
+
+  static String _name(Map r) {
+    final anzeige = '${r['display_name'] ?? ''}'.trim();
+    final name = '${r['username'] ?? ''}';
+    return anzeige.isEmpty || anzeige == name ? name : '$anzeige ($name)';
   }
 
   /// The entry a notice is about. Asks the server for access on every tap
@@ -99,6 +194,7 @@ class TresorService {
               'framing, excerpt, lang, url, origin, date_from, date_to, '
               'date_text, place_name, place_lat, place_lng, evidence, sources, '
               'versions, transcript, sort, media_url, '
+              'image_url, image_credit, story, '
               'tresor_entry_people(role, tresor_people(id, name, kind, role, summary))')
           .order('sort');
       final liste = [

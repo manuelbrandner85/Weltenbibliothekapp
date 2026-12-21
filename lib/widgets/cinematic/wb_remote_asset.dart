@@ -10,7 +10,7 @@ import 'dart:io' show File;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:video_player/video_player.dart';
@@ -22,7 +22,17 @@ class WBRemoteAsset {
   /// bundled assets under `/assets/<asset path>`.
   static const String pagesBase = 'https://weltenbibliothek-web.pages.dev';
 
-  static String urlFor(String assetPath) => '$pagesBase/assets/$assetPath';
+  /// Prefix of pictures that lie in pages_extra/ and are never bundled.
+  static const String pagesPrefix = 'pages:';
+
+  static String urlFor(String assetPath) => assetPath.startsWith(pagesPrefix)
+      ? '$pagesBase/${assetPath.substring(pagesPrefix.length)}'
+      : '$pagesBase/assets/$assetPath';
+
+  /// Preview pictures and tests have no network: they put the bytes here.
+  @visibleForTesting
+  static void legeHin(String assetPath, Uint8List bytes) =>
+      _bytes[assetPath] = Future.value(bytes);
 
   static final Map<String, Future<Uint8List>> _bytes = {};
 

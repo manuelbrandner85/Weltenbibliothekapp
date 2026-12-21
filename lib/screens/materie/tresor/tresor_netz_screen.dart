@@ -15,6 +15,7 @@ import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_raum.dart';
 import 'tresor_screen.dart';
 
 class TresorNetzScreen extends StatefulWidget {
@@ -147,6 +148,7 @@ class _TresorNetzScreenState extends State<TresorNetzScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Personennetz',
+      grund: tresorGrund,
       children: [
         if (_fehler != null)
           Text(_fehler!, style: verborgenText)

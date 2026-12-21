@@ -12,6 +12,7 @@ import '../../../data/tresor/tresor_modell.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import 'tresor_raum.dart';
 
 class TresorMitlesenScreen extends StatefulWidget {
   const TresorMitlesenScreen(this.akte,
@@ -125,6 +126,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
     return WBSubPage(
       world: WBWorld.materie,
       title: 'Abspielen und mitlesen',
+      grund: tresorGrund,
       children: [
         Text(e.titel, style: verborgenName.copyWith(fontSize: 20)),
         const SizedBox(height: 4),

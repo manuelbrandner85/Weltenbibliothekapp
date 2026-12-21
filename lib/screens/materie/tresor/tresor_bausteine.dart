@@ -89,12 +89,16 @@ class TresorAmpelPunkt extends StatelessWidget {
 
 /// Row of one entry: the light (tap shows the sources), title and line.
 class TresorAkteZeile extends StatelessWidget {
-  const TresorAkteZeile(this.akte, {super.key, required this.onTap, this.oben});
+  const TresorAkteZeile(this.akte,
+      {super.key, required this.onTap, this.oben, this.gelesen = false});
   final TresorAkte akte;
   final VoidCallback onTap;
 
   /// Small line above the title, for example the date in the timeline.
   final String? oben;
+
+  /// The person has opened it before.
+  final bool gelesen;
 
   @override
   Widget build(BuildContext context) {
@@ -142,8 +146,13 @@ class TresorAkteZeile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Icon(Icons.chevron_right_rounded,
-                      size: 19, color: Colors.white54),
+                  gelesen
+                      ? const Icon(Icons.done_all,
+                          size: 19,
+                          color: verborgenGold,
+                          semanticLabel: 'Gelesen')
+                      : const Icon(Icons.chevron_right_rounded,
+                          size: 19, color: Colors.white54),
                 ]),
               ),
             ),
@@ -260,7 +269,7 @@ class TresorWerkzeug extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         button: true,
         child: Material(
-          color: const Color(0x14EBBE3A),
+          color: const Color(0xB3120D08),
           borderRadius: BorderRadius.circular(14),
           child: InkWell(
             borderRadius: BorderRadius.circular(14),
@@ -270,7 +279,7 @@ class TresorWerkzeug extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0x33EBBE3A)),
+                border: Border.all(color: const Color(0x80EBBE3A)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
