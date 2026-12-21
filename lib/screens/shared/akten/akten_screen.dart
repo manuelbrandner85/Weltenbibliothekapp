@@ -66,10 +66,14 @@ class AktenUebersichtScreen extends StatelessWidget {
       );
 
   List<AktenThema> get _themen => [for (final b in bereiche) ...b.themen];
-  List<AktenThema> get _mitWende =>
-      [for (final t in _themen) if (t.wende != null) t];
-  List<AktenThema> get _mitZeugen =>
-      [for (final t in _themen) if (t.zeugen.isNotEmpty) t];
+  List<AktenThema> get _mitWende => [
+        for (final t in _themen)
+          if (t.wende != null) t
+      ];
+  List<AktenThema> get _mitZeugen => [
+        for (final t in _themen)
+          if (t.zeugen.isNotEmpty) t
+      ];
 }
 
 /// A list across all files of the world.
@@ -267,8 +271,7 @@ class AktenWendeBlock extends StatelessWidget {
   Widget build(BuildContext context) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Station(
-            AktenStation(
-                '${wende.geleugnetWann} · geleugnet', wende.geleugnet),
+            AktenStation('${wende.geleugnetWann} · geleugnet', wende.geleugnet),
             last: false),
         _Station(
             AktenStation(

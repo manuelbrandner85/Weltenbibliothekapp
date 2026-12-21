@@ -201,8 +201,7 @@ const symboleGeld = <Symbolzeichen>[
         'Farblaserdrucks. Mit bloßem Auge sieht man sie kaum.',
     heute: 'In vielen Farblaserdruckern.',
     wo: 'Unter blauem Licht und mit der Lupe',
-    erzaehlt:
-        'Es klang lange wie ausgedacht, dass Drucker ihre Besitzer '
+    erzaehlt: 'Es klang lange wie ausgedacht, dass Drucker ihre Besitzer '
         'verraten.',
     bekannt: 'Es stimmt. Die Bürgerrechtsgruppe EFF entschlüsselte 2005 ein '
         'solches Muster.',

@@ -65,8 +65,7 @@ class _ClaimCheckViewState extends State<ClaimCheckView> {
                         style:
                             const TextStyle(color: Colors.white, fontSize: 14)),
                     PlainText(
-                      quellenlageZeile(c.publisher, c.verdict,
-                          claim: c.claim),
+                      quellenlageZeile(c.publisher, c.verdict, claim: c.claim),
                       style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 14,
