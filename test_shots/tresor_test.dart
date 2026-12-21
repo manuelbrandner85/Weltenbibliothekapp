@@ -5,10 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:weltenbibliothek/data/tresor/tresor_modell.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_analyse_screen.dart';
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_archiv_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_bausteine.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_chat_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_faelle_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_folgen_screen.dart';
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_fragen_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_mitlesen_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_netz_screen.dart';
 import 'package:weltenbibliothek/screens/materie/tresor/tresor_pinnwand_screen.dart';
@@ -19,6 +21,7 @@ import 'package:weltenbibliothek/screens/materie/tresor/tresor_zeitleiste_screen
 import 'package:weltenbibliothek/screens/shared/admin/tresor_admin_section.dart';
 import 'package:weltenbibliothek/screens/shared/unified_world_map_screen.dart';
 import 'package:weltenbibliothek/services/nachrichten/mitteilung.dart';
+import 'package:weltenbibliothek/services/tresor_archiv_service.dart';
 import 'package:weltenbibliothek/services/tresor_service.dart';
 
 import 'tresor_fixture.dart';
@@ -118,6 +121,21 @@ void main() {
     'mitlesen': (
       TresorMitlesenScreen(kennedyRede, abspielen: false, startSekunde: 40),
       3600
+    ),
+    'archiv': (const TresorArchivScreen(), 3000),
+    'fragen': (
+      TresorFragenScreen(
+          akten: alle,
+          frage: 'Was ist an Operation Northwoods belegt?',
+          antwort: const TresorAntwort(
+              'Die Vereinigten Stabschefs schlugen 1962 vorgetäuschte '
+              'Angriffe vor, um einen Krieg gegen Kuba zu begründen [1]. '
+              'Der Plan wurde nicht ausgeführt [1].',
+              [
+                TresorBelegstelle(
+                    1, 'northwoods-original', 'Operation Northwoods')
+              ])),
+      2600
     ),
     'suche': (
       TresorSucheScreen(
