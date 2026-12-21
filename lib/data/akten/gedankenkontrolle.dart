@@ -120,8 +120,7 @@ const gedankenkontrolleBereich = AktenBereich(
       'Hier liest du, was Geheimdienste und Forscher versucht haben, was '
       'Betroffene erzählen und was die geretteten Akten davon bestätigen.',
   foto: 'assets/images/tools/materie_manipulation.webp',
-  hinweis:
-      'Den Überblick über MKUltra findest du bei der Massenlenkung, die '
+  hinweis: 'Den Überblick über MKUltra findest du bei der Massenlenkung, die '
       'Zersetzung durch die Stasi im Bereich Deutschland. Einige Texte '
       'handeln von Missbrauch und seelischer Gewalt. Wenn dich das belastet: '
       'Die Telefonseelsorge ist unter 0800 1110111 rund um die Uhr kostenlos '
@@ -133,8 +132,7 @@ const gedankenkontrolleBereich = AktenBereich(
       zeit: '1950 bis 1973',
       kurz: 'Kliniken, Gefängnisse und Stiftungen als Tarnung',
       frage: 'Wer wusste, für wen er da forschte?',
-      erzaehlt:
-          'Der Autor John Marks und später der Journalist Stephen Kinzer '
+      erzaehlt: 'Der Autor John Marks und später der Journalist Stephen Kinzer '
           'beschreiben MKUltra als das größte Menschenexperiment eines '
           'westlichen Geheimdienstes. Nicht in Folterkellern habe es '
           'stattgefunden, sondern dort, wo Menschen Hilfe suchten: in '
@@ -169,8 +167,7 @@ const gedankenkontrolleBereich = AktenBereich(
         datei: 'akten/gedanken_1.webp',
         breite: 1024,
         hoehe: 675,
-        text:
-            'Das Hauptquartier der CIA in Langley, Virginia. Von hier wurden '
+        text: 'Das Hauptquartier der CIA in Langley, Virginia. Von hier wurden '
             'Forscher in Kliniken und Gefängnissen bezahlt.',
         herkunft: 'Carol M. Highsmith, gemeinfrei, Library of Congress',
         url: 'https://www.loc.gov/pictures/item/2011633981/',
@@ -197,8 +194,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_2.webp',
               breite: 1280,
               hoehe: 812,
-              text:
-                  'Das Universitätskrankenhaus der Georgetown University in '
+              text: 'Das Universitätskrankenhaus der Georgetown University in '
                   'Washington. Für einen Anbau gab die CIA heimlich Geld.',
               herkunft: 'AgnosticPreachersKid, CC BY-SA 3.0, Wikimedia Commons',
               url:
@@ -228,8 +224,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_3.webp',
               breite: 640,
               hoehe: 435,
-              text:
-                  'Der Eingang des Bundesgefängnisses in Atlanta auf einem '
+              text: 'Der Eingang des Bundesgefängnisses in Atlanta auf einem '
                   'Foto um 1910. Hier nahmen Häftlinge an Versuchen mit LSD '
                   'teil.',
               herkunft:
@@ -291,8 +286,7 @@ const gedankenkontrolleBereich = AktenBereich(
       ],
       wende: AktenWende(
         geleugnetWann: 'bis 1975',
-        geleugnet:
-            'Die CIA hielt das Programm geheim und vernichtete 1973 die '
+        geleugnet: 'Die CIA hielt das Programm geheim und vernichtete 1973 die '
             'Akten, sodass Nachfragen ins Leere liefen.',
         bestaetigtWann: '1975 bis 1977',
         bestaetigt:
@@ -300,8 +294,7 @@ const gedankenkontrolleBereich = AktenBereich(
             'CIA zum Eingeständnis vor dem Senat.',
         quelle: _mkWiki,
       ),
-      geld:
-          '375.000 Dollar gab die CIA für den Klinikbau in Georgetown. '
+      geld: '375.000 Dollar gab die CIA für den Klinikbau in Georgetown. '
           'Weiteres Geld lief über mindestens zwei Tarnstiftungen an '
           'Universitäten und Kliniken.',
       offen: [
@@ -333,8 +326,7 @@ const gedankenkontrolleBereich = AktenBereich(
           'zu kaufen, statt um Verzeihung zu bitten. Viele Angehörige '
           'erfuhren erst als Erwachsene, warum ihre Mutter oder ihr Vater so '
           'anders war als andere Eltern.',
-      unterlagen:
-          'Der Kern ist belegt. Cameron erhielt ab 1957 über eine '
+      unterlagen: 'Der Kern ist belegt. Cameron erhielt ab 1957 über eine '
           'Tarnstiftung 69.000 Dollar von der CIA, geführt als Unterprojekt '
           '68. Vom kanadischen Staat bekam seine Abteilung zwischen 1950 und '
           '1965 mehr als 500.000 Dollar. Er war kein Außenseiter, sondern '
@@ -353,8 +345,7 @@ const gedankenkontrolleBereich = AktenBereich(
         datei: 'akten/gedanken_4.webp',
         breite: 1280,
         hoehe: 960,
-        text:
-            'Ravenscrag in Montreal, die Villa des Reeders Hugh Allan. Hier '
+        text: 'Ravenscrag in Montreal, die Villa des Reeders Hugh Allan. Hier '
             'war das Allan Memorial Institute untergebracht.',
         herkunft: 'Thomas1313, CC BY-SA 3.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Hugh_Allan_House_01.jpg',
@@ -382,8 +373,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_5.webp',
               breite: 1280,
               hoehe: 990,
-              text:
-                  'Ein Gerät für Elektroschocks aus der Mitte des 20. '
+              text: 'Ein Gerät für Elektroschocks aus der Mitte des 20. '
                   'Jahrhunderts. Cameron setzte Strom weit über das übliche '
                   'Maß hinaus ein.',
               herkunft: 'Nasko, CC0, Wikimedia Commons',
@@ -431,8 +421,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_6.webp',
               breite: 1280,
               hoehe: 994,
-              text:
-                  'Das Allan Memorial Institute in Montreal, vom Hang aus '
+              text: 'Das Allan Memorial Institute in Montreal, vom Hang aus '
                   'gesehen im Winter 2018.',
               herkunft: 'The Cosmonaut, CC BY-SA 2.5 ca, Wikimedia Commons',
               url:
@@ -480,8 +469,7 @@ const gedankenkontrolleBereich = AktenBereich(
           name: 'Alison Steel',
           rolle: 'Tochter der Patientin Jean Steel',
           wann: '2017',
-          text:
-              'Sie konnte nie wieder wirklich wie ein gesunder Mensch leben, '
+          text: 'Sie konnte nie wieder wirklich wie ein gesunder Mensch leben, '
               'wegen dem, was man ihr angetan hatte.',
           original:
               'She was never able to really function as a healthy human being '
@@ -489,8 +477,7 @@ const gedankenkontrolleBereich = AktenBereich(
           quelle: _moCbc,
         ),
       ],
-      geld:
-          '69.000 Dollar kamen von der CIA, über 500.000 Dollar vom '
+      geld: '69.000 Dollar kamen von der CIA, über 500.000 Dollar vom '
           'kanadischen Staat. Entschädigt wurden 77 Menschen mit je 100.000 '
           'Dollar.',
       offen: [
@@ -506,8 +493,7 @@ const gedankenkontrolleBereich = AktenBereich(
       zeit: '1953 bis heute',
       kurz: 'Ein Forscher stirbt neun Tage nach der Droge',
       frage: 'Sprang er, fiel er, oder wurde er gestoßen?',
-      erzaehlt:
-          'Frank Olson arbeitete in Fort Detrick an Biowaffen, die man '
+      erzaehlt: 'Frank Olson arbeitete in Fort Detrick an Biowaffen, die man '
           'versprühen kann. Nach Reisen zu geheimen Verhörorten in Europa sei '
           'er verändert zurückgekommen, erzählt sein Sohn Eric. Der Vater '
           'habe kündigen wollen. Er habe zu viel gesehen und zu viel gewusst. '
@@ -542,12 +528,10 @@ const gedankenkontrolleBereich = AktenBereich(
         datei: 'akten/gedanken_7.webp',
         breite: 1017,
         hoehe: 1400,
-        text:
-            'Das frühere Hotel Statler in New York, später Hotel '
+        text: 'Das frühere Hotel Statler in New York, später Hotel '
             'Pennsylvania. Hier starb Frank Olson in der Nacht zum 28. '
             'November 1953.',
-        herkunft:
-            'Italianfreak00 at English Wikipedia, gemeinfrei, Wikimedia '
+        herkunft: 'Italianfreak00 at English Wikipedia, gemeinfrei, Wikimedia '
             'Commons',
         url:
             'https://commons.wikimedia.org/wiki/File:Hotel_Pennsylvania,_NY_(external_view,_ca_1919).jpg',
@@ -575,8 +559,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_8.webp',
               breite: 1280,
               hoehe: 867,
-              text:
-                  'Schild an einem Tor von Fort Detrick in Maryland. Hier '
+              text: 'Schild an einem Tor von Fort Detrick in Maryland. Hier '
                   'forschte Olson für die Armee an biologischen Waffen.',
               herkunft: 'Clem Gaines, gemeinfrei, Wikimedia Commons',
               url:
@@ -606,8 +589,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_9.webp',
               breite: 1280,
               hoehe: 846,
-              text:
-                  'Präsident Gerald Ford mit Donald Rumsfeld und Dick Cheney '
+              text: 'Präsident Gerald Ford mit Donald Rumsfeld und Dick Cheney '
                   'im Weißen Haus, 1975.',
               herkunft: 'David Hume Kennerly, gemeinfrei, Wikimedia Commons',
               url:
@@ -664,8 +646,7 @@ const gedankenkontrolleBereich = AktenBereich(
         AktenZeuge(
           name: 'Der Nachtportier des Hotels Statler',
           rolle: 'erster Zeuge auf der Straße, spätere Aussage',
-          text:
-              'In all meinen Jahren im Hotelgeschäft habe ich nie erlebt, '
+          text: 'In all meinen Jahren im Hotelgeschäft habe ich nie erlebt, '
               'dass jemand mitten in der Nacht aufsteht, in Unterwäsche durch '
               'ein dunkles Zimmer rennt, zwei Betten ausweicht und durch ein '
               'geschlossenes Fenster mit zugezogenem Rollo und Vorhang '
@@ -681,8 +662,7 @@ const gedankenkontrolleBereich = AktenBereich(
           name: 'James Boasberg',
           rolle: 'Bundesrichter, in der Abweisung der Klage',
           wann: 'Juli 2013',
-          text:
-              'Der skeptische Leser möchte vielleicht wissen, dass die '
+          text: 'Der skeptische Leser möchte vielleicht wissen, dass die '
               'öffentlichen Akten viele der Vorwürfe stützen, so weit '
               'hergeholt sie klingen mögen.',
           original:
@@ -698,13 +678,11 @@ const gedankenkontrolleBereich = AktenBereich(
             'eigenem Entschluss aus dem Fenster gestürzt. Von einer Droge war '
             'keine Rede.',
         bestaetigtWann: 'Juli 1975',
-        bestaetigt:
-            'Der Präsident räumt ein, dass Olson ohne sein Wissen LSD '
+        bestaetigt: 'Der Präsident räumt ein, dass Olson ohne sein Wissen LSD '
             'bekommen hatte, und entschuldigt sich.',
         quelle: _olWiki,
       ),
-      geld:
-          'Der Familie waren 1,25 Millionen Dollar in Aussicht gestellt. Der '
+      geld: 'Der Familie waren 1,25 Millionen Dollar in Aussicht gestellt. Der '
           'Kongress bewilligte 1976 davon 750.000.',
       offen: [
         'Woher stammt die Verletzung am Kopf?',
@@ -756,8 +734,7 @@ const gedankenkontrolleBereich = AktenBereich(
         datei: 'akten/gedanken_10.webp',
         breite: 1280,
         hoehe: 853,
-        text:
-            'Ein Kampfstier auf der Weide. Vor so einem Tier stand Delgado '
+        text: 'Ein Kampfstier auf der Weide. Vor so einem Tier stand Delgado '
             '1963 nur mit einem Funksender in der Hand.',
         herkunft: 'PEPE GADEIRAS, CC BY-SA 4.0, Wikimedia Commons',
         url:
@@ -802,8 +779,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_11.webp',
               breite: 1024,
               hoehe: 768,
-              text:
-                  'Die medizinische Fakultät der Universität Yale. Hier '
+              text: 'Die medizinische Fakultät der Universität Yale. Hier '
                   'arbeitete Delgado von etwa 1950 bis 1974.',
               herkunft: 'ajay_suresh, CC BY 2.0, Flickr',
               url: 'https://www.flickr.com/photos/ajay_suresh/54106346034/',
@@ -873,8 +849,7 @@ const gedankenkontrolleBereich = AktenBereich(
         AktenZeuge(
           name: 'Ein Patient von José Delgado',
           rolle: 'während der Reizung einer Bewegungsregion',
-          text:
-              'Ich glaube, Herr Doktor, Ihre Elektrizität ist stärker als '
+          text: 'Ich glaube, Herr Doktor, Ihre Elektrizität ist stärker als '
               'mein Wille.',
           original:
               'I guess, doctor, that your electricity is stronger than my '
@@ -994,8 +969,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_14.webp',
               breite: 1280,
               hoehe: 951,
-              text:
-                  'Die Raupe des Monarchfalters. In den Akten zu MKUltra '
+              text: 'Die Raupe des Monarchfalters. In den Akten zu MKUltra '
                   'sucht man ein Projekt mit diesem Namen bisher vergeblich.',
               herkunft: 'Rhododendrites, CC BY-SA 4.0, Wikimedia Commons',
               url:
@@ -1048,8 +1022,7 @@ const gedankenkontrolleBereich = AktenBereich(
           name: 'Kenneth Lanning',
           rolle: 'Fachmann des FBI, Leitfaden für Ermittler',
           wann: '1992',
-          text:
-              'Es war bisher unmöglich, das verbreitete Vorkommen dieses '
+          text: 'Es war bisher unmöglich, das verbreitete Vorkommen dieses '
               'Problems zu belegen.',
           original:
               'it has been impossible to document the widespread existence of '
@@ -1135,8 +1108,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_17.webp',
               breite: 485,
               hoehe: 640,
-              text:
-                  'Harry Anslinger, Chef der US-Rauschgiftbehörde. Er ließ '
+              text: 'Harry Anslinger, Chef der US-Rauschgiftbehörde. Er ließ '
                   'seinem Fahnder George White viel freie Hand.',
               herkunft: 'Unbekannter Fotograf, gemeinfrei, Library of Congress',
               url: 'https://hdl.loc.gov/loc.pnp/cph.3b33780',
@@ -1181,8 +1153,7 @@ const gedankenkontrolleBereich = AktenBereich(
               datei: 'akten/gedanken_18.webp',
               breite: 1280,
               hoehe: 873,
-              text:
-                  'Senator Edward Kennedy im Dezember 1977 bei Präsident '
+              text: 'Senator Edward Kennedy im Dezember 1977 bei Präsident '
                   'Jimmy Carter. Er leitete 1977 die Anhörungen zu MKUltra.',
               herkunft: 'Unbekannter Fotograf, gemeinfrei, Wikimedia Commons',
               url:
@@ -1223,13 +1194,11 @@ const gedankenkontrolleBereich = AktenBereich(
             'Innerhalb der CIA wussten nur wenige davon, nach außen war das '
             'Programm völlig geheim.',
         bestaetigtWann: '1977',
-        bestaetigt:
-            'Vor dem Senat und in der Presse werden die Wohnungen mit '
+        bestaetigt: 'Vor dem Senat und in der Presse werden die Wohnungen mit '
             'Rechnungen und Tagebüchern belegt.',
         quelle: _cxWiki,
       ),
-      geld:
-          'White eröffnete unter dem Namen Morgan Hall ein Konto mit 3.000 '
+      geld: 'White eröffnete unter dem Namen Morgan Hall ein Konto mit 3.000 '
           'Dollar. Miete, Einrichtung und die Bezahlung der Frauen kamen von '
           'der CIA, abgerechnet über das Unterprojekt 42.',
       offen: [

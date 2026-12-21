@@ -177,13 +177,11 @@ const _bMond1 = AktenBild(
   datei: 'akten/mond_1.webp',
   breite: 1068,
   hoehe: 1400,
-  text:
-      'Neil Armstrong und Buzz Aldrin üben im April 1969 mit Werkzeug auf '
+  text: 'Neil Armstrong und Buzz Aldrin üben im April 1969 mit Werkzeug auf '
       'künstlichem Mondboden. Solche Probebilder nährten später den Verdacht, '
       'alles sei im Studio entstanden.',
   herkunft: 'NASA, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Apollo_11_Crew_During_Training_'
+  url: 'https://commons.wikimedia.org/wiki/File:Apollo_11_Crew_During_Training_'
       'Exercise_-_GPN-2002-000032.jpg',
 );
 
@@ -191,8 +189,7 @@ const _bMond2 = AktenBild(
   datei: 'akten/mond_2.webp',
   breite: 736,
   hoehe: 549,
-  text:
-      'Das Testgelände Santa Susana in Kalifornien. Hier ließ die '
+  text: 'Das Testgelände Santa Susana in Kalifornien. Hier ließ die '
       'Raketenfirma Rocketdyne ihre Triebwerke laufen.',
   herkunft: 'U.S. Department of Energy, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Ssfl_fieldlab_aerial.jpg',
@@ -202,8 +199,7 @@ const _bMond3 = AktenBild(
   datei: 'akten/mond_3.webp',
   breite: 1120,
   hoehe: 1400,
-  text:
-      'Der Astronaut Jim Lovell, 1969. Er nannte Kaysing öffentlich verrückt '
+  text: 'Der Astronaut Jim Lovell, 1969. Er nannte Kaysing öffentlich verrückt '
       'und wurde dafür verklagt.',
   herkunft: 'NASA, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:James_Lovell.jpg',
@@ -224,8 +220,7 @@ const _bMond5 = AktenBild(
   datei: 'akten/mond_5.webp',
   breite: 613,
   hoehe: 438,
-  text:
-      'So kam das Bild nach der Umwandlung im Fernsehen an: dunkel und '
+  text: 'So kam das Bild nach der Umwandlung im Fernsehen an: dunkel und '
       'verwaschen.',
   herkunft: 'NASA, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Apollo11b.jpg',
@@ -235,8 +230,7 @@ const _bMond6 = AktenBild(
   datei: 'akten/mond_6.webp',
   breite: 1400,
   hoehe: 909,
-  text:
-      'Das Goddard-Zentrum der NASA. Hier wurden die Datenbänder verwaltet '
+  text: 'Das Goddard-Zentrum der NASA. Hier wurden die Datenbänder verwaltet '
       'und später neu verwendet.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000547',
@@ -246,8 +240,7 @@ const _bMond7 = AktenBild(
   datei: 'akten/mond_7.webp',
   breite: 1400,
   hoehe: 1385,
-  text:
-      'Buzz Aldrin grüßt die Fahne, 20. Juli 1969. Eine Querstange hält den '
+  text: 'Buzz Aldrin grüßt die Fahne, 20. Juli 1969. Eine Querstange hält den '
       'Stoff oben.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/as11-40-5874',
@@ -266,8 +259,7 @@ const _bMond9 = AktenBild(
   datei: 'akten/mond_9.webp',
   breite: 1400,
   hoehe: 1400,
-  text:
-      'Aldrin an der Landefähre. Schwarzer Himmel ohne Sterne, heller Boden, '
+  text: 'Aldrin an der Landefähre. Schwarzer Himmel ohne Sterne, heller Boden, '
       'harte Schatten: Um solche Bilder dreht sich der Streit.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/as11-40-5927',
@@ -277,8 +269,7 @@ const _bMond10 = AktenBild(
   datei: 'akten/mond_10.webp',
   breite: 1400,
   hoehe: 1050,
-  text:
-      'Forscher der NASA ließen 1966 in einer Vakuumkammer Strahlungsgürtel '
+  text: 'Forscher der NASA ließen 1966 in einer Vakuumkammer Strahlungsgürtel '
       'um eine kleine Erdkugel leuchten.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/GRC-1966-C-03654',
@@ -288,8 +279,7 @@ const _bMond11 = AktenBild(
   datei: 'akten/mond_11.webp',
   breite: 1400,
   hoehe: 1400,
-  text:
-      'Aldrin neben den Messgeräten von Apollo 11. Vorn steht das Messgerät '
+  text: 'Aldrin neben den Messgeräten von Apollo 11. Vorn steht das Messgerät '
       'für Mondbeben, dahinter der Laserspiegel.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/as11-40-5948',
@@ -299,8 +289,7 @@ const _bMond12 = AktenBild(
   datei: 'akten/mond_12.webp',
   breite: 1400,
   hoehe: 1400,
-  text:
-      'Apollo 12 startet am 14. November 1969 im Regen. Sekunden später '
+  text: 'Apollo 12 startet am 14. November 1969 im Regen. Sekunden später '
       'schlägt der Blitz ein.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/S69-58879',
@@ -319,8 +308,7 @@ const _bMond14 = AktenBild(
   datei: 'akten/mond_14.webp',
   breite: 1400,
   hoehe: 1400,
-  text:
-      'Pete Conrad besucht die Sonde Surveyor 3, die seit 1967 auf dem Mond '
+  text: 'Pete Conrad besucht die Sonde Surveyor 3, die seit 1967 auf dem Mond '
       'stand.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/AS12-48-7134',
@@ -330,8 +318,7 @@ const _bMond15 = AktenBild(
   datei: 'akten/mond_15.webp',
   breite: 933,
   hoehe: 1400,
-  text:
-      'Die Triebwerke einer übrig gebliebenen Saturn V im Museum in Florida. '
+  text: 'Die Triebwerke einer übrig gebliebenen Saturn V im Museum in Florida. '
       'Davor stehen junge Astronauten, 2018.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/KSC-20180501-PH_KLS03_0014',
@@ -345,8 +332,7 @@ const _bMond16 = AktenBild(
       'Die geheime sowjetische Mondrakete N1, September 1968. Das Bild machte '
       'ein amerikanischer Spionagesatellit.',
   herkunft: 'US-Luftwaffe, gemeinfrei, über NASA',
-  url:
-      'https://www.nasa.gov/feature/50-years-ago-soviet-s-moon-rocket-s-rollou'
+  url: 'https://www.nasa.gov/feature/50-years-ago-soviet-s-moon-rocket-s-rollou'
       't-to-pad-affects-apollo-plans',
 );
 
@@ -354,12 +340,10 @@ const _bMond18 = AktenBild(
   datei: 'akten/mond_18.webp',
   breite: 786,
   hoehe: 1400,
-  text:
-      'Modell der Sonde Luna 16. Sie holte 1970 ohne Menschen Mondstaub auf '
+  text: 'Modell der Sonde Luna 16. Sie holte 1970 ohne Menschen Mondstaub auf '
       'die Erde. Luna 15 war kurz zuvor gescheitert.',
   herkunft: 'Bekhruzbek Ochilov, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:%22%D0%9B%D1%83%D0%BD%D0%B0-16%'
+  url: 'https://commons.wikimedia.org/wiki/File:%22%D0%9B%D1%83%D0%BD%D0%B0-16%'
       '22.jpg',
 );
 
@@ -367,8 +351,7 @@ const _bMond19 = AktenBild(
   datei: 'akten/mond_19.webp',
   breite: 1280,
   hoehe: 960,
-  text:
-      'Ein Stück Mondboden, das die USA der Sowjetunion schenkten. Es liegt '
+  text: 'Ein Stück Mondboden, das die USA der Sowjetunion schenkten. Es liegt '
       'im Raumfahrtmuseum in Moskau.',
   herkunft: 'Жабыш, CC BY-SA 3.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Moon_Regolith_in_Moscow.JPG',
@@ -378,8 +361,7 @@ const _bMond20 = AktenBild(
   datei: 'akten/mond_20.webp',
   breite: 1400,
   hoehe: 1400,
-  text:
-      'Der „Genesis-Stein“ von Apollo 15 im Labor. Er ist über vier '
+  text: 'Der „Genesis-Stein“ von Apollo 15 im Labor. Er ist über vier '
       'Milliarden Jahre alt.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/S71-42955',
@@ -389,8 +371,7 @@ const _bMond21 = AktenBild(
   datei: 'akten/mond_21.webp',
   breite: 922,
   hoehe: 1400,
-  text:
-      'Ein echter Mondstein zum Vergleich: der größte Brocken von Apollo 14 '
+  text: 'Ein echter Mondstein zum Vergleich: der größte Brocken von Apollo 14 '
       'im Labor, Februar 1971.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/S71-21244',
@@ -400,8 +381,7 @@ const _bMond23 = AktenBild(
   datei: 'akten/mond_23.webp',
   breite: 1400,
   hoehe: 915,
-  text:
-      'Im Labor in Houston liegen die Mondsteine in dichten Glaskästen. Hier '
+  text: 'Im Labor in Houston liegen die Mondsteine in dichten Glaskästen. Hier '
       'der „Genesis-Stein“, 1971.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/S71-43477',
@@ -420,8 +400,7 @@ const _bMond26 = AktenBild(
   datei: 'akten/mond_26.webp',
   breite: 1400,
   hoehe: 1095,
-  text:
-      'Wernher von Braun (Zweiter von links) 1959. Er baute Raketen für die '
+  text: 'Wernher von Braun (Zweiter von links) 1959. Er baute Raketen für die '
       'US-Armee, von der auch der Plan Horizon kam.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/9806944',
@@ -458,8 +437,7 @@ const mondlandungBereich = AktenBereich(
       id: 'mondlandung_kaysing',
       titel: 'Bill Kaysing und die Geburt des Zweifels',
       zeit: 'ab 1976',
-      kurz:
-          'Ein früherer Mitarbeiter der Raketenfirma Rocketdyne schreibt das '
+      kurz: 'Ein früherer Mitarbeiter der Raketenfirma Rocketdyne schreibt das '
           'erste Buch gegen die Mondlandung.',
       titelbild: _bMond1,
       erzaehlt:
@@ -478,8 +456,7 @@ const mondlandungBereich = AktenBereich(
           'Thomas Baron, einem Prüfer für Sicherheit bei Apollo. Ganz am '
           'Anfang stand bei ihm kein Papier, sondern ein Gefühl. Er nannte es '
           'eine Ahnung, eine Eingebung und eine echte Überzeugung.',
-      unterlagen:
-          'Die Raumfahrtbehörde NASA antwortete im Juni 1977 mit einem '
+      unterlagen: 'Die Raumfahrtbehörde NASA antwortete im Juni 1977 mit einem '
           'Merkblatt. Dort heißt es, die Steine vom Mond könnten so auf der '
           'Erde nicht entstanden sein. Außerdem hätten Reporter alle '
           'Abschnitte des Programms verfolgt, vom Start bis zur Landung im '
@@ -630,8 +607,7 @@ const mondlandungBereich = AktenBereich(
           quelle: _qKaysing,
         ),
       ],
-      geld:
-          'Kaysing schrieb von einem Dreißig-Milliarden-Schwindel. Die NASA '
+      geld: 'Kaysing schrieb von einem Dreißig-Milliarden-Schwindel. Die NASA '
           'meldete dem Kongress 1973 Kosten von 25,4 Milliarden Dollar. Eine '
           'neuere Nachrechnung kommt auf 25,8 Milliarden. In Preisen von 2019 '
           'wären das rund 260 Milliarden Dollar. Für Zweifler ist so viel '
@@ -644,8 +620,7 @@ const mondlandungBereich = AktenBereich(
         'Warum zweifeln gerade in Russland so viele, obwohl von der '
             'sowjetischen Führung kein öffentlicher Widerspruch bekannt ist?',
       ],
-      frage:
-          'Würdest du einem Menschen eher glauben, weil er bei der Firma '
+      frage: 'Würdest du einem Menschen eher glauben, weil er bei der Firma '
           'gearbeitet hat, die er angreift?',
       quellen: [_qKaysing, _qZweifel, _qGallup, _qCapri, _qSibrel, _qKosten],
     ),
@@ -653,8 +628,7 @@ const mondlandungBereich = AktenBereich(
       id: 'mondlandung_baender',
       titel: 'Die gelöschten Originalbänder',
       zeit: '1969 bis 2009',
-      kurz:
-          'Die besten Aufnahmen des ersten Mondspaziergangs sind weg. Die '
+      kurz: 'Die besten Aufnahmen des ersten Mondspaziergangs sind weg. Die '
           'NASA hat es selbst zugegeben.',
       titelbild: _bMond4,
       erzaehlt:
@@ -820,8 +794,7 @@ const mondlandungBereich = AktenBereich(
           name: 'NASA, Abschlussbericht',
           rolle: 'Bericht zur Suche nach den Bändern',
           wann: '2009',
-          text:
-              'Die 45 Bänder von Apollo 11 wurden entmagnetisiert, neu '
+          text: 'Die 45 Bänder von Apollo 11 wurden entmagnetisiert, neu '
               'geprüft und wieder benutzt, um einen Mangel an '
               'Ein-Zoll-Bändern in der ganzen NASA zu beheben, mehr als ein '
               'Jahrzehnt später.',
@@ -835,8 +808,7 @@ const mondlandungBereich = AktenBereich(
           name: 'Dick Nafzger',
           rolle: 'Fernsehingenieur der NASA, der die Suche leitete',
           wann: '2009',
-          text:
-              'Ich habe keinen rauchenden Colt gefunden, und das Lager wurde '
+          text: 'Ich habe keinen rauchenden Colt gefunden, und das Lager wurde '
               'nicht beim Namen genannt. Aber der Bedarf an Bändern wurde '
               'erwähnt.',
           original:
@@ -845,8 +817,7 @@ const mondlandungBereich = AktenBereich(
           quelle: _qBaender,
         ),
       ],
-      geld:
-          'Leere Bänder waren knapp. Die alten Aufnahmen galten damals '
+      geld: 'Leere Bänder waren knapp. Die alten Aufnahmen galten damals '
           'weniger als der laufende Betrieb der Satelliten. Fünfzig Jahre '
           'später zahlte ein Käufer für drei Rollen mit dem schlechteren Bild '
           '1,82 Millionen Dollar.',
@@ -868,8 +839,7 @@ const mondlandungBereich = AktenBereich(
       zeit: '1969 bis heute',
       kurz: 'Die vier bekanntesten Fragen, jede mit beiden Antworten.',
       titelbild: _bMond7,
-      erzaehlt:
-          'Schau dir die Bilder genau an, sagen die Zweifler. Die Fahne '
+      erzaehlt: 'Schau dir die Bilder genau an, sagen die Zweifler. Die Fahne '
           'scheint zu wehen, obwohl es auf dem Mond keinen Wind gibt. '
           'Schatten laufen in verschiedene Richtungen, als stünden mehrere '
           'Scheinwerfer in einer Halle. Der Himmel ist pechschwarz und leer, '
@@ -1015,8 +985,7 @@ const mondlandungBereich = AktenBereich(
           name: 'NASA, Strahlenbericht',
           rolle: 'Auswertung der Messgeräte aller Apollo-Flüge',
           wann: '1975',
-          text:
-              'Strahlung war während des Apollo-Programms kein Problem für '
+          text: 'Strahlung war während des Apollo-Programms kein Problem für '
               'den Betrieb.',
           original:
               'Radiation was not an operational problem during the Apollo '
@@ -1031,8 +1000,7 @@ const mondlandungBereich = AktenBereich(
         'Wann filmt zum ersten Mal ein unabhängiges Fahrzeug einen '
             'Apollo-Landeplatz aus der Nähe?',
       ],
-      frage:
-          'Welche der vier Fragen überzeugt dich am meisten, und welche '
+      frage: 'Welche der vier Fragen überzeugt dich am meisten, und welche '
           'Antwort?',
       quellen: [
         _qZweifel,
@@ -1049,8 +1017,7 @@ const mondlandungBereich = AktenBereich(
       id: 'mondlandung_apollo18',
       titel: 'Blitz, Funkloch und der Flug, den es nie gab',
       zeit: '1969 bis 2011',
-      kurz:
-          'Um Apollo 12 und das gestrichene Apollo 18 ranken sich die besten '
+      kurz: 'Um Apollo 12 und das gestrichene Apollo 18 ranken sich die besten '
           'Geschichten.',
       titelbild: _bMond12,
       erzaehlt:
@@ -1184,15 +1151,13 @@ const mondlandungBereich = AktenBereich(
           name: 'Bob Weinstein',
           rolle: 'Chef des Filmverleihs Dimension Films über „Apollo 18“',
           wann: '2011',
-          text:
-              'Wir haben nichts gedreht. Wir haben es gefunden. Gefunden, '
+          text: 'Wir haben nichts gedreht. Wir haben es gefunden. Gefunden, '
               'Baby!',
           original: 'We didn\'t shoot anything; we found it. Found, baby!',
           quelle: _qFilm18,
         ),
       ],
-      geld:
-          'Der Haushalt der NASA schrumpfte schon um die Zeit der ersten '
+      geld: 'Der Haushalt der NASA schrumpfte schon um die Zeit der ersten '
           'Landung. Der Bau der Saturn V blieb auf fünfzehn Stück begrenzt. '
           'Drei Flüge wurden gestrichen, obwohl 35 von 49 Astronauten noch '
           'auf einen Einsatz warteten.',
@@ -1203,8 +1168,7 @@ const mondlandungBereich = AktenBereich(
         'Kam das Bakterium vom Mond oder aus dem Labor? Ganz sicher lässt '
             'sich das heute nicht mehr sagen.',
       ],
-      frage:
-          'Hättest du der Mannschaft von Apollo 12 die Wahrheit über die '
+      frage: 'Hättest du der Mannschaft von Apollo 12 die Wahrheit über die '
           'Fallschirme gesagt?',
       quellen: [_qApollo12, _qSurveyor, _qFilm18, _qGestrichen],
     ),
@@ -1212,8 +1176,7 @@ const mondlandungBereich = AktenBereich(
       id: 'mondlandung_sowjets',
       titel: 'Was Moskau wusste und verschwieg',
       zeit: '1959 bis 1990',
-      kurz:
-          'Der Gegner hörte mit. Und er hatte selbst ein geheimes '
+      kurz: 'Der Gegner hörte mit. Und er hatte selbst ein geheimes '
           'Mondprogramm.',
       titelbild: _bMond16,
       erzaehlt:
@@ -1250,8 +1213,7 @@ const mondlandungBereich = AktenBereich(
           'dahin leugnete Moskau das Rennen.',
       wende: AktenWende(
         geleugnetWann: 'sechziger und siebziger Jahre',
-        geleugnet:
-            'Die sowjetische Regierung bestreitet öffentlich, an einem '
+        geleugnet: 'Die sowjetische Regierung bestreitet öffentlich, an einem '
             'Wettlauf zum Mond teilzunehmen.',
         bestaetigtWann: 'um 1989',
         bestaetigt:
@@ -1356,8 +1318,7 @@ const mondlandungBereich = AktenBereich(
           name: 'Sergei Chruschtschow',
           rolle: 'Raketeningenieur und Sohn von Nikita Chruschtschow',
           wann: '2009',
-          text:
-              'Natürlich kann man nicht Menschen auf dem Mond landen lassen '
+          text: 'Natürlich kann man nicht Menschen auf dem Mond landen lassen '
               'und einfach nichts sagen. Es stand in allen Zeitungen.',
           original:
               'Of course, you cannot have people land on the moon and just '
@@ -1371,8 +1332,7 @@ const mondlandungBereich = AktenBereich(
           text:
               'Aber ich glaube nicht, dass wir die Amerikaner hätten schlagen '
               'können.',
-          original:
-              'But I don\'t think we would have been able to beat the '
+          original: 'But I don\'t think we would have been able to beat the '
               'Americans.',
           quelle: _qChrusch,
         ),
@@ -1404,8 +1364,7 @@ const mondlandungBereich = AktenBereich(
       zeit: '1969 bis heute',
       kurz: '382 Kilogramm Beweis, und mittendrin ein Stück Holz.',
       titelbild: _bMond20,
-      erzaehlt:
-          'Im Rijksmuseum in Amsterdam lag jahrelang ein angeblicher '
+      erzaehlt: 'Im Rijksmuseum in Amsterdam lag jahrelang ein angeblicher '
           'Mondstein. Er war zeitweise für mehr als eine halbe Million Dollar '
           'versichert. Der frühere Ministerpräsident Willem Drees hatte ihn '
           '1969 geschenkt bekommen, beim Besuch der Mannschaft von Apollo 11. '
@@ -1537,8 +1496,7 @@ const mondlandungBereich = AktenBereich(
           text:
               'Es ist eine gute Geschichte mit einigen Fragen, die noch offen '
               'sind.',
-          original:
-              'It\'s a good story, with some questions that are still '
+          original: 'It\'s a good story, with some questions that are still '
               'unanswered,',
           quelle: _qHolz,
         ),
@@ -1551,8 +1509,7 @@ const mondlandungBereich = AktenBereich(
           quelle: _qHolz,
         ),
       ],
-      geld:
-          'Für 1,142 Gramm aus Honduras wurden fünf Millionen Dollar '
+      geld: 'Für 1,142 Gramm aus Honduras wurden fünf Millionen Dollar '
           'verlangt. Das falsche Stück in Amsterdam war für mehr als eine '
           'halbe Million Dollar versichert und kaum fünfzig Euro wert.',
       offen: [
@@ -1560,8 +1517,7 @@ const mondlandungBereich = AktenBereich(
         'Wo sind die etwa 180 verschwundenen Geschenke?',
         'Was genau brachte Wernher von Braun 1967 aus der Antarktis mit?',
       ],
-      frage:
-          'Würdest du einen Stein für echt halten, nur weil ein Botschafter '
+      frage: 'Würdest du einen Stein für echt halten, nur weil ein Botschafter '
           'ihn überreicht?',
       quellen: [_qSteine, _qMondstein, _qSteinweg, _qHolz, _qChange, _qZweifel],
     ),
@@ -1569,12 +1525,10 @@ const mondlandungBereich = AktenBereich(
       id: 'mondlandung_geheim',
       titel: 'Was wirklich geheim war',
       zeit: '1958 bis 2014',
-      kurz:
-          'Eine Atombombe für den Mond, eine Festung mit zwölf Soldaten und '
+      kurz: 'Eine Atombombe für den Mond, eine Festung mit zwölf Soldaten und '
           'eine gestohlene Sonde.',
       titelbild: _bMond24,
-      erzaehlt:
-          'Während die Zweifler über Flaggen streiten, lag das wirklich '
+      erzaehlt: 'Während die Zweifler über Flaggen streiten, lag das wirklich '
           'Verborgene in Tresoren. 1958 fragten Offiziere der US-Luftwaffe '
           'den Physiker Leonard Reiffel: Wie würde eine Atomexplosion auf dem '
           'Mond aussehen, und könnte man sie von der Erde aus erkennen? Das '
@@ -1725,8 +1679,7 @@ const mondlandungBereich = AktenBereich(
           name: 'Leonard Reiffel',
           rolle: 'Physiker, Leiter von Project A119',
           wann: '2000',
-          text:
-              'Es war klar, dass die geplante Explosion vor allem eine '
+          text: 'Es war klar, dass die geplante Explosion vor allem eine '
               'Werbeaktion war und zeigen sollte, dass man die Nase vorn hat.',
           original:
               'It was clear the main aim of the proposed detonation was a PR '
@@ -1737,11 +1690,9 @@ const mondlandungBereich = AktenBereich(
           name: 'Leonard Reiffel',
           rolle: 'über die Geheimhaltung',
           wann: '2000',
-          text:
-              'Wäre das Vorhaben bekannt geworden, hätte es einen Aufschrei '
+          text: 'Wäre das Vorhaben bekannt geworden, hätte es einen Aufschrei '
               'gegeben.',
-          original:
-              'Had the project been made public there would have been an '
+          original: 'Had the project been made public there would have been an '
               'outcry,',
           quelle: _qGuardian,
         ),
@@ -1749,8 +1700,7 @@ const mondlandungBereich = AktenBereich(
           name: 'William Safire',
           rolle: 'Redenschreiber von Präsident Nixon, Entwurf',
           wann: '18. Juli 1969',
-          text:
-              'Das Schicksal hat bestimmt, dass die Männer, die zum Mond '
+          text: 'Das Schicksal hat bestimmt, dass die Männer, die zum Mond '
               'flogen, um in Frieden zu forschen, auf dem Mond in Frieden '
               'ruhen werden.',
           original:
@@ -1759,8 +1709,7 @@ const mondlandungBereich = AktenBereich(
           quelle: _qSafire,
         ),
       ],
-      geld:
-          'Project Horizon sollte rund sechs Milliarden Dollar kosten, die '
+      geld: 'Project Horizon sollte rund sechs Milliarden Dollar kosten, die '
           'Basis der Luftwaffe 7,5 Milliarden. Die Armee rechnete vor, das '
           'seien pro Jahr weniger als zwei Prozent des Wehretats. Bezahlt '
           'wurde am Ende Apollo.',
@@ -1771,8 +1720,7 @@ const mondlandungBereich = AktenBereich(
         'Welche Mondpläne des Militärs aus späteren Jahren sind bis heute '
             'gesperrt?',
       ],
-      frage:
-          'Was wäre für dich schlimmer: eine gespielte Landung oder eine '
+      frage: 'Was wäre für dich schlimmer: eine gespielte Landung oder eine '
           'echte Bombe auf dem Mond?',
       quellen: [_qNsarch, _qHorizon, _qGuardian, _qAtom, _qLunex, _qSafire],
     ),

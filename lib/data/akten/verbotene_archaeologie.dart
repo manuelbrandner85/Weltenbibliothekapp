@@ -115,8 +115,7 @@ const _bArchaeo1 = AktenBild(
   datei: 'akten/archaeo_1.webp',
   breite: 1280,
   hoehe: 558,
-  text:
-      'Nachbildung der Fußspuren von Laetoli in Tansania. Über diese 3,7 '
+  text: 'Nachbildung der Fußspuren von Laetoli in Tansania. Über diese 3,7 '
       'Millionen Jahre alten Abdrücke streiten auch Cremo und die Fachwelt.',
   herkunft: 'Momotarou2012, CC BY-SA 3.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Laetoli_footprints_replica.jpg',
@@ -137,8 +136,7 @@ const _bArchaeo4 = AktenBild(
   hoehe: 810,
   text: 'Versteinerte Menschenspuren im Park White Sands in New Mexico.',
   herkunft: 'US Geological Survey und National Park Service, gemeinfrei',
-  url:
-      'https://www.usgs.gov/media/images/footprints-found-white-sands-national'
+  url: 'https://www.usgs.gov/media/images/footprints-found-white-sands-national'
       '-park',
 );
 
@@ -155,12 +153,10 @@ const _bArchaeo7 = AktenBild(
   datei: 'akten/archaeo_7.webp',
   breite: 1024,
   hoehe: 719,
-  text:
-      'Der Geierstein. Manche lesen darin eine Botschaft über einen Kometen, '
+  text: 'Der Geierstein. Manche lesen darin eine Botschaft über einen Kometen, '
       'die Ausgräber sehen das anders.',
   herkunft: 'Sue Fleckney, CC BY-SA 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Vulture_Stone,_Gobekli_Tepe,_Sa'
+  url: 'https://commons.wikimedia.org/wiki/File:Vulture_Stone,_Gobekli_Tepe,_Sa'
       'nliurfa,_South-east_Anatolia,_Turkey_(cropped).jpg',
 );
 
@@ -186,8 +182,7 @@ const _bArchaeo12 = AktenBild(
   datei: 'akten/archaeo_12.webp',
   breite: 1400,
   hoehe: 933,
-  text:
-      'Gizeh aus dem All. Die Pyramiden stehen genau am Rand zwischen Stadt '
+  text: 'Gizeh aus dem All. Die Pyramiden stehen genau am Rand zwischen Stadt '
       'und Wüste, die Sphinx liegt dicht daneben.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/iss032e009123',
@@ -208,8 +203,7 @@ const _bArchaeo14 = AktenBild(
   datei: 'akten/archaeo_14.webp',
   breite: 1400,
   hoehe: 933,
-  text:
-      'Ein Gletscher im Süden Grönlands. Weit im Nordwesten der Insel liegt '
+  text: 'Ein Gletscher im Süden Grönlands. Weit im Nordwesten der Insel liegt '
       'der Krater unter einem ähnlichen Eispanzer.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000502',
@@ -219,8 +213,7 @@ const _bArchaeo16 = AktenBild(
   datei: 'akten/archaeo_16.webp',
   breite: 946,
   hoehe: 929,
-  text:
-      'Ein Komet auf dem Weg zur Sonne, fotografiert vom Weltraumteleskop '
+  text: 'Ein Komet auf dem Weg zur Sonne, fotografiert vom Weltraumteleskop '
       'Hubble. So ein Körper soll damals zerbrochen sein.',
   herkunft: 'NASA, ESA und Hubble Heritage Team, gemeinfrei',
   url: 'https://images.nasa.gov/details/PIA18153',
@@ -232,8 +225,7 @@ const _bArchaeo17 = AktenBild(
   hoehe: 924,
   text: 'Das größte Bruchstück des Mechanismus im Museum von Athen.',
   herkunft: 'Marsyas, CC BY 2.5, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:NAMA_Machine_d\'Anticyth%C3%A8r'
+  url: 'https://commons.wikimedia.org/wiki/File:NAMA_Machine_d\'Anticyth%C3%A8r'
       'e_1.jpg',
 );
 
@@ -261,8 +253,7 @@ const _bArchaeo22 = AktenBild(
   datei: 'akten/archaeo_22.webp',
   breite: 1400,
   hoehe: 933,
-  text:
-      'Istanbul aus dem All. In der Bildmitte unten liegt die Altstadt mit '
+  text: 'Istanbul aus dem All. In der Bildmitte unten liegt die Altstadt mit '
       'dem Topkapi-Palast, in dem die Karte gefunden wurde.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/iss065e001923',
@@ -272,8 +263,7 @@ const _bArchaeo23 = AktenBild(
   datei: 'akten/archaeo_23.webp',
   breite: 1072,
   hoehe: 1400,
-  text:
-      'Die Küste von Königin-Maud-Land aus dem All, bei einer '
+  text: 'Die Küste von Königin-Maud-Land aus dem All, bei einer '
       'Sonnenfinsternis. Diese Küste wollen manche auf der Karte erkennen.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000610',
@@ -285,8 +275,7 @@ const _bArchaeo25 = AktenBild(
   hoehe: 960,
   text: 'Der Umriss des größten Hauses in L’Anse aux Meadows.',
   herkunft: 'Clinton Pierce, CC BY-SA 3.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:LanseAuxMeadows_LargeBuilding.J'
+  url: 'https://commons.wikimedia.org/wiki/File:LanseAuxMeadows_LargeBuilding.J'
       'PG',
 );
 
@@ -295,11 +284,9 @@ const _bArchaeo26 = AktenBild(
   breite: 833,
   hoehe: 1024,
   text: 'Die Archäologin Anne Stine Ingstad leitete die Grabung.',
-  herkunft:
-      'Smithsonian Institution, ohne bekannte Einschränkungen, Wikimedia '
+  herkunft: 'Smithsonian Institution, ohne bekannte Einschränkungen, Wikimedia '
       'Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Anne_Stine_Moe_Ingstad_(1918-19'
+  url: 'https://commons.wikimedia.org/wiki/File:Anne_Stine_Moe_Ingstad_(1918-19'
       '97)_(5494474208).jpg',
 );
 
@@ -307,8 +294,7 @@ const _bArchaeo28 = AktenBild(
   datei: 'akten/archaeo_28.webp',
   breite: 1400,
   hoehe: 1376,
-  text:
-      'Die Nordspitze Neufundlands aus dem All. Hier liegt das Wikingerdorf '
+  text: 'Die Nordspitze Neufundlands aus dem All. Hier liegt das Wikingerdorf '
       'L’Anse aux Meadows.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/PIA11083',
@@ -326,8 +312,7 @@ const verboteneArchaeologieBereich = AktenBereich(
       'Fachwelt. Manchmal hat sie die besseren Karten. Und manchmal musste '
       'sie sich korrigieren, zum Beispiel bei den Wikingern in Amerika.',
   foto: 'assets/images/tools/ursprung_zeitleiste.webp',
-  hinweis:
-      'Mehr zum Eis des Südpols findest du unter „Versunkene Welten“, den '
+  hinweis: 'Mehr zum Eis des Südpols findest du unter „Versunkene Welten“, den '
       'Mechanismus von Antikythera Zahnrad für Zahnrad unter „Rätsel und '
       'Geräte“. Zu Göbekli Tepe gibt es außerdem einen Beitrag bei den großen '
       'Fragen.',
@@ -336,8 +321,7 @@ const verboteneArchaeologieBereich = AktenBereich(
       id: 'verbotene_archaeologie_cremo',
       titel: 'Cremo, Thompson und der Wissensfilter',
       zeit: 'ab 1993',
-      kurz:
-          'Ein Buch mit 914 Seiten behauptet: Menschen sind viele Millionen '
+      kurz: 'Ein Buch mit 914 Seiten behauptet: Menschen sind viele Millionen '
           'Jahre älter, und die Fachwelt siebt die Belege aus.',
       titelbild: _bArchaeo1,
       erzaehlt:
@@ -468,8 +452,7 @@ const verboteneArchaeologieBereich = AktenBereich(
           name: 'Das Geologenteam von Hueyatlaco',
           rolle: 'Forscher, die an der Fundstelle arbeiteten',
           wann: 'Fachveröffentlichung',
-          text:
-              'Wir, die wir an der Geologie der Gegend von Valsequillo '
+          text: 'Wir, die wir an der Geologie der Gegend von Valsequillo '
               'gearbeitet haben, sind uns schmerzlich bewusst, dass ein so '
               'hohes Alter ein archäologisches Dilemma darstellt.',
           original:
@@ -482,8 +465,7 @@ const verboteneArchaeologieBereich = AktenBereich(
           name: 'Das Geologenteam von Hueyatlaco',
           rolle: 'über das Ergebnis ihrer Messungen',
           wann: 'Fachveröffentlichung',
-          text:
-              'Die hier dargelegten Belege zeigen durchgehend, dass die '
+          text: 'Die hier dargelegten Belege zeigen durchgehend, dass die '
               'Fundstelle Hueyatlaco etwa 250.000 Jahre alt ist.',
           original:
               'The evidence outlined here consistently indicates that the '
@@ -499,8 +481,7 @@ const verboteneArchaeologieBereich = AktenBereich(
         'Wer war vor 23.000 Jahren in New Mexico unterwegs, und wohin '
             'gingen diese Menschen?',
       ],
-      frage:
-          'Glaubst du, dass unbequeme Funde aussortiert werden, aus Absicht '
+      frage: 'Glaubst du, dass unbequeme Funde aussortiert werden, aus Absicht '
           'oder aus Gewohnheit?',
       quellen: [
         _qCremo,
@@ -515,8 +496,7 @@ const verboteneArchaeologieBereich = AktenBereich(
       id: 'verbotene_archaeologie_goebekli',
       titel: 'Göbekli Tepe gegen das alte Lehrbuch',
       zeit: '9600 bis 8200 vor Christus',
-      kurz:
-          'Riesige Steinpfeiler, gebaut von Jägern, lange vor Stadt, Rad und '
+      kurz: 'Riesige Steinpfeiler, gebaut von Jägern, lange vor Stadt, Rad und '
           'Schrift.',
       titelbild: _bArchaeo5,
       erzaehlt:
@@ -648,8 +628,7 @@ const verboteneArchaeologieBereich = AktenBereich(
       id: 'verbotene_archaeologie_sphinx',
       titel: 'Regenspuren an der Sphinx',
       zeit: 'ab 1990',
-      kurz:
-          'Ein Geologe sagt: Diese Rillen stammen vom Wasser. Dann wäre die '
+      kurz: 'Ein Geologe sagt: Diese Rillen stammen vom Wasser. Dann wäre die '
           'Sphinx tausende Jahre älter.',
       titelbild: _bArchaeo9,
       erzaehlt:
@@ -769,8 +748,7 @@ const verboteneArchaeologieBereich = AktenBereich(
           name: 'Robert Schoch',
           rolle: 'Geologe, über die Rinnen an der Sphinx',
           wann: 'eigene Webseite',
-          text:
-              'Ich fand starke Spuren der Abtragung, die nach meinem Schluss '
+          text: 'Ich fand starke Spuren der Abtragung, die nach meinem Schluss '
               'nur durch Regen und abfließendes Wasser entstanden sein '
               'konnten.',
           original:
@@ -782,8 +760,7 @@ const verboteneArchaeologieBereich = AktenBereich(
           name: 'Mark Lehner',
           rolle: 'Ägyptologe, über eine mögliche ältere Kultur',
           wann: 'laut Wikipedia',
-          text:
-              'Nun, es ist nicht unmöglich, aber die Wahrscheinlichkeit ist '
+          text: 'Nun, es ist nicht unmöglich, aber die Wahrscheinlichkeit ist '
               'sehr, sehr gering.',
           original:
               'Well, it\'s not impossible, but it has a very, very low level '
@@ -806,8 +783,7 @@ const verboteneArchaeologieBereich = AktenBereich(
       id: 'verbotene_archaeologie_dryas',
       titel: 'Der Einschlag und die vergessene Kultur',
       zeit: 'vor 12.900 Jahren',
-      kurz:
-          'Wurde eine alte Zivilisation durch einen Himmelskörper '
+      kurz: 'Wurde eine alte Zivilisation durch einen Himmelskörper '
           'ausgelöscht? Graham Hancock sagt ja.',
       titelbild: _bArchaeo13,
       erzaehlt:
@@ -934,15 +910,13 @@ const verboteneArchaeologieBereich = AktenBereich(
           name: 'Graham Hancock',
           rolle: 'Autor, zum Vorwurf der Nähe zu rassistischen Ideen',
           wann: '2022',
-          text:
-              'Das ist ein fadenscheiniger Versuch, mich durch Verknüpfung '
+          text: 'Das ist ein fadenscheiniger Versuch, mich durch Verknüpfung '
               'mit anderen anzuschwärzen.',
           original: 'This is a spurious attempt to smear by association.',
           quelle: _qHancock,
         ),
       ],
-      geld:
-          'Hancock lebt von seinen Büchern und seiner Serie. Das halten ihm '
+      geld: 'Hancock lebt von seinen Büchern und seiner Serie. Das halten ihm '
           'Kritiker vor. Er dreht den Vorwurf um: Archäologen hingen an '
           'Stellen und Fördergeldern und würden darum nur ungern alles neu '
           'denken.',
@@ -961,8 +935,7 @@ const verboteneArchaeologieBereich = AktenBereich(
       id: 'verbotene_archaeologie_antikythera',
       titel: 'Antikythera: das Gerät, das es nicht geben durfte',
       zeit: '2. Jahrhundert vor Christus',
-      kurz:
-          'Ein Klumpen Bronze zeigt, wie falsch wir das Können der Antike '
+      kurz: 'Ein Klumpen Bronze zeigt, wie falsch wir das Können der Antike '
           'einschätzten.',
       titelbild: _bArchaeo17,
       erzaehlt:
@@ -1216,11 +1189,9 @@ const verboteneArchaeologieBereich = AktenBereich(
           name: 'Harold Ohlmeyer',
           rolle: 'Offizier der US-Luftwaffe, Brief an Charles Hapgood',
           wann: '1960',
-          text:
-              'Der untere Teil der Karte stimmt sehr bemerkenswert mit den '
+          text: 'Der untere Teil der Karte stimmt sehr bemerkenswert mit den '
               'Ergebnissen des seismischen Profils überein.',
-          original:
-              'the lower part of the map agrees very remarkably with the '
+          original: 'the lower part of the map agrees very remarkably with the '
               'results of the Seismic profile',
           quelle: _qPiri,
         ),
@@ -1239,8 +1210,7 @@ const verboteneArchaeologieBereich = AktenBereich(
         'Welche rund zwanzig Vorlagen benutzte er, und gibt es eine davon '
             'noch?',
       ],
-      frage:
-          'Siehst du am unteren Rand die Antarktis oder das Ende des '
+      frage: 'Siehst du am unteren Rand die Antarktis oder das Ende des '
           'Pergaments?',
       quellen: [_qPiri],
     ),
@@ -1248,8 +1218,7 @@ const verboteneArchaeologieBereich = AktenBereich(
       id: 'verbotene_archaeologie_vinland',
       titel: 'Wikinger in Amerika: die Ketzerei, die stimmte',
       zeit: 'um 1000',
-      kurz:
-          'Lange belächelt, dann bewiesen. Und mitten hinein platzte eine '
+      kurz: 'Lange belächelt, dann bewiesen. Und mitten hinein platzte eine '
           'gefälschte Karte.',
       titelbild: _bArchaeo25,
       erzaehlt:
@@ -1394,8 +1363,7 @@ const verboteneArchaeologieBereich = AktenBereich(
           quelle: _qYale,
         ),
       ],
-      geld:
-          'Die Karte wechselte für 3.500 Dollar den Besitzer, bevor sie nach '
+      geld: 'Die Karte wechselte für 3.500 Dollar den Besitzer, bevor sie nach '
           'Yale kam. Als vermeintlich echtes Stück galt sie später als '
           'Millionenwert. Die Hügel in Neufundland zeigte George Decker '
           'einfach so.',

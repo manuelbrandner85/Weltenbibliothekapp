@@ -262,8 +262,7 @@ const schattenregierungBereich = AktenBereich(
         datei: 'akten/schatten_1.webp',
         breite: 933,
         hoehe: 1400,
-        text:
-            'Giulio Andreotti. Am 24. Oktober 1990 gab er als '
+        text: 'Giulio Andreotti. Am 24. Oktober 1990 gab er als '
             'Ministerpräsident im Parlament die Existenz von Gladio zu.',
         herkunft: 'alanpm auf Flickr, CC BY 2.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Giulio_Andreotti-1.jpg',
@@ -309,8 +308,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_2.webp',
               breite: 1280,
               hoehe: 839,
-              text:
-                  'Der Bahnhof von Bologna nach dem Anschlag vom 2. August '
+              text: 'Der Bahnhof von Bologna nach dem Anschlag vom 2. August '
                   '1980. Verurteilt wurden Rechtsextremisten. Kritiker fragen '
                   'bis heute nach Mitwissern im Staat.',
               herkunft:
@@ -344,8 +342,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_3.webp',
               breite: 1280,
               hoehe: 720,
-              text:
-                  'Vortrag des Crypto Museum über die geheimen '
+              text: 'Vortrag des Crypto Museum über die geheimen '
                   'Stay-behind-Truppen und ihre Funktechnik, 2015.',
               herkunft: 'Dennis van Zuijlekom, CC BY-SA 2.0, Wikimedia Commons',
               url: 'https://commons.wikimedia.org/wiki/File:Einde.jpg',
@@ -419,8 +416,7 @@ const schattenregierungBereich = AktenBereich(
             'Italienische Regierungen erklärten, eine solche Geheimtruppe '
             'gebe es nicht oder nicht mehr.',
         bestaetigtWann: '24. Oktober 1990',
-        bestaetigt:
-            'Ministerpräsident Andreotti bestätigt vor dem Parlament '
+        bestaetigt: 'Ministerpräsident Andreotti bestätigt vor dem Parlament '
             'Existenz, Zweck und Waffenlager von Gladio.',
         quelle: _glWiki,
       ),
@@ -483,8 +479,7 @@ const schattenregierungBereich = AktenBereich(
         datei: 'akten/schatten_4.webp',
         breite: 1280,
         hoehe: 674,
-        text:
-            'Die frühere Zentrale des Bundesnachrichtendienstes in Pullach. '
+        text: 'Die frühere Zentrale des Bundesnachrichtendienstes in Pullach. '
             'Von hier wurde ab 1956 das deutsche Stay-behind-Netz geführt.',
         herkunft: 'Olaf Kosinsky, CC BY-SA 3.0 de, Wikimedia Commons',
         url:
@@ -514,8 +509,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_5.webp',
               breite: 800,
               hoehe: 514,
-              text:
-                  'Georg August Zinn (Mitte), hier 1967 bei einem Empfang in '
+              text: 'Georg August Zinn (Mitte), hier 1967 bei einem Empfang in '
                   'Bonn. Als hessischer Ministerpräsident machte er den '
                   'Skandal um den Technischen Dienst 1952 im Landtag '
                   'öffentlich.',
@@ -566,8 +560,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_6.webp',
               breite: 1280,
               hoehe: 960,
-              text:
-                  'Inschrift am Denkmal für die Opfer des '
+              text: 'Inschrift am Denkmal für die Opfer des '
                   'Oktoberfestattentats am Haupteingang der Theresienwiese in '
                   'München.',
               herkunft: 'Renardo la vulpo, CC BY-SA 4.0, Wikimedia Commons',
@@ -616,15 +609,13 @@ const schattenregierungBereich = AktenBereich(
           rolle:
               'Ministerpräsident von Hessen, zur Freilassung der Verdächtigen',
           wann: 'Oktober 1952',
-          text:
-              'Die einzige rechtliche Erklärung für diese Entlassungen kann '
+          text: 'Die einzige rechtliche Erklärung für diese Entlassungen kann '
               'für uns nur sein, daß die Leute in Karlsruhe erklärt haben, '
               'daß sie im amerikanischen Auftrag tätig waren.',
           quelle: _deStay,
         ),
       ],
-      geld:
-          'Rund 50.000 Mark im Monat bekam der Technische Dienst Anfang der '
+      geld: 'Rund 50.000 Mark im Monat bekam der Technische Dienst Anfang der '
           '1950er Jahre aus amerikanischen Kassen. Für die 35 Jahre unter dem '
           'BND nennt die Bundesregierung keine Summe. Sie schrieb, die Kosten '
           'seien nicht mehr zu ermitteln.',
@@ -679,8 +670,7 @@ const schattenregierungBereich = AktenBereich(
         datei: 'akten/schatten_7.webp',
         breite: 1280,
         hoehe: 1024,
-        text:
-            'Ein Flugzeug vom Typ E-4. Von hier aus könnte der US-Präsident '
+        text: 'Ein Flugzeug vom Typ E-4. Von hier aus könnte der US-Präsident '
             'auch nach einem Atomangriff noch Befehle geben.',
         herkunft: 'Ernie Stone, U.S. Air Force, gemeinfrei, Wikimedia Commons',
         url:
@@ -709,8 +699,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_8.webp',
               breite: 1280,
               hoehe: 853,
-              text:
-                  'Vizepräsident Dick Cheney am 11. September 2001 im Bunker '
+              text: 'Vizepräsident Dick Cheney am 11. September 2001 im Bunker '
                   'unter dem Weißen Haus. An diesem Tag wurden die '
                   'Notfallpläne zum ersten Mal wirklich ausgelöst.',
               herkunft: 'Weißes Haus, gemeinfrei, Wikimedia Commons',
@@ -741,8 +730,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/geleugnet_11.webp',
               breite: 1280,
               hoehe: 1277,
-              text:
-                  'Präsident Reagan bei seiner Fernsehansprache zur '
+              text: 'Präsident Reagan bei seiner Fernsehansprache zur '
                   'Iran-Contra-Affäre am 4. März 1987.',
               herkunft:
                   'Fotostab des Weißen Hauses, gemeinfrei, Wikimedia Commons',
@@ -774,8 +762,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_10.webp',
               breite: 1280,
               hoehe: 853,
-              text:
-                  'Präsident Bush mit seinem Nationalen Sicherheitsrat im '
+              text: 'Präsident Bush mit seinem Nationalen Sicherheitsrat im '
                   'Bunker unter dem Weißen Haus, 11. September 2001.',
               herkunft: 'Eric Draper, gemeinfrei, Wikimedia Commons',
               url:
@@ -815,8 +802,7 @@ const schattenregierungBereich = AktenBereich(
           name: 'Daniel Inouye',
           rolle: 'Senator, Vorsitzender im Iran-Contra-Ausschuss',
           wann: 'Juli 1987',
-          text:
-              'Ich glaube, diese Frage berührt einen hoch sensiblen und '
+          text: 'Ich glaube, diese Frage berührt einen hoch sensiblen und '
               'geheimen Bereich. Darf ich Sie bitten, das nicht anzusprechen?',
           original:
               'I believe that question touches upon a highly sensitive and '
@@ -885,8 +871,7 @@ const schattenregierungBereich = AktenBereich(
         datei: 'akten/schatten_11.webp',
         breite: 1280,
         hoehe: 853,
-        text:
-            'Oliver North, Offizier der Marineinfanterie und Mitarbeiter im '
+        text: 'Oliver North, Offizier der Marineinfanterie und Mitarbeiter im '
             'Weißen Haus, hier Jahre später als Fernsehmoderator. Sein Netz '
             'nannten die Beteiligten „The Enterprise“.',
         herkunft:
@@ -918,8 +903,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_12.webp',
               breite: 1160,
               hoehe: 792,
-              text:
-                  'Contra-Kämpfer der Gruppe ARDE im Südosten Nicaraguas, '
+              text: 'Contra-Kämpfer der Gruppe ARDE im Südosten Nicaraguas, '
                   '1987.',
               herkunft: 'Tiomono, CC BY-SA 3.0, Wikimedia Commons',
               url:
@@ -1016,8 +1000,7 @@ const schattenregierungBereich = AktenBereich(
           name: 'Ronald Reagan',
           rolle: 'US-Präsident, Fernsehansprache',
           wann: '4. März 1987',
-          text:
-              'Mein Herz und meine besten Absichten sagen mir noch immer, '
+          text: 'Mein Herz und meine besten Absichten sagen mir noch immer, '
               'dass das stimmt. Aber die Tatsachen und die Beweise sagen mir, '
               'dass es nicht so ist.',
           original:
@@ -1059,8 +1042,7 @@ const schattenregierungBereich = AktenBereich(
       zeit: '1972 bis 1991',
       kurz: 'Diktatoren, Drogengeld und Geheimdienste',
       frage: 'Warum griff so lange niemand ein?',
-      erzaehlt:
-          'Panamas Diktator Manuel Noriega hatte dort Konten, das '
+      erzaehlt: 'Panamas Diktator Manuel Noriega hatte dort Konten, das '
           'Medellín-Kartell auch, dazu Waffenhändler und die Terrorgruppe von '
           'Abu Nidal. Wer Geld verstecken wollte, ging zur Bank of Credit and '
           'Commerce International, kurz BCCI. In 73 Ländern gab es Filialen. '
@@ -1095,8 +1077,7 @@ const schattenregierungBereich = AktenBereich(
         datei: 'akten/schatten_14.webp',
         breite: 1280,
         hoehe: 870,
-        text:
-            'Clark Clifford (links) 1968 mit Außenminister Dean Rusk. Später '
+        text: 'Clark Clifford (links) 1968 mit Außenminister Dean Rusk. Später '
             'führte er die Washingtoner Bank, die heimlich der BCCI gehörte.',
         herkunft: 'Yoichi Okamoto, gemeinfrei, Wikimedia Commons',
         url:
@@ -1174,8 +1155,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_16.webp',
               breite: 1076,
               hoehe: 1400,
-              text:
-                  'Robert Morgenthau, Staatsanwalt von Manhattan. Er sprach '
+              text: 'Robert Morgenthau, Staatsanwalt von Manhattan. Er sprach '
                   'vom größten Bankbetrug der Finanzgeschichte.',
               herkunft: 'David Shankbone, CC BY 3.0, Wikimedia Commons',
               url:
@@ -1215,19 +1195,16 @@ const schattenregierungBereich = AktenBereich(
           name: 'Richard Kerr',
           rolle: 'amtierender Chef der CIA, Aussage vor dem Senat',
           wann: '25. Oktober 1991',
-          text:
-              'Als Geheimdienstmann seit 30 Jahren fällt es mir schwer, in '
+          text: 'Als Geheimdienstmann seit 30 Jahren fällt es mir schwer, in '
               'einer offenen Anhörung über Geheimdienste, ihre Quellen und '
               'ihre Methoden zu sprechen.',
-          original:
-              'As an intelligence officer for 30 years, I find myself a '
+          original: 'As an intelligence officer for 30 years, I find myself a '
               'little reluctant in an open hearing to talk about '
               'intelligence, intelligence sources, and intelligence methods',
           quelle: _bcIn,
         ),
       ],
-      geld:
-          'Die Bilanz wies über 20 Milliarden Dollar aus. In den USA wurden '
+      geld: 'Die Bilanz wies über 20 Milliarden Dollar aus. In den USA wurden '
           '550 Millionen Dollar eingezogen. Die Abwickler holten in '
           'jahrelanger Arbeit rund 75 Prozent der verlorenen Einlagen zurück. '
           'Die Wirtschaftsprüfer der Bank zahlten 1998 in einem Vergleich 175 '
@@ -1283,8 +1260,7 @@ const schattenregierungBereich = AktenBereich(
         datei: 'akten/schatten_17.webp',
         breite: 1280,
         hoehe: 869,
-        text:
-            'Senator Frank Church, hier 1977 mit Präsident Jimmy Carter. '
+        text: 'Senator Frank Church, hier 1977 mit Präsident Jimmy Carter. '
             'Unter seiner Leitung untersuchte der US-Senat 1975 und 1976 die '
             'Geheimdienste.',
         herkunft: 'Unbekannter Fotograf, gemeinfrei, Wikimedia Commons',
@@ -1313,8 +1289,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_18.webp',
               breite: 1280,
               hoehe: 998,
-              text:
-                  'Das Hauptquartier der NSA in Fort Meade. Der Dienst wurde '
+              text: 'Das Hauptquartier der NSA in Fort Meade. Der Dienst wurde '
                   'durch den Ausschuss erst vielen Bürgern bekannt.',
               herkunft:
                   'National Security Agency, gemeinfrei, Wikimedia Commons',
@@ -1364,8 +1339,7 @@ const schattenregierungBereich = AktenBereich(
               datei: 'akten/schatten_19.webp',
               breite: 1280,
               hoehe: 856,
-              text:
-                  'CIA-Chef William Colby (rechts) mit Vizepräsident Nelson '
+              text: 'CIA-Chef William Colby (rechts) mit Vizepräsident Nelson '
                   'Rockefeller und Brent Scowcroft im Weißen Haus, 1975.',
               herkunft: 'David Hume Kennerly, gemeinfrei, Wikimedia Commons',
               url:
@@ -1415,8 +1389,7 @@ const schattenregierungBereich = AktenBereich(
           name: 'Frank Church',
           rolle: 'Senator, in derselben Sendung',
           wann: '17. August 1975',
-          text:
-              'Ich möchte nicht erleben, dass dieses Land jemals über diese '
+          text: 'Ich möchte nicht erleben, dass dieses Land jemals über diese '
               'Brücke geht.',
           original:
               'I don\'t want to see this country ever go across the bridge.',

@@ -140,13 +140,11 @@ const elitentreffenBereich = AktenBereich(
   id: 'elitentreffen',
   titel: 'Treffen der Mächtigen',
   kurz: 'Wer sich hinter verschlossenen Türen trifft',
-  einleitung:
-      'Ein Hotel in Holland, ein Bergdorf in der Schweiz, ein Wald in '
+  einleitung: 'Ein Hotel in Holland, ein Bergdorf in der Schweiz, ein Wald in '
       'Kalifornien: Hier liest du, wer sich dort trifft, was die Kritiker '
       'vermuten und was die Veranstalter selbst dazu sagen.',
   foto: 'assets/images/tools/vorhang_lobby.webp',
-  hinweis:
-      'Kurze Einführungen zu Bilderberg und Davos findest du auch bei den '
+  hinweis: 'Kurze Einführungen zu Bilderberg und Davos findest du auch bei den '
       'erklärten Netzwerken und im Aktenschrank. Geheimbünde haben einen '
       'eigenen Bereich.',
   themen: [
@@ -193,8 +191,7 @@ const elitentreffenBereich = AktenBereich(
         datei: 'artikel/mat_026.webp',
         breite: 1216,
         hoehe: 745,
-        text:
-            'Das Hotel De Bilderberg in Oosterbeek, Niederlande. Hier fand '
+        text: 'Das Hotel De Bilderberg in Oosterbeek, Niederlande. Hier fand '
             '1954 das erste Treffen statt.',
         herkunft: 'Michiel1972, CC BY-SA 4.0, Wikimedia Commons',
         url:
@@ -223,8 +220,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_2.webp',
               breite: 960,
               hoehe: 704,
-              text:
-                  'Józef Retinger auf einer Aufnahme ohne Datum. Der '
+              text: 'Józef Retinger auf einer Aufnahme ohne Datum. Der '
                   'polnische Politiker hatte die Idee zu den Treffen.',
               herkunft:
                   'Archiv Aleksander Janta, gemeinfrei, Wikimedia Commons',
@@ -234,8 +230,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_3.webp',
               breite: 1118,
               hoehe: 1400,
-              text:
-                  'Prinz Bernhard der Niederlande, erster Vorsitzender von '
+              text: 'Prinz Bernhard der Niederlande, erster Vorsitzender von '
                   'Bilderberg.',
               herkunft:
                   'Rob Mieremet for Anefo, CC BY-SA 3.0 nl, Wikimedia Commons',
@@ -285,8 +280,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_4.webp',
               breite: 1024,
               hoehe: 683,
-              text:
-                  'Polizei an der Zufahrt zum Tagungshotel beim '
+              text: 'Polizei an der Zufahrt zum Tagungshotel beim '
                   'Bilderberg-Treffen 2012 in Chantilly, Virginia.',
               herkunft: 'Mark Taylor, CC BY 2.0, Flickr',
               url: 'https://www.flickr.com/photos/n3tel/7332498480/',
@@ -326,17 +320,14 @@ const elitentreffenBereich = AktenBereich(
           name: 'Denis Healey',
           rolle: 'Mitgründer, 30 Jahre im Lenkungsausschuss',
           wann: '2001',
-          text:
-              'Zu sagen, wir hätten eine Weltregierung angestrebt, ist '
+          text: 'Zu sagen, wir hätten eine Weltregierung angestrebt, ist '
               'übertrieben, aber nicht völlig unfair.',
-          original:
-              'To say we were striving for a one-world government is '
+          original: 'To say we were striving for a one-world government is '
               'exaggerated, but not wholly unfair.',
           quelle: _biWiki,
         ),
       ],
-      geld:
-          'Die Ford-Stiftung gab 1957 rund 30.000 Dollar und zahlte auch für '
+      geld: 'Die Ford-Stiftung gab 1957 rund 30.000 Dollar und zahlte auch für '
           'die Treffen 1959 und 1963 mit. Die Europäische Bewegung, aus der '
           'Retinger kam, erhielt über ein US-Komitee rund eine Million Dollar '
           'im Jahr, vor allem von der CIA.',
@@ -389,8 +380,7 @@ const elitentreffenBereich = AktenBereich(
         datei: 'akten/eliten_5.webp',
         breite: 1024,
         hoehe: 768,
-        text:
-            'Davos in den Schweizer Alpen. Einmal im Jahr wird der Ort zur '
+        text: 'Davos in den Schweizer Alpen. Einmal im Jahr wird der Ort zur '
             'Hochsicherheitszone.',
         herkunft: 'Flyout, CC BY-SA 3.0, Wikimedia Commons',
         url: 'https://commons.wikimedia.org/wiki/File:Luftbild_Davos.jpg',
@@ -417,8 +407,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_6.webp',
               breite: 683,
               hoehe: 1024,
-              text:
-                  'Klaus Schwab, Gründer des Weltwirtschaftsforums, beim '
+              text: 'Klaus Schwab, Gründer des Weltwirtschaftsforums, beim '
                   'Jahrestreffen 2011.',
               herkunft: 'World Economic Forum, CC BY-SA 2.0, Flickr',
               url:
@@ -466,8 +455,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_7.webp',
               breite: 1280,
               hoehe: 905,
-              text:
-                  'Der Hauptsitz des Weltwirtschaftsforums in Cologny bei '
+              text: 'Der Hauptsitz des Weltwirtschaftsforums in Cologny bei '
                   'Genf.',
               herkunft: 'Alexey M., CC BY-SA 4.0, Wikimedia Commons',
               url:
@@ -508,8 +496,7 @@ const elitentreffenBereich = AktenBereich(
               'Kontakte zu Jeffrey Epstein.',
         ),
       ],
-      geld:
-          'Ein strategischer Partner zahlte 2014 bis zu 600.000 Franken im '
+      geld: 'Ein strategischer Partner zahlte 2014 bis zu 600.000 Franken im '
           'Jahr. Den Schweizer Bund kostete die Sicherheit 2018 rund 39 '
           'Millionen Franken.',
       offen: [
@@ -562,8 +549,7 @@ const elitentreffenBereich = AktenBereich(
         datei: 'akten/eliten_8.webp',
         breite: 1148,
         hoehe: 812,
-        text:
-            'Mitglieder des Bohemian Club bei einem Frühlingstreffen im '
+        text: 'Mitglieder des Bohemian Club bei einem Frühlingstreffen im '
             'Mammutwald.',
         herkunft: 'Brianhama, CC BY-SA 4.0, Wikimedia Commons',
         url:
@@ -626,8 +612,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_11.webp',
               breite: 1024,
               hoehe: 767,
-              text:
-                  'Der Bohemian Grove von oben. Zwischen den Mammutbäumen '
+              text: 'Der Bohemian Grove von oben. Zwischen den Mammutbäumen '
                   'sind einzelne Dächer zu erkennen.',
               herkunft: 'Brianhama, CC BY-SA 4.0, Wikimedia Commons',
               url:
@@ -637,8 +622,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_12.webp',
               breite: 1120,
               hoehe: 1400,
-              text:
-                  'Der frühere US-Präsident Herbert Hoover, 1958. In seinem '
+              text: 'Der frühere US-Präsident Herbert Hoover, 1958. In seinem '
                   'Lager lernten sich Eisenhower und Nixon 1950 kennen.',
               herkunft: 'Herbert Hoover Presidential Library, gemeinfrei',
               url:
@@ -743,8 +727,7 @@ const elitentreffenBereich = AktenBereich(
         datei: 'akten/eliten_13.webp',
         breite: 1072,
         hoehe: 1400,
-        text:
-            'David Rockefeller 1984. Der Bankier gründete die Trilaterale '
+        text: 'David Rockefeller 1984. Der Bankier gründete die Trilaterale '
             'Kommission.',
         herkunft: 'Bernard Gotfryd, gemeinfrei, Wikimedia Commons',
         url:
@@ -772,8 +755,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_14.webp',
               breite: 1280,
               hoehe: 852,
-              text:
-                  'Zbigniew Brzezinski, erster Direktor der Kommission, beim '
+              text: 'Zbigniew Brzezinski, erster Direktor der Kommission, beim '
                   'Schach mit Menachem Begin in Camp David 1978.',
               herkunft:
                   'Unbekannter Fotograf, Weißes Haus, gemeinfrei, Wikimedia '
@@ -805,8 +787,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_15.webp',
               breite: 1024,
               hoehe: 721,
-              text:
-                  'Samuel Huntington. Er schrieb den Teil über die USA im '
+              text: 'Samuel Huntington. Er schrieb den Teil über die USA im '
                   'Bericht von 1975.',
               herkunft: 'World Economic Forum, CC BY-SA 2.0, Flickr',
               url:
@@ -835,8 +816,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_16.webp',
               breite: 960,
               hoehe: 1400,
-              text:
-                  'Außenminister Cyrus Vance und Sicherheitsberater Zbigniew '
+              text: 'Außenminister Cyrus Vance und Sicherheitsberater Zbigniew '
                   'Brzezinski, 1977. Beide kamen wie Präsident Carter aus der '
                   'Kommission.',
               herkunft: 'Unbekannter Fotograf, gemeinfrei, Wikimedia Commons',
@@ -873,11 +853,9 @@ const elitentreffenBereich = AktenBereich(
           name: 'Samuel Huntington',
           rolle: 'Professor in Harvard, Bericht an die Kommission',
           wann: '1975',
-          text:
-              'Nötig ist stattdessen ein größeres Maß an Mäßigung in der '
+          text: 'Nötig ist stattdessen ein größeres Maß an Mäßigung in der '
               'Demokratie.',
-          original:
-              'Needed, instead, is a greater degree of moderation in '
+          original: 'Needed, instead, is a greater degree of moderation in '
               'democracy.',
           quelle: _trBuch,
         ),
@@ -885,11 +863,9 @@ const elitentreffenBereich = AktenBereich(
           name: 'Barry Goldwater',
           rolle: 'Senator, in seinem Buch „With No Apologies“',
           wann: '1980',
-          text:
-              'Ein geschickter, abgestimmter Versuch, die vier Zentren der '
+          text: 'Ein geschickter, abgestimmter Versuch, die vier Zentren der '
               'Macht zu übernehmen und zu bündeln.',
-          original:
-              'a skillful, coordinated effort to seize control and '
+          original: 'a skillful, coordinated effort to seize control and '
               'consolidate the four centers of power',
           quelle: _trWiki,
         ),
@@ -944,8 +920,7 @@ const elitentreffenBereich = AktenBereich(
         datei: 'artikel/mat_027.webp',
         breite: 1216,
         hoehe: 912,
-        text:
-            'Das Harold Pratt House an der Park Avenue in New York, Sitz des '
+        text: 'Das Harold Pratt House an der Park Avenue in New York, Sitz des '
             'Council on Foreign Relations.',
         herkunft: 'Gryffindor, CC BY-SA 3.0, Wikimedia Commons',
         url:
@@ -973,8 +948,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_18.webp',
               breite: 696,
               hoehe: 1024,
-              text:
-                  'Edward M. House, Berater von Präsident Wilson. Er stellte '
+              text: 'Edward M. House, Berater von Präsident Wilson. Er stellte '
                   '1917 die Gruppe „The Inquiry“ zusammen.',
               herkunft: 'Bain News Service, gemeinfrei, Library of Congress',
               url: 'https://www.loc.gov/pictures/item/2014700618/',
@@ -1003,8 +977,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_19.webp',
               breite: 1024,
               hoehe: 810,
-              text:
-                  'Der Geograf Isaiah Bowman (Mitte) 1939 mit Außenminister '
+              text: 'Der Geograf Isaiah Bowman (Mitte) 1939 mit Außenminister '
                   'Cordell Hull (links) und Sumner Welles. Er leitete eine '
                   'Arbeitsgruppe der Kriegs- und Friedensstudien.',
               herkunft: 'Harris & Ewing, gemeinfrei, Library of Congress',
@@ -1052,8 +1025,7 @@ const elitentreffenBereich = AktenBereich(
           'Shoup und Minter veröffentlichen ihre kritische Studie.',
         ),
       ],
-      geld:
-          'Nach eigenen Angaben stammen 29 Prozent der Einnahmen aus dem '
+      geld: 'Nach eigenen Angaben stammen 29 Prozent der Einnahmen aus dem '
           'Vermögen, 18 Prozent aus Spenden und 7 Prozent aus Beiträgen von '
           'Firmen. Die geheimen Kriegsstudien bezahlte die '
           'Rockefeller-Stiftung.',
@@ -1137,11 +1109,9 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_21.webp',
               breite: 900,
               hoehe: 1400,
-              text:
-                  'Antoine Pinay 1952, damals französischer Regierungschef. '
+              text: 'Antoine Pinay 1952, damals französischer Regierungschef. '
                   'Nach ihm hieß der Kreis zuerst Cercle Pinay.',
-              herkunft:
-                  'Unbekannter Fotograf (Central Press), gemeinfrei, '
+              herkunft: 'Unbekannter Fotograf (Central Press), gemeinfrei, '
                   'Wikimedia Commons',
               url:
                   'https://commons.wikimedia.org/wiki/File:Antoine_Pinay_1952.jpg',
@@ -1150,8 +1120,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_22.webp',
               breite: 1280,
               hoehe: 1286,
-              text:
-                  'Franz Josef Strauß (mit verschränkten Armen) 1963 bei '
+              text: 'Franz Josef Strauß (mit verschränkten Armen) 1963 bei '
                   'einem Besuch in Israel. Der CSU-Chef gehörte zum Umfeld '
                   'des Kreises.',
               herkunft: 'Boris Carmi, CC BY 4.0, Wikimedia Commons',
@@ -1202,8 +1171,7 @@ const elitentreffenBereich = AktenBereich(
               datei: 'akten/eliten_23.webp',
               breite: 1050,
               hoehe: 1400,
-              text:
-                  'Der frühere britische Minister Rory Stewart. Er war 2013 '
+              text: 'Der frühere britische Minister Rory Stewart. Er war 2013 '
                   'bis 2014 Vorsitzender von Le Cercle.',
               herkunft: 'Chris McAndrew, CC BY 3.0, Wikimedia Commons',
               url:
@@ -1249,8 +1217,7 @@ const elitentreffenBereich = AktenBereich(
           quelle: _ceEn,
         ),
       ],
-      geld:
-          'Am Anfang zahlte der italienische Unternehmer Carlo Pesenti. Der '
+      geld: 'Am Anfang zahlte der italienische Unternehmer Carlo Pesenti. Der '
           'britische Politiker Alan Clark schrieb in seinem Tagebuch, das '
           'Geld komme von der CIA. Der Club hat sich dazu nie geäußert.',
       offen: [

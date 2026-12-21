@@ -140,14 +140,12 @@ const geheimtechnikBereich = AktenBereich(
   id: 'geheimtechnik',
   titel: 'Geheimtechnik',
   kurz: 'Was gebaut wurde, bevor es jemand wissen durfte',
-  einleitung:
-      'Schwarze Kassen, versiegelte Patente, unsichtbare Flugzeuge und '
+  einleitung: 'Schwarze Kassen, versiegelte Patente, unsichtbare Flugzeuge und '
       'Maschinen gegen die Schwerkraft: Hier liest du, was im Verborgenen '
       'gebaut wurde, was Erfinder behaupten und was Akten und Messungen dazu '
       'sagen.',
   foto: 'assets/images/tools/materie_fluege.webp',
-  hinweis:
-      'Die Anlage HAARP ist hier als Technik beschrieben. Echte '
+  hinweis: 'Die Anlage HAARP ist hier als Technik beschrieben. Echte '
       'Wetterprogramme des Militärs wie Popeye findest du bei den geheimen '
       'Orten, Nikola Tesla und das Wasserauto von Stan Meyer im Bereich Tesla.',
   themen: [
@@ -224,8 +222,7 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_2.webp',
               breite: 1280,
               hoehe: 960,
-              text:
-                  'Gebäude des Patentamts der USA in Alexandria, Virginia. '
+              text: 'Gebäude des Patentamts der USA in Alexandria, Virginia. '
                   'Hier wird entschieden, welche Anmeldung geheim bleibt.',
               herkunft: 'עדירל, CC BY-SA 3.0, Wikimedia Commons',
               url: 'https://commons.wikimedia.org/wiki/File:USPTO3999.JPG',
@@ -254,12 +251,10 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_3.webp',
               breite: 1280,
               hoehe: 853,
-              text:
-                  'Das riesige Rechenzentrum der NSA in Utah. Snowdens '
+              text: 'Das riesige Rechenzentrum der NSA in Utah. Snowdens '
                   'Unterlagen zeigten erstmals, wie das Geld auf die Dienste '
                   'verteilt ist.',
-              herkunft:
-                  'Parker Higgins, Electronic Frontier Foundation, CC0, '
+              herkunft: 'Parker Higgins, Electronic Frontier Foundation, CC0, '
                   'Wikimedia Commons',
               url:
                   'https://commons.wikimedia.org/wiki/File:EFF_photograph_of_NSA\'s_Utah_Data_Center.jpg',
@@ -312,8 +307,7 @@ const geheimtechnikBereich = AktenBereich(
           '6.653 Geheimhaltungsbefehle auf Erfindungen sind in Kraft.',
         ),
       ],
-      geld:
-          '2025 bewilligten die USA 73,3 Milliarden Dollar für das nationale '
+      geld: '2025 bewilligten die USA 73,3 Milliarden Dollar für das nationale '
           'und 27,8 Milliarden für das militärische Geheimdienstprogramm. '
           'Geheime Waffenprojekte kommen noch dazu.',
       offen: [
@@ -329,8 +323,7 @@ const geheimtechnikBereich = AktenBereich(
       zeit: '1955 bis 1990',
       kurz: 'Das Militär schwieg, die Zeugen sahen Lichter',
       frage: 'Was flog da wirklich über Nevada?',
-      erzaehlt:
-          'Menschen in Nevada, Kalifornien und im Grenzland zu Kanada '
+      erzaehlt: 'Menschen in Nevada, Kalifornien und im Grenzland zu Kanada '
           'meldeten jahrzehntelang Dinge am Himmel, die es nicht geben '
           'durfte. Silberne Punkte in unmöglicher Höhe, kantige schwarze '
           'Schatten ohne Geräusch, orange Leuchten in der Dämmerung. Wer '
@@ -366,8 +359,7 @@ const geheimtechnikBereich = AktenBereich(
         datei: 'akten/geheimtechnik_4.webp',
         breite: 1280,
         hoehe: 850,
-        text:
-            'Eine F-117 von vorn. Sieben Jahre lang flog das '
+        text: 'Eine F-117 von vorn. Sieben Jahre lang flog das '
             'Tarnkappenflugzeug, ohne dass die Luftwaffe seine Existenz zugab.',
         herkunft:
             'SSGT Jason Colbert, U.S. Air Force, gemeinfrei, Wikimedia Commons',
@@ -395,8 +387,7 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_5.webp',
               breite: 1280,
               hoehe: 855,
-              text:
-                  'Eine U-2. In den 1950er Jahren flog sie höher als jedes '
+              text: 'Eine U-2. In den 1950er Jahren flog sie höher als jedes '
                   'andere Flugzeug und wurde oft für etwas Unerklärliches '
                   'gehalten.',
               herkunft:
@@ -428,8 +419,7 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_6.webp',
               breite: 1280,
               hoehe: 829,
-              text:
-                  'Das Versuchsflugzeug Have Blue. Es flog 1977 zum ersten '
+              text: 'Das Versuchsflugzeug Have Blue. Es flog 1977 zum ersten '
                   'Mal und bewies, dass eckige Flächen Radarstrahlen ablenken.',
               herkunft: 'Unbekannter Fotograf, gemeinfrei, Wikimedia Commons',
               url:
@@ -458,8 +448,7 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_7.webp',
               breite: 1280,
               hoehe: 960,
-              text:
-                  'Warnschild am Rand des Sperrgebiets um den Groom Lake, '
+              text: 'Warnschild am Rand des Sperrgebiets um den Groom Lake, '
                   'bekannt als Area 51.',
               herkunft: 'X51, CC BY-SA 3.0, Wikimedia Commons',
               url:
@@ -506,19 +495,16 @@ const geheimtechnikBereich = AktenBereich(
           rolle:
               'Historiker des Nationalen Aufklärungsamtes, Studie für die CIA',
           wann: '1997',
-          text:
-              'Das brachte die Luftwaffe dazu, der Öffentlichkeit gegenüber '
+          text: 'Das brachte die Luftwaffe dazu, der Öffentlichkeit gegenüber '
               'irreführende und täuschende Erklärungen abzugeben.',
-          original:
-              'This led the Air Force to make misleading and deceptive '
+          original: 'This led the Air Force to make misleading and deceptive '
               'statements to the public',
           quelle: _stHai,
         ),
       ],
       wende: AktenWende(
         geleugnetWann: 'bis 1988',
-        geleugnet:
-            'Die Luftwaffe wies Berichte über ein Tarnkappenflugzeug '
+        geleugnet: 'Die Luftwaffe wies Berichte über ein Tarnkappenflugzeug '
             'jahrelang zurück oder schwieg dazu.',
         bestaetigtWann: '10. November 1988',
         bestaetigt:
@@ -576,8 +562,7 @@ const geheimtechnikBereich = AktenBereich(
         datei: 'akten/geheimtechnik_8.webp',
         breite: 1280,
         hoehe: 853,
-        text:
-            'Ein gekühlter Supraleiter schwebt über einer Schiene aus '
+        text: 'Ein gekühlter Supraleiter schwebt über einer Schiene aus '
             'Magneten. Dieser Effekt ist gut verstanden. Podkletnov '
             'behauptete mehr.',
         herkunft: 'Henry Mühlpfordt, CC BY-SA 3.0, Wikimedia Commons',
@@ -657,8 +642,7 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_16.webp',
               breite: 1400,
               hoehe: 933,
-              text:
-                  'Das Marshall-Raumfahrtzentrum der NASA in Huntsville, '
+              text: 'Das Marshall-Raumfahrtzentrum der NASA in Huntsville, '
                   'Alabama. Hier prüften Forscher, ob sich Schwerkraft '
                   'abschirmen lässt.',
               herkunft: 'NASA / Charles Beason, gemeinfrei',
@@ -702,8 +686,7 @@ const geheimtechnikBereich = AktenBereich(
           name: 'Jewgeni Podkletnov',
           rolle: 'Materialforscher, im Gespräch mit Wired',
           wann: '1998',
-          text:
-              'Wir stellten fest, dass jeder Gegenstand über der Scheibe '
+          text: 'Wir stellten fest, dass jeder Gegenstand über der Scheibe '
               'etwas von seinem Gewicht verlor.',
           original:
               'We found that any object above the disc lost some of its weight',
@@ -713,15 +696,13 @@ const geheimtechnikBereich = AktenBereich(
           name: 'John Cramer',
           rolle: 'Physiker, im selben Artikel',
           wann: '1998',
-          text:
-              'Ich glaube nicht, dass er ein Schild gegen die Schwerkraft '
+          text: 'Ich glaube nicht, dass er ein Schild gegen die Schwerkraft '
               'entdeckt hat.',
           original: 'I don\'t believe he has discovered a shield for gravity',
           quelle: _agWired,
         ),
       ],
-      geld:
-          '448.970 Dollar zahlte das US-Verteidigungsministerium 2001 an die '
+      geld: '448.970 Dollar zahlte das US-Verteidigungsministerium 2001 an die '
           'Firma von Ning Li. Ein Abschlussbericht ist nicht öffentlich.',
       offen: [
         'Was kam bei der bezahlten Forschung von Ning Li heraus?',
@@ -859,11 +840,9 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_12.webp',
               breite: 1280,
               hoehe: 834,
-              text:
-                  'Polarlicht über Alaska. Über dieser Landschaft untersucht '
+              text: 'Polarlicht über Alaska. Über dieser Landschaft untersucht '
                   'HAARP die elektrisch geladene obere Luft.',
-              herkunft:
-                  'Joshua Strang, U.S. Air Force, gemeinfrei, Wikimedia '
+              herkunft: 'Joshua Strang, U.S. Air Force, gemeinfrei, Wikimedia '
                   'Commons',
               url:
                   'https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg',
@@ -903,8 +882,7 @@ const geheimtechnikBereich = AktenBereich(
           name: 'Bernard Eastlund',
           rolle: 'Physiker, in seinem Patent',
           wann: '1987',
-          text:
-              'Eine Veränderung des Wetters ist möglich, zum Beispiel durch '
+          text: 'Eine Veränderung des Wetters ist möglich, zum Beispiel durch '
               'veränderte Windmuster in der oberen Atmosphäre.',
           original:
               'Weather modification is possible by, for example, altering '
@@ -912,8 +890,7 @@ const geheimtechnikBereich = AktenBereich(
           quelle: _haPat,
         ),
       ],
-      geld:
-          'Rund 250 Millionen Dollar an Steuergeld flossen bis 2008 in Bau '
+      geld: 'Rund 250 Millionen Dollar an Steuergeld flossen bis 2008 in Bau '
           'und Betrieb der Anlage.',
       offen: [
         'Welche Versuche liefen in den Jahren, als das Militär allein '
@@ -966,8 +943,7 @@ const geheimtechnikBereich = AktenBereich(
         datei: 'akten/geheimtechnik_13.webp',
         breite: 1024,
         hoehe: 683,
-        text:
-            'Die US-Botschaft in Havanna. Hier meldeten sich Ende 2016 die '
+        text: 'Die US-Botschaft in Havanna. Hier meldeten sich Ende 2016 die '
             'ersten Betroffenen.',
         herkunft: 'U.S. Department of State, gemeinfrei, Flickr',
         url: 'https://www.flickr.com/photos/statephotos/25998479275/',
@@ -996,8 +972,7 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_14.webp',
               breite: 1280,
               hoehe: 745,
-              text:
-                  'Das alte Gebäude der US-Botschaft in Moskau. Von 1953 bis '
+              text: 'Das alte Gebäude der US-Botschaft in Moskau. Von 1953 bis '
                   '1976 lag es im Strahl schwacher Mikrowellen.',
               herkunft: 'NVO, CC BY-SA 3.0, Wikimedia Commons',
               url:
@@ -1027,8 +1002,7 @@ const geheimtechnikBereich = AktenBereich(
               datei: 'akten/geheimtechnik_15.webp',
               breite: 1280,
               hoehe: 897,
-              text:
-                  'Das Active Denial System der US-Armee. Seine '
+              text: 'Das Active Denial System der US-Armee. Seine '
                   'Millimeterwellen erzeugen auf der Haut ein Hitzegefühl, '
                   'das Menschen zur Flucht bringt.',
               herkunft: 'U.S. Air Force, gemeinfrei, Wikimedia Commons',

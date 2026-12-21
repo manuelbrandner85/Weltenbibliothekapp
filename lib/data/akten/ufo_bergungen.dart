@@ -144,12 +144,10 @@ const _bUfob1 = AktenBild(
   datei: 'akten/ufob_1.webp',
   breite: 1280,
   hoehe: 664,
-  text:
-      'Das Kapitol in Washington. Hier tagt der Kongress, vor dem David '
+  text: 'Das Kapitol in Washington. Hier tagt der Kongress, vor dem David '
       'Grusch unter Eid aussagte.',
   herkunft: 'Architect of the Capitol, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_fr'
+  url: 'https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_fr'
       'ont.jpg',
 );
 
@@ -157,8 +155,7 @@ const _bUfob2 = AktenBild(
   datei: 'akten/ufob_2.webp',
   breite: 1400,
   hoehe: 898,
-  text:
-      'Sean Kirkpatrick (links am Pult) sprach im Mai 2023 bei der NASA. Er '
+  text: 'Sean Kirkpatrick (links am Pult) sprach im Mai 2023 bei der NASA. Er '
       'leitete die Behörde AARO und widersprach später Grusch.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/NHQ202305310012',
@@ -179,12 +176,10 @@ const _bUfob5 = AktenBild(
   datei: 'akten/ufob_5.webp',
   breite: 1280,
   hoehe: 683,
-  text:
-      'Die Zeitung von Roswell am 8. Juli 1947: Die Luftwaffe hat eine '
+  text: 'Die Zeitung von Roswell am 8. Juli 1947: Die Luftwaffe hat eine '
       'fliegende Scheibe gefangen.',
   herkunft: 'Roswell Daily Record., gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Roswell_Daily_Record._July_8,_1'
+  url: 'https://commons.wikimedia.org/wiki/File:Roswell_Daily_Record._July_8,_1'
       '947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Top_of_fro'
       'nt_page.jpg',
 );
@@ -193,8 +188,7 @@ const _bUfob6 = AktenBild(
   datei: 'akten/ufob_6.webp',
   breite: 1074,
   hoehe: 1400,
-  text:
-      'Major Jesse Marcel mit den Trümmern, 8. Juli 1947. Später sagte er, '
+  text: 'Major Jesse Marcel mit den Trümmern, 8. Juli 1947. Später sagte er, '
       'das sei nicht das echte Material gewesen.',
   herkunft: 'Fort Worth Star-Telegram, gemeinfrei, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Marcel-roswell-debris_0.jpg',
@@ -222,8 +216,7 @@ const _bUfob10 = AktenBild(
   datei: 'akten/ufob_10.webp',
   breite: 1400,
   hoehe: 925,
-  text:
-      'Felder in Minas Gerais aus dem All. In diesem Bundesstaat liegt '
+  text: 'Felder in Minas Gerais aus dem All. In diesem Bundesstaat liegt '
       'Varginha.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/iss026e025373',
@@ -233,8 +226,7 @@ const _bUfob13 = AktenBild(
   datei: 'akten/ufob_13.webp',
   breite: 1212,
   hoehe: 1400,
-  text:
-      'Die große Eichel am Feuerwehrhaus von Kecksburg. Sie wurde für eine '
+  text: 'Die große Eichel am Feuerwehrhaus von Kecksburg. Sie wurde für eine '
       'Fernsehsendung gebaut.',
   herkunft: 'Ryright, CC BY-SA 3.0, Wikimedia Commons',
   url: 'https://commons.wikimedia.org/wiki/File:Kecksburg_UFO.JPG',
@@ -244,8 +236,7 @@ const _bUfob16 = AktenBild(
   datei: 'akten/ufob_16.webp',
   breite: 1400,
   hoehe: 1400,
-  text:
-      'Die Venus, aus Radardaten zusammengesetzt. Dorthin sollte Kosmos 96 '
+  text: 'Die Venus, aus Radardaten zusammengesetzt. Dorthin sollte Kosmos 96 '
       'fliegen, die Sonde kam nie an.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/S91-50688',
@@ -255,8 +246,7 @@ const _bUfob29 = AktenBild(
   datei: 'akten/ufob_29.webp',
   breite: 1400,
   hoehe: 1073,
-  text:
-      'So glüht eine Raumkapsel beim Wiedereintritt. Es ist die Kapsel der '
+  text: 'So glüht eine Raumkapsel beim Wiedereintritt. Es ist die Kapsel der '
       'NASA-Sonde Stardust im Jahr 2006.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/PIA03668',
@@ -266,8 +256,7 @@ const _bUfob19 = AktenBild(
   datei: 'akten/ufob_19.webp',
   breite: 1208,
   hoehe: 1400,
-  text:
-      'FBI-Chef J. Edgar Hoover in seinem Büro, 1940. An ihn ging das '
+  text: 'FBI-Chef J. Edgar Hoover in seinem Büro, 1940. An ihn ging das '
       'Hottel-Memo.',
   herkunft: 'FBI, gemeinfrei, Wikimedia Commons',
   url:
@@ -280,8 +269,7 @@ const _bUfob21 = AktenBild(
   hoehe: 727,
   text: 'Das Pentagon, Sitz des US-Verteidigungsministeriums.',
   herkunft: 'Touch Of Light, CC BY-SA 4.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:The_Pentagon,_Headquarters_of_t'
+  url: 'https://commons.wikimedia.org/wiki/File:The_Pentagon,_Headquarters_of_t'
       'he_US_Department_of_Defense_(cropped2).jpg',
 );
 
@@ -289,12 +277,10 @@ const _bUfob22 = AktenBild(
   datei: 'akten/ufob_22.webp',
   breite: 1024,
   hoehe: 683,
-  text:
-      'In der Bar Little A’Le’Inn nahe Area 51. Ob die gefälschten Fotos in '
+  text: 'In der Bar Little A’Le’Inn nahe Area 51. Ob die gefälschten Fotos in '
       'genau dieser Bar hingen, ist nicht bekannt.',
   herkunft: 'Airwolfhound, CC BY-SA 2.0, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:Little_A\'Le\'Inn_-_Rachel,_Nev'
+  url: 'https://commons.wikimedia.org/wiki/File:Little_A\'Le\'Inn_-_Rachel,_Nev'
       'ada_(14472614283).jpg',
 );
 
@@ -302,12 +288,10 @@ const _bUfob24 = AktenBild(
   datei: 'akten/ufob_24.webp',
   breite: 1000,
   hoehe: 265,
-  text:
-      'Eine Hellfire-Rakete im Flug bei einer Übung. Eine solche Rakete traf '
+  text: 'Eine Hellfire-Rakete im Flug bei einer Übung. Eine solche Rakete traf '
       '2024 das Objekt vor dem Jemen.',
   herkunft: 'Sgt. Brandon Bolick, gemeinfrei, Wikimedia Commons',
-  url:
-      'https://commons.wikimedia.org/wiki/File:An_AC-208_fires_a_Hellfire_at_p'
+  url: 'https://commons.wikimedia.org/wiki/File:An_AC-208_fires_a_Hellfire_at_p'
       'ractice_target.jpg',
 );
 
@@ -333,8 +317,7 @@ const _bUfob27 = AktenBild(
   datei: 'akten/ufob_27.webp',
   breite: 1400,
   hoehe: 925,
-  text:
-      'Las Vegas bei Nacht, von der Raumstation aus gesehen. Hier soll das '
+  text: 'Las Vegas bei Nacht, von der Raumstation aus gesehen. Hier soll das '
       'Gespräch im Auto stattgefunden haben.',
   herkunft: 'NASA, gemeinfrei',
   url: 'https://images.nasa.gov/details/iss026e006255',
@@ -363,8 +346,7 @@ const ufoBergungenBereich = AktenBereich(
       id: 'ufo_bergungen_grusch',
       titel: 'David Grusch sagt unter Eid aus',
       zeit: '2023',
-      kurz:
-          'Ein Geheimdienstmann erklärt vor dem Kongress, die USA besäßen '
+      kurz: 'Ein Geheimdienstmann erklärt vor dem Kongress, die USA besäßen '
           'fremde Fluggeräte.',
       titelbild: _bUfob1,
       erzaehlt:
@@ -486,13 +468,11 @@ const ufoBergungenBereich = AktenBereich(
           name: 'David Grusch',
           rolle: 'früherer Geheimdienstoffizier, Eröffnungsrede',
           wann: '26. Juli 2023',
-          text:
-              'Ich wurde im Rahmen meiner dienstlichen Aufgaben über ein '
+          text: 'Ich wurde im Rahmen meiner dienstlichen Aufgaben über ein '
               'jahrzehntelanges Programm zur Bergung und zum Nachbau '
               'abgestürzter UAP informiert, zu dem mir der Zugang verweigert '
               'wurde.',
-          original:
-              'I was informed, in the course of my official duties, of a '
+          original: 'I was informed, in the course of my official duties, of a '
               'multi-decade UAP crash retrieval and reverse engineering '
               'program to which I was denied access',
           quelle: _qRede,
@@ -501,8 +481,7 @@ const ufoBergungenBereich = AktenBereich(
           name: 'David Grusch',
           rolle: 'auf die Frage nach biologischem Material',
           wann: '26. Juli 2023',
-          text:
-              'Nicht menschlich, und das war die Einschätzung von Leuten mit '
+          text: 'Nicht menschlich, und das war die Einschätzung von Leuten mit '
               'direktem Wissen über das Programm, mit denen ich gesprochen '
               'habe.',
           original:
@@ -512,8 +491,7 @@ const ufoBergungenBereich = AktenBereich(
           quelle: _qAnhoerung,
         ),
       ],
-      geld:
-          'Grusch sagte, das Programm werde an der Kontrolle des Kongresses '
+      geld: 'Grusch sagte, das Programm werde an der Kontrolle des Kongresses '
           'vorbei bezahlt. Ein Weg sei, dass Firmen dem Staat zu hohe Preise '
           'berechnen. Belege dafür nannte er öffentlich nicht.',
       offen: [
@@ -533,8 +511,7 @@ const ufoBergungenBereich = AktenBereich(
           'Fliegende Scheibe, Wetterballon, Spionageballon, Puppen. Die Armee '
           'hat ihre Geschichte mehrmals geändert.',
       titelbild: _bUfob5,
-      erzaehlt:
-          'Am 8. Juli 1947 gab der Stützpunkt Roswell in New Mexico eine '
+      erzaehlt: 'Am 8. Juli 1947 gab der Stützpunkt Roswell in New Mexico eine '
           'Meldung heraus, die heute noch Gänsehaut macht. Man habe eine '
           'fliegende Scheibe geborgen. Das sagte kein Spinner, sondern die '
           'Pressestelle der einzigen Einheit der Welt, die damals Atombomben '
@@ -568,12 +545,10 @@ const ufoBergungenBereich = AktenBereich(
           'zugegeben.',
       wende: AktenWende(
         geleugnetWann: '8. Juli 1947',
-        geleugnet:
-            'Das Militär erklärt die Trümmer zu einem gewöhnlichen '
+        geleugnet: 'Das Militär erklärt die Trümmer zu einem gewöhnlichen '
             'Wetterballon und bleibt über 45 Jahre dabei.',
         bestaetigtWann: '1994',
-        bestaetigt:
-            'Die Luftwaffe räumt ein: Der Wetterballon war eine '
+        bestaetigt: 'Die Luftwaffe räumt ein: Der Wetterballon war eine '
             'Tarngeschichte für das geheime Projekt Mogul.',
         quelle: _qRoswell,
       ),
@@ -676,12 +651,10 @@ const ufoBergungenBereich = AktenBereich(
       id: 'ufo_bergungen_varginha',
       titel: 'Varginha: das Wesen am Mauerrand',
       zeit: '1996',
-      kurz:
-          'In einer brasilianischen Stadt sehen drei junge Frauen etwas mit '
+      kurz: 'In einer brasilianischen Stadt sehen drei junge Frauen etwas mit '
           'roten Augen. Dann rückt das Militär aus.',
       titelbild: _bUfob9,
-      erzaehlt:
-          'Es war der Nachmittag des 20. Januar 1996. In Varginha, einer '
+      erzaehlt: 'Es war der Nachmittag des 20. Januar 1996. In Varginha, einer '
           'Stadt im Süden Brasiliens, gingen drei junge Frauen über ein '
           'leeres Grundstück. An einer Mauer hockte etwas. Sie beschrieben '
           'braune, ölig glänzende Haut, große rote Augen und drei Wülste auf '
@@ -795,8 +768,7 @@ const ufoBergungenBereich = AktenBereich(
           quellen: [_qVarginhaet],
         ),
       ],
-      geld:
-          'Die Stadt hat aus der Geschichte ein Reiseziel gemacht, mit '
+      geld: 'Die Stadt hat aus der Geschichte ein Reiseziel gemacht, mit '
           'Museum, Figur und Andenken. Das halten Skeptiker für einen Grund, '
           'warum sie weiterlebt. Am ersten Tag dachte daran allerdings noch '
           'niemand.',
@@ -813,12 +785,10 @@ const ufoBergungenBereich = AktenBereich(
       id: 'ufo_bergungen_kecksburg',
       titel: 'Kecksburg: die Eichel im Wald',
       zeit: '1965 bis 2009',
-      kurz:
-          'Ein Feuerball, ein abgesperrter Wald und Akten, die bei der NASA '
+      kurz: 'Ein Feuerball, ein abgesperrter Wald und Akten, die bei der NASA '
           'verloren gingen.',
       titelbild: _bUfob13,
-      erzaehlt:
-          'Am 9. Dezember 1965 zog ein Feuerball über Kanada und mehrere '
+      erzaehlt: 'Am 9. Dezember 1965 zog ein Feuerball über Kanada und mehrere '
           'Staaten der USA. Tausende sahen ihn. In Kecksburg, einem Dorf in '
           'Pennsylvania, sagten Bewohner: Er ist hier in den Wald gegangen. '
           'Einige liefen hin. Sie beschrieben später ein Ding aus Metall, '
@@ -851,8 +821,7 @@ const ufoBergungenBereich = AktenBereich(
           'kann also nicht stimmen.',
       wende: AktenWende(
         geleugnetWann: '1965',
-        geleugnet:
-            'Das Militär erklärt, es habe den Wald abgesucht und nichts '
+        geleugnet: 'Das Militär erklärt, es habe den Wald abgesucht und nichts '
             'gefunden.',
         bestaetigtWann: '2005',
         bestaetigt:
@@ -951,8 +920,7 @@ const ufoBergungenBereich = AktenBereich(
         'Wie konnten die Unterlagen über untersuchte Bruchstücke verschwinden?',
         'Welche Einsätze hatte das Projekt Moon Dust in den USA selbst?',
       ],
-      frage:
-          'Was ist wahrscheinlicher: Meteor, Sowjetsonde oder etwas, das '
+      frage: 'Was ist wahrscheinlicher: Meteor, Sowjetsonde oder etwas, das '
           'niemand zugeben will?',
       quellen: [_qKecksburg, _qKean, _qRichter, _qAbc, _qNasa, _qKosmos],
     ),
@@ -960,8 +928,7 @@ const ufoBergungenBereich = AktenBereich(
       id: 'ufo_bergungen_aztec',
       titel: 'Aztec und das berühmteste Blatt des FBI',
       zeit: '1948 bis 2012',
-      kurz:
-          'Eine Untertasse mit sechzehn kleinen Leichen, zwei Betrüger und '
+      kurz: 'Eine Untertasse mit sechzehn kleinen Leichen, zwei Betrüger und '
           'ein echtes Memo.',
       titelbild: _bUfob19,
       erzaehlt:
@@ -1082,8 +1049,7 @@ const ufoBergungenBereich = AktenBereich(
           quellen: [_qAztec],
         ),
       ],
-      geld:
-          'Das Motiv der beiden Verkäufer war Geld. Sie boten Geräte zum '
+      geld: 'Das Motiv der beiden Verkäufer war Geld. Sie boten Geräte zum '
           'Aufspüren von Öl an und beriefen sich auf fremde Technik. Der '
           'Millionär Herman Flader verlor dabei ein Vermögen und ging zur '
           'Polizei.',
@@ -1099,8 +1065,7 @@ const ufoBergungenBereich = AktenBereich(
       id: 'ufo_bergungen_pentagon',
       titel: 'AATIP, AARO und die Geschichten des Pentagons',
       zeit: '2007 bis 2025',
-      kurz:
-          'Ein geheimes Programm, eine neue Behörde und das Eingeständnis, '
+      kurz: 'Ein geheimes Programm, eine neue Behörde und das Eingeständnis, '
           'selbst UFO-Märchen verbreitet zu haben.',
       titelbild: _bUfob21,
       erzaehlt:
@@ -1378,8 +1343,7 @@ const ufoBergungenBereich = AktenBereich(
           name: 'Thomas Wilson',
           rolle: 'Admiral im Ruhestand, früher Chef des Geheimdienstes DIA',
           wann: '2020',
-          text:
-              'Das ist alles erfunden. Ich würde Eric Davis nicht erkennen, '
+          text: 'Das ist alles erfunden. Ich würde Eric Davis nicht erkennen, '
               'wenn er jetzt hereinkäme.',
           original:
               'It’s all fiction. I wouldn’t know Eric Davis if he walked in '
@@ -1390,8 +1354,7 @@ const ufoBergungenBereich = AktenBereich(
           name: 'Thomas Wilson',
           rolle: 'über das, was er nicht ausschließen will',
           wann: '2020',
-          text:
-              'Ich sage nicht, dass es solche Programme nicht gibt, denn ich '
+          text: 'Ich sage nicht, dass es solche Programme nicht gibt, denn ich '
               'weiß es nicht.',
           original:
               'I’m not saying there are no such programs because I don’t know.',
