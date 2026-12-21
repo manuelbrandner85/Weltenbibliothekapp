@@ -142,7 +142,8 @@ class CallSession extends ChangeNotifier {
       }
       _set(CallPhase.ringing);
       _giveUp = Timer(giveUpAfter, () {
-        if (_phase == CallPhase.ringing) unawaited(_end(_noAnswerText(), unanswered: _outgoing));
+        if (_phase == CallPhase.ringing)
+          unawaited(_end(_noAnswerText(), unanswered: _outgoing));
       });
       _startPolling();
       await _joinMedia();

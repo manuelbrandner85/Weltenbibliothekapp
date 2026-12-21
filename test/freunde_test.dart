@@ -128,12 +128,12 @@ void main() {
     final now = DateTime(2026, 12, 21, 15);
     Map<String, dynamic> m(String id, DateTime t) =>
         {'id': id, 'created_at': t.toIso8601String()};
-    final line = chatTimeline(
-        [m('1', DateTime(2026, 12, 20, 9)), m('2', DateTime(2026, 12, 21, 9))],
-        [
-          DmCall(id: 'c', at: DateTime(2026, 12, 20, 10), outgoing: true),
-        ],
-        now);
+    final line = chatTimeline([
+      m('1', DateTime(2026, 12, 20, 9)),
+      m('2', DateTime(2026, 12, 21, 9))
+    ], [
+      DmCall(id: 'c', at: DateTime(2026, 12, 20, 10), outgoing: true),
+    ], now);
     expect(line[0], 'Gestern');
     expect((line[1] as Map)['id'], '1');
     expect(line[2], isA<DmCall>());
@@ -249,16 +249,16 @@ void main() {
   });
 
   testWidgets('the button locks when the finger goes up', (tester) async {
-    final c = VoiceHoldController(
-        onSend: (_) async {}, onHint: (_) {}, mic: _Mic());
+    final c =
+        VoiceHoldController(onSend: (_) async {}, onHint: (_) {}, mic: _Mic());
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: Align(
           alignment: Alignment.bottomRight,
           child: ListenableBuilder(
             listenable: c,
-            builder: (_, __) => VoiceHoldButton(
-                controller: c, style: ChatWorldStyle.direkt),
+            builder: (_, __) =>
+                VoiceHoldButton(controller: c, style: ChatWorldStyle.direkt),
           ),
         ),
       ),
@@ -298,9 +298,9 @@ void main() {
     await tester.tap(find.byType(VoiceHoldButton));
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(seconds: 1));
-    final body = jsonDecode(seen
-        .firstWhere((r) => r.url.path == '/api/dm/send')
-        .body) as Map<String, dynamic>;
+    final body =
+        jsonDecode(seen.firstWhere((r) => r.url.path == '/api/dm/send').body)
+            as Map<String, dynamic>;
     expect(body['chat'], 'c');
     expect(body['text'], 'Na du');
     expect(find.textContaining('Na du'), findsOneWidget);

@@ -81,8 +81,7 @@ String chatDay(DateTime t, DateTime now) {
 List<Object> chatTimeline(
     List<Map<String, dynamic>> messages, List<DmCall> calls, DateTime now) {
   final all = <Object>[...messages, ...calls];
-  DateTime at(Object o) =>
-      o is DmCall ? o.at : _at(o as Map<String, dynamic>);
+  DateTime at(Object o) => o is DmCall ? o.at : _at(o as Map<String, dynamic>);
   all.sort((a, b) => at(a).compareTo(at(b)));
   final out = <Object>[];
   String? day;
@@ -199,8 +198,8 @@ class _DirektChatScreenState extends State<DirektChatScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     FriendService.openChat = _chat.id;
-    unawaited(PushNotificationManager.instance
-        .cancelPlanned(dmNoticeId(_chat.id)));
+    unawaited(
+        PushNotificationManager.instance.cancelPlanned(dmNoticeId(_chat.id)));
     _input.addListener(_onInput);
     _input.laden();
     _load().then((_) {
@@ -266,9 +265,8 @@ class _DirektChatScreenState extends State<DirektChatScreen>
           callback: (_) => _reloadSoon(),
         );
       }
-      _channel = ch
-          .onBroadcast(event: 'typing', callback: _onTyping)
-          .subscribe();
+      _channel =
+          ch.onBroadcast(event: 'typing', callback: _onTyping).subscribe();
     } catch (e) {
       if (kDebugMode) debugPrint('[DirectChat] realtime off: $e');
     }
@@ -276,8 +274,7 @@ class _DirektChatScreenState extends State<DirektChatScreen>
 
   void _reloadSoon() {
     _soon?.cancel();
-    _soon = Timer(
-        const Duration(milliseconds: 250), () => _load(quiet: true));
+    _soon = Timer(const Duration(milliseconds: 250), () => _load(quiet: true));
   }
 
   void _onTyping(Map<String, dynamic> p) {
@@ -308,8 +305,7 @@ class _DirektChatScreenState extends State<DirektChatScreen>
     }
     _toldTyping = now;
     _channel
-        ?.sendBroadcastMessage(event: 'typing', payload: {'id': _me})
-        .ignore();
+        ?.sendBroadcastMessage(event: 'typing', payload: {'id': _me}).ignore();
   }
 
   // ── Messages ──────────────────────────────────────────────────────────
@@ -870,8 +866,8 @@ class _DirektChatScreenState extends State<DirektChatScreen>
     if (!_chat.isGroup) {
       final p = _chat.other;
       if (p == null) return;
-      await friendSheet<void>(
-          context, FriendPersonSheet(person: p, service: _svc, now: widget.now));
+      await friendSheet<void>(context,
+          FriendPersonSheet(person: p, service: _svc, now: widget.now));
       if (mounted) await _load(quiet: true);
       return;
     }
@@ -1176,8 +1172,7 @@ class _DirektChatScreenState extends State<DirektChatScreen>
     );
   }
 
-  Widget _field() =>
-      Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+  Widget _field() => Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         IconButton(
           tooltip: 'Bild, GIF oder etwas aus der App',
           onPressed: _attach,

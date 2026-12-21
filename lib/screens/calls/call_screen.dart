@@ -338,9 +338,8 @@ class _CallScreenState extends ConsumerState<CallScreen> {
         if (CallController.instance.current == s) {
           CallController.instance.current = null;
         }
-        final missed = s.unanswered && s.others.length == 1
-            ? s.others.first
-            : null;
+        final missed =
+            s.unanswered && s.others.length == 1 ? s.others.first : null;
         s.dispose();
         if (!mounted) return;
         final nav = Navigator.of(context);

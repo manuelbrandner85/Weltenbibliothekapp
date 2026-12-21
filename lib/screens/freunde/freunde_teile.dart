@@ -302,8 +302,8 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
           RoundAction(
               Icons.phone_rounded,
               'Anrufen',
-              () =>
-                  _leave((c) => startCall(c, [callMemberOf(_p)], video: false))),
+              () => _leave(
+                  (c) => startCall(c, [callMemberOf(_p)], video: false))),
           const SizedBox(width: 16),
           RoundAction(
               Icons.videocam_rounded,

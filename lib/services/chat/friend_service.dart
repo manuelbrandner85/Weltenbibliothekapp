@@ -188,9 +188,8 @@ class DirectChat {
 
   bool get isGroup => kind == 'group';
   bool get iLead => isGroup && myRole == 'owner';
-  String get title => isGroup
-      ? (name ?? 'Gruppe')
-      : (other?.name ?? 'Profil nicht mehr da');
+  String get title =>
+      isGroup ? (name ?? 'Gruppe') : (other?.name ?? 'Profil nicht mehr da');
 
   /// Line in the list of chats.
   String get preview {
@@ -449,8 +448,8 @@ class FriendService {
     }
   }
 
-  void _setBadge(Map<String, dynamic> b) => badge.value =
-      ((b['unread'] as num?)?.toInt() ?? 0) +
+  void _setBadge(Map<String, dynamic> b) =>
+      badge.value = ((b['unread'] as num?)?.toInt() ?? 0) +
           ((b['requests'] as num?)?.toInt() ?? 0);
 
   DirectChat _chat(Map<String, dynamic> b) {

@@ -230,8 +230,7 @@ class ChatMessageBubble extends StatelessWidget {
         children.add(Icon(Icons.done_all,
             size: 15, color: muted, semanticLabel: 'zugestellt'));
       } else {
-        final read =
-            msg['tick'] == 'read' || readersOf(msg, ownUserId) > 0;
+        final read = msg['tick'] == 'read' || readersOf(msg, ownUserId) > 0;
         children.add(Icon(Icons.done_all,
             size: 15,
             color: read ? style.nameColor : muted,
@@ -291,8 +290,9 @@ class ChatMessageBubble extends StatelessWidget {
     final text = (msg['message'] ?? msg['content'] ?? '').toString();
     final isVoice = type == 'voice' && url != null;
     final isImage = (type == 'image' || type == 'gif') && url != null;
-    final tool =
-        isVoice || isImage ? null : chatToolCard(
+    final tool = isVoice || isImage
+        ? null
+        : chatToolCard(
             msg, style.key == 'neutral' ? 'materie' : style.key, style.accent);
     final isText = !isVoice && !isImage && tool == null;
     final status = _status();

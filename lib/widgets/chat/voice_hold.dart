@@ -117,7 +117,8 @@ class VoiceHoldController extends ChangeNotifier {
 
   /// Newest levels from 0 to 1 for the running wave.
   List<double> get levels => [
-        for (final d in _loud.length > 40 ? _loud.sublist(_loud.length - 40) : _loud)
+        for (final d
+            in _loud.length > 40 ? _loud.sublist(_loud.length - 40) : _loud)
           ((d - 25) / 55).clamp(0.06, 1.0),
       ];
 
@@ -503,8 +504,7 @@ class VoiceLockHint extends StatelessWidget {
     if (controller.state != VoiceHoldState.holding) {
       return const SizedBox.shrink();
     }
-    final near =
-        controller.slide.dy < -VoiceHoldController.lockDistance / 2;
+    final near = controller.slide.dy < -VoiceHoldController.lockDistance / 2;
     return IgnorePointer(
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),

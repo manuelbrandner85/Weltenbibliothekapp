@@ -143,8 +143,8 @@ class _FreundeScreenState extends State<FreundeScreen>
   void _qr() {
     final me = _lists?.me;
     if (me == null) return;
-    friendSheet<void>(context,
-        FriendQrSheet(me: me, name: UserService.getCurrentUsername()));
+    friendSheet<void>(
+        context, FriendQrSheet(me: me, name: UserService.getCurrentUsername()));
   }
 
   @override
