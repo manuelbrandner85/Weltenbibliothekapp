@@ -386,7 +386,7 @@ class _TresorBlaetternState extends State<TresorBlaettern>
             tooltip: 'Seite zurück',
             onPressed: jetzt == 0 ? null : () => unawaited(_gehe(jetzt - 1, n)),
             color: verborgenGold,
-            icon: const Icon(Icons.chevron_left_rounded, size: 30),
+            icon: const Icon(Icons.chevron_left, size: 30),
           ),
           Expanded(
             child: Semantics(
