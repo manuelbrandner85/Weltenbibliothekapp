@@ -38,6 +38,7 @@ void main() {
     await werkstattSetUp(prefs: {
       TassenBuch.schluessel: jsonEncode([lesung.toJson()]),
     });
+    bilderOrdner();
     await interAlsAsset();
   });
 

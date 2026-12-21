@@ -17,6 +17,7 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    bilderOrdner();
     await interAlsAsset();
     final ordner = Directory('pages_extra/energie/meridiane');
     if (!ordner.existsSync()) return;

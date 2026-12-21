@@ -42,6 +42,7 @@ void main() {
     await werkstattSetUp(prefs: {
       SigillenBuch.schluessel: jsonEncode([for (final s in alle) s.toJson()]),
     });
+    bilderOrdner();
     await interAlsAsset();
   });
 

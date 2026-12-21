@@ -73,6 +73,7 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp(prefs: {'lichtkreis_ort_v1': 'DE-BY'});
+    bilderOrdner();
     await interAlsAsset();
     WBRemoteAsset.legeHin(
         'pages:energie/lichtkreis/erde_nacht.webp',

@@ -31,6 +31,7 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    bilderOrdner();
     await interAlsAsset();
   });
 

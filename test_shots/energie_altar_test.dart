@@ -57,6 +57,7 @@ void main() {
     await werkstattSetUp(prefs: {
       AltarBuch.schluessel: jsonEncode([altar('fenster', nacht).toJson()]),
     });
+    bilderOrdner();
     await interAlsAsset();
     final ordner = Directory('pages_extra/energie/altar');
     if (ordner.existsSync()) {

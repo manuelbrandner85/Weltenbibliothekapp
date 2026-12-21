@@ -20,6 +20,7 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    bilderOrdner();
     await interAlsAsset();
     // The pictures of this feature are not online yet.
     final ordner = Directory('pages_extra/energie/pilgerweg');

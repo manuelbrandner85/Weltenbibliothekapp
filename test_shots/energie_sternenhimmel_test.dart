@@ -21,6 +21,7 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    bilderOrdner();
     await interAlsAsset();
     for (final ordner in [
       'pages_extra/energie/sternenhimmel',

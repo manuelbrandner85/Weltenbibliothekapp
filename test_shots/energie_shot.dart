@@ -16,6 +16,7 @@ Future<void> energieSetUp(String key,
     {Map<String, Object> prefs = const {}}) async {
   GoogleFonts.config.allowRuntimeFetching = false;
   await werkstattSetUp(prefs: prefs);
+  bilderOrdner();
   await interAlsAsset();
   final ordner = Directory('pages_extra/energie/$key');
   if (!ordner.existsSync()) return;

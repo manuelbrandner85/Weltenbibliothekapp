@@ -21,6 +21,7 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    bilderOrdner();
     await interAlsAsset();
     for (final f in Directory('pages_extra/energie/heilmethoden').listSync()) {
       if (f is! File) continue;
