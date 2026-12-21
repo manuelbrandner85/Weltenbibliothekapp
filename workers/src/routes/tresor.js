@@ -1,7 +1,8 @@
 // Two helpers of the Tresor, only for people who may open it:
 //   POST /api/tresor/uebersetzen  { texte: [...] }  -> { deutsch: [...] }
 //        English passages of an archive page in German. Every passage is
-//        kept in the bucket, so each one is translated only once.
+//        kept in the bucket for the person who asked: one request may
+//        shape the wording of its own passages, never those of others.
 //   POST /api/tresor/frage        { frage }         -> { antwort, quellen }
 //        An answer from the files of the Tresor alone, with its sources.
 // The database decides who may read: both ask it with the caller's own token.
@@ -40,9 +41,17 @@ export function pruefeTexte(raw) {
   return texte.reduce((n, t) => n + t.length, 0) > MAX_GESAMT ? null : texte;
 }
 
-async function schluessel(text) {
+async function schluessel(wer, text) {
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return ABLAGE + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return `${ABLAGE}${wer}/` + [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Whether [de] can be a translation of [en]: similar length, same numbers. */
+export function glaubhaft(en, de) {
+  if (!de || (en.length > 40 && (de.length < en.length * 0.4 || de.length > en.length * 3))) return false;
+  const zahlen = (t) => new Set(t.match(/\d{3,}/g) || []);
+  const da = zahlen(de);
+  return [...zahlen(en)].every((z) => da.has(z));
 }
 
 /** Reads {"1":"...","2":"..."} from an answer; null unless all are there. */
@@ -81,8 +90,8 @@ async function neuUebersetzen(texte, env, deps) {
 }
 
 /** German for each passage, null where none could be made. */
-export async function uebersetze(texte, env, ctx, deps = {}) {
-  const orte = await Promise.all(texte.map(schluessel));
+export async function uebersetze(wer, texte, env, ctx, deps = {}) {
+  const orte = await Promise.all(texte.map((t) => schluessel(wer, t)));
   const deutsch = await Promise.all(orte.map(async (o) => {
     try { return (await (await env.R2_BUCKET?.get(o))?.text()) || null; } catch (_) { return null; }
   }));
@@ -92,7 +101,8 @@ export async function uebersetze(texte, env, ctx, deps = {}) {
   const ablegen = [];
   texte.forEach((t, i) => { if (!deutsch[i]) deutsch[i] = neu[offen.indexOf(t)] || null; });
   for (let i = 0; i < offen.length; i++) {
-    if (neu[i] && env.R2_BUCKET) ablegen.push(env.R2_BUCKET.put(orte[texte.indexOf(offen[i])], neu[i]));
+    // A doubtful translation is shown once but not kept.
+    if (env.R2_BUCKET && glaubhaft(offen[i], neu[i])) ablegen.push(env.R2_BUCKET.put(orte[texte.indexOf(offen[i])], neu[i]));
   }
   const fertig = Promise.allSettled(ablegen);
   if (ctx?.waitUntil) ctx.waitUntil(fertig); else await fertig;
@@ -158,7 +168,7 @@ export async function handleTresorRoutes(request, env, ctx, url, path, method, d
     if (uebersetzung) {
       const texte = pruefeTexte(body?.texte);
       if (!texte) return errorResponse('Diese Textstellen lassen sich nicht übersetzen.', 400);
-      return jsonResponse({ deutsch: await uebersetze(texte, env, ctx, deps) });
+      return jsonResponse({ deutsch: await uebersetze(actor.uid, texte, env, ctx, deps) });
     }
     const frage = String(body?.frage || '').trim();
     if (frage.length < 3 || frage.length > 400) return errorResponse('Bitte stell eine Frage mit 3 bis 400 Zeichen.', 400);

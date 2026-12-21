@@ -3,6 +3,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -23,6 +24,8 @@ const _icons = <String, IconData>{
   'fluege': Icons.flight,
   'kontakte': Icons.people_outline,
   'bestellungen': Icons.receipt_long_outlined,
+  'videos': Icons.play_circle_outline,
+  'lexikon': Icons.menu_book,
   'ton': Icons.headphones,
 };
 
@@ -106,6 +109,7 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
       widget.service ?? TresorArchivService();
   late final WebViewController _seite;
   final _reihe = <Map>[];
+  String _zeichen = '';
   int _laeuft = 0;
   bool _laedt = true;
   bool _deutsch = true;
@@ -123,10 +127,11 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
           _laedt = true;
           _kaputt = false;
           _reihe.clear();
+          _zeichen = _neuesZeichen();
         }),
         onPageFinished: (_) {
           _setze(() => _laedt = false);
-          if (_deutsch) unawaited(_js(tresorUebersetzerJs));
+          if (_deutsch) _einsetzen();
         },
         onWebResourceError: (e) {
           if (e.isForMainFrame ?? false) {
@@ -157,6 +162,20 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
     if (mounted) setState(f);
   }
 
+  static String _neuesZeichen() {
+    final r = Random.secure();
+    return [
+      for (var i = 0; i < 16; i++) r.nextInt(256).toRadixString(16)
+    ].join();
+  }
+
+  void _einsetzen() {
+    // Only pages of the archive itself get the script and its mark.
+    unawaited(_seite.currentUrl().then((u) async {
+      if (tresorArchivEigen(u ?? '')) await _js(tresorUebersetzerFuer(_zeichen));
+    }));
+  }
+
   Future<void> _js(String code) async {
     try {
       await _seite.runJavaScript(code);
@@ -172,8 +191,9 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
     } catch (_) {
       return;
     }
-    if (v is! Map || v['id'] is! int || v['texte'] is! List) return;
-    _reihe.add(v);
+    if (_zeichen.isEmpty || tresorSeitenTexte(v, _zeichen) == null) return;
+    if (_reihe.length >= 60) return;
+    _reihe.add(v! as Map);
     _weiter();
   }
 
@@ -208,7 +228,7 @@ class _TresorArchivSeiteState extends State<TresorArchivSeite> {
   void _umschalten() {
     setState(() => _deutsch = !_deutsch);
     if (_deutsch) {
-      unawaited(_js(tresorUebersetzerJs));
+      _einsetzen();
     } else {
       _reihe.clear();
       unawaited(_js('window.__wbDe && window.__wbDe.aus();'));

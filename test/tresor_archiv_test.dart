@@ -20,6 +20,18 @@ void main() {
         tresorArchivTeile.length);
   });
 
+  test('only the own script of the page load is heard, within bounds', () {
+    Map<String, Object?> m(Object? z, Object? texte) =>
+        {'z': z, 'id': 1, 'texte': texte};
+    expect(tresorSeitenTexte(m('k', ['Hi']), 'k'), ['Hi']);
+    expect(tresorSeitenTexte(m('x', ['Hi']), 'k'), isNull);
+    expect(tresorSeitenTexte(m(null, ['Hi']), 'k'), isNull);
+    expect(tresorSeitenTexte(m('k', [1]), 'k'), isNull);
+    expect(tresorSeitenTexte(m('k', List.filled(21, 'a')), 'k'), isNull);
+    expect(tresorSeitenTexte(m('k', ['a' * 60001]), 'k'), isNull);
+    expect(tresorUebersetzerFuer('abc'), contains("zeichen = 'abc'"));
+  });
+
   test('long passages are cut without losing a word', () {
     final text = List.generate(400, (i) => 'Satz Nummer $i endet.').join(' ');
     final teile = tresorTeileText(text);

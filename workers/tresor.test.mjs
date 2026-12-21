@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { NO_MATCH } from './src/lib/dispatch.js';
-import { MAX_TEXTE, MAX_ZEICHEN, handleTresorRoutes, leseAntwort, pruefeTexte, suchworte, uebersetze } from './src/routes/tresor.js';
+import { MAX_TEXTE, MAX_ZEICHEN, glaubhaft, handleTresorRoutes, leseAntwort, pruefeTexte, suchworte, uebersetze } from './src/routes/tresor.js';
 
 const json = (v, status = 200) => new Response(JSON.stringify(v), { status });
 function eimer() {
@@ -53,17 +53,17 @@ test('every passage is translated only once', async () => {
   const z = { n: 0 };
   const env = { R2_BUCKET: eimer() };
   const d = { frageKis: kiGut(z) };
-  assert.deepEqual(await uebersetze(['One', 'Two', 'One'], env, null, d), ['DE One', 'DE Two', 'DE One']);
+  assert.deepEqual(await uebersetze('u1', ['One', 'Two', 'One'], env, null, d), ['DE One', 'DE Two', 'DE One']);
   assert.equal(env.R2_BUCKET.m.size, 2);
-  assert.deepEqual(await uebersetze(['Two', 'One'], env, null, d), ['DE Two', 'DE One']);
+  assert.deepEqual(await uebersetze('u1', ['Two', 'One'], env, null, d), ['DE Two', 'DE One']);
   assert.equal(z.n, 1);
-  await uebersetze(['One', 'Three'], env, null, d);
+  await uebersetze('u1', ['One', 'Three'], env, null, d);
   assert.equal(z.n, 2);
 });
 
 test('without a language model the plain model helps, failures stay open and are not kept', async () => {
   const env = { R2_BUCKET: eimer(), AI: { run: async (_, i) => { if (i.text === 'Bad') throw new Error(); return { translated_text: `M ${i.text}` }; } } };
-  assert.deepEqual(await uebersetze(['Good', 'Bad'], env, null, { frageKis: async () => ({ gruende: [] }) }), ['M Good', null]);
+  assert.deepEqual(await uebersetze('u1', ['Good', 'Bad'], env, null, { frageKis: async () => ({ gruende: [] }) }), ['M Good', null]);
   assert.equal(env.R2_BUCKET.m.size, 1);
 });
 
@@ -103,4 +103,21 @@ test('the answer comes from the files and names them', async () => {
   const leer = await call('/api/tresor/frage', { frage: 'Was war mit Xyz?' }, { frageKis: ki('x [1]') });
   assert.match(leer.out.antwort, /nichts im Tresor/);
   assert.equal((await call('/api/tresor/frage', { frage: 'ab' }, {})).status, 400);
+});
+
+test('nobody gets a wording that came from the request of another person', async () => {
+  const z = { n: 0 };
+  const env = { R2_BUCKET: eimer() };
+  await uebersetze('u1', ['One'], env, null, { frageKis: kiGut(z) });
+  assert.deepEqual(await uebersetze('u2', ['One'], env, null, { frageKis: async () => ({ wert: ['Eins'] }) }), ['Eins']);
+  assert.deepEqual(await uebersetze('u1', ['One'], env, null, { frageKis: kiGut(z) }), ['DE One']);
+});
+
+test('a doubtful translation is not kept', async () => {
+  assert.equal(glaubhaft('He paid 4500 dollars', 'Er zahlte 4500 Dollar'), true);
+  assert.equal(glaubhaft('He paid 4500 dollars', 'Er zahlte 9999 Dollar'), false);
+  assert.equal(glaubhaft('a'.repeat(200), 'kurz'), false);
+  const env = { R2_BUCKET: eimer() };
+  await uebersetze('u1', ['Paid 4500'], env, null, { frageKis: async () => ({ wert: ['Nichts bezahlt'] }) });
+  assert.equal(env.R2_BUCKET.m.size, 0);
 });

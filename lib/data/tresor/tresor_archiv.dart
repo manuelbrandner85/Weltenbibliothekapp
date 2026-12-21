@@ -26,6 +26,10 @@ const tresorArchivTeile = <TresorArchivTeil>[
       'kontakte', 'Kontakte', 'Wer mit ihm in Verbindung stand', '/jacebook'),
   TresorArchivTeil('bestellungen', 'Bestellungen',
       'Einkäufe, aus den E-Mails gelesen', '/jamazon'),
+  TresorArchivTeil(
+      'videos', 'Videos', 'Filmaufnahmen aus dem Archiv', '/jefftube'),
+  TresorArchivTeil('lexikon', 'Lexikon',
+      'Artikel über die Personen, von einer KI geschrieben', '/wiki'),
   TresorArchivTeil('ton', 'Ton', 'Aufnahmen aus dem Archiv', '/jotify'),
 ];
 
@@ -74,6 +78,22 @@ List<List<String>> tresorGruppiere(List<String> texte,
   return gruppen;
 }
 
+/// The passages of a message from the page, or null when it does not come
+/// from our own script ([zeichen] is only known there) or is out of bounds.
+List<String>? tresorSeitenTexte(Object? m, String zeichen) {
+  if (m is! Map || m['z'] != zeichen || m['id'] is! int) return null;
+  final t = m['texte'];
+  if (t is! List || t.isEmpty || t.length > 20) return null;
+  if (t.any((e) => e is! String)) return null;
+  final texte = t.cast<String>();
+  final laenge = texte.fold<int>(0, (n, e) => n + e.length);
+  return laenge > 60000 ? null : texte;
+}
+
+/// The page script with the secret mark of this page load.
+String tresorUebersetzerFuer(String zeichen) =>
+    tresorUebersetzerJs.replaceFirst('WB_ZEICHEN', zeichen);
+
 /// Runs inside the page. It collects the words that come into view, sends
 /// them to the app (channel WbDe) and puts the German ones in their place.
 /// Icon fonts, addresses and form fields stay as they are.
@@ -81,6 +101,7 @@ const tresorUebersetzerJs = r'''
 (function () {
   if (window.__wbDe) { window.__wbDe.an(); return; }
   var zustand = new WeakMap(), wartende = new Map(), warte = [], offen = {}, merk = {};
+  var kanal = window.WbDe, zeichen = 'WB_ZEICHEN';
   var nr = 0, aktiv = true, timer = null, wurzeln = [];
   function tabu(el) {
     if (!el || !el.closest) return true;
@@ -156,7 +177,7 @@ const tresorUebersetzerJs = r'''
       if (!da[e[2]]) { da[e[2]] = true; texte.push(e[2]); zahl += e[2].length; }
       offen[nr].push(e);
     }
-    if (texte.length) WbDe.postMessage(JSON.stringify({ id: nr, texte: texte })); else delete offen[nr];
+    if (texte.length) kanal.postMessage(JSON.stringify({ z: zeichen, id: nr, texte: texte })); else delete offen[nr];
     if (warte.length) timer = setTimeout(schicke, 400);
   }
   function beobachte(w) {
