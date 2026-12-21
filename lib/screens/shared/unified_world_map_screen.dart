@@ -5,14 +5,18 @@
 // the menu on the left. Each world opens it with its own layer active by
 // default; the others can be toggled on to compare across worlds.
 
+import 'dart:async';
+
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../data/tresor/tresor_modell.dart';
 import '../../data/unified_map_data.dart';
 import '../../services/haptic_service.dart';
+import '../../services/tresor_service.dart';
 import '../../widgets/karten/energie_ley_linien.dart';
 import '../../widgets/karten/karten_foto.dart';
 import '../../widgets/karten/karten_logik.dart';
@@ -22,6 +26,7 @@ import '../../widgets/karten/karten_tab.dart';
 import '../../widgets/karten/karten_welten.dart';
 import '../../widgets/karten/karten_werkzeuge.dart';
 import '../../widgets/welten/wissenskarte_blatt.dart';
+import '../materie/tresor/tresor_screen.dart';
 
 class UnifiedWorldMapScreen extends StatefulWidget {
   /// Calling world -- decides which layer is active by default + accent color.
@@ -33,12 +38,21 @@ class UnifiedWorldMapScreen extends StatefulWidget {
 
   /// Map pictures from the tile servers. Off only in preview tests.
   final bool kacheln;
+
+  /// Entries of the Tresor with a place. Without them they are loaded for
+  /// people who may open the Tresor; others never see the layer.
+  final List<TresorAkte>? tresorAkten;
+
+  /// Opens with the Tresor layer switched on.
+  final bool tresorZuerst;
   const UnifiedWorldMapScreen(
       {super.key,
       required this.world,
       this.lat,
       this.lon,
-      this.kacheln = true});
+      this.kacheln = true,
+      this.tresorAkten,
+      this.tresorZuerst = false});
 
   LatLng? get place => lat == null || lon == null ? null : LatLng(lat!, lon!);
 
@@ -58,11 +72,56 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
   /// frame.
   List<KartenPunkt>? _punkte;
 
+  /// Entries of the Tresor with a place; empty for everybody else.
+  List<TresorAkte> _tresor = const [];
+  final _tresorVon = <UnifiedMapMarker, TresorAkte>{};
+
   @override
   void initState() {
     super.initState();
     _allMarkers = buildUnifiedMarkers();
     _activeLayers = MapLayers.defaultsFor(widget.world);
+    if (widget.tresorZuerst) _activeLayers = {MapLayers.tresor.id};
+    final fest = widget.tresorAkten;
+    if (fest != null) {
+      _tresorSetzen(fest);
+    } else if (widget.kacheln) {
+      unawaited(_tresorLaden());
+    }
+  }
+
+  Future<void> _tresorLaden() async {
+    try {
+      final s = TresorService.instance;
+      if (!(await s.status()).darf) return;
+      final a = await s.eintraege();
+      if (mounted) setState(() => _tresorSetzen(a));
+    } catch (_) {
+      // No Tresor on the map: the other layers work as before.
+    }
+  }
+
+  void _tresorSetzen(List<TresorAkte> akten) {
+    _tresor = [
+      for (final a in akten)
+        if (a.hatOrt) a
+    ];
+    _tresorVon.clear();
+    for (final a in _tresor) {
+      _tresorVon[UnifiedMapMarker(
+        layerId: MapLayers.tresor.id,
+        name: a.titel,
+        position: LatLng(a.lat!, a.lng!),
+        subtitle: a.ortName ?? a.kopfzeile,
+        description: a.kurz,
+      )] = a;
+    }
+    _allMarkers = [
+      for (final m in _allMarkers)
+        if (m.layerId != MapLayers.tresor.id) m,
+      ..._tresorVon.keys,
+    ];
+    _punkte = null;
   }
 
   static const _flaeche = Color(0xFF12100D);
@@ -101,6 +160,7 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
       ];
 
   KartenPunkt _punkt(UnifiedMapMarker m, MapLayer layer) {
+    if (layer.id == MapLayers.tresor.id) return _tresorPunkt(m, layer);
     final o = m.ort;
     final art = o == null ? null : kartenKategorie(layer.world, o.category);
     final jahr = o == null ? null : kartenJahr(o);
@@ -131,6 +191,31 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
       ),
     );
   }
+
+  KartenPunkt _tresorPunkt(UnifiedMapMarker m, MapLayer layer) => KartenPunkt(
+        point: m.position,
+        child: Semantics(
+          button: true,
+          excludeSemantics: true,
+          label: '${m.name}, Akte im Tresor',
+          child: GestureDetector(
+            onTap: () {
+              final a = _tresorVon[m];
+              if (a == null) return;
+              HapticService.selectionClick();
+              Navigator.push<void>(context,
+                  MaterialPageRoute(builder: (_) => TresorAkteScreen(a)));
+            },
+            child: KartenMarker(
+              farbe: layer.color,
+              weltFarbe: layer.color,
+              icon: layer.icon,
+              name: m.name,
+              zeile: m.subtitle ?? layer.label,
+            ),
+          ),
+        ),
+      );
 
   Future<void> _stilWaehlen() async {
     final s = await kartenStilWaehlen(context,
@@ -241,16 +326,18 @@ class _UnifiedWorldMapScreenState extends State<UnifiedWorldMapScreen> {
         if (id != null) _toggleLayer(id);
       },
       themen: [
-        for (final layer in MapLayers.all)
-          KartenThema(
-            id: layer.id,
-            label: layer.label,
-            icon: layer.icon,
-            farbe: layer.color,
-            anzahl: _allMarkers.where((m) => m.layerId == layer.id).length,
-            an: _activeLayers.contains(layer.id),
-          ),
-      ],
+        if (_tresor.isNotEmpty) MapLayers.tresor,
+        for (final layer in MapLayers.all) layer,
+      ]
+          .map((layer) => KartenThema(
+                id: layer.id,
+                label: layer.label,
+                icon: layer.icon,
+                farbe: layer.color,
+                anzahl: _allMarkers.where((m) => m.layerId == layer.id).length,
+                an: _activeLayers.contains(layer.id),
+              ))
+          .toList(),
       werkzeuge: [
         KartenWerkzeug(
           icon: stil.icon,
