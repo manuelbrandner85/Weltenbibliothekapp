@@ -5,9 +5,11 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -266,6 +268,44 @@ class TresorHeftService extends ChangeNotifier {
       await _speichern();
       notifyListeners();
       return false;
+    }
+  }
+
+  /// Folder inside the app where PDF exports are made. Nothing outside the
+  /// app sees it; saving elsewhere goes through the share dialog.
+  static Future<Directory> exportOrdner() async => Directory(
+      '${(await getApplicationDocumentsDirectory()).path}/tresor_export');
+
+  /// Right before signing out: one last try to send what waits.
+  Future<void> vorAbmelden() async {
+    try {
+      await synchron().timeout(const Duration(seconds: 4));
+    } catch (_) {
+      // Unsent changes are lost with the sign-out; the server keeps the rest.
+    }
+  }
+
+  /// After signing out: the notebook of [wer], the places in spoken files
+  /// and the PDF exports leave the phone.
+  Future<void> abmelden(String? wer) async {
+    _leeren();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      for (final k in prefs.getKeys().toList()) {
+        if ((wer != null && k == '$_vorsilbe$wer') ||
+            k.startsWith('tresor_hoeren_')) {
+          await prefs.remove(k);
+        }
+      }
+    } catch (_) {
+      // Nothing more to do on this phone.
+    }
+    if (kIsWeb) return;
+    try {
+      final d = await exportOrdner();
+      if (await d.exists()) await d.delete(recursive: true);
+    } catch (_) {
+      // The folder lies inside the app and goes with it.
     }
   }
 

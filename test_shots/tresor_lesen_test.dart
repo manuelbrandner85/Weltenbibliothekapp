@@ -118,7 +118,7 @@ void main() {
         tester, 'tresor_lesen_heft', TresorHeftScreen(akten: [akte]),
         height: 2600,
         folder: '',
-        check: () => expect(find.text('Als PDF speichern'), findsOneWidget));
+        check: () => expect(find.text('Als PDF öffnen'), findsOneWidget));
   });
 
   testWidgets('heft_leer', (tester) async {

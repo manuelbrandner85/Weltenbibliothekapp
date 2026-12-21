@@ -149,6 +149,20 @@ void main() {
       expect(c.marken, isEmpty);
     });
 
+    test('signing out removes the notebook of that person', () async {
+      SharedPreferences.setMockInitialValues({
+        'tresor_hoeren_nw': ['1', '0', '1.0'],
+        'tresor_heft_v1_p9': '{}',
+      });
+      final d = TresorHeftService(netz: false, person: () => 'p1');
+      await d.setzen(_marke('1'));
+      await d.vorAbmelden();
+      await d.abmelden('p1');
+      expect(d.marken, isEmpty);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getKeys(), {'tresor_heft_v1_p9'});
+    });
+
     test('another person never sees the old notebook', () async {
       var wer = 'p1';
       final d = TresorHeftService(netz: false, person: () => wer);

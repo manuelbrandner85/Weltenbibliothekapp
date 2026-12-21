@@ -8,7 +8,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:open_filex/open_filex.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
@@ -202,20 +201,22 @@ class _TresorHeftScreenState extends State<TresorHeftScreen> {
             [XFile.fromData(bytes, mimeType: 'application/pdf', name: name)]);
         return;
       }
-      final ordner = await getExternalStorageDirectory() ??
-          await getApplicationDocumentsDirectory();
+      // Made inside the app; only the user moves it out, through the
+      // system dialogs. Older exports are replaced.
+      final ordner = await TresorHeftService.exportOrdner();
+      if (await ordner.exists()) await ordner.delete(recursive: true);
+      await ordner.create(recursive: true);
       final datei = await File('${ordner.path}/$name').writeAsBytes(bytes);
-      messenger.showSnackBar(SnackBar(
-        duration: const Duration(seconds: 8),
-        content: Text('Gespeichert auf dem Handy: $name'),
-        action: SnackBarAction(
-            label: 'Öffnen',
-            onPressed: () =>
-                unawaited(OpenFilex.open(datei.path, type: 'application/pdf'))),
-      ));
+      final auf = await OpenFilex.open(datei.path, type: 'application/pdf');
+      if (auf.type != ResultType.done) {
+        // No PDF viewer on the phone: the share dialog can save it instead.
+        await Share.shareXFiles(
+            [XFile(datei.path, mimeType: 'application/pdf', name: name)],
+            subject: 'Mein Ermittlungsheft');
+      }
     } catch (_) {
       messenger.showSnackBar(const SnackBar(
-          content: Text('Das PDF ließ sich gerade nicht speichern. Bitte '
+          content: Text('Das PDF ließ sich gerade nicht erstellen. Bitte '
               'versuch es noch einmal.')));
     } finally {
       if (mounted) setState(() => _druckt = false);
@@ -295,14 +296,14 @@ class _TresorHeftScreenState extends State<TresorHeftScreen> {
                         FilledButton.styleFrom(minimumSize: const Size(48, 48)),
                     icon: const Icon(Icons.picture_as_pdf_rounded, size: 18),
                     label: Text(
-                        _druckt ? 'Wird gespeichert …' : 'Als PDF speichern'),
+                        _druckt ? 'PDF wird erstellt …' : 'Als PDF öffnen'),
                   ),
                   OutlinedButton.icon(
                     onPressed: () => unawaited(_teilen()),
                     style: OutlinedButton.styleFrom(
                         minimumSize: const Size(48, 48)),
                     icon: const Icon(Icons.share_rounded, size: 18),
-                    label: const Text('Teilen'),
+                    label: const Text('Teilen oder speichern'),
                   ),
                 ]),
               if (_laedt && marken.isEmpty)
