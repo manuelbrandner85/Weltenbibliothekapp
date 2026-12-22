@@ -73,4 +73,38 @@ void main() {
             find.textContaining('Der Plan auf dem Schreibtisch'),
             findsWidgets));
   });
+
+  testWidgets('volltext', (tester) async {
+    final fach = tresorFaecher.firstWhere((f) => f.id == 'dokumente');
+    final liste = tresorImFach(tresorBeispielStuecke, fach);
+    await werkstattShot(
+        tester,
+        'tresor_stuecke_volltext',
+        TresorFachScreen(akte, fach, tresorBeispielStuecke,
+            start: liste.indexWhere((s) => s.hatVolltext)),
+        height: 2600,
+        folder: '',
+        check: () {
+          expect(find.text('VOLLTEXT'), findsOneWidget);
+          expect(find.textContaining('Lemnitzer, Vorsitzender'), findsOneWidget);
+        });
+  });
+
+  testWidgets('abschrift', (tester) async {
+    final fach = tresorFaecher.firstWhere((f) => f.id == 'aufnahmen');
+    final liste = tresorImFach(tresorBeispielStuecke, fach);
+    await werkstattShot(
+        tester,
+        'tresor_stuecke_abschrift',
+        TresorFachScreen(akte, fach, tresorBeispielStuecke,
+            start: liste.indexWhere((s) => s.abschrift.isNotEmpty)),
+        height: 2600,
+        folder: '',
+        check: () {
+          expect(find.text('ABSCHRIFT'), findsOneWidget);
+          expect(find.text('ZUSAMMENFASSUNG'), findsOneWidget);
+          expect(find.text('Quelle öffnen'), findsOneWidget);
+          expect(find.text('1:15'), findsOneWidget);
+        });
+  });
 }

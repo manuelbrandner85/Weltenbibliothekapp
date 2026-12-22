@@ -4,7 +4,10 @@ import 'package:weltenbibliothek/data/tresor/tresor_stuecke.dart';
 const _nsa = 'https://nsarchive2.gwu.edu/news/20010430/';
 
 Map<String, Object?> _z(String teil, String titel, String text,
-        {String zeit = '', String bild = '', Map<String, String>? data}) =>
+        {String zeit = '',
+        String bild = '',
+        String? medien,
+        Map<String, Object?>? data}) =>
     {
       'id': 'b-$teil-$titel',
       'part': teil,
@@ -13,7 +16,8 @@ Map<String, Object?> _z(String teil, String titel, String text,
       'date_text': zeit,
       'image_url': bild,
       'image_credit': bild.isEmpty ? '' : 'US-Verteidigungsministerium, gemeinfrei',
-      'media_url': teil == 'ton' ? 'https://archive.org/download/x/x.mp3' : '',
+      'media_url':
+          medien ?? (teil == 'ton' ? 'https://archive.org/download/x/x.mp3' : ''),
       'source_title': 'National Security Archive',
       'source_url': _nsa,
       'data': data ?? const {},
@@ -46,8 +50,67 @@ final tresorBeispielStuecke = [
         data: {'form': 'vermerk', 'von': 'Vorsitzender der Stabschefs', 'an': 'Verteidigungsminister',
           'original': 'The Joint Chiefs of Staff have considered the attached Memorandum.', 'sprache': 'en',
           'einordnung': 'Mit diesem Satz beginnt das Anschreiben.'}),
+    _z('dokument', 'Volltext: Das Memorandum vom 13. März 1962',
+        'Das freigegebene Anschreiben an den Verteidigungsminister, ganz.',
+        data: {
+          'sprache': 'en',
+          'original_lang': 'en',
+          'full_de': tresorBeispielVolltext,
+          'original': tresorBeispielVolltextEn,
+        }),
     _z('ton', 'Kennedy über Kuba', 'Aufnahme einer Pressekonferenz.', zeit: '1962'),
+    _z('video', 'Die Anhörung vor dem Ausschuss',
+        'Mitschnitt der Sitzung, rund eine Stunde, Englisch.',
+        zeit: '1975',
+        data: {
+          'sprache': 'en',
+          'summary': 'Der Ausschuss fragt nach Plänen gegen Kuba. Ein früherer '
+              'Offizier bestätigt, dass Entwürfe wie Northwoods im Stab kursierten.',
+          'transcript_note': 'Zeitmarken ungefähr, ins Deutsche übertragen.',
+          'transcript': [
+            {'t': 0, 'text': 'Die Sitzung ist eröffnet.'},
+            {'t': 12, 'text': 'Wir hören heute einen Zeugen zu den Plänen gegen Kuba.'},
+            {'t': 75, 'text': 'Haben Sie das Papier vom März 1962 gesehen?'},
+            {'t': 81, 'text': 'Ja, es lag im Stab vor. Es wurde nicht umgesetzt.'},
+          ],
+        }),
     _z('geld', 'Kosten des Kuba-Programms', 'Der Senat nannte 50 Millionen Dollar im Jahr.'),
   ])
     TresorStueck.aus(r),
 ];
+
+/// German full text of the sample memorandum, long enough to scroll.
+const tresorBeispielVolltext = 'VEREINIGTE STABSCHEFS\n'
+    'Washington 25, D.C.\n'
+    '13. März 1962\n\n'
+    'MEMORANDUM FÜR DEN VERTEIDIGUNGSMINISTER\n\n'
+    'Betreff: Rechtfertigung für ein militärisches Eingreifen der USA in Kuba\n\n'
+    '1. Die Vereinigten Stabschefs haben das beigefügte Memorandum geprüft, '
+    'das ihnen als Antwort auf eine Bitte um kurze, aber genaue Beschreibungen '
+    'von Vorwänden vorgelegt wurde.\n\n'
+    '2. Die Vereinigten Stabschefs empfehlen, dass der vorgeschlagene Plan als '
+    'Vorplanung für einen solchen Zweck dient. Sie empfehlen außerdem, die '
+    'Verantwortung für offene und verdeckte militärische Vorgänge dem Stab zu '
+    'übertragen.\n\n'
+    '3. Die Anlage zeigt, was an Schritten denkbar wäre, und ist nicht als '
+    'Beschluss zu lesen.\n\n'
+    'Für die Vereinigten Stabschefs:\n'
+    'L. L. Lemnitzer, Vorsitzender';
+
+/// The same memorandum in English.
+const tresorBeispielVolltextEn = 'THE JOINT CHIEFS OF STAFF\n'
+    'Washington 25, D.C.\n'
+    '13 March 1962\n\n'
+    'MEMORANDUM FOR THE SECRETARY OF DEFENSE\n\n'
+    'Subject: Justification for US Military Intervention in Cuba\n\n'
+    '1. The Joint Chiefs of Staff have considered the attached Memorandum '
+    'which responds to a request for brief but precise descriptions of '
+    'pretexts.\n\n'
+    '2. The Joint Chiefs of Staff recommend that the proposed memorandum be '
+    'forwarded as a preliminary submission suitable for planning purposes. '
+    'It is further recommended that the responsibility for both overt and '
+    'covert military operations be assigned to the Joint Chiefs of Staff.\n\n'
+    '3. The annex lists what steps could be taken and is not to be read as a '
+    'decision.\n\n'
+    'For the Joint Chiefs of Staff:\n'
+    'L. L. Lemnitzer, Chairman';

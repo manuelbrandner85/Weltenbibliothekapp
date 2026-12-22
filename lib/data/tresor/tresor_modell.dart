@@ -63,6 +63,11 @@ const tresorSprachen = <String, String>{
   'he': 'Hebräisch',
   'ru': 'Russisch',
   'es': 'Spanisch',
+  'cs': 'Tschechisch',
+  'pl': 'Polnisch',
+  'sv': 'Schwedisch',
+  'zh': 'Chinesisch',
+  'ug': 'Uigurisch',
 };
 
 String _s(Object? v) => v == null ? '' : '$v';

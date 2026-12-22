@@ -7,6 +7,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/tresor/tresor_heft.dart';
+import '../../../data/tresor/tresor_interaktiv.dart' show tresorZeitText;
 import '../../../data/tresor/tresor_modell.dart';
 import '../../../data/tresor/tresor_stuecke.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
@@ -210,6 +211,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
   Widget _markiert(TresorStueck s) => TresorMarkierText(s.text,
       stil: _tinte,
       ort: tresorOrtStueck(s.id),
+      quelle: s.hatVolltext ? s.markierQuelle : null,
       ortTitel: '${widget.fach.titel} · ${s.titel}',
       akte: widget.akte);
 
@@ -280,14 +282,15 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
 
   /// Shows or hides the original words of an exhibit.
   Widget _sprachKnopf(TresorStueck s,
-      {String zurueck = 'Original ausblenden'}) {
+      {String zurueck = 'Original ausblenden', String? sprache}) {
     final offen = _original.contains(s.id);
+    final code = sprache ?? s.sprache;
     return _knopf(
         Icons.translate_rounded,
         offen
             ? zurueck
             : 'Im Original zeigen '
-                '(${tresorSprachen[s.sprache] ?? s.sprache})',
+                '(${tresorSprachen[code] ?? code})',
         () => setState(
             () => offen ? _original.remove(s.id) : _original.add(s.id)));
   }
@@ -303,8 +306,8 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         _zeit(s),
         const SizedBox(height: 8),
         _markiert(s),
-        if (s.hatOriginal) _sprachKnopf(s),
-        if (s.original.isNotEmpty &&
+        if (s.hatKurzOriginal && s.hatOriginal) _sprachKnopf(s),
+        if (s.hatKurzOriginal &&
             (!s.hatOriginal || _original.contains(s.id))) ...[
           const SizedBox(height: 12),
           Container(
@@ -315,9 +318,89 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
                 style: _tinte.copyWith(fontStyle: FontStyle.italic)),
           ),
         ],
+        if (s.hatVolltext) _volltext(s),
         const SizedBox(height: 4),
         _quelle(s, text: 'Original öffnen'),
       ]);
+
+  /// Heading of a part inside an exhibit, with a rule above it.
+  Widget _abschnitt(String marke, String unter) => Padding(
+        padding: const EdgeInsets.only(top: 14, bottom: 6),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Divider(height: 1, color: Color(0x665C4B38)),
+          const SizedBox(height: 12),
+          Semantics(header: true, child: Text(marke, style: _marke)),
+          if (unter.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(unter, style: _leise),
+          ],
+        ]),
+      );
+
+  /// The whole released document, German or in its own words. Nothing is
+  /// cut off; the page scrolls.
+  Widget _volltext(TresorStueck s) {
+    final original = s.hatVolltextOriginal && _original.contains(s.id);
+    final code = s.originalSprache;
+    final name = tresorSprachen[code] ?? code;
+    final unter = original
+        ? 'Der Wortlaut im Original ($name).'
+        : code.isEmpty || code == 'de'
+            ? 'Der ganze Wortlaut.'
+            : 'Der ganze Wortlaut, aus dem $name übertragen.';
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _abschnitt('VOLLTEXT', unter),
+      if (s.hatVolltextOriginal)
+        _sprachKnopf(s, zurueck: 'Auf Deutsch zeigen', sprache: code),
+      const SizedBox(height: 6),
+      if (original)
+        SelectableText(s.volltextOriginal, style: _tinte)
+      else
+        TresorMarkierText(s.volltext,
+            stil: _tinte,
+            ort: tresorOrtStueck(s.id),
+            quelle: s.markierQuelle,
+            versatz: s.volltextVersatz,
+            ortTitel: '${widget.fach.titel} · ${s.titel} · Volltext',
+            akte: widget.akte),
+    ]);
+  }
+
+  /// Transcript of a recording with its time marks.
+  Widget _abschrift(TresorStueck s) {
+    final original = _original.contains(s.id);
+    final hatDeutsch = s.abschrift.any((t) => t.deutsch.isNotEmpty);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _abschnitt('ABSCHRIFT', s.abschriftHinweis),
+      if (hatDeutsch) _sprachKnopf(s, zurueck: 'Auf Deutsch zeigen'),
+      const SizedBox(height: 4),
+      for (final t in s.abschrift)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: MergeSemantics(
+            child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 56,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(tresorZeitText(t.sekunde),
+                          style: _leise.copyWith(
+                              fontWeight: FontWeight.w700,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures()
+                              ])),
+                    ),
+                  ),
+                  Expanded(
+                      child: Text(t.anzeige(original: original),
+                          style: _tinte)),
+                ]),
+          ),
+        ),
+    ]);
+  }
 
   Widget _nachricht(TresorStueck s) {
     final original = _original.contains(s.id);
@@ -353,7 +436,11 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
     ]);
   }
 
-  Widget _aufnahme(TresorStueck s) => _papier([
+  Widget _aufnahme(TresorStueck s) {
+    final seite = s.aufnahmeSeite;
+    final video = s.teil == 'video';
+    final mitlesen = s.abschrift.isNotEmpty;
+    return _papier([
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Icon(
               s.teil == 'video'
@@ -366,16 +453,44 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         _zeit(s),
         const SizedBox(height: 8),
         _markiert(s),
+        if (s.zusammenfassung.isNotEmpty) ...[
+          _abschnitt('ZUSAMMENFASSUNG', ''),
+          Text(s.zusammenfassung, style: _tinte),
+        ],
         const SizedBox(height: 12),
-        FilledButton.icon(
-          onPressed: () => verborgenGeh(
-              context, TresorMitlesenScreen(tresorAufnahme(widget.akte, s))),
-          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-          icon: const Icon(Icons.play_arrow_rounded),
-          label: Text(s.teil == 'video' ? 'Ansehen' : 'Anhören'),
-        ),
-        _quelle(s),
+        if (s.spielbar)
+          FilledButton.icon(
+            onPressed: () => verborgenGeh(
+                context, TresorMitlesenScreen(tresorAufnahme(widget.akte, s))),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(video
+                ? (mitlesen ? 'Ansehen und mitlesen' : 'Ansehen')
+                : (mitlesen ? 'Anhören und mitlesen' : 'Anhören')),
+          )
+        else if (seite.isNotEmpty) ...[
+          FilledButton.icon(
+            onPressed: () => oeffneQuelle(context, seite),
+            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+            icon: const Icon(Icons.open_in_new_rounded),
+            label: const Text('Quelle öffnen'),
+          ),
+          const SizedBox(height: 4),
+          Text(
+              video
+                  ? 'Das Video läuft auf der Seite des Anbieters.'
+                  : 'Die Aufnahme läuft auf der Seite des Anbieters.',
+              style: _leise.copyWith(fontSize: 13)),
+        ] else
+          Text('Die Aufnahme selbst liegt nicht vor.', style: _leise),
+        if (mitlesen) _abschrift(s),
+        // The source shows once; the button may already open it.
+        if (seite != s.quelleUrl) ...[
+          const SizedBox(height: 4),
+          _quelle(s),
+        ],
       ]);
+  }
 
   /// A stop on the line of events.
   Widget _station(TresorStueck s, bool erste, bool letzte) => IntrinsicHeight(
