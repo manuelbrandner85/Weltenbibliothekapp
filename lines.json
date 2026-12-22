@@ -1,203 +1,122 @@
 [
  {
-  "id": "38b52b7604cc",
-  "voice": "Anubis",
-  "say": "Ich gehe neben dir. Du musst nicht schnell sein."
- },
- {
-  "id": "7bfd7e0affb3",
-  "voice": "Anubis",
-  "say": "Ein Abschied braucht seine Zeit. Nimm sie dir."
- },
- {
-  "id": "7c4c55c59c4c",
-  "voice": "Anubis",
-  "say": "Ich halte die Waage ruhig. Du darfst ehrlich sein."
- },
- {
-  "id": "01c7392b6d4b",
-  "voice": "Horus",
-  "say": "Steig höher. Von hier oben sieht es anders aus."
- },
- {
-  "id": "eee634f4060b",
-  "voice": "Horus",
-  "say": "Was verletzt war, kann wieder sehen."
- },
- {
-  "id": "c3724d8ac00b",
-  "voice": "Horus",
-  "say": "Ich habe lange um mein Recht gekämpft. Geduld ist auch Stärke."
- },
- {
-  "id": "b28a459a47ea",
-  "voice": "Inanna",
-  "say": "Ich ging durch sieben Tore. An jedem ließ ich etwas zurück. Was lässt du zurück?"
- },
- {
-  "id": "5c3044a340c2",
-  "voice": "Inanna",
-  "say": "Du darfst wollen, was du willst. Sag es laut."
- },
- {
-  "id": "85f7f242a9c5",
-  "voice": "Inanna",
-  "say": "Nach der Nacht komme ich als Morgenstern wieder."
- },
- {
-  "id": "df54c28041c0",
-  "voice": "Krishna",
-  "say": "Hörst du die Flöte? Komm, setz dich zu mir."
- },
- {
-  "id": "20a461efd143",
-  "voice": "Krishna",
-  "say": "Tu, was zu tun ist. Das Ergebnis gehört nicht dir."
- },
- {
-  "id": "1d5166b6d6bb",
-  "voice": "Krishna",
-  "say": "Freude ist kein Lohn. Sie ist der Anfang."
- },
- {
-  "id": "64ba2157bdbb",
-  "voice": "Loki",
-  "say": "Na endlich, jemand mit Humor. Was haben wir angestellt?"
- },
- {
-  "id": "5477f0ff547b",
-  "voice": "Loki",
-  "say": "Manchmal ist die verkehrte Tür die richtige."
- },
- {
-  "id": "9bafa01b7eec",
-  "voice": "Loki",
-  "say": "Ich kam immer aus der Klemme. Meistens hatte ich mich selbst hineingebracht."
- },
- {
-  "id": "2b203064b69f",
-  "voice": "Marduk",
-  "say": "Alle hatten Angst. Ich fragte nur, was zu tun ist."
- },
- {
-  "id": "5dc5c63874f3",
-  "voice": "Marduk",
-  "say": "Aus einem Durcheinander kann man eine Welt bauen."
- },
- {
-  "id": "6ae776efabe8",
-  "voice": "Marduk",
-  "say": "Fang an. Der Rest ordnet sich beim Tun."
- },
- {
-  "id": "a06ca85e54f3",
-  "voice": "Mithras",
-  "say": "Setz dich zu uns. Hier unten sind alle gleich."
- },
- {
-  "id": "b6db888da85e",
-  "voice": "Mithras",
-  "say": "Ein Wort ist ein Wort. Überleg es dir vorher gut."
- },
- {
-  "id": "f8c6fed35d04",
-  "voice": "Mithras",
-  "say": "Auch in der Höhle brennt ein Licht."
- },
- {
-  "id": "2e6682b5353b",
-  "voice": "Schamasch",
-  "say": "Ich sehe beide Seiten. Erzähl mir zuerst die andere."
- },
- {
-  "id": "84146e8213ae",
-  "voice": "Schamasch",
-  "say": "Was gerecht ist, muss nicht laut sein."
- },
- {
-  "id": "209461f39376",
-  "voice": "Schamasch",
-  "say": "Jeden Morgen geht das Licht neu auf. Auch für dich."
- },
- {
-  "id": "f460680ac7f1",
-  "voice": "Tezcatlipoca",
-  "say": "Im Spiegel ist Rauch. Warte, bis er sich legt. Dann schau hin."
- },
- {
-  "id": "56af10fadb54",
-  "voice": "Tezcatlipoca",
-  "say": "Du fürchtest nicht die Nacht. Du fürchtest, was sie dir zeigt."
- },
- {
-  "id": "21f16f61d88a",
-  "voice": "Tezcatlipoca",
-  "say": "Ich lüge nicht. Ich zeige nur."
- },
- {
-  "id": "ef2fc1f9fc7f",
-  "voice": "Tiamat",
-  "say": "Ich war da, bevor es Namen gab. Lass dir Zeit."
- },
- {
-  "id": "c6ca57a0e344",
-  "voice": "Tiamat",
-  "say": "Wut ist Wasser. Es sucht sich einen Weg. Gib ihm einen guten."
- },
- {
-  "id": "976db7ca0172",
-  "voice": "Tiamat",
-  "say": "Alles, was lebt, kam einmal aus dem Meer."
- },
- {
-  "id": "ffa1b9162bb1",
-  "voice": "Vishnu",
-  "say": "Wenn die Welt schwankt, atme. Ich halte die Mitte."
- },
- {
-  "id": "3fadfff82669",
-  "voice": "Vishnu",
-  "say": "Drei Schritte genügten mir. Mach du heute einen."
- },
- {
-  "id": "95ca5622bd79",
-  "voice": "Vishnu",
-  "say": "Bewahren heißt nicht festhalten. Es heißt sorgen."
- },
- {
-  "id": "om0",
+  "id": "7cd74576ed7a",
   "voice": "sie",
-  "say": "Ohm … Ohm … Ohm.",
-  "min": 3
+  "say": "Ohm, dumm, Durgaajei namaha.",
+  "min": 2
  },
  {
-  "id": "om1",
+  "id": "0a663d9a79ec",
   "voice": "sie",
-  "say": "Ohhhm. … Ohhhm. … Ohhhm.",
-  "min": 3
+  "say": "Ohm, aim, Saraswatjei namaha.",
+  "min": 2
  },
  {
-  "id": "om2",
+  "id": "48ac8c7c8826",
   "voice": "sie",
-  "say": "Oooohm, oooohm, oooohm.",
-  "min": 3
+  "say": "Ohm, kriem, Kaalikaajei namaha.",
+  "min": 2
  },
  {
-  "id": "wahe0",
+  "id": "ccf9bf2d69da",
   "voice": "sie",
-  "say": "Wahe Guru. … Wahe Guru. … Wahe Guru.",
-  "min": 3
+  "say": "Ohm, namo Naaraajanaaja.",
+  "min": 2
  },
  {
-  "id": "wahe1",
+  "id": "4f170e19a666",
   "voice": "sie",
-  "say": "Waahe Guruu, waahe Guruu, waahe Guruu.",
-  "min": 3
+  "say": "Ohm, namo Bhagawate Waasudeewaaja.",
+  "min": 2
  },
  {
-  "id": "wahe2",
+  "id": "d10dddbd4841",
   "voice": "sie",
-  "say": "Wa-he Guru … Wa-he Guru … Wa-he Guru.",
-  "min": 3
+  "say": "Hare Krischna, Hare Krischna, Krischna Krischna, Hare Hare. Hare Raama, Hare Raama, Raama Raama, Hare Hare.",
+  "min": 2
+ },
+ {
+  "id": "068bd0c46843",
+  "voice": "sie",
+  "say": "Ohm, schrie Raamaaja namaha.",
+  "min": 2
+ },
+ {
+  "id": "ffb964d537ad",
+  "voice": "sie",
+  "say": "Ohm, schrie Hanumate namaha.",
+  "min": 2
+ },
+ {
+  "id": "6af380577c2e",
+  "voice": "sie",
+  "say": "Ohm, Suurjaaja namaha.",
+  "min": 2
+ },
+ {
+  "id": "12dd016136df",
+  "voice": "sie",
+  "say": "Ohm, Tschandraaja namaha.",
+  "min": 2
+ },
+ {
+  "id": "86a21f4bd0dd",
+  "voice": "sie",
+  "say": "Ohm, trjambakam jadschaamahe, sugandhim puschti-wardhanam, urwaarukamiwa bandhanaan, mritjor mukschieja maamritaat.",
+  "min": 2
+ },
+ {
+  "id": "ecd485117188",
+  "voice": "sie",
+  "say": "Asato maa sad gamaja. Tamaso maa dschjotir gamaja. Mritjor maa amritam gamaja.",
+  "min": 2
+ },
+ {
+  "id": "ebe68819ff5e",
+  "voice": "sie",
+  "say": "Aham Brahmaasmi.",
+  "min": 2
+ },
+ {
+  "id": "3370e69a63e4",
+  "voice": "sie",
+  "say": "Tat twam asi.",
+  "min": 2
+ },
+ {
+  "id": "9aaf43317065",
+  "voice": "sie",
+  "say": "Ohm, aah, humm, Wadschra Guru Padma Siddhi humm.",
+  "min": 2
+ },
+ {
+  "id": "13569ead2c22",
+  "voice": "sie",
+  "say": "Ohm, a, ra, pa, tsa, na, dhie.",
+  "min": 2
+ },
+ {
+  "id": "b09e3b3ca902",
+  "voice": "sie",
+  "say": "Tejata, ohm, bekandse bekandse, maha bekandse, randsa samudgate, soha.",
+  "min": 2
+ },
+ {
+  "id": "3a24dcdc2fb4",
+  "voice": "sie",
+  "say": "Gate, gate, paaragate, paarasamgate, Bodhi swaaha.",
+  "min": 2
+ },
+ {
+  "id": "ee00daa61ac7",
+  "voice": "sie",
+  "say": "Namu Amida Butsu.",
+  "min": 2
+ },
+ {
+  "id": "4d7c207a65cb",
+  "voice": "sie",
+  "say": "Namu Mjoho Renge Kjo.",
+  "min": 2
  }
 ]

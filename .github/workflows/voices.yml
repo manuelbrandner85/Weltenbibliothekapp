@@ -34,6 +34,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: out, pattern: lines-*, merge-multiple: true}
       - run: |
-          cd out && rm -f *.wav && git init -q -b voices-out-goetter && git add -A
+          cd out && rm -f *.wav && git init -q -b voices-out-mantras && git add -A
           git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Stimmen"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-out-goetter
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voices-out-mantras
