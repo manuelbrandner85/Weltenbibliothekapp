@@ -1512,8 +1512,8 @@ class _FreundeSuchenScreenState extends State<FreundeSuchenScreen> {
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _way(Icons.photo_camera, 'Code scannen',
-                    'mit der Handykamera', _scanHelp),
+                _way(Icons.photo_camera, 'Code scannen', 'mit der Handykamera',
+                    _scanHelp),
                 const SizedBox(width: 10),
                 _way(Icons.qr_code, 'Meinen Code zeigen', 'zum Scannen',
                     widget.me == null ? null : _qr),
