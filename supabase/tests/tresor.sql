@@ -460,6 +460,15 @@ RESET ROLE;
 \ir ../migrations/20261222_v297_tresor_exhibits_08.sql
 \ir ../migrations/20261222_v298_tresor_exhibits_09.sql
 \ir ../migrations/20261222_v299_tresor_exhibits_10.sql
+\ir ../migrations/20261223_v310_tresor_tief1_01a.sql
+\ir ../migrations/20261223_v310_tresor_tief1_01b.sql
+\ir ../migrations/20261223_v311_tresor_tief1_02a.sql
+\ir ../migrations/20261223_v311_tresor_tief1_02b.sql
+\ir ../migrations/20261223_v312_tresor_tief1_03a.sql
+\ir ../migrations/20261223_v312_tresor_tief1_03b.sql
+\ir ../migrations/20261223_v313_tresor_tief1_04a.sql
+\ir ../migrations/20261223_v313_tresor_tief1_04b.sql
+\ir ../migrations/20261223_v314_tresor_tief1_05a.sql
 CREATE TEMP TABLE before_repeat AS SELECT count(*) AS n FROM tresor_exhibits;
 \ir ../migrations/20261222_v290_tresor_exhibits_01.sql
 \ir ../migrations/20261222_v291_tresor_exhibits_02.sql
@@ -471,6 +480,15 @@ CREATE TEMP TABLE before_repeat AS SELECT count(*) AS n FROM tresor_exhibits;
 \ir ../migrations/20261222_v297_tresor_exhibits_08.sql
 \ir ../migrations/20261222_v298_tresor_exhibits_09.sql
 \ir ../migrations/20261222_v299_tresor_exhibits_10.sql
+\ir ../migrations/20261223_v310_tresor_tief1_01a.sql
+\ir ../migrations/20261223_v310_tresor_tief1_01b.sql
+\ir ../migrations/20261223_v311_tresor_tief1_02a.sql
+\ir ../migrations/20261223_v311_tresor_tief1_02b.sql
+\ir ../migrations/20261223_v312_tresor_tief1_03a.sql
+\ir ../migrations/20261223_v312_tresor_tief1_03b.sql
+\ir ../migrations/20261223_v313_tresor_tief1_04a.sql
+\ir ../migrations/20261223_v313_tresor_tief1_04b.sql
+\ir ../migrations/20261223_v314_tresor_tief1_05a.sql
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT n FROM before_repeat), 'a repeated load adds nothing';
   ASSERT (SELECT count(*) FROM tresor_exhibits) > 7500, 'no exhibit points to a file that does not exist';
