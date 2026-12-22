@@ -162,7 +162,10 @@ class _GeldMaler extends CustomPainter {
             ..style = PaintingStyle.stroke
             ..strokeWidth = 0.8
             ..color = const Color(0x886E3F12));
-      final name = _schrift(k.name, breite - 10, groesse: 12, zeilen: 3);
+      // Long German words like ministries need a little less size.
+      final name = _schrift(k.name, breite - 10,
+          groesse: k.name.split(' ').any((w) => w.length > 14) ? 10.5 : 12,
+          zeilen: 3);
       final summe = _schrift(k.summe, breite - 10,
           groesse: 10.5, farbe: _tinteBlau, dicke: FontWeight.w500, zeilen: 2);
       final hoehe = name.height + 2 + summe.height;
