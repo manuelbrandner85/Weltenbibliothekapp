@@ -246,7 +246,8 @@ void main() {
 
   test('the search of the Spirit tab knows the new tools', () {
     expect(searchSpiritTools('wunsch'), contains('Neumond-Wünsche'));
-    expect(searchSpiritTools('profektion'), ['Jahresherrscher']);
+    // The lord of the year is now a tab of the year horoscope.
+    expect(searchSpiritTools('profektion'), ['Jahreshoroskop']);
     expect(searchSpiritTools('seelenkarte'), ['Tarot-Geburtskarte']);
     expect(searchSpiritTools('bibliomantie'), ['Buchorakel']);
   });

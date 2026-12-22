@@ -29,6 +29,7 @@ import 'energie/klartraum_erinnerung.dart';
 import 'sperrfrist_erinnerung.dart';
 import 'neumond_wuensche.dart';
 import 'raunacht_tagebuch.dart';
+import 'spirit_erinnerung_plan.dart' show SpiritErinnerungPlan;
 import 'storage_service.dart';
 import 'upload_auth.dart';
 import 'chat/friend_service.dart';
@@ -358,6 +359,12 @@ class PushNotificationManager with WidgetsBindingObserver {
     } catch (e) {
       if (kDebugMode) debugPrint('file opening reminder failed: $e');
     }
+    // Spirit reminders are planned 14 days ahead; plan them anew on every
+    // start so they never run out. Never throws, never asks for permission.
+    unawaited(SpiritErinnerungPlan.planeAlle().then<void>((_) {},
+        onError: (Object e) {
+      if (kDebugMode) debugPrint('spirit reminders failed: $e');
+    }));
     await _initFirebase();
 
     final client = Supabase.instance.client;

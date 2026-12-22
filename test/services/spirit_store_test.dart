@@ -122,6 +122,13 @@ void main() {
     await s.rows();
     expect(await names(s), ['Freund']);
     expect(server.rows, isEmpty);
+    // The diary reads this mark, so a note to the entry stays here too.
+    final rows = await s.rows();
+    expect(SpiritStore.nurHier(rows.single), isTrue);
+    await s.insert({'name': 'Konto'});
+    expect(
+        (await s.rows()).where(SpiritStore.nurHier).map((r) => r['name']),
+        ['Freund']);
   });
 
   test('a refused entry stays and does not hold up the others', () async {

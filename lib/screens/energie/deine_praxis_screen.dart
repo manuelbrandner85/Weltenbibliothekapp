@@ -75,7 +75,8 @@ class _DeinePraxisScreenState extends State<DeinePraxisScreen> {
             'deiner Stimmung. Das kannst du auch überspringen.',
             style: geburtKlein),
         const AusbauHinweis(
-            'Alles bleibt auf deinem Handy und geht nicht ins Internet.',
+            'Deine Übungsdaten bleiben auf deinem Handy und gehen nicht ins '
+            'Internet.',
             icon: Icons.info_outline),
         const SizedBox(height: 16),
         const SpiritForYou(
@@ -160,7 +161,9 @@ class _DeinePraxisScreenState extends State<DeinePraxisScreen> {
           '${minutenText(e.minuten)}',
         ),
       const AusbauHinweis(
-          'Alles bleibt auf deinem Handy und geht nicht ins Internet.'),
+          'Deine Übungsdaten bleiben auf deinem Handy. Was du unten ins '
+          'Tagebuch schreibst, wird bei Anmeldung mit deinem Konto '
+          'gesichert.'),
       const SizedBox(height: 16),
       SpiritForYou(
         meaning: besteWirkung.isNotEmpty

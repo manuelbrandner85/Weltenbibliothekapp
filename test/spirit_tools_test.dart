@@ -29,6 +29,24 @@ void main() {
     }
   });
 
+  test('old titles of merged or renamed tools lead to a tool', () {
+    for (final e in kMovedSpiritTools.entries) {
+      expect(kSpiritToolInfo, isNot(contains(e.key)), reason: e.key);
+      expect(kSpiritToolInfo, contains(e.value), reason: e.key);
+      expect(spiritToolZiel(e.key), e.value);
+    }
+    expect(spiritToolZiel('Tarot'), 'Tarot');
+    // Words of the old tools still find the new one.
+    expect(searchSpiritTools('merkaba'), contains('Heilige Geometrie'));
+    expect(searchSpiritTools('geburtsstein'), contains('Kristalle'));
+    expect(searchSpiritTools('klartraum'), contains('Traumdeutung'));
+    expect(searchSpiritTools('epigenetik'), contains('Fortschritt'));
+    expect(searchSpiritTools('schumann'),
+        contains('Erdmagnetfeld heute (Kp-Index)'));
+    expect(spiritToolGroup('Beschwerden-Liste'),
+        ['Körperreise', 'Beschwerden-Liste']);
+  });
+
   test('search understands everyday words and umlauts', () {
     expect(searchSpiritTools('Liebe'), contains('Ihr zwei'));
     expect(searchSpiritTools('schlaf'), contains('Traumdeutung'));

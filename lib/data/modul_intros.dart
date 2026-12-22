@@ -47,7 +47,15 @@ String modulIntroToolId(String world, String firstToolId) =>
 
 /// Id of the Spirit tool tile [tile].
 String modulIntroSpiritId(String tile) =>
-    'energie:spirit:${modulIntroSlug(tile)}';
+    'energie:spirit:${_spiritUmbenannt[tile] ?? modulIntroSlug(tile)}';
+
+/// Renamed Spirit tiles keep the id of their old title, so a seen intro is
+/// not shown again.
+const _spiritUmbenannt = {
+  'Erdmagnetfeld heute (Kp-Index)': 'erd_resonanz',
+  'Körperreise': 'koerperscan',
+  'Fortschritt': 'transformation',
+};
 
 ModulIntro? modulIntroById(String id) => _byId[id];
 
@@ -216,8 +224,8 @@ const kModulIntros = <ModulIntro>[
       'Beiträge zum Ansehen und Mitmachen.', 'energie/videos.webp'),
   ModulIntro('energie', 'energie:spirit:mondkalender', 'Mondkalender',
       'Der Mond und seine Tage.', 'energie/spirit_mondkalender.webp'),
-  ModulIntro('energie', 'energie:spirit:erd_resonanz', 'Erd-Resonanz',
-      'Die Schwingung der Erde.', 'energie/spirit_erd_resonanz.webp'),
+  ModulIntro('energie', 'energie:spirit:erd_resonanz',
+      'Erdmagnetfeld heute (Kp-Index)', 'Wie unruhig das Magnetfeld der Erde ist.', 'energie/spirit_erd_resonanz.webp'),
   ModulIntro('energie', 'energie:spirit:mantras', 'Mantras',
       'Heilige Silben zum Sprechen.', 'energie/spirit_mantras.webp'),
   ModulIntro(
@@ -270,8 +278,8 @@ const kModulIntros = <ModulIntro>[
       'Stille für jeden Tag.', 'energie/spirit_meditation.webp'),
   ModulIntro('energie', 'energie:spirit:aura_quiz', 'Aura-Quiz',
       'Welche Farbe deine Aura hat.', 'energie/spirit_aura_quiz.webp'),
-  ModulIntro('energie', 'energie:spirit:epigenetik', 'Epigenetik',
-      'Wie das Leben die Gene beeinflusst.', 'energie/spirit_epigenetik.webp'),
+  ModulIntro('energie', 'energie:spirit:deine_praxis', 'Deine Praxis',
+      'Was du übst und wie es dir dabei geht.', 'energie/spirit_epigenetik.webp'),
   ModulIntro('energie', 'energie:spirit:frequenzen', 'Frequenzen',
       'Heilende Töne und Klänge.', 'energie/spirit_frequenzen.webp'),
   ModulIntro('energie', 'energie:spirit:akasha_chronik', 'Akasha-Chronik',
@@ -284,10 +292,8 @@ const kModulIntros = <ModulIntro>[
       'energie/spirit_heilige_geometrie.webp'),
   ModulIntro('energie', 'energie:spirit:erdung', 'Erdung',
       'Fest verbunden mit der Erde.', 'energie/spirit_erdung.webp'),
-  ModulIntro('energie', 'energie:spirit:transformation', 'Transformation',
+  ModulIntro('energie', 'energie:spirit:transformation', 'Fortschritt',
       'Was sich in dir wandelt.', 'energie/spirit_transformation.webp'),
-  ModulIntro('energie', 'energie:spirit:vor_nach_foto', 'Vor/Nach-Foto',
-      'Deine Veränderung im Bild.', 'energie/spirit_vor_nach_foto.webp'),
   ModulIntro('energie', 'energie:spirit:heilige_symbole', 'Heilige Symbole',
       'Zeichen aus allen Kulturen.', 'energie/spirit_heilige_symbole.webp'),
   ModulIntro('energie', 'energie:spirit:yoga_asanas', 'Yoga Asanas',
@@ -298,7 +304,7 @@ const kModulIntros = <ModulIntro>[
       'Botschaften der alten Götter.', 'energie/spirit_goetter_orakel.webp'),
   ModulIntro('energie', 'energie:spirit:traumdeutung', 'Traumdeutung',
       'Was deine Träume bedeuten.', 'energie/spirit_traumdeutung.webp'),
-  ModulIntro('energie', 'energie:spirit:koerperscan', 'Körperscan',
+  ModulIntro('energie', 'energie:spirit:koerperscan', 'Körperreise',
       'Achtsam durch den ganzen Körper.', 'energie/spirit_koerperscan.webp'),
   ModulIntro('energie', 'energie:spirit:ahnenarbeit', 'Ahnenarbeit',
       'Die Verbindung zu deinen Ahnen.', 'energie/spirit_ahnenarbeit.webp'),
@@ -374,8 +380,8 @@ const kModulIntros = <ModulIntro>[
       'Kaffeesatz und Wachs lesen',
       'Formen in der Tasse erkennen und deuten.',
       'energie/spirit_kaffeesatz_und_wachs_lesen.webp'),
-  ModulIntro('energie', 'energie:spirit:klartraum_schule', 'Klartraum-Schule',
-      '30 Tage zum bewussten Träumen.', 'energie/spirit_klartraum_schule.webp'),
+  ModulIntro('energie', 'energie:spirit:erinnerungen', 'Erinnerungen',
+      'Dein Handy denkt für dich mit.', 'energie/spirit_klartraum_schule.webp'),
   ModulIntro(
       'energie',
       'energie:spirit:kraftort_in_deiner_naehe',

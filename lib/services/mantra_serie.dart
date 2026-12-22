@@ -1,9 +1,12 @@
 // The 21-day mantra journey: the day it began, so the app knows which day
 // is today and reminders can follow it. Kept on the phone only.
 
+import 'dart:async';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/spirit_practice.dart' show dayKey, daysBetween;
+import 'spirit_erinnerung_plan.dart' show ErinnerungsArt, SpiritErinnerungPlan;
 
 class MantraSerie {
   MantraSerie._();
@@ -33,6 +36,8 @@ class MantraSerie {
     if (alt != null) return alt;
     final tag = heute ?? DateTime.now();
     await prefs.setString(startSchluessel, dayKey(tag));
+    // The reminder "21 Tage Mantra" follows the new first day.
+    unawaited(SpiritErinnerungPlan.neuPlanen(ErinnerungsArt.mantra));
     return DateTime(tag.year, tag.month, tag.day);
   }
 
@@ -41,6 +46,7 @@ class MantraSerie {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(startSchluessel);
     await prefs.remove(tageSchluessel);
+    unawaited(SpiritErinnerungPlan.neuPlanen(ErinnerungsArt.mantra));
   }
 }
 

@@ -72,8 +72,9 @@ class SpiritErinnerungen {
   static const ersteNummer = 779400;
   static const plaetze = 400;
 
-  /// Opens the Energie world when the notification is tapped.
-  static const route = '/dashboard';
+  /// Opens the page of all Spirit reminders when the notification is
+  /// tapped (registered in main.dart).
+  static const route = 'erinnerungen';
 
   static Future<Map<String, GeplanteErinnerung>> _lies() async {
     final roh = (await SharedPreferences.getInstance()).getString(schluessel);

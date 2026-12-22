@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/data/runen_grundlage.dart';
 import 'package:weltenbibliothek/services/crystal_match.dart';
 import 'package:weltenbibliothek/services/neumond_wuensche.dart';
+import 'package:weltenbibliothek/services/mantra_serie.dart';
 import 'package:weltenbibliothek/services/spirit_erinnerung_plan.dart';
 import 'package:weltenbibliothek/services/tageskarte.dart';
 
@@ -156,7 +157,8 @@ void main() {
       expect(tage.first, DateTime(2026, 12, 16, 8));
       expect(tage.last, DateTime(2026, 12, 21, 8));
       expect(tage, hasLength(6));
-      expect(mantra21Schluessel, 'mantra21_start');
+      // The reminder reads the first day the mantra journey writes.
+      expect(mantra21Schluessel, MantraSerie.startSchluessel);
     });
   });
 }

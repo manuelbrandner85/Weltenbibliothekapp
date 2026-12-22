@@ -23,6 +23,7 @@ Future<bool> showSpiritNoteSheet(
   String note = '',
   String? noteId,
   String? ref,
+  bool onlyHere = false,
 }) async {
   final saved = await showModalBottomSheet<bool>(
     context: context,
@@ -36,6 +37,7 @@ Future<bool> showSpiritNoteSheet(
       note: note,
       noteId: noteId,
       refId: ref,
+      onlyHere: onlyHere,
     ),
   );
   return saved == true;
@@ -49,6 +51,7 @@ class _NoteSheet extends StatefulWidget {
     this.result,
     this.noteId,
     this.refId,
+    this.onlyHere = false,
   });
 
   final String title;
@@ -57,6 +60,9 @@ class _NoteSheet extends StatefulWidget {
   final String? result;
   final String? noteId;
   final String? refId;
+
+  /// The note belongs to an entry kept on this phone only.
+  final bool onlyHere;
 
   @override
   State<_NoteSheet> createState() => _NoteSheetState();
@@ -100,6 +106,7 @@ class _NoteSheetState extends State<_NoteSheet> {
           tool: widget.tool,
           result: result.isEmpty ? null : result,
           note: note,
+          onlyHere: widget.onlyHere,
         );
       }
       await _note.fertig();
@@ -150,6 +157,14 @@ class _NoteSheetState extends State<_NoteSheet> {
               style: const TextStyle(color: _ink, height: 1.4),
               decoration: const InputDecoration(labelText: 'Deine Notiz'),
             ),
+            if (widget.onlyHere) ...[
+              const SizedBox(height: 8),
+              const Text(
+                'Dieser Eintrag liegt nur auf diesem Handy. Deine Notiz dazu '
+                'bleibt auch hier und wird nicht mit deinem Konto gesichert.',
+                style: TextStyle(color: _inkSoft, fontSize: 13),
+              ),
+            ],
             if (_error != null) ...[
               const SizedBox(height: 10),
               Text(_error!, style: const TextStyle(color: Color(0xFFFFB4A9))),
@@ -219,6 +234,7 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
       note: e.note,
       noteId: e.noteId,
       ref: own ? null : e.id,
+      onlyHere: e.nurHier,
     );
     if (saved) _load();
   }

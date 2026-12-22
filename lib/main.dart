@@ -43,6 +43,8 @@ import 'services/sende_status.dart';
 import 'widgets/sende_leiste.dart';
 import 'screens/energie/jahreslauf/raunaechte_screen.dart';
 import 'screens/energie/neumond_wuensche_screen.dart';
+import 'screens/energie/erinnerungen_screen.dart';
+import 'services/spirit_erinnerungen.dart' show SpiritErinnerungen;
 import 'screens/materie/verborgen/sperrfrist_screen.dart';
 import 'services/neumond_wuensche.dart';
 import 'screens/energie/ausbau/klartraum_screen.dart';
@@ -613,6 +615,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
             'tarot_daily': (context) => const TarotDailyDrawScreen(),
             'raunaechte': (context) => const RaunaechteScreen(),
             NeumondErinnerung.route: (context) => const NeumondWuenscheScreen(),
+            SpiritErinnerungen.route: (context) => const ErinnerungenScreen(),
             KlartraumErinnerung.route: (context) => const KlartraumScreen(),
             SperrfristErinnerung.route: (context) => const SperrfristScreen(),
             '/health': (context) =>

@@ -126,7 +126,7 @@ const praxisWerkzeugKachel = {
   'Meditation': 'Meditation',
   'Wim-Hof-Atmung': 'Meditation',
   'Geführte Meditation': 'Audio-Meditation',
-  'Körperreise': 'Audio-Körperscan',
+  'Körperreise': 'Körperreise',
   'Atemmeister': 'Atemmeister',
   'Atem anhalten': 'Atem anhalten',
   'Atem und Herz': 'Atem und Herz',

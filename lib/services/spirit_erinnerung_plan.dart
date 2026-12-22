@@ -55,9 +55,10 @@ enum ErinnerungsArt {
       };
 }
 
-/// Key under which Paket E keeps the first day of the 21 days of a mantra
-/// (as "2026-12-07" or as ISO time).
-const mantra21Schluessel = 'mantra21_start';
+/// Key under which the mantra journey keeps its first day as "2026-12-07"
+/// (the same as MantraSerie.startSchluessel in mantra_serie.dart, written
+/// out here so the two files do not import each other).
+const mantra21Schluessel = 'mantra_serie_start_v1';
 
 /// Key of the bind rune worn for a week (see BindRuneScreen).
 const binderuneWocheSchluessel = 'bind_rune_week_v1';
@@ -314,7 +315,8 @@ class SpiritErinnerungPlan {
           final w = ErinnerungsTermine.amTag(t.strongest, 9, jetzt);
           if (w == null) continue;
           out.add(ErinnerungsTermin(w, 'Heute steht dein Transit genau',
-              '${t.title}. Schau in deine Transite.'));
+              // Notifications show on the lock screen: nothing personal.
+              'Schau in deine Transite, was heute für dich gilt.'));
         }
         return out..sort((x, y) => x.wann.compareTo(y.wann));
       case ErinnerungsArt.guterTag:
@@ -327,19 +329,19 @@ class SpiritErinnerungPlan {
           for (final g in best)
             if (ErinnerungsTermine.amTag(g.tag, 8, jetzt) case final w?)
               ErinnerungsTermin(w, 'Ein guter Tag für dein Vorhaben',
-                  'Heute passt „${v.name}“ nach alten Regeln besonders gut.'),
+                  'Heute passt dein Vorhaben nach alten Regeln besonders gut.'),
         ];
       case ErinnerungsArt.biorhythmus:
         final profil =
             (await StorageService().loadEnergieProfile())?.forCalculation;
         if (profil == null) return const [];
         return [
-          for (final (tag, welche)
+          for (final (tag, _)
               in ErinnerungsTermine.biorhythmusWechsel(profil.birthDate, jetzt))
             ErinnerungsTermin(
                 DateTime(tag.year, tag.month, tag.day, 8),
                 'Biorhythmus: ein Wechseltag',
-                'Heute kreuzt die Kurve ${welche.join(' und ')} die Mitte. '
+                'Heute kreuzt eine deiner Kurven die Mitte. '
                     'Nimm dir nichts zu Großes vor.'),
         ].take(8).toList();
       case ErinnerungsArt.sigillen:
@@ -351,7 +353,7 @@ class SpiritErinnerungPlan {
                 ErinnerungsTermin(
                   w,
                   'Deine Sigille hat genug geruht',
-                  'Schau nach, was aus „${_kurz(s.wunsch)}“ geworden ist.'),
+                  'Schau nach, was aus deinem Wunsch geworden ist.'),
         ];
       case ErinnerungsArt.binderune:
         final roh = (await SharedPreferences.getInstance())
@@ -403,9 +405,6 @@ class SpiritErinnerungPlan {
         ];
     }
   }
-
-  static String _kurz(String s) =>
-      s.length <= 40 ? s : '${s.substring(0, 40)} …';
 
   /// A rest that ends at midnight rings at ten in the morning.
   static DateTime _sigillenZeit(DateTime bis) =>

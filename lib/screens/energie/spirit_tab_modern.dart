@@ -37,14 +37,12 @@ import 'calculators/kabbalah_calculator_screen.dart';
 import 'calculators/hermetic_calculator_screen.dart';
 import 'calculators/gematria_calculator_screen.dart';
 import 'calculators/spirit_profile_screen.dart'; // 🌟 Konsolidiert die 10 Universal-Tools
-import 'calculators/epigenetik_coach_screen.dart'; // 🧬 Echte Epigenetik statt 12-Strang-DNA
 import 'calculators/sacred_symbols_screen.dart'; // 🔱 Heilige Symbole multikulturell
 import 'calculators/lernreihen_index_screen.dart'; // 📚 Tagesweise Lernpfade (17 Reihen)
 import 'calculators/hermetic_reality_check_screen.dart'; // ✨ Reality-Check
 import 'calculators/aura_quiz_screen.dart'; // 🌈 12-Fragen-Aura-Quiz
 import 'calculators/archetype_quiz_screen.dart'; // 🧠 Pearson-Archetypen-Quiz
 import 'calculators/god_oracle_chat_screen.dart'; // 🏛️ Götter-KI-Dialog
-import 'calculators/dream_pattern_analysis_screen.dart'; // 💭 Traum-Muster
 // 🔮 Tarot-Legesysteme (alt)
 import 'calculators/tarot_oracle_screen.dart'; // 🔮 Cinematic mit AI-Lesung
 import 'calculators/tarot_lexicon_screen.dart'; // 📚 78-Karten-Lexikon
@@ -52,22 +50,13 @@ import 'calculators/runes_oracle_screen.dart'; // ᚱ Elder Futhark Cinematic
 import 'calculators/pendulum_oracle_screen.dart'; // 🪀 Pendel Ja/Nein-Orakel
 import 'calculators/galdr_meditation_screen.dart'; // ᚠ Galdr-Gesang
 import 'calculators/bind_rune_screen.dart'; // 🪬 Bind-Rune
-import 'calculators/crystal_finder_screen.dart'; // 💎 K2 Wizard
-import 'calculators/crystal_combiner_screen.dart'; // 💎 K3 Combiner
-import 'calculators/birthstone_matcher_screen.dart'; // 💎 K4 Birthstone
-import 'calculators/my_crystals_screen.dart'; // 💎 K6 Meine Sammlung
 import 'calculators/akasha_chronicle_screen.dart'; // 🌌 Cinematic Journal + AI
 import 'calculators/birth_chart_360_screen.dart'; // ♓ 360° Visual Geburts-Chart
 import 'calculators/biorhythm_chart_screen.dart'; // 📊 90-Tage Bio + Critical Days
-import 'calculators/transformation_journey_screen.dart'; // 🦋 5-Dim Tracker
 import 'calculators/human_design_bodygraph_screen.dart'; // 🌀 HD Body-Graph cinematic
-import 'calculators/animated_sacred_geometry_screen.dart'; // 🔯 Animierte SVG
-import 'calculators/sacred_geometry_constructor_screen.dart'; // 🔯 Interaktiver Konstruktor
 import 'calculators/affirmations_studio_screen.dart'; // 🌟 Cinematic AI-Studio
 import 'calculators/audio_body_scan_screen.dart'; // 🧘 TTS-Körperscan
 import 'calculators/audio_meditation_screen.dart'; // 🧘 TTS-Meditationen
-import 'calculators/photo_progress_screen.dart'; // 📸 Vor/Nach
-import 'calculators/crystal_photo_id_screen.dart'; // 💎 KI-Foto-ID
 import 'calculators/voice_affirmation_screen.dart'; // 💫 Voice-Recording
 import 'calculators/mantra_practice_screen.dart'; // 🕉️ Mantra-Praxis cinematic
 import 'calculators/mantra_guide_screen.dart'; // 🕉️ M-Guide einsteigerfreundlich
@@ -77,6 +66,12 @@ import '../../widgets/wb/wb_emoji_icon.dart';
 import '../../utils/wb_error_text.dart';
 import 'meditation_timer_screen.dart'; // MeditationTimerScreen (canonical, deduplicated)
 import 'calculators/moon_calendar_tool_screen.dart'; // 🌕 v19 Mondkalender
+import 'calculators/kristalle_screen.dart';
+import 'calculators/heilige_geometrie_screen.dart';
+import 'fortschritt_screen.dart';
+import 'deine_praxis_screen.dart';
+import 'wuensche_rueckblick_screen.dart';
+import 'erinnerungen_screen.dart';
 import 'calculators/dream_interpretation_tool_screen.dart'; // 💭 v20 Traumdeutung
 import 'calculators/body_scan_tool_screen.dart'; // 🧘 v21 Körperscan
 import 'calculators/ancestral_work_tool_screen.dart'; // 🕯️ v23 Ahnenarbeit
@@ -85,12 +80,10 @@ import '../ursprung/heilkunde/visionen_screen.dart';
 import 'calculators/shamanic_guided_journey_screen.dart'; // 🥁 AI-Guided cinematic
 import 'frequency_generator_screen.dart'; // 🎵 FREQUENCY GENERATOR
 import 'frequenz_regler_screen.dart';
-import 'merkaba_screen.dart';
 import 'mudras_screen.dart';
 // 🆕 V115 MEGA UPDATE TOOLS
 import 'planetary_transit_screen.dart'; // 🪐 Planeten & Transite
 import 'buchorakel_screen.dart';
-import 'jahresherrscher_screen.dart';
 import 'jahreshoroskop_screen.dart';
 import 'neumond_wuensche_screen.dart';
 import 'stunden_tage_screens.dart';
@@ -106,7 +99,6 @@ import 'ausbau/geistfuehrer_screen.dart';
 import 'ausbau/herzatem_screen.dart';
 import 'ausbau/inneres_kind_screen.dart';
 import 'ausbau/kaffeesatz_screen.dart';
-import 'ausbau/klartraum_screen.dart';
 import 'ausbau/kraftort_heute_screen.dart';
 import 'ausbau/lenormand_screen.dart';
 import 'ausbau/lichtkreis_screen.dart';
@@ -128,28 +120,12 @@ import '../ursprung/tools/reality_architect_screen.dart';
 final List<Map<String, dynamic>> _spiritTools = [
   // === KOSMISCHE ENERGIE-WERKZEUGE (key-frei, Live-Daten) ===
   {
-    'icon': Icons.nightlight_round,
-    'iconEmoji': '🌙',
-    'title': 'Mondphasen',
-    'color': const Color(0xFF7C4DFF),
-    'category': 'astro',
-    'screen': const MoonPhaseScreen(),
-  },
-  {
     'icon': Icons.graphic_eq_rounded,
     'iconEmoji': '〰️',
-    'title': 'Erd-Resonanz',
+    'title': 'Erdmagnetfeld heute (Kp-Index)',
     'color': const Color(0xFFB388FF),
     'category': 'energie',
     'screen': const SchumannResonanceScreen(),
-  },
-  {
-    'icon': Icons.self_improvement_rounded,
-    'iconEmoji': '🧘',
-    'title': 'Tages-Mantra',
-    'color': const Color(0xFF9575CD),
-    'category': 'meditation',
-    'screen': const DailyMantraScreen(),
   },
   // === KERN-TOOLS (6 Original-Calculators) ===
   {
@@ -305,6 +281,22 @@ final List<Map<String, dynamic>> _spiritTools = [
     'category': 'rituale',
     'screen': const NeumondWuenscheScreen(),
   },
+  // Neumond-Wünsche, Sigillen und Binderunen an einem Ort
+  {
+    'icon': Icons.history_edu,
+    'title': 'Wünsche-Rückblick',
+    'color': const Color(0xFF37474F),
+    'category': 'rituale',
+    'screen': const WuenscheRueckblickScreen(),
+  },
+  // Alle Spirit-Erinnerungen an einem Ort
+  {
+    'icon': Icons.schedule,
+    'title': 'Erinnerungen',
+    'color': const Color(0xFF37474F),
+    'category': 'rituale',
+    'screen': const ErinnerungenScreen(),
+  },
 
   // 🔮 Tarot-Tagesziehung
   {
@@ -326,23 +318,14 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const PendulumOracleScreen(),
   },
 
-  // 💎 Kristall-Datenbank
+  // 💎 Kristalle: Stein finden, Sammlung und Foto in drei Reitern
   {
     'icon': Icons.diamond,
     'iconEmoji': '💎',
     'title': 'Kristalle',
     'color': const Color(0xFF107EEB),
     'category': 'energie',
-    'screen': const CrystalDatabaseScreen(),
-  },
-  // 💎 Kristall-Foto-Erkennung — Cloudflare Workers AI Vision
-  {
-    'icon': Icons.camera,
-    'iconEmoji': '🔍',
-    'title': 'Kristall-Foto-KI',
-    'color': const Color(0xFF107EEB),
-    'category': 'energie',
-    'screen': const CrystalPhotoIdScreen(),
+    'screen': const KristalleScreen(),
   },
 
   // 📿 Meditation-Timer
@@ -363,6 +346,14 @@ final List<Map<String, dynamic>> _spiritTools = [
     'category': 'meditation',
     'screen': const AudioMeditationScreen(),
   },
+  // Serie, Minuten und Stimmung aller Übungen
+  {
+    'icon': Icons.insights_rounded,
+    'title': 'Deine Praxis',
+    'color': const Color(0xFF4527A0),
+    'category': 'meditation',
+    'screen': const DeinePraxisScreen(),
+  },
 
   // 🌈 Aura-Quiz (12 Fragen → dominante Aura-Farbe via Farbpsychologie)
   {
@@ -374,15 +365,6 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const AuraQuizScreen(),
   },
 
-  // 🧬 Epigenetik & Gen-Expression (ersetzt 12-Strang-DNA, evidenzbasiert)
-  {
-    'icon': Icons.biotech,
-    'iconEmoji': '🧬',
-    'title': 'Epigenetik',
-    'color': const Color(0xFF00695C),
-    'category': 'wissen',
-    'screen': const EpigenetikCoachScreen(),
-  },
 
   // 🎵 Frequenz-Generator
   {
@@ -442,31 +424,14 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const MantraPracticeScreen(),
   },
 
-  // 🔯 Heilige Geometrie · Interaktiver Konstruktor (cinematic)
+  // 🔯 Heilige Geometrie: Formen ansehen (mit Merkaba) und selbst bauen
   {
     'icon': Icons.hexagon_outlined,
     'iconEmoji': '🔯',
     'title': 'Heilige Geometrie',
     'color': const Color(0xFF00838F),
     'category': 'energie',
-    'screen': const SacredGeometryConstructorScreen(),
-  },
-  // 🌀 Animierte Geometrie — Live-Stroke-Animation der 8 Hauptformen
-  {
-    'icon': Icons.architecture,
-    'iconEmoji': '🌀',
-    'title': 'Animierte Geometrie',
-    'color': const Color(0xFF00ACC1),
-    'category': 'energie',
-    'screen': const AnimatedSacredGeometryScreen(),
-  },
-  {
-    'icon': Icons.change_history_outlined,
-    'iconEmoji': '🔯',
-    'title': 'Merkaba',
-    'color': const Color(0xFF00ACC1),
-    'category': 'energie',
-    'screen': const MerkabaScreen(),
+    'screen': const HeiligeGeometrieScreen(),
   },
 
   // 🌍 Erdung-Übungen
@@ -479,23 +444,14 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const GroundingExercisesScreen(),
   },
 
-  // 🦋 Transformation-Journey cinematic — 5-Dim + Streak + Korrelationen
+  // 🦋 Fortschritt: Check-in, Fotos und Gewohnheiten
   {
     'icon': Icons.trending_up,
     'iconEmoji': '🦋',
-    'title': 'Transformation',
+    'title': 'Fortschritt',
     'color': const Color(0xFFFF7043),
     'category': 'psyche',
-    'screen': const TransformationJourneyScreen(),
-  },
-  // 📸 Vor/Nach-Foto — Body/Mind/Soul Timeline mit Vergleich
-  {
-    'icon': Icons.photo_camera,
-    'iconEmoji': '📸',
-    'title': 'Vor/Nach-Foto',
-    'color': const Color(0xFFF57C00),
-    'category': 'psyche',
-    'screen': const PhotoProgressScreen(),
+    'screen': const FortschrittScreen(),
   },
 
   // 🔱 Heilige Symbole multikulturell (ersetzt esoterische Lichtsprache,
@@ -559,30 +515,21 @@ final List<Map<String, dynamic>> _spiritTools = [
     'category': 'psyche',
     'screen': const DreamInterpretationToolScreen(),
   },
-  // 💭 Traum-Muster — KI-Jungianische Analyse über die letzten 60 Träume
-  {
-    'icon': Icons.analytics,
-    'iconEmoji': '🔮',
-    'title': 'Traum-Muster KI',
-    'color': const Color(0xFF1A237E),
-    'category': 'psyche',
-    'screen': const DreamPatternAnalysisScreen(),
-  },
 
-  // 🧘 Körperscan (v21 – Chakra-Symptom-Scanner)
+  // 🧘 Beschwerden-Liste (Chakra-Zuordnung aus der Tradition)
   {
     'icon': Icons.sensors,
     'iconEmoji': '🧘',
-    'title': 'Körperscan',
+    'title': 'Beschwerden-Liste',
     'color': const Color(0xFFE91E63),
     'category': 'meditation',
     'screen': const BodyScanToolScreen(),
   },
-  // 🧘 Audio-Körperscan — 10 Min TTS-geführte Vipassana
+  // 🧘 Körperreise: Stimme führt von den Füßen bis zum Kopf
   {
     'icon': Icons.spatial_audio,
     'iconEmoji': '🎙️',
-    'title': 'Audio-Körperscan',
+    'title': 'Körperreise',
     'color': const Color(0xFFE91E63),
     'category': 'meditation',
     'screen': const AudioBodyScanScreen(),
@@ -676,13 +623,6 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const JahreshoroskopScreen(),
   },
   {
-    'icon': Icons.calendar_today,
-    'title': 'Jahresherrscher',
-    'color': const Color(0xFF895AD9),
-    'category': 'astro',
-    'screen': const JahresherrscherScreen(),
-  },
-  {
     'icon': Icons.pets,
     'title': 'Chinesisches Horoskop',
     'color': const Color(0xFF895AD9),
@@ -748,43 +688,7 @@ final List<Map<String, dynamic>> _spiritTools = [
     'category': 'rituale',
     'screen': const BindRuneScreen(),
   },
-  // 💎 Kristall-Finder (v95)
-  {
-    'icon': Icons.diamond_outlined,
-    'iconEmoji': '💎',
-    'title': 'Kristall-Finder',
-    'color': const Color(0xFFAD22C5),
-    'category': 'energie',
-    'screen': const CrystalFinderScreen(),
-  },
-  // 🪨 Kristall-Kombi (v95)
-  {
-    'icon': Icons.style_rounded,
-    'iconEmoji': '🪨',
-    'title': 'Kristall-Kombi',
-    'color': const Color(0xFFE091EE),
-    'category': 'energie',
-    'screen': const CrystalCombinerScreen(),
-  },
-  // 🎂 Geburtsstein-Matcher (v95)
-  {
-    'icon': Icons.cake_rounded,
-    'iconEmoji': '🎂',
-    'title': 'Geburtsstein-Matcher',
-    'color': const Color(0xFFEBBE3A),
-    'category': 'energie',
-    'screen': const BirthstoneMatcherScreen(),
-  },
 
-  // 📚 Meine Kristall-Sammlung (v95)
-  {
-    'icon': Icons.collections_bookmark_rounded,
-    'iconEmoji': '📚',
-    'title': 'Meine Kristalle',
-    'color': const Color(0xFFEBBE3A),
-    'category': 'energie',
-    'screen': const MyCrystalsScreen(),
-  },
 
   // 💫 Affirmationen · Cinematic AI-Studio
   {
@@ -958,13 +862,6 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const KaffeesatzScreen(),
   },
   {
-    'icon': Icons.nights_stay,
-    'title': 'Klartraum-Schule',
-    'color': const Color(0xFF6C74C4),
-    'category': 'psyche',
-    'screen': const KlartraumScreen(),
-  },
-  {
     'icon': Icons.place,
     'title': 'Kraftort in deiner Nähe',
     'color': const Color(0xFF6E9A6A),
@@ -1079,18 +976,41 @@ final List<Map<String, dynamic>> _spiritTools = [
 ];
 
 Widget _spiritScreen(String title) {
-  final tool = _spiritTools.firstWhere((t) => t['title'] == title);
+  final ziel = spiritToolZiel(title);
+  final tool = _spiritTools.firstWhere((t) => t['title'] == ziel);
   return tool['screen'] as Widget? ??
       (tool['screenBuilder'] as Widget Function())();
 }
 
+/// Old titles (links, diary, favourites) that open one tab of the tool that
+/// took them in. Titles not listed here open the tool at its first tab.
+final Map<String, Widget Function()> _movedScreens = {
+  'Traum-Muster KI': () => const DreamInterpretationToolScreen(
+      start: DreamInterpretationToolScreen.tabMuster),
+  'Klartraum-Schule': () => const DreamInterpretationToolScreen(
+      start: DreamInterpretationToolScreen.tabKlartraum),
+  'Vor/Nach-Foto': () =>
+      const FortschrittScreen(start: FortschrittScreen.tabFotos),
+  'Epigenetik': () =>
+      const FortschrittScreen(start: FortschrittScreen.tabGewohnheiten),
+  'Jahresherrscher': () => const JahreshoroskopScreen(reiter: 1),
+  'Meine Kristalle': () => const KristalleScreen(startReiter: 1),
+  'Kristall-Foto-KI': () => const KristalleScreen(startReiter: 2),
+};
+
 /// Opens a tool from anywhere, also when the Spirit page was never shown.
-Future<void> oeffneSpiritWerkzeug(BuildContext context, String title) =>
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => SpiritToolHost(title: title, screenOf: _spiritScreen),
-      ),
-    );
+/// Old titles of merged or renamed tools open the tool that replaced them.
+Future<void> oeffneSpiritWerkzeug(BuildContext context, String title) {
+  final ziel = spiritToolZiel(title);
+  final direkt = _movedScreens[title];
+  Widget screenOf(String t) =>
+      direkt != null && t == ziel ? direkt() : _spiritScreen(t);
+  return Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => SpiritToolHost(title: ziel, screenOf: screenOf),
+    ),
+  );
+}
 
 /// Moderner Spirit-Tab mit ALLEN 16 originalen Tools
 class SpiritTabModern extends StatefulWidget {
@@ -1229,7 +1149,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
 
   /// Opens the tool [title]; does nothing if there is no such tool.
   void _openTitle(String title) {
-    final tool = _allTools.where((t) => t['title'] == title).firstOrNull;
+    final ziel = spiritToolZiel(title);
+    final tool = _allTools.where((t) => t['title'] == ziel).firstOrNull;
     if (tool != null) _openTool(tool);
   }
 
@@ -1249,11 +1170,17 @@ class _SpiritTabModernState extends State<SpiritTabModern>
             .toList();
       case 'recent':
         // Order tools by recency using the stored ID list.
+        // Old ids of merged or renamed tools count for the new tool.
         final byId = {for (final t in _allTools) _toolFavId(t): t};
-        return [
-          for (final id in _recentToolIds)
-            if (byId[id] != null) byId[id]!,
-        ];
+        final recent = <Map<String, dynamic>>[];
+        for (final id in _recentToolIds) {
+          final neu = id.startsWith('spirit_tool_')
+              ? 'spirit_tool_${spiritToolZiel(id.substring(12))}'
+              : id;
+          final t = byId[id] ?? byId[neu];
+          if (t != null && !recent.contains(t)) recent.add(t);
+        }
+        return recent;
       default:
         // A tile belongs to the categories of all its tools.
         final leaders = {
@@ -1804,13 +1731,27 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-        child: Row(
+        child: Column(
           children: [
-            tile(Icons.menu_book_outlined, 'Tagebuch',
-                () => const SpiritDiaryScreen()),
-            const SizedBox(width: 10),
-            tile(Icons.people_outline, 'Meine Menschen',
-                () => const SpiritPeopleScreen()),
+            Row(
+              children: [
+                tile(Icons.menu_book_outlined, 'Tagebuch',
+                    () => const SpiritDiaryScreen()),
+                const SizedBox(width: 10),
+                tile(Icons.people_outline, 'Meine Menschen',
+                    () => const SpiritPeopleScreen()),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                tile(Icons.schedule, 'Erinnerungen',
+                    () => const ErinnerungenScreen()),
+                const SizedBox(width: 10),
+                tile(Icons.insights_rounded, 'Deine Praxis',
+                    () => const DeinePraxisScreen()),
+              ],
+            ),
           ],
         ),
       ),

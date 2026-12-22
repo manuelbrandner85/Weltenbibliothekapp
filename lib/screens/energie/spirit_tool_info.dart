@@ -44,7 +44,29 @@ const kMovedSpiritTools = {
   'HD-Lexikon': 'Human Design',
   'Biometrie-Analyse': 'Spirit-Profil',
   'Stammbaum': 'Ahnenarbeit',
+  'Mondphasen': 'Mondkalender',
+  'Erd-Resonanz': 'Erdmagnetfeld heute (Kp-Index)',
+  'Jahresherrscher': 'Jahreshoroskop',
+  'Tages-Mantra': 'Mantra-Praxis',
+  'Körperscan': 'Beschwerden-Liste',
+  'Audio-Körperscan': 'Körperreise',
+  'Transformation': 'Fortschritt',
+  'Vor/Nach-Foto': 'Fortschritt',
+  'Epigenetik': 'Fortschritt',
+  'Traum-Muster KI': 'Traumdeutung',
+  'Klartraum-Schule': 'Traumdeutung',
+  'Kristall-Foto-KI': 'Kristalle',
+  'Kristall-Finder': 'Kristalle',
+  'Kristall-Kombi': 'Kristalle',
+  'Geburtsstein-Matcher': 'Kristalle',
+  'Meine Kristalle': 'Kristalle',
+  'Animierte Geometrie': 'Heilige Geometrie',
+  'Merkaba': 'Heilige Geometrie',
 };
+
+/// Title of the tool that opens for [title]: old titles of merged or renamed
+/// tools lead to the tool that took them in.
+String spiritToolZiel(String title) => kMovedSpiritTools[title] ?? title;
 
 /// Title of the tile that contains [title].
 String spiritToolLeader(String title) =>
@@ -103,16 +125,17 @@ List<String> searchSpiritTools(String query) {
 
 const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Mondkalender': SpiritToolInfo(
-    subtitle: 'Heute, Monat und Rituale',
+    subtitle: 'Heute, sieben Tage, Monat und Rituale',
     help:
-        'Der Kalender zeigt Phase und Zeichen des Mondes für jeden Tag. Tippe auf einen Tag, um Rituale und Hinweise zu lesen.',
-    words: 'garten haare schneiden vollmond neumond ritual',
+        'Heute siehst du den Mond, die nächsten sieben Tage und was zu dieser Phase passt. Darunter: Monat, Rituale, Tagebuch und Gartenbau nach Maria Thun mit den echten Sternbildern.',
+    words:
+        'garten haare schneiden vollmond neumond ritual schlaf woche sieben tage sternbild maria thun aussaat',
     tab: 'Kalender',
   ),
   'Guter Tag': SpiritToolInfo(
     subtitle: 'Wann dein Vorhaben gut passt',
     help:
-        'Wähle, was du vorhast. Du siehst drei Tage aus den nächsten 30, die nach Mondphase, Mondzeichen und Wochentag gut passen. Dringendes verschiebst du nie deswegen.',
+        'Wähle, was du vorhast. Du siehst drei Tage aus den nächsten 30, die nach Mondphase, Mondzeichen und Wochentag gut passen. Dringendes verschiebst du nie deswegen. Für den besten Tag kann dich das Handy um 8 Uhr erinnern.',
     words:
         'vorhaben termin vertrag reise gespräch prüfung umzug treffen wann zeitpunkt',
     tab: 'Guter Tag',
@@ -126,19 +149,28 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     tab: 'Wünsche',
     leader: 'Mondkalender',
   ),
-  'Mondphasen': SpiritToolInfo(
-    subtitle: 'Der Mond in den nächsten 7 Tagen',
+  'Wünsche-Rückblick': SpiritToolInfo(
+    subtitle: 'Neumond-Wünsche, Sigillen und Binderunen',
     help:
-        'Oben steht der Mond von heute, darunter die nächsten sieben Tage. Die Phasen werden auf deinem Gerät berechnet.',
-    words: 'vollmond neumond schlaf',
-    tab: '7 Tage',
+        'Hier stehen deine Neumond-Wünsche, Sigillen und Binderunen-Wochen an einem Ort. Markiere jeden Wunsch als offen, erfüllt oder losgelassen.',
+    words:
+        'rückblick wunsch erfüllt losgelassen sigille binderune neumond',
+    tab: 'Rückblick',
     leader: 'Mondkalender',
   ),
-  'Erd-Resonanz': SpiritToolInfo(
+  'Erinnerungen': SpiritToolInfo(
+    subtitle: 'Neumond, Vollmond, guter Tag und mehr',
+    help:
+        'Wähle, woran dich dein Handy erinnern soll: Neumond, Vollmond, starker Transit, guter Tag, Biorhythmus-Wechsel, Ende der Sigillen-Ruhe, 7. Tag der Binderune, 21 Tage Mantra, Pilgerweg oder ein Impuls am Morgen oder Abend. Die Mitteilungen zeigen nichts von dem, was du aufgeschrieben hast.',
+    words:
+        'erinnerung benachrichtigung wecker mitteilung neumond vollmond',
+  ),
+  'Erdmagnetfeld heute (Kp-Index)': SpiritToolInfo(
     subtitle: 'Wie unruhig das Erdmagnetfeld ist',
     help:
-        'Die Liste zeigt echte Messwerte der NOAA. Ein hoher Kp-Wert heißt, dass das Magnetfeld der Erde stark schwankt. Darunter steht, was die Stufen bedeuten.',
-    words: 'schumann sonnensturm polarlicht unruhe schlaf erde',
+        'Die Liste zeigt echte Messwerte der NOAA. Ein hoher Kp-Wert heißt, dass das Magnetfeld der Erde stark schwankt. Darunter steht, was die Stufen bedeuten. Die Schumann-Resonanz (etwa 7,8 Hz) messen wir hier nicht. Es gibt dafür keine freie Messquelle.',
+    words:
+        'schumann sonnensturm polarlicht unruhe schlaf erde erdmagnetfeld kp index noaa magnetfeld',
   ),
   'Mantras': SpiritToolInfo(
     subtitle: '32 Mantras mit Bedeutung',
@@ -146,14 +178,6 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
         'Wähle ein Mantra und lies Bedeutung und Aussprache. Sprich es leise oder in Gedanken, so oft es dir guttut.',
     words: 'ruhe liebe schutz sanskrit om',
     tab: 'Sammlung',
-  ),
-  'Tages-Mantra': SpiritToolInfo(
-    subtitle: 'Ein Gedanke für jeden Tag',
-    help:
-        'Jeden Tag steht hier ein anderes Mantra. Lies es morgens und nimm es mit in den Tag.',
-    words: 'spruch zitat',
-    tab: 'Heute',
-    leader: 'Mantras',
   ),
   'Mantra-Guide': SpiritToolInfo(
     subtitle: 'Schritt für Schritt, 21 Tage lang',
@@ -165,18 +189,20 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     leader: 'Mantras',
   ),
   'Mantra-Praxis': SpiritToolInfo(
-    subtitle: 'Zählkette mit 108 Perlen',
+    subtitle: 'Zählkette und Mitsprechen',
     help:
-        'Wähle ein Mantra und starte. Tippe nach jeder Wiederholung, die App zählt bis 108 mit.',
-    words: 'mala kette zählen',
+        'Oben steht das Mantra des Tages. Wähle ein Mantra und starte. Tippe nach jeder Wiederholung, die App zählt bis 108 mit. Im Mitsprech-Modus leuchten die Silben im Takt auf. Alle Mantras stehen jetzt in einer Liste.',
+    words:
+        'mala kette zählen spruch zitat tagesmantra heute mitsprechen silben',
     tab: 'Üben',
     leader: 'Mantras',
   ),
   'Biorhythmus': SpiritToolInfo(
     subtitle: 'Heute und die nächsten 90 Tage',
     help:
-        'Die Wellen beginnen am Tag deiner Geburt. Oben heißt viel Kraft, unten heißt Ruhe. Der Biorhythmus ist eine Überlieferung und wissenschaftlich nicht bestätigt.',
-    words: 'körper gefühl geist energie müde kraft',
+        'Die Wellen beginnen am Tag deiner Geburt. Oben heißt viel Kraft, unten heißt Ruhe. Der Biorhythmus ist eine Überlieferung und wissenschaftlich nicht bestätigt. Oben stehen deine Wechseltage der nächsten 30 Tage. Klassisch sind drei Wellen; Intuition, Sinn für Schönes und Innere Ruhe sind als Zusatz gekennzeichnet.',
+    words:
+        'körper gefühl geist energie müde kraft wechseltag kritischer tag',
   ),
   'Ihr zwei': SpiritToolInfo(
     subtitle: 'Was euch verbindet und was diese Woche passt',
@@ -189,7 +215,8 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Die Zahlen deines Lebens',
     help:
         'Aus Name und Geburtsdatum werden deine Zahlen berechnet. Dazu liest du Bedeutung und Rechenweg.',
-    words: 'lebenszahl schicksal name geburtstag',
+    words:
+        'lebenszahl schicksal name geburtstag lo shu zahlenquadrat',
     tab: 'Meine Zahlen',
   ),
   'Alltags-Numerologie': SpiritToolInfo(
@@ -201,10 +228,11 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     leader: 'Numerologie',
   ),
   'Numerologie-Quiz': SpiritToolInfo(
-    subtitle: '30 Fragen in 3 Stufen',
+    subtitle: 'Vier Stufen, auch zu deinen eigenen Zahlen',
     help:
-        'Beantworte die Fragen und prüfe, wie viel du schon über Zahlen weißt.',
-    words: 'lernen test spiel',
+        'Beantworte die Fragen und prüfe, wie viel du schon über Zahlen weißt. Vier Stufen, neu: Meine Zahlen mit Fragen zu deinem eigenen Geburtsdatum und Namen. Die Antworten stehen jedes Mal anders. Was du falsch hattest, kommt in der nächsten Runde zuerst wieder.',
+    words:
+        'lernen test spiel',
     tab: 'Quiz',
     leader: 'Numerologie',
   ),
@@ -212,7 +240,8 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     subtitle: 'Dein Geburtstag in neun Feldern',
     help:
         'Die Ziffern deines Geburtstags wandern in ein altes Zahlenquadrat. Helle Felder sind deine Stärken, dunkle darfst du üben.',
-    words: 'china magisches quadrat zahlen geburtstag stärken loshu',
+    words:
+        'china magisches quadrat zahlen geburtstag stärken loshu numerologie lebenszahl',
     tab: 'Lo-Shu',
     leader: 'Numerologie',
   ),
@@ -256,8 +285,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Archetypen': SpiritToolInfo(
     subtitle: 'Deine inneren Muster',
     help:
-        'Archetypen sind Urbilder wie Held oder Weiser. Lies, welche Muster zu dir passen könnten und was sie dir zeigen.',
-    words: 'jung persönlichkeit charakter',
+        'Archetypen sind Urbilder wie Held oder Weiser. Lies, welche Muster zu dir passen könnten und was sie dir zeigen. Quiz und Berechnung stehen nebeneinander. Die Zuordnung Zahl zu Archetyp ist eine Spielregel der App, das steht jetzt dabei.',
+    words:
+        'jung persönlichkeit charakter',
     tab: 'Übersicht',
   ),
   'Archetypen-Quiz': SpiritToolInfo(
@@ -283,8 +313,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Hermetik': SpiritToolInfo(
     subtitle: 'Jeden Tag ein Gesetz als kleine Aufgabe',
     help:
-        'Unter „Heute“ steht das Gesetz des Tages mit einer Aufgabe zum Abhaken. In den anderen Reitern liest du alle sieben Gesetze.',
-    words: 'kybalion prinzipien weisheit',
+        'Unter „Heute“ steht das Gesetz des Tages mit einer Aufgabe zum Abhaken. In den anderen Reitern liest du alle sieben Gesetze. Mit Geburtsdatum bekommst du dein eigenes Gesetz für heute, mit Rechenweg. Erledigte Tage werden gezählt.',
+    words:
+        'kybalion prinzipien weisheit',
     tab: 'Gesetze',
   ),
   'Reality-Check': SpiritToolInfo(
@@ -299,8 +330,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Gematria': SpiritToolInfo(
     subtitle: 'Wörter als Zahlen',
     help:
-        'Gib ein Wort oder einen Namen ein. Jeder Buchstabe hat einen Zahlenwert, die Summe wird dir angezeigt.',
-    words: 'buchstaben name wort hebräisch',
+        'Gib ein Wort oder einen Namen ein. Jeder Buchstabe hat einen Zahlenwert, die Summe wird dir angezeigt. Der Rechner ist jetzt der erste Reiter. Alle 14 Reiter sind geblieben.',
+    words:
+        'buchstaben name wort hebräisch',
   ),
   'Lernreihen': SpiritToolInfo(
     subtitle: '17 Lernwege, jeden Tag ein Stück',
@@ -308,11 +340,12 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'kurs lernen wissen',
   ),
   'Spirit-Profil': SpiritToolInfo(
-    name: 'Dein Überblick',
     subtitle: 'Zahlen, Sterne und Übung auf einer Seite',
     help:
-        'Hier steht zusammen, was die Werkzeuge über dich wissen, dazu ein Schritt für diese Woche. Fehlt etwas, führt dich ein Knopf dorthin.',
-    words: 'bericht profil persönlichkeit',
+        'Hier steht zusammen, was die Werkzeuge über dich wissen, dazu ein Schritt für diese Woche. Fehlt etwas, führt dich ein Knopf dorthin. Zeigt alle Lehren nebeneinander und zählt, welches Thema wie oft vorkommt.',
+    words:
+        'bericht profil persönlichkeit',
+    name: 'Dein Überblick',
   ),
   'Tarot': SpiritToolInfo(
     subtitle: 'Deine Karte für heute',
@@ -324,16 +357,19 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Tarot-Orakel': SpiritToolInfo(
     subtitle: 'Karten legen und deuten lassen',
     help:
-        'Stell eine Frage, wähle eine Legung und zieh die Karten. Danach kannst du sie dir deuten lassen.',
-    words: 'karten zukunft frage liebe',
+        'Stell eine Frage, wähle eine Legung und zieh die Karten. Danach kannst du sie dir deuten lassen. Deine Tageskarte ziehst du unter Tageskarte, eine pro Tag.',
+    words:
+        'karten zukunft frage liebe',
     name: 'Tarot legen',
     tab: 'Legen',
     leader: 'Tarot',
   ),
   'Tarot-Lexikon': SpiritToolInfo(
     subtitle: 'Alle 78 Karten erklärt',
-    help: 'Suche eine Karte und lies ihre Bedeutung.',
-    words: 'karten bedeutung nachschlagen',
+    help:
+        'Suche eine Karte und lies ihre Bedeutung. Im Lernmodus fragt dich die App die Karten ab.',
+    words:
+        'karten bedeutung nachschlagen lernen abfragen quiz',
     tab: 'Lexikon',
     leader: 'Tarot',
   ),
@@ -359,58 +395,18 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'frage entscheidung antwort',
   ),
   'Kristalle': SpiritToolInfo(
-    subtitle: '{steine} Steine und ihre Bedeutung',
+    subtitle: '{steine} Steine: finden, sammeln, erkennen',
     help:
-        'Suche einen Stein und lies, wofür er in der Tradition steht. Steine ersetzen keinen Arzt.',
-    words: 'stein edelstein heilstein schutz liebe',
-    tab: 'Sammlung',
-  ),
-  'Kristall-Finder': SpiritToolInfo(
-    subtitle: '3 Fragen, 3 passende Steine',
-    help:
-        'Beantworte drei Fragen. Danach siehst du drei Steine, die dazu passen.',
-    words: 'stein edelstein welcher',
-    tab: 'Finden',
-    leader: 'Kristalle',
-  ),
-  'Kristall-Kombi': SpiritToolInfo(
-    subtitle: 'Welcher Stein passt zu deinem?',
-    help:
-        'Wähle dein Ziel und einen Stein. Du bekommst einen passenden Partner und liest, wie man beide nach der Tradition benutzt.',
-    words: 'stein edelstein zusammen',
-    name: 'Steine kombinieren',
-    tab: 'Kombinieren',
-    leader: 'Kristalle',
-  ),
-  'Geburtsstein-Matcher': SpiritToolInfo(
-    subtitle: 'Steine zu deinem Geburtstag',
-    help: 'Aus Monat, Sternzeichen und Lebenszahl ergeben sich deine Steine.',
-    words: 'stein edelstein geburtstag sternzeichen',
-    name: 'Geburtsstein',
-    tab: 'Geburtsstein',
-    leader: 'Kristalle',
-  ),
-  'Meine Kristalle': SpiritToolInfo(
-    subtitle: 'Deine eigene Sammlung',
-    help:
-        'Trage die Steine ein, die du besitzt. Unter „Was brauchst du heute?“ wählt die App einen davon für dich aus.',
-    words: 'stein edelstein besitz',
-    tab: 'Meine',
-    leader: 'Kristalle',
-  ),
-  'Kristall-Foto-KI': SpiritToolInfo(
-    subtitle: 'Stein per Foto erkennen',
-    help:
-        'Fotografiere einen Stein bei Tageslicht. Die KI nennt, welcher es sein könnte. Das ist eine Schätzung und braucht Internet.',
-    words: 'stein edelstein kamera bild',
-    name: 'Kristall per Foto',
-    tab: 'Foto',
-    leader: 'Kristalle',
+        'Drei Reiter: Stein finden (nach Wunsch, zwei Steine zusammen, Geburtsstein), deine Sammlung und Foto-Erkennung. Gefundene Steine legst du mit einem Tipp in deine Sammlung. Das Lexikon aller Steine öffnest du oben rechts über das Buch. Steine ersetzen keinen Arzt.',
+    words:
+        'stein edelstein heilstein schutz liebe welcher zusammen geburtstag sternzeichen besitz kamera bild finden geburtsstein kombi sammlung foto erkennen kristall',
   ),
   'Meditation': SpiritToolInfo(
-    subtitle: 'Stille mit Gong',
-    help: 'Stell die Dauer ein und starte. Ein Gong beendet die Zeit.',
-    words: 'ruhe stress entspannen schlaf timer',
+    subtitle: 'Stille, Absicht und Wim-Hof',
+    help:
+        'Wähle eine Meditation und die Dauer (3 bis 60 Minuten). Bei einer eigenen Meditation führt dich deine Absicht durch die Schritte. Die Wim-Hof-Atmung mit Rundenzähler findest du hier ebenfalls.',
+    words:
+        'ruhe stress entspannen schlaf timer wim hof runden absicht dauer',
     tab: 'Stille',
   ),
   'Audio-Meditation': SpiritToolInfo(
@@ -420,23 +416,25 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     tab: 'Geführt',
     leader: 'Meditation',
   ),
+  'Deine Praxis': SpiritToolInfo(
+    subtitle: 'Serie, Minuten und Lieblingsübungen',
+    help:
+        'Hier siehst du alle Übungen, die du gemacht hast: wie viele Tage in Folge, wie viele Minuten je Woche, welche Übungen du am liebsten machst und wie sich deine Stimmung vorher und nachher verändert hat. Deine Übungsdaten bleiben auf deinem Handy.',
+    words:
+        'praxis serie statistik übersicht minuten stimmung tagebuch fortschritt',
+  ),
   'Aura-Quiz': SpiritToolInfo(
     subtitle: '12 Fragen zu deiner Aura-Farbe',
     help:
         'Beantworte zwölf Fragen nach Gefühl. Das Ergebnis ist eine Deutung deiner Antworten, keine Messung.',
     words: 'farbe test ausstrahlung',
   ),
-  'Epigenetik': SpiritToolInfo(
-    subtitle: '12 gesunde Gewohnheiten',
-    help:
-        'Lies, was über Schlaf, Essen und Bewegung bekannt ist, und such dir eine Gewohnheit aus. Das ersetzt keinen Arzt.',
-    words: 'gene gesundheit ernährung schlaf',
-  ),
   'Frequenzen': SpiritToolInfo(
     subtitle: 'Töne zum Entspannen',
     help:
-        'Wähle einen Ton und stell die Lautstärke leise ein. Für binaurale Töne brauchst du Kopfhörer.',
-    words: 'musik solfeggio 432 528 schlaf ruhe klang',
+        'Wähle einen Ton und stell die Lautstärke leise ein. Für binaurale Töne brauchst du Kopfhörer. Die sieben Chakra-Töne sind die Solfeggio-Töne 396 bis 963 Hz; jeder Ton steht nur noch einmal in der Liste.',
+    words:
+        'musik solfeggio 432 528 schlaf ruhe klang',
     tab: 'Auswahl',
   ),
   'Frequenz-Generator': SpiritToolInfo(
@@ -454,43 +452,25 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     words: 'schreiben notizen gefühl stimmung',
   ),
   'Heilige Geometrie': SpiritToolInfo(
-    subtitle: 'Formen selbst aufbauen',
-    help: 'Baue die Formen Schritt für Schritt auf.',
-    words: 'blume des lebens muster kreis',
-    tab: 'Zeichnen',
-  ),
-  'Animierte Geometrie': SpiritToolInfo(
-    subtitle: '8 Formen entstehen vor dir',
-    help: 'Wähle eine Form und sieh zu, wie sie Linie für Linie entsteht.',
-    words: 'blume des lebens muster metatron',
-    tab: 'Ansehen',
-    leader: 'Heilige Geometrie',
-  ),
-  'Merkaba': SpiritToolInfo(
-    subtitle: 'Den Stern von allen Seiten ansehen',
+    subtitle: 'Formen ansehen und selbst bauen',
     help:
-        'Dreh den Stern mit dem Finger. Darunter liest du, woher der Name kommt.',
-    words: 'stern tetraeder lichtkörper thronwagen melchizedek',
-    tab: 'Merkaba',
-    leader: 'Heilige Geometrie',
+        'Zwei Reiter: Unter Formen ansehen entsteht jede Form Linie für Linie, auch in 3D; die Merkaba ist eine davon, mit dem Knopf „Woher der Name Merkaba kommt“. Unter Selbst bauen baust du die Formen Schritt für Schritt auf. Oben rechts geht es zur Lernreihe.',
+    words:
+        'blume des lebens muster kreis metatron stern tetraeder lichtkörper thronwagen melchizedek merkaba animiert 3d bauen',
   ),
   'Erdung': SpiritToolInfo(
     subtitle: '10 Übungen zum Ankommen',
-    help: 'Such dir eine Übung aus und folge den Schritten.',
-    words: 'ruhe stress angst natur boden',
-  ),
-  'Transformation': SpiritToolInfo(
-    subtitle: 'Deine Entwicklung sehen',
     help:
-        'Bewerte regelmäßig fünf Lebensbereiche. Die Kurve zeigt, was sich verändert.',
-    words: 'ziele veränderung wachstum kurve',
+        'Such dir eine Übung aus, wähl die Dauer und folge den Schritten. Die Uhr führt dich, Pause und Schritt vor/zurück gehen jederzeit.',
+    words:
+        'ruhe stress angst natur boden waldbaden barfuß 5-4-3-2-1',
   ),
-  'Vor/Nach-Foto': SpiritToolInfo(
-    subtitle: 'Veränderung in Bildern',
+  'Fortschritt': SpiritToolInfo(
+    subtitle: 'Check-in, Fotos und Gewohnheiten',
     help:
-        'Nimm ab und zu ein Foto auf. Später stellst du zwei Bilder nebeneinander.',
-    words: 'bild kamera vergleich',
-    name: 'Vorher und nachher',
+        'Drei Reiter: Im Check-in bewertest du fünf Lebensbereiche und siehst in Worten, was bei dir zusammenhängt. Unter Fotos stellst du zwei Bilder nebeneinander, der KI-Vergleich bleibt gespeichert. Unter Gewohnheiten such dir eine gesunde Gewohnheit aus. Das ersetzt keinen Arzt.',
+    words:
+        'ziele veränderung wachstum kurve bild kamera vergleich gene gesundheit ernährung schlaf epigenetik transformation vorher nachher foto fortschritt check-in gewohnheit',
   ),
   'Heilige Symbole': SpiritToolInfo(
     subtitle: 'Ein Zeichen für das, was du gerade brauchst',
@@ -508,8 +488,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Mudras': SpiritToolInfo(
     subtitle: 'Handhaltungen mit Fotos und Anleitung',
     help:
-        'Wähle eine Handhaltung. Auf dem Foto siehst du die Finger, darunter steht Schritt für Schritt, wie es geht.',
-    words: 'hände finger geste yoga buddha meditation namaste',
+        'Wähle eine Handhaltung. Auf dem Foto siehst du die Finger, darunter steht Schritt für Schritt, wie es geht. Unter jeder Handhaltung kannst du sie mit Uhr halten (3 bis 15 Minuten), ein ruhiger Atemtakt hilft dabei.',
+    words:
+        'hände finger geste yoga buddha meditation namaste',
   ),
   'Götter-Orakel': SpiritToolInfo(
     subtitle: '30 Gottheiten',
@@ -526,34 +507,29 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
     leader: 'Götter-Orakel',
   ),
   'Traumdeutung': SpiritToolInfo(
-    subtitle: 'Träume festhalten und deuten',
+    subtitle: 'Träume deuten, Muster sehen, klar träumen',
     help:
-        'Schreib deinen Traum auf. Danach siehst du, wofür seine Bilder stehen können.',
-    words: 'traum schlaf nacht albtraum',
+        'Schreib deinen Traum auf und sieh, wofür seine Bilder stehen können. Unter Muster findest du, was wiederkehrt, auf Wunsch mit KI (nur nach deiner Zustimmung). Unter Klartraum lernst du in 30 Tagen bewusst zu träumen.',
+    words:
+        'traum schlaf nacht albtraum jung muster wiederkehrend klartraum klarträumen luzid lucid luzides träumen bewusst mild wbtb wild realitätscheck laberge',
     tab: 'Deuten',
   ),
-  'Traum-Muster KI': SpiritToolInfo(
-    subtitle: 'Was in deinen Träumen wiederkehrt',
-    help:
-        'Die KI sucht nach Bildern, die in deinen Träumen öfter vorkommen. Dafür brauchst du einige gespeicherte Träume und Internet.',
-    words: 'traum schlaf jung',
-    name: 'Traum-Muster',
-    tab: 'Muster',
-    leader: 'Traumdeutung',
-  ),
-  'Körperscan': SpiritToolInfo(
+  'Beschwerden-Liste': SpiritToolInfo(
     subtitle: 'Beschwerden und Chakren',
     help:
-        'Wähle, was du spürst. Du liest, welches Chakra die Tradition damit verbindet. Bei Beschwerden geh bitte zum Arzt.',
-    words: 'schmerz körper symptom kopfweh',
-    tab: 'Fragen',
+        'Kreuz an, wo es im Körper drückt oder zieht. Die Liste zeigt, was am häufigsten angekreuzt war, und die Chakra-Zuordnung aus der Tradition. Sie ersetzt keinen Arzt. Für eine geführte Reise durch den Körper nimm die Körperreise.',
+    words:
+        'schmerz körper symptom kopfweh beschwerden liste ankreuzen körperscan',
+    tab: 'Beschwerden',
+    leader: 'Körperreise',
   ),
-  'Audio-Körperscan': SpiritToolInfo(
-    subtitle: '10 Minuten durch den Körper',
-    help: 'Leg dich hin und folge der Stimme durch deinen Körper.',
-    words: 'entspannen schlaf stress stimme',
-    tab: 'Anhören',
-    leader: 'Körperscan',
+  'Körperreise': SpiritToolInfo(
+    subtitle: 'Eine Stimme führt dich durch den Körper',
+    help:
+        'Eine Stimme führt dich langsam von den Füßen bis zum Kopf. Pause, Schritt vor und zurück jederzeit. Vorher und nachher fragt die App kurz nach deiner Stimmung.',
+    words:
+        'entspannen schlaf stress stimme körperreise body scan körperscan achtsamkeit',
+    tab: 'Körperreise',
   ),
   'Ahnenarbeit': SpiritToolInfo(
     subtitle: 'Ahnen, Muster und Rituale',
@@ -571,8 +547,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Trommel-Timer': SpiritToolInfo(
     subtitle: 'Trommeln und aufschreiben',
     help:
-        'Wähle ein Tempo und eine Dauer. Danach kannst du aufschreiben, was du erlebt hast.',
-    words: 'trommeln rhythmus trance',
+        'Wähle ein Tempo und eine Dauer. Danach kannst du aufschreiben, was du erlebt hast. Unter Leitfäden kannst du eine geführte Reise direkt starten; die Schritte erscheinen während der Trommel auf dem Bildschirm.',
+    words:
+        'trommeln rhythmus trance',
     tab: 'Trommel',
     leader: 'Schamanen-Reise',
   ),
@@ -587,26 +564,19 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Geburtshoroskop 360°': SpiritToolInfo(
     subtitle: 'Dein Himmel bei der Geburt',
     help:
-        'Oben steht, was der Himmel heute für dich bedeutet. Das Rad zeigt, wo Sonne, Mond und Planeten bei deiner Geburt standen. Tippe auf einen Planeten, um mehr zu lesen. Für den Aszendenten brauchst du Geburtszeit und Ort.',
+        'Oben steht, was der Himmel heute für dich bedeutet. Das Rad zeigt, wo Sonne, Mond und Planeten bei deiner Geburt standen. Tippe auf einen Planeten, um mehr zu lesen. Für den Aszendenten brauchst du Geburtszeit und Ort. Unter den Planeten steht die Liste der Aspekte mit Orbis. Tippst du ein anderes Datum ein, wählst du auch den Geburtsort neu.',
     words:
-        'sternzeichen aszendent astrologie planeten nachschlagen lexikon mondknoten lilith chiron geburtsmond',
+        'sternzeichen aszendent astrologie planeten nachschlagen lexikon mondknoten lilith chiron geburtsmond aspekt orbis trigon quadrat opposition konjunktion sextil',
     name: 'Geburtshoroskop',
     tab: 'Horoskop',
   ),
   'Jahreshoroskop': SpiritToolInfo(
-    subtitle: 'Was dein neues Lebensjahr bringt',
+    subtitle: 'Dein neues Jahr und dein Jahresherrscher',
     help:
-        'Die Seite sucht den Moment, in dem die Sonne an ihren Platz bei deiner Geburt zurückkehrt. Sein Himmel steht für dein Lebensjahr. Mit Geburtszeit und Ort liest du mehr.',
-    words: 'solar geburtstag lebensjahr rückkehr aszendent astrologie',
+        'Zwei Reiter: Dein neues Jahr (der Himmel, wenn die Sonne an ihren Platz zurückkehrt) und Jahresherrscher (welches Haus und welcher Planet nach deinem Alter dran sind, und wo dieser Planet gerade steht). Ohne Geburtszeit nennen wir kein Haus der Sonne.',
+    words:
+        'solar geburtstag lebensjahr rückkehr aszendent astrologie profektion haus planet',
     tab: 'Dein Jahr',
-    leader: 'Geburtshoroskop 360°',
-  ),
-  'Jahresherrscher': SpiritToolInfo(
-    subtitle: 'Welcher Planet dein Jahr begleitet',
-    help:
-        'Mit jedem Geburtstag rückt ein anderes Haus in den Blick. Der Planet dazu heißt Jahresherrscher. Für ihn brauchst du Geburtszeit und Ort, das Haus geht auch ohne.',
-    words: 'profektion haus planet geburtstag lebensjahr astrologie aszendent',
-    tab: 'Herrscher',
     leader: 'Geburtshoroskop 360°',
   ),
   'Chinesisches Horoskop': SpiritToolInfo(
@@ -676,8 +646,10 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   ),
   'Affirmationen': SpiritToolInfo(
     subtitle: 'Gute Sätze für jeden Tag',
-    help: 'Wähle ein Thema und lies oder hör die Sätze.',
-    words: 'selbstliebe mut angst erfolg positiv',
+    help:
+        'Wähle ein Thema und lies oder hör die Sätze. Gespeicherte Sätze findest du unten wieder und kannst sie mit deiner eigenen Stimme einsprechen.',
+    words:
+        'selbstliebe mut angst erfolg positiv',
     tab: 'Sätze',
   ),
   'Voice-Affirmation': SpiritToolInfo(
@@ -697,8 +669,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Planeten & Transite': SpiritToolInfo(
     subtitle: 'Was der Himmel heute für dich bedeutet',
     help:
-        'Oben stehen die drei stärksten Einflüsse auf dein Geburtshoroskop. Darunter siehst du, wo die Planeten heute stehen.',
-    words: 'astrologie merkur rückläufig',
+        'Oben stehen die drei stärksten Einflüsse auf dein Geburtshoroskop. Darunter siehst du, wo die Planeten heute stehen. Unter Finsternisse stehen die Sonnen- und Mondfinsternisse; sie reichen bis 2030. Was zur Mondphase passt, findest du im Mondkalender.',
+    words:
+        'astrologie merkur rückläufig finsternis sonnenfinsternis mondfinsternis',
     tab: 'Heute',
   ),
   'Planetenstunden': SpiritToolInfo(
@@ -712,8 +685,9 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Spirituelle Recherche': SpiritToolInfo(
     subtitle: 'Bücher, Studien und Wissen',
     help:
-        'Gib ein Thema ein. Die Suche zeigt Bücher, Studien und Artikel und braucht Internet.',
-    words: 'buch studie suche lesen',
+        'Gib ein Thema ein. Zuerst siehst du, was es dazu in deiner Bibliothek gibt, ohne Internet. Die Suche im Netz zeigt dazu Bücher, Studien und Artikel.',
+    words:
+        'buch studie suche lesen bibliothek bücher',
   ),
   'Dein Altar': SpiritToolInfo(
     subtitle: 'Kerzen, Steine und Fotos aufstellen',
@@ -770,13 +744,6 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
         'Fotografiere deine Tasse oder dein gegossenes Wachs und markiere, was du siehst. Die App sagt dir, was alte Bücher dazu schreiben und was die Stelle in der Tasse bedeutet.',
     words:
         'kaffeesatz kaffee teeblätter tee tasse satz lesen wachs wachsgießen bleigießen blei silvester orakel deuten formen symbole foto wahrsagen',
-  ),
-  'Klartraum-Schule': SpiritToolInfo(
-    subtitle: '30 Tage zum bewussten Träumen',
-    help:
-        'Lies jeden Tag eine kurze Lektion und trag morgens ein, was du noch weißt. Auf Wunsch erinnert dich die App an die Frage: Träume ich?',
-    words:
-        'klartraum klarträumen luzid lucid luzides träumen traum bewusst träumen mild wbtb wild realitätscheck laberge',
   ),
   'Kraftort in deiner Nähe': SpiritToolInfo(
     subtitle: 'Ein Ort für heute, mit kleiner Übung',
@@ -863,17 +830,19 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
         'zeichen omen 11:11 uhrzeit engelzahlen feder rabe elster synchronizität zufall bedeutung schmetterling kleeblatt fügung doppelte zahlen',
   ),
   'Atemmeister': SpiritToolInfo(
-    subtitle: 'Vier ruhige Atemrhythmen',
+    subtitle: 'Sechs Atemrhythmen mit Ton und Vibration',
     help:
-        'Eine Kugel zeigt dir, wann du einatmest, hältst und ausatmest. Hör auf, wenn dir schwindlig wird.',
-    words: 'atem atmen atemübung ruhe entspannen 4-7-8 kohärent rhythmus',
+        'Eine Kugel zeigt dir, wann du einatmest, hältst und ausatmest – jetzt auch echtes 4-7-8 zum Einschlafen und der Viereck-Atem. Wähle Runden oder Minuten. Auf Wunsch Klangschale, Vibration und Stimme. Hör auf, wenn dir schwindlig wird.',
+    words:
+        'atem atmen atemübung ruhe entspannen 4-7-8 kohärent rhythmus viereck box breathing einschlafen klangschale vibration',
     tab: 'Atmen',
   ),
   'Atem anhalten': SpiritToolInfo(
-    subtitle: 'Training mit Bestzeit und Verlauf',
+    subtitle: 'Frei, CO2- und O2-Tabelle',
     help:
-        'Übe das Anhalten Schritt für Schritt. Nur sitzend oder liegend und nie im oder am Wasser.',
-    words: 'atem luft anhalten co2 toleranz timer bestzeit',
+        'Übe das Anhalten frei mit Bestzeit, oder mit Übungstabellen aus deiner Bestzeit. Nur sitzend oder liegend und nie im oder am Wasser. Höchstens eine Tabelle am Tag.',
+    words:
+        'atem luft anhalten co2 toleranz timer bestzeit tabelle o2 apnoe training',
     tab: 'Anhalten',
     leader: 'Atemmeister',
   ),

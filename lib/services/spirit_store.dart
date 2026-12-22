@@ -116,6 +116,9 @@ class SpiritStore {
       });
   }
 
+  /// True for a row saved with `onlyHere`: it never leaves the device.
+  static bool nurHier(Map<String, dynamic> row) => row[_local] == true;
+
   /// Saves [row] on the device. With [onlyHere] it is never uploaded.
   Future<Map<String, dynamic>> insert(
     Map<String, dynamic> row, {

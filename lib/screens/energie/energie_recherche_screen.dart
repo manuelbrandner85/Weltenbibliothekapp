@@ -199,7 +199,7 @@ const _topicSteps = {
   'heilung': [
     'Ruhe und Zuwendung können guttun. Bei Beschwerden gehört eine Ärztin oder ein Arzt dazu.',
     'Nimm dir zehn Minuten Ruhe und spür nach, was dir gerade guttut.',
-    'Körperscan',
+    'Körperreise',
   ],
   'quantenbewusstsein': [
     'Was Bewusstsein ist, weiß noch niemand sicher. Dein eigenes kannst du aber beobachten.',
@@ -274,7 +274,7 @@ const _topicSteps = {
   'meridiane': [
     'Die Bahnen erinnern dich daran, dass im Körper alles zusammenhängt.',
     'Streich mit einer Hand langsam über den anderen Arm, von der Schulter bis zu den Fingern.',
-    'Körperscan',
+    'Körperreise',
   ],
   'ikigai': [
     'Dein Grund aufzustehen muss nichts Großes sein.',

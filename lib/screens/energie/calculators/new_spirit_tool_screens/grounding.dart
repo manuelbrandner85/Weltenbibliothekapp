@@ -371,7 +371,7 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
     if (name == 'Körper-Scan') {
       final open = openSpiritTool;
       if (open != null) {
-        open(context, 'Audio-Körperscan');
+        open(context, 'Körperreise');
         return;
       }
     }

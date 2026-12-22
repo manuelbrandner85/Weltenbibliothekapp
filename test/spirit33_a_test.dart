@@ -222,7 +222,9 @@ void main() {
       expect(pilger.single.text, 'Jakobsweg: 2,0 Kilometer gegangen');
       for (final f in funde.eintraege) {
         if (f.werkzeug != null) {
-          expect(kSpiritToolInfo, contains(f.werkzeug), reason: f.werkzeug);
+          // Old titles lead to the tool that took them in.
+          expect(kSpiritToolInfo, contains(spiritToolZiel(f.werkzeug!)),
+              reason: f.werkzeug);
         }
       }
       // Nothing was written back.

@@ -503,7 +503,9 @@ class _WimHofScreenState extends State<WimHofScreen> {
         if (_verlauf.isEmpty)
           const Text(
               'Nach deiner ersten Übung steht hier die längste Pause jeder '
-              'Sitzung. Alles bleibt auf deinem Handy.',
+              'Sitzung. Deine Runden bleiben auf deinem Handy. Was du unten '
+              'ins Tagebuch schreibst, wird bei Anmeldung mit deinem Konto '
+              'gesichert.',
               style: geburtKlein),
         for (final s in _verlauf.take(20))
           Padding(

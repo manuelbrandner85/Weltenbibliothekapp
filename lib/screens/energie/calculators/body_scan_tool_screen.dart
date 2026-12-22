@@ -422,7 +422,7 @@ class _ScanTabState extends State<_ScanTab> {
       today: help.today,
       question: help.question,
       source: 'Beschwerden-Liste',
-      tool: 'Audio-Körperscan',
+      tool: 'Körperreise',
       toolLabel: 'Zur Körperreise',
     );
   }

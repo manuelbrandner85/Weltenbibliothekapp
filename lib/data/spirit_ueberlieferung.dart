@@ -635,4 +635,44 @@ const ueberlieferungen = <String, Ueberlieferung>{
     quelle: 'Wikipedia: Außerkörperliche Erfahrung',
     url: 'https://de.wikipedia.org/wiki/Au%C3%9Ferk%C3%B6rperliche_Erfahrung',
   ),
+  'archetypen': Ueberlieferung(
+    tradition: 'Zwölf Urbilder wie Held, Weiser oder Rebell sollen zeigen, '
+        'welche Muster einen Menschen antreiben.',
+    herkunft: 'Die Idee der Archetypen als Urbilder in der Seele stammt von '
+        'C. G. Jung. Die zwölf Typen gehen auf das Buch „The Hero and the '
+        'Outlaw“ von Margaret Mark und Carol S. Pearson (2001) zurück. Jung '
+        'und Pearson verbinden Archetypen nicht mit Zahlen; die Zuordnung zu '
+        'einer Zahl ist eine Spielregel dieser App.',
+    wirkung: 'Die zwölf Typen sind ein Werkzeug zum Nachdenken und aus der '
+        'Werbung bekannt, kein geprüfter Persönlichkeitstest.',
+    quelle: 'Wikipedia: Archetyp (Psychologie)',
+    url: 'https://de.wikipedia.org/wiki/Archetyp_(Psychologie)',
+    beleg: Beleg.belegt,
+  ),
+  'ayurveda': Ueberlieferung(
+    tradition: 'Drei Kräfte, Vata, Pitta und Kapha genannt, sollen in jedem '
+        'Menschen in eigener Mischung wirken. Wer seine Mischung kennt, soll '
+        'Essen, Schlaf und Tageslauf danach richten.',
+    herkunft: 'Die Lehre von den drei Doshas steht in den alten indischen '
+        'Lehrbüchern der Heilkunde, vor allem in der Charaka Samhita, die '
+        'über mehrere Jahrhunderte um die Zeitenwende entstand.',
+    wirkung: 'Dass es die drei Typen gibt und sie mit einem Fragebogen '
+        'bestimmt werden können, ist wissenschaftlich nicht bestätigt. '
+        'Ayurveda ersetzt keinen Arzt.',
+    quelle: 'Wikipedia: Ayurveda',
+    url: 'https://de.wikipedia.org/wiki/Ayurveda',
+    beleg: Beleg.belegt,
+  ),
+  'ihr_zwei': Ueberlieferung(
+    tradition: 'Hier kommen drei Lehren zusammen: die Zahlen beider Namen und '
+        'Geburtstage, der Vergleich zweier Horoskope und die Wellen des '
+        'Biorhythmus von zwei Menschen.',
+    herkunft: 'Zwei Horoskope zu vergleichen, kennt schon die Astrologie der '
+        'Antike. Die Zahlenlehre in ihrer heutigen Form entstand im 20. '
+        'Jahrhundert, den Biorhythmus beschrieb Wilhelm Fließ um 1900.',
+    wirkung: 'Ob zwei Menschen zueinander passen, lässt sich mit keiner '
+        'dieser Lehren vorhersagen. $_keineWirkung',
+    quelle: 'Wikipedia: Astrologie',
+    url: 'https://de.wikipedia.org/wiki/Astrologie',
+  ),
 };

@@ -222,7 +222,7 @@ class _RechenwegBoxState extends State<RechenwegBox> {
                 QuelleLink(u.quelle, u.url),
               ],
               const SizedBox(height: 4),
-              if (widget.merken)
+              if (widget.merken && widget.schritte.any((s) => s.merken))
                 const Text(
                   'Dieses Ergebnis steht jetzt auch in „Deine Muster“, '
                   'gespeichert nur auf diesem Handy. In den Götter-Dialog geht '

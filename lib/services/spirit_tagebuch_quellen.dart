@@ -29,6 +29,7 @@ class TagebuchFund {
     required this.tool,
     required this.text,
     this.werkzeug,
+    this.nurHier = false,
   });
 
   /// Stable id, unique across all journals.
@@ -41,6 +42,10 @@ class TagebuchFund {
 
   /// Title of the Spirit tool that holds the entry.
   final String? werkzeug;
+
+  /// The tool promises to keep the entry on this phone only, so a note to it
+  /// must not be uploaded either.
+  final bool nurHier;
 }
 
 /// All entries and the names of the journals that could not be read.
@@ -165,6 +170,7 @@ Future<List<TagebuchFund>> _zeichen() async => [
             z.notiz,
           ]),
           werkzeug: 'Zeichen im Alltag',
+          nurHier: true,
         ),
     ];
 
@@ -178,6 +184,7 @@ Future<List<TagebuchFund>> _geistfuehrer() async => [
           tool: 'Geistführer',
           text: _felder(n),
           werkzeug: 'Geistführer treffen',
+          nurHier: true,
         ),
     ];
 
@@ -189,6 +196,7 @@ Future<List<TagebuchFund>> _fruehereLeben() async => [
           tool: 'Frühere Leben',
           text: _felder(n),
           werkzeug: 'Frühere Leben',
+          nurHier: true,
         ),
     ];
 
@@ -261,6 +269,7 @@ Future<List<TagebuchFund>> _inneresKind() async => [
                 if (a.antwort.trim().isNotEmpty) '${a.frage}\n${a.antwort}',
             ]),
             werkzeug: 'Inneres Kind und Schatten',
+            nurHier: true,
           ),
       for (final b in await briefeAblage.alle())
         TagebuchFund(
@@ -269,6 +278,7 @@ Future<List<TagebuchFund>> _inneresKind() async => [
           tool: 'Brief an dein inneres Kind',
           text: _join([b.text, b.antwort]),
           werkzeug: 'Inneres Kind und Schatten',
+          nurHier: true,
         ),
     ];
 
@@ -285,6 +295,7 @@ Future<List<TagebuchFund>> _klartraum() async => [
                     ? 'Traum erinnert'
                     : 'Kein Traum erinnert',
             werkzeug: 'Klartraum-Schule',
+            nurHier: true,
           ),
     ];
 

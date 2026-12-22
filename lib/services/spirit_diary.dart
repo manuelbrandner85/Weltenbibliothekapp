@@ -29,6 +29,7 @@ class SpiritDiaryEntry {
     this.noteId,
     this.canDelete = true,
     this.werkzeug,
+    this.nurHier = false,
   });
 
   final String id;
@@ -47,6 +48,9 @@ class SpiritDiaryEntry {
 
   /// Title of the Spirit tool the entry comes from, if known.
   final String? werkzeug;
+
+  /// The entry is kept on this phone only; a note to it stays here as well.
+  final bool nurHier;
 
   bool matches(String query) {
     final all = '$tool $text $note'.toLowerCase();
@@ -142,6 +146,7 @@ class SpiritDiary {
     String? tool,
     String? result,
     required String note,
+    bool onlyHere = false,
   }) async {
     if (noteId != null && note.isEmpty && ref != null) {
       return _notes.delete(noteId);
@@ -154,7 +159,8 @@ class SpiritDiary {
     if (noteId != null) {
       await _notes.update(noteId, row);
     } else {
-      await _notes.insert(row);
+      // Notes to entries that never leave the phone are not uploaded either.
+      await _notes.insert(row, onlyHere: onlyHere);
     }
   }
 
@@ -229,7 +235,7 @@ class SpiritDiary {
 
     void add(String id, Object? when, String tool, String text,
         Future<void> Function() delete,
-        {bool canDelete = true, String? werkzeug}) {
+        {bool canDelete = true, String? werkzeug, bool nurHier = false}) {
       final date = when is DateTime ? when : DateTime.tryParse('$when');
       if (date == null) return;
       final note = notes[id];
@@ -242,6 +248,7 @@ class SpiritDiary {
         noteId: note?['id'] as String?,
         canDelete: canDelete,
         werkzeug: werkzeug,
+        nurHier: nurHier,
         delete: () async {
           if (canDelete) await delete();
           if (note != null) await _notes.delete(note['id'] as String);
@@ -254,7 +261,8 @@ class SpiritDiary {
       final store = SpiritStore.of(name);
       for (final r in data[name]!) {
         final id = r['id'] as String;
-        add(id, r[store.timeColumn], tool, text(r), () => store.delete(id));
+        add(id, r[store.timeColumn], tool, text(r), () => store.delete(id),
+            nurHier: SpiritStore.nurHier(r));
       }
     }
 
@@ -345,7 +353,12 @@ class SpiritDiary {
     }
     for (final (name, read) in [
       ('I Ging', () => _iching(add)),
-      ('Handy-Listen', () => _deviceLists(add)),
+      // Lists in the preferences of this phone are never uploaded.
+      (
+        'Handy-Listen',
+        () => _deviceLists((id, when, tool, text, delete) =>
+            add(id, when, tool, text, delete, nurHier: true))
+      ),
       ('Astralreisen', () => _astral(add)),
     ]) {
       try {
@@ -365,7 +378,7 @@ class SpiritDiary {
     for (final f in more.eintraege) {
       if (isCopyInDiary(f.text, f.wann, own)) continue;
       add(f.id, f.wann, f.tool, f.text, () async {},
-          canDelete: false, werkzeug: f.werkzeug);
+          canDelete: false, werkzeug: f.werkzeug, nurHier: f.nurHier);
     }
     missing.addAll(more.fehlend);
     out.sort((a, b) => b.when.compareTo(a.when));
