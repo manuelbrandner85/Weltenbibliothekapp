@@ -163,6 +163,17 @@ void main() {
       expect(prefs.getKeys(), {'tresor_heft_v1_p9'});
     });
 
+    test('signing out without a person removes the guest notebook', () async {
+      SharedPreferences.setMockInitialValues({
+        'tresor_heft_v1_gast': '{}',
+        'tresor_heft_v1_p9': '{}',
+      });
+      final d = TresorHeftService(netz: false, person: () => 'gast');
+      await d.abmelden(null);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getKeys(), {'tresor_heft_v1_p9'});
+    });
+
     test('another person never sees the old notebook', () async {
       var wer = 'p1';
       final d = TresorHeftService(netz: false, person: () => wer);

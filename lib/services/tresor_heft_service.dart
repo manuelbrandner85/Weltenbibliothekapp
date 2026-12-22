@@ -292,7 +292,9 @@ class TresorHeftService extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       for (final k in prefs.getKeys().toList()) {
+        // The guest notebook goes too: nobody owns it after this.
         if ((wer != null && k == '$_vorsilbe$wer') ||
+            k == '${_vorsilbe}gast' ||
             k.startsWith('tresor_hoeren_')) {
           await prefs.remove(k);
         }
