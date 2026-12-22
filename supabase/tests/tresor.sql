@@ -523,4 +523,17 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 DELETE FROM tresor_exhibits;
+-- New files (v330 and later): load twice, nothing doubles, every file has people and its full text.
+\ir ../migrations/20261223_v330_tresor_neu_01.sql
+CREATE TEMP TABLE neu_before AS SELECT (SELECT count(*) FROM tresor_entries) AS e, (SELECT count(*) FROM tresor_exhibits) AS x;
+\ir ../migrations/20261223_v330_tresor_neu_01.sql
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_entries) = (SELECT e FROM neu_before), 'new files: a repeated load adds no file';
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT x FROM neu_before), 'new files: a repeated load adds no exhibit';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE sort >= 9000 AND full_text = '') = 0, 'every new file has its full text';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE sort >= 9000
+          AND (SELECT count(*) FROM tresor_exhibits x WHERE x.entry_id = e.id) < 40) = 0, 'every new file has 40 exhibits';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE sort >= 9000
+          AND NOT EXISTS (SELECT 1 FROM tresor_entry_people p WHERE p.entry_id = e.id)) = 0, 'every new file names people';
+END $$;
 SELECT 'tresor ok';
