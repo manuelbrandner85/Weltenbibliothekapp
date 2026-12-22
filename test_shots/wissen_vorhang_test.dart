@@ -28,6 +28,8 @@ void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp();
+    bilderOrdner();
+    seitenBilderHin(const ['vorhang/ton_tafel.webp']);
     await interAlsAsset();
     // The puzzles use the fixed-width font of the phone.
     final roboto = File('${Platform.environment['FLUTTER_ROOT']}'

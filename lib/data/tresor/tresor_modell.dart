@@ -88,7 +88,8 @@ class TresorQuelle {
 
 /// The same document in another release, for comparing blackened parts.
 class TresorVersion {
-  const TresorVersion(this.titel, this.url, this.datum, [this.stand = '']);
+  const TresorVersion(this.titel, this.url, this.datum,
+      [this.stand = '', this.bild = '']);
   final String titel;
   final String url;
 
@@ -98,11 +99,17 @@ class TresorVersion {
   /// How much is blackened, for example "teilweise geschwärzt".
   final String stand;
 
+  /// Picture of the same page in this release, for the slider; empty when
+  /// there is none.
+  final String bild;
+
+  bool get hatBild => bild.startsWith('https://');
+
   static List<TresorVersion> ausListe(Object? v) => [
         for (final m in _liste(v))
           if (_s(m['url']).startsWith('https://'))
-            TresorVersion(
-                _s(m['titel']), _s(m['url']), _s(m['datum']), _s(m['stand'])),
+            TresorVersion(_s(m['titel']), _s(m['url']), _s(m['datum']),
+                _s(m['stand']), _s(m['bild'])),
       ];
 }
 

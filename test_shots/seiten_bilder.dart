@@ -4,6 +4,15 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:weltenbibliothek/widgets/cinematic/wb_remote_asset.dart';
+
+/// Lays the given pages_extra pictures ready under their 'pages:' names, so
+/// screens that load them by bytes show the real ones without the net.
+void seitenBilderHin(List<String> namen) {
+  for (final n in namen) {
+    WBRemoteAsset.legeHin('pages:$n', File('pages_extra/$n').readAsBytesSync());
+  }
+}
 
 class SeitenBilderClient extends Fake implements HttpClient {
   @override

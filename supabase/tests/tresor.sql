@@ -569,4 +569,20 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 DELETE FROM tresor_exhibits;
+-- New files (v330 and v331): load twice, nothing doubles, every file has people and its full text.
+\ir ../migrations/20261223_v330_tresor_neu_01.sql
+\ir ../migrations/20261223_v331_tresor_neu_02.sql
+CREATE TEMP TABLE neu_before AS SELECT (SELECT count(*) FROM tresor_entries) AS e, (SELECT count(*) FROM tresor_exhibits) AS x;
+\ir ../migrations/20261223_v330_tresor_neu_01.sql
+\ir ../migrations/20261223_v331_tresor_neu_02.sql
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_entries) = (SELECT e FROM neu_before), 'new files: a repeated load adds no file';
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT x FROM neu_before), 'new files: a repeated load adds no exhibit';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')) = 9, 'all nine new files are there';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss') AND full_text = '') = 0, 'every new file has its full text';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')
+          AND (SELECT count(*) FROM tresor_exhibits x WHERE x.entry_id = e.id) < 40) = 0, 'every new file has 40 exhibits';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')
+          AND NOT EXISTS (SELECT 1 FROM tresor_entry_people p WHERE p.entry_id = e.id)) = 0, 'every new file names people';
+END $$;
 SELECT 'tresor ok';

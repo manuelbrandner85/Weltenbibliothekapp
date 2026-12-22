@@ -2,6 +2,7 @@
 // the horizon with the places where the sun rises and sets.
 
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
@@ -44,7 +45,12 @@ class UrhimmelMaler extends CustomPainter {
     required this.bilder,
     required this.akzent,
     this.schrift,
+    this.land,
   });
+
+  /// Photographed ground at dusk for the view to the horizon; a plain dark
+  /// ground until it is loaded. The tile repeats seamlessly to the sides.
+  final ui.Image? land;
 
   final double jahr;
   final double breite;
@@ -271,8 +277,27 @@ class UrhimmelMaler extends CustomPainter {
 
   void _erde(Canvas canvas, Size size) {
     final y = _boden(size);
-    canvas.drawRect(Rect.fromLTRB(0, y, size.width, size.height),
-        Paint()..color = const Color(0xFF12100E));
+    final grund = Rect.fromLTRB(0, y, size.width, size.height);
+    canvas.drawRect(grund, Paint()..color = const Color(0xFF12100E));
+    final bild = land;
+    if (bild != null) {
+      // The ground turns with the view: one tile spans 90 degrees.
+      final f = grund.height / bild.height;
+      final kachel = bild.width * f;
+      final k = size.width / weite;
+      final schub = -(blick * k) % kachel;
+      canvas.drawRect(
+          grund,
+          Paint()
+            ..filterQuality = FilterQuality.medium
+            ..shader = ui.ImageShader(
+                bild,
+                TileMode.repeated,
+                TileMode.clamp,
+                (Matrix4.diagonal3Values(f, f, 1)
+                      ..setTranslationRaw(schub, y, 0))
+                    .storage));
+    }
     canvas.drawLine(
         Offset(0, y), Offset(size.width, y), Paint()..color = Colors.white38);
     const namen = {
@@ -347,5 +372,6 @@ class UrhimmelMaler extends CustomPainter {
       alt.kuppel != kuppel ||
       alt.blick != blick ||
       alt.sonne != sonne ||
-      alt.bilder != bilder;
+      alt.bilder != bilder ||
+      alt.land != land;
 }

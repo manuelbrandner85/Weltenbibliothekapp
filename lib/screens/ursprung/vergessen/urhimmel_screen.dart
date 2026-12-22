@@ -1,10 +1,13 @@
 // Himmelswissen der Alten: the sky over five old places between 10,000 BC
 // and today, with a slider for the year.
 
+import 'dart:ui' as ui;
+
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/ursprung/vergessen/urhimmel_orte.dart';
 import '../../../data/ursprung/vergessen/urhimmel_rechnung.dart';
+import '../../../widgets/cinematic/wb_remote_asset.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
@@ -34,13 +37,31 @@ class _UrhimmelScreenState extends State<UrhimmelScreen> {
   bool _bilder = true;
   UrSonne _sonne = UrSonne.keine;
 
+  /// Photographed ground for the view to the horizon (generated picture).
+  ui.Image? _land;
+
   @override
   void initState() {
     super.initState();
+    WBRemoteAsset.image('pages:vergessen/urhimmel_land.webp').then((b) {
+      if (mounted) {
+        setState(() => _land = b);
+      } else {
+        b.dispose();
+      }
+    }).catchError((Object _) {
+      // Plain dark ground stays.
+    });
     _ort = urOrte.firstWhere((o) => o.id == widget.ort,
         orElse: () => urOrte.first);
     _setze(_ort.augenblicke.first);
     if (widget.kuppel ?? false) _kuppel = true;
+  }
+
+  @override
+  void dispose() {
+    _land?.dispose();
+    super.dispose();
   }
 
   void _setze(UrAugenblick a) {
@@ -130,6 +151,7 @@ class _UrhimmelScreenState extends State<UrhimmelScreen> {
                       bilder: _bilder,
                       akzent: akzent,
                       schrift: DefaultTextStyle.of(context).style.fontFamily,
+                      land: _land,
                     ),
                   ),
                 ),

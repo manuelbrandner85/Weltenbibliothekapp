@@ -39,6 +39,11 @@ Future<void> _shot(WidgetTester tester, String name, Widget seite,
 void main() {
   setUpAll(() async {
     await werkstattSetUp();
+    bilderOrdner();
+    seitenBilderHin(const [
+      'vergessen/urhimmel_land.webp',
+      'vorhang/ton_tafel.webp',
+    ]);
     GoogleFonts.config.allowRuntimeFetching = false;
     await interAlsAsset();
   });

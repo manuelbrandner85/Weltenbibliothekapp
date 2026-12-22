@@ -1,8 +1,17 @@
-// The wax seal on the cover of a sealed file, whole or broken.
+// The wax seal on the cover of a sealed file, whole or broken: a photo of
+// real red wax with its shadow. The drawn seal only stands in until the
+// photo is loaded (or when there is no network).
 
 import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+
+import '../../../widgets/wb/wb_remote_picture.dart';
+
+/// Photos of the seal (generated pictures of wax, cut free with their shadow).
+String siegelBild(bool gebrochen) => gebrochen
+    ? 'pages:versiegelt/siegel_gebrochen.webp'
+    : 'pages:versiegelt/siegel_ganz.webp';
 
 class WachsSiegel extends StatelessWidget {
   const WachsSiegel({super.key, required this.gebrochen});
@@ -11,9 +20,19 @@ class WachsSiegel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         label: gebrochen ? 'Das Siegel ist gebrochen' : 'Versiegelt',
-        child: CustomPaint(
-          size: const Size(68, 68),
-          painter: _SiegelMaler(gebrochen),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 260),
+          child: WBRemotePicture(
+            siegelBild(gebrochen),
+            key: ValueKey(gebrochen),
+            width: 68,
+            height: 68,
+            fit: BoxFit.contain,
+            fallback: CustomPaint(
+              size: const Size(68, 68),
+              painter: _SiegelMaler(gebrochen),
+            ),
+          ),
         ),
       );
 }
