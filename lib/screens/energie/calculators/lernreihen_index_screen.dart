@@ -18,8 +18,89 @@ import '../../../widgets/lesson_series_screen.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/restriction_gate.dart';
 
+/// Storage keys of the learning series, for links from other tools.
+abstract final class Lernreihe {
+  static const chakren = 'lr_chakra_7';
+  static const hermetik = 'lr_hermetic_7';
+  static const schamanen = 'lr_shamanic_7';
+  static const ahnen = 'lr_ancestral_7';
+  static const numerologie = 'lr_numerology_9';
+  static const erdung = 'lr_earthing_10';
+  static const archetypen = 'lr_archetypes_12';
+  static const olymp = 'lr_olympian_12';
+  static const geometrie = 'lr_geometry_12';
+  static const meditation = 'lr_meditation_21';
+  static const mantras = 'lr_mantras_21';
+  static const affirmationen = 'lr_affirmations_21';
+  static const kabbala = 'lr_kabbalah_22';
+  static const tarot = 'lr_tarot_22';
+  static const runen = 'lr_runes_24';
+  static const yoga = 'lr_yoga_30';
+  static const iging = 'lr_iching_64';
+}
+
+/// The series with this storage key, null if there is none.
+LearningModule? lernreiheModul(String reihe) {
+  for (final m in LearningModuleService.instance.modules) {
+    if (m.storageKey == reihe) return m;
+  }
+  return null;
+}
+
+/// Opens one series directly, e.g. `oeffneLernreihe(context, Lernreihe.tarot)`.
+/// Returns false if there is no series with this key.
+Future<bool> oeffneLernreihe(BuildContext context, String reihe) async {
+  final m = lernreiheModul(reihe);
+  if (m == null) return false;
+  await Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) => LessonSeriesScreen(
+        title: m.title,
+        emoji: m.emoji,
+        accent: m.accent,
+        storageKey: m.storageKey,
+        entries: m.entries,
+        tradition: m.description,
+      ),
+    ),
+  );
+  return true;
+}
+
+/// A button "Lernreihe: …" that opens one series, for the end of a tool.
+class LernreiheLink extends StatelessWidget {
+  const LernreiheLink({super.key, required this.reihe, this.farbe});
+
+  /// One of the keys in [Lernreihe].
+  final String reihe;
+  final Color? farbe;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = lernreiheModul(reihe);
+    if (m == null) return const SizedBox.shrink();
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        style: TextButton.styleFrom(
+          foregroundColor: farbe ?? const Color(0xFFBB85FF),
+          minimumSize: const Size(0, 44),
+        ),
+        onPressed: () => oeffneLernreihe(context, reihe),
+        icon: const Icon(Icons.school_outlined, size: 20),
+        label: Text('Lernreihe: ${m.title} (${m.lessonCount} Tage)'),
+      ),
+    );
+  }
+}
+
 class LernreihenIndexScreen extends StatefulWidget {
-  const LernreihenIndexScreen({super.key});
+  const LernreihenIndexScreen({super.key, this.reihe});
+
+  /// Opens this series (a key of [Lernreihe]) right away; back leads to the
+  /// list of all series.
+  final String? reihe;
 
   @override
   State<LernreihenIndexScreen> createState() => _LernreihenIndexScreenState();
@@ -38,6 +119,14 @@ class _LernreihenIndexScreenState extends State<LernreihenIndexScreen> {
   void initState() {
     super.initState();
     _load();
+    final reihe = widget.reihe;
+    if (reihe != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        await oeffneLernreihe(context, reihe);
+        if (mounted) _load();
+      });
+    }
   }
 
   Future<void> _load() async {

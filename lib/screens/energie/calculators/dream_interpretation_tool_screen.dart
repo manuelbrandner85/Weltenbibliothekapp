@@ -14,17 +14,26 @@ import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb_empty_text.dart';
 import '../../wissen/buecher/leser.dart';
+import '../ausbau/klartraum_screen.dart';
+import 'dream_pattern_analysis_screen.dart';
 import '../../../widgets/restriction_gate.dart';
 // ─────────────────────────────────────────────────────────────────────────────
-// DreamInterpretationToolScreen – 4 Tabs
+// DreamInterpretationToolScreen – 5 Tabs
 //   Tab 0: Neuer Traum      (_NewDreamTab)
 //   Tab 1: Symbol-Lexikon   (_LexiconTab)
 //   Tab 2: Mein Traumbuch   (_JournalTab)
-//   Tab 3: Muster           (_PatternsTab)
+//   Tab 3: Muster           (_PatternsTab + Traum-Muster mit KI-Deutung)
+//   Tab 4: Klartraum        (Klartraum-Schule)
 // ─────────────────────────────────────────────────────────────────────────────
 
 class DreamInterpretationToolScreen extends StatefulWidget {
-  const DreamInterpretationToolScreen({super.key});
+  const DreamInterpretationToolScreen({super.key, this.start = 0});
+
+  /// Tab to open first: 0 Neu, 1 Lexikon, 2 Tagebuch, 3 Muster, 4 Klartraum.
+  final int start;
+
+  static const tabMuster = 3;
+  static const tabKlartraum = 4;
 
   @override
   State<DreamInterpretationToolScreen> createState() =>
@@ -42,7 +51,8 @@ class _DreamInterpretationToolScreenState
   @override
   void initState() {
     super.initState();
-    _tabs = TabController(length: 4, vsync: this);
+    _tabs = TabController(
+        length: 5, vsync: this, initialIndex: widget.start.clamp(0, 4));
     _bgCtrl = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 8),
@@ -78,11 +88,14 @@ class _DreamInterpretationToolScreenState
           indicatorColor: _purple,
           labelColor: _purple,
           unselectedLabelColor: Colors.white54,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           tabs: const [
             Tab(icon: Icon(Icons.add_circle_outline), text: 'Neu'),
             Tab(icon: Icon(Icons.auto_stories), text: 'Lexikon'),
             Tab(icon: Icon(Icons.book), text: 'Tagebuch'),
             Tab(icon: Icon(Icons.bar_chart), text: 'Muster'),
+            Tab(icon: Icon(Icons.nightlight_round), text: 'Klartraum'),
           ],
         ),
       ),
@@ -121,7 +134,9 @@ class _DreamInterpretationToolScreenState
             _NewDreamTab(),
             _LexiconTab(),
             _JournalTab(),
-            _PatternsTab(),
+            DreamPatternAnalysisScreen(
+                eingebettet: true, oben: _PatternsTab(teil: true)),
+            KlartraumScreen(eingebettet: true),
           ],
         ),
       ),
@@ -1177,7 +1192,10 @@ class _JournalTabState extends State<_JournalTab> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _PatternsTab extends StatefulWidget {
-  const _PatternsTab();
+  const _PatternsTab({this.teil = false});
+
+  /// Part of another list: no own scrolling, nothing while empty.
+  final bool teil;
   @override
   State<_PatternsTab> createState() => _PatternsTabState();
 }
@@ -1225,6 +1243,13 @@ class _PatternsTabState extends State<_PatternsTab> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.teil) {
+      if (_loading || _total == 0) return const SizedBox.shrink();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: _inhalt(),
+      );
+    }
     if (_loading) return const WBLoading(world: WBWorld.energie);
     if (_total == 0) {
       return const Center(
@@ -1237,7 +1262,12 @@ class _PatternsTabState extends State<_PatternsTab> {
       onRefresh: _load,
       child: ListView(
         padding: const EdgeInsets.all(16),
-        children: [
+        children: _inhalt(),
+      ),
+    );
+  }
+
+  List<Widget> _inhalt() => [
           _sectionHeader('Gesamt: $_total Träume'),
           const SizedBox(height: 12),
           if (_topTags.isNotEmpty) ...[
@@ -1257,10 +1287,7 @@ class _PatternsTabState extends State<_PatternsTab> {
                   .toList(),
             ),
           ],
-        ],
-      ),
-    );
-  }
+        ];
 
   Widget _sectionHeader(String text) => Text(text,
       style: const TextStyle(

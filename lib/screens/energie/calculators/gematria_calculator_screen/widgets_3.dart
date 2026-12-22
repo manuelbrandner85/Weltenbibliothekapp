@@ -209,7 +209,7 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                     SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Statistik auf diesem Gerät',
+                        'Deine eigenen Zahlen auf diesem Gerät',
                         style: TextStyle(
                           color: Color(0xFFBB85FF),
                           fontSize: 14,
@@ -224,44 +224,38 @@ extension _Widgets3 on _GematriaCalculatorScreenState {
                   children: [
                     Expanded(
                       child: _buildStatCard(
-                        '👤',
-                        '${_globalStats['totalUsers'] ?? 0}',
-                        'Profile',
+                        '📔',
+                        '${_globalStats['journalCount'] ?? 0}',
+                        'Deine Tagebuch-Einträge',
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: _buildStatCard(
                         '🔢',
-                        '${_globalStats['totalCalculations'] ?? 0}',
-                        'Berechnungen',
+                        '${_globalStats['calculationCount'] ?? 0}',
+                        'Deine gespeicherten Rechnungen',
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildStatCard(
-                        '⭐',
-                        (_globalStats['mostPopularNumber'] ?? 0) == 0
-                            ? '–'
-                            : '${_globalStats['mostPopularNumber']}',
-                        'Häufigste Zahl',
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _buildStatCard(
-                        '💫',
-                        (_globalStats['averageVibration'] ?? 0) == 0
-                            ? '–'
-                            : '${_globalStats['averageVibration']}',
-                        'Durchschnitt',
-                      ),
-                    ),
-                  ],
+                _buildStatCard(
+                  '⭐',
+                  (_globalStats['mostPopularNumber'] ?? 0) == 0
+                      ? '–'
+                      : '${_globalStats['mostPopularNumber']}',
+                  'Häufigste Grundzahl in deinen Einträgen',
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Gezählt wird nur, was du selbst hier gespeichert hast. '
+                  'Über andere Menschen sagen diese Zahlen nichts.',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.7),
+                    fontSize: 13,
+                    height: 1.4,
+                  ),
                 ),
               ],
             ),

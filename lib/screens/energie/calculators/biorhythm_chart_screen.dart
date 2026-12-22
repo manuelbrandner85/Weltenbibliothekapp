@@ -1,6 +1,7 @@
 // 📊 BIORHYTHMUS · 90-Tage-Chart mit Mond + Astro-Korrelation
 //
-// 6 Zyklen (3 klassisch + 3 erweitert):
+// 6 Zyklen (3 klassisch + 3 Zusatzwellen ohne eigene Grundlage, im
+// Bildschirm als "Zusatz" gekennzeichnet):
 // • Physical 23d · Emotional 28d · Intellectual 33d
 // • Intuition 38d · Aesthetic 43d · Spiritual 53d
 //
@@ -21,6 +22,8 @@ import 'package:flutter/services.dart';
 
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../services/spirit_pair.dart';
+import '../../../services/spirit_calculations/sterne_mond.dart';
+import '../../../services/spirit_erinnerungen.dart';
 import '../../../services/spirit_people.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
@@ -30,6 +33,7 @@ import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
+import '../../../widgets/spirit/aufklapp_text.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/restriction_gate.dart';
@@ -344,11 +348,13 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   const SizedBox(height: 12),
                   _forYou(),
                   const SizedBox(height: 12),
+                  _criticalDaysCard(),
+                  const SizedBox(height: 12),
                   _cycleToggleRow(),
+                  const SizedBox(height: 8),
+                  _zusatzHinweis(),
                   const SizedBox(height: 12),
                   _chartCard(),
-                  const SizedBox(height: 12),
-                  _criticalDaysCard(),
                   const SizedBox(height: 12),
                 ],
                 _birthDateCard(),
@@ -489,7 +495,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  '${c.label}: ${biorhythmWord(v)}',
+                  '${c.label}${_zusatz(c) ? ' (Zusatz)' : ''}: ${biorhythmWord(v)}',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -542,6 +548,21 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
     );
   }
 
+  /// The three extra waves are no part of the classic teaching.
+  Widget _zusatzHinweis() => const AufklappText(
+        kurz: 'Klassisch sind es drei Wellen: Körper, Gefühl und Geist. Die '
+            'anderen drei sind als Zusatz gekennzeichnet.',
+        lang: 'Die klassische Lehre kennt nur Körper (23 Tage), Gefühl (28) '
+            'und Geist (33). Intuition (38), Sinn für Schönes (43) und Innere '
+            'Ruhe (53) sind später dazugekommene Zusatzwellen. Sie sind nicht '
+            'Teil der klassischen Lehre, und für sie gibt es keine eigene '
+            'Grundlage. Nimm sie höchstens als Spiel. Auch die drei klassischen '
+            'Wellen sind eine Überlieferung und wissenschaftlich nicht '
+            'bestätigt.',
+      );
+
+  static bool _zusatz(_Cycle c) => c.length > 33;
+
   Widget _cycleToggleRow() {
     return SizedBox(
       height: 36,
@@ -582,7 +603,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     ),
                     const SizedBox(width: 3),
                     Text(
-                      '${c.length} Tage',
+                      _zusatz(c) ? '${c.length} Tage · Zusatz' : '${c.length} Tage',
                       style: const TextStyle(
                         color: Colors.white60,
                         fontSize: 12,
@@ -704,99 +725,155 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   static const _kChartTitle = 'Verlauf';
   static const _windowOptions = [30, 90, 180];
 
-  Widget _criticalDaysCard() {
-    // Finde Critical-Days (Null-Durchgänge) der aktivierten Zyklen in den nächsten 30 Tagen
-    final criticals = <_CriticalDay>[];
-    for (int d = 1; d <= 30; d++) {
-      for (final c in _cycles.where((c) => _enabled.contains(c.code))) {
-        final v0 = _cycleValue(c.length, d - 1);
-        final v1 = _cycleValue(c.length, d);
-        if ((v0 >= 0) != (v1 >= 0)) {
-          criticals.add(_CriticalDay(d, c));
-        }
-      }
+  static const _monate = [
+    'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', //
+    'August', 'September', 'Oktober', 'November', 'Dezember',
+  ];
+  static const _wochentage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+
+  /// Change days of the switched-on waves in the next 30 days.
+  List<Wechseltag> get _wechsel => wechseltage(_birthDate!, DateTime.now(),
+      perioden: [
+        for (final c in _cycles)
+          if (_enabled.contains(c.code)) c.length,
+      ]);
+
+  _Cycle _cycleOf(int length) => _cycles.firstWhere((c) => c.length == length);
+
+  Future<void> _erinnern(Wechseltag w) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final namen = w.perioden.map((p) => _cycleOf(p).label).join(' und ');
+    try {
+      await SpiritErinnerungen.planen(
+        id: 'biorhythmus_wechseltag',
+        titel: 'Biorhythmus: Wechseltag',
+        text: 'Heute wechselt deine Welle $namen. Nimm dir etwas mehr Zeit '
+            'und plan Pausen ein.',
+        wann: DateTime(w.tag.year, w.tag.month, w.tag.day, 8),
+      );
+      messenger.showSnackBar(SnackBar(
+          content: Text('Wir erinnern dich am ${w.tag.day}. '
+              '${_monate[w.tag.month - 1]} um 8 Uhr.')));
+    } on SpiritErinnerungFehler catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.meldung)));
     }
-    criticals.sort((a, b) => a.daysFromNow.compareTo(b.daysFromNow));
-    final top = criticals.take(6).toList();
+  }
+
+  Widget _criticalDaysCard() {
+    // Zero crossings of the switched-on waves, the classic "critical days".
+    final list = _wechsel;
+    final now = DateTime.now();
+    final heute = DateTime(now.year, now.month, now.day);
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(14),
           decoration: WBBoxDecoration(
             world: WBWorld.energie,
-            color: Colors.white.withValues(alpha: 0.04),
+            color: _gold.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+            border: Border.all(color: _gold.withValues(alpha: 0.35)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Wechseltage in den nächsten 30 Tagen',
+                'Deine Wechseltage in den nächsten 30 Tagen',
                 style: TextStyle(
-                  color: _gold,
-                  fontSize: 12,
-                  letterSpacing: 0,
+                  color: Colors.white,
+                  fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 4),
               const Text(
-                'An diesen Tagen wechselt eine Welle zwischen stark und schwach. Nimm dir da etwas mehr Zeit.',
-                style: TextStyle(color: Colors.white54, fontSize: 12),
+                'An diesen Tagen kreuzt eine Welle die Mittellinie, zwischen '
+                'stark und ruhig. Die alte Lehre nennt sie kritische Tage. Nimm '
+                'dir da etwas mehr Zeit. Wechseln zwei Wellen am selben Tag, '
+                'heißt das Doppel-Wechseltag.',
+                style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.45),
               ),
               const SizedBox(height: 8),
-              if (top.isEmpty)
+              if (list.isEmpty)
                 const Text(
-                  'In den nächsten 30 Tagen gibt es keinen Wechsel.',
-                  style: TextStyle(color: Colors.white60, fontSize: 14),
+                  'In den nächsten 30 Tagen wechselt keine der gewählten Wellen.',
+                  style: TextStyle(color: Colors.white, fontSize: 15),
                 )
               else
-                ...top.map((cd) {
-                  final date = DateTime.now().add(
-                    Duration(days: cd.daysFromNow),
-                  );
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
+                for (final w in list)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        WBEmojiIcon(cd.cycle.emoji, size: 14),
-                        const SizedBox(width: 8),
                         SizedBox(
-                          width: 80,
+                          width: 92,
                           child: Text(
-                            cd.cycle.label,
-                            style: TextStyle(
-                              color: cd.cycle.color,
-                              fontSize: 14,
+                            '${_wochentage[w.tag.weekday - 1]}, ${w.tag.day}. '
+                            '${_monate[w.tag.month - 1].substring(0, 3)}.',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
                         Expanded(
-                          child: Text(
-                            '${date.day}.${date.month}.',
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontSize: 14,
-                            ),
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 2,
+                            children: [
+                              for (final p in w.perioden)
+                                Row(mainAxisSize: MainAxisSize.min, children: [
+                                  WBEmojiIcon(_cycleOf(p).emoji, size: 14),
+                                  const SizedBox(width: 4),
+                                  Text(_cycleOf(p).label,
+                                      style: TextStyle(
+                                        color: _cycleOf(p).color,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                      )),
+                                ]),
+                              if (w.doppelt)
+                                const Text('Doppel-Wechseltag',
+                                    style: TextStyle(
+                                        color: _gold,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700)),
+                            ],
                           ),
                         ),
                         Text(
-                          cd.daysFromNow == 1
-                              ? 'morgen'
-                              : 'in ${cd.daysFromNow} Tagen',
+                          switch (DateTime.utc(
+                                  w.tag.year, w.tag.month, w.tag.day)
+                              .difference(DateTime.utc(
+                                  heute.year, heute.month, heute.day))
+                              .inDays) {
+                            1 => 'morgen',
+                            final n => 'in $n Tagen',
+                          },
                           style: const TextStyle(
-                            color: Colors.white54,
+                            color: Colors.white60,
                             fontSize: 14,
                           ),
                         ),
                       ],
                     ),
-                  );
-                }),
+                  ),
+              if (list.isNotEmpty)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                        foregroundColor: _gold,
+                        minimumSize: const Size(0, 48)),
+                    onPressed: () => _erinnern(list.first),
+                    icon: const Icon(Icons.notifications_active, size: 20),
+                    label: const Text('An den nächsten Wechseltag erinnern'),
+                  ),
+                ),
             ],
           ),
         ),
@@ -818,12 +895,6 @@ class _Cycle {
       this.code, this.label, this.length, this.color, this.emoji, this.tips);
 
   String tip(double v) => tips[v.abs() < 0.2 ? 2 : (v > 0 ? 0 : 1)];
-}
-
-class _CriticalDay {
-  final int daysFromNow;
-  final _Cycle cycle;
-  const _CriticalDay(this.daysFromNow, this.cycle);
 }
 
 // ── PAINTER: Biorhythmus Line-Chart ──────────────────────────────────────────

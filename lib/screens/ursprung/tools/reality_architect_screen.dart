@@ -4,7 +4,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../services/manifestation_service.dart'; // 🌀 J4 Tracker
 import '../../../services/storage_service.dart';
+import '../../../services/eigene_worte.dart';
 import '../../../widgets/loeschen.dart';
+import '../../../widgets/spirit_for_you.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb_empty_text.dart';
@@ -388,11 +390,38 @@ class _RealityArchitectScreenState extends State<RealityArchitectScreen> {
                   side: BorderSide(color: _cyan.withValues(alpha: 0.4)),
                 ),
               ),
+              const SizedBox(height: 24),
+              _fuerDich(),
             ],
           ),
         );
     }
     return const SizedBox.shrink();
+  }
+
+  /// Built from what was written in the steps before.
+  Widget _fuerDich() {
+    final satz = kuerzeZitat(_presentCtrl.text, max: 140);
+    final ziel = kuerzeZitat(_goalCtrl.text, max: 120);
+    final tage = _targetDate.difference(DateTime.now()).inDays + 1;
+    final sinn = [_seeCtrl, _hearCtrl, _feelCtrl]
+        .map((c) => c.text.trim())
+        .firstWhere((t) => t.isNotEmpty, orElse: () => '');
+    return SpiritForYou(
+      meaning: ziel.isEmpty
+          ? 'Ein Ziel wirkt, wenn du es klar sagen kannst. Geh noch einmal '
+              'zurück und schreib es in einem Satz auf.'
+          : 'Dein Ziel: „$ziel“. Du gibst dir dafür $tage Tage und verbindest '
+              'es mit $_emotion, Stärke $_intensity von 10.',
+      today: satz.isNotEmpty
+          ? 'Sag dir heute morgens und abends deinen Satz: „$satz“'
+              '${sinn.isEmpty ? '' : ' Stell dir dabei vor: ${kuerzeZitat(sinn, max: 80)}'}'
+          : 'Schreib deinen Satz in der Gegenwart auf und sag ihn dir heute '
+              'morgens und abends einmal vor.',
+      question: 'Was ist der kleinste Schritt, den du diese Woche dafür tun '
+          'kannst?',
+      source: 'Realitäts-Architekt',
+    );
   }
 
   Widget _stepWrap({

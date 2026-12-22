@@ -11,6 +11,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_material.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../ursprung/planet/sternenhimmel_screen.dart' show NightSkyScreen;
 import '../../ursprung/vergessen/urhimmel_screen.dart';
 import 'kraftort_heute_teile_screen.dart';
 import 'sternenhimmel_blick_screen.dart';
@@ -202,6 +203,16 @@ class _SternenhimmelScreenState extends State<SternenhimmelScreen> {
             MaterialPageRoute<void>(builder: (_) => const UrhimmelScreen())),
         icon: const Icon(Icons.history, size: 20),
         label: const Text('Der Himmel der Ahnen'),
+      ),
+      const SizedBox(height: 8),
+      // The same sky in the world Ursprung, with the space station, the
+      // picture of the day and the eclipses. Linked both ways, not doubled.
+      OutlinedButton.icon(
+        style: ausbauLeise,
+        onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const NightSkyScreen())),
+        icon: const Icon(Icons.travel_explore, size: 20),
+        label: const Text('Raumstation, Finsternisse und Bild des Tages'),
       ),
     ];
   }

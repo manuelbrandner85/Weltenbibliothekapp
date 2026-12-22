@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
+import '../../../services/my_crystals.dart';
 import '../../../data/crystal_library.dart';
 import '../../../services/crystal_match.dart';
 import '../../../utils/wb_error_text.dart';
@@ -20,7 +21,10 @@ import 'crystal_ritual_screen.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class CrystalPhotoIdScreen extends StatefulWidget {
-  const CrystalPhotoIdScreen({super.key});
+  const CrystalPhotoIdScreen({super.key, this.eingebettet = false});
+
+  /// Inside the tabs of "Kristalle": without its own title bar.
+  final bool eingebettet;
 
   @override
   State<CrystalPhotoIdScreen> createState() => _CrystalPhotoIdScreenState();
@@ -81,18 +85,23 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body) as Map<String, dynamic>;
         final name = (data['name'] as String?) ?? 'Unbekannt';
-        final conf = (data['confidence'] as num?)?.toDouble() ?? 0.0;
+        // The number is the model's own guess, not a measurement. Only an
+        // answer it could not give clearly is said as such.
+        final unsure = data['unsicher'] == true;
         final props = (data['properties'] as List?)?.cast<String>() ?? const [];
         final stone = findCrystal(name);
         setState(() {
           _stone = stone;
+          _added = false;
           _result = [
             stone == null
                 ? 'Die KI sagt: $name. Diesen Stein haben wir noch nicht in '
                     'der Sammlung.'
-                : 'Das könnte ${stone.name} sein. Die KI ist sich '
-                    '${conf >= 0.7 ? 'recht sicher' : 'nicht sicher'}. '
-                    'Vergleiche Farbe und Glanz.',
+                : 'Das könnte ${stone.name} sein. '
+                    '${unsure ? 'Die Antwort der KI war unklar. ' : ''}'
+                    'Eine Bilderkennung schätzt nur nach Farbe und Form und '
+                    'kann sich irren. Vergleiche Farbe, Glanz und Härte '
+                    'selbst.',
             if (stone == null && props.isNotEmpty)
               'Eigenschaften: ${props.join(', ')}',
           ].join('\n\n');
@@ -117,6 +126,7 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     if (c == null || !mounted) return;
     setState(() {
       _stone = c;
+      _added = false;
       _result = 'Du hast ${c.name} ausgewählt.';
       _error = null;
     });
@@ -133,11 +143,13 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-        backgroundColor: _accent,
-        title: const Text('Foto-Stein-Erkennung'),
-      ),
+      appBar: widget.eingebettet
+          ? null
+          : AppBar(
+              flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+              backgroundColor: _accent,
+              title: const Text('Foto-Stein-Erkennung'),
+            ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -316,10 +328,39 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     );
   }
 
+  bool _added = false;
+
+  Future<void> _addToMine(CrystalEntry c) async {
+    try {
+      await setMyCrystal(c, true);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das ließ sich nicht speichern. Bitte versuch es '
+              'noch einmal.')));
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _added = true);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('${c.name} steht jetzt in „Meine Kristalle“.')));
+  }
+
   List<Widget> _forStone(CrystalEntry c) {
     final goal = crystalGoalOf(c) ?? crystalGoals.first;
     return [
       const SizedBox(height: 10),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: _added ? null : () => _addToMine(c),
+          icon: Icon(_added ? Icons.check_circle : Icons.add_circle_outline),
+          label: Text(_added
+              ? 'In „Meine Kristalle“ gelegt'
+              : 'Zu „Meine Kristalle“ legen'),
+        ),
+      ),
       CrystalPanel(
         crystal: c,
         text: 'Reinigen, aufladen, anwenden: alles zu diesem Stein.',

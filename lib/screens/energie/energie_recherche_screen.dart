@@ -2,7 +2,12 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:convert';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../data/buecher/buch_katalog.dart';
+import '../../services/bibliothek_suche.dart';
+import '../wissen/buecher/buchseite.dart';
 
 import '../../widgets/restriction_gate.dart';
 import '../../widgets/spirit_for_you.dart';
@@ -322,6 +327,13 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
   List<_BookResult> _books = [];
   List<_WikiResult> _wikiResults = [];
   List<_PubMedResult> _pubmedResults = [];
+
+  /// Books of the app's own library that fit the search.
+  List<Buch> _eigeneBuecher = [];
+
+  /// Adds "meditation spirituality" to the study search. Can be switched off.
+  bool _studienEingrenzen = true;
+  static const _kEingrenzen = 'recherche_studien_eingrenzen_v1';
   String? _topic;
   int _failed = 0;
   String? _error;
@@ -372,6 +384,29 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
     _entryAnim =
         CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutCubic);
     _entryCtrl.forward();
+    _ladeEinstellung();
+  }
+
+  Future<void> _ladeEinstellung() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final an = prefs.getBool(_kEingrenzen);
+      if (an != null && mounted) setState(() => _studienEingrenzen = an);
+    } catch (_) {
+      // Default stays on.
+    }
+  }
+
+  Future<void> _setzeEingrenzen(bool an) async {
+    setState(() => _studienEingrenzen = an);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_kEingrenzen, an);
+    } catch (_) {
+      // Works for this visit even if it is not remembered.
+    }
+    final q = _currentQuery;
+    if (q != null) await _search(q);
   }
 
   @override
@@ -392,6 +427,7 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
       _books = [];
       _wikiResults = [];
       _pubmedResults = [];
+      _eigeneBuecher = buecherZu(query);
       _topic = spiritTopic(query);
       _failed = 0;
       _error = null;
@@ -514,7 +550,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
 
   Future<void> _searchPubMed(String query) async {
     try {
-      final term = Uri.encodeComponent('$query meditation spirituality');
+      final term = Uri.encodeComponent(
+          studienSuchwort(query, eingrenzen: _studienEingrenzen));
       final uri =
           Uri.parse('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi'
               '?db=pubmed&term=$term&retmax=5&retmode=json');
@@ -820,6 +857,13 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
           const SizedBox(height: 16),
         ],
 
+        // Own library: on the phone, no connection needed.
+        if (_eigeneBuecher.isNotEmpty) ...[
+          _buildSectionHeader('In deiner Bibliothek'),
+          for (final b in _eigeneBuecher) _buildEigenesBuch(b),
+          const SizedBox(height: 16),
+        ],
+
         // Loading Shimmer
         if (_isLoading) ...[
           _buildShimmerSection('Bücher & Texte'),
@@ -865,8 +909,21 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                   _pubmedResults.isNotEmpty))
             _forYou(),
 
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: _studienEingrenzen,
+            onChanged: _setzeEingrenzen,
+            title: const Text(
+                'Studien auf Meditation und Spiritualität eingrenzen',
+                style: TextStyle(color: Colors.white, fontSize: 15)),
+            subtitle: const Text(
+                'Aus: Die Studiensuche nimmt nur dein Suchwort.',
+                style: TextStyle(color: Colors.white60, fontSize: 14)),
+          ),
+
           // Keine Ergebnisse
-          if (_books.isEmpty &&
+          if (_eigeneBuecher.isEmpty &&
+              _books.isEmpty &&
               _wikiResults.isEmpty &&
               _pubmedResults.isEmpty &&
               _topic == null &&
@@ -876,6 +933,30 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
       ],
     );
   }
+
+  Widget _buildEigenesBuch(Buch b) => Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
+          color: _card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: _gold.withValues(alpha: 0.35)),
+        ),
+        child: ListTile(
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          leading: const Icon(Icons.menu_book_rounded, color: _gold),
+          title: Text(b.titel,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600)),
+          subtitle: Text('${b.autor} · ${b.lesezeit} · in der App lesen',
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
+          onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => BuchAnsicht(b))),
+        ),
+      );
 
   Widget _buildSectionHeader(String title) {
     return Padding(

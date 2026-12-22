@@ -7,6 +7,7 @@ import '../../../data/energie/pilgerweg_modell.dart';
 import '../../../data/energie/pilgerweg_wege.dart';
 import '../../../services/energie/pilgerweg_stand.dart';
 import '../../../widgets/energie/geburt_seite.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_material.dart';
 import '../../../widgets/wb/wb_panel.dart';
@@ -91,8 +92,38 @@ class _PilgerwegScreenState extends State<PilgerwegScreen> {
           const SizedBox(height: 8),
           for (final w in pilgerWege)
             if (!aktiv.contains(w)) _karte(w, stand),
+          const SizedBox(height: 8),
+          _fuerDich(aktiv.isEmpty ? null : aktiv.first, stand),
         ],
       ],
+    );
+  }
+
+  Widget _fuerDich(PilgerWeg? weg, PilgerStand stand) {
+    if (weg == null) {
+      return const SpiritForYou(
+        meaning: 'Pilgern heißt: Du gehst mit einer Frage los und lässt sie '
+            'unterwegs arbeiten. Das geht auch vor deiner Haustür.',
+        today: 'Such dir einen Weg aus und geh heute eine kleine Runde, '
+            'ohne Ziel und ohne Eile.',
+        question: 'Mit welcher Frage würdest du losgehen?',
+        source: 'Pilgerwege von zu Hause',
+      );
+    }
+    final km = stand.km(weg.id);
+    final rest = (weg.km - km).clamp(0, weg.km);
+    return SpiritForYou(
+      meaning: km > 0
+          ? 'Du bist auf dem ${weg.name} schon ${km.round()} Kilometer '
+              'gegangen. Jeder Schritt zählt, auch der kleine.'
+          : 'Du hast den ${weg.name} gewählt. ${weg.kurz}',
+      today: rest > 0
+          ? 'Geh heute ein Stück, egal wie kurz. Bis zum Ziel sind es noch '
+              '${rest.round()} Kilometer.'
+          : 'Du bist angekommen. Geh heute eine Runde und denk an das, was '
+              'du unterwegs gelernt hast.',
+      question: 'Was nimmst du von deinem Weg mit in den Alltag?',
+      source: 'Pilgerwege von zu Hause',
     );
   }
 

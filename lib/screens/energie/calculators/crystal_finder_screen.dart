@@ -9,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/crystal_library.dart';
 import '../../../services/crystal_match.dart';
+import '../../../services/my_crystals.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -21,7 +22,10 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class CrystalFinderScreen extends StatefulWidget {
-  const CrystalFinderScreen({super.key});
+  const CrystalFinderScreen({super.key, this.eingebettet = false});
+
+  /// Inside the tabs of "Kristalle": without its own title bar.
+  final bool eingebettet;
 
   @override
   State<CrystalFinderScreen> createState() => _CrystalFinderScreenState();
@@ -54,10 +58,49 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
     ('Äther', '✨'),
   ];
 
+  /// Names of the stones in "Meine Kristalle".
+  Set<String> _mine = {};
+
   @override
   void initState() {
     super.initState();
     StreakTrackingService().trackToolUsage('crystal_finder');
+    _loadMine();
+  }
+
+  Future<void> _loadMine() async {
+    try {
+      final mine = await loadMyCrystals();
+      if (mounted) setState(() => _mine = {for (final c in mine) c.name});
+    } catch (_) {
+      // Without the collection the button simply offers to add.
+    }
+  }
+
+  /// One tap: the found stone goes into "Meine Kristalle".
+  Future<void> _toggleMine(CrystalEntry c) async {
+    final add = !_mine.contains(c.name);
+    try {
+      await setMyCrystal(c, add);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das ließ sich nicht speichern. Bitte versuch es '
+              'noch einmal.')));
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      if (add) {
+        _mine.add(c.name);
+      } else {
+        _mine.remove(c.name);
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(add
+            ? '${c.name} steht jetzt in „Meine Kristalle“.'
+            : '${c.name} ist nicht mehr in „Meine Kristalle“.')));
   }
 
   void _next() {
@@ -85,11 +128,13 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),
-      extendBodyBehindAppBar: true,
-      appBar: const WBGlassAppBar(
-        title: 'Kristall-Finder',
-        world: WBWorld.energie,
-      ),
+      extendBodyBehindAppBar: !widget.eingebettet,
+      appBar: widget.eingebettet
+          ? null
+          : const WBGlassAppBar(
+              title: 'Kristall-Finder',
+              world: WBWorld.energie,
+            ),
       body: Stack(
         children: [
           const IgnorePointer(
@@ -97,7 +142,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
           const WBVignette(),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
+              padding:
+                  EdgeInsets.fromLTRB(20, widget.eingebettet ? 12 : 60, 20, 24),
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 300),
                 child: _buildStep(),
@@ -394,6 +440,21 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
     final first = _page % pages * 3;
     final results = all.skip(first).take(3).toList();
     final best = results.first;
+    int points(CrystalEntry c) =>
+        crystalFitPoints(c, goal, chakra: _chakra, element: _element);
+    // Equal stones are said openly instead of hidden in the order.
+    String? tie(int i) {
+      final at = first + i;
+      if (at == 0) return null;
+      final before = all[at - 1];
+      if (points(before) != points(all[at])) return null;
+      var top = at - 1;
+      while (top > 0 && points(all[top - 1]) == points(all[at])) {
+        top--;
+      }
+      return 'Passt genauso gut wie Platz ${top + 1}. Bei Gleichstand stehen '
+          'die Steine nach dem Alphabet.';
+    }
     return ListView(
       key: const ValueKey('result'),
       children: [
@@ -419,7 +480,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
           if (_element != null) _chip(_element!),
         ]),
         const SizedBox(height: 14),
-        _resultCard(best, first + 1),
+        _resultCard(best, first + 1, tie: tie(0)),
         const SizedBox(height: 10),
         SpiritForYou(
           meaning: 'Du suchst ${goal.name}. ${crystalWhy(best, goal)}',
@@ -430,7 +491,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
         ),
         for (var i = 1; i < results.length; i++) ...[
           const SizedBox(height: 10),
-          _resultCard(results[i], first + i + 1),
+          _resultCard(results[i], first + i + 1, tie: tie(i)),
         ],
         if (pages > 1)
           TextButton.icon(
@@ -458,7 +519,8 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                 fontWeight: FontWeight.w700)),
       );
 
-  Widget _resultCard(CrystalEntry c, int rank) {
+  Widget _resultCard(CrystalEntry c, int rank, {String? tie}) {
+    final mine = _mine.contains(c.name);
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
@@ -521,6 +583,12 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                     ),
                   ),
                 ]),
+                if (tie != null) ...[
+                  const SizedBox(height: 8),
+                  Text(tie,
+                      style: const TextStyle(
+                          color: Colors.white70, fontSize: 14, height: 1.4)),
+                ],
                 const SizedBox(height: 10),
                 Text(c.spiritualEffect,
                     style: const TextStyle(
@@ -551,6 +619,22 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
                     ),
                   ),
                 ],
+                const SizedBox(height: 6),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                        foregroundColor: const Color(0xFFBB85FF),
+                        minimumSize: const Size(0, 44)),
+                    onPressed: () => _toggleMine(c),
+                    icon: Icon(
+                        mine ? Icons.check_circle : Icons.add_circle_outline,
+                        size: 18),
+                    label: Text(mine
+                        ? 'In „Meine Kristalle“'
+                        : 'Zu „Meine Kristalle“ legen'),
+                  ),
+                ),
               ],
             ),
           ),

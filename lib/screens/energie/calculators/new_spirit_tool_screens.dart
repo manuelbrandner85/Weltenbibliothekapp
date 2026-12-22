@@ -6,6 +6,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import '../../../data/crystal_library.dart' show CrystalEntry;
@@ -38,6 +39,10 @@ import 'crystal_ritual_screen.dart';
 import 'god_oracle_chat_screen.dart';
 import '../../../widgets/wb/wb_tarot_card.dart';
 import 'package:weltenbibliothek/utils/link_helfer.dart';
+import '../../../services/tageskarte.dart';
+import '../../../widgets/energie/tageskarten_verlauf.dart';
+import '../../../data/erdung_schritte.dart';
+import '../erdung_uebung_screen.dart';
 
 part 'new_spirit_tool_screens/tarot.dart';
 part 'new_spirit_tool_screens/crystals.dart';

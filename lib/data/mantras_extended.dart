@@ -1,5 +1,5 @@
-// Mantra-Datenbank mit Wirkungs- + Situations-Tags fuer den Mantra-Guide.
-// Bereich M-Datenanteil.
+// The one list of mantras in the app: the Mantra-Guide, the Mantra-Praxis,
+// the Mantra-Bibliothek and the mantra of the day all read it.
 
 library;
 
@@ -15,6 +15,22 @@ class MantraEntry {
   final int? recommendedReps; // 9/27/54/108
   final String emoji;
 
+  /// Day of the week it belongs to in the practice, if any.
+  final String? wochentag;
+
+  /// Element it belongs to in the practice, if any.
+  final String? element;
+
+  /// What the voice says; else the pronunciation without remarks.
+  final String? sprechText;
+
+  /// Short meaning shown in the practice instead of the long explanation.
+  final String? kurzSinn;
+
+  /// How the mantra is written in capitals in the library. The counters of
+  /// the library are saved under this text, so it never changes.
+  final String? bibliothekText;
+
   const MantraEntry({
     required this.id,
     required this.sanskrit,
@@ -26,7 +42,26 @@ class MantraEntry {
     required this.situations,
     this.recommendedReps,
     this.emoji = '🕉️',
+    this.wochentag,
+    this.element,
+    this.sprechText,
+    this.kurzSinn,
+    this.bibliothekText,
   });
+
+  /// The text in capitals in the library.
+  String get bibliothek => bibliothekText ?? translit.toUpperCase();
+
+  /// The syllables to speak along with, in their order. Hyphens and spaces
+  /// of the pronunciation split them, remarks in brackets are left out.
+  List<String> get silben {
+    final quelle = (sprechText ?? pronunciation).split('(').first;
+    return [
+      for (final wort in quelle.split(RegExp(r'[\s.,]+')))
+        for (final s in wort.split('-'))
+          if (s.trim().isNotEmpty) s.trim(),
+    ];
+  }
 }
 
 const List<MantraEntry> mantraLibrary = [
@@ -49,6 +84,11 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 108,
     emoji: '🕉️',
+    wochentag: 'Alle Tage',
+    element: 'Äther',
+    sprechText: 'Aaa-Uuu-Mmm',
+    kurzSinn: 'Urklang des Universums · Brahman · Schöpfung-Erhaltung-Auflösung',
+    bibliothekText: 'OM',
   ),
   MantraEntry(
     id: 'soham',
@@ -69,6 +109,10 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 27,
     emoji: '🌬️',
+    wochentag: 'Montag (Mond · Stille)',
+    element: 'Wasser',
+    sprechText: 'So Ham',
+    kurzSinn: 'Ich bin Das · natürliches Atem-Mantra (Hamsa)',
   ),
   MantraEntry(
     id: 'omnamahshivaya',
@@ -89,6 +133,10 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 108,
     emoji: '🔱',
+    wochentag: 'Montag (Shiva-Tag)',
+    element: 'Äther',
+    sprechText: 'Om Nah-mah Shi-vai-ah',
+    kurzSinn: 'Verneigung vor Shiva · Bewusstsein selbst · Transformation',
   ),
   MantraEntry(
     id: 'manipadme',
@@ -110,6 +158,10 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 108,
     emoji: '🪷',
+    wochentag: 'Mittwoch (Bodhisattva-Praxis)',
+    element: 'Wasser',
+    sprechText: 'Om Mah-ni Pad-meh Hum',
+    kurzSinn: 'Das Juwel im Lotus · Mitgefühl (Avalokiteshvara)',
   ),
   MantraEntry(
     id: 'gayatri',
@@ -129,6 +181,11 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 27,
     emoji: '☀️',
+    wochentag: 'Sonntag (Sonne)',
+    element: 'Feuer',
+    sprechText: 'Om Bhuur Bhuu-vah Sva-ha. Tat Sa-vee-tur Va-rein-yam. Bhar-go De-vas-ya Dhee-ma-hi. Dhee-yo Yo Nah Pra-cho-da-yaat',
+    kurzSinn: 'Erleuchte unseren Geist · Sonnen-Hymnus (Rigveda)',
+    bibliothekText: 'OM BHUR BHUVAH SVAHA, TAT SAVITUR VARENYAM, BHARGO DEVASYA DHIMAHI, DHIYO YO NAH PRACHODAYAT',
   ),
   MantraEntry(
     id: 'ganapati',
@@ -149,6 +206,10 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 108,
     emoji: '🐘',
+    wochentag: 'Mittwoch (Merkur · neue Anfänge)',
+    element: 'Erde',
+    sprechText: 'Om Gam Ga-na-pa-tai-eh Na-ma-ha',
+    kurzSinn: 'Anrufung Ganeshas · Beseitiger der Hindernisse · vor jedem Beginnen',
   ),
   MantraEntry(
     id: 'shanti',
@@ -169,6 +230,10 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 9,
     emoji: '🕊️',
+    wochentag: 'Freitag (Venus · Harmonie)',
+    element: 'Luft',
+    sprechText: 'Om Shaaan-ti Shaaan-ti Shaaan-ti',
+    kurzSinn: 'Friede × 3 · Körper · Geist · Seele',
   ),
   MantraEntry(
     id: 'lokah',
@@ -188,6 +253,10 @@ const List<MantraEntry> mantraLibrary = [
     ],
     recommendedReps: 27,
     emoji: '🌍',
+    wochentag: 'Donnerstag (Jupiter · Wohlwollen)',
+    element: 'Äther',
+    sprechText: 'Lo-kah Sa-mas-taah Sukh-ee-no Bha-van-tu',
+    kurzSinn: 'Mögen alle Wesen glücklich sein · universelle Heilsformel',
   ),
   // Neue Mantras (M-Erweiterung)
   MantraEntry(
@@ -265,6 +334,229 @@ const List<MantraEntry> mantraLibrary = [
     recommendedReps: 27,
     emoji: '✨',
   ),
+  // Short entries from the former Mantra-Bibliothek, now in the one list.
+  MantraEntry(
+    id: 'om-dum',
+    sanskrit: 'ॐ दुं दुर्गायै नमः',
+    translit: 'Om Dum Durgayei Namaha',
+    pronunciation: 'Om Dum Dur-ga-jei Na-ma-ha',
+    simpleTranslation: 'Verneigung vor Durga',
+    beginnerExplanation: 'Durga steht in Indien für Mut und Schutz. Sprich das '
+        'Mantra im Stehen, laut und in deinem eigenen Tempo.',
+    effects: ['Mut', 'Schutz'],
+    situations: ['Vor einer schwierigen Aufgabe'],
+    recommendedReps: 27,
+    bibliothekText: 'OM DUM DURGAYEI NAMAHA',
+  ),
+  MantraEntry(
+    id: 'om-aim-sarasvatyei-namaha',
+    sanskrit: 'Om Aim Sarasvatyei Namaha',
+    translit: 'Om Aim Sarasvatyei Namaha',
+    pronunciation: 'Om Aim Sarasvatyei Namaha',
+    simpleTranslation: 'Verneigung vor Sarasvati',
+    beginnerExplanation: 'Lernen, Sprache und Kunst.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM AIM SARASVATYEI NAMAHA',
+  ),
+  MantraEntry(
+    id: 'om-krim-kalikayei-namaha',
+    sanskrit: 'Om Krim Kalikayei Namaha',
+    translit: 'Om Krim Kalikayei Namaha',
+    pronunciation: 'Om Krim Kalikayei Namaha',
+    simpleTranslation: 'Verneigung vor Kali',
+    beginnerExplanation: 'Loslassen und Wandlung.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM KRIM KALIKAYEI NAMAHA',
+  ),
+  MantraEntry(
+    id: 'om-namo-narayanaya',
+    sanskrit: 'Om Namo Narayanaya',
+    translit: 'Om Namo Narayanaya',
+    pronunciation: 'Om Namo Narayanaya',
+    simpleTranslation: 'Verneigung vor Narayana (Vishnu)',
+    beginnerExplanation: 'Vertrauen und Geborgenheit.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM NAMO NARAYANAYA',
+  ),
+  MantraEntry(
+    id: 'om-namo-bhagavate-vasudevaya',
+    sanskrit: 'Om Namo Bhagavate Vasudevaya',
+    translit: 'Om Namo Bhagavate Vasudevaya',
+    pronunciation: 'Om Namo Bhagavate Vasudevaya',
+    simpleTranslation: 'Verneigung vor dem göttlichen Vasudeva (Krishna)',
+    beginnerExplanation: 'Hingabe und Freiheit.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM NAMO BHAGAVATE VASUDEVAYA',
+  ),
+  MantraEntry(
+    id: 'hare-krishna-hare-krishna',
+    sanskrit: 'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
+    translit: 'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
+    pronunciation: 'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
+    simpleTranslation: 'Anrufung von Hari, Krishna und Rama',
+    beginnerExplanation: 'Freude und Hingabe.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'HARE KRISHNA HARE KRISHNA, KRISHNA KRISHNA HARE HARE, HARE RAMA HARE RAMA, RAMA RAMA HARE HARE',
+  ),
+  MantraEntry(
+    id: 'om-sri-ramaya-namaha',
+    sanskrit: 'Om Sri Ramaya Namaha',
+    translit: 'Om Sri Ramaya Namaha',
+    pronunciation: 'Om Sri Ramaya Namaha',
+    simpleTranslation: 'Verneigung vor Rama',
+    beginnerExplanation: 'Aufrichtigkeit und innere Kraft.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM SRI RAMAYA NAMAHA',
+  ),
+  MantraEntry(
+    id: 'om-sri-hanumate-namaha',
+    sanskrit: 'Om Sri Hanumate Namaha',
+    translit: 'Om Sri Hanumate Namaha',
+    pronunciation: 'Om Sri Hanumate Namaha',
+    simpleTranslation: 'Verneigung vor Hanuman',
+    beginnerExplanation: 'Ausdauer, Treue und Kraft.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM SRI HANUMATE NAMAHA',
+  ),
+  MantraEntry(
+    id: 'om-suryaya-namaha',
+    sanskrit: 'Om Suryaya Namaha',
+    translit: 'Om Suryaya Namaha',
+    pronunciation: 'Om Suryaya Namaha',
+    simpleTranslation: 'Verneigung vor der Sonne',
+    beginnerExplanation: 'Lebenskraft am Morgen.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM SURYAYA NAMAHA',
+  ),
+  MantraEntry(
+    id: 'om-chandraya-namaha',
+    sanskrit: 'Om Chandraya Namaha',
+    translit: 'Om Chandraya Namaha',
+    pronunciation: 'Om Chandraya Namaha',
+    simpleTranslation: 'Verneigung vor dem Mond',
+    beginnerExplanation: 'Ruhe und Gefühl.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM CHANDRAYA NAMAHA',
+  ),
+  MantraEntry(
+    id: 'om-tryambakam-yajamahe-sugandhim',
+    sanskrit: 'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
+    translit: 'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
+    pronunciation: 'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
+    simpleTranslation: 'Mahamrityunjaya-Mantra: Anrufung des dreiäugigen Shiva um Befreiung',
+    beginnerExplanation: 'Heilung und Zuversicht.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM TRYAMBAKAM YAJAMAHE, SUGANDHIM PUSHTIVARDHANAM, URVARUKAMIVA BANDHANAN, MRITYOR MUKSHIYA MAMRITAT',
+  ),
+  MantraEntry(
+    id: 'asato-ma-sad-gamaya',
+    sanskrit: 'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
+    translit: 'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
+    pronunciation: 'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
+    simpleTranslation: 'Führe mich vom Unwirklichen zum Wirklichen, vom Dunkel zum Licht, vom Tod zur Unsterblichkeit',
+    beginnerExplanation: 'Innere Führung.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'ASATO MA SAD GAMAYA, TAMASO MA JYOTIR GAMAYA, MRITYOR MA AMRITAM GAMAYA',
+  ),
+  MantraEntry(
+    id: 'aham-brahmasmi',
+    sanskrit: 'Aham Brahmasmi',
+    translit: 'Aham Brahmasmi',
+    pronunciation: 'Aham Brahmasmi',
+    simpleTranslation: 'Ich bin Brahman',
+    beginnerExplanation: 'Einheit von Selbst und Ganzem.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'AHAM BRAHMASMI',
+  ),
+  MantraEntry(
+    id: 'tat-tvam-asi',
+    sanskrit: 'Tat Tvam Asi',
+    translit: 'Tat Tvam Asi',
+    pronunciation: 'Tat Tvam Asi',
+    simpleTranslation: 'Das bist du',
+    beginnerExplanation: 'Sich selbst im anderen erkennen.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'TAT TVAM ASI',
+  ),
+  MantraEntry(
+    id: 'om-ah-hum-vajra',
+    sanskrit: 'Om Ah Hum Vajra Guru Padma Siddhi Hum',
+    translit: 'Om Ah Hum Vajra Guru Padma Siddhi Hum',
+    pronunciation: 'Om Ah Hum Vajra Guru Padma Siddhi Hum',
+    simpleTranslation: 'Anrufung von Padmasambhava',
+    beginnerExplanation: 'Kraft auf dem spirituellen Weg.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM AH HUM VAJRA GURU PADMA SIDDHI HUM',
+  ),
+  MantraEntry(
+    id: 'om-a-ra-pa',
+    sanskrit: 'Om A Ra Pa Tsa Na Dhih',
+    translit: 'Om A Ra Pa Tsa Na Dhih',
+    pronunciation: 'Om A Ra Pa Tsa Na Dhih',
+    simpleTranslation: 'Mantra des Manjushri',
+    beginnerExplanation: 'Weisheit und klares Denken.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'OM A RA PA TSA NA DHIH',
+  ),
+  MantraEntry(
+    id: 'tayata-om-bekandze-bekandze',
+    sanskrit: 'Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha',
+    translit: 'Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha',
+    pronunciation: 'Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha',
+    simpleTranslation: 'Mantra des Medizinbuddha',
+    beginnerExplanation: 'Heilung und Mitgefühl.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'TAYATA OM BEKANDZE BEKANDZE MAHA BEKANDZE RADZA SAMUDGATE SOHA',
+  ),
+  MantraEntry(
+    id: 'gate-gate-paragate-parasamgate',
+    sanskrit: 'Gate Gate Paragate Parasamgate Bodhi Svaha',
+    translit: 'Gate Gate Paragate Parasamgate Bodhi Svaha',
+    pronunciation: 'Gate Gate Paragate Parasamgate Bodhi Svaha',
+    simpleTranslation: 'Gegangen, gegangen, hinübergegangen, ganz hinübergegangen, Erwachen',
+    beginnerExplanation: 'Herz-Sutra: Loslassen und Einsicht.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'GATE GATE PARAGATE PARASAMGATE BODHI SVAHA',
+  ),
+  MantraEntry(
+    id: 'namu-amida-butsu',
+    sanskrit: 'Namu Amida Butsu',
+    translit: 'Namu Amida Butsu',
+    pronunciation: 'Namu Amida Butsu',
+    simpleTranslation: 'Ich nehme Zuflucht zu Amida Buddha',
+    beginnerExplanation: 'Vertrauen und Dankbarkeit.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'NAMU AMIDA BUTSU',
+  ),
+  MantraEntry(
+    id: 'namu-myoho-renge-kyo',
+    sanskrit: 'Namu Myoho Renge Kyo',
+    translit: 'Namu Myoho Renge Kyo',
+    pronunciation: 'Namu Myoho Renge Kyo',
+    simpleTranslation: 'Hingabe an das Lotos-Sutra',
+    beginnerExplanation: 'Entschlossenheit und Lebensmut.',
+    effects: [],
+    situations: [],
+    bibliothekText: 'NAMU MYOHO RENGE KYO',
+  ),
 ];
 
 /// Alle einzigartigen Wirkungen aus der Datenbank.
@@ -301,7 +593,7 @@ const List<Map<String, String>> mantraJourney21Days = [
   {'day': '3', 'mantra': 'soham', 'focus': 'Atem als Mantra', 'reps': '27'},
   {'day': '4', 'mantra': 'soham', 'focus': 'Beim Einschlafen', 'reps': '27'},
   {'day': '5', 'mantra': 'shanti', 'focus': 'Frieden-Schluss', 'reps': '9'},
-  {'day': '6', 'mantra': 'om', 'focus': 'Vor dem Früh-stück', 'reps': '27'},
+  {'day': '6', 'mantra': 'om', 'focus': 'Vor dem Frühstück', 'reps': '27'},
   {'day': '7', 'mantra': 'soham', 'focus': '7-Tage-Reflexion', 'reps': '27'},
   {'day': '8', 'mantra': 'manipadme', 'focus': 'Selbstmitgefühl', 'reps': '27'},
   {

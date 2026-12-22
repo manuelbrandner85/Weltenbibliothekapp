@@ -228,6 +228,7 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
         labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
         tabs: const [
           // ✅ ORIGINAL 5 TABS (bleiben erhalten)
+          Tab(icon: Icon(Icons.calculate, size: 18), text: 'Rechner'),
           Tab(text: 'Übersicht'),
           Tab(text: 'Vergangenheit'),
           Tab(text: 'Gegenwart'),
@@ -235,7 +236,6 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
           Tab(text: 'Lebensabschnitte'),
 
           // 🆕 NEUE 9 FEATURES
-          Tab(icon: Icon(Icons.calculate, size: 18), text: 'Rechner'),
           Tab(icon: Icon(Icons.favorite, size: 18), text: 'Zwei Namen'),
           Tab(icon: Icon(Icons.swap_horiz, size: 18), text: 'Varianten'),
           Tab(icon: Icon(Icons.access_time, size: 18), text: 'Zeitzyklen'),
@@ -793,14 +793,24 @@ extension _Widgets1 on _GematriaCalculatorScreenState {
             ],
           ),
           const SizedBox(height: 16),
-          Text(
-            content,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.9),
-              height: 1.8,
-            ),
-          ),
+          // Long readings: first paragraph visible, the rest folds open.
+          Builder(builder: (context) {
+            final schnitt = content.indexOf('\n\n');
+            if (content.length < 400 || schnitt < 0) {
+              return Text(
+                content,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.white.withValues(alpha: 0.9),
+                  height: 1.8,
+                ),
+              );
+            }
+            return AufklappText(
+              kurz: content.substring(0, schnitt),
+              lang: content.substring(schnitt + 2),
+            );
+          }),
         ],
       ),
     );

@@ -26,7 +26,10 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class BirthstoneMatcherScreen extends StatefulWidget {
-  const BirthstoneMatcherScreen({super.key});
+  const BirthstoneMatcherScreen({super.key, this.eingebettet = false});
+
+  /// Inside the tabs of "Kristalle": without its own title bar.
+  final bool eingebettet;
 
   @override
   State<BirthstoneMatcherScreen> createState() =>
@@ -125,11 +128,13 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),
-      extendBodyBehindAppBar: true,
-      appBar: const WBGlassAppBar(
-        title: 'Geburtsstein-Matcher',
-        world: WBWorld.energie,
-      ),
+      extendBodyBehindAppBar: !widget.eingebettet,
+      appBar: widget.eingebettet
+          ? null
+          : const WBGlassAppBar(
+              title: 'Geburtsstein-Matcher',
+              world: WBWorld.energie,
+            ),
       body: Stack(
         children: [
           const IgnorePointer(
@@ -137,7 +142,8 @@ class _BirthstoneMatcherScreenState extends State<BirthstoneMatcherScreen> {
           const WBVignette(),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
+              padding:
+                  EdgeInsets.fromLTRB(20, widget.eingebettet ? 12 : 60, 20, 24),
               child: _loading
                   ? const WBLoading(world: WBWorld.energie)
                   : _profile == null

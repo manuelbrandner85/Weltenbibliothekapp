@@ -1,5 +1,6 @@
-// Results of Enneagram, Ikigai and the lines of the hand. The newest one is
-// kept on the device for "Dein Überblick", every one goes into the diary.
+// Results of Enneagram, Ikigai, the lines of the hand and the Aura-Quiz. The
+// newest one is kept on the device for "Dein Überblick", every one goes into
+// the diary.
 
 import 'dart:convert';
 
@@ -79,6 +80,10 @@ const _enneagramm = 'selbst_enneagramm_v1';
 const ikigaiSchluessel = 'selbst_ikigai_v1';
 const handlinienSchluessel = 'selbst_handlinien_v1';
 
+/// Newest Aura-Quiz result: 'farben' holds the strongest colours, comma
+/// separated (more than one when they are level).
+const auraSchluessel = 'selbst_aura_v1';
+
 Future<void> speichereSelbst(
     String schluessel, Map<String, String> werte) async {
   final prefs = await SharedPreferences.getInstance();
@@ -105,4 +110,26 @@ Future<EnneagrammErgebnis?> ladeEnneagramm() async {
   if (vorn.isEmpty) return null;
   return EnneagrammErgebnis(
       vorn.first, int.tryParse(notiz.werte['fluegel'] ?? ''), vorn, notiz.at);
+}
+
+Future<void> speichereAura(List<String> farben) =>
+    speichereSelbst(auraSchluessel, {'farben': farben.join(',')});
+
+class AuraErgebnis {
+  const AuraErgebnis(this.farben, this.at);
+
+  /// The strongest colours, e.g. ['Blau'] or ['Blau', 'Grün'] when level.
+  final List<String> farben;
+  final DateTime? at;
+}
+
+/// Colours of the newest Aura-Quiz, or null.
+Future<AuraErgebnis?> ladeAura() async {
+  final notiz = await ladeSelbst(auraSchluessel);
+  if (notiz == null) return null;
+  final farben = [
+    for (final f in (notiz.werte['farben'] ?? '').split(','))
+      if (f.trim().isNotEmpty) f.trim(),
+  ];
+  return farben.isEmpty ? null : AuraErgebnis(farben, notiz.at);
 }

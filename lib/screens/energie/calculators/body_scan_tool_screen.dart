@@ -80,7 +80,7 @@ class _BodyScanToolScreenState extends State<BodyScanToolScreen>
       appBar: AppBar(
         flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
         backgroundColor: Colors.white.withValues(alpha: 0.05),
-        title: const Text('Körperscan',
+        title: const Text('Beschwerden-Liste',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: TabBar(
@@ -421,8 +421,9 @@ class _ScanTabState extends State<_ScanTab> {
           'geh bitte zum Arzt.',
       today: help.today,
       question: help.question,
-      source: 'Körperscan',
+      source: 'Beschwerden-Liste',
       tool: 'Audio-Körperscan',
+      toolLabel: 'Zur Körperreise',
     );
   }
 
@@ -676,7 +677,7 @@ class _PrimaryChakraCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Hauptblockade',
+                const Text('Am häufigsten angekreuzt',
                     style: TextStyle(color: Colors.white70, fontSize: 14)),
                 const SizedBox(height: 2),
                 Text(chakra['chakra_name'] as String? ?? '',
@@ -687,6 +688,12 @@ class _PrimaryChakraCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text('Punkte: $score',
                     style: TextStyle(color: color, fontSize: 14)),
+                const SizedBox(height: 2),
+                const Text(
+                    'Zu diesem Chakra passen die meisten deiner Kreuze. Früher '
+                    'stand hier „Hauptblockade“. Eine Diagnose ist das nicht.',
+                    style: TextStyle(
+                        color: Colors.white70, fontSize: 14, height: 1.4)),
               ],
             ),
           ),
@@ -824,7 +831,7 @@ class _HistoryTabState extends State<_HistoryTab> {
         child: Padding(
           padding: EdgeInsets.all(24),
           child: WBEmptyText(
-              'Noch keine Scans gespeichert.\nFühre deinen ersten Körperscan durch.',
+              'Noch nichts gespeichert.\nKreuz unter „Scan“ an, was du gerade spürst.',
               style: TextStyle(color: Colors.white54),
               textAlign: TextAlign.center),
         ),

@@ -14,7 +14,10 @@ import 'crystal_ritual_screen.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class CrystalCombinerScreen extends StatefulWidget {
-  const CrystalCombinerScreen({super.key});
+  const CrystalCombinerScreen({super.key, this.eingebettet = false});
+
+  /// Inside the tabs of "Kristalle": without its own title bar.
+  final bool eingebettet;
 
   @override
   State<CrystalCombinerScreen> createState() => _CrystalCombinerScreenState();
@@ -61,10 +64,7 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
       fontSize: 18,
       fontWeight: FontWeight.w600,
     );
-    return WBSubPage(
-      world: WBWorld.energie,
-      title: 'Kristall-Kombi',
-      children: [
+    final children = <Widget>[
         const Text('1. Was wünschst du dir?', style: head),
         const SizedBox(height: 8),
         SpiritChoice(
@@ -95,7 +95,17 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
             trailing: const Icon(Icons.swap_horiz, color: Colors.white60),
           ),
         if (goal != null && stone != null) ..._result(goal, stone, head),
-      ],
+    ];
+    if (widget.eingebettet) {
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        children: children,
+      );
+    }
+    return WBSubPage(
+      world: WBWorld.energie,
+      title: 'Kristall-Kombi',
+      children: children,
     );
   }
 

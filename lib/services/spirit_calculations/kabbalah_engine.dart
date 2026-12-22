@@ -169,159 +169,46 @@ class KabbalahEngine {
     return _sephiroth[sephiraNumber] ?? _sephiroth[1]!;
   }
 
-  /// Berechne Entwicklungs-Sephira (wohin du wächst)
-  static Map<String, dynamic> calculateDevelopmentSephira(
-      int expressionNumber) {
-    final int sephiraNumber = ((expressionNumber - 1) % 10) + 1;
-    return _sephiroth[sephiraNumber] ?? _sephiroth[1]!;
-  }
-
-  /// Berechne blockierte Sephira (Herausforderung)
-  static Map<String, dynamic> calculateBlockedSephira(int challengeNumber) {
-    final int sephiraNumber = ((challengeNumber - 1) % 10) + 1;
-    return _sephiroth[sephiraNumber] ?? _sephiroth[1]!;
-  }
-
-  /// Berechne Sephiroth-Aktivierungs-Scores für alle 10 Sephiroth
-  static Map<int, int> calculateSephirothScores(
-    String firstName,
-    String lastName,
-    DateTime birthDate,
-    int lifePathNumber,
-  ) {
-    final scores = <int, int>{};
-
-    // Basis-Score: 40
-    for (int i = 1; i <= 10; i++) {
-      scores[i] = 40;
+  /// Quersumme bis eine Ziffer bleibt. 11, 22 und 33 bleiben mit
+  /// [meister] stehen, wie in der Numerologie.
+  static int _quer(int n, {bool meister = true}) {
+    var v = n.abs();
+    while (v > 9 && !(meister && (v == 11 || v == 22 || v == 33))) {
+      v = '$v'.split('').fold<int>(0, (a, d) => a + int.parse(d));
     }
+    return v;
+  }
 
-    // Persönliche Sephira erhält Bonus
-    final int personalSephira = ((lifePathNumber - 1) % 10) + 1;
-    scores[personalSephira] = (scores[personalSephira] ?? 40) + 30;
+  /// Number of the personal Sephira, 1 to 10.
+  ///
+  /// Tag, Monat und Jahr werden wie bei der Lebenszahl einzeln gekürzt und
+  /// zusammengezählt. Ergibt diese Summe genau 10, bleibt sie stehen: Der
+  /// Lebensbaum hat zehn Sephiroth, und die 10 ist Malkuth. Sonst gilt die
+  /// Lebenszahl, Meisterzahlen mit ihrer Grundzahl (11 → 2, 22 → 4, 33 → 6).
+  static int sephiraNummer(DateTime geburt) {
+    final summe = _quer(geburt.day) + _quer(geburt.month) + _quer(geburt.year);
+    if (summe == 10) return 10;
+    final lebenszahl = _quer(summe);
+    return _quer(lebenszahl, meister: false);
+  }
 
-    // Namen-Einfluss
-    final int nameSum = _calculateNameSum(firstName + lastName);
-    for (int i = 1; i <= 10; i++) {
-      final int influence = (nameSum + i * 7) % 25 - 12;
-      scores[i] = (scores[i] ?? 40) + influence;
+  /// The way to [sephiraNummer], in words.
+  static String sephiraWeg(DateTime geburt) {
+    final t = _quer(geburt.day);
+    final m = _quer(geburt.month);
+    final j = _quer(geburt.year);
+    final summe = t + m + j;
+    final nr = sephiraNummer(geburt);
+    final anfang = 'Tag ${geburt.day} → $t, Monat ${geburt.month} → $m, '
+        'Jahr ${geburt.year} → $j. Zusammen $t + $m + $j = $summe.';
+    if (summe == 10) {
+      return '$anfang Die 10 bleibt stehen, denn der Lebensbaum hat zehn '
+          'Sephiroth. Das ist Malkuth.';
     }
-
-    // Geburtsdatum-Einfluss
-    final int birthInfluence = ((birthDate.day + birthDate.month) % 10) + 1;
-    scores[birthInfluence] = (scores[birthInfluence] ?? 40) + 20;
-
-    // Normalisiere auf 0-100
-    scores.forEach((key, value) {
-      scores[key] = value.clamp(0, 100);
-    });
-
-    return scores;
-  }
-
-  static int _calculateNameSum(String name) {
-    int sum = 0;
-    for (int i = 0; i < name.length; i++) {
-      sum += name.codeUnitAt(i);
-    }
-    return sum;
-  }
-
-  /// Berechne Säulen-Balance (3 Säulen)
-  static Map<String, int> calculatePillarBalance(
-      Map<int, int> sephirothScores) {
-    // Rechte Säule (Gnade): Chokmah (2), Chesed (4), Netzach (7)
-    final int rightPillar = ((sephirothScores[2] ?? 0) +
-            (sephirothScores[4] ?? 0) +
-            (sephirothScores[7] ?? 0)) ~/
-        3;
-
-    // Linke Säule (Strenge): Binah (3), Geburah (5), Hod (8)
-    final int leftPillar = ((sephirothScores[3] ?? 0) +
-            (sephirothScores[5] ?? 0) +
-            (sephirothScores[8] ?? 0)) ~/
-        3;
-
-    // Mittlere Säule (Balance): Kether (1), Tiphereth (6), Yesod (9), Malkuth (10)
-    final int middlePillar = ((sephirothScores[1] ?? 0) +
-            (sephirothScores[6] ?? 0) +
-            (sephirothScores[9] ?? 0) +
-            (sephirothScores[10] ?? 0)) ~/
-        4;
-
-    return {
-      'Gnade (Rechts)': rightPillar,
-      'Strenge (Links)': leftPillar,
-      'Balance (Mitte)': middlePillar,
-    };
-  }
-
-  /// Berechne Welten-Verteilung (4 Welten der Kabbala)
-  static Map<String, int> calculateWorldsDistribution(
-      Map<int, int> sephirothScores) {
-    // Atziluth (Göttliche Welt): Kether (1), Chokmah (2), Binah (3)
-    final int atziluth = ((sephirothScores[1] ?? 0) +
-            (sephirothScores[2] ?? 0) +
-            (sephirothScores[3] ?? 0)) ~/
-        3;
-
-    // Briah (Schöpfungswelt): Chesed (4), Geburah (5), Tiphereth (6)
-    final int briah = ((sephirothScores[4] ?? 0) +
-            (sephirothScores[5] ?? 0) +
-            (sephirothScores[6] ?? 0)) ~/
-        3;
-
-    // Yetzirah (Formungswelt): Netzach (7), Hod (8), Yesod (9)
-    final int yetzirah = ((sephirothScores[7] ?? 0) +
-            (sephirothScores[8] ?? 0) +
-            (sephirothScores[9] ?? 0)) ~/
-        3;
-
-    // Assiah (Materielle Welt): Malkuth (10)
-    final int assiah = sephirothScores[10] ?? 0;
-
-    return {
-      'Atziluth (Göttlich)': atziluth,
-      'Briah (Schöpfung)': briah,
-      'Yetzirah (Formung)': yetzirah,
-      'Assiah (Materiell)': assiah,
-    };
-  }
-
-  /// Generiere Entwicklungs-Empfehlungen
-  static List<String> generatePathworkRecommendations(
-    Map<String, dynamic> personal,
-    Map<String, dynamic> blocked,
-    Map<int, int> sephirothScores,
-  ) {
-    final recommendations = <String>[];
-
-    recommendations.add(
-        '🌳 Deine persönliche Sephira: ${personal['name']} - ${personal['meaning']}');
-    recommendations.add('🎯 Entwickle: ${personal['virtue']}');
-    recommendations.add(
-        '⚠️ Blockierte Sephira: ${blocked['name']} - Überwinde ${blocked['vice']}');
-
-    // Finde schwächste Sephira
-    int weakestSephira = 1;
-    int lowestScore = 100;
-    sephirothScores.forEach((sephira, score) {
-      if (score < lowestScore) {
-        lowestScore = score;
-        weakestSephira = sephira;
-      }
-    });
-
-    final weakest = _sephiroth[weakestSephira];
-    if (weakest != null) {
-      recommendations.add(
-          '💪 Stärke ${weakest['name']}: Arbeite an ${weakest['attribute']}');
-    }
-
-    recommendations.add(
-        '🧘 Meditation: Fokussiere auf ${personal['bodyPart']} für ${personal['name']}');
-
-    return recommendations;
+    final lz = _quer(summe);
+    final grund = lz > 9 ? ' Die Meisterzahl $lz zählt hier als $nr.' : '';
+    return '$anfang Gekürzt ergibt das die Lebenszahl $lz.$grund Sie zeigt '
+        'auf die $nr. Sephira, von Kether oben an gezählt.';
   }
 
   /// Alle Sephiroth abrufen
@@ -339,10 +226,5 @@ class KabbalahEngine {
   static String getSephiraName(int sephiraNumber) {
     final sephira = _sephiroth[sephiraNumber];
     return sephira?['name'] as String? ?? 'Unbekannt';
-  }
-
-  /// 22 Pfade-Information (vereinfacht)
-  static String getPathDescription(int sephiraFrom, int sephiraTo) {
-    return 'Pfad von ${getSephiraName(sephiraFrom)} zu ${getSephiraName(sephiraTo)}';
   }
 }

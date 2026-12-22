@@ -9,6 +9,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../data/transit_interpretations.dart';
 import '../../services/natal_astrology_service.dart';
 import '../../services/personal_transits.dart';
+import '../../services/spirit_calculations/sterne_mond.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/personal_transits_panel.dart';
 import '../../widgets/spirit_for_you.dart';
@@ -196,7 +197,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   late final Animation<double> _entryAnim;
 
   // ── State ────────────────────────────────────────────────────────────────
-  int _tabIndex = 0; // 0=Planeten, 1=Transite, 2=Energie-Prognose
+  // 0=Planeten, 1=Transite, 2=Finsternisse. The former tab "Energie" is now
+  // part of the moon calendar ("Passt zu diesem Mond").
+  int _tabIndex = 0;
   final DateTime _today = DateTime.now();
 
   /// Null while the profile loads and without a birth date.
@@ -306,7 +309,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
           const SizedBox(height: 12),
           SpiritForYou(
             meaning: transitMeaning(list),
-            today: transitStep(list),
+            today: transitSchritt(list) ?? transitStep(list),
             question: 'Wo in deinem Alltag erkennst du das wieder?',
             source: 'Planeten & Transite',
             tool: demanding ? 'Meditation' : null,
@@ -504,18 +507,18 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
 
   // ── Tab Bar ───────────────────────────────────────────────────────────────
   Widget _buildTabBar() {
-    const tabs = ['🪐 Planeten', '⚡ Transite', '✨ Energie', '🌒 Finsternisse'];
+    const tabs = ['🪐 Planeten', '⚡ Transite', '🌒 Finsternisse'];
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: Row(
-        children: List.generate(4, (i) {
+        children: List.generate(tabs.length, (i) {
           final selected = _tabIndex == i;
           return Expanded(
             child: GestureDetector(
               onTap: () => setState(() => _tabIndex = i),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
-                margin: EdgeInsets.only(right: i < 3 ? 8 : 0),
+                margin: EdgeInsets.only(right: i < tabs.length - 1 ? 8 : 0),
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
@@ -562,7 +565,6 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       child: switch (_tabIndex) {
         0 => _buildPlanetList(),
         1 => _buildTransitEvents(),
-        2 => _buildEnergyForecast(),
         _ => _buildEclipses(),
       },
     );
@@ -758,8 +760,18 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
       physics: const BouncingScrollPhysics(),
-      itemCount: upcoming.length + 1,
+      itemCount: upcoming.length + (upcoming.isEmpty ? 2 : 1),
       itemBuilder: (_, i) {
+        if (i == 1 && upcoming.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.all(8),
+            child: Text(
+              'Die gespeicherten Finsternisse sind alle vorbei. Neue Daten '
+              'kommen mit einer späteren Version der App.',
+              style: TextStyle(color: Colors.white, fontSize: 15, height: 1.5),
+            ),
+          );
+        }
         if (i == 0) {
           return Container(
             margin: const EdgeInsets.only(bottom: 16),
@@ -779,7 +791,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Finsternisse 2026-2030',
+                  'Finsternisse bis 2030',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -788,8 +800,11 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Sonnen- und Mondfinsternisse markieren astrologische Wendepunkte. '
-                  'Daten aus NASA GSFC Eclipse Catalog. Wirkung ±6 Monate.',
+                  'Sonnen- und Mondfinsternisse gelten in der Astrologie als '
+                  'Wendepunkte, deren Wirkung etwa sechs Monate dauern soll. Die '
+                  'Daten stammen aus dem Finsternis-Katalog der NASA (GSFC) und '
+                  'reichen in dieser App bis Ende 2030. Spätere Finsternisse '
+                  'nehmen wir erst auf, wenn wir sie dort geprüft haben.',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 14,
@@ -968,7 +983,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          'im $sign  ·  $degStr',
+                          '${imZeichenName(sign)}  ·  $degStr',
                           style: TextStyle(
                             color: color.withValues(alpha: 0.9),
                             fontSize: 14,
@@ -1248,8 +1263,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                 ),
                 Text(
                   planet == 'Merkur'
-                      ? 'im $sign. ${transitInterpretations['mercury-retro']!.body}'
-                      : 'im $sign — Rückblick & Revision',
+                      ? '${imZeichenName(sign)}. ${transitInterpretations['mercury-retro']!.body}'
+                      : '${imZeichenName(sign)} — Rückblick & Revision',
                   style: const TextStyle(color: Colors.white54, fontSize: 14),
                 ),
               ],
@@ -1300,326 +1315,6 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
     );
   }
 
-  // ── TAB 2: Energie-Prognose ───────────────────────────────────────────────
-  Widget _buildEnergyForecast() {
-    final moonPhase = PlanetCalculator.getMoonPhase(_today);
-    final moonSign = PlanetCalculator.getZodiacSign(
-      PlanetCalculator.getPlanetDegree('Mond', _today),
-    );
-    final sunSign = PlanetCalculator.getZodiacSign(
-      PlanetCalculator.getPlanetDegree('Sonne', _today),
-    );
-
-    final forecast = _generateForecast(moonPhase, moonSign, sunSign);
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-      physics: const BouncingScrollPhysics(),
-      children: [
-        _buildForecastHero(forecast),
-        const SizedBox(height: 16),
-        _buildSectionHeader('Tages-Energien'),
-        ..._buildEnergyCards(moonPhase, moonSign),
-        const SizedBox(height: 16),
-        _buildSectionHeader('Empfehlungen für heute'),
-        _buildRecommendations(moonPhase),
-      ],
-    );
-  }
-
-  Map<String, String> _generateForecast(
-    double phase,
-    String moonSign,
-    String sunSign,
-  ) {
-    // Matrix: Mondphase × Mondzeichen → Botschaft
-    final phaseKey = switch (calculateMoonSnapshot(_today.toUtc()).phaseKey) {
-      'new_moon' => 'new',
-      'full_moon' => 'full',
-      _ => phase < 0.25
-          ? 'new'
-          : phase < 0.5
-              ? 'waxing'
-              : 'waning',
-    };
-    final Map<String, Map<String, String>> matrix = {
-      'new': {
-        'default':
-            'Neuanfänge liegen in der Luft. Pflanze heute die Samen deiner Wünsche.',
-        'Widder ♈':
-            'Mutige Impulse erwachen. Beginne etwas Neues mit Entschlossenheit.',
-        'Stier ♉': 'Manifestiere materiellen Wohlstand. Setze konkrete Ziele.',
-        'Zwillinge ♊':
-            'Neue Gedanken strömen ein. Schreibe deine Visionen auf.',
-        'Krebs ♋':
-            'Emotionale Reinigung — lass Altes los und öffne dich für Neues.',
-      },
-      'waxing': {
-        'default':
-            'Deine Energie wächst. Nimm aktiv Schritte in Richtung deiner Träume.',
-        'Löwe ♌': 'Strahlende Schöpferkraft. Zeige dich der Welt.',
-        'Jungfrau ♍': 'Verfeinere deine Pläne mit Präzision und Hingabe.',
-        'Waage ♎': 'Suche Harmonie und Balance in allen Beziehungen.',
-        'Skorpion ♏':
-            'Tiefe Transformation ist möglich. Tauche in dein Inneres.',
-      },
-      'full': {
-        'default':
-            'Vollmond — Höchste Energie. Ernte die Früchte deiner Arbeit.',
-        'Schütze ♐': 'Expansion und Abenteuer. Folge deiner höheren Wahrheit.',
-        'Steinbock ♑':
-            'Struktur und Verantwortung — deine Ausdauer zahlt sich aus.',
-        'Wassermann ♒': 'Revolutionäre Einsichten. Denke außerhalb der Box.',
-        'Fische ♓':
-            'Mystische Verbindung zum Universum. Meditation ist jetzt besonders kraftvoll.',
-      },
-      'waning': {
-        'default': 'Loslassen und Reinigen. Räume auf was nicht mehr dient.',
-        'Widder ♈': 'Beende begonnene Projekte mit Mut und Entschlossenheit.',
-        'Stier ♉': 'Dankbarkeit für das Manifestierte. Schätze was du hast.',
-        'Zwillinge ♊': 'Reflexion über deine Kommunikationsmuster.',
-        'Krebs ♋': 'Emotionale Verarbeitung und Heilung der Vergangenheit.',
-      },
-    };
-
-    final phaseMap = matrix[phaseKey]!;
-    final message = phaseMap[moonSign] ?? phaseMap['default']!;
-
-    return {
-      'message': message,
-      'moon_sign': moonSign,
-      'sun_sign': sunSign,
-      'phase': PlanetCalculator.getMoonPhaseName(_today),
-    };
-  }
-
-  Widget _buildForecastHero(Map<String, String> forecast) {
-    return AnimatedBuilder(
-      animation: _pulseCtrl,
-      builder: (_, __) => Container(
-        padding: const EdgeInsets.all(20),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              _purple.withValues(alpha: 0.4 + _pulseCtrl.value * 0.1),
-              _teal.withValues(alpha: 0.2),
-              _gold.withValues(alpha: 0.08),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: _purple.withValues(alpha: 0.35 + _pulseCtrl.value * 0.1),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: _purple.withValues(alpha: 0.2 + _pulseCtrl.value * 0.1),
-              blurRadius: 20,
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  '✨',
-                  style: TextStyle(fontSize: 28 + _pulseCtrl.value * 4),
-                ),
-                const SizedBox(width: 10),
-                const Text(
-                  'Energie-Prognose heute',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              forecast['message']!,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 14,
-                height: 1.5,
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                _buildForecastBadge('${forecast['sun_sign']}', _gold),
-                const SizedBox(width: 8),
-                _buildForecastBadge(
-                  '${forecast['moon_sign']}',
-                  const Color(0xFFE0E0E0),
-                ),
-                const SizedBox(width: 8),
-                _buildForecastBadge(forecast['phase']!, _purple),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildForecastBadge(String label, Color color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: WBBoxDecoration(
-        world: WBWorld.energie,
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(
-          color: color,
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _buildEnergyCards(double phase, String moonSign) {
-    final energies = [
-      {'icon': '🧘', 'title': 'Meditation', 'desc': _getMeditationTip(phase)},
-      {'icon': '💫', 'title': 'Manifestation', 'desc': _getManifestTip(phase)},
-      {'icon': '🌿', 'title': 'Heilpflanzen', 'desc': _getHerbTip(moonSign)},
-      {'icon': '🎨', 'title': 'Kreativität', 'desc': _getCreativityTip(phase)},
-    ];
-    return energies
-        .map(
-          (e) => Container(
-            margin: const EdgeInsets.only(bottom: 8),
-            padding: const EdgeInsets.all(14),
-            decoration: WBBoxDecoration(
-              world: WBWorld.energie,
-              color: _card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _purple.withValues(alpha: 0.18)),
-            ),
-            child: Row(
-              children: [
-                WBEmojiIcon(e['icon']!, size: 26),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        e['title']!,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        e['desc']!,
-                        style: const TextStyle(
-                          color: Colors.white54,
-                          fontSize: 14,
-                          height: 1.4,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        )
-        .toList();
-  }
-
-  String _getMeditationTip(double phase) {
-    if (phase < 0.25) return 'Stille Meditation zum Setzen von Absichten';
-    if (phase < 0.5) {
-      return 'Dynamische Meditation — Energie in Bewegung bringen';
-    }
-    if (phase < 0.75) return 'Dankbarkeitsmeditation bei abnehmendem Mond';
-    return 'Loslassmeditation — was darf gehen?';
-  }
-
-  String _getManifestTip(double phase) {
-    if (phase < 0.25) {
-      return 'Schreibe deine Wünsche auf — Neumond lädt zum Säen ein';
-    }
-    if (phase < 0.5) return 'Handle aktiv — die Energie unterstützt Wachstum';
-    if (phase < 0.75) return 'Vollende Projekte und ernte deine Arbeit';
-    return 'Räume auf und mache Platz für Neues';
-  }
-
-  String _getHerbTip(String moonSign) {
-    bool isIn(List<String> signs) => signs.any(moonSign.contains);
-    if (isIn(const ['Stier', 'Jungfrau', 'Steinbock'])) {
-      return 'Erd-Kräuter: Weihrauch, Myrthe, Rosmarin';
-    }
-    if (isIn(const ['Krebs', 'Skorpion', 'Fische'])) {
-      return 'Wasser-Kräuter: Kamille, Lavendel, Jasmin';
-    }
-    if (isIn(const ['Widder', 'Löwe', 'Schütze'])) {
-      return 'Feuer-Kräuter: Ingwer, Kardamom, Zimt';
-    }
-    return 'Luft-Kräuter: Pfefferminze, Salbei, Anis';
-  }
-
-  String _getCreativityTip(double phase) {
-    if (phase < 0.25) return 'Vision-Boards erstellen und Träume visualisieren';
-    if (phase < 0.5) return 'Aktive Schöpfung — mach deine Ideen real';
-    if (phase < 0.75) return 'Feiere deine Kreationen — teile sie mit der Welt';
-    return 'Reflektiere vergangene Werke — was hat dich bewegt?';
-  }
-
-  Widget _buildRecommendations(double phase) {
-    final recs = phase < 0.5
-        ? [
-            '🌱 Neue Projekte starten',
-            '📝 Absichten schriftlich festhalten',
-            '🏃 Aktiv werden und Energie entfalten',
-            '🌞 Kontakte knüpfen und vernetzen',
-          ]
-        : [
-            '🧹 Aufräumen und loslassen',
-            '🙏 Dankbarkeit praktizieren',
-            '😴 Mehr Ruhe und Rückzug',
-            '📖 Reflexion und innere Einkehr',
-          ];
-    return Column(
-      children: recs
-          .map(
-            (r) => Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: WBBoxDecoration(
-                world: WBWorld.energie,
-                color: _card,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: _teal.withValues(alpha: 0.2)),
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    r,
-                    style: const TextStyle(color: Colors.white70, fontSize: 14),
-                  ),
-                ],
-              ),
-            ),
-          )
-          .toList(),
-    );
-  }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

@@ -57,15 +57,43 @@ class _SoulReadingCardState extends State<SoulReadingCard> {
                 ),
               ),
               const SizedBox(height: 14),
-              TextSections(soulReading(
-                firstName: p.firstName,
-                lastName: p.lastName,
-                birthDate: p.birthDate,
-              )),
+              // The same reading shows in several tools: only the first part
+              // stays open, the rest folds, so it is no wall of text.
+              Builder(builder: (context) {
+                final teile = soulReading(
+                  firstName: p.firstName,
+                  lastName: p.lastName,
+                  birthDate: p.birthDate,
+                );
+                if (teile.length < 2) return TextSections(teile);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextSections(teile.sublist(0, 1)),
+                    Theme(
+                      data: Theme.of(context)
+                          .copyWith(dividerColor: Colors.transparent),
+                      child: ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        childrenPadding: EdgeInsets.zero,
+                        iconColor: Colors.white70,
+                        collapsedIconColor: Colors.white70,
+                        title: Text(
+                          'Weiterlesen (${teile.length - 1} Abschnitte)',
+                          style: const TextStyle(
+                              color: Color(0xFFBB85FF), fontSize: 16),
+                        ),
+                        children: [TextSections(teile.sublist(1))],
+                      ),
+                    ),
+                  ],
+                );
+              }),
               const SizedBox(height: 14),
               const Text(
-                'Gedeutet aus deinem Namen und deinem Geburtsdatum. Behalte, '
-                'was sich für dich wahr anfühlt.',
+                'Gedeutet aus Name und Geburtsdatum. Diesen Text gibt es in '
+                'mehreren Werkzeugen gleich. Behalte, was sich für dich wahr '
+                'anfühlt.',
                 style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
             ],

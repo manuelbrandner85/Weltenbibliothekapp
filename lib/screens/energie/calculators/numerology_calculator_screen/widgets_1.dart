@@ -67,6 +67,11 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
     final lifePath = _lifePath ?? 0;
     final path = lifePathTexts(lifePath);
     final together = togetherSections(lifePath, soul, expression, personality);
+    String weg(bool? vokale, String label, String gezaehlt) => _method(
+        gezaehlt,
+        NumerologyEngine.explainNameNumber(
+            _profile!.firstName, _profile!.lastName,
+            vowelsOnly: vokale, label: label, chaldean: _chaldeanMode));
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, _topInset(context), 20, _bottomInset()),
@@ -98,9 +103,6 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   lifePathStory(_profile?.firstName ?? 'Du', lifePath)
                 ),
             ],
-            calculation: 'Tag, Monat und Jahr werden einzeln zusammengezählt, '
-                'dann alles zusammen. 11, 22 und 33 bleiben stehen.\n\n'
-                '${NumerologyEngine.explainLifePath(_profile!.birthDate)}',
           ),
           const SizedBox(height: 12),
           _buildNumberCard(
@@ -117,14 +119,6 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   soulStory(_profile?.firstName ?? 'Du', soul)
                 ),
             ],
-            calculation: _method(
-              'Gezählt werden nur die Vokale deines Namens.',
-              NumerologyEngine.explainNameNumber(
-                  _profile!.firstName, _profile!.lastName,
-                  vowelsOnly: true,
-                  label: 'Seelenzahl',
-                  chaldean: _chaldeanMode),
-            ),
           ),
           const SizedBox(height: 12),
           _buildNumberCard(
@@ -141,14 +135,6 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   expressionStory(_profile?.firstName ?? 'Du', expression)
                 ),
             ],
-            calculation: _method(
-              'Gezählt werden alle Buchstaben deines Namens.',
-              NumerologyEngine.explainNameNumber(
-                  _profile!.firstName, _profile!.lastName,
-                  vowelsOnly: null,
-                  label: 'Ausdruckszahl',
-                  chaldean: _chaldeanMode),
-            ),
           ),
           const SizedBox(height: 12),
           _buildNumberCard(
@@ -165,14 +151,6 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   personalityStory(_profile?.firstName ?? 'Du', personality)
                 ),
             ],
-            calculation: _method(
-              'Gezählt werden nur die Konsonanten deines Namens.',
-              NumerologyEngine.explainNameNumber(
-                  _profile!.firstName, _profile!.lastName,
-                  vowelsOnly: false,
-                  label: 'Persönlichkeitszahl',
-                  chaldean: _chaldeanMode),
-            ),
           ),
           const SizedBox(height: 12),
           if (together.isNotEmpty) ...[
@@ -196,18 +174,21 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               merken: _person == null,
               schritte: [
                 RechenSchritt('Lebenszahl', '$lifePath',
-                    rechnung: lebenszahlWeg(_profile!.birthDate)),
+                    rechnung: 'Tag, Monat und Jahr werden einzeln '
+                        'zusammengezählt, dann alles zusammen. 11, 22 und 33 '
+                        'bleiben stehen. ${lebenszahlWeg(_profile!.birthDate)}'),
                 if (expression > 0)
                   RechenSchritt('Ausdruckszahl', '$expression',
-                      rechnung: 'Alle Buchstaben deines Namens nach der '
-                          '${_chaldeanMode ? 'chaldäischen' : 'pythagoreischen'} '
-                          'Tabelle zusammengezählt und verkürzt.'),
+                      rechnung: weg(null, 'Ausdruckszahl',
+                          'Gezählt werden alle Buchstaben deines Namens.')),
                 if (soul > 0)
                   RechenSchritt('Seelenzahl', '$soul',
-                      rechnung: 'Nur die Vokale A, E, I, O, U deines Namens.'),
+                      rechnung: weg(true, 'Seelenzahl',
+                          'Gezählt werden nur die Vokale deines Namens.')),
                 if (personality > 0)
                   RechenSchritt('Persönlichkeitszahl', '$personality',
-                      rechnung: 'Nur die Mitlaute deines Namens.'),
+                      rechnung: weg(false, 'Persönlichkeitszahl',
+                          'Gezählt werden nur die Konsonanten deines Namens.')),
               ],
             ),
           SoulReadingCard(person: _person),
@@ -622,6 +603,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: _buildChallengeCard(challenge),
                 )),
+          ..._zyklenFuerDich(),
         ],
       ),
     );
@@ -697,6 +679,9 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             body: freqEffect,
             accent: const Color(0xFF80FFE0),
           ),
+          const SizedBox(height: 12),
+          _kosmosFuerDich(lp, kab['sephira'] as String,
+              tarot['card'] as String, planet['planet'] as String),
         ],
       ),
     );
@@ -794,6 +779,25 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildSectionTitle('Meisterzahlen'),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const Text('Was ist eine ',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+                Fachwort('Meisterzahl',
+                    erklaerung: 'Eine Meisterzahl ist eine 11, 22 oder 33, '
+                        'die beim Zusammenzählen herauskommt. Sie wird nicht '
+                        'weiter gekürzt. Die Numerologie liest sie als '
+                        'verstärkte Form ihrer Grundzahl: 11 als starke 2, '
+                        '22 als starke 4, 33 als starke 6.',
+                    style: const TextStyle(color: Colors.white, fontSize: 14)),
+                const Text('?',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+              ],
+            ),
+          ),
           _buildIntro('11, 22 und 33 gelten als verstärkte Zahlen und werden '
               'nicht weiter zusammengezählt.'),
           const SizedBox(height: 16),
@@ -808,6 +812,25 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
                 Icons.info_outline),
           const SizedBox(height: 24),
           _buildSectionTitle('Karma-Zahlen'),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const Text('Was ist eine ',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+                Fachwort('Karma-Zahl',
+                    erklaerung: 'Karma-Zahlen sind 13, 14, 16 und 19. Wir '
+                        'suchen sie in den Zwischensummen deiner Rechnung, '
+                        'bevor gekürzt wird. Die Numerologie deutet sie als '
+                        'Lernaufgaben. Dass sie aus früheren Leben stammen, '
+                        'ist ein Glaube, kein Beleg.',
+                    style: const TextStyle(color: Colors.white, fontSize: 14)),
+                const Text('?',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
           if (_karmaNumbers != null && _karmaNumbers!.isNotEmpty)
             ..._karmaNumbers!.map((numItem) => Padding(
@@ -830,6 +853,7 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
               'Namens.'),
           const SizedBox(height: 12),
           _buildInclusionChartSection(),
+          ..._spezialFuerDich(),
         ],
       ),
     );

@@ -5,12 +5,15 @@ import 'dart:async';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/akten/akten_modell.dart' show AktenQuelle;
 import '../../../data/energie/raeuchern_bilder.dart';
 import '../../../data/energie/raeuchern_daten.dart';
 import '../../../services/energie/raeuchern_ablage.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../widgets/spirit/aufklapp_text.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_tabs.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
@@ -24,6 +27,31 @@ import 'reiki_sitzung_screen.dart';
 String _datum(DateTime d) => '${d.day}.${d.month}.${d.year}';
 
 String _teile(int n) => n == 1 ? '1 Teil' : '$n Teile';
+
+/// Long text: two sentences on top, the rest opens on a tap.
+Widget _abschnitt(String titel, String text, List<AktenQuelle> quellen) {
+  final t = text.trim();
+  var kurz = t;
+  var lang = '';
+  var n = 0;
+  for (final m in RegExp(r'[.!?]\s+').allMatches(t)) {
+    n++;
+    if (n == 2 || m.end > 220) {
+      kurz = t.substring(0, m.start + 1);
+      lang = t.substring(m.end);
+      break;
+    }
+  }
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      WissenTitel(titel),
+      AufklappText(kurz: kurz, lang: lang),
+      if (quellen.isNotEmpty) const SizedBox(height: 6),
+      for (final q in quellen) QuelleLink(q.name, q.url),
+    ],
+  );
+}
 
 class RaeuchernScreen extends StatefulWidget {
   const RaeuchernScreen({super.key, this.reiter = 0});
@@ -111,6 +139,16 @@ class _RaeuchernScreenState extends State<RaeuchernScreen> {
               2 => _sicherheit(),
               _ => _wissen(),
             },
+            const SizedBox(height: 16),
+            SpiritForYou(
+              meaning: 'Du räucherst für: ${_absicht.label}. Der Rauch ist '
+                  'ein Zeichen, das dir hilft, innerlich einen Schritt zu '
+                  'machen.',
+              today: 'Sprich beim Räuchern den Satz „${_absicht.satz}“ und '
+                  'lüfte danach zehn Minuten weit offen.',
+              question: 'Was soll in deinem Raum heute leichter werden?',
+              source: 'Räuchern',
+            ),
           ],
         ),
       );
@@ -256,15 +294,15 @@ class _RaeuchernScreenState extends State<RaeuchernScreen> {
           'einen Raum.',
           style: jlText,
         ),
-        JlAbschnitt(raeucherWissen.last.titel, raeucherWissen.last.text,
-            quellen: raeucherWissen.last.quellen),
+        _abschnitt(raeucherWissen.last.titel, raeucherWissen.last.text,
+            raeucherWissen.last.quellen),
       ];
 
   List<Widget> _wissen() => [
         for (final k in raeucherWissen) ...[
           if (raeuchernBilder[k.bild] case final b?)
             AktenBildKarte(WBWorld.energie, b),
-          JlAbschnitt(k.titel, k.text, quellen: k.quellen),
+          _abschnitt(k.titel, k.text, k.quellen),
         ],
         const WissenTitel('Passt dazu'),
         WBLinkRow(

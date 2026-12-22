@@ -23,6 +23,7 @@ import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../data/spirit_practice.dart' show daysText;
 import '../../../services/spirit_reading_service.dart';
+import '../../../services/spirit_store.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../utils/calendar_days.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -145,6 +146,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         tool: 'akasha',
         summary: '${category.emoji} ${category.label} · Stimmung $mood',
         result: {
+          'entry_id': entry.id,
           'category': category.code,
           'mood': mood,
           'text': text,
@@ -243,7 +245,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
             title: const Text('Eintrag löschen?',
                 style: TextStyle(color: Colors.white)),
             content: const Text(
-              'Der Eintrag verschwindet von diesem Gerät. Eine schon gespeicherte Kopie in deinem Konto bleibt.',
+              'Der Eintrag verschwindet von diesem Gerät und auch die Kopie in deinem Tagebuch und Konto.',
               style: TextStyle(color: Colors.white70, fontSize: 14),
             ),
             actions: [
@@ -266,6 +268,37 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         if (_latest?.id == entry.id) _latest = null;
       });
       await _persist();
+      final copy = await _deleteCopy(entry);
+      if (!copy && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Auf diesem Gerät ist der Eintrag weg. Die Kopie im '
+                'Konto ließ sich gerade nicht löschen, versuch es später '
+                'noch einmal.')));
+      }
+    }
+  }
+
+  /// Deletes the copy in the Spirit diary, the same way it was saved
+  /// (SpiritStore 'spirit_readings', which also deletes it in the account
+  /// at the next sync). Older copies have no entry_id and are found by
+  /// their text. False if it failed.
+  Future<bool> _deleteCopy(_JournalEntry entry) async {
+    try {
+      final store = SpiritStore.of('spirit_readings');
+      for (final r in await store.rows()) {
+        if (r['tool'] != 'akasha') continue;
+        final res = r['result'];
+        if (res is! Map) continue;
+        final same = res['entry_id'] == entry.id ||
+            (res['entry_id'] == null &&
+                res['text'] == entry.text &&
+                res['category'] == entry.category);
+        if (same) await store.delete('${r['id']}');
+      }
+      return true;
+    } catch (e) {
+      debugPrint('Akasha: copy not deleted: $e');
+      return false;
     }
   }
 
@@ -383,7 +416,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
               const Text('Stimmung · 30 Tage',
                   style: TextStyle(
                       color: _gold,
-                      fontSize: 12,
+                      fontSize: 14,
                       letterSpacing: 0,
                       fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
@@ -426,7 +459,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
         Text(label,
             style: const TextStyle(
                 color: Colors.white70,
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
         Row(
@@ -439,7 +472,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                       color: _gold, fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(width: 3),
               Text(unit,
-                  style: const TextStyle(color: Colors.white54, fontSize: 12)),
+                  style: const TextStyle(color: Colors.white54, fontSize: 14)),
             ]),
       ]),
     );
@@ -607,7 +640,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   filled: true,
                   fillColor: Colors.white.withValues(alpha: 0.04),
                   counterStyle:
-                      const TextStyle(color: Colors.white60, fontSize: 12),
+                      const TextStyle(color: Colors.white60, fontSize: 14),
                   border: WBInsetBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none),
@@ -642,7 +675,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
       child: Row(children: [
         const Text('Filter',
             style: TextStyle(
-                color: Colors.white60, fontSize: 12, letterSpacing: 0)),
+                color: Colors.white60, fontSize: 14, letterSpacing: 0)),
         const SizedBox(width: 8),
         Expanded(
           child: SizedBox(
@@ -680,7 +713,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
           child: Text(label,
               style: TextStyle(
                   color: sel ? Colors.white : Colors.white60,
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600)),
         ),
       ),
@@ -752,7 +785,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                   child: Text('${cat.emoji} ${cat.label}',
                       style: TextStyle(
                           color: cat.color,
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 ),
                 const SizedBox(width: 8),
@@ -761,7 +794,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                 const Spacer(),
                 Text(_fmt(entry.createdAt),
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
+                        const TextStyle(color: Colors.white54, fontSize: 14)),
                 const SizedBox(width: 4),
                 IconButton(
                   tooltip: 'Mehr Optionen',
@@ -797,7 +830,7 @@ class _AkashaChronicleScreenState extends State<AkashaChronicleScreen>
                           Text('Gedanken der KI',
                               style: TextStyle(
                                   color: _gold.withValues(alpha: 0.9),
-                                  fontSize: 12,
+                                  fontSize: 14,
                                   letterSpacing: 0,
                                   fontWeight: FontWeight.w700)),
                         ]),

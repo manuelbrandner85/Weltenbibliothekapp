@@ -143,7 +143,39 @@ class ChakraEngine {
     },
   };
 
-  /// Berechne Gesamt-Chakra-Balance (0-100)
+  /// How evenly the own points of the seven chakras are spread, in words.
+  /// Null without points. Shown instead of the old balance number, which was
+  /// a made-up formula (average minus a variance penalty).
+  static ChakraGleichmass? gleichmass(Map<int, int> scores) {
+    if (scores.isEmpty) return null;
+    final staerkstes =
+        scores.keys.reduce((a, b) => scores[b]! > scores[a]! ? b : a);
+    final schwaechstes =
+        scores.keys.reduce((a, b) => scores[b]! < scores[a]! ? b : a);
+    return ChakraGleichmass(
+      staerkstes: staerkstes,
+      schwaechstes: schwaechstes,
+      hoch: scores[staerkstes]!,
+      tief: scores[schwaechstes]!,
+      anzahl: scores.length,
+    );
+  }
+
+  /// The same for stored maps such as {"1": 60, "2": 80}.
+  static ChakraGleichmass? gleichmassAus(Object? raw) {
+    if (raw is! Map) return null;
+    final scores = <int, int>{};
+    raw.forEach((k, v) {
+      final n = int.tryParse('$k');
+      if (n != null && n >= 1 && n <= 7 && v is num) {
+        scores[n] = v.round().clamp(0, 100);
+      }
+    });
+    return gleichmass(scores);
+  }
+
+  /// Berechne Gesamt-Chakra-Balance (0-100). Only kept so that saved
+  /// entries keep their old format; it is no longer shown.
   static int calculateOverallBalance(Map<int, int> chakraScores) {
     // Berechne Durchschnitt
     int sum = 0;
@@ -168,4 +200,53 @@ class ChakraEngine {
   static Map<int, Map<String, dynamic>> getAllChakras() {
     return Map.from(_chakras);
   }
+}
+
+/// Spread between the strongest and the weakest chakra, from the user's own
+/// points (0 to 100 each). The words follow fixed steps of that gap.
+class ChakraGleichmass {
+  const ChakraGleichmass({
+    required this.staerkstes,
+    required this.schwaechstes,
+    required this.hoch,
+    required this.tief,
+    required this.anzahl,
+  });
+
+  /// Chakra numbers 1 to 7.
+  final int staerkstes;
+  final int schwaechstes;
+
+  /// Their points.
+  final int hoch;
+  final int tief;
+
+  /// How many chakras had points.
+  final int anzahl;
+
+  int get abstand => hoch - tief;
+
+  /// 0 very even, 1 rather even, 2 uneven, 3 very uneven.
+  int get stufe => abstand <= 15
+      ? 0
+      : abstand <= 35
+          ? 1
+          : abstand <= 60
+              ? 2
+              : 3;
+
+  String get wort => const [
+        'sehr gleichmäßig',
+        'eher gleichmäßig',
+        'ungleich verteilt',
+        'sehr ungleich verteilt',
+      ][stufe];
+
+  /// How the words come about, for the user.
+  static const regel = 'So entsteht das Wort: Wir nehmen deine Punkte für '
+      'jedes Chakra, 0 bis 100, aus deinen eigenen Antworten. Dann schauen '
+      'wir, wie weit das stärkste und das schwächste auseinanderliegen. Bis 15 '
+      'Punkte heißt das sehr gleichmäßig, bis 35 eher gleichmäßig, bis 60 '
+      'ungleich verteilt, darüber sehr ungleich verteilt. Das ist eine '
+      'Beschreibung deiner Antworten, keine Messung.';
 }

@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import 'energie/gott_wissen_karte.dart';
 import 'god_aura_avatar.dart';
+import '../services/eigene_worte.dart';
 import 'spirit_for_you.dart';
 import 'wb/wb_emoji_icon.dart';
 
@@ -447,15 +448,32 @@ class _EntryDetailSheetState extends State<_EntryDetailSheet> {
                 ),
               ),
             ),
-            if (entry.uebung == null) ...[
-              const SizedBox(height: 16),
-              SpiritForYou(
-                meaning: 'Heute geht es um „${entry.title}“. Nimm dir davon '
-                    'nur einen Gedanken mit, das reicht.',
-                today: 'Achte im Alltag auf einen Moment, der dazu passt, und '
-                    'schreib ihn heute Abend zu deiner Antwort.',
-              ),
-            ],
+            const SizedBox(height: 16),
+            // Follows the own answer while it is typed.
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _answer,
+              builder: (context, value, _) {
+                final zitat = eigenesZitat([value.text], max: 140);
+                return SpiritForYou(
+                  meaning: zitat == null
+                      ? 'Heute geht es um „${entry.title}“. Nimm dir davon '
+                          'nur einen Gedanken mit, das reicht.'
+                      : 'Heute geht es um „${entry.title}“. Du hast dazu '
+                          'geschrieben: „$zitat“ Das ist dein Gedanke für '
+                          'heute.',
+                  today: entry.uebung != null
+                      ? 'Mach die Übung oben einmal, auch nur kurz. Schreib '
+                          'danach einen Satz dazu, wie es war.'
+                      : zitat == null
+                          ? 'Achte im Alltag auf einen Moment, der dazu '
+                              'passt, und schreib ihn heute Abend zu deiner '
+                              'Antwort.'
+                          : 'Achte heute auf einen Moment, in dem dein Satz '
+                              'stimmt, und einen, in dem er nicht stimmt. '
+                              'Schreib beides abends dazu.',
+                );
+              },
+            ),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,

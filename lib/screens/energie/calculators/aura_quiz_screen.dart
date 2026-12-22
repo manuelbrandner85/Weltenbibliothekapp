@@ -7,6 +7,7 @@
 import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
+import '../../../services/selbst_ergebnisse.dart';
 import '../../../services/spirit_diary.dart';
 import '../../../services/spirit_self.dart';
 import '../../../widgets/spirit_for_you.dart';
@@ -267,6 +268,11 @@ class _AuraQuizScreenState extends State<AuraQuizScreen> {
     setState(() => _submitted = true);
     final scores = _scores();
     final best = scores[_dominantColorIndex()];
+    // Kept for "Dein Überblick"; failing to keep it never blocks the result.
+    speichereAura([
+      for (var i = 0; i < _colors.length; i++)
+        if (scores[i] == best) _colors[i].name,
+    ]).catchError((Object _) {});
     SpiritDiary.saveNote(
       tool: 'Aura-Quiz',
       result: [

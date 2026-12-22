@@ -13,6 +13,7 @@ import '../../widgets/restriction_gate.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_world_home.dart';
+import 'calculators/numerology_calculator_screen.dart';
 import 'spirit_people_screen.dart';
 
 // ── Lo Shu ───────────────────────────────────────────────────────────────
@@ -126,6 +127,22 @@ class LoShuScreen extends StatelessWidget {
         question: 'Welches Feld in deinem Quadrat möchtest du stärken?',
         source: 'Lo-Shu-Quadrat',
       ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          style: TextButton.styleFrom(
+            foregroundColor: geburtAkzent,
+            minimumSize: const Size(0, 44),
+          ),
+          icon: const Icon(Icons.calculate_outlined, size: 19),
+          label: const Text('Deine Zahlen in der Numerologie'),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+                builder: (_) => const NumerologyCalculatorScreen()),
+          ),
+        ),
+      ),
       const SizedBox(height: 6),
       RechenwegBox(
         tool: 'Lo-Shu-Quadrat',
@@ -156,6 +173,35 @@ class LoShuScreen extends StatelessWidget {
 }
 
 // ── Names ────────────────────────────────────────────────────────────────
+
+/// One name compared with the first one.
+class NamenZeile {
+  const NamenZeile(this.name, this.zahl, this.naehe, this.titel, this.grund);
+  final String name;
+  final int zahl;
+
+  /// Null for the first name, which the others are compared with.
+  final ZahlenNaehe? naehe;
+  final String titel;
+  final String grund;
+}
+
+/// Every name gets its number; each further name is compared with the first,
+/// not only the last one.
+List<NamenZeile> namenVergleichen(List<String> namen) {
+  if (namen.isEmpty) return const [];
+  final zahlen = [
+    for (final n in namen) NumerologyEngine.calculateNameNumber(n, ''),
+  ];
+  final zeilen = [NamenZeile(namen[0], zahlen[0], null, 'Ausgangsname', '')];
+  for (var i = 1; i < namen.length; i++) {
+    final (titel, grund) =
+        NumerologyEngine.compatibilityReason(zahlen[0], zahlen[i]);
+    zeilen.add(NamenZeile(namen[i], zahlen[i],
+        NumerologyEngine.compatibilityKind(zahlen[0], zahlen[i]), titel, grund));
+  }
+  return zeilen;
+}
 
 class NamenVergleichScreen extends StatefulWidget {
   const NamenVergleichScreen({super.key, this.namen});
@@ -252,14 +298,20 @@ class _NamenVergleichScreenState extends State<NamenVergleichScreen> {
 
   String _zahl(int n) => n == 0 ? 'keine' : '$n';
 
+  String _naeheWort(ZahlenNaehe? n) => switch (n) {
+        ZahlenNaehe.gleich => 'hat dieselbe Zahl',
+        ZahlenNaehe.verwandt => 'ist ähnlich',
+        ZahlenNaehe.verschieden => 'ergänzt ihn',
+        null => '',
+      };
+
   List<Widget> _ergebnis(List<String> namen) {
-    final zahlen = [
-      for (final n in namen) NumerologyEngine.calculateNameNumber(n, ''),
-    ];
+    final zeilen = namenVergleichen(namen);
+    final zahlen = [for (final z in zeilen) z.zahl];
     final gleich = zahlen.toSet().length == 1;
-    final probe = namen.last;
     final klaenge =
         namen.map((n) => '„$n“ klingt ${_klang(n)}.').toList().join(' ');
+    final erster = namen.first;
     return [
       for (var i = 0; i < namen.length; i++)
         ZeichenKarte(
@@ -274,17 +326,23 @@ class _NamenVergleichScreenState extends State<NamenVergleichScreen> {
                   'Außen, aus den übrigen Buchstaben',
                   _zahl(NumerologyEngine.calculatePersonalityNumber(
                       namen[i], ''))),
+              if (i > 0)
+                ZeichenZeile('Neben „$erster“', zeilen[i].titel),
             ]),
+            if (i > 0) Text(zeilen[i].grund, style: geburtKlein),
           ],
         ),
       SpiritForYou(
         meaning: gleich
             ? 'Alle Namen tragen die ${zahlen.first}. Nach der Zahlenlehre '
                 'klingen sie gleich. Entscheide nach deinem Gefühl.'
-            : '$klaenge Keiner ist besser. Nimm den, der sich richtig '
-                'anfühlt.',
-        today: 'Probier „$probe“ aus. '
-            '${namensSchritt[_grund(zahlen.last) - 1]}',
+            : '$klaenge Neben „$erster“: '
+                '${[for (final z in zeilen.skip(1)) '„${z.name}“ ${_naeheWort(z.naehe)}'].join(', ')}. '
+                'Keiner ist besser. Nimm den, der sich richtig anfühlt.',
+        today: [
+          for (final z in zeilen.skip(1))
+            '„${z.name}“: ${namensSchritt[_grund(z.zahl) - 1]}',
+        ].join(' '),
         question: 'Bei welchem Namen fühlst du dich gemeint?',
         source: 'Namen vergleichen',
       ),
@@ -299,6 +357,15 @@ class _NamenVergleichScreenState extends State<NamenVergleichScreen> {
                 merken: false,
                 rechnung: NumerologyEngine.explainNameNumber(namen[i], '',
                     label: 'Namenszahl')),
+          if (!gleich)
+            const RechenSchritt('Vergleich', 'Dreier-Einteilung',
+                merken: false,
+                rechnung: 'Jeder Name wird mit dem ersten verglichen. Die '
+                    'Numerologie teilt die Zahlen in drei Gruppen: 1, 5, 7 '
+                    '(Denken und Freiheit), 2, 4, 8 (Aufbauen und '
+                    'Sicherheit), 3, 6, 9 (Gefühl und Ausdruck). Gleiche '
+                    'Gruppe heißt ähnlich, andere Gruppe heißt ergänzend. '
+                    'Eine Prozentzahl gibt es dafür nicht.'),
         ],
       ),
     ];

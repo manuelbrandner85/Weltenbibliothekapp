@@ -9,12 +9,18 @@ import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../widgets/cinematic/wb_turntable.dart';
+import '../../../widgets/ursprung/merkaba_herkunft.dart';
+import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../geometry_gaze.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class AnimatedSacredGeometryScreen extends StatefulWidget {
-  const AnimatedSacredGeometryScreen({super.key});
+  const AnimatedSacredGeometryScreen({super.key, this.eingebettet = false});
+
+  /// Inside the tabs of "Heilige Geometrie": the buttons of the title bar
+  /// stand in a row above the picture.
+  final bool eingebettet;
 
   @override
   State<AnimatedSacredGeometryScreen> createState() =>
@@ -106,11 +112,32 @@ class _AnimatedSacredGeometryScreenState
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-        backgroundColor: _accent,
-        title: const Text('Heilige Geometrie'),
-        actions: [
+      appBar: widget.eingebettet
+          ? null
+          : AppBar(
+              flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+              backgroundColor: _accent,
+              title: const Text('Heilige Geometrie'),
+              actions: _actions(),
+            ),
+      body: Column(
+        children: [
+          if (widget.eingebettet)
+            Align(
+              alignment: Alignment.centerRight,
+              child: IconTheme(
+                data: const IconThemeData(color: Colors.white70),
+                child:
+                    Row(mainAxisSize: MainAxisSize.min, children: _actions()),
+              ),
+            ),
+          Expanded(child: _body(context)),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _actions() => [
           if (_current.atlas != null && _current.has2D)
             IconButton(
               icon: Icon(_in3D ? Icons.gesture : Icons.view_in_ar),
@@ -138,9 +165,10 @@ class _AnimatedSacredGeometryScreenState
                 ..forward(),
             ),
           ],
-        ],
-      ),
-      body: Column(
+        ];
+
+  Widget _body(BuildContext context) {
+    return Column(
         children: [
           Expanded(
             flex: 3,
@@ -201,6 +229,14 @@ class _AnimatedSacredGeometryScreenState
                         color: Colors.white70, fontSize: 14, height: 1.4),
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis),
+                if (_current == _Pattern.merkaba)
+                  TextButton(
+                    style: TextButton.styleFrom(
+                        minimumSize: const Size(0, 44),
+                        padding: EdgeInsets.zero),
+                    onPressed: _merkabaHerkunft,
+                    child: const Text('Woher der Name Merkaba kommt'),
+                  ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
@@ -269,9 +305,19 @@ class _AnimatedSacredGeometryScreenState
             ),
           ),
         ],
-      ),
     );
   }
+
+  void _merkabaHerkunft() => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => WBSubPage(
+            world: WBWorld.energie,
+            title: 'Merkaba',
+            children: const [MerkabaHerkunft()],
+          ),
+        ),
+      );
 }
 
 enum _Pattern {

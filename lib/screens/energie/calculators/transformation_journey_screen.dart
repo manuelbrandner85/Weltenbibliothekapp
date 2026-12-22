@@ -14,6 +14,7 @@ import '../../../core/storage/unified_storage_service.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/spirit_store.dart';
+import '../../../services/zusammenhang_worte.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -25,7 +26,10 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class TransformationJourneyScreen extends StatefulWidget {
-  const TransformationJourneyScreen({super.key});
+  const TransformationJourneyScreen({super.key, this.eingebettet = false});
+
+  /// Shown as a tab of "Fortschritt", without its own bar.
+  final bool eingebettet;
 
   @override
   State<TransformationJourneyScreen> createState() =>
@@ -106,6 +110,7 @@ class _TransformationJourneyScreenState
     await prefs.setStringList(_kvKey, list);
     if (mounted) setState(() {});
     // Cloud
+    var hochgeladen = true;
     try {
       final username = UnifiedStorageService().getUsername('energie');
       final userId =
@@ -128,10 +133,17 @@ class _TransformationJourneyScreenState
           result: result,
         );
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('Transformation: Konto-Kopie fehlgeschlagen: $e');
+      hochgeladen = false;
+    }
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text('Eintrag gespeichert · ${daysText(_streak)} in Folge'),
+      content: Text(hochgeladen
+          ? 'Eintrag gespeichert · ${daysText(_streak)} in Folge'
+          : 'Eintrag auf diesem Handy gespeichert · ${daysText(_streak)} in '
+              'Folge. Die Kopie in deinem Konto hat gerade nicht geklappt, '
+              'sie wird beim nächsten Speichern noch einmal versucht.'),
       backgroundColor: _primary,
     ));
   }
@@ -212,11 +224,13 @@ class _TransformationJourneyScreenState
   @override
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'spirit_tools',
-        page: true,
+        page: !widget.eingebettet,
         child: _openPage(context),
       );
 
   Widget _openPage(BuildContext context) {
+    final body = _body();
+    if (widget.eingebettet) return body;
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg(context),
@@ -225,7 +239,12 @@ class _TransformationJourneyScreenState
         world: WBWorld.energie,
         title: 'Transformation',
       ),
-      body: Stack(fit: StackFit.expand, children: [
+      body: body,
+    );
+  }
+
+  Widget _body() {
+    return Stack(fit: StackFit.expand, children: [
         Container(
           decoration: const WBBoxDecoration(
             world: WBWorld.energie,
@@ -260,8 +279,7 @@ class _TransformationJourneyScreenState
                 ),
         ),
         const IgnorePointer(child: WBVignette()),
-      ]),
-    );
+      ]);
   }
 
   Widget _forYou() {
@@ -516,7 +534,15 @@ class _TransformationJourneyScreenState
   }
 
   Widget _correlationsCard() {
-    if (_snaps.length < 6) return const SizedBox.shrink();
+    final n = math.min(_snaps.length, 30);
+    if (_snaps.length < zusammenhangMindestEintraege) {
+      if (_snaps.isEmpty) return const SizedBox.shrink();
+      return Text(
+          'Zusammenhänge zwischen den Bereichen siehst du ab '
+          '$zusammenhangMindestEintraege Einträgen. Bisher sind es '
+          '${_snaps.length}.',
+          style: const TextStyle(color: Colors.white70, fontSize: 14));
+    }
     final corrs = _topCorrelations();
     if (corrs.isEmpty) return const SizedBox.shrink();
     return ClipRRect(
@@ -533,23 +559,27 @@ class _TransformationJourneyScreenState
           ),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Korrelationen · 30 Tage',
+            const Text('Was bei dir zusammenhängt',
                 style: TextStyle(
                     color: _gold,
                     fontSize: 14,
                     letterSpacing: 0,
                     fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
-            const Text(
-                'Wie bewegen sich Dimensionen zusammen? +1 = im Gleichschritt, −1 = gegenläufig.',
-                style: TextStyle(color: Colors.white54, fontSize: 14)),
+            Text(
+                'Aus deinen letzten $n Einträgen: die drei Paare, die sich am '
+                'meisten zusammen bewegen.',
+                style: const TextStyle(color: Colors.white70, fontSize: 14)),
             const SizedBox(height: 10),
             ...corrs.map((p) {
               final pos = p.value > 0;
               final color = pos ? Colors.greenAccent : Colors.redAccent;
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(children: [
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                Row(children: [
                   Text('${p.a.emoji}${p.a.label}',
                       style: TextStyle(
                           color: p.a.color,
@@ -563,14 +593,38 @@ class _TransformationJourneyScreenState
                           fontSize: 14,
                           fontWeight: FontWeight.w600)),
                   const Spacer(),
-                  Text(p.value.toStringAsFixed(2),
+                  Text(
+                      '${zusammenhangStaerke(p.value)} · '
+                      '${p.value.toStringAsFixed(2).replaceAll('.', ',')}',
                       style: TextStyle(
                           color: color,
                           fontSize: 14,
                           fontWeight: FontWeight.bold)),
                 ]),
+                const SizedBox(height: 2),
+                Text(zusammenhangInWorten(p.value, p.a.label, p.b.label, n),
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 14, height: 1.45)),
+                    ]),
               );
             }),
+            const SizedBox(height: 6),
+            Theme(
+              data: Theme.of(context)
+                  .copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                iconColor: _gold,
+                collapsedIconColor: Colors.white54,
+                title: const Text('Wie wird das berechnet?',
+                    style: TextStyle(color: _gold, fontSize: 14)),
+                children: const [
+                  Text(zusammenhangRechenweg,
+                      style: TextStyle(
+                          color: Colors.white70, fontSize: 14, height: 1.5)),
+                ],
+              ),
+            ),
           ]),
         ),
       ),

@@ -7,6 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../data/symbol_themes.dart';
+import '../../../data/symbole/symbol_lexikon.dart' show sucheSymbole;
+import '../../vorhang/symbole/symbol_detail_screen.dart';
+import '../../vorhang/symbole/symbol_start_screen.dart';
 import '../../../services/free_research_tools_service.dart';
 import '../../../widgets/spirit_choice.dart';
 import '../../../widgets/spirit_for_you.dart';
@@ -490,6 +493,29 @@ class _SymbolDetailSheet extends StatefulWidget {
 }
 
 class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
+  /// The same sign in the big Symbol-Lexikon, so nothing stands twice:
+  /// there it has origin, meaning and pictures.
+  Widget _lexikonLink(BuildContext context, _Symbol s) {
+    final treffer = sucheSymbole(s.name);
+    final eintrag = treffer.isEmpty ? null : treffer.first;
+    return TextButton.icon(
+      style: TextButton.styleFrom(
+          foregroundColor: widget.accent, minimumSize: const Size(0, 44)),
+      onPressed: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => eintrag != null
+              ? SymbolDetailScreen(symbol: eintrag)
+              : SymbolStartScreen(frage: s.name),
+        ),
+      ),
+      icon: const Icon(Icons.menu_book_outlined),
+      label: Text(eintrag != null
+          ? 'Im Symbol-Lexikon: ${eintrag.name}'
+          : 'Im Symbol-Lexikon suchen'),
+    );
+  }
+
   WikipediaSummary? _wiki;
   bool _loading = true;
   String? _error;
@@ -581,7 +607,9 @@ class _SymbolDetailSheetState extends State<_SymbolDetailSheet> {
                     fontSize: 16,
                     height: 1.5,
                     fontStyle: FontStyle.italic)),
-            const SizedBox(height: 20),
+            const SizedBox(height: 8),
+            _lexikonLink(context, s),
+            const SizedBox(height: 12),
             const Text('Wikipedia',
                 style: TextStyle(
                     color: Colors.white70,

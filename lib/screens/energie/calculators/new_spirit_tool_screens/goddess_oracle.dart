@@ -346,10 +346,25 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
     return false;
   }
 
+  /// Counts up when the day is kept, so the history loads again.
+  int _kept = 0;
+
   void _show(Map<String, dynamic> deity) {
     if (!mounted) return;
     GodOracleChatScreen.openWith = deityName(deity['name'] as String);
     setState(() => _selectedDeity = deity);
+    unawaited(_keep(deity['name'] as String));
+  }
+
+  /// One rule for all cards of the day: the day goes into the history with
+  /// question and note.
+  Future<void> _keep(String name) async {
+    try {
+      await Tageskarte.ziehe(TageskartenArt.goetter, karte: name);
+    } catch (_) {
+      // The deity of the day is kept under _prefsKey anyway.
+    }
+    if (mounted) setState(() => _kept++);
   }
 
   Future<void> _drawCard() async {
@@ -532,6 +547,8 @@ class _GoddessOracleScreenState extends State<GoddessOracleScreen> {
                 style: TextStyle(color: Colors.white70, fontSize: 14),
               ),
             ],
+            SizedBox(height: 16),
+            TageskartenVerlauf(art: TageskartenArt.goetter, neu: _kept),
 
             SizedBox(height: 24),
 

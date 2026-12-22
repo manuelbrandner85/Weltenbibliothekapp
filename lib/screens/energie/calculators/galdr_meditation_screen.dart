@@ -10,6 +10,8 @@ import 'package:flutter/services.dart';
 
 import '../../../data/spirit_practice.dart';
 import '../../../services/practice_audio.dart';
+import '../../../services/spirit_praxis.dart';
+import '../../../widgets/spirit/stimmung_check.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/spirit_for_you.dart';
@@ -76,6 +78,7 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   PracticeClock _clock = PracticeClock(Duration.zero);
   int _breathsSpoken = 0;
   Timer? _timer;
+  int? _vorher;
 
   static const _gold = Color(0xFFBB85FF);
   static const _norse = Color(0xFF1B5E7F);
@@ -110,7 +113,10 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
     WBToast.info(context, 'Auf diesem Gerät gibt es keine Vorlesestimme.');
   }
 
-  void _start() {
+  Future<void> _start() async {
+    final vorher = await frageStimmung(context, vorher: true);
+    if (!mounted) return;
+    _vorher = vorher;
     setState(() {
       _running = true;
       _breathsSpoken = 0;
@@ -140,6 +146,8 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
   void _stop({bool completed = false}) {
     _timer?.cancel();
     _breath.stop();
+    final sekunden = _clock.elapsed();
+    if (sekunden >= 30) _eintragen(sekunden).ignore();
     setState(() {
       _running = false;
       _done = completed;
@@ -151,6 +159,16 @@ class _GaldrMeditationScreenState extends State<GaldrMeditationScreen>
     } else {
       _audio.hush();
     }
+  }
+
+  Future<void> _eintragen(int sekunden) async {
+    final nachher = await frageStimmung(context, vorher: false);
+    await SpiritPraxis.eintragen(
+      werkzeug: 'Galdr-Meditation',
+      minuten: (sekunden / 60).round().clamp(1, 120),
+      stimmungVorher: _vorher,
+      stimmungNachher: nachher,
+    );
   }
 
   String _phaseLabel() {

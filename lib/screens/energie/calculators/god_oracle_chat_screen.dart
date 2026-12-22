@@ -22,6 +22,7 @@ import '../../../widgets/goetter/lebendiger_gott.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../widgets/spirit/aufklapp_text.dart';
 
 /// Element-/Themen-Akzentfarbe pro Gottheit (fuer Aura + Rim).
 Color godAccentColor(String name) {
@@ -587,16 +588,28 @@ class _GodOracleChatScreenState extends State<GodOracleChatScreen> {
           Text(label,
               style: const TextStyle(
                   color: Color(0xFFBB85FF),
-                  fontSize: 12,
+                  fontSize: 14,
                   letterSpacing: 0,
                   fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
-          Text(body,
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 14, height: 1.6)),
+          if (_split(body) case (final kurz, final lang) when lang.isNotEmpty)
+            // Long texts: the first step first, the rest opens on a tap.
+            AufklappText(kurz: kurz, lang: lang, titel: label)
+          else
+            Text(body,
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 14, height: 1.6)),
         ],
       ),
     );
+  }
+
+  /// First sentence and the rest, if the text is long.
+  static (String, String) _split(String body) {
+    if (body.length < 160) return (body, '');
+    final m = RegExp(r'[.:!?](\s|$)').firstMatch(body);
+    if (m == null || m.end >= body.length - 20) return (body, '');
+    return (body.substring(0, m.end).trim(), body.substring(m.end).trim());
   }
 }
 

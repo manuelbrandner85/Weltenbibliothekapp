@@ -4,6 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_result_scene.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_rune_rods.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -12,6 +13,12 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/runen_bilder.dart';
+import '../../../data/runen_grundlage.dart';
+import '../../../services/spirit_erinnerung_plan.dart';
+import '../../../services/wuensche_rueckblick.dart';
+import '../erinnerungen_screen.dart';
+import '../wuensche_rueckblick_screen.dart';
+import 'lernreihen_index_screen.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/spirit_for_you.dart';
@@ -27,42 +34,20 @@ import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/akten/akten_screen.dart';
 import '../../../widgets/restriction_gate.dart';
 
-class _BindRune {
-  final String glyph;
-  final String name;
-  final String shortPower;
-  const _BindRune(this.glyph, this.name, this.shortPower);
+typedef _BindRune = RunenGrund;
+
+/// The same 24 runes as in the rune oracle.
+const List<_BindRune> _runes = runenGrundlage;
+
+extension on RunenGrund {
+  String get shortPower => kraft;
 }
 
-const List<_BindRune> _runes = [
-  _BindRune('ᚠ', 'Fehu', 'Reichtum'),
-  _BindRune('ᚢ', 'Uruz', 'Urkraft'),
-  _BindRune('ᚦ', 'Thurisaz', 'Schutz'),
-  _BindRune('ᚨ', 'Ansuz', 'Inspiration'),
-  _BindRune('ᚱ', 'Raidho', 'Reise'),
-  _BindRune('ᚲ', 'Kenaz', 'Erkenntnis'),
-  _BindRune('ᚷ', 'Gebo', 'Gabe'),
-  _BindRune('ᚹ', 'Wunjo', 'Freude'),
-  _BindRune('ᚺ', 'Hagalaz', 'Wandlung'),
-  _BindRune('ᚾ', 'Nauthiz', 'Geduld'),
-  _BindRune('ᛁ', 'Isa', 'Stillstand'),
-  _BindRune('ᛃ', 'Jera', 'Ernte'),
-  _BindRune('ᛇ', 'Eihwaz', 'Transformation'),
-  _BindRune('ᛈ', 'Perthro', 'Schicksal'),
-  _BindRune('ᛉ', 'Algiz', 'Schutz'),
-  _BindRune('ᛊ', 'Sowilo', 'Sieg'),
-  _BindRune('ᛏ', 'Tiwaz', 'Mut'),
-  _BindRune('ᛒ', 'Berkano', 'Wachstum'),
-  _BindRune('ᛖ', 'Ehwaz', 'Bewegung'),
-  _BindRune('ᛗ', 'Mannaz', 'Selbst'),
-  _BindRune('ᛚ', 'Laguz', 'Intuition'),
-  _BindRune('ᛜ', 'Ingwaz', 'Reife'),
-  _BindRune('ᛞ', 'Dagaz', 'Erwachen'),
-  _BindRune('ᛟ', 'Othala', 'Heimat'),
-];
-
 class BindRuneScreen extends StatefulWidget {
-  const BindRuneScreen({super.key});
+  const BindRuneScreen({super.key, this.startNamen = const []});
+
+  /// Runes chosen already, e.g. from a cast in the rune oracle.
+  final List<String> startNamen;
 
   @override
   State<BindRuneScreen> createState() => _BindRuneScreenState();
@@ -83,6 +68,10 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
   void initState() {
     super.initState();
     StreakTrackingService().trackToolUsage('bind_rune');
+    for (final n in widget.startNamen.take(3)) {
+      final i = _runes.indexWhere((r) => r.name == n);
+      if (i >= 0) _selected.add(i);
+    }
     _loadWeek();
   }
 
@@ -99,7 +88,19 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
     }
   }
 
+  /// Keeps the running week for the look back of all wishes.
+  Future<void> _archive() async {
+    final week = _week;
+    if (week == null) return;
+    try {
+      await WuenscheRueckblick.binderuneAblegen(BinderuneWoche.fromJson(week));
+    } catch (_) {
+      // A damaged week is not worth keeping.
+    }
+  }
+
   Future<void> _wearWeek() async {
+    await _archive();
     final runes = _selected.map((i) => _runes[i]);
     final week = {
       'start': dayKey(DateTime.now()),
@@ -109,14 +110,17 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
     };
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kWeek, jsonEncode(week));
+    unawaited(SpiritErinnerungPlan.neuPlanen(ErinnerungsArt.binderune));
     if (!mounted) return;
     setState(() => _week = week);
     WBToast.info(context, 'Heute ist Tag 1. Den Stand siehst du hier oben.');
   }
 
   Future<void> _endWeek() async {
+    await _archive();
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_kWeek);
+    unawaited(SpiritErinnerungPlan.neuPlanen(ErinnerungsArt.binderune));
     if (mounted) setState(() => _week = null);
   }
 
@@ -259,10 +263,26 @@ class _BindRuneScreenState extends State<BindRuneScreen> {
                   ],
                   const SizedBox(height: 14),
                   _saveButton(),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 8),
+                  const WuenscheRueckblickLink(),
+                  Wrap(spacing: 8, runSpacing: 4, children: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                              builder: (_) => const ErinnerungenScreen())),
+                      child: const Text('Am 7. Tag erinnern lassen'),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                              builder: (_) => const LernreihenIndexScreen())),
+                      child: const Text('Runen in der Lernreihe lernen'),
+                    ),
+                  ]),
+                  const SizedBox(height: 12),
                   const Text(
                     'Eine Binderune sind zwei oder mehr Runen, die sich einen '
-                    'Stab teilen. Früher sparte man damit oft einfach Platz '
+                    'Stab (den senkrechten Mittelstrich) teilen. Früher sparte man damit oft einfach Platz '
                     'beim Ritzen. Binderunen für einen Wunsch sind ein '
                     'heutiger Brauch.',
                     style: TextStyle(

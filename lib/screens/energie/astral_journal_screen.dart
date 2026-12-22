@@ -10,6 +10,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../services/astral_tagebuch.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
@@ -316,9 +317,47 @@ class _AstralJournalScreenState extends State<AstralJournalScreen> {
               'diesem Handy.',
               style: _text,
             ),
+          if (_eintraege.isNotEmpty) ...[
+            _fuerDich(),
+            const SizedBox(height: 14),
+          ],
           for (final e in _eintraege) _karte(e),
         ],
       ],
+    );
+  }
+
+  /// Built from the own entries: how many, the image that comes back most
+  /// and the way tried last.
+  Widget _fuerDich() {
+    final zahl = <String, int>{};
+    for (final e in _eintraege) {
+      for (final t in '${e['tags'] ?? ''}'.split(',')) {
+        if (t.trim().isNotEmpty) zahl[t.trim()] = (zahl[t.trim()] ?? 0) + 1;
+      }
+    }
+    final oft = zahl.entries.isEmpty
+        ? null
+        : zahl.entries.reduce((a, b) => b.value > a.value ? b : a);
+    final n = _eintraege.length;
+    final weg = '${_eintraege.first['technique'] ?? ''}'.trim();
+    final anzahl = n == 1 ? 'eine Erfahrung' : '$n Erfahrungen';
+    return SpiritForYou(
+      meaning: oft == null || oft.value < 2
+          ? 'Du hast $anzahl aufgeschrieben. Ob so etwas Traum, '
+              'Vorstellung oder mehr ist, ist nicht geklärt. Wichtig ist, '
+              'was es dir zeigt.'
+          : 'Du hast $anzahl aufgeschrieben. Am häufigsten kommt bei dir '
+              '„${oft.key}“ vor (${oft.value}-mal). Das ist dein '
+              'wiederkehrendes Bild, achte darauf, wann es auftaucht.',
+      today: weg.isNotEmpty
+          ? 'Probier heute Abend noch einmal deinen Weg „$weg“, kurz vor dem '
+              'Einschlafen und höchstens zehn Minuten. Dein Schlaf geht vor.'
+          : 'Frag dich heute dreimal: Träume ich gerade? Lies dabei ein Wort '
+              'zweimal. Das ist der leichteste Weg unter „Wege“.',
+      question: 'Was hat dich bei deiner letzten Erfahrung am meisten '
+          'berührt?',
+      source: 'Astralreisen',
     );
   }
 
@@ -398,6 +437,15 @@ class _AstralJournalScreenState extends State<AstralJournalScreen> {
                 child: Text('${i + 1}. $s', style: _klein),
               ),
           ],
+          const SizedBox(height: 18),
+          const SpiritForYou(
+            meaning: 'Alle diese Wege üben dasselbe: wach bleiben, während der '
+                'Körper einschläft. Das braucht meist viele Versuche.',
+            today: 'Such dir einen Weg aus und bleib eine Woche bei ihm, '
+                'statt jeden Abend einen neuen zu probieren.',
+            question: 'Welcher Weg spricht dich am meisten an, und warum?',
+            source: 'Astralreisen',
+          ),
         ],
       );
 

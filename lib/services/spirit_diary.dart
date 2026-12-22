@@ -12,6 +12,7 @@ import 'astral_tagebuch.dart';
 import 'neumond_wuensche.dart';
 import 'raunacht_tagebuch.dart';
 import 'spirit_store.dart';
+import 'spirit_tagebuch_quellen.dart';
 import 'storage_service.dart';
 
 typedef _Add = void Function(String id, Object? when, String tool, String text,
@@ -26,6 +27,8 @@ class SpiritDiaryEntry {
     required this.delete,
     this.note = '',
     this.noteId,
+    this.canDelete = true,
+    this.werkzeug,
   });
 
   final String id;
@@ -38,6 +41,13 @@ class SpiritDiaryEntry {
   final String? noteId;
   final Future<void> Function() delete;
 
+  /// False for entries that belong to the own journal of a tool: they are
+  /// shown here, but stay and are deleted in that tool.
+  final bool canDelete;
+
+  /// Title of the Spirit tool the entry comes from, if known.
+  final String? werkzeug;
+
   bool matches(String query) {
     final all = '$tool $text $note'.toLowerCase();
     return query
@@ -45,6 +55,47 @@ class SpiritDiaryEntry {
         .split(RegExp(r'\s+'))
         .every((word) => all.contains(word));
   }
+}
+
+/// The diary and the names of the parts that could not be read.
+class SpiritDiaryLoad {
+  const SpiritDiaryLoad(this.entries, this.missing);
+  final List<SpiritDiaryEntry> entries;
+  final List<String> missing;
+}
+
+/// Tool names with their number of entries, most entries first, for the
+/// filter chips.
+List<MapEntry<String, int>> spiritDiaryTools(Iterable<SpiritDiaryEntry> all) {
+  final count = <String, int>{};
+  for (final e in all) {
+    count[e.tool] = (count[e.tool] ?? 0) + 1;
+  }
+  return count.entries.toList()
+    ..sort((a, b) => b.value != a.value
+        ? b.value.compareTo(a.value)
+        : a.key.compareTo(b.key));
+}
+
+/// Entries of [tool] (all with null) that match [query], newest first.
+List<SpiritDiaryEntry> spiritDiaryFilter(
+    Iterable<SpiritDiaryEntry> all, {String? tool, String query = ''}) {
+  final q = query.trim();
+  return [
+    for (final e in all)
+      if ((tool == null || e.tool == tool) && (q.isEmpty || e.matches(q))) e,
+  ]..sort((a, b) => b.when.compareTo(a.when));
+}
+
+/// True if a tool wrote the journal entry with [text] at [when] into the
+/// diary as well (see SpiritTagebuch): then it is shown only once.
+bool isCopyInDiary(
+    String text, DateTime when, Iterable<SpiritDiaryEntry> own) {
+  final first = text.split('\n').first.trim();
+  if (first.length < 3) return false;
+  return own.any((e) =>
+      e.when.difference(when).abs() < const Duration(minutes: 5) &&
+      e.text.contains(first));
 }
 
 class SpiritDiary {
@@ -136,7 +187,13 @@ class SpiritDiary {
     ]);
   }
 
-  static Future<List<SpiritDiaryEntry>> load() async {
+  static Future<List<SpiritDiaryEntry>> load() async =>
+      (await loadAll()).entries;
+
+  /// Everything, also from the own journals of the tools. A part that cannot
+  /// be read is named in [SpiritDiaryLoad.missing]; the rest is still there.
+  static Future<SpiritDiaryLoad> loadAll() async {
+    final missing = <String>[];
     const tables = [
       'spirit_readings',
       'dream_journal_v2',
@@ -149,9 +206,19 @@ class SpiritDiary {
       'ancestors',
       'ancestor_patterns',
     ];
+    Future<List<Map<String, dynamic>>> rows(String t) async {
+      try {
+        return await SpiritStore.of(t).rows();
+      } catch (e) {
+        debugPrint('Tagebuch $t: $e');
+        missing.add(t);
+        return const [];
+      }
+    }
+
     final data = Map.fromIterables(
       tables,
-      await Future.wait([for (final t in tables) SpiritStore.of(t).rows()]),
+      await Future.wait([for (final t in tables) rows(t)]),
     );
     final notes = <String, Map<String, dynamic>>{};
     for (final r in data['spirit_readings']!) {
@@ -161,8 +228,9 @@ class SpiritDiary {
     final out = <SpiritDiaryEntry>[];
 
     void add(String id, Object? when, String tool, String text,
-        Future<void> Function() delete) {
-      final date = DateTime.tryParse('$when');
+        Future<void> Function() delete,
+        {bool canDelete = true, String? werkzeug}) {
+      final date = when is DateTime ? when : DateTime.tryParse('$when');
       if (date == null) return;
       final note = notes[id];
       out.add(SpiritDiaryEntry(
@@ -172,8 +240,10 @@ class SpiritDiary {
         text: text,
         note: '${(note?['result'] as Map?)?['note'] ?? ''}',
         noteId: note?['id'] as String?,
+        canDelete: canDelete,
+        werkzeug: werkzeug,
         delete: () async {
-          await delete();
+          if (canDelete) await delete();
           if (note != null) await _notes.delete(note['id'] as String);
         },
       ));
@@ -259,19 +329,47 @@ class SpiritDiary {
         (r) => _join([r['title'], r['description'], r['healing_intention']]));
 
     // Tools that keep their own list on the device.
-    final storage = StorageService();
-    for (final t in storage.getAllTarotReadings()) {
-      add(
-          t.id,
-          t.timestamp.toIso8601String(),
-          t.spreadType == 'single' ? 'Tageskarte' : 'Tarot',
-          t.cardName,
-          () => storage.deleteTarotReading(t.id));
+    try {
+      final storage = StorageService();
+      for (final t in storage.getAllTarotReadings()) {
+        add(
+            t.id,
+            t.timestamp.toIso8601String(),
+            t.spreadType == 'single' ? 'Tageskarte' : 'Tarot',
+            t.cardName,
+            () => storage.deleteTarotReading(t.id));
+      }
+    } catch (e) {
+      debugPrint('Tagebuch Tarot: $e');
+      missing.add('Tarot');
     }
-    await _iching(add);
-    await _deviceLists(add);
-    await _astral(add);
-    return out..sort((a, b) => b.when.compareTo(a.when));
+    for (final (name, read) in [
+      ('I Ging', () => _iching(add)),
+      ('Handy-Listen', () => _deviceLists(add)),
+      ('Astralreisen', () => _astral(add)),
+    ]) {
+      try {
+        await read();
+      } catch (e) {
+        debugPrint('Tagebuch $name: $e');
+        missing.add(name);
+      }
+    }
+
+    // The own journals of the tools: only read, they stay where they are.
+    final more = await weitereTagebuecher();
+    final own = [
+      for (final e in out)
+        if (e.noteId == e.id) e,
+    ];
+    for (final f in more.eintraege) {
+      if (isCopyInDiary(f.text, f.wann, own)) continue;
+      add(f.id, f.wann, f.tool, f.text, () async {},
+          canDelete: false, werkzeug: f.werkzeug);
+    }
+    missing.addAll(more.fehlend);
+    out.sort((a, b) => b.when.compareTo(a.when));
+    return SpiritDiaryLoad(out, missing);
   }
 
   /// The journals of [_deviceLists] alone.

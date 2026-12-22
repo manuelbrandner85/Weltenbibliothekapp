@@ -5,6 +5,15 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter/services.dart';
+
+import '../../../data/atem_tabellen.dart';
+import '../../../services/practice_audio.dart';
+import '../../../services/spirit_praxis.dart';
+import '../../../widgets/spirit/atem_wegweiser.dart';
+import '../../../widgets/spirit/stimmung_check.dart';
+import '../../../widgets/spirit_for_you.dart';
+import '../../../widgets/wb/wb_tabs.dart';
 
 /// U-X6 -- CO2-Toleranz / Atemhalte-Timer
 ///
@@ -12,7 +21,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Halte-Timer, jede Session wird lokal gespeichert (persoenliche Bestzeit,
 /// Durchschnitt, Verlauf). Keine Server-Anbindung -- reines On-Device-Tool.
 class BreathHoldTimerScreen extends StatefulWidget {
-  const BreathHoldTimerScreen({super.key});
+  const BreathHoldTimerScreen({super.key, this.vorschauBest, this.vorschauArt});
+
+  /// Best time for preview pictures instead of the saved times.
+  final int? vorschauBest;
+
+  /// Tab at the start for preview pictures: 0 free, 1 CO2, 2 O2.
+  final int? vorschauArt;
 
   @override
   State<BreathHoldTimerScreen> createState() => _BreathHoldTimerScreenState();
@@ -32,16 +47,139 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
   List<_HoldRecord> _records = const [];
   bool _loaded = false;
 
+  /// 0 free holding, 1 CO2 table, 2 O2 table.
+  late int _art = (widget.vorschauArt ?? 0).clamp(0, 2);
+
+  // A running table.
+  List<AtemRunde>? _tabelle;
+  int _runde = 0;
+  bool _haeltGerade = false;
+  PracticeClock? _phase;
+  Timer? _tabellenTicker;
+  int _geschafft = 0;
+  bool _tabelleFertig = false;
+  DateTime? _tabelleSeit;
+  int? _vorher;
+  int? _nachher;
+  final _audio = PracticeAudio();
+
   @override
   void initState() {
     super.initState();
-    _loadRecords();
+    final v = widget.vorschauBest;
+    if (v != null) {
+      _records = [_HoldRecord(seconds: v, timestamp: DateTime(2026, 12, 20))];
+      _loaded = true;
+    } else {
+      _loadRecords();
+    }
   }
 
   @override
   void dispose() {
     _ticker?.cancel();
+    _tabellenTicker?.cancel();
+    _audio.dispose();
     super.dispose();
+  }
+
+  // ── Tables ───────────────────────────────────────────────────────────────
+
+  List<AtemRunde> get _gewaehlteTabelle =>
+      _art == 1 ? co2Tabelle(_bestSeconds) : o2Tabelle(_bestSeconds);
+
+  Future<void> _tabelleStarten() async {
+    final vorher = await frageStimmung(context, vorher: true);
+    if (!mounted) return;
+    final t = _gewaehlteTabelle;
+    setState(() {
+      _vorher = vorher;
+      _nachher = null;
+      _tabelle = t;
+      _runde = 0;
+      _geschafft = 0;
+      _tabelleFertig = false;
+      _tabelleSeit = DateTime.now();
+      _haeltGerade = false;
+      _phase = PracticeClock(Duration(seconds: t[0].atmen))..start();
+    });
+    _audio.begin();
+    _tabellenTicker?.cancel();
+    _tabellenTicker = Timer.periodic(
+        const Duration(milliseconds: 200), (_) => _tabellenTick());
+  }
+
+  void _tabellenTick() {
+    final uhr = _phase;
+    final t = _tabelle;
+    if (!mounted || uhr == null || t == null) return;
+    if (uhr.secondsLeft() > 0) {
+      setState(() {});
+      return;
+    }
+    if (!_haeltGerade) {
+      // Breathing is over: breathe in and hold.
+      HapticFeedback.heavyImpact();
+      _audio.speak('Einatmen und halten').ignore();
+      setState(() {
+        _haeltGerade = true;
+        _phase = PracticeClock(Duration(seconds: t[_runde].halten))..start();
+      });
+    } else {
+      _geschafft++;
+      _naechsteRunde();
+    }
+  }
+
+  void _naechsteRunde() {
+    final t = _tabelle!;
+    HapticFeedback.mediumImpact();
+    if (_runde + 1 >= t.length) {
+      _tabelleEnde();
+      return;
+    }
+    _audio.speak('Ausatmen und ruhig atmen').ignore();
+    setState(() {
+      _runde++;
+      _haeltGerade = false;
+      _phase = PracticeClock(Duration(seconds: t[_runde].atmen))..start();
+    });
+  }
+
+  /// "Ich muss atmen": the hold ends early, the table goes on.
+  void _frueherAtmen() {
+    if (!_haeltGerade) return;
+    _naechsteRunde();
+  }
+
+  Future<void> _tabelleEnde() async {
+    _tabellenTicker?.cancel();
+    _tabellenTicker = null;
+    _audio.finish().ignore();
+    final seit = _tabelleSeit;
+    final sek = seit == null ? 0 : DateTime.now().difference(seit).inSeconds;
+    setState(() {
+      _tabelleFertig = true;
+      _phase = null;
+    });
+    final nachher = await frageStimmung(context, vorher: false);
+    if (sek >= 30) {
+      await SpiritPraxis.eintragen(
+        werkzeug: 'Atem anhalten',
+        minuten: (sek / 60).round().clamp(1, 120),
+        stimmungVorher: _vorher,
+        stimmungNachher: nachher,
+      );
+    }
+    if (mounted) setState(() => _nachher = nachher);
+  }
+
+  void _tabelleAbbrechen() {
+    if (_tabelle == null || _tabelleFertig) {
+      setState(() => _tabelle = null);
+      return;
+    }
+    _tabelleEnde();
   }
 
   Future<void> _loadRecords() async {
@@ -166,6 +304,7 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tabelle = _tabelle;
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bgDeep,
@@ -190,7 +329,19 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+            children: tabelle != null
+                ? _tabellenSeite(tabelle)
+                : [
+              const AtemWegweiser(aktuell: 'Atem anhalten'),
+              const SizedBox(height: 16),
+              WBTabs(
+                world: WBWorld.energie,
+                labels: const ['Frei', 'CO2-Tabelle', 'O2-Tabelle'],
+                selected: _art,
+                onSelected: _running ? (_) {} : (i) => setState(() => _art = i),
+              ),
+              const SizedBox(height: 16),
+              if (_art != 0) ..._tabellenAuswahl() else ...[
               const Text(
                 'Tief einatmen, dann tippen zum Starten. Erneut tippen, '
                 'sobald du Luft holen musst.',
@@ -308,6 +459,11 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
                     ),
                   ),
               ],
+              if (_loaded && _records.isNotEmpty && !_running) ...[
+                const SizedBox(height: 16),
+                _freiFuerDich(),
+              ],
+              ],
               const SizedBox(height: 16),
               Container(
                 padding: const EdgeInsets.all(14),
@@ -330,6 +486,240 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
         ),
       ),
     );
+  }
+
+  Widget _freiFuerDich() {
+    final letzte = _records.first.seconds;
+    final best = _bestSeconds;
+    final avg = _avgSeconds;
+    return SpiritForYou(
+      meaning: letzte >= best && _records.length > 1
+          ? 'Deine letzte Zeit, ${_fmt(letzte)}, ist deine Bestzeit. Dein '
+              'Körper hat sich an das Gefühl ohne Luft ein Stück gewöhnt.'
+          : 'Deine letzte Zeit war ${_fmt(letzte)}, dein Schnitt liegt bei '
+              '${_fmt(avg)}. Die Zahl schwankt mit Tagesform, Essen und Schlaf.',
+      today: best >= tabelleMindestBest
+          ? 'Probier statt immer längerer Versuche einmal die CO2-Tabelle: '
+              'acht ruhige Runden mit halber Bestzeit.'
+          : 'Übe heute drei ruhige Versuche mit zwei Minuten normalem Atmen '
+              'dazwischen. Nie im Wasser.',
+      question: 'Was hast du gespürt, kurz bevor du Luft holen musstest?',
+      source: 'Atem anhalten',
+    );
+  }
+
+  static const _sicher =
+      'Nur an Land, im Sitzen oder Liegen. Nie im oder am Wasser, nie in der '
+      'Badewanne, nie beim Autofahren. Höchstens eine Tabelle am Tag. Kein '
+      'Hyperventilieren vor dem Halten. Wird dir schwindlig, atme sofort '
+      'normal weiter.';
+
+  List<Widget> _tabellenAuswahl() {
+    final best = _bestSeconds;
+    final co2 = _art == 1;
+    const t = TextStyle(color: Colors.white70, fontSize: 14, height: 1.5);
+    if (best < tabelleMindestBest) {
+      return [
+        Text(
+            co2
+                ? 'Die CO2-Tabelle baut auf deiner Bestzeit auf. Miss zuerst '
+                    'unter „Frei“ ein paar ruhige Versuche.'
+                : 'Die O2-Tabelle baut auf deiner Bestzeit auf. Miss zuerst '
+                    'unter „Frei“ ein paar ruhige Versuche.',
+            style: t),
+        const SizedBox(height: 6),
+        Text(
+            'Nötig sind mindestens ${_fmt(tabelleMindestBest)}. Deine '
+            'Bestzeit: ${best > 0 ? _fmt(best) : 'noch keine'}.',
+            style: t),
+      ];
+    }
+    final tab = _gewaehlteTabelle;
+    return [
+      Text(
+          co2
+              ? 'Du hältst jedes Mal gleich lang, halb so lang wie deine '
+                  'Bestzeit. Die Pause zum Atmen davor wird jede Runde kürzer. '
+                  'So gewöhnst du dich an den Drang zu atmen.'
+              : 'Die Pause zum Atmen bleibt immer zwei Minuten. Das Halten '
+                  'wird jede Runde etwas länger, bis vier Fünftel deiner '
+                  'Bestzeit. So übst du längere Pausen.',
+          style: t),
+      const SizedBox(height: 6),
+      Text(
+          'Aus deiner Bestzeit ${_fmt(best)}. Dauer etwa '
+          '${(tabellenDauer(tab) / 60).round()} Minuten.',
+          style: t),
+      const SizedBox(height: 12),
+      Container(
+        padding: const EdgeInsets.all(12),
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
+          color: _surface,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: _cyan.withValues(alpha: 0.2)),
+        ),
+        child: Column(
+          children: [
+            const Row(children: [
+              Expanded(
+                  child: Text('Runde',
+                      style: TextStyle(color: Colors.white60, fontSize: 14))),
+              Expanded(
+                  child: Text('Atmen',
+                      style: TextStyle(color: Colors.white60, fontSize: 14))),
+              Expanded(
+                  child: Text('Halten',
+                      style: TextStyle(color: Colors.white60, fontSize: 14))),
+            ]),
+            for (var i = 0; i < tab.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Row(children: [
+                  Expanded(
+                      child: Text('${i + 1}',
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 15))),
+                  Expanded(
+                      child: Text(clockText(tab[i].atmen),
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 15))),
+                  Expanded(
+                      child: Text(clockText(tab[i].halten),
+                          style: const TextStyle(
+                              color: _cyan,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600))),
+                ]),
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
+      Container(
+        padding: const EdgeInsets.all(14),
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
+          color: const Color(0xFFFFB300).withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(10),
+          border:
+              Border.all(color: const Color(0xFFFFB300).withValues(alpha: 0.3)),
+        ),
+        child: const Text(_sicher,
+            style: TextStyle(color: Color(0xFFFFD08A), fontSize: 14, height: 1.5)),
+      ),
+      const SizedBox(height: 12),
+      ElevatedButton.icon(
+        onPressed: _tabelleStarten,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: _cyan,
+          foregroundColor: _bgDeep,
+          minimumSize: const Size(0, 52),
+        ),
+        icon: const Icon(Icons.play_arrow_rounded),
+        label: const Text('Ich sitze sicher. Tabelle starten',
+            style: TextStyle(fontWeight: FontWeight.w700)),
+      ),
+    ];
+  }
+
+  List<Widget> _tabellenSeite(List<AtemRunde> t) {
+    const text = TextStyle(color: Colors.white70, fontSize: 15, height: 1.5);
+    if (_tabelleFertig) {
+      final v = _vorher, n = _nachher;
+      return [
+        const Text('Tabelle geschafft',
+            style: TextStyle(
+                color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        Text(
+            '$_geschafft von ${t.length} Runden ganz gehalten. Eine kürzere '
+            'Runde ist kein Fehler: Du hast auf deinen Körper gehört.',
+            style: text),
+        if (v != null && n != null) ...[
+          const SizedBox(height: 6),
+          Text('Stimmung vorher: ${stimmungName(v)}. Jetzt: ${stimmungName(n)}.',
+              style: text),
+        ],
+        const SizedBox(height: 16),
+        SpiritForYou(
+          meaning: _geschafft == t.length
+              ? 'Du hast alle Runden geschafft. Beim nächsten Mal darf die '
+                  'Tabelle aus einer neuen Bestzeit entstehen.'
+              : 'Du hast $_geschafft Runden ganz gehalten. Bleib bei dieser '
+                  'Tabelle, bis alle Runden ruhig gehen.',
+          today: 'Mach heute keine zweite Tabelle. Atme stattdessen am Abend '
+              'fünf Minuten ruhig mit dem Atemmeister.',
+          question: 'In welcher Runde wurde es schwer, und wie hast du es '
+              'gemerkt?',
+          source: 'Atem anhalten',
+          tool: 'Atemmeister',
+          toolLabel: 'Zum Atemmeister',
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: _tabelleAbbrechen,
+          style: OutlinedButton.styleFrom(
+              foregroundColor: _cyan, minimumSize: const Size(0, 48)),
+          child: const Text('Zurück'),
+        ),
+      ];
+    }
+    final uhr = _phase;
+    final rest = uhr?.secondsLeft() ?? 0;
+    final r = t[_runde];
+    return [
+      Text('Runde ${_runde + 1} von ${t.length}',
+          style: const TextStyle(color: _cyan, fontSize: 15)),
+      const SizedBox(height: 6),
+      Text(_haeltGerade ? 'Halten' : 'Ruhig atmen',
+          style: const TextStyle(
+              color: Colors.white, fontSize: 24, fontWeight: FontWeight.w600)),
+      const SizedBox(height: 6),
+      Text(
+          _haeltGerade
+              ? 'Luft anhalten, Schultern locker. Musst du atmen, tippe unten.'
+              : 'Atme ruhig und normal, nicht tiefer als sonst. Danach '
+                  'atmest du ein und hältst ${clockText(r.halten)}.',
+          style: text),
+      const SizedBox(height: 24),
+      Center(
+        child: WBStoneBall(
+          size: 220,
+          color: _haeltGerade ? _cyan : Color.lerp(_cyan, Colors.black, 0.45)!,
+          child: Center(
+            child: Text(clockText(rest),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 48,
+                    fontWeight: FontWeight.w200,
+                    fontFeatures: [FontFeature.tabularFigures()])),
+          ),
+        ),
+      ),
+      const SizedBox(height: 24),
+      if (_haeltGerade)
+        ElevatedButton(
+          onPressed: _frueherAtmen,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: _cyan,
+            foregroundColor: _bgDeep,
+            minimumSize: const Size(0, 52),
+          ),
+          child: const Text('Ich muss atmen',
+              style: TextStyle(fontWeight: FontWeight.w700)),
+        ),
+      const SizedBox(height: 8),
+      TextButton(
+        onPressed: _tabelleAbbrechen,
+        style: TextButton.styleFrom(
+            foregroundColor: Colors.white70, minimumSize: const Size(0, 48)),
+        child: const Text('Tabelle beenden'),
+      ),
+      const SizedBox(height: 12),
+      const Text(_sicher,
+          style: TextStyle(color: Color(0xFFFFD08A), fontSize: 14, height: 1.5)),
+    ];
   }
 
   Widget _statCard(String label, String value, IconData icon) {

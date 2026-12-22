@@ -775,11 +775,10 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
     if (_journalController.text.isEmpty) return;
 
     final now = DateTime.now();
-    final dateValue = now.day + now.month + now.year;
-    final moodValue = GematriaEngine.calculateLatinGematria(_journalMood);
+    // Only the letters of the text count: A=1 to Z=26. Earlier versions
+    // added date and mood to it, which gave a number without meaning.
     final textValue =
         GematriaEngine.calculateLatinGematria(_journalController.text);
-    final totalVibration = dateValue + moodValue + textValue;
 
     final entry = {
       'id': DateTime.now().millisecondsSinceEpoch.toString(),
@@ -787,14 +786,24 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       'date': '${now.day}.${now.month}.${now.year}',
       'mood': _journalMood,
       'text': _journalController.text,
-      'dateValue': dateValue,
-      'moodValue': moodValue,
       'textValue': textValue,
-      'totalVibration': totalVibration,
+      // Old key, read by older versions: now the same honest value.
+      'totalVibration': textValue,
     };
 
     final box = await StorageService().getBox('gematria_journal');
     await box.put(entry['id'], entry);
+
+    try {
+      await SpiritTagebuch.eintragen(
+        werkzeug: 'Gematria',
+        titel: 'Gematria-Tagebuch, Buchstabenwert $textValue',
+        text: '${_getMoodEmoji(_journalMood)} ${entry['text']}',
+      );
+    } catch (e) {
+      // The entry is saved here already; the shared diary may come later.
+      if (kDebugMode) debugPrint('Gematria: Spirit-Tagebuch: $e');
+    }
 
     _journalController.clear();
     _loadJournalEntries();
@@ -825,15 +834,21 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
     }
   }
 
+  /// Letter value of the text. Old entries also stored a sum with date and
+  /// mood; that one is not shown any more.
+  int _eintragWert(Map<String, dynamic> entry) =>
+      ((entry['textValue'] ?? entry['totalVibration']) as num? ?? 0).toInt();
+
   Widget _journalForYou() {
     final value = _journalEntries.isEmpty
         ? 0
-        : (_journalEntries.first['totalVibration'] as num? ?? 0).toInt();
+        : _eintragWert(_journalEntries.first);
     final number = value > 0
         ? _digit(value)
         : spiritDayNumber(_profile, DateTime.now()) ?? _digit(_personalYear);
     final text = value > 0
-        ? 'Dein letzter Eintrag hat den Wert $value und die Grundzahl $number'
+        ? 'Die Buchstaben deines letzten Eintrags ergeben $value, die '
+            'Grundzahl ist $number'
         : 'Deine Zahl für heute ist die $number';
     return SpiritForYou(
       meaning: '$text. Sie steht für ${numberMeaning(number).theme}.',
@@ -852,7 +867,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
           const SizedBox(height: 12),
 
           Text(
-            'Schreib kurz auf, wie dein Tag war. Die App rechnet aus Datum, Stimmung und Text eine Zahl dazu.',
+            'Schreib kurz auf, wie dein Tag war. Die App zählt die Buchstaben deines Textes zusammen (A=1 bis Z=26), wie im Rechner. Datum und Stimmung zählen nicht mit. Der Eintrag steht auch in deinem Spirit-Tagebuch.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.7),
               fontSize: 14,
@@ -1075,7 +1090,7 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: Text(
-                                      '${entry['totalVibration']}',
+                                      'Wert ${_eintragWert(entry)}',
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 14,

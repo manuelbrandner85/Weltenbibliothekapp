@@ -1,33 +1,28 @@
 import 'package:weltenbibliothek/config/meldungsfarben.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
-import 'package:weltenbibliothek/services/spirit_store.dart';
-import 'package:weltenbibliothek/screens/energie/spirit_people_screen.dart';
-import 'package:weltenbibliothek/services/spirit_share.dart';
-import 'package:weltenbibliothek/services/spirit_people.dart';
-import 'package:weltenbibliothek/widgets/profile/birth_place_autocomplete.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/hd_coaching.dart';
 import '../../../data/spirit_tables.dart';
 
+import '../../../services/hd_karten.dart';
 import '../../../services/human_design_service.dart';
 import '../../../services/birth_chart_texts.dart';
-import '../../../services/storage_service.dart';
-import '../../../services/timezone_helper.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
-import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
 import '../../../widgets/restriction_gate.dart';
 // ─────────────────────────────────────────────────────────────────────────────
-// HumanDesignToolScreen – Tool 3
-//   Tab 0: Neu       (Geburtsdaten → Type/Profile/Authority/Centers/Gates)
-//   Tab 1: Verlauf   (gespeicherte HD-Charts)
-//   Tab 2: Lexikon   (Types, Authorities, Centers, 64 Gates)
+// HumanDesignToolScreen – everything around the body graph, which is the
+// only calculator (the second one, "Neu", moved into the body graph):
+//   Tab 0: Verlauf   (saved charts from human_design_charts and the old
+//                     body-graph saves in spirit_readings)
+//   Tab 1: Lexikon   (Types, Authorities, Centers, 64 Gates)
+//   Tab 2: Coaching
 // ─────────────────────────────────────────────────────────────────────────────
 
 const _kPrimary = Color(0xFF9E38FF); // Türkis
@@ -43,7 +38,7 @@ final _db = Supabase.instance.client;
 class HumanDesignToolScreen extends StatefulWidget {
   const HumanDesignToolScreen({super.key, this.initialTab = 0});
 
-  /// 0 Neu, 1 Verlauf, 2 Lexikon, 3 Coaching.
+  /// 0 Verlauf, 1 Lexikon, 2 Coaching.
   final int initialTab;
 
   @override
@@ -59,8 +54,8 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
   void initState() {
     super.initState();
     _tabs = TabController(
-      length: 4,
-      initialIndex: widget.initialTab,
+      length: 3,
+      initialIndex: widget.initialTab.clamp(0, 2),
       vsync: this,
     );
     _bgCtrl = AnimationController(
@@ -111,7 +106,6 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
           unselectedLabelColor: Colors.white54,
           isScrollable: true,
           tabs: const [
-            Tab(icon: Icon(Icons.auto_awesome), text: 'Neu'),
             Tab(icon: Icon(Icons.history), text: 'Verlauf'),
             Tab(icon: Icon(Icons.menu_book), text: 'Lexikon'),
             Tab(icon: Icon(Icons.fitness_center), text: 'Coaching'),
@@ -156,450 +150,9 @@ class _HumanDesignToolScreenState extends State<HumanDesignToolScreen>
         child: TabBarView(
           controller: _tabs,
           children: const [
-            _NewHdTab(),
             _HdHistoryTab(),
             _HdLexiconTab(),
             _HdCoachingTab(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _NewHdTab extends StatefulWidget {
-  const _NewHdTab();
-  @override
-  State<_NewHdTab> createState() => _NewHdTabState();
-}
-
-class _NewHdTabState extends State<_NewHdTab> {
-  final _labelCtrl = TextEditingController(text: 'Ich');
-  final _placeCtrl = TextEditingController();
-  // Leer = automatisch aus Geburtsort und Datum.
-  final _tzCtrl = TextEditingController();
-  String _profilePlace = '';
-  double? _profileLat;
-  double? _profileLng;
-  double? _storedOffset;
-
-  DateTime? _birthDate;
-  TimeOfDay? _birthTime;
-  bool _timeUnknown = false;
-  bool _saving = false;
-  bool _prefilled = false;
-
-  /// Data of another person stays on this device.
-  bool _fromPeople = false;
-
-  /// Counts prefills so that the place field shows the new place.
-  int _filled = 0;
-  HumanDesignResult? _result;
-
-  @override
-  void initState() {
-    super.initState();
-    _prefillFromProfile();
-  }
-
-  Future<void> _prefillFromProfile() async {
-    final p = (await StorageService().loadEnergieProfile())?.forCalculation;
-    if (p == null || !mounted) return;
-    setState(() {
-      _placeCtrl.text = p.birthPlace;
-      _birthDate = p.birthDate;
-      // ✨ v93: tz aus Profil (via Auto-Geocoding gesetzt)
-      _profilePlace = p.birthPlace;
-      _profileLat = p.birthLatitude;
-      _profileLng = p.birthLongitude;
-      _storedOffset = p.timezoneOffsetHours;
-      if (p.birthTime != null &&
-          p.birthTime!.contains(':') &&
-          !p.birthTimeUnknown) {
-        final parts = p.birthTime!.split(':');
-        final h = int.tryParse(parts[0]) ?? 12;
-        final m = int.tryParse(parts[1]) ?? 0;
-        _birthTime = TimeOfDay(hour: h, minute: m);
-      } else {
-        _timeUnknown = p.birthTimeUnknown || p.birthTime == null;
-      }
-      _labelCtrl.text = p.firstName.isNotEmpty ? p.firstName : 'Ich';
-      _prefilled = true;
-      _filled++;
-    });
-  }
-
-  @override
-  void dispose() {
-    _labelCtrl.dispose();
-    _placeCtrl.dispose();
-    _tzCtrl.dispose();
-    super.dispose();
-  }
-
-  void _usePerson(SpiritPerson p) {
-    if (p.istIch) {
-      setState(() {
-        _birthTime = null;
-        _timeUnknown = false;
-        _tzCtrl.clear();
-        _fromPeople = false;
-        _result = null;
-      });
-      _prefillFromProfile();
-      return;
-    }
-    setState(() {
-      _labelCtrl.text = p.fullName;
-      _birthDate = p.birthDate;
-      _birthTime = p.hour == null
-          ? null
-          : TimeOfDay(hour: p.hour!, minute: p.minute ?? 0);
-      _timeUnknown = p.hour == null;
-      _placeCtrl.text = p.place;
-      _profilePlace = p.place;
-      _profileLat = p.latitude;
-      _profileLng = p.longitude;
-      _tzCtrl.clear();
-      _storedOffset = null;
-      _prefilled = false;
-      _fromPeople = true;
-      _filled++;
-      _result = null;
-    });
-  }
-
-  Future<void> _pickDate() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _birthDate ?? DateTime(1990),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-      builder: (_, c) => Theme(
-        data: ThemeData.dark().copyWith(
-          colorScheme: const ColorScheme.dark(primary: _kTeal),
-        ),
-        child: c!,
-      ),
-    );
-    if (picked == null) return;
-    setState(() {
-      _birthDate = picked;
-      _result = null;
-    });
-  }
-
-  Future<void> _pickTime() async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: _birthTime ?? const TimeOfDay(hour: 12, minute: 0),
-      builder: (_, c) => Theme(
-        data: ThemeData.dark().copyWith(
-          colorScheme: const ColorScheme.dark(primary: _kTeal),
-        ),
-        child: c!,
-      ),
-    );
-    if (picked == null) return;
-    setState(() {
-      _birthTime = picked;
-      _result = null;
-    });
-  }
-
-  String get _dateText =>
-      '${_birthDate!.day}.${_birthDate!.month}.${_birthDate!.year}';
-
-  DateTime get _birthLocal {
-    final t = _timeUnknown ? null : _birthTime;
-    final d = _birthDate!;
-    return DateTime(
-      d.year,
-      d.month,
-      d.day,
-      t?.hour ?? 12,
-      t?.minute ?? 0,
-    );
-  }
-
-  double get _offsetHours {
-    final typed = double.tryParse(_tzCtrl.text.trim().replaceAll(',', '.'));
-    if (typed != null) return typed;
-    // Die Koordinaten gehören zum Ort aus dem Profil. Bei einem anderen Ort
-    // gilt deutsche Zeit, bis eine Zeitzone eingetragen wird.
-    final own = _placeCtrl.text.trim() == _profilePlace.trim();
-    return TimezoneHelper.birthOffsetHours(
-      local: _birthLocal,
-      latitude: own ? _profileLat : null,
-      longitude: own ? _profileLng : null,
-      storedOffsetHours: own ? _storedOffset : null,
-    );
-  }
-
-  void _compute() {
-    final l = _birthLocal;
-    final utc = DateTime.utc(l.year, l.month, l.day, l.hour, l.minute)
-        .subtract(Duration(minutes: (_offsetHours * 60).round()));
-    final r = HumanDesign.compute(birthDateUtc: utc);
-    setState(() => _result = r);
-  }
-
-  Future<void> _save() async {
-    if (_result == null) return;
-    setState(() => _saving = true);
-    try {
-      final tz = _offsetHours;
-      final r = _result!;
-      final row = {
-        'label': _labelCtrl.text.trim().isEmpty
-            ? 'HD-Chart'
-            : _labelCtrl.text.trim(),
-        'birth_date': _birthLocal.toIso8601String().substring(0, 10),
-        'birth_time': (_timeUnknown || _birthTime == null)
-            ? null
-            : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}:00',
-        'birth_time_unknown': _timeUnknown,
-        'birth_place':
-            _placeCtrl.text.trim().isEmpty ? null : _placeCtrl.text.trim(),
-        'timezone_offset_hours': tz,
-        'type': r.type,
-        'authority': r.authority,
-        'strategy': r.strategy,
-        'profile': r.profile,
-        'defined_gates': r.definedGates.toList()..sort(),
-        'defined_centers': r.definedCenters.toList(),
-        'computation': r.computation,
-      };
-      await SpiritStore.of('human_design_charts')
-          .insert(row, onlyHere: _fromPeople);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Karte gespeichert.'),
-          backgroundColor: _kTeal,
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Etwas ist schiefgelaufen. Bitte erneut versuchen.'),
-          backgroundColor: meldungFehler,
-        ),
-      );
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        SpiritPersonButton(onPicked: _usePerson),
-        _section('Person / Titel'),
-        _textField(_labelCtrl, 'z. B. Ich'),
-        const SizedBox(height: 20),
-        _section('Geburtsdatum'),
-        _pickerTile(
-          icon: Icons.calendar_today,
-          label: _birthDate == null ? 'Geburtsdatum wählen' : _dateText,
-          onTap: _pickDate,
-        ),
-        const SizedBox(height: 12),
-        _section('Geburtszeit (für präzises Profil)'),
-        _pickerTile(
-          icon: Icons.schedule,
-          label: _timeUnknown
-              ? 'Zeit unbekannt'
-              : (_birthTime == null
-                  ? 'Zeit wählen'
-                  : '${_birthTime!.hour.toString().padLeft(2, "0")}:${_birthTime!.minute.toString().padLeft(2, "0")}'),
-          onTap: _timeUnknown ? null : _pickTime,
-        ),
-        CheckboxListTile(
-          value: _timeUnknown,
-          onChanged: (v) => setState(() {
-            _timeUnknown = v ?? false;
-            _result = null;
-          }),
-          title: const Text(
-            'Zeit unbekannt',
-            style: TextStyle(color: Colors.white70),
-          ),
-          checkColor: Colors.white,
-          activeColor: _kTeal,
-          contentPadding: EdgeInsets.zero,
-          controlAffinity: ListTileControlAffinity.leading,
-        ),
-        _section(
-          _prefilled ? 'Ort + Zeitzone (aus deinem Profil)' : 'Ort + Zeitzone',
-        ),
-        BirthPlaceAutocomplete(
-          key: ValueKey(_filled),
-          accentColor: _kTeal,
-          hintText: 'Stadt eintippen und auswählen',
-          initialPlace: _placeCtrl.text,
-          onSelected: (place, lat, lng) {
-            // Leaving the field unchanged keeps the known position.
-            if (lat == null && place.trim() == _placeCtrl.text.trim()) return;
-            _placeCtrl.text = place;
-            _storedOffset = null;
-            _profilePlace = place;
-            _profileLat = lat;
-            _profileLng = lng;
-          },
-        ),
-        const SizedBox(height: 8),
-        _textField(
-            _tzCtrl, 'Zeitzone: leer = automatisch (sonst z. B. 1 oder 2)'),
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            Expanded(
-              child: ElevatedButton.icon(
-                onPressed: _birthDate == null ? null : _compute,
-                icon: const Icon(Icons.auto_awesome),
-                label: const Text('Berechnen'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _kTeal,
-                  foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: ElevatedButton.icon(
-                onPressed: (_result == null || _saving) ? null : _save,
-                icon: _saving
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Icon(Icons.save),
-                label: const Text('Speichern'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _kCardBg,
-                  foregroundColor: Colors.white,
-                  side: const BorderSide(color: _kBorder),
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        if (_result != null) ...[
-          _HdResultCard(result: _result!),
-          const SizedBox(height: 12),
-          RechenwegBox(
-            tool: 'Human Design',
-            ueberlieferung: 'human_design',
-            accent: const Color(0xFFBB85FF),
-            merken: !_fromPeople,
-            schritte: [
-              RechenSchritt('Typ', _result!.type,
-                  rechnung: 'Zwei Zeitpunkte werden berechnet: deine Geburt '
-                      'und der Moment, als die Sonne 88 Grad früher stand '
-                      '(etwa drei Monate vorher). Die Stände von Sonne, Mond '
-                      'und Planeten fallen in 64 Tore. Zwei Tore an beiden '
-                      'Enden ergeben einen Kanal, Kanäle färben Zentren. '
-                      'Welche Zentren gefärbt sind, bestimmt den Typ. '
-                      'Gefärbt sind bei dir: '
-                      '${_result!.definedCenters.isEmpty ? 'keine' : _result!.definedCenters.join(', ')}.'),
-              RechenSchritt('Strategie', _result!.strategy, merken: false),
-              RechenSchritt('Autorität', _result!.authority, merken: false),
-              RechenSchritt('Profil', _result!.profile,
-                  rechnung: 'Linie der bewussten Sonne / Linie der '
-                      'unbewussten Sonne.',
-                  merken: false),
-            ],
-          ),
-          SpiritForYou(
-            meaning: hdMeaning(_result!.type, _result!.authority),
-            today: hdStep(_result!.type),
-            question: hdQuestion,
-            source: 'Human Design',
-          ),
-          SpiritPdfButton(
-            title: 'Human Design ${_labelCtrl.text.trim()}',
-            subtitle: '$_dateText ${_placeCtrl.text}',
-            sections: () => humanDesignSections(_result!),
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _section(String s) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(
-          s,
-          style: const TextStyle(
-            color: _kTeal,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.3,
-          ),
-        ),
-      );
-
-  Widget _textField(TextEditingController c, String hint) {
-    return TextField(
-      controller: c,
-      style: const TextStyle(color: Colors.white),
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white60),
-        filled: true,
-        fillColor: const Color(0x66000000),
-        enabledBorder: WBInsetBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: _kBorder),
-        ),
-        focusedBorder: WBInsetBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: _kTeal),
-        ),
-      ),
-    );
-  }
-
-  Widget _pickerTile({
-    required IconData icon,
-    required String label,
-    VoidCallback? onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        decoration: WBBoxDecoration(
-          world: WBWorld.energie,
-          color: _kCardBg,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: _kBorder),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: _kTeal, size: 20),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  color: onTap == null ? Colors.white38 : Colors.white,
-                ),
-              ),
-            ),
-            if (onTap != null)
-              const Icon(Icons.chevron_right, color: Colors.white54),
           ],
         ),
       ),
@@ -611,9 +164,11 @@ class _NewHdTabState extends State<_NewHdTab> {
 // Ergebnis-Card: Type / Profile / Authority / Strategy + Centers + Gates
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _HdResultCard extends StatelessWidget {
+/// Type, profile, authority, strategy, centers and the activations of both
+/// moments. Used by the body graph, the only calculator.
+class HdAktivierungsKarte extends StatelessWidget {
   final HumanDesignResult result;
-  const _HdResultCard({required this.result});
+  const HdAktivierungsKarte({super.key, required this.result});
 
   @override
   Widget build(BuildContext context) {
@@ -833,19 +388,17 @@ class _HdHistoryTabState extends State<_HdHistoryTab> {
     _future = _load();
   }
 
-  Future<List<Map<String, dynamic>>> _load() async {
-    final res = await SpiritStore.of('human_design_charts').rows();
-    return res;
-  }
+  /// Both places where charts were ever saved.
+  Future<List<Map<String, dynamic>>> _load() => hdKartenLaden();
 
   Future<void> _refresh() async {
     setState(() => _future = _load());
     await _future;
   }
 
-  Future<void> _delete(String id) async {
+  Future<void> _delete(Map<String, dynamic> karte) async {
     try {
-      await SpiritStore.of('human_design_charts').delete(id);
+      await hdKarteLoeschen(karte);
       await _refresh();
     } catch (e) {
       if (!mounted) return;
@@ -892,7 +445,8 @@ class _HdHistoryTabState extends State<_HdHistoryTab> {
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 32),
                     child: WBEmptyText(
-                      'Noch keine Karten gespeichert.\nGehe zu "Neu", um dein Design zu berechnen.',
+                      'Noch keine Karten gespeichert.\nBerechne deine Karte '
+                      'im Körpergraph und tippe oben auf das Lesezeichen.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white54),
                     ),
@@ -906,7 +460,7 @@ class _HdHistoryTabState extends State<_HdHistoryTab> {
             itemCount: items.length,
             itemBuilder: (_, i) => _HdHistoryCard(
               data: items[i],
-              onDelete: () => _delete(items[i]['id'] as String),
+              onDelete: () => _delete(items[i]),
             ),
           );
         },
@@ -963,7 +517,9 @@ class _HdHistoryCard extends StatelessWidget {
               ],
             ),
             Text(
-              date,
+              data['_quelle'] == hdQuelleDeutungen
+                  ? '$date · früher im Körpergraph gespeichert'
+                  : date,
               style: const TextStyle(color: Colors.white54, fontSize: 14),
             ),
             const SizedBox(height: 10),

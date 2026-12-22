@@ -21,7 +21,10 @@ import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class MyCrystalsScreen extends StatefulWidget {
-  const MyCrystalsScreen({super.key});
+  const MyCrystalsScreen({super.key, this.eingebettet = false});
+
+  /// Inside the tabs of "Kristalle": without its own title bar.
+  final bool eingebettet;
 
   @override
   State<MyCrystalsScreen> createState() => _MyCrystalsScreenState();
@@ -78,8 +81,10 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),
-      extendBodyBehindAppBar: true,
-      appBar: WBGlassAppBar(
+      extendBodyBehindAppBar: !widget.eingebettet,
+      appBar: widget.eingebettet
+          ? null
+          : WBGlassAppBar(
         title: 'Meine Kristalle',
         world: WBWorld.energie,
         actions: [
@@ -101,7 +106,8 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
                 : _mine.isEmpty
                     ? _empty()
                     : ListView(
-                        padding: const EdgeInsets.fromLTRB(20, 60, 20, 24),
+                        padding: EdgeInsets.fromLTRB(
+                            20, widget.eingebettet ? 12 : 60, 20, 24),
                         children: [
                           ..._today(),
                           const SizedBox(height: 14),

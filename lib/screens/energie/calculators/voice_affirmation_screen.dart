@@ -26,7 +26,10 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class VoiceAffirmationScreen extends StatefulWidget {
-  const VoiceAffirmationScreen({super.key});
+  const VoiceAffirmationScreen({super.key, this.vorlagen = const []});
+
+  /// Sentences from the Affirmations-Studio to read out while recording.
+  final List<String> vorlagen;
 
   @override
   State<VoiceAffirmationScreen> createState() => _VoiceAffirmationScreenState();
@@ -49,6 +52,13 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
 
   List<_Affirmation> _affirmations = [];
   bool _loading = true;
+
+  /// The sentence from [VoiceAffirmationScreen.vorlagen] shown now.
+  int _vorlage = 0;
+
+  String? get _vorlageText => widget.vorlagen.isEmpty
+      ? null
+      : widget.vorlagen[_vorlage.clamp(0, widget.vorlagen.length - 1)];
 
   @override
   void initState() {
@@ -172,12 +182,17 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
           createdAt: DateTime.now(),
         ));
     _currentRecordingPath = null;
-    if (mounted) setState(() {});
+    if (mounted) {
+      setState(() {
+        // The next sentence is ready to be recorded.
+        if (_vorlage < widget.vorlagen.length - 1) _vorlage++;
+      });
+    }
     await _save();
   }
 
   Future<String?> _askTitle() async {
-    final ctrl = TextEditingController();
+    final ctrl = TextEditingController(text: _vorlageText ?? '');
     return showDialog<String>(
       context: context,
       builder: (_) => WBAlertDialog(
@@ -420,6 +435,47 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (_vorlageText case final satz?) ...[
+            Row(
+              children: [
+                IconButton(
+                  tooltip: 'Satz davor',
+                  onPressed: _recording || _vorlage == 0
+                      ? null
+                      : () => setState(() => _vorlage--),
+                  icon: const Icon(Icons.chevron_left, color: Colors.white70),
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Text(
+                          'Zum Einsprechen, Satz ${_vorlage + 1} von '
+                          '${widget.vorlagen.length}',
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 14)),
+                      const SizedBox(height: 4),
+                      Text(satz,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              height: 1.4,
+                              fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Nächster Satz',
+                  onPressed: _recording ||
+                          _vorlage >= widget.vorlagen.length - 1
+                      ? null
+                      : () => setState(() => _vorlage++),
+                  icon: const Icon(Icons.chevron_right, color: Colors.white70),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+          ],
           if (_recording)
             Text('Aufnahme · ${_recordDuration.inSeconds}s / 60s',
                 style: const TextStyle(

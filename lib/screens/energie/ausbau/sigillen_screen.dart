@@ -18,6 +18,8 @@ import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_remote_picture.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../erinnerungen_screen.dart';
+import '../wuensche_rueckblick_screen.dart';
 import 'sigillen_bild_screen.dart';
 import 'sigillen_ritual_screen.dart';
 
@@ -176,6 +178,14 @@ class _SigillenScreenState extends State<SigillenScreen> {
             trailing:
                 const Icon(Icons.chevron_right_rounded, color: Colors.white54),
             onTap: () => openSpiritTool?.call(context, 'Binderune'),
+          ),
+          const WuenscheRueckblickLink(),
+          TextButton(
+            style: TextButton.styleFrom(
+                foregroundColor: geburtAkzent, minimumSize: const Size(0, 48)),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const ErinnerungenScreen())),
+            child: const Text('An das Ende der Ruhezeit erinnern lassen'),
           ),
           const SizedBox(height: 10),
           const OffenHinweis(

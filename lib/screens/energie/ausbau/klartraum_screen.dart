@@ -18,12 +18,16 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'fruehere_leben_teile_screen.dart';
 import 'klartraum_erinnerung_screen.dart';
+import 'klartraum_hinweis.dart';
 import 'klartraum_morgen_screen.dart';
 import 'klartraum_statistik_screen.dart';
 import 'klartraum_tag_screen.dart';
 
 class KlartraumScreen extends StatefulWidget {
-  const KlartraumScreen({super.key});
+  const KlartraumScreen({super.key, this.eingebettet = false});
+
+  /// Shown as a tab inside the dream interpretation, without its own bar.
+  final bool eingebettet;
 
   @override
   State<KlartraumScreen> createState() => _KlartraumScreenState();
@@ -78,11 +82,9 @@ class _KlartraumScreenState extends State<KlartraumScreen> {
     final heuteNacht = _naechte.any((n) => n.tag == klartraumTagKey(jetzt));
     return RestrictionGate(
       scope: 'spirit_tools',
-      page: true,
-      child: WBSubPage(
-        world: WBWorld.energie,
-        title: 'Klartraum-Schule',
-        children: [
+      page: !widget.eingebettet,
+      child: _seite(
+        [
           const KopfFoto('energie/klartraum/kopf.webp',
               'Schlafzimmer in der Morgendämmerung, Heft und Stift am Bett'),
           const SizedBox(height: 16),
@@ -153,12 +155,13 @@ class _KlartraumScreenState extends State<KlartraumScreen> {
                 : 'Dein Handy fragt dich tagsüber zu deinen Zeiten.',
             onTap: () => _geh(const KlartraumErinnerungScreen()),
           ),
-          TeilZeile(
-            icon: Icons.menu_book,
-            titel: 'Dein Traumtagebuch',
-            text: 'Alle Träume lesen und deuten lassen',
-            onTap: () => openSpiritTool?.call(context, 'Traumdeutung'),
-          ),
+          if (!widget.eingebettet)
+            TeilZeile(
+              icon: Icons.menu_book,
+              titel: 'Dein Traumtagebuch',
+              text: 'Alle Träume lesen und deuten lassen',
+              onTap: () => openSpiritTool?.call(context, 'Traumdeutung'),
+            ),
           const WissenTitel('Techniken für die Nacht'),
           for (final t in klartraumTechniken)
             TeilZeile(
@@ -192,11 +195,25 @@ class _KlartraumScreenState extends State<KlartraumScreen> {
           const OffenHinweis(
               'Guter Schlaf geht vor. Nach einer Psychose oder wenn du Traum und '
               'Wirklichkeit öfter nicht trennen kannst, lass die Techniken bitte '
-              'weg. Dein Protokoll liegt nur auf diesem Handy.'),
+              'weg.'),
+          const SizedBox(height: 10),
+          const Text(klartraumSpeicherHinweis, style: geburtKlein),
         ],
       ),
     );
   }
+
+  Widget _seite(List<Widget> children) => widget.eingebettet
+      ? ListView(
+          padding: EdgeInsets.fromLTRB(
+              16, 12, 16, 32 + MediaQuery.paddingOf(context).bottom),
+          children: children,
+        )
+      : WBSubPage(
+          world: WBWorld.energie,
+          title: 'Klartraum-Schule',
+          children: children,
+        );
 
   Widget _tagZeile(int tag, int offen) {
     final frei = tag <= offen;

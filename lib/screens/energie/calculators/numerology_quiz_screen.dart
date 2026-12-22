@@ -1,43 +1,45 @@
-// Numerologie-Quiz mit 30 Fragen in 3 Schwierigkeitsleveln.
-// 5/10/20 XP pro Frage. Korrekte Antworten via NumerologyEngine berechnet
-// (Level 3) -- nie hardgecoded.
+// Numerologie-Quiz: drei Stufen mit je 10 Fragen und eine Stufe mit Fragen
+// zu den eigenen Zahlen. Antworten werden jedes Mal neu gemischt, falsch
+// beantwortete Fragen kommen in der nächsten Runde zuerst wieder.
+// 5/10/20 XP pro Frage. Rechenfragen rechnet die NumerologyEngine aus.
 
+import 'dart:math';
+
+import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../models/energie_profile.dart';
 import '../../../services/achievement_service.dart';
 import '../../../services/activity_log_service.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/spirit_calculations/numerology_quiz_logik.dart';
+import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/spirit_for_you.dart';
-import '../../../theme/wb_cinematic_tokens.dart';
 import 'shared_calc_bg.dart';
 import '../../../widgets/restriction_gate.dart';
 
-enum _QuizLevel { grundlagen, fortgeschritten, experte }
+enum _QuizLevel { grundlagen, fortgeschritten, experte, meineZahlen }
 
-class _QuizQuestion {
-  final String question;
-  final List<String> options;
-  final int correctIndex;
-  final String explanation;
-
-  const _QuizQuestion({
-    required this.question,
-    required this.options,
-    required this.correctIndex,
-    required this.explanation,
-  });
-}
+/// SharedPreferences key: ids of questions answered wrong.
+const _falschKey = 'numerology_quiz_falsch_v1';
 
 class NumerologyQuizScreen extends StatefulWidget {
-  const NumerologyQuizScreen({super.key});
+  const NumerologyQuizScreen({super.key, this.profil, this.zufall});
+
+  /// For pictures and tests; otherwise the profile is loaded.
+  final EnergieProfile? profil;
+
+  /// For tests: a fixed order of answers.
+  final Random? zufall;
 
   @override
   State<NumerologyQuizScreen> createState() => _NumerologyQuizScreenState();
@@ -53,32 +55,83 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   bool _finished = false;
 
   /// First question answered wrong: that is what the user can learn.
-  _QuizQuestion? _missed;
+  QuizFrage? _missed;
 
-  late List<_QuizQuestion> _questions;
+  late final Random _zufall = widget.zufall ?? Random();
+  EnergieProfile? _profil;
+
+  /// Questions answered wrong in earlier rounds, kept on this phone.
+  Set<String> _falsch = {};
+
+  late List<QuizFrage> _questions;
 
   @override
   void initState() {
     super.initState();
-    _questions = _buildQuestions(_level);
+    _profil = widget.profil;
+    _questions = _neu(_level);
     StreakTrackingService().trackToolUsage('numerology_quiz');
+    _laden();
   }
+
+  Future<void> _laden() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final falsch = (prefs.getStringList(_falschKey) ?? const []).toSet();
+      final profil = widget.profil ??
+          (await StorageService().loadEnergieProfile())?.forCalculation;
+      if (!mounted) return;
+      setState(() {
+        _falsch = falsch;
+        _profil = profil;
+        // Only reorder before the first answer, never in the middle of a round.
+        if (_index == 0 && !_revealed) _questions = _neu(_level);
+      });
+    } catch (e) {
+      // Without saved data the quiz simply starts in its normal order.
+      debugPrint('Numerologie-Quiz: $e');
+    }
+  }
+
+  Future<void> _merken(String id, bool richtig) async {
+    _falsch = merkeAntwort(_falsch, id, richtig);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_falschKey, _falsch.toList());
+    } catch (e) {
+      debugPrint('Numerologie-Quiz: $e');
+    }
+  }
+
+  List<QuizFrage> _neu(_QuizLevel level) =>
+      wiederholungZuerst(_buildQuestions(level, _zufall, _profil), _falsch);
+
+  /// Questions of this round that were answered wrong before.
+  int get _wiederholungen =>
+      _questions.where((q) => _falsch.contains(q.id)).length;
 
   int get _xpPerQuestion => switch (_level) {
         _QuizLevel.grundlagen => 5,
         _QuizLevel.fortgeschritten => 10,
         _QuizLevel.experte => 20,
+        _QuizLevel.meineZahlen => 10,
       };
 
   String get _levelLabel => switch (_level) {
         _QuizLevel.grundlagen => 'Grundlagen',
         _QuizLevel.fortgeschritten => 'Fortgeschritten',
         _QuizLevel.experte => 'Experte',
+        _QuizLevel.meineZahlen => 'Meine Zahlen',
       };
+
+  /// Seven of ten, or the same share of a shorter round.
+  int get _bestehen => (_questions.length * 0.7).ceil();
 
   void _pick(int i) {
     if (_revealed) return;
-    final correct = i == _questions[_index].correctIndex;
+    final q = _questions[_index];
+    final correct = i == q.richtig;
+    _merken(q.id, correct);
     setState(() {
       _selected = i;
       _revealed = true;
@@ -86,7 +139,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
         _score++;
         _xp += _xpPerQuestion;
       } else {
-        _missed ??= _questions[_index];
+        _missed ??= q;
       }
     });
     // Echtzeit-Tagging: jede Antwort -> ActivityLog (XP serverseitig).
@@ -111,7 +164,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   }
 
   Future<void> _grantAchievements() async {
-    final passed = _score >= 7;
+    final passed = _score >= _bestehen;
     final allRight = _score == _questions.length;
     final svc = AchievementService();
     if (passed) {
@@ -128,6 +181,8 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
             await svc.incrementProgress('numerology_quiz_guru');
           }
           break;
+        case _QuizLevel.meineZahlen:
+          break;
       }
     }
   }
@@ -135,7 +190,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   void _switchLevel(_QuizLevel l) {
     setState(() {
       _level = l;
-      _questions = _buildQuestions(l);
+      _questions = _neu(l);
       _index = 0;
       _score = 0;
       _xp = 0;
@@ -219,10 +274,14 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
             children: [
-              _questionCard(q.question),
+              if (_index == 0 && _wiederholungen > 0) ...[
+                _wiederholungHinweis(),
+                const SizedBox(height: 10),
+              ],
+              _questionCard(q.frage),
               const SizedBox(height: 14),
-              ...List.generate(q.options.length, (i) {
-                final isCorrect = i == q.correctIndex;
+              ...List.generate(q.antworten.length, (i) {
+                final isCorrect = i == q.richtig;
                 final isSelected = _selected == i;
                 Color border = Colors.white.withValues(alpha: 0.08);
                 Color bg = Colors.white.withValues(alpha: 0.05);
@@ -271,7 +330,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              q.options[i],
+                              q.antworten[i],
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 14,
@@ -292,7 +351,7 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
               }),
               if (_revealed) ...[
                 const SizedBox(height: 10),
-                _explanationCard(q.explanation),
+                _explanationCard(q.erklaerung),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
@@ -330,9 +389,10 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
         children: _QuizLevel.values.map((l) {
           final sel = l == _level;
           final label = switch (l) {
-            _QuizLevel.grundlagen => 'Grundlagen · 5 XP',
-            _QuizLevel.fortgeschritten => 'Fortgeschritten · 10 XP',
-            _QuizLevel.experte => 'Experte · 20 XP',
+            _QuizLevel.grundlagen => 'Grundlagen\n5 XP',
+            _QuizLevel.fortgeschritten => 'Fortgeschritten\n10 XP',
+            _QuizLevel.experte => 'Experte\n20 XP',
+            _QuizLevel.meineZahlen => 'Meine Zahlen\n10 XP',
           };
           return Expanded(
             child: Padding(
@@ -358,9 +418,11 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
                   child: Text(
                     label,
                     textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: sel ? Colors.white : Colors.white60,
-                      fontSize: 14,
+                      fontSize: 13,
                       fontWeight: sel ? FontWeight.w800 : FontWeight.w500,
                     ),
                   ),
@@ -372,6 +434,32 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
       ),
     );
   }
+
+  Widget _wiederholungHinweis() => Container(
+        padding: const EdgeInsets.all(12),
+        decoration: WBBoxDecoration(
+          world: WBWorld.energie,
+          color: const Color(0xFFEBBE3A).withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+              color: const Color(0xFFEBBE3A).withValues(alpha: 0.45)),
+        ),
+        child: Row(children: [
+          const Icon(Icons.replay_rounded, color: Color(0xFFEBBE3A), size: 18),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              _wiederholungen == 1
+                  ? 'Die erste Frage hattest du beim letzten Mal falsch. '
+                      'Jetzt kommt sie noch einmal.'
+                  : 'Die ersten $_wiederholungen Fragen hattest du beim '
+                      'letzten Mal falsch. Jetzt kommen sie noch einmal.',
+              style: const TextStyle(
+                  color: Colors.white, fontSize: 14, height: 1.4),
+            ),
+          ),
+        ]),
+      );
 
   Widget _questionCard(String text) {
     return ClipRRect(
@@ -431,12 +519,14 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
   Widget _buildResults() {
     final total = _questions.length;
     final pct = _score / total;
-    final passed = _score >= 7;
+    final passed = _score >= _bestehen;
     final medal = switch (_level) {
       _QuizLevel.grundlagen => passed ? '🥉 Lehrling' : 'noch nicht bestanden',
       _QuizLevel.fortgeschritten =>
         passed ? '🥈 Geselle' : 'noch nicht bestanden',
       _QuizLevel.experte => passed ? '🥇 Meister' : 'noch nicht bestanden',
+      _QuizLevel.meineZahlen =>
+        passed ? 'Du kennst deine Zahlen' : 'noch nicht bestanden',
     };
     final allRight = _score == total;
     return ListView(
@@ -477,7 +567,8 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
           meaning: _missed == null
               ? 'Alles richtig. Du kannst Zahlen jetzt selbst deuten.'
               : 'Das nimmst du mit: '
-                  '${_missed!.explanation.replaceAll('--', '–')}',
+                  '${_missed!.erklaerung.replaceAll('--', '–')} '
+                  'Diese Frage kommt in der nächsten Runde wieder.',
           today: switch (_level) {
             _QuizLevel.grundlagen =>
               'Rechne die Lebenszahl eines Menschen aus, den du magst: '
@@ -490,6 +581,9 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
             _QuizLevel.experte =>
               'Erklär heute jemandem in zwei Sätzen, wie die Lebenszahl '
                   'entsteht. So merkst du sie dir am besten.',
+            _QuizLevel.meineZahlen =>
+              'Schreib deine Lebenszahl und dein persönliches Jahr auf einen '
+                  'Zettel und lies abends nach, was sie bedeuten.',
           },
           tool: 'Numerologie',
           toolLabel: 'Meine Zahlen ansehen',
@@ -561,230 +655,273 @@ class _NumerologyQuizScreenState extends State<NumerologyQuizScreen> {
 }
 
 // ══════════════════════════════════════════════════════════════════════
-// QUESTIONS -- Level 3 nutzt echte Engine-Berechnungen.
+// QUESTIONS -- Antworten werden jede Runde neu gemischt. Rechenfragen
+// rechnet die Engine, die falschen Zahlen kommen zufällig aus allen
+// möglichen Ergebnissen.
 // ══════════════════════════════════════════════════════════════════════
 
-List<_QuizQuestion> _buildQuestions(_QuizLevel level) {
+List<QuizFrage> _buildQuestions(
+    _QuizLevel level, Random zufall, EnergieProfile? profil) {
   switch (level) {
     case _QuizLevel.grundlagen:
-      return _grundlagenFragen;
+      return [for (final q in _grundlagenFragen) q.gemischt(zufall)];
     case _QuizLevel.fortgeschritten:
-      return _fortgeschrittenFragen;
+      return [for (final q in _fortgeschrittenFragen) q.gemischt(zufall)];
     case _QuizLevel.experte:
-      return _expertenFragen();
+      return _expertenFragen(zufall);
+    case _QuizLevel.meineZahlen:
+      if (profil == null) return [_ohneProfil];
+      return eigeneFragen(
+        geburt: profil.birthDate,
+        vorname: profil.firstName,
+        nachname: profil.lastName,
+        heute: DateTime.now(),
+        zufall: zufall,
+      );
   }
 }
 
-const _grundlagenFragen = <_QuizQuestion>[
-  _QuizQuestion(
-    question: 'Wie berechnet man die Lebenszahl?',
-    options: [
+/// Shown while there is no profile: still a fair question.
+const _ohneProfil = QuizFrage(
+  id: 'eigen_ohne_profil',
+  frage: 'Für Fragen zu deinen eigenen Zahlen brauchen wir dein Geburtsdatum '
+      'und deinen Namen im Energie-Profil. Woraus entsteht die Lebenszahl?',
+  antworten: [
+    'Aus dem Geburtsdatum',
+    'Aus dem Vornamen',
+    'Aus der Hausnummer',
+    'Aus dem Sternzeichen',
+  ],
+  richtig: 0,
+  erklaerung: 'Die Lebenszahl kommt nur aus dem Geburtsdatum. Leg dein Profil '
+      'an, dann rechnet das Quiz mit deinen echten Zahlen.',
+);
+
+const _grundlagenFragen = <QuizFrage>[
+  QuizFrage(
+    id: 'g_lebenszahl',
+    frage: 'Wie berechnet man die Lebenszahl?',
+    antworten: [
       'Alle Buchstaben des Namens addieren',
       'Geburtsdatum auf eine Ziffer reduzieren',
       'Geburtsmonat mal Geburtstag',
       'Quersumme des Geburtsjahres',
     ],
-    correctIndex: 1,
-    explanation:
+    richtig: 1,
+    erklaerung:
         'Die Lebenszahl entsteht durch das Reduzieren des vollständigen Geburtsdatums (Tag + Monat + Jahr) auf eine einzelne Ziffer.',
   ),
-  _QuizQuestion(
-    question: 'Welche Zahlen sind Meisterzahlen?',
-    options: ['10, 20, 30', '11, 22, 33', '7, 13, 21', '1, 2, 3'],
-    correctIndex: 1,
-    explanation:
-        'Die Meisterzahlen 11, 22 und 33 werden nicht weiter reduziert -- sie tragen besondere spirituelle Aufgaben.',
+  QuizFrage(
+    id: 'g_meister',
+    frage: 'Welche Zahlen sind Meisterzahlen?',
+    antworten: ['10, 20, 30', '11, 22, 33', '7, 13, 21', '1, 2, 3'],
+    richtig: 1,
+    erklaerung:
+        'Die Meisterzahlen 11, 22 und 33 werden nicht weiter reduziert. In der Numerologie gelten sie als verstärkte Zahlen.',
   ),
-  _QuizQuestion(
-    question: 'Was zeigt die Seelenzahl?',
-    options: [
+  QuizFrage(
+    id: 'g_seele',
+    frage: 'Was zeigt die Seelenzahl?',
+    antworten: [
       'Dein äußeres Erscheinungsbild',
       'Deine innersten Wünsche und Sehnsüchte',
       'Dein Beruf',
       'Dein Todesdatum',
     ],
-    correctIndex: 1,
-    explanation:
-        'Die Seelenzahl (Soul Urge) offenbart, was dein Herz wirklich begehrt -- berechnet aus den Vokalen des Namens.',
+    richtig: 1,
+    erklaerung:
+        'Die Seelenzahl steht in der Numerologie für das, was du dir im Innersten wünschst. Sie wird aus den Vokalen des Namens berechnet.',
   ),
-  _QuizQuestion(
-    question: 'Welche Buchstaben werden für die Seelenzahl verwendet?',
-    options: [
+  QuizFrage(
+    id: 'g_vokale',
+    frage: 'Welche Buchstaben werden für die Seelenzahl verwendet?',
+    antworten: [
       'Konsonanten',
       'Nur der erste Buchstabe',
       'Vokale (A, E, I, O, U)',
       'Alle Buchstaben',
     ],
-    correctIndex: 2,
-    explanation:
-        'Vokale tragen die innere, seelische Schwingung -- daher bilden A/E/I/O/U die Grundlage der Seelenzahl.',
+    richtig: 2,
+    erklaerung:
+        'Für die Seelenzahl zählen nur die Vokale A, E, I, O und U. Die Mitlaute ergeben die Persönlichkeitszahl.',
   ),
-  _QuizQuestion(
-    question: 'Was ist das Persönliche Jahr?',
-    options: [
+  QuizFrage(
+    id: 'g_jahr',
+    frage: 'Was ist das Persönliche Jahr?',
+    antworten: [
       'Dein Alter',
       'Ein 9-Jahres-Zyklus basierend auf Geburtstag + aktuellem Jahr',
       'Das Jahr deiner Geburt',
       'Immer das aktuelle Kalenderjahr',
     ],
-    correctIndex: 1,
-    explanation:
+    richtig: 1,
+    erklaerung:
         'Persönliches Jahr = (Geburtstag + Geburtsmonat + aktuelles Jahr), reduziert. Es läuft in 9-Jahres-Zyklen.',
   ),
-  _QuizQuestion(
-    question: 'Was zeigt die Ausdruckszahl?',
-    options: [
-      'Deine Talente, Fähigkeiten und natürliche Mission',
+  QuizFrage(
+    id: 'g_ausdruck',
+    frage: 'Was zeigt die Ausdruckszahl?',
+    antworten: [
+      'Deine Talente und Fähigkeiten',
       'Nur deinen Beruf',
       'Deine Vergangenheit',
       'Das aktuelle Datum',
     ],
-    correctIndex: 0,
-    explanation:
-        'Die Ausdruckszahl (Expression) wird aus allen Buchstaben des Geburtsnamens berechnet und zeigt deine Talente.',
+    richtig: 0,
+    erklaerung:
+        'Die Ausdruckszahl wird aus allen Buchstaben des Geburtsnamens berechnet. In der Numerologie steht sie für deine Talente.',
   ),
-  _QuizQuestion(
-    question: 'Wie lange dauert ein Zyklus der persönlichen Jahre?',
-    options: ['9 Jahre', '7 Jahre', '12 Jahre', '28 Jahre'],
-    correctIndex: 0,
-    explanation:
+  QuizFrage(
+    id: 'g_zyklus',
+    frage: 'Wie lange dauert ein Zyklus der persönlichen Jahre?',
+    antworten: ['9 Jahre', '7 Jahre', '12 Jahre', '28 Jahre'],
+    richtig: 0,
+    erklaerung:
         'Die persönlichen Jahre laufen von 1 bis 9, danach beginnt ein neuer Zyklus. Die drei großen Lebenszyklen dauern in dieser App dagegen je 28 Jahre.',
   ),
-  _QuizQuestion(
-    question: 'Welcher Wert hat der Buchstabe A im pythagoreischen System?',
-    options: ['1', '2', '3', '5'],
-    correctIndex: 0,
-    explanation:
+  QuizFrage(
+    id: 'g_buchstabe_a',
+    frage: 'Welchen Wert hat der Buchstabe A im pythagoreischen System?',
+    antworten: ['1', '2', '3', '5'],
+    richtig: 0,
+    erklaerung:
         'Pythagoreisch beginnt das Alphabet bei 1: A=1, B=2, C=3 ... I=9, J=1, K=2 usw.',
   ),
-  _QuizQuestion(
-    question: 'Wofür steht die 9 als Lebenszahl?',
-    options: [
+  QuizFrage(
+    id: 'g_neun',
+    frage: 'Wofür steht die 9 als Lebenszahl?',
+    antworten: [
       'Beginn und Pionierenergie',
-      'Vollendung, Mitgefühl, Humanität',
+      'Vollendung, Mitgefühl, Menschlichkeit',
       'Materieller Erfolg',
       'Stabilität und Ordnung',
     ],
-    correctIndex: 1,
-    explanation:
-        'Die 9 markiert das Ende eines Zyklus und steht für Loslassen, Mitgefühl und universellen Dienst.',
+    richtig: 1,
+    erklaerung:
+        'Die 9 steht am Ende der Reihe 1 bis 9. Die Numerologie verbindet sie mit Abschließen, Loslassen und Mitgefühl.',
   ),
-  _QuizQuestion(
-    question: 'Welche Zahl steht für Pionier-Energie?',
-    options: ['1', '4', '6', '8'],
-    correctIndex: 0,
-    explanation:
-        'Die 1 ist der Pionier, der Anfang, die Schöpferkraft -- erster Impuls aus der Quelle.',
+  QuizFrage(
+    id: 'g_eins',
+    frage: 'Welche Zahl steht für Pionier-Energie?',
+    antworten: ['1', '4', '6', '8'],
+    richtig: 0,
+    erklaerung:
+        'Die 1 steht in der Numerologie für den Anfang: selbst losgehen, etwas Neues beginnen.',
   ),
 ];
 
-const _fortgeschrittenFragen = <_QuizQuestion>[
-  _QuizQuestion(
-    question: 'Was bedeutet die Lebenszahl 7?',
-    options: [
+const _fortgeschrittenFragen = <QuizFrage>[
+  QuizFrage(
+    id: 'f_sieben',
+    frage: 'Was bedeutet die Lebenszahl 7?',
+    antworten: [
       'Materieller Erfolg',
-      'Spirituelle Suche und innere Weisheit',
+      'Suche nach Sinn und innerer Weisheit',
       'Kreativität und Freude',
       'Familiäre Verantwortung',
     ],
-    correctIndex: 1,
-    explanation:
-        '7 ist die Zahl des Mystikers, Forschers und spirituell Suchenden -- Innenwelt, Analyse, Tiefe.',
+    richtig: 1,
+    erklaerung:
+        'Die 7 gilt als Zahl der Forschenden und Suchenden: nach innen schauen, nachdenken, in die Tiefe gehen.',
   ),
-  _QuizQuestion(
-    question: 'Welches System ist älter: Pythagoreisch oder Chaldäisch?',
-    options: [
-      'Pythagoreisch',
-      'Beide gleich alt',
-      'Chaldäisch',
-      'Keines von beiden',
+  QuizFrage(
+    id: 'f_cheiro',
+    frage: 'Wer hat das chaldäische System im 20. Jahrhundert bekannt gemacht?',
+    antworten: [
+      'Der Handleser Cheiro',
+      'Pythagoras',
+      'Albert Einstein',
+      'Johannes Kepler',
     ],
-    correctIndex: 2,
-    explanation:
-        'Das chaldäische System (ca. 4000 v. Chr., Babylonien) ist ca. 3500 Jahre älter als das pythagoreische.',
+    richtig: 0,
+    erklaerung:
+        'Bekannt wurde das chaldäische System durch Cheiro (William John Warner) und sein Zahlenbuch von 1926. Der Name verweist auf das alte Babylon, aber wie alt die Tabelle wirklich ist, lässt sich nicht belegen.',
   ),
-  _QuizQuestion(
-    question: 'Die Karma-Zahlen sind:',
-    options: ['11, 22, 33', '13, 14, 16, 19', '1, 4, 7', '3, 6, 9'],
-    correctIndex: 1,
-    explanation:
-        'Die Karma-Zahlen 13, 14, 16, 19 markieren Lektionen aus früheren Leben, die zu integrieren sind.',
+  QuizFrage(
+    id: 'f_karma',
+    frage: 'Die Karma-Zahlen sind:',
+    antworten: ['11, 22, 33', '13, 14, 16, 19', '1, 4, 7', '3, 6, 9'],
+    richtig: 1,
+    erklaerung:
+        'Die Karma-Zahlen 13, 14, 16 und 19 deutet die Numerologie als Lernaufgaben. Manche Bücher verbinden sie mit früheren Leben, das ist Glaube, kein Beleg.',
   ),
-  _QuizQuestion(
-    question: 'Welche Zahl trägt das Chaldäische System KEINEM Buchstaben zu?',
-    options: ['7', '9', '5', '3'],
-    correctIndex: 1,
-    explanation:
-        'Im chaldäischen System ist die 9 heilig und wird keinem Buchstaben zugeordnet.',
+  QuizFrage(
+    id: 'f_chaldaeisch_neun',
+    frage: 'Welche Zahl trägt das chaldäische System KEINEM Buchstaben zu?',
+    antworten: ['7', '9', '5', '3'],
+    richtig: 1,
+    erklaerung:
+        'Im chaldäischen System gehen die Buchstabenwerte nur von 1 bis 8. Die 9 gilt dort als heilig und bekommt keinen Buchstaben.',
   ),
-  _QuizQuestion(
-    question: 'Was ist eine Brücken-Zahl?',
-    options: [
+  QuizFrage(
+    id: 'f_bruecke',
+    frage: 'Was ist eine Brückenzahl?',
+    antworten: [
       'Eine spezielle Zahl, die fehlt',
       'Die Differenz zwischen zwei Kernzahlen mit eigener Deutung',
       'Eine Zahl über 100',
       'Die höchste Lebenszahl',
     ],
-    correctIndex: 1,
-    explanation:
-        'Brückenzahlen zeigen, welche Energie zwei Kernzahlen verbindet -- sie sind die Differenz, z.B. |Lebenszahl - Ausdruckszahl|.',
+    richtig: 1,
+    erklaerung:
+        'Eine Brückenzahl ist der Abstand zwischen zwei Kernzahlen, zum Beispiel |Lebenszahl – Ausdruckszahl|. Sie zeigt, was beide Seiten verbindet.',
   ),
-  _QuizQuestion(
-    question:
+  QuizFrage(
+    id: 'f_fehlend',
+    frage:
         'Welche Zahl in der Häufigkeitstabelle deutet auf eine Karmische Lektion?',
-    options: [
+    antworten: [
       '5x vorkommend',
       '3x vorkommend',
       '0x vorkommend',
       '1x vorkommend',
     ],
-    correctIndex: 2,
-    explanation:
-        'Fehlende Zahlen (0x im Namen) markieren karmische Lektionen, die in diesem Leben gemeistert werden sollen.',
+    richtig: 2,
+    erklaerung:
+        'Zahlen, die in deinem Namen gar nicht vorkommen, gelten in der Numerologie als Lernthemen, die du üben darfst.',
   ),
-  _QuizQuestion(
-    question: 'Wofür steht die Meisterzahl 22?',
-    options: [
-      'Der Erleuchtete',
-      'Der Master Builder -- Träume materialisieren',
-      'Der Master Teacher',
-      'Der Diplomat',
+  QuizFrage(
+    id: 'f_22',
+    frage: 'Wofür steht die Meisterzahl 22?',
+    antworten: [
+      'Für Erleuchtung',
+      'Große Ideen praktisch umsetzen',
+      'Für das Lehren',
+      'Für Diplomatie',
     ],
-    correctIndex: 1,
-    explanation:
-        'Die 22 ist die Master-Builder-Zahl. Sie verleiht die Kraft, große Visionen in materielle Realität zu übersetzen.',
+    richtig: 1,
+    erklaerung:
+        'Die 22 heißt in Büchern oft „Meister-Baumeister“. Sie steht dafür, große Pläne Schritt für Schritt wirklich umzusetzen.',
   ),
-  _QuizQuestion(
-    question:
-        'Welche Achse hat im Partner-Vergleich die höchste Gewichtung (40%)?',
-    options: [
-      'Ausdruckszahl',
-      'Lebenszahl',
-      'Seelenzahl',
-      'Persönlichkeitszahl',
-    ],
-    correctIndex: 1,
-    explanation:
-        'Die Lebenszahl trägt 40% des gewichteten Ergebnisses, Seele 35%, Ausdruck 25%.',
+  QuizFrage(
+    id: 'f_gruppe',
+    frage:
+        'Mit welcher Zahl teilt die 5 nach der klassischen Dreier-Einteilung eine Gruppe?',
+    antworten: ['7', '2', '6', '9'],
+    richtig: 0,
+    erklaerung:
+        'Die Numerologie teilt die Zahlen oft in drei Gruppen: 1, 5, 7 (Denken und Freiheit), 2, 4, 8 (Aufbauen und Sicherheit) und 3, 6, 9 (Gefühl und Ausdruck). Daraus liest diese App, wie nah sich zwei Zahlen stehen, ohne Prozentzahl.',
   ),
-  _QuizQuestion(
-    question: 'Welche Solfeggio-Frequenz wird der Lebenszahl 5 zugeordnet?',
-    options: ['174 Hz', '417 Hz', '528 Hz', '963 Hz'],
-    correctIndex: 2,
-    explanation:
+  QuizFrage(
+    id: 'f_solfeggio',
+    frage: 'Welche Solfeggio-Frequenz wird der Lebenszahl 5 zugeordnet?',
+    antworten: ['174 Hz', '417 Hz', '528 Hz', '963 Hz'],
+    richtig: 2,
+    erklaerung:
         '528 Hz wird der 5 zugeordnet. Der Ton gilt in der Tradition als Ton der Liebe und des Wandels.',
   ),
-  _QuizQuestion(
-    question: 'Welche Sephira entspricht der Lebenszahl 6?',
-    options: ['Kether', 'Yesod', 'Tiphareth', 'Geburah'],
-    correctIndex: 2,
-    explanation:
-        'Tiphareth (Schönheit) ist das Herzzentrum des Lebensbaums und resoniert mit der 6.',
+  QuizFrage(
+    id: 'f_sephira',
+    frage: 'Welche Sephira entspricht der Lebenszahl 6?',
+    antworten: ['Kether', 'Yesod', 'Tiphareth', 'Geburah'],
+    richtig: 2,
+    erklaerung:
+        'Tiphareth (Schönheit) ist das Herzzentrum des Lebensbaums. Die sechste Sephira wird der 6 zugeordnet.',
   ),
 ];
 
-List<_QuizQuestion> _expertenFragen() {
-  // Berechne korrekte Antworten programmatisch -- NIE hartkodieren!
+List<QuizFrage> _expertenFragen(Random zufall) {
+  // Die Engine rechnet die richtigen Antworten aus -- nichts ist hartkodiert.
   final lp1 = NumerologyEngine.calculateLifePath(DateTime(1985, 11, 29));
   final lp2 = NumerologyEngine.calculateLifePath(DateTime(1990, 7, 4));
   final exp1 = NumerologyEngine.calculateExpressionNumber('Anna', 'Schmidt');
@@ -795,103 +932,96 @@ List<_QuizQuestion> _expertenFragen() {
   final addr2 = NumerologyEngine.calculateAddressNumber('Hauptplatz 123/4');
   final chal1 = NumerologyEngine.calculateChaldeanName('David', 'Cohen');
   final pyth1 = NumerologyEngine.calculateExpressionNumber('David', 'Cohen');
-  final compat = NumerologyEngine.calculateTrueCompatibility(4, 5);
-
-  String opt(int n) => n.toString();
-  List<String> optsAround(int correct, [int low = 1, int high = 11]) {
-    final s = <int>{correct};
-    int extra = correct - 1;
-    while (s.length < 4 && extra >= low) {
-      s.add(extra);
-      extra--;
-    }
-    extra = correct + 1;
-    while (s.length < 4 && extra <= high) {
-      s.add(extra);
-      extra++;
-    }
-    final list = s.toList()..sort();
-    return list.map(opt).toList();
-  }
-
-  List<String> opts4(int correct) => optsAround(correct);
-  int idxOf(int correct, List<String> opts) => opts.indexOf(opt(correct));
-
-  final q1Opts = opts4(lp1);
-  final q2Opts = opts4(lp2);
-  final q3Opts = opts4(exp1);
-  final q4Opts = opts4(soul1);
-  final q5Opts = opts4(personalYear1);
-  final q6Opts = opts4(addr1);
-  final q7Opts = opts4(addr2);
-  final q8Opts = opts4(chal1);
-  final q9Opts = opts4(pyth1);
-  final q10Opts = ['$compat', '${compat - 5}', '${compat + 5}', '50'];
 
   return [
-    _QuizQuestion(
-      question: 'Berechne die Lebenszahl für den 29.11.1985.',
-      options: q1Opts,
-      correctIndex: idxOf(lp1, q1Opts),
-      explanation:
-          'Tag 29 -> 11 (Master). Monat 11 (Master). Jahr 1985 -> 23 -> 5. 11+11+5 = 27 -> 9.',
+    zahlenFrage(
+      id: 'e_lebenszahl_1985',
+      frage: 'Berechne die Lebenszahl für den 29.11.1985.',
+      richtig: lp1,
+      typischeFehler: const [11],
+      erklaerung:
+          'Tag 29 -> 11 (Meisterzahl). Monat 11 (Meisterzahl). Jahr 1985 -> 23 -> 5. 11+11+5 = 27 -> 9.',
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Berechne die Lebenszahl für den 04.07.1990.',
-      options: q2Opts,
-      correctIndex: idxOf(lp2, q2Opts),
-      explanation:
+    zahlenFrage(
+      id: 'e_lebenszahl_1990',
+      frage: 'Berechne die Lebenszahl für den 04.07.1990.',
+      richtig: lp2,
+      erklaerung:
           'Tag 4. Monat 7. Jahr 1990 -> 19 -> 10 -> 1. Summe: 4+7+1 = 12 -> 3.',
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Wie lautet die Ausdruckszahl von "Anna Schmidt"?',
-      options: q3Opts,
-      correctIndex: idxOf(exp1, q3Opts),
-      explanation: 'Alle Buchstaben pythagoreisch summiert und reduziert.',
+    zahlenFrage(
+      id: 'e_ausdruck_anna',
+      frage: 'Wie lautet die Ausdruckszahl von "Anna Schmidt"?',
+      richtig: exp1,
+      erklaerung: NumerologyEngine.explainNameNumber('Anna', 'Schmidt',
+          label: 'Ausdruckszahl'),
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Wie lautet die Seelenzahl von "Maria Mueller"?',
-      options: q4Opts,
-      correctIndex: idxOf(soul1, q4Opts),
-      explanation: 'Nur Vokale summieren und reduzieren.',
+    zahlenFrage(
+      id: 'e_seele_maria',
+      frage: 'Wie lautet die Seelenzahl von "Maria Mueller"?',
+      richtig: soul1,
+      erklaerung: NumerologyEngine.explainNameNumber('Maria', 'Mueller',
+          vowelsOnly: true, label: 'Seelenzahl'),
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Persönliches Jahr für Geburtstag 15.05.1985 im Jahr 2024?',
-      options: q5Opts,
-      correctIndex: idxOf(personalYear1, q5Opts),
-      explanation: 'Tag 1+5 + Monat 5 + Jahr 2024->8 = 6+5+8 = 19 -> 10 -> 1.',
+    zahlenFrage(
+      id: 'e_jahr_2024',
+      frage: 'Persönliches Jahr für Geburtstag 15.05.1985 im Jahr 2024?',
+      richtig: personalYear1,
+      vorrat: einstelligeZahlen,
+      erklaerung: 'Tag 1+5 + Monat 5 + Jahr 2024->8 = 6+5+8 = 19 -> 10 -> 1.',
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Hauszahl von "Musterstrasse 42"?',
-      options: q6Opts,
-      correctIndex: idxOf(addr1, q6Opts),
-      explanation: 'Nur Ziffern: 4+2 = 6.',
+    zahlenFrage(
+      id: 'e_haus_42',
+      frage: 'Hauszahl von "Musterstrasse 42"?',
+      richtig: addr1,
+      vorrat: einstelligeZahlen,
+      erklaerung: 'Nur Ziffern: 4+2 = 6.',
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Hauszahl von "Hauptplatz 123/4"?',
-      options: q7Opts,
-      correctIndex: idxOf(addr2, q7Opts),
-      explanation: 'Nur Ziffern: 1+2+3+4 = 10 -> 1.',
+    zahlenFrage(
+      id: 'e_haus_123',
+      frage: 'Hauszahl von "Hauptplatz 123/4"?',
+      richtig: addr2,
+      vorrat: einstelligeZahlen,
+      typischeFehler: const [6],
+      erklaerung: 'Nur Ziffern: 1+2+3+4 = 10 -> 1.',
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Chaldäische Namenszahl von "David Cohen"?',
-      options: q8Opts,
-      correctIndex: idxOf(chal1, q8Opts),
-      explanation:
-          'Chaldäisch: D=4 A=1 V=6 I=1 D=4 + C=3 O=7 H=5 E=5 N=5. Reduziert.',
+    zahlenFrage(
+      id: 'e_chaldaeisch_david',
+      frage: 'Chaldäische Namenszahl von "David Cohen"?',
+      richtig: chal1,
+      typischeFehler: [pyth1],
+      erklaerung: NumerologyEngine.explainNameNumber('David', 'Cohen',
+          label: 'Chaldäische Namenszahl', chaldean: true),
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Pythagoreische Ausdruckszahl von "David Cohen"?',
-      options: q9Opts,
-      correctIndex: idxOf(pyth1, q9Opts),
-      explanation: 'Pythagoreisch unterscheidet sich vom chaldäischen Wert.',
+    zahlenFrage(
+      id: 'e_pythagoreisch_david',
+      frage: 'Pythagoreische Ausdruckszahl von "David Cohen"?',
+      richtig: pyth1,
+      typischeFehler: [chal1],
+      erklaerung: NumerologyEngine.explainNameNumber('David', 'Cohen',
+          label: 'Ausdruckszahl'),
+      zufall: zufall,
     ),
-    _QuizQuestion(
-      question: 'Wie gut passen Lebenszahl 4 + Lebenszahl 5?',
-      options: q10Opts,
-      correctIndex: idxOf(compat, q10Opts),
-      explanation:
-          'Stabilität (4) trifft Freiheit (5) -- klassisch herausforderndste Kombi mit niedrigem Wert.',
-    ),
+    const QuizFrage(
+      id: 'e_paar_4_5',
+      frage: 'Lebenszahl 4 und Lebenszahl 5: Was sagt die Dreier-Einteilung?',
+      antworten: [
+        'Verschiedene Gruppen: ergänzend, braucht Absprachen',
+        'Dieselbe Gruppe: sehr ähnlich',
+        'Gleiche Zahl',
+        '85 Prozent Übereinstimmung',
+      ],
+      richtig: 0,
+      erklaerung:
+          'Die 4 gehört zu 2, 4, 8 (Aufbauen und Sicherheit), die 5 zu 1, 5, 7 (Denken und Freiheit). Feste Abläufe treffen Abwechslung. Eine Prozentzahl dafür gibt es nicht, sie wäre erfunden.',
+    ).gemischt(zufall),
   ];
 }

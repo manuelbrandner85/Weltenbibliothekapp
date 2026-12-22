@@ -78,11 +78,21 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
                 color: const Color(0xFF0D0D0D).withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: _FormattedNumerologyText(
-                text: _getKarmaNumberPersonalText(number, name),
-                accent: const Color(0xFF9E38FF),
-                baseFontSize: 13.5,
-              ),
+              child: Builder(builder: (context) {
+                final text = _getKarmaNumberPersonalText(number, name);
+                final i = text.indexOf('\n\n');
+                if (i < 0) {
+                  return _FormattedNumerologyText(
+                    text: text,
+                    accent: const Color(0xFF9E38FF),
+                    baseFontSize: 13.5,
+                  );
+                }
+                return AufklappText(
+                  kurz: text.substring(0, i).trim(),
+                  lang: text.substring(i).trim(),
+                );
+              }),
             ),
           ],
         ),
@@ -531,6 +541,9 @@ extension _Widgets3 on _NumerologyCalculatorScreenState {
           const SizedBox(height: 16),
 
           ...monthlyEnergies.map(_buildMonthEnergyCard),
+
+          const SizedBox(height: 12),
+          _reiseFuerDich(personalYear),
 
           // Milestones and diary belong to the user.
           if (_person == null) ..._buildJourneyNotes(),

@@ -13,6 +13,7 @@ import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import 'archetype_quiz_screen.dart';
@@ -52,7 +53,10 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   Map<String, dynamic>? _secondaryArchetype;
   Map<String, dynamic>? _shadowArchetype;
   Map<String, dynamic>? _activationArchetype;
-  int _integrationScore = 0;
+  // Numbers behind the calculated types, for the calculation path.
+  int _lifePath = 0;
+  int _expression = 0;
+  int _personalYear = 0;
   Map<String, int> _elementDistribution = {};
   List<String> _recommendations = [];
 
@@ -131,12 +135,9 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
     _activationArchetype =
         ArchetypeEngine.calculateActivationArchetype(personalYear);
 
-    // Element-Harmonie der drei Archetypen
-    _integrationScore = ArchetypeEngine.calculateIntegrationScore(
-      _primaryArchetype!,
-      _secondaryArchetype!,
-      _shadowArchetype!,
-    );
+    _lifePath = lifePathNumber;
+    _expression = expressionNumber;
+    _personalYear = personalYear;
 
     // Berechne Element-Verteilung
     _elementDistribution = ArchetypeEngine.calculateElementDistribution(
@@ -436,9 +437,112 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
               _activationArchetype!, 'Dein Thema ${DateTime.now().year}',
               isActivation: true),
           const SizedBox(height: 20),
+          if (_person == null && _quiz != null) ...[
+            _buildVergleich(),
+            const SizedBox(height: 20),
+          ],
+          _buildZuordnungWeg(),
+          const SizedBox(height: 12),
+          _buildBerechnetFuerDich(),
+          const SizedBox(height: 20),
           SoulReadingCard(person: _person),
         ],
       ),
+    );
+  }
+
+  /// Quiz answer and calculated type next to each other.
+  Widget _buildVergleich() {
+    final quiz = _quiz!;
+    final berechnet = _primaryArchetype!['name'] as String;
+    final gleich = ArchetypeResult.nameOf(quiz.index) == berechnet ||
+        quiz.number == ArchetypeEngine.archetypNummer(_lifePath);
+    Widget spalte(String titel, String name) => Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(titel,
+                  style: const TextStyle(
+                      color: Color(0xFFBB85FF), fontSize: 14)),
+              const SizedBox(height: 4),
+              Text(name,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600)),
+            ],
+          ),
+        );
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              spalte('Im Quiz gewählt', quiz.name),
+              const SizedBox(width: 12),
+              spalte('Aus deiner Lebenszahl', berechnet),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            gleich
+                ? 'Beide Wege kommen zum selben Typ.'
+                : 'Die Wege kommen zu verschiedenen Typen. Das Quiz fragt, '
+                    'wie du dich selbst siehst. Die Zahl folgt nur einer '
+                    'Spielregel. Wenn du wählen musst, zählt eher dein Quiz.',
+            style: const TextStyle(
+                color: Colors.white70, fontSize: 14, height: 1.5),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildZuordnungWeg() => RechenwegBox(
+        tool: 'Archetypen',
+        ueberlieferung: 'archetypen',
+        accent: const Color(0xFFBB85FF),
+        schritte: [
+          RechenSchritt('Lebenszahl', '$_lifePath',
+              rechnung: lebenszahlWeg(_profile!.birthDate)),
+          RechenSchritt('Dein Typ', '${_primaryArchetype!['name']}',
+              rechnung: ArchetypeEngine.zuordnungWeg(_lifePath)),
+          RechenSchritt('Nach deinem Namen', '${_secondaryArchetype!['name']}',
+              rechnung: 'Ausdruckszahl aus allen Buchstaben deines Namens. '
+                  '${ArchetypeEngine.zuordnungWeg(_expression)}',
+              merken: false),
+          RechenSchritt('Stille Seite', '${_shadowArchetype!['name']}',
+              rechnung: 'Sechs Plätze weiter, gegenüber im Kreis: Platz '
+                  '${ArchetypeEngine.schattenNummer(_lifePath)}.',
+              merken: false),
+          RechenSchritt('Thema ${DateTime.now().year}',
+              '${_activationArchetype!['name']}',
+              rechnung: 'Persönliches Jahr $_personalYear. '
+                  '${ArchetypeEngine.zuordnungWeg(_personalYear)}',
+              merken: false),
+          const RechenSchritt('Woher die Regel kommt', 'Regel dieser App',
+              rechnung: ArchetypeEngine.zuordnungHinweis, merken: false),
+        ],
+      );
+
+  Widget _buildBerechnetFuerDich() {
+    final name = _primaryArchetype!['name'] as String;
+    final nummer = ArchetypeEngine.archetypNummer(_lifePath);
+    final texts = archetypeTexts[name];
+    return SpiritForYou(
+      meaning: 'Nach der Spielregel dieser App gehört zu deiner Lebenszahl '
+          '$_lifePath ${name.replaceFirst('Der ', 'der ')}. '
+          '${texts?.drive ?? _primaryArchetype!['description']}',
+      today: '${texts?.step ?? ''} Dein Satz dazu: '
+              '„${ArchetypeEngine.affirmation(nummer)}.“'
+          .trim(),
+      question: 'Passt ${name.replaceFirst('Der ', 'der ')} zu dir, oder '
+          'erkennst du dich eher in einem anderen der zwölf?',
+      source: 'Archetypen',
+      tool: 'Affirmationen',
     );
   }
 
@@ -848,6 +952,20 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
   }
 
   Widget _buildIntegrationScoreCard() {
+    final p = _primaryArchetype!;
+    final n = _secondaryArchetype!;
+    final d = _shadowArchetype!;
+    Widget zeile(String a, Map<String, dynamic> x, String b,
+            Map<String, dynamic> y) =>
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            '$a (${x['element']}) und $b (${y['element']}): '
+            '${ArchetypeEngine.elementNaehe(x['element'], y['element'])}',
+            style: const TextStyle(
+                fontSize: 16, color: Colors.white, height: 1.4),
+          ),
+        );
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: WBBoxDecoration(
@@ -867,7 +985,7 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Wie gut passt das zusammen?',
+            'Wie die Elemente zueinander stehen',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
@@ -875,59 +993,23 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
               letterSpacing: 0,
             ),
           ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '$_integrationScore / 100',
-                      style: const TextStyle(
-                        fontSize: 36,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: _integrationScore / 100,
-                        backgroundColor: Colors.white.withValues(alpha: 0.12),
-                        valueColor: const AlwaysStoppedAnimation<Color>(
-                            Color(0xFFBB85FF)),
-                        minHeight: 8,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
           const SizedBox(height: 12),
+          zeile('Dein Typ', p, 'Name', n),
+          zeile('Dein Typ', p, 'Stille Seite', d),
+          zeile('Name', n, 'Stille Seite', d),
+          const SizedBox(height: 4),
           Text(
-            _getIntegrationMessage(_integrationScore),
+            'Verwandt sind Feuer und Luft sowie Wasser und Erde. Äther gilt '
+            'als verwandt mit allen. Das ist ein Bild aus der alten '
+            'Elementlehre, keine Messung deiner Persönlichkeit.',
             style: TextStyle(
-                fontSize: 14, color: Colors.white.withValues(alpha: 0.65)),
+                fontSize: 14,
+                color: Colors.white.withValues(alpha: 0.7),
+                height: 1.5),
           ),
         ],
       ),
     );
-  }
-
-  String _getIntegrationMessage(int score) {
-    const note = '\n\nSymbolischer Vergleich der Elemente von Haupt-, Neben- '
-        'und Schattenarchetyp. Keine Messung deiner Persönlichkeit.';
-    if (score >= 80) {
-      return 'Die Elemente deiner Archetypen stehen sich sehr nahe.$note';
-    }
-    if (score >= 60) {
-      return 'Die Elemente deiner Archetypen ergänzen sich gut.$note';
-    }
-    return 'Die Elemente deiner Archetypen stehen in Spannung. Das bringt '
-        'verschiedene Seiten in dir zusammen.$note';
   }
 
   Widget _buildElementDistributionCard() {

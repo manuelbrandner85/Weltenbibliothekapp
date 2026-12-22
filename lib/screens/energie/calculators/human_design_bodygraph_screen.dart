@@ -3,7 +3,9 @@
 // Klassischer HD-Körpergraph mit 9 Energie-Zentren an konventionellen Positionen,
 // definierte vs undefinierte Zentren visuell unterschieden.
 // Type/Authority/Strategy/Profile prominent + Erklärungstexte und Übungen.
-// Lexicon, saved charts and charts for other people live in
+// This is the only Human Design calculator: the former second one ("Neu" in
+// HumanDesignToolScreen) moved in here with its place, time zone, activation
+// table, PDF and Rechenweg. Lexicon, coaching and the saved charts live in
 // HumanDesignToolScreen, linked at the end.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
@@ -22,14 +24,20 @@ import '../../../services/human_design_service.dart';
 import '../../../services/personal_transits.dart';
 import '../../../services/spirit_people.dart';
 import '../../../services/spirit_reading_service.dart';
+import '../../../services/spirit_share.dart';
+import '../../../services/spirit_store.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/cinematic/wb_vignette.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/personal_transits_panel.dart';
+import '../../../widgets/profile/birth_place_autocomplete.dart';
+import '../../../widgets/spirit/aufklapp_text.dart';
+import '../../../widgets/spirit/fachwort.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb/wb_panel.dart';
@@ -71,6 +79,14 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
   double? _lat;
   double? _lng;
   double? _storedOffset;
+
+  /// Birth place as text; counts refills so the field shows the new place.
+  String _place = '';
+  int _placeVersion = 0;
+
+  /// Time zone typed by hand, e.g. "1"; empty means automatic.
+  final _tzCtrl = TextEditingController();
+  bool _saving = false;
   Size _graphSize = Size.zero;
   HumanDesignResult? _hd;
 
@@ -109,13 +125,41 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
     _lat = p.birthLatitude;
     _lng = p.birthLongitude;
     _storedOffset = p.timezoneOffsetHours;
+    _place = p.birthPlace;
+    _placeVersion++;
+    _tzCtrl.clear();
     _compute();
   }
 
   @override
   void dispose() {
     _revealCtrl.dispose();
+    _tzCtrl.dispose();
     super.dispose();
+  }
+
+  double? get _typedOffset =>
+      double.tryParse(_tzCtrl.text.trim().replaceAll(',', '.'));
+
+  /// Hours ahead of UTC at the birth place: typed, else from the place.
+  double get _offsetHours =>
+      _typedOffset ??
+      TimezoneHelper.birthOffsetHours(
+        local: _birthDate!,
+        latitude: _lat,
+        longitude: _lng,
+        storedOffsetHours: _storedOffset,
+      );
+
+  DateTime get _birthUtc {
+    final l = _birthDate!;
+    return DateTime.utc(l.year, l.month, l.day, l.hour, l.minute)
+        .subtract(Duration(minutes: (_offsetHours * 60).round()));
+  }
+
+  String get _label {
+    final name = _person?.fullName.trim() ?? '';
+    return name.isNotEmpty ? name : 'Ich';
   }
 
   Future<TimeOfDay?> _askTime() => showTimePicker(
@@ -212,43 +256,74 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
 
   void _compute() {
     HapticFeedback.mediumImpact();
-    final result = HumanDesign.compute(
-      birthDateUtc: TimezoneHelper.birthMomentUtc(
-        local: _birthDate!,
-        latitude: _lat,
-        longitude: _lng,
-        storedOffsetHours: _storedOffset,
-      ),
-    );
+    final result = HumanDesign.compute(birthDateUtc: _birthUtc);
     setState(() => _hd = result);
     _revealCtrl.forward(from: 0);
   }
 
   Future<void> _save() async {
-    if (_hd == null) return;
+    final hd = _hd;
+    if (hd == null || _saving) return;
+    setState(() => _saving = true);
+    final b = _birthDate!;
+    String two(int n) => n.toString().padLeft(2, '0');
+    try {
+      // One place for saved charts; the list in "Gespeicherte Karten" reads
+      // it together with the older saves of this page.
+      await SpiritStore.of('human_design_charts').insert({
+        'label': _label,
+        'birth_date': b.toIso8601String().substring(0, 10),
+        'birth_time': _hasTime ? '${two(b.hour)}:${two(b.minute)}:00' : null,
+        'birth_time_unknown': !_hasTime,
+        'birth_place': _place.trim().isEmpty ? null : _place.trim(),
+        'timezone_offset_hours': _offsetHours,
+        'type': hd.type,
+        'authority': hd.authority,
+        'strategy': hd.strategy,
+        'profile': hd.profile,
+        'defined_gates': hd.definedGates.toList()..sort(),
+        'defined_centers': hd.definedCenters.toList(),
+        'computation': hd.computation,
+      }, onlyHere: _person != null);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _saving = false);
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Speichern hat nicht geklappt. Bitte versuch es '
+              'gleich noch einmal.'),
+          backgroundColor: _primary,
+        ));
+      }
+      return;
+    }
+    // As before: the reading history, points and achievements. The list
+    // shows the chart only once.
     final username = UnifiedStorageService().getUsername('energie');
     final userId = await UnifiedStorageService().getCurrentUserId() ?? 'anonym';
-    final saved = await SpiritReadingService.instance.save(
+    await SpiritReadingService.instance.save(
       userId: userId,
       username: username,
       tool: 'human_design',
-      summary: '🌀 $_typeLabel · ${_hd!.profile} · $_authorityLabel',
+      summary: '🌀 $_typeLabel · ${hd.profile} · $_authorityLabel',
       result: {
-        'birth_date': _birthDate!.toIso8601String(),
-        'type': _hd!.type,
-        'authority': _hd!.authority,
-        'strategy': _hd!.strategy,
-        'profile': _hd!.profile,
-        'defined_centers': _hd!.definedCenters.toList(),
-        'defined_gates': _hd!.definedGates.toList(),
+        'label': _label,
+        'birth_date': b.toIso8601String(),
+        'birth_time_unknown': !_hasTime,
+        'birth_place': _place.trim().isEmpty ? null : _place.trim(),
+        'type': hd.type,
+        'authority': hd.authority,
+        'strategy': hd.strategy,
+        'profile': hd.profile,
+        'defined_centers': hd.definedCenters.toList(),
+        'defined_gates': hd.definedGates.toList(),
       },
       onlyHere: _person != null,
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(saved != null
-          ? '🌀 Karte gespeichert'
-          : '⚠️ Speichern fehlgeschlagen'),
+    setState(() => _saving = false);
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+      content: Text('🌀 Karte gespeichert. Du findest sie unter '
+          '„Gespeicherte Karten“.'),
       backgroundColor: _primary,
     ));
   }
@@ -304,7 +379,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
             IconButton(
               icon: const Icon(Icons.bookmark_added_rounded, color: _gold),
               tooltip: 'Karte speichern',
-              onPressed: _save,
+              onPressed: _saving ? null : _save,
             ),
         ],
       ),
@@ -355,6 +430,16 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                 _meaningPanel(),
                 const SizedBox(height: 12),
                 _detailsCard(),
+                const SizedBox(height: 12),
+                HdAktivierungsKarte(result: _hd!),
+                const SizedBox(height: 12),
+                _rechenweg(),
+                const SizedBox(height: 12),
+                SpiritPdfButton(
+                  title: 'Human Design $_label',
+                  subtitle: '$_birthText${_place.isEmpty ? '' : ' $_place'}',
+                  sections: () => humanDesignSections(_hd!),
+                ),
                 const SizedBox(height: 12),
               ],
               _linksPanel(),
@@ -415,13 +500,11 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
         child: Column(children: [
           _link(Icons.menu_book, 'Nachschlagen', 'Alle Typen, Zentren und Tore',
-              2),
+              1),
           _link(Icons.fitness_center, 'Übungen für alle Typen',
-              'Auch für Familie und Freunde', 3),
+              'Auch für Familie und Freunde', 2),
           _link(
-              Icons.history, 'Gespeicherte Karten', 'Ansehen oder löschen', 1),
-          _link(Icons.person_add, 'Karte für jemand anderen',
-              'Mit Geburtsort, zum Speichern', 0),
+              Icons.history, 'Gespeicherte Karten', 'Ansehen oder löschen', 0),
         ]),
       );
 
@@ -505,6 +588,43 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                     : 'Ohne Geburtszeit ist die Karte für 12 Uhr mittags '
                         'berechnet. Typ und Profil können anders sein.',
                 style: const TextStyle(color: Colors.white70, fontSize: 14)),
+            const SizedBox(height: 10),
+            BirthPlaceAutocomplete(
+              key: ValueKey('hd_ort_$_placeVersion'),
+              accentColor: _primary,
+              label: 'Geburtsort',
+              hintText: 'Stadt eintippen und auswählen',
+              initialPlace: _place,
+              onSelected: (place, lat, lng) {
+                // Leaving the field unchanged keeps the known position.
+                if (lat == null && place.trim() == _place.trim()) return;
+                _place = place;
+                _lat = lat;
+                _lng = lng;
+                _storedOffset = null;
+                if (_birthDate != null) _compute();
+              },
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _tzCtrl,
+              keyboardType: const TextInputType.numberWithOptions(
+                  signed: true, decimal: true),
+              style: const TextStyle(color: Colors.white, fontSize: 16),
+              decoration: InputDecoration(
+                labelText: 'Zeitzone (leer lassen = automatisch)',
+                labelStyle: const TextStyle(color: Colors.white70),
+                hintText: 'z. B. 1 für Winterzeit in Deutschland',
+                hintStyle: const TextStyle(color: Colors.white38),
+                filled: true,
+                fillColor: Colors.white.withValues(alpha: 0.05),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10)),
+              ),
+              onSubmitted: (_) {
+                if (_birthDate != null) _compute();
+              },
+            ),
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
@@ -705,6 +825,141 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
           ]),
         ),
       ),
+    );
+  }
+
+  static const _fachwoerter = [
+    (
+      'Tor',
+      'Der Tierkreis ist in 64 gleiche Stücke geteilt, eines für jedes '
+          'Zeichen des I Ging. So ein Stück heißt Tor. Wo ein Planet stand, '
+          'ist sein Tor bei dir aktiv.'
+    ),
+    (
+      'Kanal',
+      'Eine feste Verbindung zwischen zwei Toren in zwei Zentren. Sind beide '
+          'Tore aktiv, ist der Kanal geschlossen und färbt beide Zentren.'
+    ),
+    (
+      'Zentrum',
+      'Neun Felder im Körpergraph, zum Beispiel Kopf, Kehle oder Sakral. '
+          'Gefärbt heißt: Diese Kraft ist bei dir immer gleich da. Offen '
+          'heißt: Du nimmst sie von anderen auf.'
+    ),
+    (
+      'Typ',
+      'Fünf Typen gibt es. Welcher du bist, ergibt sich nur daraus, welche '
+          'Zentren gefärbt sind und wie sie verbunden sind.'
+    ),
+    (
+      'Autorität',
+      'Woran du gute Entscheidungen erkennst. Sie folgt einer festen '
+          'Reihenfolge der gefärbten Zentren.'
+    ),
+    (
+      'Profil',
+      'Zwei Zahlen von 1 bis 6, etwa 1/3. Jedes Tor hat sechs Linien. Die '
+          'erste Zahl ist die Linie der Sonne bei der Geburt, die zweite die '
+          'Linie der Sonne rund drei Monate davor.'
+    ),
+  ];
+
+  String _aktiv(List<HdActivation> list) => [
+        for (final a in list)
+          '${kHdBodyLabels[a.body] ?? a.body} ${a.gate}.${a.line}',
+      ].join(', ');
+
+  Widget _rechenweg() {
+    final hd = _hd!;
+    final sun = hd.personality.where((a) => a.body == 'sun').toList();
+    final designSun = hd.design.where((a) => a.body == 'sun').toList();
+    String zentren(Iterable<String> c) =>
+        c.isEmpty ? 'keine' : c.map(_centerLabel).join(', ');
+    final kanaele = [
+      for (final c in hd.definedChannels)
+        '${c[0]}–${c[1]} (${_centerLabel(kGateToCenter[c[0]] ?? '')} mit '
+            '${_centerLabel(kGateToCenter[c[1]] ?? '')})',
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 14,
+          runSpacing: 6,
+          children: [
+            const Text('Antippen erklärt:',
+                style: TextStyle(color: Colors.white70, fontSize: 14)),
+            for (final (wort, erklaerung) in _fachwoerter)
+              Fachwort(wort,
+                  erklaerung: erklaerung,
+                  style: const TextStyle(color: _gold, fontSize: 14)),
+          ],
+        ),
+        const SizedBox(height: 10),
+        RechenwegBox(
+          tool: 'Human Design',
+          ueberlieferung: 'human_design',
+          accent: _gold,
+          merken: _person == null,
+          schritte: [
+            RechenSchritt('Zwei Zeitpunkte', _birthText,
+                merken: false,
+                rechnung: 'Gerechnet wird mit deiner Geburt und mit dem '
+                    'Moment, als die Sonne 88 Grad früher stand, rund drei '
+                    'Monate vorher. Zeitzone: UTC '
+                    '${_offsetHours >= 0 ? '+' : ''}'
+                    '${_offsetHours.toStringAsFixed(_offsetHours == _offsetHours.roundToDouble() ? 0 : 1)}.'),
+            RechenSchritt('Tore bei der Geburt', '${hd.personality.length}',
+                merken: false,
+                rechnung: 'Sonne, Erde, Mond und Planeten fallen in eines '
+                    'der 64 Tore, Zahl hinter dem Punkt ist die Linie: '
+                    '${_aktiv(hd.personality)}.'),
+            RechenSchritt('Tore drei Monate davor', '${hd.design.length}',
+                merken: false,
+                rechnung: _aktiv(hd.design)),
+            RechenSchritt('Kanäle', '${hd.definedChannels.length}',
+                merken: false,
+                rechnung: kanaele.isEmpty
+                    ? 'Kein Kanal hat bei dir beide Tore aktiv.'
+                    : 'Beide Tore aktiv bei: ${kanaele.join(', ')}.'),
+            RechenSchritt('Gefärbte Zentren', zentren(hd.definedCenters),
+                merken: false,
+                rechnung: 'Jeder geschlossene Kanal färbt seine beiden '
+                    'Zentren. Ein einzelnes Tor färbt nichts.'),
+            RechenSchritt('Typ', _typeLabel,
+                rechnung: 'Kein Zentrum gefärbt: Reflektor. Sakral gefärbt '
+                    'und ein Motor mit der Kehle verbunden: Manifesting '
+                    'Generator. Nur Sakral: Generator. Ohne Sakral, aber Motor '
+                    'mit der Kehle verbunden: Manifestor. Sonst: Projektor. '
+                    'Motoren sind Sakral, Herz, Solarplexus und Wurzel.'),
+            RechenSchritt('Autorität', _authorityLabel,
+                merken: false,
+                rechnung: 'Das erste gefärbte Zentrum dieser Reihe zählt: '
+                    'Solarplexus, Sakral, Milz, Herz, G-Zentrum. Sonst '
+                    'mental, beim Reflektor der Mond.'),
+            RechenSchritt('Profil', hd.profile,
+                merken: false,
+                rechnung: sun.isEmpty || designSun.isEmpty
+                    ? 'Linie der Sonne bei der Geburt / Linie der Sonne drei '
+                        'Monate davor.'
+                    : 'Sonne bei der Geburt im Tor ${sun.first.gate}, Linie '
+                        '${sun.first.line}. Sonne drei Monate davor im Tor '
+                        '${designSun.first.gate}, Linie '
+                        '${designSun.first.line}. Zusammen: ${hd.profile}.'),
+          ],
+        ),
+        const SizedBox(height: 10),
+        AufklappText(
+          titel: 'Was genau gerechnet wird',
+          kurz: 'Alles kommt aus den Ständen von Sonne, Mond und Planeten zu '
+              'zwei Zeitpunkten.',
+          lang: 'Human Design verbindet Astrologie, das I Ging, die Kabbala '
+              'und die Chakrenlehre. Es wurde 1987 von Ra Uru Hu beschrieben. '
+              'Die Rechnung selbst ist genau, die Deutung ist eine Lehre und '
+              'nicht wissenschaftlich belegt. Nimm sie als Anstoß, dich '
+              'selbst zu beobachten.',
+        ),
+      ],
     );
   }
 

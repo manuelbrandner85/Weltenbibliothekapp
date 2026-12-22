@@ -174,32 +174,43 @@ CrystalGoal? crystalGoalOf(CrystalEntry c) {
 /// Same order all day, another one tomorrow.
 int _mix(String s) => s.codeUnits.fold(7, (h, u) => (h * 31 + u) % 1000003);
 
-List<CrystalEntry> _ranked(Map<CrystalEntry, int> points, String seed) =>
+/// Best first. Among equals by [seed] if given, else in alphabetical order,
+/// so the list stays the same every day.
+List<CrystalEntry> _ranked(Map<CrystalEntry, int> points, [String? seed]) =>
     points.keys.toList()
       ..sort((a, b) {
         final byPoints = points[b]!.compareTo(points[a]!);
-        return byPoints != 0
-            ? byPoints
-            : _mix('$seed${a.name}').compareTo(_mix('$seed${b.name}'));
+        if (byPoints != 0) return byPoints;
+        if (seed == null) return a.name.compareTo(b.name);
+        return _mix('$seed${a.name}').compareTo(_mix('$seed${b.name}'));
       });
 
+/// How well [c] fits: points of the goal, 3 more for the chakra, 2 more for
+/// the element. 0 means it does not fit.
+int crystalFitPoints(CrystalEntry c, CrystalGoal goal,
+    {String? chakra, String? element}) {
+  final p = _points(c, goal);
+  if (p <= 0) return 0;
+  return p +
+      (chakra != null && c.chakra == chakra ? 3 : 0) +
+      (element != null && c.element == element ? 2 : 0);
+}
+
 /// Stones for [goal], best first. Stones that do not fit are left out.
+/// Equal stones stand in alphabetical order: the list does not change from
+/// one day to the next. [day] is no longer used and stays for old callers.
 List<CrystalEntry> rankCrystals(
   CrystalGoal goal, {
   String? chakra,
   String? element,
   Iterable<CrystalEntry>? from,
   DateTime? day,
-}) {
-  final d = day ?? DateTime.now();
-  return _ranked({
-    for (final c in from ?? crystals)
-      if (_points(c, goal) > 0)
-        c: _points(c, goal) +
-            (chakra != null && c.chakra == chakra ? 3 : 0) +
-            (element != null && c.element == element ? 2 : 0),
-  }, '${d.year}-${d.month}-${d.day}');
-}
+}) =>
+    _ranked({
+      for (final c in from ?? crystals)
+        if (crystalFitPoints(c, goal, chakra: chakra, element: element) > 0)
+          c: crystalFitPoints(c, goal, chakra: chakra, element: element),
+    });
 
 /// Second stones for [stone] and [goal], best first.
 List<CrystalEntry> crystalPartners(CrystalEntry stone, CrystalGoal goal) =>

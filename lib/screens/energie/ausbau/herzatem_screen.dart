@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 
 import '../../../services/energie/herzatem_uebung.dart';
 import '../../../services/practice_audio.dart';
+import '../../../services/spirit_praxis.dart';
+import '../../../widgets/spirit/atem_wegweiser.dart';
 import '../../../widgets/energie/geburt_seite.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_ambient.dart';
@@ -204,6 +206,9 @@ class _HerzatemScreenState extends State<HerzatemScreen>
       _schritt = HerzatemSchritt.ergebnis;
     });
     final alle = await HerzatemSpeicher.dazu(e);
+    if (_geatmet > 0) {
+      await SpiritPraxis.eintragen(werkzeug: 'Atem und Herz', minuten: _geatmet);
+    }
     if (mounted) setState(() => _verlauf = alle);
   }
 
@@ -274,6 +279,8 @@ class _HerzatemScreenState extends State<HerzatemScreen>
     final zug = 60 / _proMinute;
     return [
       const AusbauFoto('herzatem'),
+      const SizedBox(height: 14),
+      const AtemWegweiser(aktuell: 'Atem und Herz'),
       const SizedBox(height: 14),
       const Text(
           'Atme ein paar Minuten langsam und sieh, was dein Herz dazu sagt. '

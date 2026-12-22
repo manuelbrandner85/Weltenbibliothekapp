@@ -11,6 +11,10 @@ class FrequencyPreset {
   final String icon;
   final List<String> keywords;
 
+  /// The chakra this tone is given to, with what it stands for. The chakra
+  /// tones are the same as the Solfeggio tones, so each one is listed once.
+  final String? chakra;
+
   FrequencyPreset({
     required this.id,
     required this.name,
@@ -20,7 +24,19 @@ class FrequencyPreset {
     required this.benefit,
     required this.icon,
     required this.keywords,
+    this.chakra,
   });
+
+  /// Old ids of the chakra tones, which were the same Solfeggio tones twice.
+  static const chakraIds = {
+    'chakra_root': 'solfeggio_396',
+    'chakra_sacral': 'solfeggio_417',
+    'chakra_solar': 'solfeggio_528',
+    'chakra_heart': 'solfeggio_639',
+    'chakra_throat': 'solfeggio_741',
+    'chakra_third_eye': 'solfeggio_852',
+    'chakra_crown': 'solfeggio_963',
+  };
 
   static List<FrequencyPreset> getAllPresets() {
     return [
@@ -53,7 +69,8 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für Mut und Loslassen',
         icon: '🔴',
-        keywords: ['angst', 'schuld', 'blockaden', 'befreiung'],
+        keywords: ['angst', 'schuld', 'blockaden', 'befreiung', 'wurzel', 'erdung', 'sicherheit', 'rot', 'wurzelchakra', 'chakra'],
+        chakra: 'Wurzelchakra (Muladhara): Erdung, Überleben, Sicherheit',
       ),
       FrequencyPreset(
         id: 'solfeggio_417',
@@ -63,7 +80,8 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für einen Neuanfang',
         icon: '🟠',
-        keywords: ['veränderung', 'transformation', 'neuanfang'],
+        keywords: ['veränderung', 'transformation', 'neuanfang', 'sakral', 'kreativität', 'sexualität', 'orange', 'sakralchakra', 'chakra'],
+        chakra: 'Sakralchakra (Svadhisthana): Kreativität, Sexualität, Emotionen',
       ),
       FrequencyPreset(
         id: 'solfeggio_528',
@@ -73,7 +91,8 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Gilt in der Tradition als Ton der Liebe',
         icon: '💚',
-        keywords: ['liebe', 'dna', 'heilung', 'herz', 'wunder'],
+        keywords: ['liebe', 'dna', 'heilung', 'herz', 'wunder', 'solar', 'kraft', 'selbstbewusstsein', 'gelb', 'solarplexus', 'chakra'],
+        chakra: 'Solarplexus (Manipura): Persönliche Kraft, Selbstbewusstsein',
       ),
       FrequencyPreset(
         id: 'solfeggio_639',
@@ -83,7 +102,8 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Harmonische Beziehungen, Verständnis',
         icon: '💙',
-        keywords: ['beziehung', 'kommunikation', 'harmonie'],
+        keywords: ['beziehung', 'kommunikation', 'harmonie', 'herz', 'liebe', 'mitgefühl', 'grün', 'herzchakra', 'chakra'],
+        chakra: 'Herzchakra (Anahata): Liebe, Mitgefühl, Heilung',
       ),
       FrequencyPreset(
         id: 'solfeggio_741',
@@ -93,7 +113,8 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für klare Worte',
         icon: '💜',
-        keywords: ['intuition', 'lösungen', 'entgiftung'],
+        keywords: ['intuition', 'lösungen', 'entgiftung', 'hals', 'ausdruck', 'kommunikation', 'blau', 'halschakra', 'chakra'],
+        chakra: 'Halschakra (Vishuddha): Ausdruck, Kommunikation, Wahrheit',
       ),
       FrequencyPreset(
         id: 'solfeggio_852',
@@ -103,7 +124,8 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für das dritte Auge',
         icon: '🔮',
-        keywords: ['spirituell', 'drittes auge', 'erwachen'],
+        keywords: ['spirituell', 'drittes auge', 'erwachen', 'stirn', 'intuition', 'indigo', 'stirnchakra', 'chakra'],
+        chakra: 'Stirnchakra (Ajna): Intuition, Weisheit, Hellsichtigkeit',
       ),
       FrequencyPreset(
         id: 'solfeggio_963',
@@ -113,79 +135,8 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Kronenchakra, Einheitsbewusstsein',
         icon: '👑',
-        keywords: ['krone', 'göttlich', 'einheit', 'erleuchtung'],
-      ),
-
-      // CHAKRA FREQUENCIES
-      FrequencyPreset(
-        id: 'chakra_root',
-        name: 'Wurzelchakra',
-        description: '396 Hz - Muladhara',
-        frequency: 396.0,
-        category: 'chakra',
-        benefit: 'Erdung, Überleben, Sicherheit',
-        icon: '🔴',
-        keywords: ['wurzel', 'erdung', 'sicherheit', 'rot'],
-      ),
-      FrequencyPreset(
-        id: 'chakra_sacral',
-        name: 'Sakralchakra',
-        description: '417 Hz - Svadhisthana',
-        frequency: 417.0,
-        category: 'chakra',
-        benefit: 'Kreativität, Sexualität, Emotionen',
-        icon: '🟠',
-        keywords: ['sakral', 'kreativität', 'sexualität', 'orange'],
-      ),
-      FrequencyPreset(
-        id: 'chakra_solar',
-        name: 'Solarplexus',
-        description: '528 Hz - Manipura',
-        frequency: 528.0,
-        category: 'chakra',
-        benefit: 'Persönliche Kraft, Selbstbewusstsein',
-        icon: '🟡',
-        keywords: ['solar', 'kraft', 'selbstbewusstsein', 'gelb'],
-      ),
-      FrequencyPreset(
-        id: 'chakra_heart',
-        name: 'Herzchakra',
-        description: '639 Hz - Anahata',
-        frequency: 639.0,
-        category: 'chakra',
-        benefit: 'Liebe, Mitgefühl, Heilung',
-        icon: '💚',
-        keywords: ['herz', 'liebe', 'mitgefühl', 'grün'],
-      ),
-      FrequencyPreset(
-        id: 'chakra_throat',
-        name: 'Halschakra',
-        description: '741 Hz - Vishuddha',
-        frequency: 741.0,
-        category: 'chakra',
-        benefit: 'Ausdruck, Kommunikation, Wahrheit',
-        icon: '💙',
-        keywords: ['hals', 'ausdruck', 'kommunikation', 'blau'],
-      ),
-      FrequencyPreset(
-        id: 'chakra_third_eye',
-        name: 'Stirnchakra',
-        description: '852 Hz - Ajna',
-        frequency: 852.0,
-        category: 'chakra',
-        benefit: 'Intuition, Weisheit, Hellsichtigkeit',
-        icon: '🔮',
-        keywords: ['stirn', 'drittes auge', 'intuition', 'indigo'],
-      ),
-      FrequencyPreset(
-        id: 'chakra_crown',
-        name: 'Kronenchakra',
-        description: '963 Hz - Sahasrara',
-        frequency: 963.0,
-        category: 'chakra',
-        benefit: 'Spiritualität, Erleuchtung, Einheit',
-        icon: '👑',
-        keywords: ['krone', 'erleuchtung', 'spiritualität', 'violett'],
+        keywords: ['krone', 'göttlich', 'einheit', 'erleuchtung', 'spiritualität', 'violett', 'kronenchakra', 'chakra'],
+        chakra: 'Kronenchakra (Sahasrara): Spiritualität, Erleuchtung, Einheit',
       ),
 
       // PLANETARY FREQUENCIES (nach Hans Cousto)
@@ -341,21 +292,27 @@ class FrequencyPreset {
     ];
   }
 
+  /// The chakra tab shows the Solfeggio tones that belong to a chakra,
+  /// from the root to the crown.
   static List<FrequencyPreset> getByCategory(String category) {
+    if (category == 'chakra') {
+      return getAllPresets().where((p) => p.chakra != null).toList();
+    }
     return getAllPresets().where((p) => p.category == category).toList();
   }
 
   static List<FrequencyPreset> searchByKeyword(String query) {
     final lowerQuery = query.toLowerCase();
     return getAllPresets().where((p) {
-      return sucheTrifft(lowerQuery, [p.name, p.description]) ||
+      return sucheTrifft(lowerQuery, [p.name, p.description, p.chakra ?? '']) ||
           p.keywords.any((k) => k.contains(lowerQuery));
     }).toList();
   }
 
   static FrequencyPreset? getById(String id) {
+    final echt = chakraIds[id] ?? id;
     try {
-      return getAllPresets().firstWhere((p) => p.id == id);
+      return getAllPresets().firstWhere((p) => p.id == echt);
     } catch (e) {
       return null;
     }

@@ -6,12 +6,14 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:flutter/services.dart';
 import '../../../data/long_texts.dart';
 import '../../../models/energie_profile.dart';
+import '../../../services/chakra_verlauf.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/spirit_calculations/chakra_engine.dart';
 import '../../../services/spirit_self.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
+import '../chakra_history_screen.dart';
 import '../chakra_scan_screen.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
@@ -19,7 +21,10 @@ import '../../../widgets/restriction_gate.dart';
 
 /// 🌈 CHAKRA-RECHNER SCREEN
 class ChakraCalculatorScreen extends StatefulWidget {
-  const ChakraCalculatorScreen({super.key});
+  const ChakraCalculatorScreen({super.key, this.initialTab = 0});
+
+  /// 0 Werte, 1 Balance, 2 Verlauf, 3 Alle 7, 4 Tagebuch.
+  final int initialTab;
 
   @override
   State<ChakraCalculatorScreen> createState() => _ChakraCalculatorScreenState();
@@ -37,6 +42,13 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   ChakraScan? _scan;
   int _overallBalance = 0;
 
+  /// How even the own points are, in words. Replaces the old number.
+  ChakraGleichmass? get _gleich =>
+      _scan == null ? null : ChakraEngine.gleichmass(_scan!.scores);
+
+  /// Scans, daily values and journal together, newest first.
+  List<ChakraVerlaufEintrag> _verlauf = const [];
+
   // Tagebuch-State
   List<Map<String, dynamic>> _journalEntries = [];
   final TextEditingController _noteController = TextEditingController();
@@ -53,7 +65,9 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   void initState() {
     super.initState();
     _tabController = TabController(
-        length: 5, vsync: this); // 🚀 5 Tabs jetzt (inkl. Balance Tracker)
+        length: 5,
+        vsync: this,
+        initialIndex: widget.initialTab.clamp(0, 4)); // 5 Tabs
     _loadProfile();
     _loadJournalEntries();
     _loadBalanceTracker();
@@ -271,9 +285,9 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                       fontWeight: FontWeight.bold,
                       color: Colors.white),
                 ),
-                if (_scan != null)
+                if (_gleich != null)
                   Text(
-                    'Balance: $_overallBalance/100',
+                    'Deine Chakren sind ${_gleich!.wort}',
                     style: TextStyle(
                         fontSize: 14,
                         color: Colors.white.withValues(alpha: 0.6)),
@@ -575,23 +589,37 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  '$_overallBalance / 100',
+                  _gleich == null
+                      ? 'Noch keine Werte'
+                      : 'Deine Chakren sind ${_gleich!.wort}',
                   style: const TextStyle(
-                      fontSize: 36,
+                      fontSize: 26,
                       fontWeight: FontWeight.bold,
                       color: Colors.white),
                 ),
-                const SizedBox(height: 8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: _overallBalance / 100,
-                    backgroundColor: Colors.white.withValues(alpha: 0.10),
-                    valueColor:
-                        const AlwaysStoppedAnimation<Color>(Color(0xFFBB85FF)),
-                    minHeight: 8,
+                if (_gleich case final g?) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    g.abstand == 0
+                        ? 'Alle sieben haben bei dir ${g.hoch} von 100 Punkten.'
+                        : 'Am stärksten ist dein ${ChakraHelp(g.staerkstes).name} '
+                            'mit ${g.hoch} Punkten, am schwächsten dein '
+                            '${ChakraHelp(g.schwaechstes).name} mit ${g.tief}. '
+                            'Dazwischen liegen ${g.abstand} Punkte.',
+                    style: TextStyle(
+                        fontSize: 16,
+                        height: 1.45,
+                        color: Colors.white.withValues(alpha: 0.85)),
                   ),
-                ),
+                  const SizedBox(height: 8),
+                  Text(
+                    ChakraGleichmass.regel,
+                    style: TextStyle(
+                        fontSize: 14,
+                        height: 1.45,
+                        color: Colors.white.withValues(alpha: 0.6)),
+                  ),
+                ],
               ],
             ),
           ),
@@ -1003,8 +1031,10 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   Widget _buildProgressChart() {
     // Letzten 7 Tage Durchschnitts-Balance
-    final last7Days =
-        _journalEntries.where((e) => e['balance'] is int).take(7).toList();
+    final last7Days = _journalEntries
+        .where((e) => ChakraEngine.gleichmassAus(e['chakraScores']) != null)
+        .take(7)
+        .toList();
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -1019,7 +1049,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Fortschritt (7 Tage)',
+            'Abstand stark zu schwach (letzte 7 Einträge)',
             style: TextStyle(
               color: Colors.white,
               fontSize: 16,
@@ -1036,14 +1066,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: last7Days.reversed.map((entry) {
-                final balance = entry['balance'] as int;
-                final height = (balance / 100) * 120;
+                // Real gap between the strongest and the weakest chakra.
+                final g = ChakraEngine.gleichmassAus(entry['chakraScores'])!;
+                final height = (g.abstand / 100) * 120 + 4;
 
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
-                      '$balance%',
+                      '${g.abstand}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 12,
@@ -1095,7 +1126,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
   Widget _buildJournalEntry(Map<String, dynamic> entry) {
     final date = entry['date'] as DateTime;
-    final balance = entry['balance'] as int?;
+    final gleich = ChakraEngine.gleichmassAus(entry['chakraScores']);
     final note = entry['note'] as String? ?? '';
 
     return Container(
@@ -1132,22 +1163,21 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                 ),
               ),
               const Spacer(),
-              if (balance != null)
+              if (gleich != null)
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: WBBoxDecoration(
                     world: WBWorld.energie,
-                    color: _getBalanceColor(balance).withValues(alpha: 0.15),
+                    color: _gleichFarbe(gleich).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                        color:
-                            _getBalanceColor(balance).withValues(alpha: 0.6)),
+                        color: _gleichFarbe(gleich).withValues(alpha: 0.6)),
                   ),
                   child: Text(
-                    '$balance% Balance',
+                    gleich.wort,
                     style: TextStyle(
-                      color: _getBalanceColor(balance),
+                      color: _gleichFarbe(gleich),
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
@@ -1249,11 +1279,14 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     return '${date.day}. ${months[date.month - 1]} ${date.year}';
   }
 
-  Color _getBalanceColor(int balance) {
-    if (balance >= 80) return Colors.green;
-    if (balance >= 60) return Colors.amber;
-    return Colors.red;
-  }
+  /// Calm colours: uneven is no failure, only a hint.
+  Color _gleichFarbe(ChakraGleichmass? g) => switch (g?.stufe) {
+        0 => const Color(0xFF7FD3A0),
+        1 => const Color(0xFFB9E08A),
+        2 => const Color(0xFFF2C46D),
+        3 => const Color(0xFFF0A070),
+        _ => Colors.white60,
+      };
 
   Color _getChakraColor(int chakraNumber) {
     const colors = {
@@ -1282,8 +1315,9 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
       // Lade History (letzte 30 Tage)
       _scoreHistory = StorageService().getChakraHistory(30);
+      _verlauf = await chakraVerlaufLaden();
 
-      setState(() {});
+      if (mounted) setState(() {});
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -1386,29 +1420,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Text(
-                        '${_todayScores!['overallBalance']}%',
-                        style: TextStyle(
-                          fontSize: 48,
-                          fontWeight: FontWeight.bold,
-                          color: _getBalanceColor(
-                              _todayScores!['overallBalance'] as int),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Icon(
-                        (_todayScores!['overallBalance'] as int) >= 80
-                            ? Icons.check_circle
-                            : (_todayScores!['overallBalance'] as int) >= 60
-                                ? Icons.warning_amber
-                                : Icons.error,
-                        color: _getBalanceColor(
-                            _todayScores!['overallBalance'] as int),
-                        size: 32,
-                      ),
-                    ],
+                  Text(
+                    ChakraEngine.gleichmassAus(_todayScores!['scores'])?.wort ??
+                        'gespeichert',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: _gleichFarbe(
+                          ChakraEngine.gleichmassAus(_todayScores!['scores'])),
+                    ),
                   ),
                 ] else ...[
                   const Text(
@@ -1441,9 +1461,9 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
           const SizedBox(height: 24),
 
-          // History Section
+          // One list: scans, daily values and journal.
           const Text(
-            'Verlauf (30 Tage)',
+            'Alles zusammen',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -1452,7 +1472,30 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
           ),
           const SizedBox(height: 16),
 
-          if (_scoreHistory.isEmpty)
+          Text(
+            'Hier stehen deine Chakra-Scans, deine gespeicherten Tageswerte '
+            'und deine Tagebuch-Einträge in einer Liste, das Neueste oben.',
+            style: TextStyle(
+                fontSize: 14, color: Colors.white.withValues(alpha: 0.7)),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFBB85FF),
+                  minimumSize: const Size(0, 44)),
+              icon: const Icon(Icons.compare_arrows, size: 20),
+              label: const Text('Scans im Einzelnen vergleichen'),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                    builder: (_) => const ChakraHistoryScreen()),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (_verlauf.isEmpty)
             Container(
               padding: const EdgeInsets.all(32),
               decoration: WBBoxDecoration(
@@ -1463,14 +1506,15 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               ),
               child: const Center(
                 child: Text(
-                  'Noch kein Verlauf.\nSpeichere jeden Tag deine Werte.',
+                  'Noch kein Verlauf.\nMach einen Scan oder speichere deine '
+                  'Werte.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white60),
                 ),
               ),
             )
           else
-            ..._scoreHistory.map((entry) => _buildHistoryCard(entry)),
+            ..._verlauf.take(60).map(_buildHistoryCard),
 
           const SizedBox(height: 24),
 
@@ -1493,10 +1537,10 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
   }
 
   /// History Card
-  Widget _buildHistoryCard(Map<String, dynamic> entry) {
-    final date = DateTime.parse(entry['date'] as String);
-    final overallBalance = entry['overallBalance'] as int;
-    final scores = Map<String, dynamic>.from(entry['scores'] as Map);
+  Widget _buildHistoryCard(ChakraVerlaufEintrag entry) {
+    final date = entry.am;
+    final gleich = entry.gleichmass;
+    final farbe = _gleichFarbe(gleich);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -1506,7 +1550,7 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: _getBalanceColor(overallBalance).withValues(alpha: 0.3),
+          color: farbe.withValues(alpha: 0.3),
         ),
       ),
       child: Column(
@@ -1516,50 +1560,60 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
             children: [
               Icon(
                 Icons.calendar_today,
-                color: _getBalanceColor(overallBalance),
+                color: farbe,
                 size: 20,
               ),
               const SizedBox(width: 8),
-              Text(
-                _formatFullDate(date),
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: _getBalanceColor(overallBalance),
+              Expanded(
+                child: Text(
+                  '${_formatFullDate(date)} · ${entry.quelle.label}',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: farbe,
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
+              if (gleich != null)
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: WBBoxDecoration(
                   world: WBWorld.energie,
                   color:
-                      _getBalanceColor(overallBalance).withValues(alpha: 0.15),
+                      farbe.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: _getBalanceColor(overallBalance),
+                    color: farbe,
                     width: 1.5,
                   ),
                 ),
                 child: Text(
-                  '$overallBalance%',
+                  gleich.wort,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: _getBalanceColor(overallBalance),
+                    color: farbe,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          if (entry.notiz.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(entry.notiz,
+                style: TextStyle(
+                    fontSize: 14, color: Colors.white.withValues(alpha: 0.8))),
+          ],
+          if (entry.werte.isNotEmpty) const SizedBox(height: 12),
 
           // Chakra Scores Mini-Viz
+          if (entry.werte.isNotEmpty)
           Row(
             children: List.generate(7, (index) {
               final chakraNum = index + 1;
-              final score = scores[chakraNum.toString()] as int? ?? 0;
+              final score = entry.werte[chakraNum] ?? 0;
               final color = _getChakraColor(chakraNum);
 
               return Expanded(
@@ -1616,14 +1670,16 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
     if (_scoreHistory.isEmpty) return const SizedBox();
 
     // Berechne Stats
-    final allBalances =
-        _scoreHistory.map((e) => e['overallBalance'] as int).toList();
-
-    final avgBalance =
-        allBalances.reduce((a, b) => a + b) ~/ allBalances.length;
-    final maxBalance = allBalances.reduce((a, b) => a > b ? a : b);
-    final minBalance = allBalances.reduce((a, b) => a < b ? a : b);
+    // Real numbers only: the gap between strongest and weakest per day.
+    final abstaende = [
+      for (final e in _scoreHistory)
+        if (ChakraEngine.gleichmassAus(e['scores']) case final g?) g.abstand,
+    ];
     final totalDays = _scoreHistory.length;
+    if (abstaende.isEmpty) return const SizedBox();
+    final kleinster = abstaende.reduce((a, b) => a < b ? a : b);
+    final groesster = abstaende.reduce((a, b) => a > b ? a : b);
+    final schnitt = abstaende.reduce((a, b) => a + b) ~/ abstaende.length;
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -1638,16 +1694,17 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
         children: [
           Row(
             children: [
-              _buildStatItem('Durchschnitt', '$avgBalance%', Icons.analytics),
               _buildStatItem(
-                  'Höchster Wert', '$maxBalance%', Icons.arrow_upward),
+                  'Abstand im Schnitt', '$schnitt Punkte', Icons.analytics),
+              _buildStatItem(
+                  'Größter Abstand', '$groesster Punkte', Icons.arrow_upward),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             children: [
-              _buildStatItem(
-                  'Niedrigster Wert', '$minBalance%', Icons.arrow_downward),
+              _buildStatItem('Kleinster Abstand', '$kleinster Punkte',
+                  Icons.arrow_downward),
               _buildStatItem('Tage erfasst', totalDays.toString(), Icons.event),
             ],
           ),

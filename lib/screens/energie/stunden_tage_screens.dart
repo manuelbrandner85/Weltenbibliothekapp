@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/guter_tag.dart';
+import '../../services/spirit_erinnerungen.dart';
 import '../../services/tag_himmel.dart';
 import '../../widgets/energie/geburt_seite.dart';
 import '../../widgets/energie/rechenweg_box.dart';
@@ -258,6 +259,26 @@ class _GuterTagScreenState extends State<GuterTagScreen> {
     return name;
   }
 
+  /// Reminder on the morning of the best day, at 8 o'clock.
+  Future<void> _erinnern(GuterTag t) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final wann = DateTime(t.tag.year, t.tag.month, t.tag.day, 8);
+    try {
+      await SpiritErinnerungen.planen(
+        id: 'guter_tag_${vorhaben.indexOf(_wahl)}',
+        titel: 'Guter Tag: ${_wahl.name}',
+        text: 'Heute passt es nach alten Regeln gut für „${_wahl.name}“. '
+            '${_wahl.heute}',
+        wann: wann,
+      );
+      messenger.showSnackBar(SnackBar(
+          content: Text('Wir erinnern dich am ${t.tag.day}. '
+              '${monatsnamen[t.tag.month - 1]} um 8 Uhr.')));
+    } on SpiritErinnerungFehler catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.meldung)));
+    }
+  }
+
   String _guete(int punkte) => punkte >= 7
       ? 'Passt sehr gut'
       : punkte >= 5
@@ -320,6 +341,20 @@ class _GuterTagScreenState extends State<GuterTagScreen> {
         ]),
         const SizedBox(height: 16),
         for (final t in _tage) _karte(t),
+        if (DateTime(bester.tag.year, bester.tag.month, bester.tag.day, 8)
+            .isAfter(_jetzt))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              style: TextButton.styleFrom(
+                  foregroundColor: geburtAkzent,
+                  minimumSize: const Size(0, 48)),
+              onPressed: () => _erinnern(bester),
+              icon: const Icon(Icons.notifications_active, size: 20),
+              label: Text('Erinnere mich am ${bester.tag.day}. '
+                  '${monatsnamen[bester.tag.month - 1]} um 8 Uhr'),
+            ),
+          ),
         const Padding(
           padding: EdgeInsets.only(bottom: 14),
           child: OffenHinweis(

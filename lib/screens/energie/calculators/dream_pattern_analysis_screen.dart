@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:weltenbibliothek/services/spirit_store.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../config/api_config.dart';
@@ -20,8 +21,24 @@ import '../../../utils/wb_error_text.dart';
 import '../../../widgets/wb_empty_text.dart';
 import '../../../widgets/restriction_gate.dart';
 
+/// Remembered yes to sending dream texts to the AI.
+const traumKiZustimmungKey = 'traum_ki_zustimmung_v1';
+
+/// How many of the newest dreams go to the AI, at most.
+const traumKiHoechstzahl = 20;
+
 class DreamPatternAnalysisScreen extends StatefulWidget {
-  const DreamPatternAnalysisScreen({super.key});
+  const DreamPatternAnalysisScreen(
+      {super.key, this.eingebettet = false, this.oben, this.vorschau});
+
+  /// Shown as a tab inside the dream interpretation, without its own bar.
+  final bool eingebettet;
+
+  /// Shown above the patterns, e.g. the counts of the journal.
+  final Widget? oben;
+
+  /// For preview pictures: dreams to show instead of the stored ones.
+  final List<Map<String, dynamic>>? vorschau;
 
   @override
   State<DreamPatternAnalysisScreen> createState() =>
@@ -44,6 +61,10 @@ class _DreamPatternAnalysisScreenState
   /// Text that is already in the diary.
   String? _saved;
 
+  /// Counts requests; a cancelled one is ignored when it comes back.
+  int _anfrage = 0;
+  bool _zugestimmt = false;
+
   List<Map<String, dynamic>> get _entries => _patterns.rows;
 
   String _name(String key) => DreamSymbolMatcher.instance.nameOf(key);
@@ -56,7 +77,10 @@ class _DreamPatternAnalysisScreenState
 
   Future<void> _load() async {
     try {
-      final data = await SpiritStore.of('dream_journal_v2').rows();
+      final prefs = await SharedPreferences.getInstance();
+      _zugestimmt = prefs.getBool(traumKiZustimmungKey) ?? false;
+      final data =
+          widget.vorschau ?? await SpiritStore.of('dream_journal_v2').rows();
       if (!mounted) return;
       final list = data.take(60).toList();
       setState(() {
@@ -96,8 +120,103 @@ class _DreamPatternAnalysisScreenState
       'Die ausführliche Deutung ist gerade nicht erreichbar. Deine Auswertung '
       'oben bleibt. Versuch es später noch einmal.';
 
+  /// Asks before any dream text leaves the phone. The yes can be
+  /// remembered and taken back.
+  Future<bool> _frageZustimmung() async {
+    if (_zugestimmt) return true;
+    final n = _entries.length > traumKiHoechstzahl
+        ? traumKiHoechstzahl
+        : _entries.length;
+    var merken = true;
+    final ja = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setInner) => AlertDialog(
+          backgroundColor: _surface,
+          title: const Text('Deine Traumtexte gehen an die KI',
+              style: TextStyle(color: Colors.white)),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Für die ausführliche Deutung werden deine $n neuesten '
+                  'Träume zur Auswertung an die KI gesendet: Datum, Titel, '
+                  'Text (je bis zu 400 Zeichen), Stimmung und Symbole. Sie '
+                  'gehen an den Server der Weltenbibliothek und von dort an '
+                  'ein KI-Sprachmodell.',
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 15, height: 1.5),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Die Auswertung oben (Symbole, Stimmungen) wird nur auf '
+                  'deinem Handy gezählt und braucht das nicht.',
+                  style: TextStyle(
+                      color: Colors.white70, fontSize: 14, height: 1.5),
+                ),
+                const SizedBox(height: 6),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: merken,
+                  onChanged: (v) => setInner(() => merken = v ?? false),
+                  title: const Text('Nicht jedes Mal fragen',
+                      style: TextStyle(color: Colors.white, fontSize: 15)),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Abbrechen'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Einverstanden, senden'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (ja != true) return false;
+    if (merken) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool(traumKiZustimmungKey, true);
+        if (mounted) setState(() => _zugestimmt = true);
+      } catch (_) {
+        // Not remembered: next time it asks again, which is fine.
+      }
+    }
+    return true;
+  }
+
+  Future<void> _zustimmungZuruecknehmen() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(traumKiZustimmungKey);
+      if (!mounted) return;
+      setState(() => _zugestimmt = false);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Ab jetzt fragt die App vor jedem Senden wieder.')));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Das hat nicht geklappt. Versuch es noch einmal.')));
+    }
+  }
+
+  void _abbrechen() {
+    _anfrage++;
+    setState(() => _analyzing = false);
+  }
+
   Future<void> _runAIAnalysis() async {
     if (_entries.isEmpty) return;
+    if (!await _frageZustimmung() || !mounted) return;
+    final anfrage = ++_anfrage;
     setState(() {
       _analyzing = true;
       _analysis = null;
@@ -118,7 +237,9 @@ class _DreamPatternAnalysisScreenState
       ..writeln(
           '=== Letzte Traum-Einträge (chronologisch, neueste zuerst) ===');
 
-    final maxEntries = _entries.length > 20 ? 20 : _entries.length;
+    final maxEntries = _entries.length > traumKiHoechstzahl
+        ? traumKiHoechstzahl
+        : _entries.length;
     for (var i = 0; i < maxEntries; i++) {
       final e = _entries[i];
       final date = (e['dream_date'] ?? e['created_at'] ?? '')
@@ -183,7 +304,7 @@ class _DreamPatternAnalysisScreenState
             }),
           )
           .timeout(const Duration(seconds: 60));
-      if (!mounted) return;
+      if (!mounted || anfrage != _anfrage) return;
       final data = res.statusCode == 200
           ? jsonDecode(res.body) as Map<String, dynamic>
           : const <String, dynamic>{};
@@ -198,20 +319,26 @@ class _DreamPatternAnalysisScreenState
         }
       });
     } catch (_) {
-      if (mounted) setState(() => _error = _offline);
+      if (mounted && anfrage == _anfrage) setState(() => _error = _offline);
     } finally {
-      if (mounted) setState(() => _analyzing = false);
+      if (mounted && anfrage == _anfrage) setState(() => _analyzing = false);
     }
   }
 
   @override
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'spirit_tools',
-        page: true,
+        page: !widget.eingebettet,
         child: _openPage(context),
       );
 
   Widget _openPage(BuildContext context) {
+    final body = _loading
+        ? const WBLoading(world: WBWorld.energie)
+        : _entries.isEmpty
+            ? _buildEmpty()
+            : _buildContent();
+    if (widget.eingebettet) return body;
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
@@ -220,11 +347,7 @@ class _DreamPatternAnalysisScreenState
         backgroundColor: _accent,
         title: const Text('Traum-Muster'),
       ),
-      body: _loading
-          ? const WBLoading(world: WBWorld.energie)
-          : _entries.isEmpty
-              ? _buildEmpty()
-              : _buildContent(),
+      body: body,
     );
   }
 
@@ -246,7 +369,8 @@ class _DreamPatternAnalysisScreenState
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
           ),
-          if (openSpiritTool case final open?)
+          if (!widget.eingebettet)
+            if (openSpiritTool case final open?)
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: TextButton(
@@ -267,6 +391,7 @@ class _DreamPatternAnalysisScreenState
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
       children: [
+        if (widget.oben case final oben?) ...[oben, const SizedBox(height: 16)],
         Container(
           padding: const EdgeInsets.all(16),
           decoration: WBBoxDecoration(
@@ -341,6 +466,45 @@ class _DreamPatternAnalysisScreenState
           ),
         ),
         const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: WBBoxDecoration(
+            world: WBWorld.energie,
+            color: _surface,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: _accentLight.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 2, right: 10),
+                child: Icon(Icons.info_outline, color: _accentLight, size: 20),
+              ),
+              Expanded(
+                child: Text(
+                  'Hinweis: Für die ausführliche Deutung werden deine '
+                  'Traumtexte (die neuesten $traumKiHoechstzahl) zur Auswertung '
+                  'an die KI gesendet. ${_zugestimmt ? 'Du hast zugestimmt.' : 'Vorher fragt dich die App.'}',
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 14, height: 1.5),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (_zugestimmt)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFBB85FF),
+                  minimumSize: const Size(0, 44)),
+              onPressed: _zustimmungZuruecknehmen,
+              child: const Text('Zustimmung zurücknehmen'),
+            ),
+          ),
+        const SizedBox(height: 10),
         SizedBox(
           height: 52,
           child: ElevatedButton.icon(
@@ -363,6 +527,17 @@ class _DreamPatternAnalysisScreenState
             ),
           ),
         ),
+        if (_analyzing)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFBB85FF),
+                  minimumSize: const Size(0, 44)),
+              onPressed: _abbrechen,
+              child: const Text('Abbrechen'),
+            ),
+          ),
         if (_error != null) ...[
           const SizedBox(height: 12),
           Text(_error!,

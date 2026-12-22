@@ -16,6 +16,7 @@ import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'fruehere_leben_teile_screen.dart';
+import 'klartraum_hinweis.dart';
 
 class KlartraumMorgenScreen extends StatefulWidget {
   const KlartraumMorgenScreen({super.key, this.jetzt});
@@ -270,8 +271,8 @@ class _KlartraumMorgenScreenState extends State<KlartraumMorgenScreen> {
           ),
           const SizedBox(height: 14),
           const Text(
-              'Der Traum steht danach auch in deinem Traumtagebuch. Er bleibt '
-              'nur auf diesem Handy.',
+              'Der Traum steht danach auch in deinem Traumtagebuch. '
+              '$klartraumSpeicherHinweis',
               style: geburtKlein),
         ],
       ),

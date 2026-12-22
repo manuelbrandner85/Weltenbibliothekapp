@@ -11,7 +11,10 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/mantras_extended.dart';
+import '../../../services/mantra_serie.dart';
 import '../../../services/streak_tracking_service.dart';
+import '../../../widgets/energie/geburt_seite.dart' show datumLang;
+import '../../../widgets/loeschen.dart';
 import '../../../widgets/mantra_stimme.dart';
 import '../../../widgets/mantra_theme_picker.dart';
 import '../../../widgets/spirit_for_you.dart';
@@ -447,9 +450,12 @@ class _JourneyTab extends StatefulWidget {
 }
 
 class _JourneyTabState extends State<_JourneyTab> {
-  static const _kKey = 'mantra_journey_v1';
+  static const _kKey = MantraSerie.tageSchluessel;
   Set<int> _done = {};
   bool _loading = true;
+
+  /// First day of the journey, saved with the first day marked done.
+  DateTime? _start;
 
   @override
   void initState() {
@@ -460,9 +466,11 @@ class _JourneyTabState extends State<_JourneyTab> {
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_kKey) ?? const [];
+    final start = await MantraSerie.start();
     if (!mounted) return;
     setState(() {
-      _done = raw.map(int.parse).toSet();
+      _done = {for (final r in raw) if (int.tryParse(r) case final d?) d};
+      _start = start;
       _loading = false;
     });
   }
@@ -478,6 +486,37 @@ class _JourneyTabState extends State<_JourneyTab> {
     });
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_kKey, _done.map((d) => d.toString()).toList());
+    if (_start == null && _done.isNotEmpty) {
+      final start = await MantraSerie.beginnen();
+      if (mounted) setState(() => _start = start);
+    }
+  }
+
+  Future<void> _neu() async {
+    if (!await fragLoeschen(context,
+        titel: 'Reise neu beginnen?',
+        text: 'Deine abgehakten Tage und der erste Tag werden gelöscht.',
+        ja: 'Neu beginnen')) {
+      return;
+    }
+    await MantraSerie.neuBeginnen();
+    if (mounted) {
+      setState(() {
+        _done = {};
+        _start = null;
+      });
+    }
+  }
+
+  /// "Begonnen am 22. Dezember 2026. Heute ist Tag 3 von 21."
+  String? get _startZeile {
+    final start = _start;
+    if (start == null) return null;
+    final tag = serienTag(start, DateTime.now());
+    final heute = tag > MantraSerie.laenge
+        ? 'Die 21 Tage sind vorbei.'
+        : 'Heute ist Tag $tag von ${MantraSerie.laenge}.';
+    return 'Begonnen am ${datumLang(start)}. $heute';
   }
 
   @override
@@ -525,6 +564,22 @@ class _JourneyTabState extends State<_JourneyTab> {
               const SizedBox(height: 6),
               Text('$completed von 21 Tagen abgeschlossen',
                   style: const TextStyle(color: Colors.white70, fontSize: 14)),
+              if (_startZeile case final zeile?) ...[
+                const SizedBox(height: 4),
+                Text(zeile,
+                    style: const TextStyle(color: Colors.white, fontSize: 14)),
+              ] else
+                const Text(
+                    'Hake Tag 1 ab, dann merkt sich die App deinen Anfang.',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+              if (_done.isNotEmpty || _start != null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: _neu,
+                    child: const Text('Reise neu beginnen'),
+                  ),
+                ),
             ],
           ),
         ),

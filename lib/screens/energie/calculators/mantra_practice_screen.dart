@@ -1,4 +1,5 @@
 // Mantra practice: pronunciation, 108 bead counter and the days practised.
+import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:ui';
@@ -12,6 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../data/mantras_extended.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../services/daily_mantra_service.dart';
+import '../../../services/spirit_praxis.dart';
+import '../../../widgets/spirit/stimmung_check.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
@@ -63,83 +66,18 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   late final List<_Mantra> _all;
   late final _Mantra _dayMantra;
 
-  static final List<_Mantra> _mantras = [
-    _Mantra(
-      id: 'om',
-      sanskrit: 'ॐ',
-      translit: 'OM',
-      meaning:
-          'Urklang des Universums · Brahman · Schöpfung-Erhaltung-Auflösung',
-      day: 'Alle Tage',
-      element: 'Äther',
-      ttsText: 'Aaa-Uuu-Mmm',
-    ),
-    _Mantra(
-      id: 'soham',
-      sanskrit: 'सो ऽहम्',
-      translit: 'So Ham',
-      meaning: 'Ich bin Das · natürliches Atem-Mantra (Hamsa)',
-      day: 'Montag (Mond · Stille)',
-      element: 'Wasser',
-      ttsText: 'So Ham',
-    ),
-    _Mantra(
-      id: 'omnamahshivaya',
-      sanskrit: 'ॐ नमः शिवाय',
-      translit: 'Om Namah Shivaya',
-      meaning: 'Verneigung vor Shiva · Bewusstsein selbst · Transformation',
-      day: 'Montag (Shiva-Tag)',
-      element: 'Äther',
-      ttsText: 'Om Nah-mah Shi-vai-ah',
-    ),
-    _Mantra(
-      id: 'manipadme',
-      sanskrit: 'ॐ मणि पद्मे हूँ',
-      translit: 'Om Mani Padme Hum',
-      meaning: 'Das Juwel im Lotus · Mitgefühl (Avalokiteshvara)',
-      day: 'Mittwoch (Bodhisattva-Praxis)',
-      element: 'Wasser',
-      ttsText: 'Om Mah-ni Pad-meh Hum',
-    ),
-    _Mantra(
-      id: 'gayatri',
-      sanskrit: 'ॐ भूर्भुवः स्वः',
-      translit: 'Om Bhur Bhuvah Svaha',
-      meaning: 'Erleuchte unseren Geist · Sonnen-Hymnus (Rigveda)',
-      day: 'Sonntag (Sonne)',
-      element: 'Feuer',
-      ttsText:
-          'Om Bhuur Bhuu-vah Sva-ha. Tat Sa-vee-tur Va-rein-yam. Bhar-go De-vas-ya Dhee-ma-hi. Dhee-yo Yo Nah Pra-cho-da-yaat',
-    ),
-    _Mantra(
-      id: 'ganapati',
-      sanskrit: 'ॐ गं गणपतये नमः',
-      translit: 'Om Gam Ganapataye Namaha',
-      meaning:
-          'Anrufung Ganeshas · Beseitiger der Hindernisse · vor jedem Beginnen',
-      day: 'Mittwoch (Merkur · neue Anfänge)',
-      element: 'Erde',
-      ttsText: 'Om Gam Ga-na-pa-tai-eh Na-ma-ha',
-    ),
-    _Mantra(
-      id: 'shanti',
-      sanskrit: 'ॐ शान्तिः शान्तिः शान्तिः',
-      translit: 'Om Shanti Shanti Shanti',
-      meaning: 'Friede × 3 · Körper · Geist · Seele',
-      day: 'Freitag (Venus · Harmonie)',
-      element: 'Luft',
-      ttsText: 'Om Shaaan-ti Shaaan-ti Shaaan-ti',
-    ),
-    _Mantra(
-      id: 'lokah',
-      sanskrit: 'लोकाः समस्ताः सुखिनो भवन्तु',
-      translit: 'Lokah Samastah Sukhino Bhavantu',
-      meaning: 'Mögen alle Wesen glücklich sein · universelle Heilsformel',
-      day: 'Donnerstag (Jupiter · Wohlwollen)',
-      element: 'Äther',
-      ttsText: 'Lo-kah Sa-mas-taah Sukh-ee-no Bha-van-tu',
-    ),
-  ];
+  // Speaking along: one syllable after the other in a steady rhythm.
+  static const _tempoNamen = ['Langsam', 'Mittel', 'Zügig'];
+  static const _tempoMs = [900, 700, 500];
+  int _tempo = 0;
+  Timer? _mitTakt;
+  int _silbe = -1;
+
+  // This visit, for "Deine Praxis".
+  DateTime? _seit;
+  int _wiederholt = 0;
+  int? _vorher;
+  bool _gefragt = false;
 
   @override
   void initState() {
@@ -155,9 +93,9 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     _loadCounter();
     final chosen = mantraToPractice;
     mantraToPractice = null;
-    final known = {for (final m in _mantras) m.id};
+    // The one list of the app, plus a mantra chosen from a theme.
+    final known = <String>{};
     _all = [
-      ..._mantras,
       for (final m in [...mantraLibrary, if (chosen != null) chosen])
         if (known.add(m.id)) _Mantra.of(m),
     ];
@@ -218,6 +156,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
 
   Future<void> _tapBead() async {
     if (!_loaded) return;
+    _seit ??= DateTime.now();
+    _wiederholt++;
     setState(() {
       _beadCount++;
       final key = dayKey(DateTime.now());
@@ -246,8 +186,91 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
     await _saveCounter();
   }
 
+  /// Starts or stops speaking along with the selected mantra.
+  Future<void> _mitsprechen() async {
+    if (_mitTakt != null) {
+      _mitTakt?.cancel();
+      setState(() {
+        _mitTakt = null;
+        _silbe = -1;
+      });
+      return;
+    }
+    if (!_gefragt) {
+      _gefragt = true;
+      _vorher = await frageStimmung(context, vorher: true);
+      if (!mounted) return;
+    }
+    _seit ??= DateTime.now();
+    final silben = (_selected ?? _all.first).silben;
+    if (silben.isEmpty) return;
+    setState(() => _silbe = 0);
+    _mitTakt = Timer.periodic(Duration(milliseconds: _tempoMs[_tempo]), (_) {
+      if (!mounted) return;
+      final weiter = _silbe + 1;
+      if (weiter >= silben.length) {
+        // One whole repetition: it counts on the mala.
+        unawaited(_tapBead());
+        setState(() => _silbe = 0);
+      } else {
+        HapticFeedback.selectionClick();
+        setState(() => _silbe = weiter);
+      }
+    });
+  }
+
+  void _mitsprechenStopp() {
+    _mitTakt?.cancel();
+    _mitTakt = null;
+    _silbe = -1;
+  }
+
+  int get _geuebtMinuten {
+    final seit = _seit;
+    if (seit == null) return 0;
+    final sek = DateTime.now().difference(seit).inSeconds;
+    return sek < 30 ? 0 : (sek / 60).round().clamp(1, 600);
+  }
+
+  /// Ends this practice: asks how you feel and keeps it in "Deine Praxis".
+  Future<void> _beenden() async {
+    _mitsprechenStopp();
+    final minuten = _geuebtMinuten;
+    final nachher = await frageStimmung(context, vorher: false);
+    if (minuten > 0) {
+      await SpiritPraxis.eintragen(
+        werkzeug: 'Mantra-Praxis',
+        minuten: minuten,
+        stimmungVorher: _vorher,
+        stimmungNachher: nachher,
+      );
+    }
+    if (!mounted) return;
+    final n = _wiederholt;
+    setState(() {
+      _seit = null;
+      _wiederholt = 0;
+      _gefragt = false;
+      _vorher = null;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(minuten > 0
+            ? '$n Wiederholungen, ${minutenText(minuten)}. Steht in „Deine Praxis“.'
+            : 'Gespeichert wird ab einer halben Minute Übung.')));
+  }
+
   @override
   void dispose() {
+    _mitTakt?.cancel();
+    // Left without "Beenden": the time still counts, without a mood.
+    final minuten = _geuebtMinuten;
+    if (minuten > 0) {
+      SpiritPraxis.eintragen(
+        werkzeug: 'Mantra-Praxis',
+        minuten: minuten,
+        stimmungVorher: _vorher,
+      ).ignore();
+    }
     _tts.stop();
     _sound.dispose();
     _bgCtrl.dispose();
@@ -359,8 +382,23 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
                 const SizedBox(height: 18),
                 _buildSelectedCard(),
                 const SizedBox(height: 18),
+                _buildMitsprechen(),
+                const SizedBox(height: 18),
                 _buildMalaCounter(),
                 const SizedBox(height: 18),
+                if (_seit != null) ...[
+                  OutlinedButton.icon(
+                    onPressed: _beenden,
+                    icon: const Icon(Icons.check),
+                    label: const Text('Übung beenden'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _secondary,
+                      side: BorderSide(color: _primary.withValues(alpha: 0.6)),
+                      minimumSize: const Size(0, 48),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                ],
                 if (_today >= _dayGoal) ...[
                   _buildForYou(),
                   const SizedBox(height: 18),
@@ -437,7 +475,10 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
             ),
           ),
           OutlinedButton(
-            onPressed: () => setState(() => _selected = dayMantra),
+            onPressed: () => setState(() {
+              _mitsprechenStopp();
+              _selected = dayMantra;
+            }),
             style: OutlinedButton.styleFrom(
               side: BorderSide(color: _primary.withValues(alpha: 0.6)),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -452,7 +493,7 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
   }
 
   Widget _buildSelectedCard() {
-    final m = _selected ?? _mantras.first;
+    final m = _selected ?? _all.first;
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: BackdropFilter(
@@ -688,7 +729,10 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
           children: [
             for (final m in _all)
               GestureDetector(
-                onTap: () => setState(() => _selected = m),
+                onTap: () => setState(() {
+                  _mitsprechenStopp();
+                  _selected = m;
+                }),
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -718,6 +762,84 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
           ],
         ),
       ],
+    );
+  }
+
+  /// Speaking along: the syllables light up one after the other.
+  Widget _buildMitsprechen() {
+    final m = _selected ?? _all.first;
+    final silben = m.silben;
+    final an = _mitTakt != null;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
+        color: Colors.black.withValues(alpha: 0.45),
+        border: Border.all(color: _accent.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Mitsprechen',
+              style: TextStyle(
+                  color: wbReadable(_accent),
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold)),
+          const SizedBox(height: 6),
+          const Text(
+              'Sprich die Silbe, die gerade leuchtet. Jede ganze Runde zählt '
+              'auf der Mala.',
+              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4)),
+          const SizedBox(height: 12),
+          Semantics(
+            label: an && _silbe >= 0 && _silbe < silben.length
+                ? 'Jetzt: ${silben[_silbe]}'
+                : silben.join(' '),
+            excludeSemantics: true,
+            child: Text.rich(
+              TextSpan(children: [
+                for (var i = 0; i < silben.length; i++)
+                  TextSpan(
+                    text: '${silben[i]} ',
+                    style: TextStyle(
+                      color: an && i == _silbe ? Colors.white : Colors.white38,
+                      fontWeight:
+                          an && i == _silbe ? FontWeight.w800 : FontWeight.w500,
+                      fontSize: an && i == _silbe ? 26 : 22,
+                    ),
+                  ),
+              ]),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              for (var i = 0; i < _tempoNamen.length; i++)
+                ChoiceChip(
+                  label: Text(_tempoNamen[i]),
+                  selected: _tempo == i,
+                  onSelected: an ? null : (_) => setState(() => _tempo = i),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ElevatedButton.icon(
+            onPressed: silben.isEmpty ? null : _mitsprechen,
+            icon: Icon(an ? Icons.pause_rounded : Icons.play_arrow_rounded),
+            label: Text(an ? 'Anhalten' : 'Mitsprechen starten',
+                style: const TextStyle(fontWeight: FontWeight.bold)),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _primary,
+              foregroundColor: Colors.black,
+              minimumSize: const Size(0, 48),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -752,6 +874,9 @@ class _Mantra {
   final String? day;
   final String? element;
   final String ttsText;
+
+  /// Syllables for speaking along.
+  final List<String> silben;
   const _Mantra({
     required this.id,
     required this.sanskrit,
@@ -760,6 +885,7 @@ class _Mantra {
     this.day,
     this.element,
     required this.ttsText,
+    this.silben = const [],
   });
 
   _Mantra.of(MantraEntry m)
@@ -767,9 +893,13 @@ class _Mantra {
           id: m.id,
           sanskrit: m.sanskrit,
           translit: m.translit,
-          meaning: '${m.simpleTranslation}\n${m.beginnerExplanation}',
+          meaning:
+              m.kurzSinn ?? '${m.simpleTranslation}\n${m.beginnerExplanation}',
+          day: m.wochentag,
+          element: m.element,
           // Remarks in brackets are not spoken.
-          ttsText: m.pronunciation.split('(').first.trim(),
+          ttsText: m.sprechText ?? m.pronunciation.split('(').first.trim(),
+          silben: m.silben,
         );
 }
 

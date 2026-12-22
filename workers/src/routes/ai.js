@@ -160,12 +160,14 @@ export async function handleAiRoutes(request, env, ctx, url, path, method) {
           'You see a crystal or gemstone. Identify it. Reply ONLY in this JSON format with no extra prose: {"name": "...", "confidence": 0.0-1.0, "properties": ["...", "..."]}. The name and properties must be in German (e.g. "Amethyst", "Rosenquarz").',
           300,
         )).trim();
-        let parsed = { name: 'Unbekannt', confidence: 0, properties: [] };
+        // No made-up certainty: without a readable answer the result is
+        // marked as unsure and carries no number.
+        let parsed = { name: 'Unbekannt', confidence: null, unsicher: true, properties: [] };
         try {
           const m = raw.match(/\{[\s\S]*\}/);
-          if (m) parsed = JSON.parse(m[0]);
+          if (m) parsed = { unsicher: false, ...JSON.parse(m[0]) };
         } catch (_) {
-          parsed = { name: raw.substring(0, 60), confidence: 0.3, properties: [] };
+          parsed = { name: raw.substring(0, 60), confidence: null, unsicher: true, properties: [] };
         }
         return jsonResponse({ ...parsed, model: 'gemma-4-26b' });
       } catch (e) {

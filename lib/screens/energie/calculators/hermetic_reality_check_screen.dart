@@ -1,6 +1,9 @@
 // Reality-Check: describe a situation, get the hermetic law that fits it and
 // a step for today.
 
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../data/hermetic_laws.dart';
@@ -50,8 +53,8 @@ class _HermeticRealityCheckScreenState
       frage: 'Wie oft denkst du an diese Situation pro Tag?',
       antworten: ['Selten', '2-3x', 'Ständig', 'Obsessiv'],
       hinweis:
-          'Hohe Frequenz = mentale Verfestigung. Das Außen entsteht aus dem Inneren — '
-          'was du oft denkst, manifestiert sich. Beobachte deinen Gedankenstrom als wäre er nicht "du".',
+          'Je öfter ein Gedanke kommt, desto fester wird er. Die Hermetik sagt: '
+          'Das Außen beginnt im Inneren. Beobachte deine Gedanken, als wären sie nicht "du".',
     ),
     _HermeticCheck(
       prinzip: 'Entsprechung',
@@ -68,8 +71,8 @@ class _HermeticRealityCheckScreenState
       frage: 'Welche Emotion dominiert wenn du an die Situation denkst?',
       antworten: ['Angst', 'Wut', 'Trauer', 'Ruhe'],
       hinweis:
-          'Emotion = Schwingungsfrequenz. Niedrige Frequenzen (Angst/Wut) ziehen ähnliche '
-          'Situationen an. Bewege dich aktiv in höhere Frequenz (Atemarbeit, Bewegung, Musik).',
+          'Die Hermetik sieht Gefühle als Schwingung. Nach dieser Lehre bleibt man in '
+          'Angst oder Wut leicht stecken. Atem, Bewegung oder Musik helfen, die Stimmung zu wechseln.',
     ),
     _HermeticCheck(
       prinzip: 'Polarität',
@@ -101,8 +104,8 @@ class _HermeticRealityCheckScreenState
         'Klar erkennbar'
       ],
       hinweis:
-          'Jede Wirkung hat ihre Ursache. Was du gesät hast (auch Unbewusstes), erntest '
-          'du jetzt. Identifiziere die Wurzel — dort liegt der Hebel für Veränderung.',
+          'Die Hermetik sagt: Jede Wirkung hat eine Ursache. Manches hast du selbst '
+          'angestoßen, manches nicht. Wo du eine eigene Ursache findest, kannst du etwas ändern.',
     ),
     _HermeticCheck(
       prinzip: 'Geschlecht',
@@ -124,6 +127,52 @@ class _HermeticRealityCheckScreenState
   List<HermeticLaw> _laws = const [];
   bool _asking = false;
   String? _aiText;
+
+  /// Saved AI answers, newest first. Each: datum, situation, gesetz, antwort.
+  static const _kiKey = 'hermetic_reality_ki_v1';
+  List<Map<String, dynamic>> _frueher = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _ladeFrueher();
+  }
+
+  Future<void> _ladeFrueher() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final roh = prefs.getStringList(_kiKey) ?? const [];
+      final liste = <Map<String, dynamic>>[];
+      for (final r in roh) {
+        final m = jsonDecode(r);
+        if (m is Map<String, dynamic>) liste.add(m);
+      }
+      if (mounted) setState(() => _frueher = liste);
+    } catch (_) {
+      // Broken entries: show none instead of failing the screen.
+      if (mounted) setState(() => _frueher = []);
+    }
+  }
+
+  Future<void> _speichereKi(String situation, String gesetz, String antwort) async {
+    final eintrag = {
+      'datum': DateTime.now().toIso8601String(),
+      'situation': situation,
+      'gesetz': gesetz,
+      'antwort': antwort,
+    };
+    final neu = [eintrag, ..._frueher].take(20).toList();
+    setState(() => _frueher = neu);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(
+          _kiKey, [for (final e in neu) jsonEncode(e)]);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Die Antwort konnte nicht gespeichert werden.')));
+    }
+  }
 
   void _submit() {
     final text = _situation.text.trim();
@@ -172,7 +221,48 @@ class _HermeticRealityCheckScreenState
             : text;
       }
     });
+    if (text != null && text.isNotEmpty && _laws.isNotEmpty) {
+      await _speichereKi(situation, _laws.first.name, text);
+    }
   }
+
+  String _datum(String iso) {
+    final d = DateTime.tryParse(iso);
+    return d == null ? '' : '${d.day}.${d.month}.${d.year}';
+  }
+
+  /// Earlier AI answers, folded so the form stays short.
+  Widget _frueherePanel() => WBPanel(
+        world: WBWorld.energie,
+        padding: EdgeInsets.zero,
+        child: ExpansionTile(
+          leading: const Icon(Icons.history_rounded, color: _accent),
+          title: Text('Frühere KI-Antworten (${_frueher.length})',
+              style: const TextStyle(color: Colors.white, fontSize: 16)),
+          iconColor: Colors.white70,
+          collapsedIconColor: Colors.white70,
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          children: [
+            for (final e in _frueher)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${_datum('${e['datum']}')} · ${e['gesetz'] ?? ''}',
+                        style: _small),
+                    const SizedBox(height: 2),
+                    PlainText('${e['situation'] ?? ''}',
+                        style: const TextStyle(
+                            color: Colors.white60, fontSize: 14)),
+                    const SizedBox(height: 4),
+                    PlainText('${e['antwort'] ?? ''}', style: _text),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      );
 
   @override
   Widget build(BuildContext context) => RestrictionGate(
@@ -224,7 +314,9 @@ class _HermeticRealityCheckScreenState
                 'Beschreibe deine Situation in ein paar Sätzen. Die Fragen darunter '
                 'sind freiwillig, machen das Ergebnis aber genauer. Du bekommst '
                 'das hermetische Gesetz, das am besten passt, und einen Schritt '
-                'für heute. Dein Text bleibt dabei auf dem Gerät.',
+                'für heute. Dein Text bleibt dabei auf dem Gerät. Nur wenn du '
+                'die KI fragst, geht er ins Internet; ihre Antwort wird hier '
+                'gespeichert.',
                 style:
                     TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
@@ -262,6 +354,10 @@ class _HermeticRealityCheckScreenState
             ),
           ),
         ),
+        if (_frueher.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          _frueherePanel(),
+        ],
         const SizedBox(height: 20),
         for (var i = 0; i < _checks.length; i++) _buildQuestion(i, _checks[i]),
         const SizedBox(height: 18),

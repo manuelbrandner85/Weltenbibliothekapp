@@ -49,8 +49,8 @@ void main() {
   });
 
   test('Partnerwert kennt Meisterzahlen', () {
-    expect(NumerologyEngine.calculateTrueCompatibility(11, 22),
-        NumerologyEngine.calculateTrueCompatibility(2, 4));
+    expect(NumerologyEngine.compatibilityKind(11, 22),
+        NumerologyEngine.compatibilityKind(2, 4));
     expect(NumerologyEngine.getCompatibilityDescription(33, 1),
         NumerologyEngine.getCompatibilityDescription(6, 1));
   });

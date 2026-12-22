@@ -3,7 +3,9 @@ import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'dart:math' as math;
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:audioplayers/audioplayers.dart';
+import '../../services/spirit_praxis.dart';
 import '../../services/tone_wav.dart';
+import '../../widgets/spirit_for_you.dart';
 import '../../widgets/lektion/lektion_quellen.dart';
 import '../../widgets/restriction_gate.dart';
 
@@ -30,6 +32,17 @@ class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>
   final AudioPlayer _player = AudioPlayer();
   late final AnimationController _waveCtrl;
 
+  /// Listening time for "Deine Praxis", saved when the page closes.
+  DateTime? _seit;
+  int _gehoert = 0;
+
+  void _zaehlen() {
+    final seit = _seit;
+    if (seit == null) return;
+    _gehoert += DateTime.now().difference(seit).inSeconds;
+    _seit = null;
+  }
+
   final List<_Preset> _presets = const [
     _Preset('Delta', 2.0, 'Tiefschlaf', Color(0xFF3F54CB)),
     _Preset('Theta', 6.0, 'Dösen, leichter Schlaf', Color(0xFF8A2BE2)),
@@ -51,6 +64,13 @@ class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>
 
   @override
   void dispose() {
+    _zaehlen();
+    if (_gehoert >= 60) {
+      SpiritPraxis.eintragen(
+        werkzeug: 'Frequenz-Generator',
+        minuten: (_gehoert / 60).round(),
+      ).ignore();
+    }
     _waveCtrl.dispose();
     _player.dispose();
     super.dispose();
@@ -58,6 +78,7 @@ class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>
 
   Future<void> _toggle() async {
     if (_playing) {
+      _zaehlen();
       await _player.stop();
       if (mounted) setState(() => _playing = false);
     } else {
@@ -74,6 +95,7 @@ class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>
     try {
       await _player.setReleaseMode(ReleaseMode.loop);
       await _player.play(BytesSource(wav, mimeType: 'audio/wav'));
+      _seit ??= DateTime.now();
       if (mounted) setState(() => _playing = true);
     } catch (_) {
       if (!mounted) return;
@@ -326,6 +348,21 @@ class _FrequenzReglerScreenState extends State<FrequenzReglerScreen>
                 ),
               ),
               LektionQuellen(_quellen, farbe: _cyan),
+              const SizedBox(height: 16),
+              SpiritForYou(
+                meaning: _frequency > 100
+                    ? 'Du hast einen hellen, gleichmäßigen Ton gewählt. Ob er '
+                        'dir guttut, merkst nur du selbst: Achte auf Schultern '
+                        'und Atem.'
+                    : 'Du hast den Bereich ${_waveName(_frequency)} eingestellt. Mit '
+                        'Kopfhörern hörst du ein leises Pulsieren in diesem '
+                        'Tempo. Viele nutzen das, um leichter zur Ruhe zu '
+                        'kommen.',
+                today: 'Hör heute fünf Minuten mit geschlossenen Augen zu und '
+                    'stell dir vorher die Lautstärke leise.',
+                question: 'Wie fühlt sich dein Körper nach dem Zuhören an?',
+                source: 'Frequenz-Generator',
+              ),
             ],
           ),
         ),

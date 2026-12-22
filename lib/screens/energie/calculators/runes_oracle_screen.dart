@@ -33,6 +33,13 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/lesson_series_screen.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../runen_schatz_screen.dart';
+import '../../../data/runen_grundlage.dart' show runenFachwoerter;
+import '../../../services/tageskarte.dart';
+import '../../../widgets/energie/tageskarten_verlauf.dart';
+import '../../../widgets/spirit/aufklapp_text.dart';
+import '../../../widgets/spirit/fachwort.dart';
+import 'bind_rune_screen.dart';
+import 'lernreihen_index_screen.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class RunesOracleScreen extends StatefulWidget {
@@ -105,6 +112,54 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
     final prefs = await SharedPreferences.getInstance();
     final list = _history.take(30).map((e) => jsonEncode(e.toJson())).toList();
     await prefs.setStringList(_kvKey, list);
+  }
+
+  /// Counts up when today's rune was drawn, so the history loads again.
+  int _dayDrawn = 0;
+
+  /// The rune of the day is drawn once a day; tapping again shows it.
+  Future<void> _dailyRune() async {
+    HapticFeedback.mediumImpact();
+    TageskartenZug? today;
+    try {
+      today = await Tageskarte.heute(TageskartenArt.rune);
+    } catch (_) {
+      today = null;
+    }
+    if (!mounted) return;
+    if (today == null) {
+      _castRunes();
+      final d = _drawn.first;
+      try {
+        await Tageskarte.ziehe(TageskartenArt.rune,
+            karte: d.rune.name, umgekehrt: d.reversed, frage: _question);
+      } catch (_) {
+        // The cast itself is in the diary; only the day rule is missing.
+      }
+      if (mounted) setState(() => _dayDrawn++);
+      return;
+    }
+    final day = today;
+    final rune = _elderFuthark.firstWhere((r) => r.name == day.karte,
+        orElse: () => _elderFuthark.first);
+    setState(() {
+      _drawn = [
+        _DrawnRune(
+            rune: rune,
+            reversed: day.umgekehrt && rune.canReverse,
+            position: _spread.positions.first),
+      ];
+      _question = day.frage;
+      _landed = false;
+      _aiReading = null;
+      _aiError = null;
+      _savedId = null;
+      _focusIndex = 0;
+      _phase = _Phase.revealing;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Deine Rune für heute liegt schon. Morgen gibt es eine '
+            'neue.')));
   }
 
   void _castRunes() {
@@ -416,7 +471,11 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                 borderRadius: BorderRadius.circular(16),
                 onTap: () {
                   setState(() => _spread = s);
-                  _castRunes();
+                  if (s.code == 'daily') {
+                    _dailyRune();
+                  } else {
+                    _castRunes();
+                  }
                 },
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
@@ -483,6 +542,29 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             child: const Text('Echte Funde und alte Runenlieder ansehen'),
           ),
         ),
+        Center(
+          child: TextButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const LernreihenIndexScreen())),
+            child: const Text('Die 24 Runen Tag für Tag lernen (Lernreihe)'),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 12,
+          runSpacing: 6,
+          alignment: WrapAlignment.center,
+          children: [
+            const Text('Begriffe:',
+                style: TextStyle(color: Colors.white70, fontSize: 14)),
+            for (final e in runenFachwoerter.entries)
+              Fachwort(e.key,
+                  erklaerung: e.value,
+                  style: const TextStyle(color: Colors.white, fontSize: 14)),
+          ],
+        ),
+        const SizedBox(height: 18),
+        TageskartenVerlauf(art: TageskartenArt.rune, neu: _dayDrawn),
       ],
     );
   }
@@ -586,23 +668,24 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _kv('Liebe', vers.liebe),
-                      const SizedBox(height: 8),
-                      _kv('Arbeit', vers.arbeit),
-                      const SizedBox(height: 8),
-                      _kv('Achte auf', vers.warnung),
-                      const SizedBox(height: 8),
-                      _kv('Überliefert', focused.lesson.meaning),
-                      const SizedBox(height: 8),
-                      _kv(
-                          'Stichworte',
-                          focused.reversed
-                              ? focused.rune.reversedMeaning
-                              : focused.rune.meaning),
-                      const SizedBox(height: 8),
-                      _kv('Element', focused.rune.element),
-                      const SizedBox(height: 8),
-                      _kv('Gottheit', focused.rune.deity),
+                      // Short first, the rest opens on a tap.
+                      AufklappText(
+                        titel: focused.rune.name,
+                        kurz: 'Liebe: ${vers.liebe}\n\n'
+                            'Arbeit: ${vers.arbeit}',
+                        lang: 'Achte auf: ${vers.warnung}\n\n'
+                            'Überliefert: ${focused.lesson.meaning}\n\n'
+                            'Stichworte: ${focused.reversed ? focused.rune.reversedMeaning : focused.rune.meaning}\n\n'
+                            'Element: ${focused.rune.element}\n\n'
+                            'Gottheit: ${focused.rune.deity}',
+                      ),
+                      if (focused.reversed) ...[
+                        const SizedBox(height: 8),
+                        Fachwort('Was heißt umgekehrt?',
+                            erklaerung: runenFachwoerter['Merkstave']!,
+                            style: const TextStyle(
+                                color: Colors.white70, fontSize: 14)),
+                      ],
                       const SizedBox(height: 12),
                       const Text('Aus dem altenglischen Runengedicht',
                           style: TextStyle(
@@ -820,6 +903,19 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
             ),
           ),
         ),
+      if (_bindSelection.length >= 2)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: FilledButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => BindRuneScreen(
+                    startNamen: [
+                      for (final i in _bindSelection) _drawn[i].rune.name
+                    ]))),
+            child: const Text('In der Binderune weitermachen: tragen, '
+                'speichern, zurückschauen'),
+          ),
+        ),
     ]);
   }
 
@@ -834,22 +930,6 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
           selected: selected,
           semanticLabel: d.rune.name,
         ),
-      );
-
-  Widget _kv(String k, String v) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(k,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  letterSpacing: 0,
-                  fontWeight: FontWeight.w700)),
-          const SizedBox(height: 2),
-          Text(v,
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 14, height: 1.5)),
-        ],
       );
 
   void _showHistory() {

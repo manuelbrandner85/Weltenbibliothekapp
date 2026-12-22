@@ -14,6 +14,7 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'einschlafreisen_hoeren_screen.dart';
 import 'fruehere_leben_teile_screen.dart';
+import '../../../services/spirit_praxis.dart';
 
 class EinschlafreisenScreen extends StatefulWidget {
   const EinschlafreisenScreen({super.key});
@@ -41,7 +42,17 @@ class _EinschlafreisenScreenState extends State<EinschlafreisenScreen> {
   }
 
   Future<void> _oeffne(EinschlafGeschichte g) async {
+    final seit = DateTime.now();
     await oeffneTeil<void>(context, EinschlafHoerenScreen(g));
+    // Time on the listening page counts in "Deine Praxis". No mood question:
+    // it is bedtime.
+    final sekunden = DateTime.now().difference(seit).inSeconds;
+    if (sekunden >= 60) {
+      await SpiritPraxis.eintragen(
+        werkzeug: 'Einschlafreisen',
+        minuten: (sekunden / 60).round().clamp(1, 600),
+      );
+    }
     await _lade();
   }
 

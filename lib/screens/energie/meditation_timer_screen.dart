@@ -11,8 +11,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 
+import '../../data/meditation_zeiten.dart';
 import '../../services/meditation_stats.dart' show daysInARow;
 import '../../services/practice_audio.dart';
+import '../../services/spirit_praxis.dart';
+import '../../widgets/spirit/stimmung_check.dart';
+import 'calculators/audio_body_scan_screen.dart';
+import 'deine_praxis_screen.dart';
+import 'wim_hof_screen.dart';
 import '../../utils/wb_toast.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_ambient.dart';
@@ -518,6 +524,17 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
   }
 
   void _startMeditation(_MeditationData med) {
+    // Own pages: the one Körperreise with a voice, Wim-Hof with a counter.
+    final eigene = switch (med.id) {
+      'body_scan' => const AudioBodyScanScreen(),
+      'wim_hof' => const WimHofScreen(),
+      _ => null,
+    };
+    if (eigene != null) {
+      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => eigene))
+          .then((_) => _loadData());
+      return;
+    }
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -545,12 +562,9 @@ class _MeditationTimerScreenState extends State<MeditationTimerScreen>
           durationMin: m['duration_min'] as int? ?? 10,
           color: Color(colorVal),
           breathPattern: m['breath_pattern'] as String? ?? '4-4-8',
-          steps: const [
-            'Setze dich bequem hin. Schließe die Augen.',
-            'Folge deinem Atem. Sei einfach präsent.',
-            'Wenn dein Geist wandert, kehre sanft zurück.',
-            'Ruhe in der Stille. Du bist angekommen.',
-          ],
+          steps: persoenlicheSchritte(m['intention'] as String? ?? '',
+              m['breath_pattern'] as String? ?? '4-4-8'),
+          intention: m['intention'] as String?,
           meditationId: 'personal_${m['id']}',
           isPersonal: true,
         ),
@@ -1937,6 +1951,9 @@ class _MeditationSessionScreen extends StatefulWidget {
   final String meditationId;
   final bool isPersonal;
 
+  /// Your own words of a personal meditation.
+  final String? intention;
+
   const _MeditationSessionScreen({
     required this.title,
     required this.durationMin,
@@ -1945,6 +1962,7 @@ class _MeditationSessionScreen extends StatefulWidget {
     required this.steps,
     required this.meditationId,
     required this.isPersonal,
+    this.intention,
   });
 
   @override
@@ -1956,8 +1974,16 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
     with TickerProviderStateMixin {
   late AnimationController _breathCtrl;
   late AnimationController _orbPulse;
-  late final PracticeClock _clock =
-      PracticeClock(Duration(minutes: widget.durationMin));
+  /// Chosen before the start; the suggestion of the meditation at first.
+  late int _dauer = widget.durationMin;
+  late PracticeClock _clock = PracticeClock(Duration(minutes: _dauer));
+
+  /// Seconds of every step: arriving and closing short, the middle longer.
+  List<int> _zeiten = const [];
+  int? _vorher;
+  int? _nachher;
+
+  static const _dauerWahl = [3, 5, 10, 15, 20, 25, 30, 45, 60];
   final PracticeAudio _audio = PracticeAudio();
   Timer? _sessionTimer;
 
@@ -2008,8 +2034,16 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
   }
 
   Future<void> _start() async {
+    final vorher = await frageStimmung(context, vorher: true);
+    if (!mounted) return;
     _saveChoices().ignore();
-    setState(() => _started = true);
+    setState(() {
+      _vorher = vorher;
+      _clock = PracticeClock(Duration(minutes: _dauer));
+      _zeiten = meditationsSchrittZeiten(_dauer * 60, widget.steps.length);
+      _currentStep = 0;
+      _started = true;
+    });
     _run();
     if (!await _audio.strike() && mounted) {
       WBToast.info(context, 'Der Gong braucht beim ersten Mal Internet.');
@@ -2042,8 +2076,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
     }
     final step = widget.steps.isEmpty
         ? 0
-        : (done * widget.steps.length)
-            .floor()
+        : schrittBei(_zeiten, _clock.elapsed())
             .clamp(0, widget.steps.length - 1);
     final next = step != _currentStep;
     setState(() => _currentStep = step);
@@ -2081,7 +2114,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
       await _MeditationDb.insertSession(
         meditationId: widget.meditationId,
         title: widget.title,
-        durationMin: widget.durationMin,
+        durationMin: _dauer,
         isPersonal: widget.isPersonal,
       );
     } catch (_) {
@@ -2090,6 +2123,15 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
             context, 'Diese Meditation konnte nicht gespeichert werden.');
       }
     }
+    if (!mounted) return;
+    final nachher = await frageStimmung(context, vorher: false);
+    await SpiritPraxis.eintragen(
+      werkzeug: 'Meditation',
+      minuten: _dauer,
+      stimmungVorher: _vorher,
+      stimmungNachher: nachher,
+    );
+    if (mounted) setState(() => _nachher = nachher);
   }
 
   @override
@@ -2101,8 +2143,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
     super.dispose();
   }
 
-  String get _minutes =>
-      widget.durationMin == 1 ? '1 Minute' : '${widget.durationMin} Minuten';
+  String get _minutes => _dauer == 1 ? '1 Minute' : '$_dauer Minuten';
 
   Widget _readyPage() => WBSubPage(
         world: WBWorld.energie,
@@ -2115,7 +2156,41 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
             'Bildschirm dunkel wird.',
             style: _textStyle,
           ),
-          const SizedBox(height: 20),
+          if ((widget.intention ?? '').trim().isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text('Deine Absicht: „${widget.intention!.trim()}“',
+                style: _textStyle.copyWith(
+                    color: widget.color, fontStyle: FontStyle.italic)),
+          ],
+          const SizedBox(height: 16),
+          const Text('So lange',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final m in {..._dauerWahl, widget.durationMin}.toList()
+                ..sort())
+                ChoiceChip(
+                  label: Text('$m Min'),
+                  selected: _dauer == m,
+                  onSelected: (_) => setState(() => _dauer = m),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            widget.steps.length > 2
+                ? 'Ankommen und Abschluss bleiben kurz, die Schritte '
+                    'dazwischen bekommen die übrige Zeit.'
+                : 'Die Zeit verteilt sich gleich auf die Schritte.',
+            style: const TextStyle(color: Colors.white60, fontSize: 14),
+          ),
+          const SizedBox(height: 16),
           WBSoundPicker(
             world: WBWorld.energie,
             selected: _sound,
@@ -2152,17 +2227,29 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
             'Zehen.',
             style: _textStyle,
           ),
+          if (_vorher != null && _nachher != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Stimmung vorher: ${stimmungName(_vorher)}. Jetzt: '
+              '${stimmungName(_nachher)}.',
+              style: const TextStyle(color: Colors.white60, fontSize: 14),
+            ),
+          ],
           const SizedBox(height: 16),
           SpiritForYou(
-            meaning: widget.durationMin <= 5
+            meaning: (widget.intention ?? '').trim().isNotEmpty
+                ? 'Du hast $_minutes mit deiner Absicht verbracht: '
+                    '„${widget.intention!.trim()}“. Ein Satz, den du oft '
+                    'wiederholst, wird dir vertraut.'
+                : _dauer <= 5
                 ? 'Du hast dir $_minutes nur für dich genommen. Kurz und oft '
                     'hilft dir mehr als selten und lang.'
-                : widget.durationMin <= 15
+                : _dauer <= 15
                     ? '$_minutes ohne Ablenkung sind heute selten. Merk dir, '
                         'wie sich dein Atem jetzt anfühlt.'
                     : '$_minutes sitzen zu bleiben braucht Geduld. Lass dir '
                         'jetzt Zeit für den Übergang in den Alltag.',
-            today: widget.durationMin <= 15
+            today: _dauer <= 15
                 ? 'Leg fest, wann du morgen wieder sitzt, am besten gleich '
                     'nach etwas, das du sowieso jeden Tag tust.'
                 : 'Trink ein Glas Wasser und lass das Handy noch zehn Minuten '
@@ -2174,6 +2261,15 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
           FilledButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Fertig'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.pushReplacement(
+                context,
+                MaterialPageRoute<void>(
+                    builder: (_) => const DeinePraxisScreen())),
+            icon: const Icon(Icons.insights_rounded),
+            label: const Text('Deine Praxis ansehen'),
           ),
         ],
       );

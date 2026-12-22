@@ -1,7 +1,9 @@
-// Birth cards: the pair of Major Arcana that belongs to a birth date.
+// Birth cards: the pair of Major Arcana that belongs to a birth date, and
+// the year card: the same sum with this year in place of the birth year.
 
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../data/tarot_minor_arcana.dart' show TarotCard;
 import '../../data/tarot_original.dart';
 import '../../services/spirit_day.dart';
 import '../../services/tarot_geburtskarte.dart';
@@ -12,10 +14,14 @@ import '../../widgets/spirit_for_you.dart';
 import '../shared/akten/akten_screen.dart';
 
 class TarotGeburtskarteScreen extends StatelessWidget {
-  const TarotGeburtskarteScreen({super.key, this.daten});
+  const TarotGeburtskarteScreen({super.key, this.daten, this.jetzt});
 
   /// For pictures and tests.
   final GeburtDaten? daten;
+  final DateTime? jetzt;
+
+  /// "Inspiration, Neuanfang" from the first two key words.
+  static String _worte(TarotCard k) => k.keywords.take(2).join(' und ');
 
   static String _aufgabe(int platz, int anzahl) {
     if (anzahl == 1) return 'Deine Geburtskarte';
@@ -31,6 +37,12 @@ class TarotGeburtskarteScreen extends StatelessWidget {
     final anzahl = karten.length;
     final erste = karten.first;
     final letzte = karten.last;
+    final jahr = (jetzt ?? DateTime.now()).year;
+    final jg = TarotGeburtskarten(DateTime(jahr, geburt.month, geburt.day));
+    final jahresZahl = jg.zahlen.first;
+    final jahresKarte = jg.karten.first;
+    final wieGeburt = g.zahlen.contains(jahresZahl);
+    final wer = d.istIch ? 'dich' : d.person.firstName;
     return [
       for (final (i, k) in karten.indexed)
         ZeichenKarte(
@@ -70,14 +82,34 @@ class TarotGeburtskarteScreen extends StatelessWidget {
               'Der Narr trägt im Spiel die 0. Beim Rechnen kann nie eine 0 '
               'herauskommen, darum steht die 22 für ihn.'),
         ),
+      ZeichenKarte(
+        titel: 'Deine Jahreskarte $jahr',
+        wert: '$jahresZahl ${jahresKarte.name}',
+        children: [
+          Text(
+              'Für $jahr steht bei $wer ${jahresKarte.name}: '
+              '${_worte(jahresKarte)}. ${jahresKarte.deutung.aufrecht.rat}',
+              style: geburtText),
+          Text(
+              wieGeburt
+                  ? 'Das ist zugleich eine deiner Geburtskarten. Man sagt: '
+                      'In so einem Jahr bist du ganz bei deinem Thema.'
+                  : 'Neben deinen Geburtskarten, die immer bleiben, bringt '
+                      'jedes Jahr eine eigene Karte. Sie wechselt jedes Jahr '
+                      'am 1. Januar.',
+              style: geburtKlein),
+        ],
+      ),
       SpiritForYou(
         meaning: anzahl == 1
-            ? '${erste.name} begleitet dich dein Leben lang. In dieser Karte '
-                'darfst du dich wiederfinden, musst es aber nicht.'
-            : '${erste.name} zeigt, wie andere dich oft erleben. '
-                '${letzte.name} steht für das, was dir im Stillen wichtig ist. '
-                'Beide zusammen sind dein Bild.',
-        today: erste.step,
+            ? '${erste.name} begleitet $wer das Leben lang und steht für '
+                '${_worte(erste)}. ${erste.deutung.aufrecht.rat} In dieser '
+                'Karte darfst du dich wiederfinden, musst es aber nicht.'
+            : '${erste.name} steht für ${_worte(erste)}: So erleben andere '
+                '$wer oft. ${letzte.name} steht für ${_worte(letzte)}: Das ist '
+                'im Stillen wichtig. Dieses Jahr kommt ${jahresKarte.name} '
+                'dazu, mit ${_worte(jahresKarte)}.',
+        today: jahresKarte.step,
         question: letzte.question,
         source: 'Tarot-Geburtskarte',
         tool: 'Tarot-Lexikon',
@@ -97,6 +129,14 @@ class TarotGeburtskarteScreen extends StatelessWidget {
                 '${g.summe}. Dann zählen wir die Ziffern zusammen: ${g.weg}. '
                 'Jede Zahl bis 22 ist eine Karte. Wir rechnen weiter, bis die '
                 'Zahl einstellig ist.',
+          ),
+          RechenSchritt(
+            'Jahreskarte $jahr',
+            jahresKarte.name,
+            merken: false,
+            rechnung: 'Dieselbe Rechnung mit dem Jahr $jahr statt dem '
+                'Geburtsjahr: ${geburt.day} + ${geburt.month} + $jahr = '
+                '${jg.summe}, dann ${jg.weg}. Es zählt die erste Zahl bis 22.',
           ),
         ],
       ),

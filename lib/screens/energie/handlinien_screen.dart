@@ -14,6 +14,7 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 import '../shared/akten/akten_screen.dart';
 import '../../widgets/restriction_gate.dart';
+import '../../widgets/spirit_for_you.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
@@ -127,6 +128,23 @@ class _HandlinienScreenState extends State<HandlinienScreen> {
     );
   }
 
+  /// What the chosen lines say to you, once at least one is chosen.
+  Widget? _fuerDich() {
+    final gewaehlt = [
+      for (final l in handlinien)
+        if (_wahl[l.id] case final i?) (l, l.merkmale[i]),
+    ];
+    if (gewaehlt.isEmpty) return null;
+    final (linie, merkmal) = gewaehlt.last;
+    return SpiritForYou(
+      meaning: '${linie.name}: ${merkmal.form}. ${merkmal.deutung}',
+      today: 'Schau heute noch einmal in Ruhe auf deine Hand und schreib '
+          'einen Satz dazu auf, was davon zu dir passt und was nicht.',
+      question: linie.frage,
+      source: 'Handlinien nach Cheiro',
+    );
+  }
+
   @override
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'spirit_tools',
@@ -158,6 +176,10 @@ class _HandlinienScreenState extends State<HandlinienScreen> {
               'macht, frag deine Ärztin oder deinen Arzt.',
               style: _klein,
             ),
+            if (_fuerDich() case final f?) ...[
+              const SizedBox(height: 14),
+              f,
+            ],
             const SizedBox(height: 14),
             FilledButton(
               onPressed: _wahl.isEmpty || _laeuft ? null : _speichern,

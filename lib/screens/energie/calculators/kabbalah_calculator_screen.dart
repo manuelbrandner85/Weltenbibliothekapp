@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../data/long_texts.dart';
 import '../../../widgets/soul_reading_card.dart';
+import '../../../data/kabbalah_paths_22.dart';
 import '../../../data/sephira_texts.dart';
 import '../../../services/spirit_calculations/kabbalah_engine.dart';
 import '../../../services/spirit_calculations/numerology_engine.dart';
@@ -11,9 +12,23 @@ import '../../../services/spirit_people.dart';
 import '../../../services/storage_service.dart';
 import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
+import '../../../widgets/lesson_series_screen.dart' show LessonSeriesEntry;
+import '../../../widgets/spirit/aufklapp_text.dart';
+import '../../../widgets/spirit/fachwort.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/restriction_gate.dart';
+
+/// Malkuth has no entry in [sephiraTexts], which covers the life paths 1 to 9.
+const _malkuthText = SephiraText(
+  'Malkuth',
+  'Malkuth ist das Reich, die unterste Sephira: der Körper, die Erde und der '
+      'Alltag. Hier wird greifbar, was oben im Baum nur Idee ist. Für dich '
+      'heißt das: Dein Weg zeigt sich weniger im Nachdenken als im Tun, mit '
+      'den Händen, im Zuhause, in der Natur.',
+  'Mach heute eine Sache ganz bewusst mit den Händen: kochen, gärtnern, '
+      'aufräumen. Spür dabei, wie dein Körper arbeitet.',
+);
 
 /// 🌳 Kabbala-Rechner – Interaktiver Lebensbaum mit 10 Sephiroth
 /// Cinema-Stil mit animiertem Tree of Life (CustomPainter)
@@ -33,6 +48,12 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
 
   /// Life path 1 to 9, null without a birth date.
   int? _lifePath;
+
+  /// Personal Sephira 1 to 10 (10 is Malkuth), null without a birth date.
+  int? _sephira;
+
+  /// Birth date the Sephira comes from, for the way of computing it.
+  DateTime? _geburt;
 
   /// Somebody from "Meine Menschen"; null means the user.
   SpiritPerson? _person;
@@ -55,10 +76,14 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
     final p = person?.alsProfil ??
         (await StorageService().loadEnergieProfile())?.forCalculation;
     if (!mounted || person != _person) return;
-    setState(() => _lifePath = p == null
-        ? null
-        : NumerologyEngine.reduceMaster(
-            NumerologyEngine.calculateLifePath(p.birthDate)));
+    setState(() {
+      _geburt = p?.birthDate;
+      _lifePath = p == null
+          ? null
+          : NumerologyEngine.reduceMaster(
+              NumerologyEngine.calculateLifePath(p.birthDate));
+      _sephira = p == null ? null : KabbalahEngine.sephiraNummer(p.birthDate);
+    });
   }
 
   @override
@@ -143,7 +168,8 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
   Widget _buildMineTab() {
     const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
     final lifePath = _lifePath;
-    if (lifePath == null) {
+    final nummer = _sephira;
+    if (lifePath == null || nummer == null) {
       return ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -167,20 +193,41 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
         ],
       );
     }
-    final sephira = KabbalahEngine.calculatePersonalSephira(lifePath);
-    final own = sephiraTexts[lifePath - 1];
+    final sephira = KabbalahEngine.calculatePersonalSephira(nummer);
+    final own = nummer <= sephiraTexts.length
+        ? sephiraTexts[nummer - 1]
+        : _malkuthText;
     final path = kabbalahPathOfTheDay(own.name, DateTime.now());
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
       children: [
         FuerWen(person: _person, onGewaehlt: _choose),
         const SizedBox(height: 8),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            const Text('Was ist eine ',
+                style: TextStyle(color: Colors.white70, fontSize: 14)),
+            Fachwort('Sephira',
+                erklaerung: 'Eine Sephira (Mehrzahl Sephiroth) ist einer der '
+                    'zehn Kreise im Lebensbaum der Kabbala. Jede steht für '
+                    'eine Seite des Lebens, von Kether, der Krone, oben bis '
+                    'Malkuth, dem Reich der greifbaren Welt, unten.',
+                style: const TextStyle(color: Colors.white, fontSize: 14)),
+            const Text('?',
+                style: TextStyle(color: Colors.white70, fontSize: 14)),
+          ],
+        ),
+        const SizedBox(height: 8),
         WBPanel(
           world: WBWorld.energie,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Aus deiner Lebenszahl $lifePath',
+              Text(
+                  nummer == 10
+                      ? 'Aus deinem Geburtsdatum, Summe 10'
+                      : 'Aus deiner Lebenszahl $lifePath',
                   style:
                       const TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
               const SizedBox(height: 4),
@@ -194,7 +241,14 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                   style: text),
               if (sephiraStories[sephira['name']] case final story?) ...[
                 const SizedBox(height: 12),
-                Text(story, style: text),
+                Builder(builder: (context) {
+                  final ende = story.indexOf(RegExp(r'[.!?] '));
+                  if (ende < 0) return Text(story, style: text);
+                  return AufklappText(
+                    kurz: story.substring(0, ende + 1),
+                    lang: story.substring(ende + 2),
+                  );
+                }),
               ],
             ],
           ),
@@ -210,10 +264,9 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                 rechnung: 'Aus deinem Geburtsdatum, wie in der Numerologie.',
                 merken: false),
             RechenSchritt('Deine Sephira', '${sephira['name']}',
-                rechnung: 'Die Lebenszahl $lifePath zeigt auf die '
-                    '${((lifePath - 1) % 10) + 1}. Sephira des Lebensbaums, '
-                    'gezählt von Kether an. Über 10 wird wieder bei 1 '
-                    'begonnen.'),
+                rechnung: _geburt == null
+                    ? ''
+                    : KabbalahEngine.sephiraWeg(_geburt!)),
           ],
         ),
         SoulReadingCard(person: _person),
@@ -246,7 +299,7 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
           onPressed: () {
-            setState(() => _selectedSephira = lifePath - 1);
+            setState(() => _selectedSephira = nummer - 1);
             _tabCtrl.animateTo(1);
           },
           icon: const Icon(Icons.account_tree_outlined),
@@ -570,86 +623,149 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
   Widget _buildPathsTab() {
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
-      itemCount: _kPaths.length,
+      itemCount: kabbalahPaths22.length + 1,
       itemBuilder: (context, i) {
-        final p = _kPaths[i];
-        return Container(
-          margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.all(14),
-          decoration: WBBoxDecoration(
-            world: WBWorld.energie,
-            color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: const Color(0xFFBB85FF).withValues(alpha: 0.15),
+        if (i == 0) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const Text('Jeder ',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+                Fachwort('Pfad',
+                    erklaerung: 'Ein Pfad ist eine der 22 Linien, die zwei '
+                        'Sephiroth im Lebensbaum verbinden. Jeder gehört zu '
+                        'einem hebräischen Buchstaben. Die Tarotkarten dazu '
+                        'hat der Orden Golden Dawn ab 1888 zugeordnet. Weil '
+                        'die Sephiroth 1 bis 10 zählen, beginnen die Pfade '
+                        'bei 11.',
+                    style: const TextStyle(color: Colors.white, fontSize: 14)),
+                const Text(
+                    ' verbindet zwei Kreise. Tipp einen an, um mehr zu lesen.',
+                    style: TextStyle(color: Colors.white70, fontSize: 14)),
+              ],
             ),
-          ),
-          child: Row(
-            children: [
-              // Pfadnummer
-              Container(
-                width: 40,
-                height: 40,
-                decoration: WBCoinDecoration(Color(0xFFBB85FF)),
-                child: Center(
-                  child: Text(
-                    '${i + 11}',
-                    style: const TextStyle(
-                      color: WBCoinDecoration.ink,
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
+          );
+        }
+        final p = kabbalahPaths22[i - 1];
+        final teile = p.subtitle.split(' · ');
+        final karte = teile.isNotEmpty ? teile.first : '';
+        final weg = teile.length > 1 ? teile[1] : '';
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () => _zeigePfad(p),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
+                  color: Colors.white.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: const Color(0xFFBB85FF).withValues(alpha: 0.15),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
                   children: [
-                    Row(
-                      children: [
-                        Text(
-                          '${p['from']} → ${p['to']}',
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: WBCoinDecoration(Color(0xFFBB85FF)),
+                      child: Center(
+                        child: Text(
+                          '${i + 10}',
                           style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                            color: WBCoinDecoration.ink,
                             fontSize: 14,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const Spacer(),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: WBBoxDecoration(
-                            world: WBWorld.energie,
-                            color:
-                                const Color(0xFF9E38FF).withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            p['letter'] as String,
-                            style: const TextStyle(
-                                color: Color(0xFF9E38FF), fontSize: 14),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${p['tarot'] as String} · ${p['meaning'] as String}',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.55),
-                        fontSize: 14,
                       ),
                     ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${p.title}  ${p.symbol}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            weg.isEmpty ? karte : '$karte · $weg',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.6),
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right, color: Colors.white38),
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         );
       },
+    );
+  }
+
+  void _zeigePfad(LessonSeriesEntry p) {
+    const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF15131A),
+      builder: (context) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.7,
+        maxChildSize: 0.95,
+        builder: (context, scroll) => ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+          children: [
+            Text(p.title,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            Text(p.subtitle,
+                style: const TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
+            const SizedBox(height: 12),
+            Text(p.meaning, style: text),
+            if (p.uebung != null) ...[
+              const SizedBox(height: 16),
+              const Text('Übung',
+                  style: TextStyle(
+                      color: Color(0xFFBB85FF),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(p.uebung!, style: text),
+            ],
+            const SizedBox(height: 16),
+            const Text('Frage an dich',
+                style: TextStyle(
+                    color: Color(0xFFBB85FF),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            Text(p.reflection, style: text),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -868,162 +984,5 @@ const List<Map<String, dynamic>> _kSephiroth = [
     'lesson':
         'Die Erde, dein Körper, dein Alltag. Hier wird aus allem darüber etwas Echtes.',
     'themes': ['Erde', 'Körper', 'Alltag'],
-  },
-];
-
-const List<Map<String, String>> _kPaths = [
-  {
-    'from': 'Kether',
-    'to': 'Chokmah',
-    'letter': 'Aleph א',
-    'tarot': 'Der Narr (0)',
-    'meaning': 'Unbeschwert losgehen'
-  },
-  {
-    'from': 'Kether',
-    'to': 'Binah',
-    'letter': 'Beth ב',
-    'tarot': 'Der Magier (I)',
-    'meaning': 'Etwas wollen und anfangen'
-  },
-  {
-    'from': 'Kether',
-    'to': 'Tiphareth',
-    'letter': 'Gimel ג',
-    'tarot': 'Die Hohepriesterin (II)',
-    'meaning': 'Auf das Gefühl hören'
-  },
-  {
-    'from': 'Chokmah',
-    'to': 'Binah',
-    'letter': 'Daleth ד',
-    'tarot': 'Die Kaiserin (III)',
-    'meaning': 'Wachsen lassen'
-  },
-  {
-    'from': 'Chokmah',
-    'to': 'Tiphareth',
-    'letter': 'Vau ו',
-    'tarot': 'Der Hierophant (V)',
-    'meaning': 'Von anderen lernen'
-  },
-  {
-    'from': 'Chokmah',
-    'to': 'Chesed',
-    'letter': 'Heh ה',
-    'tarot': 'Der Kaiser (IV)',
-    'meaning': 'Ordnung schaffen'
-  },
-  {
-    'from': 'Binah',
-    'to': 'Tiphareth',
-    'letter': 'Zayin ז',
-    'tarot': 'Die Liebenden (VI)',
-    'meaning': 'Sich entscheiden'
-  },
-  {
-    'from': 'Binah',
-    'to': 'Geburah',
-    'letter': 'Cheth ח',
-    'tarot': 'Der Wagen (VII)',
-    'meaning': 'Die Richtung halten'
-  },
-  {
-    'from': 'Chesed',
-    'to': 'Geburah',
-    'letter': 'Teth ט',
-    'tarot': 'Die Stärke (VIII)',
-    'meaning': 'Innere Stärke'
-  },
-  {
-    'from': 'Chesed',
-    'to': 'Tiphareth',
-    'letter': 'Yod י',
-    'tarot': 'Der Eremit (IX)',
-    'meaning': 'Zeit für sich'
-  },
-  {
-    'from': 'Chesed',
-    'to': 'Netzach',
-    'letter': 'Kaph כ',
-    'tarot': 'Das Rad des Schicksals (X)',
-    'meaning': 'Auf und Ab annehmen'
-  },
-  {
-    'from': 'Geburah',
-    'to': 'Tiphareth',
-    'letter': 'Lamed ל',
-    'tarot': 'Die Gerechtigkeit (XI)',
-    'meaning': 'Beide Seiten sehen'
-  },
-  {
-    'from': 'Geburah',
-    'to': 'Hod',
-    'letter': 'Mem מ',
-    'tarot': 'Der Gehängte (XII)',
-    'meaning': 'Anders hinschauen'
-  },
-  {
-    'from': 'Tiphareth',
-    'to': 'Netzach',
-    'letter': 'Nun נ',
-    'tarot': 'Der Tod (XIII)',
-    'meaning': 'Altes beenden'
-  },
-  {
-    'from': 'Tiphareth',
-    'to': 'Hod',
-    'letter': 'Samekh ס',
-    'tarot': 'Die Mäßigung (XIV)',
-    'meaning': 'Das rechte Maß'
-  },
-  {
-    'from': 'Tiphareth',
-    'to': 'Yesod',
-    'letter': 'Ayin ע',
-    'tarot': 'Der Teufel (XV)',
-    'meaning': 'Bindungen lösen'
-  },
-  {
-    'from': 'Netzach',
-    'to': 'Hod',
-    'letter': 'Peh פ',
-    'tarot': 'Der Turm (XVI)',
-    'meaning': 'Plötzlicher Wandel'
-  },
-  {
-    'from': 'Netzach',
-    'to': 'Yesod',
-    'letter': 'Tzaddi צ',
-    'tarot': 'Der Stern (XVII)',
-    'meaning': 'Hoffnung, Erneuerung'
-  },
-  {
-    'from': 'Hod',
-    'to': 'Yesod',
-    'letter': 'Qoph ק',
-    'tarot': 'Der Mond (XVIII)',
-    'meaning': 'Träume und Zweifel'
-  },
-  {
-    'from': 'Netzach',
-    'to': 'Malkuth',
-    'letter': 'Resh ר',
-    'tarot': 'Die Sonne (XIX)',
-    'meaning': 'Freude und Klarheit'
-  },
-  {
-    'from': 'Hod',
-    'to': 'Malkuth',
-    'letter': 'Shin ש',
-    'tarot': 'Das Gericht (XX)',
-    'meaning': 'Neu anfangen'
-  },
-  {
-    'from': 'Yesod',
-    'to': 'Malkuth',
-    'letter': 'Tav ת',
-    'tarot': 'Die Welt (XXI)',
-    'meaning': 'Etwas ist fertig'
   },
 ];

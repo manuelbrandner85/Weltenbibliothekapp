@@ -6,24 +6,22 @@ import 'package:http/http.dart' as http;
 
 import '../../../config/api_config.dart';
 import '../../../services/daily_mantra_service.dart';
-import '../../../services/moon_calculator.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/intel/intel_list_screen.dart' show IntelRow;
 import '../../../widgets/materie/osint_source_banner.dart';
 import '../../../widgets/spirit_for_you.dart';
+import '../calculators/moon_calendar_tool_screen.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Energie-Werkzeuge ohne Schlüssel. Mondphasen werden auf dem Gerät
-// berechnet. Erd-Resonanz (NOAA) und Tages-Mantra (ZenQuotes) zeigen ohne
+// berechnet. Erdmagnetfeld (NOAA) und Tages-Mantra (ZenQuotes) zeigen ohne
 // Netz ihren eingebauten Teil.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const Color _kEnergie = Color(0xFF7C4DFF);
 const Color _kEnSurface = Color(0xFF141117);
 const Color _kEnBg = Color(0xFF0B090C);
-
-String _two(int n) => n.toString().padLeft(2, '0');
 
 /// Liste mit eingebauten Zeilen und, falls [endpoint] gesetzt ist, Live-Zeilen
 /// darüber. Dadurch ist die Seite auch ohne Internet nie leer.
@@ -230,101 +228,17 @@ class _EnergieListScreenState extends State<_EnergieListScreen> {
   }
 }
 
-/// Meaning and step for each moon phase.
-const _moonTexts = {
-  'new_moon': (
-    'Heute ist Neumond. Der Himmel ist dunkel, ein guter Moment für einen '
-        'leisen Anfang.',
-    'Schreib einen Wunsch für die nächsten vier Wochen auf einen Zettel.',
-  ),
-  'waxing_crescent': (
-    'Der Mond nimmt gerade erst zu. Jetzt darf etwas klein beginnen.',
-    'Mach den ersten kleinen Schritt für eine Sache, die dir wichtig ist.',
-  ),
-  'first_quarter': (
-    'Der Mond ist halb voll und nimmt zu. Das passt zu einer Entscheidung.',
-    'Triff heute eine Entscheidung, die du schon länger aufschiebst.',
-  ),
-  'waxing_gibbous': (
-    'Der Mond ist fast voll. Jetzt lohnt es sich, an etwas dranzubleiben.',
-    'Nimm dir eine angefangene Sache und arbeite zwanzig Minuten daran.',
-  ),
-  'full_moon': (
-    'Heute ist Vollmond. Ein guter Abend, um zu sehen, was schon da ist.',
-    'Geh heute Abend kurz hinaus und nenn drei Dinge, für die du dankbar bist.',
-  ),
-  'waning_gibbous': (
-    'Der Mond nimmt ab. Jetzt passt es, etwas weiterzugeben.',
-    'Erzähl jemandem, was du in letzter Zeit gelernt hast.',
-  ),
-  'last_quarter': (
-    'Der Mond ist halb voll und nimmt ab. Das passt zum Aufräumen.',
-    'Räum eine Schublade aus und gib weg, was du nicht mehr brauchst.',
-  ),
-  'waning_crescent': (
-    'Nur noch eine schmale Sichel ist zu sehen. Das passt zum Ausruhen.',
-    'Plan heute Abend eine halbe Stunde ohne Aufgaben ein.',
-  ),
-};
-
-/// Mondphasen, auf dem Gerät berechnet.
+/// Former tool "Mondphasen". Its seven-day preview and the next main phases
+/// now live in the first tab of the moon calendar; old links open it there.
 class MoonPhaseScreen extends StatelessWidget {
   const MoonPhaseScreen({super.key});
 
-  static const _weekdays = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-
-  IconData _phaseIcon(String key) => switch (key) {
-        'new_moon' => Icons.brightness_3_rounded,
-        'full_moon' => Icons.brightness_1_rounded,
-        'first_quarter' || 'last_quarter' => Icons.brightness_2_rounded,
-        _ => Icons.nightlight_round,
-      };
-
-  String _date(DateTime d) =>
-      '${_weekdays[d.weekday - 1]}, ${_two(d.day)}.${_two(d.month)}.${d.year}';
-
   @override
-  Widget build(BuildContext context) {
-    final now = DateTime.now();
-    final today = _moonTexts[calculateMoonSnapshot(now.toUtc()).phaseKey] ??
-        _moonTexts['new_moon']!;
-    final rows = <IntelRow>[];
-    for (var i = 0; i < 8; i++) {
-      final day = i == 0 ? now : DateTime(now.year, now.month, now.day + i, 12);
-      final moon = calculateMoonSnapshot(day.toUtc());
-      rows.add(IntelRow(
-        title: i == 0 ? 'Heute: ${moon.phaseLabel}' : moon.phaseLabel,
-        subtitle: '${_date(day)} · Mond in ${moon.moonSignName}',
-        badge: moon.illuminationPercent,
-        badgeColor: _kEnergie,
-        icon: _phaseIcon(moon.phaseKey),
-      ));
-    }
-    final next = nextFourMoonPhases(now.toUtc()).entries.toList()
-      ..sort((a, b) => a.value.compareTo(b.value));
-    for (final e in next) {
-      final t = e.value.toLocal();
-      rows.add(IntelRow(
-        title: 'Nächster Termin: ${moonPhaseLabels[e.key] ?? e.key}',
-        subtitle: '${_date(t)} um ${_two(t.hour)}:${_two(t.minute)} Uhr',
-        icon: _phaseIcon(e.key),
-      ));
-    }
-    return _EnergieListScreen(
-      title: 'Mondphasen',
-      icon: Icons.nightlight_round,
-      sourceText: 'Mondphase heute, 7-Tage-Vorschau und die nächsten '
-          'Haupttermine, auf deinem Gerät berechnet. Neumond steht für '
-          'Neuanfänge, Vollmond für Fülle und Loslassen.',
-      localTitle: 'Die Prozentzahl ist der beleuchtete Anteil',
-      localRows: rows,
-      forYouAfter: 1,
-      forYou: (_) => SpiritForYou(meaning: today.$1, today: today.$2),
-    );
-  }
+  Widget build(BuildContext context) => const MoonCalendarToolScreen();
 }
 
-/// Erd-Resonanz / Geomagnetik (NOAA Kp-Index).
+/// Erdmagnetfeld heute: der Kp-Index der NOAA. Die Schumann-Resonanz selbst
+/// wird hier nicht gemessen.
 class SchumannResonanceScreen extends StatelessWidget {
   const SchumannResonanceScreen({super.key});
 
@@ -382,12 +296,16 @@ class SchumannResonanceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _EnergieListScreen(
-      title: 'Erd-Resonanz',
+      title: 'Erdmagnetfeld heute (Kp-Index)',
       forYou: _forYou,
       icon: Icons.graphic_eq_rounded,
-      sourceText: 'Der Kp-Index der NOAA misst, wie stark das Erdmagnetfeld '
-          'gerade schwankt. In der spirituellen Deutung gelten Tage mit hohen '
-          'Werten als besonders feinfühlig.',
+      sourceText: 'Hier siehst du den Kp-Index der US-Wetterbehörde NOAA. Er '
+          'zeigt von 0 bis 9, wie stark das Magnetfeld der Erde gerade durch '
+          'den Sonnenwind schwankt. Die Schumann-Resonanz, ein Schwingen der '
+          'Luftschicht zwischen Erde und Himmel bei etwa 7,8 Hertz, misst '
+          'diese Seite nicht, und dafür gibt es auch keine frei zugängliche '
+          'Live-Messung. In der spirituellen Deutung gelten Tage mit hohen '
+          'Kp-Werten als besonders feinfühlig.',
       sources: const [OsintSource('NOAA SWPC', 'https://www.swpc.noaa.gov')],
       endpoint: '/api/intel/spaceweather',
       liveTitle: 'Aktuelle Messwerte',

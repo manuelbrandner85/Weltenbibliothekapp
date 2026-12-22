@@ -240,7 +240,7 @@ extension _Widgets2 on _NumerologyCalculatorScreenState {
                 ),
                 if (sections.isNotEmpty) ...[
                   const SizedBox(height: 14),
-                  TextSections(sections),
+                  _abschnitte(sections),
                 ],
                 if (calculation != null && calculation.isNotEmpty)
                   _buildCalculationExpander(calculation, color),

@@ -6,6 +6,7 @@ import '../../services/spirit_calculations/numerology_engine.dart';
 import '../../services/spirit_pair.dart';
 import '../../services/spirit_people.dart';
 import '../../services/storage_service.dart';
+import '../../widgets/energie/rechenweg_box.dart';
 import '../../widgets/profile_required_widget.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
@@ -144,6 +145,10 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
         _button(Icons.person_add_outlined, 'Menschen eintragen', _pick),
       ];
 
+  /// A wave in words, as in the biorhythm.
+  static String _welle(DateTime birth, int period, DateTime day) =>
+      biorhythmWord(biorhythmWave(birth, period, day));
+
   List<Widget> _result(SpiritPerson me, SpiritPerson other) {
     final a = NumerologyEngine.calculateLifePath(me.birthDate);
     final b = NumerologyEngine.calculateLifePath(other.birthDate);
@@ -225,6 +230,42 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
         today: today.$3,
         question: today.$4,
         source: 'Ihr zwei',
+      ),
+      const SizedBox(height: 8),
+      RechenwegBox(
+        tool: 'Ihr zwei',
+        ueberlieferung: 'ihr_zwei',
+        accent: _violet,
+        // About two people: nothing goes into "Deine Muster".
+        merken: false,
+        schritte: [
+          RechenSchritt('Deine Lebenszahl', '$a',
+              merken: false, rechnung: lebenszahlWeg(me.birthDate)),
+          RechenSchritt('Lebenszahl von ${other.firstName}', '$b',
+              merken: false, rechnung: lebenszahlWeg(other.birthDate)),
+          if (aspects.isNotEmpty)
+            RechenSchritt('Eure engsten Verbindungen', '${aspects.length}',
+                merken: false,
+                rechnung: 'Aus beiden Geburtshoroskopen nehmen wir Sonne, '
+                    'Mond, Venus und Mars und messen die Winkel zwischen '
+                    'ihnen. Am engsten sind: ${[
+                      for (final x in aspects)
+                        '${source(x)}, ${x.orb.toStringAsFixed(1).replaceAll('.', ',')} Grad daneben',
+                    ].join('; ')}.'),
+          RechenSchritt('Heute', today.$1,
+              merken: false,
+              rechnung: 'Jeder von euch hat drei Wellen: Körper 23 Tage, '
+                  'Gefühl 28 Tage, Geist 33 Tage, gezählt ab der Geburt. '
+                  'Heute: Körper ${_welle(me.birthDate, 23, now)} bei dir und '
+                  '${_welle(other.birthDate, 23, now)} bei ${other.firstName}, '
+                  'Gefühl ${_welle(me.birthDate, 28, now)} und '
+                  '${_welle(other.birthDate, 28, now)}, Geist '
+                  '${_welle(me.birthDate, 33, now)} und '
+                  '${_welle(other.birthDate, 33, now)}. Für gemeinsames Tun zählt die '
+                  'schwächere Körperwelle von euch beiden, fürs Reden Gefühl '
+                  'und Geist, für Ruhe die stärkeren Wellen. Was klar vorn '
+                  'liegt, wird der Satz des Tages, sonst ein gemischter Tag.'),
+        ],
       ),
       if (me.hour == null || other.hour == null)
         const Padding(

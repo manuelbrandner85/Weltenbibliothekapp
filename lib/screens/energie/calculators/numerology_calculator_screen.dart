@@ -23,6 +23,7 @@ import '../../../services/spirit_calculations/numerology_engine.dart';
 import '../../../services/spirit_day.dart';
 import '../../../services/spirit_numbers.dart';
 import '../../../services/spirit_people.dart';
+import '../../../services/spirit_tagebuch.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/streak_tracking_service.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -32,10 +33,13 @@ import '../../../widgets/micro_interactions.dart';
 import '../../../widgets/profile_required_widget.dart';
 import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
+import '../../../widgets/spirit/aufklapp_text.dart';
+import '../../../widgets/spirit/fachwort.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/text_sections.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../pair_screen.dart';
+import '../zahlen_screens.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/restriction_gate.dart';
@@ -44,6 +48,7 @@ part 'numerology_calculator_screen/widgets_1.dart';
 part 'numerology_calculator_screen/widgets_2.dart';
 part 'numerology_calculator_screen/widgets_3.dart';
 part 'numerology_calculator_screen/widgets_4.dart';
+part 'numerology_calculator_screen/widgets_5.dart';
 
 /// 🔢 NUMEROLOGIE-RECHNER
 /// Vollständige numerologische Analyse basierend auf Nutzerprofil

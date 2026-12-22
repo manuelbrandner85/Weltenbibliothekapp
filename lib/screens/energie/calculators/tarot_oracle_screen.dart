@@ -32,6 +32,9 @@ import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/energie/tarot_original.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/restriction_gate.dart';
+import 'lernreihen_index_screen.dart';
+import 'new_spirit_tool_screens.dart' show TarotDailyDrawScreen;
+import 'tarot_lexicon_screen.dart';
 
 class TarotOracleScreen extends StatefulWidget {
   const TarotOracleScreen({super.key});
@@ -57,7 +60,8 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   static const String _kvKey = 'tarot_history_v1';
 
   _Phase _phase = _Phase.pickSpread;
-  _Spread _spread = _spreads[0];
+  /// The card of the day has its own tool, see TarotDailyDrawScreen.
+  _Spread _spread = _spreads[1];
   String _question = '';
   List<_DrawnCard> _drawn = [];
   int _focusIndex = 0;
@@ -410,7 +414,25 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
         const SizedBox(height: 10),
         const TarotStilSchalter(),
         const SizedBox(height: 10),
-        ..._spreads.map((s) => _spreadCard(s)),
+        // The card of the day lives in its own tool, so it is drawn only
+        // once a day and keeps its history with question and note.
+        _dailyLink(),
+        ..._spreads.where((s) => s.code != 'daily').map((s) => _spreadCard(s)),
+        Center(
+          child: TextButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const LernreihenIndexScreen())),
+            child: const Text('Die Karten Schritt für Schritt lernen '
+                '(Lernreihe)'),
+          ),
+        ),
+        Center(
+          child: TextButton(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const TarotLexiconScreen(lernen: true))),
+            child: const Text('Karten abfragen und lernen'),
+          ),
+        ),
         if (_history.isNotEmpty) ...[
           const SizedBox(height: 18),
           Center(
@@ -426,6 +448,51 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
       ],
     );
   }
+
+  Widget _dailyLink() => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const TarotDailyDrawScreen())),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: WBBoxDecoration(
+                world: WBWorld.energie,
+                color: Colors.white.withValues(alpha: 0.04),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.white12),
+              ),
+              child: const Row(children: [
+                WBEmojiIcon('🌅', size: 32),
+                SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Tageskarte',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold)),
+                        SizedBox(height: 3),
+                        Text(
+                            'Eine Karte pro Tag, mit Verlauf. Öffnet das '
+                            'eigene Werkzeug.',
+                            style: TextStyle(
+                                color: Colors.white60,
+                                fontSize: 14,
+                                height: 1.3)),
+                      ]),
+                ),
+                Icon(Icons.chevron_right, color: Colors.white54),
+              ]),
+            ),
+          ),
+        ),
+      );
 
   Widget _spreadCard(_Spread s) {
     final sel = s.code == _spread.code;

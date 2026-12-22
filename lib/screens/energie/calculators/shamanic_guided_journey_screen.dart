@@ -30,6 +30,8 @@ import '../../../config/api_config.dart';
 import '../../../core/storage/unified_storage_service.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../services/practice_audio.dart';
+import '../../../services/reise_worte.dart';
+import '../../../services/spirit_store.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../widgets/cinematic/wb_ambient_particles.dart';
@@ -43,7 +45,10 @@ import '../krafttiere_screen.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class ShamanicGuidedJourneyScreen extends StatefulWidget {
-  const ShamanicGuidedJourneyScreen({super.key});
+  const ShamanicGuidedJourneyScreen({super.key, this.tier});
+
+  /// Power animal that comes along, e.g. from its page in "Krafttiere".
+  final String? tier;
 
   @override
   State<ShamanicGuidedJourneyScreen> createState() =>
@@ -70,6 +75,13 @@ class _ShamanicGuidedJourneyScreenState
 
   /// Power animal that comes along, empty without one.
   String _tier = '';
+
+  /// True if [_tier] was taken from the own collection of power animals.
+  bool _tierAusSammlung = false;
+
+  /// Names in the own collection of power animals, lower case.
+  Set<String> _sammlung = {};
+  final _notiz = TextEditingController();
   List<String> _narration = [];
   int _currentNarrationIndex = 0;
   List<_JourneyHistory> _history = [];
@@ -110,6 +122,57 @@ class _ShamanicGuidedJourneyScreenState
     _fadeCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 1500));
     _loadHistory();
+    final mit = widget.tier?.trim() ?? '';
+    if (mit.isNotEmpty) _tier = mit;
+    _ladeSammlung();
+  }
+
+  /// Own power animals; the active one comes along unless one was chosen.
+  Future<void> _ladeSammlung() async {
+    try {
+      final rows = await SpiritStore.of('shamanic_power_animals').rows();
+      if (!mounted) return;
+      final aktiv = rows
+          .where((r) => r['is_active'] == true)
+          .map((r) => '${r['animal'] ?? ''}'.trim())
+          .where((n) => n.isNotEmpty)
+          .firstOrNull;
+      setState(() {
+        _sammlung = {
+          for (final r in rows) '${r['animal'] ?? ''}'.trim().toLowerCase()
+        };
+        if (_tier.isEmpty && aktiv != null) {
+          _tier = aktiv;
+          _tierAusSammlung = true;
+        }
+      });
+    } catch (e) {
+      debugPrint('Krafttiere nicht geladen: $e');
+    }
+  }
+
+  Future<void> _inSammlung() async {
+    final name = _tier.trim();
+    if (name.isEmpty) return;
+    final k = krafttierNamens(name);
+    try {
+      await SpiritStore.of('shamanic_power_animals').insert({
+        'animal': k?.name ?? name,
+        'qualities': k?.eigenschaften ?? const <String>[],
+        'message': _notiz.text.trim().isEmpty ? null : _notiz.text.trim(),
+        'gifts': null,
+        'is_active': _sammlung.isEmpty,
+        'updated_at': DateTime.now().toIso8601String(),
+      });
+      if (!mounted) return;
+      setState(() => _sammlung = {..._sammlung, name.toLowerCase()});
+      WBToast.info(context, '$name steht jetzt bei deinen Krafttieren.');
+    } catch (e) {
+      if (!mounted) return;
+      WBToast.info(context,
+          'Das Krafttier ließ sich gerade nicht speichern. Versuch es noch '
+          'einmal.');
+    }
   }
 
   @override
@@ -119,6 +182,7 @@ class _ShamanicGuidedJourneyScreenState
     _drumCtrl.dispose();
     _ambientCtrl.dispose();
     _fadeCtrl.dispose();
+    _notiz.dispose();
     super.dispose();
   }
 
@@ -327,6 +391,7 @@ class _ShamanicGuidedJourneyScreenState
     _request++;
     _ticker?.cancel();
     _audio.hush();
+    _notiz.clear();
     setState(() {
       _phase = _Phase.pickWorld;
       _narration = [];
@@ -348,6 +413,7 @@ class _ShamanicGuidedJourneyScreenState
         'world': _world.code,
         'question': _question,
         if (_tier.isNotEmpty) 'animal': _tier,
+        if (_notiz.text.trim().isNotEmpty) 'note': _notiz.text.trim(),
         'narration': _narration,
       },
     );
@@ -506,12 +572,18 @@ class _ShamanicGuidedJourneyScreenState
                       onPressed: () async {
                         final tier = await waehleKrafttier(context);
                         if (tier != null && mounted) {
-                          setState(() => _tier = tier.name);
+                          setState(() {
+                            _tier = tier.name;
+                            _tierAusSammlung = false;
+                          });
                         }
                       },
                       child: Text(_tier.isEmpty
                           ? 'Krafttier mitnehmen'
-                          : 'Es begleitet dich: $_tier'),
+                          : _tierAusSammlung
+                              ? 'Dein Krafttier begleitet dich: $_tier '
+                                  '(ändern)'
+                              : 'Es begleitet dich: $_tier'),
                     ),
                   ]),
             ),
@@ -770,7 +842,10 @@ class _ShamanicGuidedJourneyScreenState
   }
 
   Widget _completePhase() {
-    final words = journeyWords[_world.code]!;
+    final words = reiseWorte(journeyWords[_world.code]!,
+        frage: _question, tier: _tier, notiz: _notiz.text);
+    final neuesTier = _tier.isNotEmpty &&
+        !_sammlung.contains(_tier.trim().toLowerCase());
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -804,12 +879,49 @@ class _ShamanicGuidedJourneyScreenState
                   fontStyle: FontStyle.italic),
               textAlign: TextAlign.center),
           const SizedBox(height: 20),
+          TextField(
+            controller: _notiz,
+            minLines: 2,
+            maxLines: 6,
+            maxLength: 1000,
+            textCapitalization: TextCapitalization.sentences,
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+            decoration: InputDecoration(
+              labelText: 'Was hast du gesehen, gehört, gespürt?',
+              labelStyle: const TextStyle(color: Colors.white70),
+              helperText: 'Deine Worte erscheinen unten in deiner Deutung '
+                  'und werden mit der Reise gespeichert.',
+              helperMaxLines: 2,
+              helperStyle: const TextStyle(color: Colors.white60),
+              filled: true,
+              fillColor: Colors.white.withValues(alpha: 0.05),
+              border: WBInsetBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none),
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 12),
           SpiritForYou(
             meaning: words.meaning,
             today: words.today,
             question: words.question,
             source: 'Schamanen-Reise',
           ),
+          if (neuesTier) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: _inSammlung,
+              icon: const Icon(Icons.pets_rounded),
+              label: Text('$_tier zu meinen Krafttieren'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _gold,
+                side: const BorderSide(color: _gold),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,

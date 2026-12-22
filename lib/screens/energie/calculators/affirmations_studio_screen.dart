@@ -23,6 +23,8 @@ import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../widgets/energie/geburt_seite.dart' show datumLang;
+import 'voice_affirmation_screen.dart';
 
 class AffirmationsStudioScreen extends StatefulWidget {
   const AffirmationsStudioScreen({super.key});
@@ -63,6 +65,9 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
   bool _noTopic = false;
   bool _needsHelp = false;
 
+  /// Sets saved before, newest first.
+  List<SpiritReading> _gespeichert = [];
+
   @override
   void initState() {
     super.initState();
@@ -71,7 +76,42 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
     _pageCtrl = PageController();
 
     _autoSelectByTime();
+    _ladeGespeichert();
   }
+
+  Future<void> _ladeGespeichert() async {
+    final userId = await UnifiedStorageService().getCurrentUserId() ?? 'anonym';
+    final liste =
+        await SpiritReadingService.instance.getHistory(userId, 'affirmation');
+    if (mounted) setState(() => _gespeichert = liste);
+  }
+
+  static List<String> _saetzeAus(SpiritReading r) => [
+        for (final s in (r.result['affirmations'] as List?) ?? const [])
+          if (s is String && s.trim().isNotEmpty) s,
+      ];
+
+  void _zeigeGespeichert(SpiritReading r) {
+    final saetze = _saetzeAus(r);
+    if (saetze.isEmpty) return;
+    setState(() {
+      _affirmations = saetze;
+      _currentIndex = 0;
+      _needsHelp = false;
+      _noTopic = false;
+      _topic = null;
+      final code = r.result['category_code'];
+      _selected = _categories.firstWhere((c) => c.code == code,
+          orElse: () => _selected);
+    });
+    if (_pageCtrl.hasClients) _pageCtrl.jumpToPage(0);
+  }
+
+  void _einsprechen(List<String> saetze) => Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+            builder: (_) => VoiceAffirmationScreen(vorlagen: saetze)),
+      );
 
   @override
   void dispose() {
@@ -244,6 +284,7 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
       },
     );
     if (!mounted) return;
+    if (saved != null) _ladeGespeichert();
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(saved != null
           ? '✨ Sätze gespeichert'
@@ -354,10 +395,20 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
                   )
                 else if (hasResults) ...[
                   _affirmationCards(),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: () => _einsprechen(_affirmations),
+                    icon: const Icon(Icons.mic_rounded, color: _gold),
+                    label: const Text('Diese Sätze selbst einsprechen',
+                        style: TextStyle(color: _gold)),
+                    style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 48)),
+                  ),
                   const SizedBox(height: 16),
                   _forYou(),
                 ] else
                   _idleState(),
+                if (_gespeichert.isNotEmpty) ..._gespeichertTeil(),
               ],
             ),
           ),
@@ -368,6 +419,57 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
       ),
     );
   }
+
+  List<Widget> _gespeichertTeil() => [
+        const SizedBox(height: 20),
+        const Text('Gespeichert',
+            style: TextStyle(
+                color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        for (final r in _gespeichert.take(12))
+          if (_saetzeAus(r) case final saetze when saetze.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: WBPanel(
+                world: WBWorld.energie,
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(r.summary ?? '${saetze.length} Affirmationen',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600)),
+                    Text(datumLang(r.createdAt.toLocal()),
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 14)),
+                    const SizedBox(height: 6),
+                    Text(saetze.first,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 14, height: 1.4)),
+                    Wrap(
+                      spacing: 4,
+                      children: [
+                        TextButton(
+                          onPressed: () => _zeigeGespeichert(r),
+                          child: const Text('Ansehen',
+                              style: TextStyle(color: _gold)),
+                        ),
+                        TextButton(
+                          onPressed: () => _einsprechen(saetze),
+                          child: const Text('Selbst einsprechen',
+                              style: TextStyle(color: _gold)),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+      ];
 
   Widget _forYou() {
     final topic = _topic;

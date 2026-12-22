@@ -40,7 +40,10 @@ class _BodyMindSoulTags {
 }
 
 class PhotoProgressScreen extends StatefulWidget {
-  const PhotoProgressScreen({super.key});
+  const PhotoProgressScreen({super.key, this.eingebettet = false});
+
+  /// Shown as a tab of "Fortschritt", without its own bar.
+  final bool eingebettet;
 
   @override
   State<PhotoProgressScreen> createState() => _PhotoProgressScreenState();
@@ -56,6 +59,9 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
   static const _kGoal = 'photo_progress_goal_v1';
   static const _kNext = 'photo_progress_next_v1';
 
+  /// Saved AI comparisons: pair of photo dates → text and day.
+  static const _kReflexionen = 'photo_progress_reflexionen_v1';
+
   String _goal = '';
   DateTime? _next;
 
@@ -65,6 +71,10 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
   int _compareIdxB = -1;
   String? _compareReflection;
   bool _loadingReflection = false;
+
+  /// Day the shown AI comparison was saved, null if it is new or none.
+  DateTime? _reflectionSaved;
+  Map<String, Map<String, dynamic>> _reflexionen = {};
 
   late final AnimationController _glowCtrl;
 
@@ -89,7 +99,66 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     _next = DateTime.tryParse(prefs.getString(_kNext) ?? '');
     _snaps = savedEntries(prefs, _kvKey, _Snap.fromJson);
     _snaps.sort((a, b) => b.date.compareTo(a.date));
+    try {
+      final raw = prefs.getString(_kReflexionen);
+      if (raw != null) {
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        _reflexionen = {
+          for (final e in map.entries)
+            if (e.value is Map) e.key: Map<String, dynamic>.from(e.value as Map)
+        };
+      }
+    } catch (e) {
+      debugPrint('Foto-Vergleiche nicht lesbar: $e');
+    }
     if (mounted) setState(() => _loading = false);
+  }
+
+  /// Key of a pair of photos, the earlier one first.
+  String _paarKey(_Snap a, _Snap b) {
+    final earlier = a.date.isBefore(b.date) ? a : b;
+    final later = a.date.isBefore(b.date) ? b : a;
+    return '${earlier.date.toIso8601String()}|${later.date.toIso8601String()}';
+  }
+
+  /// Shows a saved AI comparison of the chosen pair, if there is one.
+  void _gespeicherteReflexion() {
+    _compareReflection = null;
+    _reflectionSaved = null;
+    if (_compareIdxA < 0 || _compareIdxB < 0) return;
+    final r = _reflexionen[_paarKey(_snaps[_compareIdxA], _snaps[_compareIdxB])];
+    if (r == null) return;
+    _compareReflection = '${r['text'] ?? ''}';
+    _reflectionSaved = DateTime.tryParse('${r['wann']}');
+  }
+
+  Future<void> _reflexionSpeichern(String key, String text) async {
+    _reflexionen[key] = {'text': text, 'wann': DateTime.now().toIso8601String()};
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_kReflexionen, jsonEncode(_reflexionen));
+      if (mounted) setState(() => _reflectionSaved = DateTime.now());
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Der KI-Vergleich wird angezeigt, ließ sich aber '
+              'nicht speichern. Der Speicher des Handys ist vielleicht voll.')));
+    }
+  }
+
+  /// Saved comparisons whose two photos still exist, newest first.
+  List<(int, int, DateTime)> get _gespeichertePaare {
+    final out = <(int, int, DateTime)>[];
+    for (final e in _reflexionen.entries) {
+      final teile = e.key.split('|');
+      if (teile.length != 2) continue;
+      final a = _snaps.indexWhere((s) => s.date.toIso8601String() == teile[0]);
+      final b = _snaps.indexWhere((s) => s.date.toIso8601String() == teile[1]);
+      if (a < 0 || b < 0) continue;
+      out.add((a, b, DateTime.tryParse('${e.value['wann']}') ?? DateTime(2000)));
+    }
+    out.sort((x, y) => y.$3.compareTo(x.$3));
+    return out;
   }
 
   Future<void> _save() async {
@@ -375,6 +444,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     HapticFeedback.selectionClick();
     setState(() {
       _compareReflection = null;
+      _reflectionSaved = null;
       if (_compareIdxA == idx) {
         _compareIdxA = -1;
       } else if (_compareIdxB == idx) {
@@ -387,15 +457,20 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
         _compareIdxA = idx;
         _compareIdxB = -1;
       }
+      _gespeicherteReflexion();
     });
   }
 
   Future<void> _requestAiReflection() async {
     if (_compareIdxA < 0 || _compareIdxB < 0) return;
     HapticFeedback.mediumImpact();
-    setState(() => _loadingReflection = true);
+    setState(() {
+      _loadingReflection = true;
+      _reflectionSaved = null;
+    });
     final a = _snaps[_compareIdxA];
     final b = _snaps[_compareIdxB];
+    final paar = _paarKey(a, b);
     final earlier = a.date.isBefore(b.date) ? a : b;
     final later = a.date.isBefore(b.date) ? b : a;
     final days = later.date.difference(earlier.date).inDays.abs();
@@ -451,10 +526,14 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
             .trim();
         if (mounted) {
           setState(() {
-            _compareReflection = answer;
+            _compareReflection = answer.isEmpty
+                ? 'Die KI hat keine Antwort geschickt. Versuch es später noch '
+                    'einmal.'
+                : answer;
             _loadingReflection = false;
           });
         }
+        if (answer.isNotEmpty) await _reflexionSpeichern(paar, answer);
         return;
       }
       if (mounted) {
@@ -480,11 +559,26 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
   @override
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'spirit_tools',
-        page: true,
+        page: !widget.eingebettet,
         child: _openPage(context),
       );
 
+  Widget _neuKnopf() => FloatingActionButton.extended(
+        heroTag: 'foto_neu',
+        backgroundColor: _accent,
+        icon: const Icon(Icons.add_a_photo_rounded),
+        label: const Text('Neues Foto',
+            style: TextStyle(fontWeight: FontWeight.bold)),
+        onPressed: _addPhoto,
+      );
+
   Widget _openPage(BuildContext context) {
+    if (widget.eingebettet) {
+      return Stack(fit: StackFit.expand, children: [
+        _body(),
+        Positioned(right: 16, bottom: 16, child: SafeArea(child: _neuKnopf())),
+      ]);
+    }
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: _bg,
@@ -493,14 +587,13 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
         world: WBWorld.energie,
         title: 'Transformations-Chronik',
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: _accent,
-        icon: const Icon(Icons.add_a_photo_rounded),
-        label: const Text('Neues Foto',
-            style: TextStyle(fontWeight: FontWeight.bold)),
-        onPressed: _addPhoto,
-      ),
-      body: Stack(fit: StackFit.expand, children: [
+      floatingActionButton: _neuKnopf(),
+      body: _body(),
+    );
+  }
+
+  Widget _body() {
+    return Stack(fit: StackFit.expand, children: [
         Container(
           decoration: const WBBoxDecoration(
             world: WBWorld.energie,
@@ -523,8 +616,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                       : _buildList(),
         ),
         const IgnorePointer(child: WBVignette()),
-      ]),
-    );
+      ]);
   }
 
   Widget _buildEmpty() {
@@ -562,6 +654,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                 _goalPanel(),
                 const SizedBox(height: 12),
                 _listForYou(),
+                ..._gespeicherteVergleiche(),
               ],
             ),
           );
@@ -655,6 +748,34 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
         );
       },
     );
+  }
+
+  List<Widget> _gespeicherteVergleiche() {
+    final paare = _gespeichertePaare;
+    if (paare.isEmpty) return const [];
+    return [
+      const SizedBox(height: 12),
+      const Text('Deine gespeicherten KI-Vergleiche',
+          style: TextStyle(
+              color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 4),
+      for (final (a, b, wann) in paare.take(5))
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.compare_rounded, color: _gold),
+          title: Text(
+              '${_fmtDate(_snaps[a].date.isBefore(_snaps[b].date) ? _snaps[a].date : _snaps[b].date)} → '
+              '${_fmtDate(_snaps[a].date.isBefore(_snaps[b].date) ? _snaps[b].date : _snaps[a].date)}',
+              style: const TextStyle(color: Colors.white, fontSize: 15)),
+          subtitle: Text('Gespeichert am ${_fmtDate(wann)}',
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
+          onTap: () => setState(() {
+            _compareIdxA = a;
+            _compareIdxB = b;
+            _gespeicherteReflexion();
+          }),
+        ),
+    ];
   }
 
   Widget _buildCompare() {
@@ -789,6 +910,21 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
                                 color: Colors.white,
                                 fontSize: 14,
                                 height: 1.6)),
+                        if (_reflectionSaved != null) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                              'Gespeichert am ${_fmtDate(_reflectionSaved!)}, '
+                              'nur auf diesem Handy.',
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 14)),
+                          TextButton(
+                            style: TextButton.styleFrom(
+                                foregroundColor: _gold,
+                                minimumSize: const Size(0, 44)),
+                            onPressed: _requestAiReflection,
+                            child: const Text('Neu vergleichen lassen'),
+                          ),
+                        ],
                       ]),
                 ),
               ),
@@ -799,6 +935,7 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
               _compareIdxA = -1;
               _compareIdxB = -1;
               _compareReflection = null;
+              _reflectionSaved = null;
             }),
             icon: const Icon(Icons.arrow_back_rounded, color: Colors.white70),
             label: const Text('Zurück zur Galerie',

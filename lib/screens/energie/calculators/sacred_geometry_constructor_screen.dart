@@ -19,7 +19,11 @@ import '../geometry_gaze.dart';
 import '../../../widgets/restriction_gate.dart';
 
 class SacredGeometryConstructorScreen extends StatefulWidget {
-  const SacredGeometryConstructorScreen({super.key});
+  const SacredGeometryConstructorScreen({super.key, this.eingebettet = false});
+
+  /// Inside the tabs of "Heilige Geometrie": the buttons of the title bar
+  /// stand in a row at the top.
+  final bool eingebettet;
 
   @override
   State<SacredGeometryConstructorScreen> createState() =>
@@ -65,7 +69,7 @@ class _SacredGeometryConstructorScreenState
       tagline: 'Schnittpunkt zweier Welten',
       symbol: '✶',
       mythos:
-          'Die Vesica Piscis ("Fisch-Blase") entsteht wenn sich zwei Kreise so durchdringen, dass jeder durch das Zentrum des anderen läuft. In christlicher Mystik ist sie das Symbol der Christus-Mandorla — der Übergang zwischen Himmel und Erde. Pythagoras nannte sie "die heiligste Zahl" weil aus ihrer Höhe (√3) und Breite (1) die Quadratwurzeln aller heiligen Verhältnisse hervorgehen.',
+          'Die Vesica Piscis ("Fischblase") entsteht, wenn zwei gleich große Kreise jeweils durch die Mitte des anderen laufen. In der christlichen Kunst kennt man die Form als Mandorla, den mandelförmigen Rahmen um Christus- und Heiligenbilder. Ihr Verhältnis von Höhe zu Breite ist die Wurzel aus 3; dass Pythagoras sie besonders verehrt habe, wird oft erzählt, ist aber nicht belegt.',
       meditation:
           'Atme tief in die Mandelform zwischen den Kreisen. Stell dir vor: linker Kreis = du, rechter Kreis = die Welt, Schnittfläche = Begegnung. Halte den Blick weich.',
       element: 'Wasser',
@@ -75,7 +79,7 @@ class _SacredGeometryConstructorScreenState
       tagline: 'Sieben Tage der Schöpfung',
       symbol: '✸',
       mythos:
-          'Aus der Vesica Piscis entstehen durch Rotation um den Mittelpunkt 6 weitere identische Kreise — die Saat des Lebens. In der Genesis sind das die 7 Schöpfungstage (1 Zentrum + 6 Tage). In Sumer und Ägypten ist sie das älteste Symbol für das Universum als Ganzes — die Matrix aus der alle Formen entstehen.',
+          'Setzt man um einen Kreis sechs gleich große Kreise, entsteht die Saat des Lebens. In der Esoterik werden die sieben Kreise gern mit den sieben Schöpfungstagen der Bibel verbunden. Das Muster aus sich überschneidenden Kreisen ist alt und kommt in vielen Kulturen als Schmuck vor; der Name "Saat des Lebens" ist dagegen neu.',
       meditation:
           'Zähle beim Atmen jeden der 6 Kreise einzeln. Jeder ist ein Tag, ein Aspekt, ein Bewusstseinszustand. Im siebten — dem Zentrum — bist du.',
       element: 'Äther',
@@ -85,7 +89,7 @@ class _SacredGeometryConstructorScreenState
       tagline: 'Embryo der Realität',
       symbol: '◐',
       mythos:
-          'Der Egg of Life ist die dreidimensionale Erweiterung der Saat: 8 Kugeln wie in den ersten Zellteilungen eines Embryos. Drunvalo Melchizedek beschreibt es als die geometrische Struktur die ein menschlicher Embryo in den ersten 8 Zellteilungen einnimmt — die "Lebensblaupause" jeder DNA.',
+          'Das Ei des Lebens zeigt acht Kugeln. Der Esoterik-Autor Drunvalo Melchizedek vergleicht es mit dem frühen Embryo nach drei Zellteilungen, wenn er aus acht Zellen besteht. Das ist ein Bild, mit dem du arbeiten kannst, keine Aussage der Biologie über die DNA.',
       meditation:
           'Lege die Hand aufs Herz. Spüre den ursprünglichen Embryo-Impuls — die erste Teilung die du je vollzogen hast. Aus 1 wurde 2, aus 2 wurde 4, aus 4 wurde 8.',
       element: 'Erde',
@@ -95,9 +99,9 @@ class _SacredGeometryConstructorScreenState
       tagline: 'Blume aller Möglichkeiten',
       symbol: '❀',
       mythos:
-          'Mit 19 Kreisen erblüht die Saat zur klassischen Blume des Lebens — in den Tempeln von Abydos in Ägypten in Stein graviert (ohne Werkzeug-Spuren!), bei Leonardo da Vinci als geometrische Studie, in Buddhistischen Tempeln in China, in indischen Vedanta-Texten. Sie enthält ALLE platonischen Körper, das goldene Verhältnis und die Vesica-Schnitte aller Hauptgeometrien.',
+          'Mit 19 Kreisen wird die Saat zur Blume des Lebens. Ein bekanntes Beispiel ist im Osireion von Abydos in Ägypten auf eine Säule gezeichnet; wann das geschah, ist umstritten, vermutlich viel später als der Bau. Leonardo da Vinci hat das Muster in seinen Skizzen untersucht, und auch in Asien kommt es als Schmuck vor. Dass die Blume alle platonischen Körper enthält, ist eine Deutung aus der neueren Esoterik.',
       meditation:
-          'Lass den Blick auf das Zentrum fallen, ohne zu fokussieren. Periphere Wahrnehmung. Nach 30 Sekunden beginnt das Muster zu pulsieren — das ist nicht Einbildung sondern die Reaktion der Retina auf die perfekte Symmetrie.',
+          'Lass den Blick auf die Mitte fallen, ohne scharf zu stellen. Nimm den Rand mit wahr. Nach einer Weile kann das Muster zu flimmern oder zu pulsieren scheinen; das machen die Augen bei feinen, gleichmäßigen Linien. Bleib einfach beim Atmen.',
       element: 'Licht',
     ),
     _StageInfo(
@@ -105,7 +109,7 @@ class _SacredGeometryConstructorScreenState
       tagline: 'Dreizehn Aspekte der Schöpfung',
       symbol: '❉',
       mythos:
-          'Wenn man nur die 13 zentralen Kreise der Flower of Life isoliert, erscheint die Frucht des Lebens. Sie ist der Schlüssel zu Metatron\'s Cube — die 13 Punkte enthalten alle Information aller platonischen Körper. In der jüdischen Kabbala entspricht das den 13 Aspekten des Schöpfers, in der Sufi-Tradition den 13 Stationen des Geistes.',
+          'Nimmt man aus der Blume des Lebens nur 13 Kreise heraus, entsteht die Frucht des Lebens. Verbindet man ihre 13 Mittelpunkte, entsteht Metatrons Würfel. Manche verbinden die Zahl 13 mit den 13 Eigenschaften der Barmherzigkeit Gottes aus der jüdischen Überlieferung; das ist eine heutige Deutung, kein alter Bezug.',
       meditation:
           'Zähle die 13 Kreise. Frage dich bei jedem: Welcher Lebensbereich ist das? Familie, Arbeit, Geist, Körper, Beziehung… 13 Säulen tragen dein Leben.',
       element: 'Geist',
@@ -115,7 +119,7 @@ class _SacredGeometryConstructorScreenState
       tagline: 'Bauplan der platonischen Körper',
       symbol: '✦',
       mythos:
-          'Verbindet man jeden der 13 Zentren der Frucht des Lebens mit jedem anderen — entsteht Metatron\'s Würfel: das Diagramm das ALLE 5 platonischen Körper (Tetraeder, Hexaeder, Oktaeder, Dodekaeder, Ikosaeder) gleichzeitig enthält. Der Erzengel Metatron schreibt nach jüdischer Tradition die Akasha-Chronik mit diesem Werkzeug. Es ist die geometrische Sprache mit der die Realität "berechnet" wird.',
+          'Verbindet man jeden der 13 Mittelpunkte der Frucht des Lebens mit jedem anderen, entsteht Metatrons Würfel. Darin lassen sich Umrisse von Würfel, Tetraeder und Oktaeder als flache Bilder finden; für Dodekaeder und Ikosaeder braucht man zusätzliche Punkte. Metatron ist in der jüdischen Überlieferung ein Engel und Schreiber im Himmel. Mit der Akasha-Chronik und mit dieser Zeichnung verbindet ihn erst die moderne Esoterik.',
       meditation:
           'Atme die 5 Elemente: Tetraeder = Feuer, Hexaeder = Erde, Oktaeder = Luft, Dodekaeder = Äther/Universum, Ikosaeder = Wasser. Jeder Zug zeichnet eine andere Form ein.',
       element: 'Alles',
@@ -133,6 +137,39 @@ class _SacredGeometryConstructorScreenState
       vsync: this,
       duration: const Duration(milliseconds: 1800),
     );
+    _replayReveal();
+    _loadLast();
+  }
+
+  /// The last saved shape, to bring it back.
+  SpiritReading? _last;
+
+  Future<void> _loadLast() async {
+    try {
+      final userId =
+          await UnifiedStorageService().getCurrentUserId() ?? 'anonym';
+      final list = await SpiritReadingService.instance
+          .getHistory(userId, 'geometry', limit: 1);
+      if (mounted && list.isNotEmpty) setState(() => _last = list.first);
+    } catch (_) {
+      // Without saved shapes there is just no button to bring one back.
+    }
+  }
+
+  void _restore(SpiritReading r) {
+    final m = r.result;
+    double num0(String k, double fallback) =>
+        (m[k] is num) ? (m[k] as num).toDouble() : fallback;
+    final stage = (m['stage'] is int) ? m['stage'] as int : 0;
+    setState(() {
+      _stage = stage.clamp(0, _stages.length - 1);
+      _center = Offset(
+        num0('center_x', 0.5).clamp(0.15, 0.85),
+        num0('center_y', 0.5).clamp(0.15, 0.85),
+      );
+      _radius = num0('radius', 0.16).clamp(0.05, 0.32);
+      _rotation = num0('rotation', 0);
+    });
     _replayReveal();
   }
 
@@ -322,6 +359,7 @@ class _SacredGeometryConstructorScreenState
     );
     if (!mounted) return;
     final ok = saved != null;
+    if (ok) setState(() => _last = saved);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(ok
           ? '${info.name} gespeichert'
@@ -367,17 +405,9 @@ class _SacredGeometryConstructorScreenState
         child: _openPage(context),
       );
 
-  Widget _openPage(BuildContext context) {
+  List<Widget> _actions() {
     final info = _stages[_stage];
-
-    return WBScaffold(
-      world: WBWorld.energie,
-      backgroundColor: _bg(context),
-      extendBodyBehindAppBar: true,
-      appBar: WBGlassAppBar(
-        world: WBWorld.energie,
-        title: 'Geometrie-Konstruktor',
-        actions: [
+    return [
           IconButton(
             icon: const Icon(Icons.share_rounded, color: Colors.white),
             tooltip: 'Bild speichern oder teilen',
@@ -398,8 +428,23 @@ class _SacredGeometryConstructorScreenState
                 _isMeditation ? 'Konstruktion zeigen' : 'Meditations-Modus',
             onPressed: _toggleMeditation,
           ),
-        ],
-      ),
+    ];
+  }
+
+  Widget _openPage(BuildContext context) {
+    final info = _stages[_stage];
+
+    return WBScaffold(
+      world: WBWorld.energie,
+      backgroundColor: _bg(context),
+      extendBodyBehindAppBar: !widget.eingebettet,
+      appBar: widget.eingebettet
+          ? null
+          : WBGlassAppBar(
+              world: WBWorld.energie,
+              title: 'Geometrie-Konstruktor',
+              actions: _actions(),
+            ),
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -430,7 +475,14 @@ class _SacredGeometryConstructorScreenState
           SafeArea(
             child: Column(
               children: [
-                const SizedBox(height: 8),
+                if (widget.eingebettet)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Row(
+                        mainAxisSize: MainAxisSize.min, children: _actions()),
+                  )
+                else
+                  const SizedBox(height: 8),
                 // Tagline-Karte
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -672,6 +724,20 @@ class _SacredGeometryConstructorScreenState
                                 ),
                               ],
                             ),
+                            if (_last case final last?)
+                              TextButton.icon(
+                                style: TextButton.styleFrom(
+                                    foregroundColor: Colors.white70,
+                                    minimumSize: const Size(0, 44)),
+                                onPressed: () => _restore(last),
+                                icon: const Icon(Icons.history_rounded,
+                                    size: 18),
+                                label: Text(
+                                    'Gespeicherte Form laden: '
+                                    '${last.result['stage_name'] ?? 'Form'}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis),
+                              ),
                           ],
                         ),
                       ),

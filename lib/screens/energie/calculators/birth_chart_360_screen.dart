@@ -26,6 +26,7 @@ import '../../../services/lilith_chiron.dart';
 import '../../../services/moon_calculator.dart' show calculateMoonSnapshot;
 import '../../../services/natal_astrology_service.dart';
 import '../../../services/personal_transits.dart';
+import '../../../services/spirit_calculations/sterne_mond.dart';
 import '../../../services/spirit_people.dart';
 import '../../../services/spirit_reading_service.dart';
 import '../../../services/storage_service.dart';
@@ -37,12 +38,14 @@ import '../../../widgets/cinematic/wb_vignette.dart';
 import '../../../widgets/personal_transits_panel.dart';
 import '../../../widgets/energie/fuer_wen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
+import '../../../widgets/spirit/fachwort.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
 import '../../../widgets/wb/wb_pictures.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import '../../shared/akten/akten_screen.dart';
+import '../ausbau/kraftort_heute_teile_screen.dart' show ortWaehlen;
 import '../jahreslauf/sternnamen_screen.dart';
 import 'haeuser_screen.dart';
 import 'natal_chart_tool_screen.dart';
@@ -80,6 +83,10 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
   double? _profileLat;
   double? _profileLng;
   double? _profileOffset;
+
+  /// Name of the birth place that belongs to the date shown. A typed date
+  /// does not take the place of the profile; it gets its own or none.
+  String? _ortName;
   bool _hasTime = true;
   NatalChartResult? _chart;
   List<PersonalTransit> _today = const [];
@@ -128,7 +135,32 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     _profileLat = p.birthLatitude;
     _profileLng = p.birthLongitude;
     _profileOffset = p.timezoneOffsetHours;
+    _ortName = p.birthPlace.trim().isEmpty ? null : p.birthPlace.trim();
     _compute();
+  }
+
+  /// A new date belongs to another birth: the place of the profile no longer
+  /// fits, so it is cleared until a place is chosen.
+  void _ortLeeren() {
+    _profileLat = null;
+    _profileLng = null;
+    _profileOffset = null;
+    _ortName = null;
+  }
+
+  Future<void> _ortWaehlen() async {
+    final ort = await ortWaehlen(context,
+        merken: false,
+        wozu: 'Wo wurde dieser Mensch geboren? Der Ort bestimmt Zeitzone, '
+            'Aszendent und Häuser. Er bleibt auf deinem Handy. Beim '
+            'Eintippen fragt die App nur den freien Kartendienst '
+            'OpenStreetMap nach dem Namen.');
+    if (ort == null || !mounted) return;
+    _profileLat = ort.lat;
+    _profileLng = ort.lng;
+    _profileOffset = null;
+    _ortName = ort.name;
+    if (_birthDate != null) _compute();
   }
 
   @override
@@ -187,6 +219,10 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
     if (d == null || !mounted) return;
     final time = _hasTime ? await _askTime() : null;
     if (!mounted) return;
+    final b = _birthDate;
+    if (b == null || b.year != d.year || b.month != d.month || b.day != d.day) {
+      _ortLeeren();
+    }
     _setBirth(d, time);
   }
 
@@ -355,8 +391,10 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                       ascendant:
                           (_houses?['ascendant'] as PlanetPosition?)?.sign,
                     ),
-                    today: natalStep(_chart!.planets['sun']!.sign,
-                        moon: _moonSign),
+                    // Personal: from today's transits to this birth chart.
+                    today: transitSchritt(_today) ??
+                        natalStep(_chart!.planets['sun']!.sign,
+                            moon: _moonSign),
                     question: natalQuestion,
                     source: 'Geburtshoroskop',
                   ),
@@ -382,6 +420,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                   ),
                   const SizedBox(height: 14),
                   _planetTable(),
+                  const SizedBox(height: 14),
+                  _aspectList(),
                   const SizedBox(height: 14),
                   _housesCard(),
                   const SizedBox(height: 14),
@@ -709,6 +749,35 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
               ),
             ]),
             const SizedBox(height: 8),
+            Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                onTap: _ortWaehlen,
+                borderRadius: BorderRadius.circular(10),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(children: [
+                    const Icon(Icons.place, color: _gold, size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _ortName == null
+                            ? (_profileLat == null
+                                ? 'Geburtsort fehlt. Tippe hier, um ihn zu '
+                                    'wählen. Ohne Ort gibt es keinen '
+                                    'Aszendenten und keine Häuser.'
+                                : 'Geburtsort gewählt')
+                            : 'Geburtsort: $_ortName',
+                        style: const TextStyle(
+                            color: Colors.white, fontSize: 14, height: 1.4),
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right,
+                        color: Colors.white54, size: 20),
+                  ]),
+                ),
+              ),
+            ),
             Row(children: [
               const Expanded(
                 child: Text('Genaue Uhrzeit bekannt',
@@ -819,9 +888,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           Expanded(
             child: Text(
               _hasTime
-                  ? 'Für Aszendent und Häuser wähle bitte deinen Geburtsort '
-                      'im Profil aus der Vorschlagsliste.'
-                  : 'Aszendent und Häuser brauchen deine genaue Geburtszeit.',
+                  ? 'Für Aszendent und Häuser wähle oben den Geburtsort.'
+                  : 'Aszendent und Häuser brauchen die genaue Geburtszeit.',
               style: const TextStyle(
                   color: Colors.white, fontSize: 14, height: 1.45),
             ),
@@ -902,6 +970,108 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
           Text('$sign · $deg',
               style: const TextStyle(
                   color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
+        ],
+      ),
+    );
+  }
+
+  static Color _aspectColor(int winkel, Color gold) => switch (winkel) {
+        0 => gold,
+        180 => Colors.redAccent,
+        120 => Colors.greenAccent,
+        90 => Colors.orangeAccent,
+        _ => Colors.cyanAccent,
+      };
+
+  /// The lines of the wheel as a list: planet, aspect, planet, orb, meaning.
+  Widget _aspectList() {
+    final list = geburtsAspekte(_chart!.planets, zeitBekannt: _hasTime);
+    String grad(double v) => '${v.toStringAsFixed(1).replaceAll('.', ',')}°';
+    return WBPanel(
+      world: WBWorld.energie,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Aspekte',
+              style: TextStyle(
+                  color: _gold, fontSize: 14, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          const Text(
+              'Die Linien im Rad, hier als Liste. Ein Aspekt ist ein '
+              'besonderer Winkel zwischen zwei Planeten. Tippe auf ein '
+              'unterstrichenes Wort, dann erklären wir es.',
+              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5)),
+          if (list.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 10),
+              child: Text('Zwischen deinen Planeten gibt es keinen der fünf '
+                  'großen Aspekte.',
+                  style: TextStyle(color: Colors.white, fontSize: 15)),
+            ),
+          for (final a in list)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6, right: 10),
+                    child: Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: _aspectColor(a.art.winkel, _gold),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 6,
+                          children: [
+                            Text(kPlanetLabels[a.a] ?? a.a,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                            Fachwort(a.art.name,
+                                erklaerung: a.art.erklaerung,
+                                style: TextStyle(
+                                    color: _aspectColor(a.art.winkel, _gold),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                            Text(kPlanetLabels[a.b] ?? a.b,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600)),
+                          ],
+                        ),
+                        Row(children: [
+                          Fachwort('Orbis',
+                              erklaerung: orbisErklaerung,
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 14)),
+                          Text(' ${grad(a.orbis)}'
+                              '${a.unsicher ? ' (ohne Geburtszeit unsicher)' : ''}',
+                              style: const TextStyle(
+                                  color: Colors.white70, fontSize: 14)),
+                        ]),
+                        Text(a.bedeutung,
+                            style: const TextStyle(
+                                color: Color(0xFFF3ECE0),
+                                fontSize: 15,
+                                height: 1.45)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );
@@ -1101,27 +1271,16 @@ class _ZodiacWheelPainter extends CustomPainter {
       for (int j = i + 1; j < entries.length; j++) {
         final lon1 = entries[i].value.longitude;
         final lon2 = entries[j].value.longitude;
-        final diff = (lon1 - lon2).abs();
-        final actualDiff = diff > 180 ? 360 - diff : diff;
-        Color? aspectColor;
-        double aspectAlpha = 0.0;
-        // Aspekte: Konjunktion (0°), Opposition (180°), Trigon (120°), Quadrat (90°), Sextil (60°)
-        if (actualDiff < 8) {
-          aspectColor = gold;
-          aspectAlpha = 0.6;
-        } else if ((actualDiff - 180).abs() < 8) {
-          aspectColor = Colors.redAccent;
-          aspectAlpha = 0.5;
-        } else if ((actualDiff - 120).abs() < 6) {
-          aspectColor = Colors.greenAccent;
-          aspectAlpha = 0.5;
-        } else if ((actualDiff - 90).abs() < 6) {
-          aspectColor = Colors.orangeAccent;
-          aspectAlpha = 0.4;
-        } else if ((actualDiff - 60).abs() < 4) {
-          aspectColor = Colors.cyanAccent;
-          aspectAlpha = 0.35;
-        }
+        final art = aspektZwischen(lon1, lon2);
+        final Color? aspectColor = art == null
+            ? null
+            : _BirthChart360ScreenState._aspectColor(art.winkel, gold);
+        final aspectAlpha = switch (art?.winkel) {
+          0 => 0.6,
+          180 || 120 => 0.5,
+          90 => 0.4,
+          _ => 0.35,
+        };
         if (aspectColor != null) {
           final a1 = _degreeToAngle(lon1);
           final a2 = _degreeToAngle(lon2);

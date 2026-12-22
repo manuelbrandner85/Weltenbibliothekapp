@@ -1,7 +1,8 @@
 /// Mondkalender (Tool 8, Phase 8C)
 ///
-/// Screen-Gerüst mit 4 Tabs:
-///   1) Heute – aktueller Mond-Snapshot + Tagesempfehlungen
+/// Screen-Gerüst mit 5 Tabs:
+///   1) Heute – aktueller Mond-Snapshot, Tagesempfehlungen, die nächsten
+///      sieben Tage und die nächsten Haupttermine (früher „Mondphasen“)
 ///   2) Monatskalender – Grid (Phase 8C.2)
 ///   3) Rituale – 8 Mondphasen-Rituale aus Supabase (Phase 8C.3)
 ///   4) Tagebuch – user-spezifische Einträge (Phase 8C.4)
@@ -22,6 +23,7 @@ import '../../../data/spirit_tables.dart';
 import '../../../services/moon_calculator.dart';
 import '../../../services/moon_journal_migration.dart';
 import '../../../services/moon_recommendations.dart';
+import '../../../services/spirit_calculations/sterne_mond.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_kit.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
@@ -180,7 +182,8 @@ class _MoonCalendarToolScreenState extends State<MoonCalendarToolScreen>
 }
 
 // 🌱 Gartenbau-Tab — Maria-Thun-Biodynamik
-// 4 Phasen × 4 Sternzeichen-Trigone = 16 Empfehlungen, plus Tagestyp.
+// Mondphase plus das Sternbild, vor dem der Mond steht (siderisch, ungleich
+// große Sternbilder, siehe sterne_mond.dart), plus Tagestyp.
 class _GardeningTab extends StatelessWidget {
   final MoonSnapshot snapshot;
   const _GardeningTab({required this.snapshot});
@@ -262,7 +265,9 @@ class _GardeningTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final phaseRec =
         _phaseRecommend[snapshot.phaseKey] ?? 'Beobachte das Mondlicht.';
-    final sign = snapshot.moonSignName;
+    // Maria Thun uses the constellations in the sky, not the signs.
+    final thun = thunTag(snapshot.moonLongitude, snapshot.utc);
+    final sign = thun.sternbildName;
     final trigon = _signTrigon[sign];
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -294,8 +299,10 @@ class _GardeningTab extends StatelessWidget {
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
                 Text(
-                  'Empfehlungen basierend auf aktueller Mondphase und Tierkreiszeichen-Trigon. '
-                  'Folgt der biodynamischen Tradition nach Maria Thun (1922–2012).',
+                  'Empfehlungen nach Mondphase und nach dem Sternbild, vor dem '
+                  'der Mond gerade steht. So rechnet die biodynamische Tradition '
+                  'nach Maria Thun (1922–2012): mit den echten Sternbildern am '
+                  'Himmel, nicht mit den Tierkreiszeichen.',
                   style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.9),
                       fontSize: 14,
@@ -316,11 +323,29 @@ class _GardeningTab extends StatelessWidget {
           // Sternzeichen-Trigon
           if (trigon != null)
             _sectionCard(
-              label: 'Sternzeichen-Trigon',
-              value: '$sign · ${trigon.trigon}',
-              body: '${trigon.typ}: ${trigon.practice}',
+              label: 'Sternbild am Himmel',
+              value: 'Mond vor dem Sternbild $sign · ${trigon.typ}',
+              body: '${trigon.typ} (${thun.element}): ${trigon.practice}'
+                  '${thun.andersAlsZeichen ? ' Im Tierkreis steht der Mond '
+                      '${imZeichen(thun.zeichen)}. Das Sternbild liegt wegen '
+                      'der Verschiebung der Erdachse heute an anderer Stelle.' : ''}',
               accent: const Color(0xFFFFB300),
             ),
+          RechenwegBox(
+            tool: 'Mondkalender',
+            ueberlieferung: 'mondkalender',
+            merken: false,
+            schritte: [
+              RechenSchritt('Sternbild', sign,
+                  rechnung: thun.rechenweg, merken: false),
+              RechenSchritt('Tagestyp', trigon?.typ ?? thun.typ,
+                  rechnung: 'Widder, Löwe und Schütze sind Frucht-Tage, '
+                      'Stier, Jungfrau und Steinbock Wurzel-Tage, Zwillinge, '
+                      'Waage und Wassermann Blüten-Tage, Krebs, Skorpion und '
+                      'Fische Blatt-Tage.',
+                  merken: false),
+            ],
+          ),
           const SizedBox(height: 24),
           const Text('4 Tagestypen im Überblick',
               style: TextStyle(
@@ -358,6 +383,18 @@ class _GardeningTab extends StatelessWidget {
               style:
                   TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
             ),
+          ),
+          const SizedBox(height: 16),
+          SpiritForYou(
+            meaning: 'Heute ist nach Maria Thun ein ${thun.typ}: Der Mond steht '
+                'vor dem Sternbild $sign. Dazu kommt die Mondphase: $phaseRec',
+            today: trigon == null
+                ? 'Geh heute fünf Minuten zu einer Pflanze und schau, was sie '
+                    'braucht.'
+                : 'Nimm dir heute eine Pflanze vor, die zum ${thun.typ} passt: '
+                    '${trigon.practice}',
+            question: 'Was wächst bei dir gerade, im Garten oder im Leben?',
+            source: 'Mondkalender',
           ),
         ],
       ),
@@ -476,12 +513,16 @@ class _TodayTab extends StatelessWidget {
           ],
         ),
         SpiritForYou(
-          meaning: '${advice.meaning} Der Mond steht in '
-              '${snapshot.moonSignName}.',
+          meaning: '${advice.meaning} Der Mond steht '
+              '${imZeichen(snapshot.moonSignIndex)}.',
           today: advice.today,
           question: advice.question,
           source: 'Mondkalender',
         ),
+        const SizedBox(height: 16),
+        _WocheKarte(from: snapshot.utc),
+        const SizedBox(height: 16),
+        _PassendKarte(snapshot: snapshot),
         const SizedBox(height: 20),
         const Padding(
           padding: EdgeInsets.only(left: 4, bottom: 8),
@@ -497,6 +538,174 @@ class _TodayTab extends StatelessWidget {
         for (final tip in tips) _TipCard(tip: tip),
         const SizedBox(height: 24),
       ],
+    );
+  }
+}
+
+/// The next seven days and the next main phases (formerly the tool
+/// "Mondphasen").
+class _WocheKarte extends StatelessWidget {
+  const _WocheKarte({required this.from});
+
+  final DateTime from;
+
+  static const _tage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+
+  static String _two(int n) => n.toString().padLeft(2, '0');
+
+  static String _datum(DateTime d) =>
+      '${_tage[d.weekday - 1]}, ${_two(d.day)}.${_two(d.month)}.';
+
+  static IconData _icon(String key) => switch (key) {
+        'new_moon' => Icons.brightness_3_rounded,
+        'full_moon' => Icons.brightness_1_rounded,
+        'first_quarter' || 'last_quarter' => Icons.brightness_2_rounded,
+        _ => Icons.nightlight_round,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final now = from.toLocal();
+    final next = nextFourMoonPhases(from.toUtc()).entries.toList()
+      ..sort((a, b) => a.value.compareTo(b.value));
+    final days = [
+      for (var i = 1; i <= 7; i++) DateTime(now.year, now.month, now.day + i, 12),
+    ];
+    const head = TextStyle(
+        color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);
+    const small = TextStyle(color: Colors.white70, fontSize: 14, height: 1.35);
+    Widget row(IconData icon, String title, String sub, String badge) =>
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(children: [
+            Icon(icon, color: _kSecondary, size: 22),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600)),
+                  Text(sub, style: small),
+                ],
+              ),
+            ),
+            if (badge.isNotEmpty)
+              Text(badge,
+                  style: const TextStyle(
+                      color: _kSecondary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold)),
+          ]),
+        );
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Die nächsten sieben Tage', style: head),
+          const SizedBox(height: 2),
+          const Text('Die Prozentzahl ist der beleuchtete Teil des Mondes.',
+              style: small),
+          for (final day in days)
+            row(
+                _icon(calculateMoonSnapshot(day.toUtc()).phaseKey),
+                calculateMoonSnapshot(day.toUtc()).phaseLabel,
+                '${_datum(day)} · Mond '
+                    '${imZeichen(calculateMoonSnapshot(day.toUtc()).moonSignIndex)}',
+                calculateMoonSnapshot(day.toUtc()).illuminationPercent),
+          const SizedBox(height: 12),
+          const Text('Die nächsten Haupttermine', style: head),
+          for (final e in next)
+            row(
+                _icon(e.key),
+                moonPhaseLabels[e.key] ?? e.key,
+                '${_datum(e.value.toLocal())}${e.value.toLocal().year} um '
+                    '${_two(e.value.toLocal().hour)}:'
+                    '${_two(e.value.toLocal().minute)} Uhr',
+                ''),
+        ],
+      ),
+    );
+  }
+}
+
+/// What used to be the "Energie" tab of the transits: meditation, herbs and
+/// creativity that fit the phase and the element of the moon sign.
+class _PassendKarte extends StatelessWidget {
+  const _PassendKarte({required this.snapshot});
+
+  final MoonSnapshot snapshot;
+
+  String get _meditation {
+    final p = snapshot.phaseAngle / 360;
+    if (p < 0.25) return 'Eine stille Meditation, in der du eine Absicht setzt.';
+    if (p < 0.5) return 'Eine bewegte Meditation, etwa Gehen in Stille.';
+    if (p < 0.75) return 'Eine Dankbarkeitsmeditation für das, was schon da ist.';
+    return 'Eine Loslass-Meditation: Was darf jetzt gehen?';
+  }
+
+  String get _kraeuter => switch (snapshot.moonElement) {
+        'Erde' => 'Rosmarin und Myrte. Zum Räuchern passt Weihrauch, ein Harz.',
+        'Wasser' => 'Kamille, Lavendel und Jasmin.',
+        'Feuer' => 'Ingwer, Kardamom und Zimt.',
+        _ => 'Pfefferminze, Salbei und Anis.',
+      };
+
+  String get _kreativ {
+    final p = snapshot.phaseAngle / 360;
+    if (p < 0.25) return 'Sammle Bilder und Wörter für das, was du dir wünschst.';
+    if (p < 0.5) return 'Fang etwas an und mach eine Idee sichtbar.';
+    if (p < 0.75) return 'Zeig jemandem, was du gemacht hast.';
+    return 'Schau auf alte Werke zurück: Was hat dich damals bewegt?';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const label = TextStyle(
+        color: _kSecondary, fontSize: 14, fontWeight: FontWeight.w600);
+    const text = TextStyle(color: Colors.white, fontSize: 15, height: 1.45);
+    Widget part(String title, String body) => Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [Text(title, style: label), Text(body, style: text)],
+          ),
+        );
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: WBBoxDecoration(
+        world: WBWorld.energie,
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Passt zu diesem Mond',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600)),
+          Text(
+              'Nach alter Überlieferung, zur ${snapshot.phaseLabel} und zum '
+              'Element ${snapshot.moonElement}.',
+              style: const TextStyle(color: Colors.white70, fontSize: 14)),
+          part('Meditation', _meditation),
+          part('Kräuter und Düfte', _kraeuter),
+          part('Kreativ sein', _kreativ),
+        ],
+      ),
     );
   }
 }
@@ -557,7 +766,7 @@ class _MoonHeroCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Mond in ${snapshot.moonSignName} ${snapshot.moonSignSymbol}   '
+                  'Mond ${imZeichen(snapshot.moonSignIndex)} ${snapshot.moonSignSymbol}   '
                   '(${snapshot.moonSignDegree.toStringAsFixed(1)}°)',
                   style: const TextStyle(
                     color: Colors.white70,
@@ -1624,7 +1833,7 @@ class _JournalEntryCard extends StatelessWidget {
                           [
                             if (phaseLabel.isNotEmpty) phaseLabel,
                             if (entry.moonSign != null)
-                              'Mond in ${entry.moonSign}',
+                              'Mond ${imZeichenName(entry.moonSign ?? '')}',
                           ].join('  •  '),
                           style: const TextStyle(
                             color: Colors.white54,
@@ -1753,7 +1962,7 @@ class _NewEntrySheetState extends State<_NewEntrySheet> {
                       ),
                     ),
                     Text(
-                      '${widget.snapshot.phaseLabel}  •  Mond in ${widget.snapshot.moonSignName}',
+                      '${widget.snapshot.phaseLabel}  •  Mond ${imZeichen(widget.snapshot.moonSignIndex)}',
                       style:
                           const TextStyle(color: Colors.white54, fontSize: 14),
                     ),

@@ -6,6 +6,7 @@ import '../../data/spirit_practice.dart';
 import '../../models/frequency_preset.dart';
 import '../../services/haptic_service.dart';
 import '../../services/practice_audio.dart';
+import '../../services/spirit_praxis.dart';
 import '../../services/tone_wav.dart';
 import '../../utils/wb_toast.dart';
 import '../../widgets/spirit_for_you.dart';
@@ -46,6 +47,17 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   PracticeClock? _clock;
   Timer? _ticker;
 
+  /// Listening time for "Deine Praxis", saved when the page closes.
+  DateTime? _hoerSeit;
+  int _gehoertSekunden = 0;
+
+  void _hoerZaehlen() {
+    final seit = _hoerSeit;
+    if (seit == null) return;
+    _gehoertSekunden += DateTime.now().difference(seit).inSeconds;
+    _hoerSeit = null;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -73,6 +85,13 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
 
   @override
   void dispose() {
+    _hoerZaehlen();
+    if (_gehoertSekunden >= 60) {
+      SpiritPraxis.eintragen(
+        werkzeug: 'Frequenzen',
+        minuten: (_gehoertSekunden / 60).round(),
+      ).ignore();
+    }
     _request++;
     _ticker?.cancel();
     _pulseController.dispose();
@@ -121,6 +140,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
       await _pausePlayback();
       return;
     }
+    _hoerZaehlen();
     final request = ++_request;
     setState(() {
       _activePreset = preset;
@@ -135,6 +155,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
       await _audioPlayer.play(_sourceOf(preset));
       if (request != _request) return;
       _awake.begin();
+      _hoerSeit = DateTime.now();
       setState(() => _isPlaying = true);
       _setStop(_stopAfter);
     } catch (_) {
@@ -175,6 +196,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   }
 
   Future<void> _pausePlayback() async {
+    _hoerZaehlen();
     _request++;
     _ticker?.cancel();
     _awake.hush();
@@ -188,6 +210,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
 
   Future<void> _resumePlayback() async {
     _awake.begin();
+    _hoerSeit = DateTime.now();
     setState(() => _isPlaying = true);
     _runClock();
     HapticService.lightImpact();
@@ -195,6 +218,7 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
   }
 
   Future<void> _stopPlayback() async {
+    _hoerZaehlen();
     _request++;
     _ticker?.cancel();
     _awake.hush();
@@ -670,10 +694,21 @@ class _FrequencyGeneratorScreenState extends State<FrequencyGeneratorScreen>
                   Text(
                     preset.description,
                     style: const TextStyle(
-                      color: Colors.white54,
+                      color: Colors.white60,
                       fontSize: 14,
                     ),
                   ),
+                  if (preset.chakra case final chakra?) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      chakra,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 14,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Text(
                     preset.benefit,

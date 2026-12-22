@@ -11,6 +11,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../data/spirit_tables.dart';
 
 import '../../../services/natal_astrology_service.dart';
+import '../../../services/personal_transits.dart';
+import '../../../services/spirit_calculations/sterne_mond.dart';
 import '../../../services/birth_chart_texts.dart';
 import '../../../services/storage_service.dart';
 import '../../../services/timezone_helper.dart';
@@ -356,8 +358,22 @@ class _NewChartTabState extends State<_NewChartTab> {
       latitude: hasTimeAndPlace ? lat : null,
       longitude: hasTimeAndPlace ? lng : null,
     );
-    setState(() => _result = result);
+    // Today's sky against this birth chart, for a personal step.
+    final heute = personalTransits(
+      birthUtc: utc,
+      timeKnown: _timeKnown,
+      latitude: hasTimeAndPlace ? lat : null,
+      longitude: hasTimeAndPlace ? lng : null,
+      now: DateTime.now(),
+    );
+    setState(() {
+      _result = result;
+      _heute = heute;
+    });
   }
+
+  /// Transits of today to the chart shown, the strongest first.
+  List<PersonalTransit> _heute = const [];
 
   Future<void> _save() async {
     if (_result == null) return;
@@ -560,7 +576,8 @@ class _NewChartTabState extends State<_NewChartTab> {
               moon: _moonSign,
               ascendant: _result!.ascendant?.sign,
             ),
-            today: natalStep(_result!.planets['sun']!.sign, moon: _moonSign),
+            today: transitSchritt(_heute) ??
+                natalStep(_result!.planets['sun']!.sign, moon: _moonSign),
             question: natalQuestion,
             source: 'Geburtshoroskop',
           ),

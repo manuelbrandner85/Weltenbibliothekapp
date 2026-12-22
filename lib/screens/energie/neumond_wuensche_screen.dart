@@ -14,6 +14,8 @@ import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/wb/wb_world_home.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 import '../settings/push_preferences_screen.dart';
+import 'erinnerungen_screen.dart';
+import 'wuensche_rueckblick_screen.dart';
 
 const _titel = 'Neumond-Wünsche';
 
@@ -281,8 +283,19 @@ class _NeumondWuenscheScreenState extends State<NeumondWuenscheScreen> {
           const WissenTitel('Frühere Wünsche'),
           for (final w in frueher) _karte(w),
         ],
+        const WuenscheRueckblickLink(),
         const SizedBox(height: 14),
         _erinnerung(),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            style: TextButton.styleFrom(
+                foregroundColor: geburtAkzent, minimumSize: const Size(0, 48)),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const ErinnerungenScreen())),
+            child: const Text('Weitere Erinnerungen wählen'),
+          ),
+        ),
         const SizedBox(height: 14),
         const SpiritForYou(
           meaning: 'Ein Wunsch wird klarer, wenn er vor dir steht. Beim '

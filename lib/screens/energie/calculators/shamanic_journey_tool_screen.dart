@@ -1,5 +1,6 @@
 import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'dart:async';
+import 'package:flutter/services.dart';
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/services/spirit_store.dart';
@@ -9,9 +10,12 @@ import 'package:weltenbibliothek/utils/wb_toast.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../data/krafttiere.dart';
+import '../../../data/meditation_zeiten.dart';
 import '../../../data/spirit_practice.dart';
 import '../../../data/spirit_tables.dart';
 import '../../../services/practice_audio.dart';
+import '../../../services/reise_worte.dart';
+import '../../../widgets/spirit/stimmung_check.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../utils/wb_error_text.dart';
 
@@ -201,6 +205,8 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
               Text('Bitte schreib auf, was du dir von der Reise wünschst')));
       return;
     }
+    final vorher = await frageStimmung(context, vorher: true);
+    if (!mounted) return;
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -209,6 +215,7 @@ class _NewJourneyTabState extends State<_NewJourneyTab> {
           world: _world,
           method: _method,
           duration: _duration,
+          vorher: vorher,
         ),
       ),
     );
@@ -401,11 +408,19 @@ class _JourneyTimerScreen extends StatefulWidget {
   final String world;
   final String method;
   final int duration;
+
+  /// Steps of a guided journey, spread over the time.
+  final List<String> schritte;
+
+  /// Mood before the journey, for "Deine Praxis".
+  final int? vorher;
   const _JourneyTimerScreen({
     required this.intention,
     required this.world,
     required this.method,
     required this.duration,
+    this.schritte = const [],
+    this.vorher,
   });
   @override
   State<_JourneyTimerScreen> createState() => _JourneyTimerScreenState();
@@ -420,6 +435,11 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
   WBSound _sound = WBSound.trommel;
   bool _calling = false;
   bool _done = false;
+
+  /// Seconds of each guided step.
+  late final List<int> _zeiten =
+      meditationsSchrittZeiten(widget.duration * 60, widget.schritte.length);
+  int _schritt = 0;
 
   /// "lower_world" in the saved journeys, "lower" in the texts.
   String get _worldKey => widget.world.split('_').first;
@@ -459,16 +479,27 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
       _calling = true;
       if (_sound == WBSound.trommel) _play(_sound);
     }
+    if (widget.schritte.isNotEmpty) {
+      final nr = schrittBei(_zeiten, _clock.elapsed());
+      if (nr != _schritt) HapticFeedback.selectionClick();
+      _schritt = nr;
+    }
     setState(() {});
   }
 
   void _end() {
+    if (_done) return;
     _ticker?.cancel();
     _audio.finish().ignore();
     setState(() {
       _clock.pause();
       _done = true;
     });
+    praxisAbschliessen(context,
+            werkzeug: 'Trommel-Timer',
+            sekunden: _clock.elapsed(),
+            vorher: widget.vorher)
+        .ignore();
   }
 
   Future<void> _openJournal() async {
@@ -539,6 +570,18 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
             ),
           ),
         ),
+        if (widget.schritte.isNotEmpty) ...[
+          const SizedBox(height: 20),
+          Text('Schritt ${_schritt + 1} von ${widget.schritte.length}',
+              style: const TextStyle(color: _kDeep, fontSize: 14)),
+          const SizedBox(height: 4),
+          Semantics(
+            liveRegion: true,
+            child: Text(widget.schritte[_schritt],
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 17, height: 1.5)),
+          ),
+        ],
         const SizedBox(height: 24),
         const Text(
           'In der letzten Minute ruft dich die Trommel schneller zurück. Am '
@@ -566,7 +609,8 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
       ];
 
   List<Widget> _donePart() {
-    final words = journeyWords[_worldKey]!;
+    final words =
+        reiseWorte(journeyWords[_worldKey]!, frage: widget.intention);
     return [
       const Text(
         'Du bist zurück. Atme tief und beweg deine Finger und Zehen.',
@@ -634,6 +678,156 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
   }
 }
 
+/// After writing the journey down: the own words read back, and a power
+/// animal from the lexicon that was met can join the own collection.
+class _ReiseRueckblick extends StatefulWidget {
+  const _ReiseRueckblick({
+    required this.world,
+    required this.intention,
+    required this.beings,
+    required this.message,
+    required this.experience,
+    required this.integration,
+  });
+
+  final String world;
+  final String intention;
+  final List<String> beings;
+  final String? message;
+  final String? experience;
+  final String integration;
+
+  @override
+  State<_ReiseRueckblick> createState() => _ReiseRueckblickState();
+}
+
+class _ReiseRueckblickState extends State<_ReiseRueckblick> {
+  Set<String> _sammlung = {};
+  bool _geladen = false;
+
+  List<Krafttier> get _tiere => krafttiereIn(widget.beings.join(', '));
+
+  @override
+  void initState() {
+    super.initState();
+    _lade();
+  }
+
+  Future<void> _lade() async {
+    try {
+      final rows = await SpiritStore.of('shamanic_power_animals').rows();
+      if (!mounted) return;
+      setState(() {
+        _sammlung = {
+          for (final r in rows) '${r['animal'] ?? ''}'.trim().toLowerCase()
+        };
+        _geladen = true;
+      });
+    } catch (e) {
+      debugPrint('Krafttiere nicht geladen: $e');
+      if (mounted) setState(() => _geladen = true);
+    }
+  }
+
+  Future<void> _aufnehmen(Krafttier k) async {
+    final melden = ScaffoldMessenger.of(context);
+    try {
+      await SpiritStore.of('shamanic_power_animals').insert({
+        'animal': k.name,
+        'qualities': k.eigenschaften,
+        'message': widget.message,
+        'gifts': null,
+        'is_active': _sammlung.isEmpty,
+        'updated_at': DateTime.now().toIso8601String(),
+      });
+      if (!mounted) return;
+      setState(() => _sammlung = {..._sammlung, k.name.toLowerCase()});
+      melden.showSnackBar(SnackBar(
+          content: Text('${k.name} steht jetzt bei deinen Krafttieren.')));
+    } catch (e) {
+      melden.showSnackBar(const SnackBar(
+          content: Text('Das Krafttier ließ sich gerade nicht speichern. '
+              'Versuch es noch einmal.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final basis = journeyWords[widget.world] ?? journeyWords['lower']!;
+    final tiere = _tiere;
+    final words = reiseWorte(
+      basis,
+      frage: widget.intention,
+      tier: tiere.isEmpty ? '' : tiere.first.name,
+      notiz: widget.message ?? widget.experience ?? '',
+    );
+    const head = TextStyle(
+        color: _kSecondary, fontSize: 14, fontWeight: FontWeight.w700);
+    const body = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
+    return WBScaffold(
+      world: WBWorld.energie,
+      backgroundColor: _kDarkBg,
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        backgroundColor: _kCardBg,
+        title: const Text('Deine Reise', style: TextStyle(color: Colors.white)),
+        iconTheme: const IconThemeData(color: Colors.white),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text('Deine Absicht', style: head),
+          const SizedBox(height: 4),
+          PlainText(widget.intention, style: body),
+          if (widget.message != null) ...[
+            const SizedBox(height: 14),
+            const Text('Deine Botschaft', style: head),
+            const SizedBox(height: 4),
+            PlainText('„${widget.message}“', style: body),
+          ],
+          if (widget.integration.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            const Text('Was du mitnimmst', style: head),
+            const SizedBox(height: 4),
+            PlainText('„${widget.integration}“', style: body),
+          ],
+          const SizedBox(height: 16),
+          SpiritForYou(
+            meaning: words.meaning,
+            today: widget.integration.isNotEmpty
+                ? 'Du wolltest mitnehmen: „${widget.integration}“. Mach heute '
+                    'einen ersten kleinen Schritt dahin und hak ihn abends ab.'
+                : words.today,
+            question: words.question,
+            source: 'Trommel-Reise',
+          ),
+          if (_geladen)
+            for (final k in tiere)
+              if (!_sammlung.contains(k.name.toLowerCase()))
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: OutlinedButton.icon(
+                    onPressed: () => _aufnehmen(k),
+                    icon: const Icon(Icons.pets_outlined),
+                    label: Text('${k.name} zu meinen Krafttieren'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: _kSecondary,
+                      side: const BorderSide(color: _kDeep),
+                      minimumSize: const Size(0, 48),
+                    ),
+                  ),
+                ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Fertig'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 // Journal-Screen nach der Reise
 class _JourneyJournalScreen extends StatefulWidget {
   final String intention;
@@ -693,6 +887,11 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
           .map((s) => s.trim())
           .where((s) => s.isNotEmpty)
           .toList();
+      final message =
+          _messageCtrl.text.trim().isEmpty ? null : _messageCtrl.text.trim();
+      final experience =
+          _expCtrl.text.trim().isEmpty ? null : _expCtrl.text.trim();
+      final integration = _integrationCtrl.text.trim();
       await SpiritStore.of('shamanic_journeys').insert({
         'world': widget.world,
         'intention': widget.intention,
@@ -712,7 +911,19 @@ class _JourneyJournalScreenState extends State<_JourneyJournalScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Reise gespeichert')));
-      Navigator.pop(context);
+      await Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => _ReiseRueckblick(
+            world: widget.world.split('_').first,
+            intention: widget.intention,
+            beings: beings,
+            message: message,
+            experience: experience,
+            integration: integration,
+          ),
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
@@ -1690,6 +1901,63 @@ class _GuidesTabState extends State<_GuidesTab> {
   }
 }
 
+/// Starts the journey of a guide: your own intention, then the drum with
+/// the steps of the guide on the screen.
+Future<void> _starteGefuehrteReise(
+    NavigatorState nav, Map<String, dynamic> guide) async {
+  final beispiele =
+      List<String>.from((guide['sample_intentions'] as List?) ?? const []);
+  final titel = guide['title'] as String? ?? 'Trommelreise';
+  final welt = switch (guide['world']) {
+    'lower' => 'lower_world',
+    'upper' => 'upper_world',
+    _ => 'middle_world',
+  };
+  final minuten = switch (guide['duration_minutes']) {
+    final int m => m.clamp(5, 60),
+    final num m => m.round().clamp(5, 60),
+    _ => 20,
+  };
+  final schritte = List<String>.from((guide['steps'] as List?) ?? const []);
+  nav.pop();
+  final ctrl =
+      TextEditingController(text: beispiele.isEmpty ? '' : beispiele.first);
+  final absicht = await showDialog<String>(
+    context: nav.context,
+    builder: (c) => WBAlertDialog(
+      title: Text(titel),
+      content: TextField(
+        controller: ctrl,
+        autofocus: true,
+        maxLines: 3,
+        decoration: const InputDecoration(
+            labelText: 'Was wünschst du dir von der Reise?'),
+      ),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.pop(c), child: const Text('Abbrechen')),
+        FilledButton(
+            onPressed: () => Navigator.pop(c, ctrl.text.trim()),
+            child: const Text('Weiter')),
+      ],
+    ),
+  );
+  ctrl.dispose();
+  if (absicht == null || absicht.isEmpty || !nav.mounted) return;
+  final vorher = await frageStimmung(nav.context, vorher: true);
+  if (!nav.mounted) return;
+  await nav.push(MaterialPageRoute<void>(
+    builder: (_) => _JourneyTimerScreen(
+      intention: absicht,
+      world: welt,
+      method: 'drum',
+      duration: minuten,
+      schritte: schritte,
+      vorher: vorher,
+    ),
+  ));
+}
+
 class _GuideDetailSheet extends StatelessWidget {
   final Map<String, dynamic> guide;
   const _GuideDetailSheet({required this.guide});
@@ -1762,6 +2030,15 @@ class _GuideDetailSheet extends StatelessWidget {
                 Text(guide['description'] as String? ?? '',
                     style: const TextStyle(
                         color: Colors.white70, fontSize: 14, height: 1.5)),
+                const SizedBox(height: 14),
+                FilledButton.icon(
+                  onPressed: () =>
+                      _starteGefuehrteReise(Navigator.of(context), guide),
+                  icon: const Icon(Icons.play_arrow_rounded),
+                  label: const Text('Diese Reise starten'),
+                  style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 48)),
+                ),
                 if (intentions.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   const Text('Beispiel-Intentionen',

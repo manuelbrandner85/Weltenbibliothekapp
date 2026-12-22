@@ -22,6 +22,9 @@ library;
 
 import 'letter_normalizer.dart';
 
+/// Wie nah sich zwei Zahlen stehen, siehe [NumerologyEngine.compatibilityKind].
+enum ZahlenNaehe { gleich, verwandt, verschieden }
+
 class NumerologyEngine {
   /// Uppercase + fold German umlauts/accents to their base letters so that
   /// letters like Ü/Ö/Ä/ß are counted instead of silently dropped.
@@ -634,7 +637,7 @@ class NumerologyEngine {
   }
 
   // ════════════════════════════════════════════════════════════════════
-  // 💞 ECHTE KOMPATIBILITÄTSMATRIX (Verbesserung 6)
+  // 💞 ZAHLENPAARE: Deutung ohne Prozentzahl
   // ════════════════════════════════════════════════════════════════════
 
   /// Schlüssel der Tabelle. Meisterzahlen zählen mit ihrer Grundzahl.
@@ -644,64 +647,11 @@ class NumerologyEngine {
     return x <= y ? '$x-$y' : '$y-$x';
   }
 
-  /// Klassische numerologische Kompatibilitaets-Matrix (Score 0-100).
-  static int calculateTrueCompatibility(int a, int b) {
-    return _compatibilityMatrix[_pairKey(a, b)] ?? 50;
-  }
-
   /// Textuelle Beschreibung pro Paar.
   static String getCompatibilityDescription(int a, int b) {
     return _compatibilityDescriptions[_pairKey(a, b)] ??
         'Schaut, was der eine gut kann und der andere braucht.';
   }
-
-  static const Map<String, int> _compatibilityMatrix = {
-    '1-1': 75,
-    '1-2': 60,
-    '1-3': 80,
-    '1-4': 50,
-    '1-5': 90,
-    '1-6': 55,
-    '1-7': 65,
-    '1-8': 45,
-    '1-9': 70,
-    '2-2': 80,
-    '2-3': 75,
-    '2-4': 85,
-    '2-5': 40,
-    '2-6': 95,
-    '2-7': 60,
-    '2-8': 70,
-    '2-9': 65,
-    '3-3': 70,
-    '3-4': 35,
-    '3-5': 85,
-    '3-6': 90,
-    '3-7': 55,
-    '3-8': 50,
-    '3-9': 80,
-    '4-4': 65,
-    '4-5': 30,
-    '4-6': 80,
-    '4-7': 70,
-    '4-8': 90,
-    '4-9': 45,
-    '5-5': 60,
-    '5-6': 40,
-    '5-7': 75,
-    '5-8': 50,
-    '5-9': 85,
-    '6-6': 75,
-    '6-7': 45,
-    '6-8': 55,
-    '6-9': 90,
-    '7-7': 80,
-    '7-8': 40,
-    '7-9': 70,
-    '8-8': 65,
-    '8-9': 50,
-    '9-9': 75,
-  };
 
   static const Map<String, String> _compatibilityDescriptions = {
     '1-1':
@@ -779,20 +729,60 @@ class NumerologyEngine {
         'Ihr wollt beide die Welt besser machen. Fangt bei euch zu Hause an.',
   };
 
-  /// Gewichteter Gesamt-Score fuer Synastrie:
-  /// Lebenszahl 40%, Seelenzahl 35%, Ausdruckszahl 25%.
-  static int calculateWeightedCompatibility({
-    required int lifePathA,
-    required int lifePathB,
-    required int soulA,
-    required int soulB,
-    required int expressionA,
-    required int expressionB,
-  }) {
-    final lp = calculateTrueCompatibility(lifePathA, lifePathB);
-    final so = calculateTrueCompatibility(soulA, soulB);
-    final ex = calculateTrueCompatibility(expressionA, expressionB);
-    return (lp * 0.40 + so * 0.35 + ex * 0.25).round();
+  /// Wie nah sich zwei Zahlen nach der verbreiteten Dreier-Einteilung der
+  /// Numerologie stehen. Das ist eine Deutungsregel, keine Messung: Es gibt
+  /// dafür keine Prozentzahl. Meisterzahlen zählen mit ihrer Grundzahl.
+  static ZahlenNaehe compatibilityKind(int a, int b) {
+    final x = reduceMaster(a);
+    final y = reduceMaster(b);
+    if (x == y) return ZahlenNaehe.gleich;
+    final gx = _gruppe(x);
+    if (gx != null && gx == _gruppe(y)) return ZahlenNaehe.verwandt;
+    return ZahlenNaehe.verschieden;
+  }
+
+  /// 1, 5, 7: Denken und Freiheit. 2, 4, 8: Aufbauen und Sicherheit.
+  /// 3, 6, 9: Gefühl und Ausdruck.
+  static int? _gruppe(int n) => switch (n) {
+        1 || 5 || 7 => 0,
+        2 || 4 || 8 => 1,
+        3 || 6 || 9 => 2,
+        _ => null,
+      };
+
+  static const _gruppenNamen = [
+    'Denken und Freiheit',
+    'Aufbauen und Sicherheit',
+    'Gefühl und Ausdruck',
+  ];
+
+  /// Kurzer Titel und ehrliche Begründung für ein Zahlenpaar.
+  static (String, String) compatibilityReason(int a, int b) {
+    final x = reduceMaster(a);
+    final y = reduceMaster(b);
+    final gx = _gruppe(x);
+    final gy = _gruppe(y);
+    return switch (compatibilityKind(a, b)) {
+      ZahlenNaehe.gleich => (
+          'Gleiche Zahl',
+          'Beide haben die $x. Ihr kennt dieselben Stärken und dieselben '
+              'blinden Flecken.',
+        ),
+      ZahlenNaehe.verwandt => (
+          'Ähnliche Zahl',
+          '$x und $y gehören in der Numerologie zur selben Gruppe: '
+              '${_gruppenNamen[gx!]}. Ihr tickt ähnlich, nur auf '
+              'verschiedene Art.',
+        ),
+      ZahlenNaehe.verschieden => (
+          'Ergänzend, manchmal herausfordernd',
+          gx == null || gy == null
+              ? 'Eine der Zahlen fehlt noch.'
+              : 'Die $x gehört zur Gruppe ${_gruppenNamen[gx]}, die $y zu '
+                  '${_gruppenNamen[gy]}. Was dem einen leicht fällt, bringt '
+                  'der andere mit. Das ergänzt sich, braucht aber Absprachen.',
+        ),
+    };
   }
 
   // ════════════════════════════════════════════════════════════════════

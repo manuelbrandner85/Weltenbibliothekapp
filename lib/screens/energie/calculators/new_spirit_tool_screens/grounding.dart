@@ -208,8 +208,8 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
                   ),
                   SizedBox(height: 8),
                   Text(
-                    'Tippe auf eine Übung. Du kannst sie gleich mit Uhr und '
-                    'Gong machen.',
+                    'Tippe auf eine Übung. Du wählst die Länge, dann führt '
+                    'dich die App Schritt für Schritt mit Uhr, Pause und Gong.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white70),
                   ),
@@ -267,8 +267,10 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
                     ),
                   ),
                   Text(
-                    exercise['duration']!,
-                    style: TextStyle(color: Colors.white54),
+                    exercise['name'] == 'Körper-Scan'
+                        ? 'Geführte Körperreise, 10 bis 30 Min'
+                        : _dauer(exercise),
+                    style: TextStyle(color: Colors.white60),
                   ),
                 ],
               ),
@@ -307,7 +309,10 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Dauer: ${exercise['duration']}',
+                exercise['name'] == 'Körper-Scan'
+                    ? 'Öffnet die geführte Körperreise mit Stimme.'
+                    : 'Dauer: ${_dauer(exercise)}, du wählst sie vor dem '
+                        'Start. Jeder Schritt hat seine eigene Zeit.',
                 style: TextStyle(
                   color: Colors.brown.shade300,
                   fontWeight: FontWeight.bold,
@@ -362,24 +367,31 @@ class _GroundingExercisesScreenState extends State<GroundingExercisesScreen> {
 
   void _startExercise(Map<String, String> exercise) {
     final name = exercise['name']!;
-    final words = groundingWords[name]!;
-    // "10-15 Min" starts with the shorter time.
-    final minutes =
-        int.parse(exercise['duration']!.split(RegExp('[- ]')).first);
+    // The one "Körperreise" of the app, with a voice and a length to choose.
+    if (name == 'Körper-Scan') {
+      final open = openSpiritTool;
+      if (open != null) {
+        open(context, 'Audio-Körperscan');
+        return;
+      }
+    }
+    final uebung = erdungUebung(name);
+    if (uebung == null) return;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SpiritPracticeScreen(
-          title: name,
-          steps: [PracticeStep(name, exercise['description']!, minutes * 60)],
-          closing: SpiritForYou(
-            meaning: words.meaning,
-            today: words.today,
-            question: words.question,
-            source: 'Erdung',
-          ),
+        builder: (_) => ErdungUebungScreen(
+          uebung: uebung,
+          beschreibung: exercise['description']!,
+          worte: groundingWords[name],
         ),
       ),
     );
+  }
+
+  /// Length on the card: the lengths you can choose.
+  String _dauer(Map<String, String> exercise) {
+    final u = erdungUebung(exercise['name']!);
+    return u == null ? exercise['duration']! : erdungDauerText(u);
   }
 
   Widget _buildWeatherCard() {

@@ -17,10 +17,31 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
     value: _card == null ? 0 : 1,
   );
 
+  /// Counts up when the day is kept, so the history loads again.
+  int _kept = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final card = _card;
+    if (card != null) unawaited(_keep(card));
+  }
+
   @override
   void dispose() {
     _flip.dispose();
     super.dispose();
+  }
+
+  /// One rule for all cards of the day: the day goes into the history with
+  /// question and note.
+  Future<void> _keep(TarotCard card) async {
+    try {
+      await Tageskarte.ziehe(TageskartenArt.tarot, karte: card.name);
+    } catch (_) {
+      // The card itself is kept by spiritDayCard.
+    }
+    if (mounted) setState(() => _kept++);
   }
 
   Future<void> _draw() async {
@@ -29,6 +50,7 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
     if (!mounted) return;
     setState(() => _card = card);
     _flip.forward();
+    unawaited(_keep(card));
   }
 
   void _showHistory() {
@@ -151,6 +173,8 @@ class _TarotDailyDrawScreenState extends State<TarotDailyDrawScreen>
               question: card.question,
             ),
           ],
+          const SizedBox(height: 20),
+          TageskartenVerlauf(art: TageskartenArt.tarot, neu: _kept),
         ],
       ),
     );

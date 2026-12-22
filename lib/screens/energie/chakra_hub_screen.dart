@@ -8,7 +8,6 @@ import '../../widgets/cinematic/wb_turntable.dart';
 import '../../widgets/animations/wb_animated_entrance.dart';
 import 'calculators/chakra_calculator_screen.dart';
 import 'chakra_scan_screen.dart';
-import 'chakra_history_screen.dart';
 import '../../data/chakra_program_7.dart';
 import '../../services/spirit_self.dart';
 import '../../widgets/lesson_series_screen.dart';
@@ -271,7 +270,9 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
           IconButton(
             icon: const Icon(Icons.history, color: Colors.white70),
             tooltip: 'Verlauf',
-            onPressed: () => _openScreen(const ChakraHistoryScreen()),
+            // One history: scans, daily values and journal together.
+            onPressed: () =>
+                _openScreen(const ChakraCalculatorScreen(initialTab: 2)),
           ),
         ],
       ),
@@ -427,9 +428,10 @@ class _ChakraHubScreenState extends State<ChakraHubScreen>
             index: 2,
             emoji: '📈',
             label: 'Verlauf',
-            subtitle: 'Bisherige Scans',
+            subtitle: 'Scans, Tageswerte und Tagebuch',
             color: const Color(0xFF3F54CB),
-            onTap: () => _openScreen(const ChakraHistoryScreen()),
+            onTap: () =>
+                _openScreen(const ChakraCalculatorScreen(initialTab: 2)),
           ),
           _QuickActionButton(
             index: 3,

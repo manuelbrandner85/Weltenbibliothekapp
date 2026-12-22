@@ -12,6 +12,7 @@ import '../../../data/heilkunde/traditionen.dart';
 import '../../../services/energie/ayurveda_ablage.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../utils/wb_toast.dart';
+import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/restriction_gate.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_tabs.dart';
@@ -164,6 +165,8 @@ class _AyurvedaScreenState extends State<AyurvedaScreen> {
           'Ergebnis, zeigt es eher, wie es dir gerade geht.',
           style: jlText,
         ),
+        const SizedBox(height: 12),
+        AyurvedaVerlauf(eintraege: _alle),
         const SizedBox(height: 8),
       ],
       for (final e in _alle)
@@ -378,6 +381,42 @@ class AyurvedaErgebnis extends StatelessWidget {
           question: 'Woran merkst du, dass dir etwas zu viel wird?',
           source: 'Ayurveda-Typ',
         ),
+        const SizedBox(height: 6),
+        RechenwegBox(
+          tool: 'Ayurveda-Typ',
+          ueberlieferung: 'ayurveda',
+          accent: jlGold,
+          schritte: [
+            RechenSchritt(
+              'Antworten',
+              [
+                for (final d in Dosha.values) '${d.label} ${e.punkte[d]}',
+              ].join(', '),
+              merken: false,
+              rechnung: 'Jede deiner ${e.summe} Antworten zählt für eine der '
+                  'drei Kräfte. Gezählt wird, wie oft du welche gewählt hast.',
+            ),
+            RechenSchritt(
+              'Anteile',
+              [
+                for (final d in Dosha.values) '${d.label} ${anteile[d]} %',
+              ].join(', '),
+              merken: false,
+              rechnung: [
+                for (final d in Dosha.values)
+                  '${e.punkte[d]} von ${e.summe} sind ${anteile[d]} %',
+              ].join(', '),
+            ),
+            RechenSchritt(
+              'Typ',
+              e.titel,
+              rechnung: 'Liegen zwei Kräfte höchstens 14 von 100 Teilen '
+                  'auseinander, zählen beide: Das ist ein Mischtyp. Liegen '
+                  'alle drei so nah, sind sie im Gleichgewicht. Sonst bestimmt '
+                  'die stärkste Kraft allein den Typ.',
+            ),
+          ],
+        ),
         const SizedBox(height: 8),
         const Text(
           'Das ist ein Bild aus einer alten Lehre und keine Diagnose. Mit '
@@ -388,4 +427,107 @@ class AyurvedaErgebnis extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The three shares over time, oldest on the left, as lines.
+class AyurvedaVerlauf extends StatelessWidget {
+  const AyurvedaVerlauf({super.key, required this.eintraege});
+
+  /// Newest first, as [AyurvedaAblage.alle] gives them.
+  final List<AyurvedaEintrag> eintraege;
+
+  static const farben = {
+    Dosha.vata: Color(0xFF9EC9F0),
+    Dosha.pitta: Color(0xFFF08A5D),
+    Dosha.kapha: Color(0xFF8FD19E),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final alt = eintraege.reversed.toList();
+    final erste = alt.first;
+    final letzte = alt.last;
+    return Semantics(
+      label: 'Verlauf deiner Ergebnisse: ${[
+        for (final d in Dosha.values)
+          '${d.label} von ${erste.ergebnis.anteile[d]} auf '
+              '${letzte.ergebnis.anteile[d]} Prozent',
+      ].join(', ')}',
+      excludeSemantics: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 150,
+            width: double.infinity,
+            child: CustomPaint(painter: _VerlaufMaler(alt)),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 16,
+            runSpacing: 4,
+            children: [
+              for (final d in Dosha.values)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(width: 14, height: 4, color: farben[d]),
+                    const SizedBox(width: 6),
+                    Text(
+                        '${d.label} ${erste.ergebnis.anteile[d]} → '
+                        '${letzte.ergebnis.anteile[d]} %',
+                        style: jlSub),
+                  ],
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VerlaufMaler extends CustomPainter {
+  _VerlaufMaler(this.alt);
+
+  /// Oldest first.
+  final List<AyurvedaEintrag> alt;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const oben = 8.0;
+    const unten = 8.0;
+    final hoehe = size.height - oben - unten;
+    final raster = Paint()
+      ..color = Colors.white12
+      ..strokeWidth = 1;
+    for (final p in [0, 50, 100]) {
+      final y = oben + hoehe * (1 - p / 100);
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), raster);
+    }
+    final n = alt.length;
+    double x(int i) => n == 1 ? size.width / 2 : size.width * i / (n - 1);
+    for (final d in Dosha.values) {
+      final pfad = Path();
+      final linie = Paint()
+        ..color = AyurvedaVerlauf.farben[d]!
+        ..strokeWidth = 2.5
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round;
+      final punkt = Paint()..color = AyurvedaVerlauf.farben[d]!;
+      for (var i = 0; i < n; i++) {
+        final y = oben + hoehe * (1 - alt[i].ergebnis.anteile[d]! / 100);
+        if (i == 0) {
+          pfad.moveTo(x(i), y);
+        } else {
+          pfad.lineTo(x(i), y);
+        }
+        canvas.drawCircle(Offset(x(i), y), 3.5, punkt);
+      }
+      canvas.drawPath(pfad, linie);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_VerlaufMaler old) => old.alt != alt;
 }

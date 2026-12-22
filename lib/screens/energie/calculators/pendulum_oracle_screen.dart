@@ -262,6 +262,33 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                 style:
                     TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
               ),
+              const SizedBox(height: 12),
+              // Said first and clearly: this pendulum is a random draw.
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: WBBoxDecoration(
+                  world: WBWorld.energie,
+                  color: _gold.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: _gold.withValues(alpha: 0.4)),
+                ),
+                child: const Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.info_outline, color: _gold, size: 20),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Gut zu wissen: Hier entscheidet der Zufall, nicht '
+                        'deine Hand. Achte darauf, wie du dich mit der Antwort '
+                        'fühlst. Wie ein echtes Pendel geht, steht ganz unten.',
+                        style: TextStyle(
+                            color: Colors.white, fontSize: 14, height: 1.5),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const SizedBox(height: 18),
               TextField(
                 controller: _questionCtrl,
@@ -393,11 +420,6 @@ class _PendulumOracleScreenState extends State<PendulumOracleScreen>
                   ),
               ],
               const SizedBox(height: 12),
-              const Text(
-                'Hier entscheidet der Zufall. Achte darauf, wie du dich mit '
-                'der Antwort fühlst.',
-                style: TextStyle(color: Colors.white70, fontSize: 14),
-              ),
               const _EchtesPendel(),
             ],
           ),

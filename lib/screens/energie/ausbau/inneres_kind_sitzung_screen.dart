@@ -7,6 +7,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/energie/fruehere_leben_ablage.dart';
 import '../../../services/energie/fruehere_leben_reise.dart';
+import '../../../services/eigene_worte.dart';
 import '../../../services/energie/inneres_kind_gespraech.dart';
 import '../../../utils/entwurf.dart';
 import '../../../widgets/energie/geburt_seite.dart';
@@ -224,16 +225,56 @@ class _SitzungScreenState extends State<SitzungScreen> {
             style: geburtKlein),
       ];
 
-  List<Widget> _ende(Sitzung s) => [
+  /// Free answers only: a chosen button is no own sentence.
+  List<String> get _eigeneAntworten => [
+        for (final a in _lauf.antworten)
+          if (widget.sitzung.fragen
+              .any((f) => f.id == a.id && f.wahl.isEmpty))
+            a.antwort
+      ];
+
+  List<Widget> _ende(Sitzung s) {
+    final zitat = eigenesZitat(_eigeneAntworten);
+    final gewaehlt = [
+      for (final a in _lauf.antworten)
+        if (a.antwort.isNotEmpty &&
+            widget.sitzung.fragen
+                .any((f) => f.id == a.id && f.wahl.isNotEmpty))
+          a.antwort
+    ];
+    return [
         const SizedBox(height: 4),
         TeilKarte(children: [
           const Text('Das heißt für dich', style: teilMarke),
           const SizedBox(height: 4),
+          if (zitat != null) ...[
+            Text('Du hast geschrieben: „$zitat“', style: geburtText),
+            const SizedBox(height: 8),
+          ],
+          if (gewaehlt.isNotEmpty) ...[
+            Text('Und du hast dich für „${gewaehlt.last}“ entschieden.',
+                style: geburtText),
+            const SizedBox(height: 8),
+          ],
           Text(s.bedeutet, style: geburtText),
           const SizedBox(height: 14),
           const Text('Das kannst du heute tun', style: teilMarke),
           const SizedBox(height: 4),
           Text(s.heute, style: geburtText),
+          if (zitat != null) ...[
+            const SizedBox(height: 8),
+            Text(
+                'Lies deinen Satz heute Abend noch einmal laut. Frag dich, '
+                'was das Kind in dir darauf antworten würde.',
+                style: geburtText),
+          ] else ...[
+            const SizedBox(height: 8),
+            const Text(
+                'Du hast diesmal nichts aufgeschrieben, das ist in Ordnung. '
+                'Wenn du magst, schreib heute einen einzigen Satz an dein '
+                'jüngeres Ich.',
+                style: geburtText),
+          ],
         ]),
         Wrap(spacing: 10, children: [
           FilledButton(
@@ -248,6 +289,7 @@ class _SitzungScreenState extends State<SitzungScreen> {
           ),
         ]),
       ];
+  }
 }
 
 /// Question and answer of a dialogue.

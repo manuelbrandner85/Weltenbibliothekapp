@@ -23,6 +23,7 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/wb_skeleton.dart';
 import '../../../widgets/welten/pages_bild.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
+import '../../energie/ausbau/sternenhimmel_screen.dart' show SternenhimmelScreen;
 import '../../shared/akten/akten_screen.dart';
 import '../vergessen/urhimmel_screen.dart';
 import 'planetenmuster_screen.dart';
@@ -1110,6 +1111,19 @@ class _NightSkyScreenState extends State<NightSkyScreen> {
               sub: 'Stonehenge, Gizeh, Göbekli Tepe mit Jahresregler',
               onTap: () => Navigator.push<void>(context,
                   MaterialPageRoute(builder: (_) => const UrhimmelScreen())),
+            ),
+          ),
+          WBLinkRow(
+            accent: _kCyan,
+            link: WBTodayLink(
+              icon: Icons.my_location,
+              label: 'Handy zum Himmel halten',
+              sub: 'Sternenhimmel live: Sterne und Sternbilder dort, wohin '
+                  'du zeigst',
+              onTap: () => Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => const SternenhimmelScreen())),
             ),
           ),
           if (_skyLoading && _planets.isEmpty)

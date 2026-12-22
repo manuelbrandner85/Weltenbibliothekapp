@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../../data/energie/fruehere_leben_bilder.dart';
 import '../../../data/energie/fruehere_leben_faelle.dart';
 import '../../../data/energie/fruehere_leben_wege.dart';
+import '../../../services/eigene_worte.dart';
 import '../../../services/energie/fruehere_leben_ablage.dart';
 import '../../../widgets/energie/geburt_seite.dart';
 import '../../../widgets/restriction_gate.dart';
@@ -24,7 +25,7 @@ const _felder = [
       zeilen: 1),
   NotizFeld('ort', 'Wo und wann war es?',
       'Landschaft, Haus, Jahreszeit, ungefähre Zeit'),
-  NotizFeld('person', 'Wer warst du dort?',
+  NotizFeld('person', 'Wer warst du in dem Bild?',
       'Kleidung, Hände, Alter, ein Name, falls einer kam'),
   NotizFeld('erlebt', 'Was hast du gesehen und gespürt?',
       'Schreib es so auf, wie es kam. Es muss nicht zusammenpassen.',
@@ -101,10 +102,11 @@ class _FruehereLebenScreenState extends State<FruehereLebenScreen> {
               'Alte Steintreppe, die zu einer Holztür hinabführt'),
           const SizedBox(height: 16),
           const Text(
-              'Hinduismus, Buddhismus und die Drusen lehren: Du warst schon '
-              'einmal hier. Diese Reise führt dich ruhig zu einem Bild davon. '
-              'Ob es Erinnerung ist oder ein Gleichnis deiner Seele, '
-              'entscheidest du.',
+              'Hinduismus, Buddhismus und die Drusen lehren, dass ein Mensch '
+              'schon einmal gelebt hat. Belegt ist das nicht. Diese Reise '
+              'führt dich ruhig zu einem inneren Bild. Ob du es als '
+              'Erinnerung, als Gleichnis deiner Seele oder als Fantasie '
+              'verstehst, entscheidest du.',
               style: geburtText),
           const SizedBox(height: 14),
           FilledButton.icon(
@@ -162,16 +164,35 @@ class _FruehereLebenScreenState extends State<FruehereLebenScreen> {
             AktenBildKarte(WBWorld.energie, foto),
           ],
           const WissenTitel('Das heißt für dich'),
+          if (_letzte(notizen) case (final feld, final zitat)) ...[
+            Text(
+                feld == 'heute'
+                    ? 'Nach deiner letzten Reise hast du geschrieben, was das '
+                        'mit heute zu tun hat: „$zitat“'
+                    : 'Aus deiner letzten Reise hast du mitgenommen: „$zitat“',
+                style: geburtText),
+            const SizedBox(height: 8),
+          ],
           const Text(
-              'Nimm die Bilder ernst, aber nicht wörtlich. Wichtig ist, was sie '
-              'in dir berühren. Triff wegen einer Rückführung keine großen '
-              'Entscheidungen und gib niemandem die Schuld für ein altes Leben.',
+              'Nimm die Bilder ernst, aber nicht wörtlich. Sie sind kein Beweis '
+              'für ein früheres Leben, wichtig ist, was sie in dir berühren. '
+              'Triff wegen einer Rückführung keine großen Entscheidungen und '
+              'gib niemandem die Schuld für ein altes Leben.',
               style: geburtText),
           const WissenTitel('Das kannst du heute tun'),
-          const Text(
-              'Such ein Land oder eine Zeit aus, die dich schon immer angezogen '
-              'hat. Schreib drei Sätze: Was zieht mich daran an? Lies sie in '
-              'einer Woche noch einmal.',
+          Text(
+              switch (_letzte(notizen)) {
+                ('heute', final zitat) =>
+                    'Achte heute darauf, wo dir das Gefühl aus „$zitat“ '
+                        'begegnet. Schreib abends einen Satz dazu.',
+                (_, final zitat) =>
+                    'Frag dich heute: Was in meinem jetzigen Leben passt zu '
+                        '„$zitat“? Schreib die Antwort in dein Tagebuch.',
+                null =>
+                  'Such ein Land oder eine Zeit aus, die dich schon immer '
+                      'angezogen hat. Schreib drei Sätze: Was zieht mich '
+                      'daran an? Lies sie in einer Woche noch einmal.',
+              },
               style: geburtText),
           const SizedBox(height: 14),
           const OffenHinweis('Dein Tagebuch liegt nur auf diesem Handy. Die '
@@ -179,6 +200,17 @@ class _FruehereLebenScreenState extends State<FruehereLebenScreen> {
         ],
       ),
     );
+  }
+
+  /// Field and own words of the newest note that has some, else null.
+  (String, String)? _letzte(List<ReiseNotiz>? notizen) {
+    if (notizen == null || notizen.isEmpty) return null;
+    final n = notizen.first;
+    for (final k in const ['heute', 'botschaft', 'erlebt']) {
+      final t = n.feld(k).trim();
+      if (t.isNotEmpty) return (k, kuerzeZitat(t, max: 140));
+    }
+    return null;
   }
 
   String _kurz(ReiseNotiz n) {

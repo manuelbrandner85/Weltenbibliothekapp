@@ -4,6 +4,7 @@ import 'package:weltenbibliothek/utils/entwurf.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/spirit_diary.dart';
+import '../../widgets/spirit_for_you.dart' show openSpiritTool;
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_material_surface.dart';
@@ -167,7 +168,10 @@ class _NoteSheetState extends State<_NoteSheet> {
 }
 
 class SpiritDiaryScreen extends StatefulWidget {
-  const SpiritDiaryScreen({super.key});
+  const SpiritDiaryScreen({super.key, this.laden});
+
+  /// Source of the entries; for pictures and tests.
+  final Future<SpiritDiaryLoad> Function()? laden;
 
   @override
   State<SpiritDiaryScreen> createState() => _SpiritDiaryScreenState();
@@ -176,7 +180,9 @@ class SpiritDiaryScreen extends StatefulWidget {
 class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
   List<SpiritDiaryEntry>? _entries;
   bool _failed = false;
+  bool _partly = false;
   String _query = '';
+  String? _tool;
 
   @override
   void initState() {
@@ -186,11 +192,15 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
 
   Future<void> _load() async {
     try {
-      final entries = await SpiritDiary.load();
+      final got = await (widget.laden ?? SpiritDiary.loadAll)();
       if (mounted) {
         setState(() {
-          _entries = entries;
+          _entries = got.entries;
+          _partly = got.missing.isNotEmpty;
           _failed = false;
+          if (_tool != null && got.entries.every((e) => e.tool != _tool)) {
+            _tool = null;
+          }
         });
       }
     } catch (e) {
@@ -232,19 +242,157 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
       ),
     );
     if (ok != true) return;
-    await e.delete();
+    try {
+      await e.delete();
+    } catch (err) {
+      debugPrint('Spirit-Tagebuch löschen: $err');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Das Löschen hat nicht geklappt. Versuch es noch '
+                'einmal.')));
+      }
+    }
     if (mounted) _load();
   }
+
+  /// Whole entry with its note and what can be done with it.
+  Future<void> _open(SpiritDiaryEntry e) async {
+    final open = openSpiritTool;
+    final tool = e.werkzeug;
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFF16121C),
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(sheet).height * 0.85),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${_weekday(e.when)}, ${_date(e.when)}, ${_time(e.when)} Uhr',
+                  style: const TextStyle(color: _inkSoft, fontSize: 14),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  e.tool,
+                  style: const TextStyle(
+                    color: _ink,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                if (e.text.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  PlainText(
+                    e.text,
+                    style:
+                        const TextStyle(color: _ink, fontSize: 16, height: 1.5),
+                  ),
+                ],
+                const SizedBox(height: 14),
+                const Text(
+                  'Deine Notiz',
+                  style: TextStyle(
+                    color: _gold,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                PlainText(
+                  e.note.isEmpty ? 'Noch keine Notiz.' : e.note,
+                  style: TextStyle(
+                    color: e.note.isEmpty ? _inkSoft : _ink,
+                    fontSize: 16,
+                    height: 1.5,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                if (!e.canDelete) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    'Dieser Eintrag gehört zum Werkzeug '
+                    '„${tool ?? e.tool}“ und bleibt dort gespeichert. Löschen '
+                    'kannst du ihn dort.',
+                    style: const TextStyle(
+                        color: _inkSoft, fontSize: 14, height: 1.45),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _sheetButton(sheet, Icons.edit_note,
+                        e.note.isEmpty ? 'Notiz schreiben' : 'Notiz ändern',
+                        'note'),
+                    if (tool != null && open != null)
+                      _sheetButton(
+                          sheet, Icons.open_in_new, 'Werkzeug öffnen', 'tool'),
+                    if (e.canDelete)
+                      _sheetButton(
+                          sheet, Icons.delete_outline, 'Löschen', 'delete'),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    switch (action) {
+      case 'note':
+        await _edit(e);
+      case 'tool':
+        if (tool != null && open != null) {
+          open(context, tool);
+        }
+      case 'delete':
+        await _delete(e);
+    }
+  }
+
+  Widget _sheetButton(
+          BuildContext sheet, IconData icon, String label, String action) =>
+      OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: _ink,
+          minimumSize: const Size(0, 48),
+          side: const BorderSide(color: Color(0x55BB85FF)),
+        ),
+        onPressed: () => Navigator.pop(sheet, action),
+        icon: Icon(icon, size: 19, color: _gold),
+        label: Text(label),
+      );
 
   static String _date(DateTime d) =>
       '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
 
+  static String _time(DateTime d) =>
+      '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+
+  static String _weekday(DateTime d) => const [
+        'Montag',
+        'Dienstag',
+        'Mittwoch',
+        'Donnerstag',
+        'Freitag',
+        'Samstag',
+        'Sonntag',
+      ][d.weekday - 1];
+
   @override
   Widget build(BuildContext context) {
     final all = _entries;
-    final shown = _query.trim().isEmpty
-        ? all
-        : all?.where((e) => e.matches(_query.trim())).toList();
+    final shown =
+        all == null ? null : spiritDiaryFilter(all, tool: _tool, query: _query);
     return WBScaffold(
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF0C0A10),
@@ -274,6 +422,29 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
               ),
             ),
           ),
+          if (all != null && all.isNotEmpty) _filters(all),
+          if (_partly)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+              child: Row(
+                children: [
+                  const Icon(Icons.info_outline, color: _inkSoft, size: 18),
+                  const SizedBox(width: 8),
+                  const Expanded(
+                    child: Text(
+                      'Ein Teil konnte nicht geladen werden. Der Rest ist da.',
+                      style: TextStyle(color: _inkSoft, fontSize: 14),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _load,
+                    style: TextButton.styleFrom(
+                        foregroundColor: _gold, minimumSize: const Size(0, 44)),
+                    child: const Text('Neu laden'),
+                  ),
+                ],
+              ),
+            ),
           Expanded(
             child: shown == null
                 ? _failed
@@ -306,7 +477,9 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
                                     color: _ink, fontSize: 16, height: 1.45),
                               ),
                             )
-                          : _card(shown[i]),
+                          : _card(shown[i],
+                              newDay: i == 0 ||
+                                  !_sameDay(shown[i - 1].when, shown[i].when)),
                     ),
                   ),
           ),
@@ -315,67 +488,144 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
     );
   }
 
-  Widget _card(SpiritDiaryEntry e) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: WBPressable(
-        onTap: () => _edit(e),
-        child: WBMaterialSurface(
-          WBMaterial.slatePanel,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 12, 6, 14),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${_date(e.when)}  ${e.tool}',
-                        style: const TextStyle(
-                          color: _gold,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      if (e.text.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: PlainText(
-                            e.text,
-                            maxLines: 5,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: _ink, fontSize: 16, height: 1.4),
-                          ),
-                        ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: PlainText(
-                          e.note.isEmpty ? 'Notiz schreiben' : e.note,
-                          style: TextStyle(
-                            color: e.note.isEmpty ? _inkSoft : _ink,
-                            fontSize: 16,
-                            height: 1.4,
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+  static bool _sameDay(DateTime a, DateTime b) =>
+      a.year == b.year && a.month == b.month && a.day == b.day;
+
+  Widget _filters(List<SpiritDiaryEntry> all) {
+    final tools = spiritDiaryTools(all);
+    Widget chip(String label, int count, String? tool) {
+      final selected = _tool == tool;
+      return Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: WBPressable(
+          selected: selected,
+          onTap: () => setState(() => _tool = tool),
+          child: WBMaterialSurface(
+            selected ? WBMaterial.amethystChip : WBMaterial.slateChip,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Text.rich(
+                TextSpan(
+                  text: label,
+                  children: [
+                    TextSpan(
+                      text: '  $count',
+                      style: const TextStyle(color: _inkSoft, fontSize: 14),
+                    ),
+                  ],
                 ),
-                IconButton(
-                  tooltip: 'Löschen',
-                  icon: const Icon(Icons.delete_outline,
-                      color: _inkSoft, size: 20),
-                  onPressed: () => _delete(e),
+                style: TextStyle(
+                  color: _ink,
+                  fontSize: 14,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                 ),
-              ],
+              ),
             ),
           ),
         ),
+      );
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
+      child: Row(
+        children: [
+          chip('Alle', all.length, null),
+          for (final t in tools) chip(t.key, t.value, t.key),
+        ],
       ),
+    );
+  }
+
+  Widget _card(SpiritDiaryEntry e, {bool newDay = false}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (newDay)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 10, 4, 8),
+            child: Text(
+              '${_weekday(e.when)}, ${_date(e.when)}',
+              style: const TextStyle(
+                color: _inkSoft,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: WBPressable(
+            onTap: () => _open(e),
+            label: '${e.tool}, ${_date(e.when)}',
+            child: WBMaterialSurface(
+              WBMaterial.slatePanel,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(18, 12, 6, 14),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${_time(e.when)}  ${e.tool}',
+                            style: const TextStyle(
+                              color: _gold,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          if (e.text.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: PlainText(
+                                e.text,
+                                maxLines: 5,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    color: _ink, fontSize: 16, height: 1.4),
+                              ),
+                            ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: PlainText(
+                              e.note.isEmpty ? 'Notiz schreiben' : e.note,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: e.note.isEmpty ? _inkSoft : _ink,
+                                fontSize: 16,
+                                height: 1.4,
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (e.canDelete)
+                      IconButton(
+                        tooltip: 'Löschen',
+                        icon: const Icon(Icons.delete_outline,
+                            color: _inkSoft, size: 20),
+                        onPressed: () => _delete(e),
+                      )
+                    else
+                      const Padding(
+                        padding: EdgeInsets.fromLTRB(8, 2, 10, 0),
+                        child: Icon(Icons.chevron_right,
+                            color: _inkSoft, size: 20),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -11,6 +11,7 @@ import '../../../services/energie/reiki_ablage.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../widgets/spirit/stimmung_check.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_ambient.dart';
 import '../../../widgets/wb/wb_tabs.dart';
@@ -64,9 +65,17 @@ class _ReikiScreenState extends State<ReikiScreen> {
     setState(() => _bilanz = UebungsBilanz.aus(alle, DateTime.now()));
   }
 
+  int? _vorher;
+
   Future<void> _fertig(int sekunden) async {
     final art = '${_selbst ? 'Für mich' : 'Für jemand anderen'}, '
         '${_bereich.label}';
+    if (mounted) {
+      await praxisAbschliessen(context,
+          werkzeug: 'Reiki und Handauflegen',
+          sekunden: sekunden,
+          vorher: _vorher);
+    }
     final ok = await UebungsProtokoll.reiki.merke(art, sekunden);
     if (!mounted) return;
     if (!ok && sekunden >= UebungsProtokoll.mindestSekunden) {
@@ -75,7 +84,9 @@ class _ReikiScreenState extends State<ReikiScreen> {
     await _lade();
   }
 
-  void _starte() {
+  Future<void> _starte() async {
+    _vorher = await frageStimmung(context, vorher: true);
+    if (!mounted) return;
     final schritte =
         reikiSchritte(bereich: _bereich, minuten: _minuten, selbst: _selbst);
     unawaited(Navigator.push<void>(

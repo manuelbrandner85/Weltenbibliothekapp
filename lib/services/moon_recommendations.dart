@@ -8,6 +8,7 @@
 library;
 
 import 'moon_calculator.dart';
+import 'spirit_calculations/sterne_mond.dart' show imZeichen;
 
 /// Eine einzelne Tages-Empfehlung.
 class MoonDailyTip {
@@ -36,7 +37,7 @@ const Map<int, List<MoonDailyTip>> _signTips = {
         emoji: '💪',
         topic: 'Gesundheit',
         text:
-            'Mond im Widder: Kopfzone sensibel. Achte auf Kopfhaut, Augen und Zähne, vermeide anstrengende Operationen am Kopf.'),
+            'Mond im Widder: Nach der alten Mondregel gilt die Kopfzone als empfindlich. Gönn Kopfhaut und Augen etwas Ruhe. Termine für Eingriffe richten sich immer nach ärztlichem Rat, nicht nach dem Mond.'),
     MoonDailyTip(
         emoji: '🌱',
         topic: 'Garten',
@@ -207,7 +208,7 @@ const Map<int, List<MoonDailyTip>> _signTips = {
         emoji: '🦴',
         topic: 'Gesundheit',
         text:
-            'Mond im Steinbock: Knochen, Knie, Zähne, Haut. Kalzium-Zufuhr, Hautpflege. Bei abnehmendem Mond ideal für Zahnarzt.'),
+            'Mond im Steinbock: Nach der alten Mondregel stehen Knochen, Knie, Zähne und Haut im Blick. Gönn deiner Haut etwas Pflege. Zahnarzttermine legst du nach Bedarf und ärztlichem Rat fest, nicht nach dem Mond.'),
     MoonDailyTip(
         emoji: '🥔',
         topic: 'Garten',
@@ -323,7 +324,7 @@ const Map<String, List<MoonDailyTip>> _phaseTips = {
         emoji: '⚠️',
         topic: 'Vermeiden',
         text:
-            'Schlaf kann gestört sein. Keine schwerwiegenden OPs oder großen Entscheidungen in Streit-Situationen.',
+            'Viele schlafen um Vollmond unruhiger. Triff große Entscheidungen nicht mitten im Streit. Operationstermine richten sich nach ärztlichem Rat, nicht nach dem Mond.',
         positive: false),
     MoonDailyTip(
         emoji: '💎',
@@ -391,16 +392,17 @@ List<MoonDailyTip> getDailyMoonTips(MoonSnapshot snapshot) {
 String buildMoonHeadline(MoonSnapshot s) {
   final waxWan = s.isWaxing ? 'Zunehmender' : 'Abnehmender';
   // Bei den markanten Phasen (Neumond / Vollmond / Viertel) nicht generisch "Zunehmender/Abnehmender"
+  final im = imZeichen(s.moonSignIndex);
   switch (s.phaseKey) {
     case 'new_moon':
-      return 'Neumond im ${s.moonSignName}';
+      return 'Neumond $im';
     case 'full_moon':
-      return 'Vollmond im ${s.moonSignName}';
+      return 'Vollmond $im';
     case 'first_quarter':
-      return 'Erstes Viertel – Mond im ${s.moonSignName}';
+      return 'Erstes Viertel – Mond $im';
     case 'last_quarter':
-      return 'Letztes Viertel – Mond im ${s.moonSignName}';
+      return 'Letztes Viertel – Mond $im';
     default:
-      return '$waxWan Mond im ${s.moonSignName}';
+      return '$waxWan Mond $im';
   }
 }

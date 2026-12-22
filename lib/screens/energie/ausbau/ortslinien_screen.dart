@@ -280,6 +280,7 @@ class _OrtslinienScreenState extends State<OrtslinienScreen> {
             style: geburtText),
       for (final o in _orte)
         _ortZeile(o, _kurz(o), onWeg: () => unawaited(_entfernen(o))),
+      ..._vergleich(),
       const SizedBox(height: 6),
       OutlinedButton.icon(
         style: ausbauLeise,
@@ -287,6 +288,44 @@ class _OrtslinienScreenState extends State<OrtslinienScreen> {
         icon: const Icon(Icons.add, size: 20),
         label: const Text('Ort hinzufügen'),
       ),
+    ];
+  }
+
+  /// Your places side by side: which one lies closest to one of your lines.
+  List<Widget> _vergleich() {
+    if (_orte.length < 2) return const [];
+    final reihe = [
+      for (final o in _orte)
+        if (naheLinien(_linien, o.lat, o.lng) case final nah
+            when nah.isNotEmpty)
+          (o, nah.first),
+    ]..sort((a, b) => a.$2.km.compareTo(b.$2.km));
+    final ohne = _orte.length - reihe.length;
+    return [
+      const SizedBox(height: 10),
+      const Text('Deine Orte im Vergleich', style: ausbauStark),
+      const Text('Entfernung in Luftlinie', style: geburtKlein),
+      const SizedBox(height: 6),
+      if (reihe.isEmpty)
+        const Text('Keiner deiner Orte liegt nahe an einer deiner Linien.',
+            style: geburtText)
+      else ...[
+        Text(
+            'Am nächsten an einer Linie liegt ${reihe.first.$1.name}: '
+            '${reihe.first.$2.linie.name}, '
+            '${entfernungText(reihe.first.$2.km)}.',
+            style: geburtText),
+        for (final (o, n) in reihe.skip(1))
+          Text('${o.name}: ${n.linie.name}, ${entfernungText(n.km)}',
+              style: geburtKlein),
+      ],
+      if (ohne > 0 && reihe.isNotEmpty)
+        Text(
+            ohne == 1
+                ? 'Ein Ort liegt an keiner Linie.'
+                : '$ohne Orte liegen an keiner Linie.',
+            style: geburtKlein),
+      const SizedBox(height: 8),
     ];
   }
 

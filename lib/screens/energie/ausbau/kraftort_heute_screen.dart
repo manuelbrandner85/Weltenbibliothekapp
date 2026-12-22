@@ -9,6 +9,7 @@ import '../../../services/energie/kraftort_heute_wahl.dart';
 import '../../../services/energie/ortslinien_rechnung.dart' show entfernungKm;
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/energie/geburt_seite.dart';
+import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/karten/karten_foto.dart';
 import '../../../widgets/karten/karten_welten.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
@@ -36,6 +37,10 @@ class _KraftortHeuteScreenState extends State<KraftortHeuteScreen> {
   List<NaherKraftort> _nahe = const [];
   List<KraftortBesuch> _besuche = const [];
   List<EigenerKraftort> _eigene = const [];
+
+  /// A second place to compare with, e.g. the place of work or a holiday.
+  /// It is not stored.
+  MeinOrt? _zweiter;
 
   @override
   void initState() {
@@ -71,6 +76,67 @@ class _KraftortHeuteScreenState extends State<KraftortHeuteScreen> {
   Future<void> _waehlen() async {
     final neu = await ortWaehlen(context);
     if (neu != null && mounted) setState(() => _setzen(neu));
+  }
+
+  Future<void> _vergleichen() async {
+    final ort = await ortWaehlen(context,
+        merken: false,
+        wozu: 'Welchen zweiten Ort möchtest du vergleichen? Er wird nicht '
+            'gespeichert.');
+    if (ort != null && mounted) setState(() => _zweiter = ort);
+  }
+
+  List<Widget> _vergleich(MeinOrt ort) {
+    final zweiter = _zweiter;
+    if (zweiter == null) {
+      return [
+        const SizedBox(height: 12),
+        TextButton.icon(
+          style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: _vergleichen,
+          icon: const Icon(Icons.compare_arrows, size: 20),
+          label: const Text('Mit einem zweiten Ort vergleichen'),
+        ),
+      ];
+    }
+    final hier = _nahe.isEmpty ? null : _nahe.first;
+    final dortListe = naheKraftorte(energieOrte, zweiter.lat, zweiter.lng);
+    final dort = dortListe.isEmpty ? null : dortListe.first;
+    final abstand = entfernungKm(ort.lat, ort.lng, zweiter.lat, zweiter.lng);
+    String zeile(MeinOrt o, NaherKraftort? n) => n == null
+        ? '${o.name}: kein Ort auf der Karte'
+        : '${o.name}: ${n.ort.name}, ${kraftortWeg(n.km)} entfernt';
+    return [
+      const SizedBox(height: 20),
+      const Text('Zwei Orte im Vergleich', style: ausbauStark),
+      const Text('Entfernung in Luftlinie', style: geburtKlein),
+      const SizedBox(height: 8),
+      Text(zeile(ort, hier), style: geburtText),
+      const SizedBox(height: 4),
+      Text(zeile(zweiter, dort), style: geburtText),
+      const SizedBox(height: 4),
+      Text('Zwischen beiden Orten liegen ${kraftortWeg(abstand)}.',
+          style: geburtKlein),
+      if (dort != null)
+        TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: () => unawaited(
+              _oeffnen(KraftortOrtScreen(ort: dort.ort, km: dort.km))),
+          child: Text('${dort.ort.name} ansehen'),
+        ),
+      Row(children: [
+        TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: _vergleichen,
+          child: const Text('Anderen Ort wählen'),
+        ),
+        TextButton(
+          style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: () => setState(() => _zweiter = null),
+          child: const Text('Vergleich schließen'),
+        ),
+      ]),
+    ];
   }
 
   Future<void> _oeffnen(Widget seite) async {
@@ -180,6 +246,19 @@ class _KraftortHeuteScreenState extends State<KraftortHeuteScreen> {
       const Text('Entfernung in Luftlinie', style: geburtKlein),
       const SizedBox(height: 8),
       for (final n in _nahe) _zeile(n),
+      ..._vergleich(ort),
+      if (vorschlag != null) ...[
+        const SizedBox(height: 16),
+        SpiritForYou(
+          meaning: '${vorschlag.ort.name} ist heute dein Vorschlag. Ob ein '
+              'Ort dir guttut, spürst nur du selbst.',
+          today: 'Übung dort: ${kraftortUebung(vorschlag.ort.category).titel}. '
+              'Wenn der Weg zu weit ist, tut es auch ein stiller Platz in '
+              'deiner Nähe.',
+          question: 'Wo in deiner Nähe wirst du ruhig?',
+          source: 'Kraftort in deiner Nähe',
+        ),
+      ],
     ];
   }
 

@@ -5,6 +5,10 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/hermetic_laws.dart';
+import '../../../models/energie_profile.dart';
+import '../../../services/spirit_calculations/numerology_engine.dart';
+import '../../../services/storage_service.dart';
+import 'lernreihen_index_screen.dart';
 import '../../../widgets/energie/rechenweg_box.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_panel.dart';
@@ -52,6 +56,26 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
 
     _tabCtrl = TabController(length: 5, vsync: this);
     _loadDone();
+    _loadProfile();
+  }
+
+  EnergieProfile? _profil;
+
+  Future<void> _loadProfile() async {
+    try {
+      final p = (await StorageService().loadEnergieProfile())?.forCalculation;
+      if (mounted) setState(() => _profil = p);
+    } catch (_) {
+      // No profile: the screen falls back to the law of the calendar day.
+    }
+  }
+
+  /// Personal law: the personal day (1 to 9) counted through the seven laws.
+  /// Day 8 and 9 start again at law 1 and 2. This order is the app's own
+  /// choice, the Kybalion gives no such rule.
+  HermeticLaw _gesetzFuer(DateTime geburt, DateTime heute) {
+    final tag = NumerologyEngine.calculatePersonalDay(geburt, heute);
+    return hermeticLaws[(tag - 1) % hermeticLaws.length];
   }
 
   @override
@@ -63,22 +87,69 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
     super.dispose();
   }
 
+  /// Old key: only the last day. Still written, so older versions keep
+  /// working, and read once to seed the history.
   static const _doneKey = 'hermetic_law_done';
+  static const _verlaufKey = 'hermetic_law_done_verlauf_v1';
   String? _doneOn;
+  List<String> _verlauf = [];
 
   String get _today => DateTime.now().toIso8601String().substring(0, 10);
 
   Future<void> _loadDone() async {
     final prefs = await SharedPreferences.getInstance();
-    if (mounted) setState(() => _doneOn = prefs.getString(_doneKey));
+    final alt = prefs.getString(_doneKey);
+    final verlauf = {
+      ...?prefs.getStringList(_verlaufKey),
+      if (alt != null) alt,
+    }.toList()
+      ..sort((a, b) => b.compareTo(a));
+    if (mounted) {
+      setState(() {
+        _doneOn = alt;
+        _verlauf = verlauf;
+      });
+    }
   }
 
   Future<void> _toggleDone(bool done) async {
-    setState(() => _doneOn = done ? _today : null);
-    final prefs = await SharedPreferences.getInstance();
-    done
-        ? await prefs.setString(_doneKey, _today)
-        : await prefs.remove(_doneKey);
+    final verlauf = {..._verlauf}..remove(_today);
+    if (done) verlauf.add(_today);
+    final liste = verlauf.toList()..sort((a, b) => b.compareTo(a));
+    setState(() {
+      _doneOn = done ? _today : null;
+      _verlauf = liste;
+    });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      done
+          ? await prefs.setString(_doneKey, _today)
+          : await prefs.remove(_doneKey);
+      // Keep one year at most.
+      await prefs.setStringList(_verlaufKey, liste.take(366).toList());
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Konnte nicht gespeichert werden. Versuch es noch einmal.')));
+    }
+  }
+
+  /// Done days among the last seven, today included.
+  int get _letzteSieben {
+    final heute = DateTime.now();
+    var n = 0;
+    for (var i = 0; i < 7; i++) {
+      final d = DateTime(heute.year, heute.month, heute.day - i)
+          .toIso8601String()
+          .substring(0, 10);
+      if (_verlauf.contains(d)) n++;
+    }
+    return n;
+  }
+
+  String _deutsch(String iso) {
+    final d = DateTime.tryParse(iso);
+    return d == null ? iso : '${d.day}.${d.month}.${d.year}';
   }
 
   void _toggleMeditation() {
@@ -185,7 +256,11 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
       );
 
   Widget _buildTodayTab() {
-    final law = hermeticLawOfTheDay(DateTime.now());
+    final now = DateTime.now();
+    final profil = _profil;
+    final law = profil == null
+        ? hermeticLawOfTheDay(now)
+        : _gesetzFuer(profil.birthDate, now);
     const text = TextStyle(color: Colors.white70, fontSize: 16, height: 1.5);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
@@ -195,8 +270,12 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Gesetz des Tages',
-                  style: TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
+              Text(
+                  profil == null
+                      ? 'Gesetz des Tages'
+                      : 'Dein Gesetz für heute',
+                  style:
+                      const TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
               const SizedBox(height: 4),
               Text(law.name,
                   style: const TextStyle(
@@ -207,12 +286,47 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
               Text(law.summary, style: text),
               const SizedBox(height: 12),
               Text(law.practice, style: text),
+              if (profil == null) ...[
+                const SizedBox(height: 12),
+                const Text(
+                    'Mit einem Geburtsdatum im Energie-Profil bekommst du hier '
+                    'dein eigenes Gesetz für heute.',
+                    style: TextStyle(color: Colors.white60, fontSize: 14)),
+              ],
             ],
           ),
         ),
         const SizedBox(height: 12),
         Builder(builder: (_) {
-          final now = DateTime.now();
+          if (profil != null) {
+            final tag =
+                NumerologyEngine.calculatePersonalDay(profil.birthDate, now);
+            final stelle = (tag - 1) % hermeticLaws.length + 1;
+            return RechenwegBox(
+              tool: 'Hermetik',
+              ueberlieferung: 'hermetik',
+              accent: const Color(0xFFBB85FF),
+              schritte: [
+                RechenSchritt('Dein persönlicher Tag', '$tag',
+                    rechnung: persoenlicherTagWeg(profil.birthDate, now)),
+                RechenSchritt('Dein Gesetz', law.name,
+                    rechnung: tag <= hermeticLaws.length
+                        ? 'Die sieben Gesetze werden der Reihe nach '
+                            'gezählt. Tag $tag ist Gesetz $stelle.'
+                        : 'Es gibt sieben Gesetze. Nach dem siebten geht '
+                            'es wieder von vorn los: Tag $tag ist Gesetz '
+                            '$stelle.',
+                    merken: false),
+                const RechenSchritt('Woher die Zuordnung kommt',
+                    'Regel dieser App',
+                    rechnung: 'Das Kybalion von 1908 nennt die sieben '
+                        'Gesetze, aber keine Rechnung, welches an welchem '
+                        'Tag gilt. Diese Zählung über den persönlichen Tag '
+                        'der Numerologie hat die App festgelegt.',
+                    merken: false),
+              ],
+            );
+          }
           final days = DateTime.utc(now.year, now.month, now.day)
               .difference(DateTime.utc(2024))
               .inDays;
@@ -244,12 +358,45 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
         WBPanel(
           world: WBWorld.energie,
           padding: EdgeInsets.zero,
-          child: CheckboxListTile(
-            value: _doneOn == _today,
-            onChanged: (v) => _toggleDone(v ?? false),
-            title: const Text('Aufgabe heute erledigt',
-                style: TextStyle(color: Colors.white, fontSize: 16)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CheckboxListTile(
+                value: _doneOn == _today,
+                onChanged: (v) => _toggleDone(v ?? false),
+                title: const Text('Aufgabe heute erledigt',
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
+              ),
+              if (_verlauf.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                  child: Text(
+                    'In den letzten 7 Tagen: $_letzteSieben von 7 erledigt. '
+                    'Zuletzt: ${_verlauf.take(5).map(_deutsch).join(', ')}.',
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 14, height: 1.4),
+                  ),
+                ),
+            ],
           ),
+        ),
+        const SizedBox(height: 12),
+        TextButton.icon(
+          style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: () async {
+            // The hermetic series directly; the list of all series if it
+            // is missing.
+            final offen = await oeffneLernreihe(context, Lernreihe.hermetik);
+            if (!offen && context.mounted) {
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                    builder: (_) => const LernreihenIndexScreen()),
+              );
+            }
+          },
+          icon: const Icon(Icons.school_rounded),
+          label: const Text('Lernreihe: die 7 Gesetze Schritt für Schritt'),
         ),
       ],
     );

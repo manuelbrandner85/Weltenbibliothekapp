@@ -81,6 +81,23 @@ class _RechenwegBoxState extends State<RechenwegBox> {
     }
   }
 
+  /// "Lebenszahl 5" or "3 Schritte", shown while the box is closed.
+  String get _summary {
+    final shown = [
+      for (final s in widget.schritte)
+        if (s.merken) s,
+    ];
+    final first = shown.isNotEmpty
+        ? shown.first
+        : widget.schritte.isNotEmpty
+            ? widget.schritte.first
+            : null;
+    if (first == null) return 'Woher das Ergebnis kommt';
+    final n = widget.schritte.length;
+    final steps = n == 1 ? '1 Schritt' : '$n Schritte';
+    return '${first.label}: ${first.wert} · $steps zum Nachrechnen';
+  }
+
   @override
   Widget build(BuildContext context) {
     final u = ueberlieferungen[widget.ueberlieferung];
@@ -93,7 +110,7 @@ class _RechenwegBoxState extends State<RechenwegBox> {
       decoration: BoxDecoration(
         color: const Color(0xFF15161A),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+        border: Border.all(color: accent.withValues(alpha: 0.35)),
       ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -101,37 +118,96 @@ class _RechenwegBoxState extends State<RechenwegBox> {
         child: Material(
           type: MaterialType.transparency,
           child: ExpansionTile(
-            tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+            tilePadding: const EdgeInsets.fromLTRB(14, 4, 10, 4),
             childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
             iconColor: accent,
-            collapsedIconColor: Colors.white54,
+            collapsedIconColor: accent,
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
             title: Row(children: [
-              Icon(Icons.calculate_outlined, size: 18, color: accent),
-              const SizedBox(width: 8),
-              const Expanded(
-                child: Text('Rechenweg und Überlieferung',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600)),
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.14),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.calculate_outlined, size: 19, color: accent),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('Rechenweg und Überlieferung',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 2),
+                    Text(
+                      _summary,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          const TextStyle(color: Colors.white60, fontSize: 13),
+                    ),
+                  ],
+                ),
               ),
             ]),
             children: [
-              for (final s in widget.schritte)
+              for (final (i, s) in widget.schritte.indexed)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Column(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('${s.label}: ${s.wert}',
-                          style: head.copyWith(color: accent)),
-                      if (s.rechnung.isNotEmpty) Text(s.rechnung, style: body),
+                      Container(
+                        width: 24,
+                        height: 24,
+                        alignment: Alignment.center,
+                        margin: const EdgeInsets.only(top: 1, right: 10),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: accent.withValues(alpha: 0.6)),
+                        ),
+                        child: Text('${i + 1}',
+                            style: TextStyle(
+                                color: accent,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600)),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text.rich(
+                              TextSpan(
+                                text: '${s.label}: ',
+                                children: [
+                                  TextSpan(
+                                    text: s.wert,
+                                    style: TextStyle(color: accent),
+                                  ),
+                                ],
+                              ),
+                              style: head,
+                            ),
+                            if (s.rechnung.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Text(s.rechnung, style: body),
+                              ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ),
               if (u != null) ...[
-                const SizedBox(height: 4),
+                Divider(color: Colors.white.withValues(alpha: 0.08), height: 20),
                 const Text('Was die Überlieferung sagt', style: head),
                 const SizedBox(height: 4),
                 Text(u.tradition, style: body),
@@ -146,12 +222,13 @@ class _RechenwegBoxState extends State<RechenwegBox> {
                 QuelleLink(u.quelle, u.url),
               ],
               const SizedBox(height: 4),
-              const Text(
-                'Dieses Ergebnis steht jetzt auch in „Deine Muster“, gespeichert '
-                'nur auf diesem Handy. In den Götter-Dialog geht es nur, wenn '
-                'du das dort erlaubst.',
-                style: TextStyle(color: Colors.white60, fontSize: 13),
-              ),
+              if (widget.merken)
+                const Text(
+                  'Dieses Ergebnis steht jetzt auch in „Deine Muster“, '
+                  'gespeichert nur auf diesem Handy. In den Götter-Dialog geht '
+                  'es nur, wenn du das dort erlaubst.',
+                  style: TextStyle(color: Colors.white60, fontSize: 13),
+                ),
             ],
           ),
         ),

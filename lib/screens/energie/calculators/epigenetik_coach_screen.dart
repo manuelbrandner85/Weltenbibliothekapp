@@ -23,7 +23,10 @@ import '../../../widgets/restriction_gate.dart';
 import 'package:weltenbibliothek/utils/link_helfer.dart';
 
 class EpigenetikCoachScreen extends StatefulWidget {
-  const EpigenetikCoachScreen({super.key});
+  const EpigenetikCoachScreen({super.key, this.eingebettet = false});
+
+  /// Shown as a tab of "Fortschritt", without its own bar.
+  final bool eingebettet;
 
   @override
   State<EpigenetikCoachScreen> createState() => _EpigenetikCoachScreenState();
@@ -230,23 +233,14 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
   @override
   Widget build(BuildContext context) => RestrictionGate(
         scope: 'spirit_tools',
-        page: true,
+        page: !widget.eingebettet,
         child: _openPage(context),
       );
 
   Widget _openPage(BuildContext context) {
     final progress =
         _practices.isEmpty ? 0.0 : _doneToday.length / _practices.length;
-    return WBScaffold(
-      world: WBWorld.energie,
-      backgroundColor: _bg,
-      appBar: AppBar(
-        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
-        backgroundColor: _accent,
-        title: const Text('Epigenetik-Coach',
-            maxLines: 1, overflow: TextOverflow.ellipsis),
-      ),
-      body: _loading
+    final body = _loading
           ? const WBLoading(world: WBWorld.energie)
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
@@ -259,7 +253,18 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
                 const SizedBox(height: 20),
                 for (final p in _practices) _buildPracticeCard(p),
               ],
-            ),
+            );
+    if (widget.eingebettet) return body;
+    return WBScaffold(
+      world: WBWorld.energie,
+      backgroundColor: _bg,
+      appBar: AppBar(
+        flexibleSpace: const WBAppBarWall(world: WBWorld.energie),
+        backgroundColor: _accent,
+        title: const Text('Epigenetik-Coach',
+            maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
+      body: body,
     );
   }
 

@@ -6,15 +6,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/enneagramm.dart';
+import '../../services/enneagramm_verlauf.dart';
 import '../../services/selbst_ergebnisse.dart';
 import '../../services/spirit_diary.dart';
 import '../../theme/wb_cinematic_tokens.dart';
 import '../../widgets/cinematic/wb_glass_app_bar.dart';
+import '../../widgets/energie/rechenweg_box.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_panel.dart';
 import '../../widgets/welten/wissen_bausteine.dart';
 import '../../widgets/restriction_gate.dart';
+import 'enneagramm_grafik.dart';
 
 const _gold = Color(0xFFEBBE3A);
 const _text = TextStyle(color: Colors.white, fontSize: 16, height: 1.5);
@@ -34,6 +37,10 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
   final _scroll = ScrollController();
   int _seite = 0;
   EnneagrammErgebnis? _ergebnis;
+
+  /// Points of the run shown, and of the run before it.
+  EnneagrammDurchgang? _jetzt;
+  EnneagrammDurchgang? _vorher;
 
   @override
   void initState() {
@@ -68,8 +75,15 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
       return;
     }
     final e = await ladeEnneagramm();
+    final verlauf = await EnneagrammVerlauf.laden();
     if (mounted && e != null && _antworten.isEmpty) {
-      setState(() => _ergebnis = e);
+      setState(() {
+        _ergebnis = e;
+        if (verlauf.isNotEmpty) {
+          _jetzt = verlauf.last;
+          _vorher = verlauf.length > 1 ? verlauf[verlauf.length - 2] : null;
+        }
+      });
     }
   }
 
@@ -102,16 +116,25 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
       setState(() => _seite++);
       _merken();
     } else {
-      final e = enneagrammAuswerten(_antworten, DateTime.now());
-      setState(() => _ergebnis = e);
-      _speichern(e);
+      final jetzt = DateTime.now();
+      final e = enneagrammAuswerten(_antworten, jetzt);
+      final durchgang =
+          EnneagrammDurchgang(jetzt, enneagrammPunkte(_antworten));
+      setState(() {
+        _ergebnis = e;
+        _jetzt = durchgang;
+      });
+      _speichern(e, durchgang);
     }
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  Future<void> _speichern(EnneagrammErgebnis e) async {
+  Future<void> _speichern(EnneagrammErgebnis e, EnneagrammDurchgang d) async {
     final melden = ScaffoldMessenger.of(context);
     try {
+      final alt = await EnneagrammVerlauf.laden();
+      if (mounted && alt.isNotEmpty) setState(() => _vorher = alt.last);
+      await EnneagrammVerlauf.hinzufuegen(d);
       await speichereEnneagramm(e);
       await SpiritDiary.saveNote(tool: 'Enneagramm', result: e.name, note: '');
       await _entwurfWeg();
@@ -128,6 +151,8 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
       _antworten.clear();
       _seite = 0;
       _ergebnis = null;
+      _jetzt = null;
+      _vorher = null;
     });
     _entwurfWeg();
   }
@@ -214,6 +239,90 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
           ),
       ];
 
+  String _datum(DateTime d) =>
+      '${d.day}.${d.month}.${d.year}';
+
+  /// Bars, comparison, own steps and how the points came about.
+  List<Widget> _punkteTeil() {
+    final jetzt = _jetzt;
+    if (jetzt == null) {
+      return const [
+        SizedBox(height: 12),
+        Text(
+            'Deine Punkte je Typ wurden bei diesem älteren Ergebnis noch nicht '
+            'gespeichert. Beantworte die Sätze noch einmal, dann siehst du '
+            'sie hier als Grafik und beim nächsten Mal den Vergleich.',
+            style: _klein),
+      ];
+    }
+    final vorher = _vorher;
+    return [
+      const WissenTitel('Deine Punkte'),
+      EnneagrammGrafik(jetzt: jetzt.punkte, vorher: vorher?.punkte),
+      const SizedBox(height: 8),
+      if (vorher == null)
+        const Text(
+            'Das ist dein erster gespeicherter Durchgang. Beim nächsten Mal '
+            'siehst du hier, was sich verändert hat.',
+            style: _klein)
+      else ...[
+        Text('Vergleich mit dem ${_datum(vorher.wann)}', style: _klein),
+        const SizedBox(height: 4),
+        for (final z in enneagrammVergleich(jetzt, vorher))
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(z, style: _text),
+          ),
+      ],
+      const WissenTitel('Deine Schritte aus deinen Punkten'),
+      for (final z in enneagrammSchritte(jetzt.punkte))
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 3, right: 8),
+                child: Icon(Icons.check_circle_outline, size: 18, color: _gold),
+              ),
+              Expanded(child: Text(z, style: _text)),
+            ],
+          ),
+        ),
+      RechenwegBox(
+        tool: 'Enneagramm',
+        ueberlieferung: 'enneagramm',
+        schritte: [
+          RechenSchritt('Punkte je Typ', '36 Sätze, je 4 pro Typ',
+              rechnung: 'Jede Antwort gibt Punkte: „Passt nicht“ 0, „Ein '
+                  'wenig“ 1, „Oft“ 2, „Genau so“ 3. Die vier Sätze eines Typs '
+                  'werden zusammengezählt, also höchstens 12.\n'
+                  '${enneagrammRechenweg(jetzt.punkte).join('\n')}',
+              merken: false),
+          RechenSchritt('Stärkster Typ', 'Typ ${jetzt.staerkster}',
+              rechnung: 'Der Typ mit den meisten Punkten. Bei Gleichstand '
+                  'zeigt die App alle gleich starken Typen.'),
+          RechenSchritt(
+              'Flügel',
+              _ergebnis?.fluegel == null
+                  ? 'gleich stark'
+                  : 'Typ ${_ergebnis!.fluegel}',
+              rechnung: 'Von den beiden Nachbarzahlen im Kreis (bei 1 sind '
+                  'es 9 und 2) zählt die mit mehr Punkten.'),
+          RechenSchritt(
+              'Stress und Wachstum',
+              'Typ ${enneagrammStress[jetzt.staerkster - 1]} und Typ '
+                  '${enneagrammTypen[jetzt.staerkster - 1].wachstum}',
+              rechnung: 'Feste Linien im Enneagramm-Bild: 1→4 und 1→7, '
+                  '2→8 und 2→4, 3→9 und 3→6, 4→2 und 4→1, 5→7 und 5→8, '
+                  '6→3 und 6→9, 7→1 und 7→5, 8→5 und 8→2, 9→6 und 9→3 '
+                  '(erst Stress, dann Wachstum).',
+              merken: false),
+        ],
+      ),
+    ];
+  }
+
   List<Widget> _antwort(EnneagrammErgebnis e) {
     final typ = e.text;
     final fluegel = e.fluegel;
@@ -252,11 +361,14 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
         'kannst du dir etwas abschauen. ${ziel.staerke}',
         style: _text,
       ),
+      ..._punkteTeil(),
       const SizedBox(height: 16),
       SpiritForYou(
-        meaning: 'Der Typ beschreibt eine Gewohnheit. Du bist mehr als eine '
-            'Zahl.',
-        today: typ.schritt,
+        meaning: 'Der Typ beschreibt eine Gewohnheit, worauf du zuerst '
+            'achtest. Du bist mehr als eine Zahl.',
+        today: _jetzt == null
+            ? typ.schritt
+            : enneagrammSchritte(_jetzt!.punkte).first,
         question: typ.frage,
         source: 'Enneagramm',
       ),

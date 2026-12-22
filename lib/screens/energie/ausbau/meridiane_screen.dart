@@ -13,6 +13,7 @@ import '../../../services/energie/meridiane_ablage.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../widgets/spirit/stimmung_check.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_tabs.dart';
 import '../../../widgets/wb/wb_world_home.dart';
@@ -163,7 +164,7 @@ class _MeridianeScreenState extends State<MeridianeScreen> {
         ),
       );
 
-  void _starteFolge(DruckFolge f) {
+  Future<void> _starteFolge(DruckFolge f) async {
     final punkte = [
       for (final id in f.punkte) druckPunkte.firstWhere((p) => p.id == id),
     ].where((p) => !_gesperrt(p)).toList();
@@ -172,11 +173,17 @@ class _MeridianeScreenState extends State<MeridianeScreen> {
           context, 'In dieser Abfolge bleibt gerade kein Punkt übrig.');
       return;
     }
+    final vorher = await frageStimmung(context, vorher: true);
+    if (!mounted) return;
     unawaited(Navigator.push<void>(
       context,
       MaterialPageRoute(
         builder: (_) => GefuehrteSitzungScreen(
           titel: f.name,
+          onFertig: (sekunden) => praxisAbschliessen(context,
+              werkzeug: 'Meridiane und Druckpunkte',
+              sekunden: sekunden,
+              vorher: vorher),
           schritte: [for (final p in punkte) ...druckSchritte(p)],
           vorher: 'Diese Punkte kommen der Reihe nach: '
               '${punkte.map((p) => p.id).join(', ')}. Drück nie so fest, dass '

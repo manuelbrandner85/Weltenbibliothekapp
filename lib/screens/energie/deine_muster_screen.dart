@@ -189,7 +189,7 @@ class _DeineMusterScreenState extends State<DeineMusterScreen> {
           title: Text('${e.tool}: ${e.label} ${e.wert}',
               style: const TextStyle(color: Colors.white, fontSize: 15)),
           subtitle: Text(
-              '${_date(e.am)}${e.thema.isEmpty ? '' : ' · ${e.thema}'}',
+              '${_date(e.am)}${musterThemaVon(e).isEmpty ? '' : ' · ${musterThemaVon(e)}'}',
               style: _soft),
           trailing: IconButton(
             tooltip: 'Dieses Ergebnis löschen',
@@ -205,9 +205,11 @@ class _DeineMusterScreenState extends State<DeineMusterScreen> {
       ),
       const SizedBox(height: 8),
       const Text(
-        'Die Themen folgen den Zuordnungen der Zahlenlehre und Astrologie. '
-        'Sie zeigen, was die Überlieferung in deinen Ergebnissen sieht, '
-        'keine Vorhersage.',
+        'Jede Lehre behält ihre eigene Bedeutung: Zahlen bekommen nur in der '
+        'Zahlenlehre ein Zahlenthema. Beim Maya-Tag zählt das Zeichen, beim '
+        'Feng Shui der Stern, in China das Element deines Tages. Die Themen '
+        'zeigen, was die Überlieferung in deinen Ergebnissen sieht, keine '
+        'Vorhersage. Alles zusammen steht in „Dein Überblick“.',
         style: _soft,
       ),
     ];

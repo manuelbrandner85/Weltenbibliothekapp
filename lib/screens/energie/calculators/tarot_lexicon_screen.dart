@@ -21,9 +21,13 @@ import '../../../widgets/wb/wb_tarot_card.dart';
 import '../../../widgets/wb/wb_emoji_icon.dart';
 import '../../../widgets/restriction_gate.dart';
 import '../../../utils/suche.dart';
+import 'tarot_lernmodus.dart';
 
 class TarotLexiconScreen extends StatefulWidget {
-  const TarotLexiconScreen({super.key});
+  const TarotLexiconScreen({super.key, this.lernen = false});
+
+  /// Opens in the learning mode (Abfrage) instead of the list.
+  final bool lernen;
 
   @override
   State<TarotLexiconScreen> createState() => _TarotLexiconScreenState();
@@ -34,6 +38,7 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
   String _search = '';
   final _searchCtrl = TextEditingController();
   final Set<String> _viewed = {};
+  late bool _lernen = widget.lernen;
 
   static const _gold = Color(0xFFBB85FF);
   static const _purple = Color(0xFF8E5AE2);
@@ -77,9 +82,17 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
       world: WBWorld.energie,
       backgroundColor: const Color(0xFF070608),
       extendBodyBehindAppBar: true,
-      appBar: const WBGlassAppBar(
-        title: 'Tarot-Lexikon',
+      appBar: WBGlassAppBar(
+        title: _lernen ? 'Tarot lernen' : 'Tarot-Lexikon',
         world: WBWorld.energie,
+        actions: [
+          IconButton(
+            icon: Icon(_lernen ? Icons.menu_book_outlined : Icons.school_outlined,
+                color: Colors.white),
+            tooltip: _lernen ? 'Zurück zum Lexikon' : 'Lernmodus: Karten abfragen',
+            onPressed: () => setState(() => _lernen = !_lernen),
+          ),
+        ],
       ),
       body: Stack(
         children: [
@@ -90,9 +103,22 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: Column(
+              child: _lernen
+                  ? Column(children: [
+                      const SizedBox(height: 8),
+                      Expanded(child: TarotLernmodus(karten: _all)),
+                    ])
+                  : Column(
                 children: [
                   const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => setState(() => _lernen = true),
+                      icon: const Icon(Icons.school_outlined, size: 18),
+                      label: const Text('Lernmodus: Karten abfragen'),
+                    ),
+                  ),
                   _buildSearch(),
                   const SizedBox(height: 10),
                   _buildSuiteFilter(),

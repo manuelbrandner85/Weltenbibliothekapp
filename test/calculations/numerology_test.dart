@@ -215,30 +215,18 @@ void main() {
       expect(NumerologyEngine.calculateCoreFrequency(1, 2, 3, 4), 2.5);
     });
 
-    test('compatibility is symmetric and within 0..100', () {
+    test('compatibility is a symmetric kind, never a percentage', () {
       for (var a = 1; a <= 9; a++) {
         for (var b = 1; b <= 9; b++) {
-          final s = NumerologyEngine.calculateTrueCompatibility(a, b);
-          expect(s, inInclusiveRange(0, 100));
-          expect(s, NumerologyEngine.calculateTrueCompatibility(b, a));
+          expect(NumerologyEngine.compatibilityKind(a, b),
+              NumerologyEngine.compatibilityKind(b, a));
+          expect(NumerologyEngine.compatibilityReason(a, b).$2,
+              isNot(contains('%')));
         }
       }
-      expect(NumerologyEngine.calculateTrueCompatibility(1, 1), 75);
-    });
-
-    test('weighted compatibility of identical pairs equals the pair score', () {
-      final s = NumerologyEngine.calculateTrueCompatibility(3, 7);
-      expect(
-        NumerologyEngine.calculateWeightedCompatibility(
-          lifePathA: 3,
-          lifePathB: 7,
-          soulA: 3,
-          soulB: 7,
-          expressionA: 3,
-          expressionB: 7,
-        ),
-        s,
-      );
+      expect(NumerologyEngine.compatibilityKind(1, 1), ZahlenNaehe.gleich);
+      expect(NumerologyEngine.compatibilityKind(1, 5), ZahlenNaehe.verwandt);
+      expect(NumerologyEngine.compatibilityKind(3, 7), ZahlenNaehe.verschieden);
     });
 
     test('address / phone / license plate numbers', () {

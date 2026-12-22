@@ -299,6 +299,11 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
               // FIX v5.28.0: Navigator aus dem Dialog-Context nutzen
               final nav = Navigator.of(context);
               await StorageService().saveNumerologyMilestone(milestone);
+              await _insSpiritTagebuch(
+                  'Meilenstein: ${milestone['title']}',
+                  (milestone['description'] as String?) ??
+                      'Meilenstein in deinem persönlichen Jahr '
+                          '${_personalYear ?? ''}.');
               await _loadPersonalYearJourney();
               nav.pop();
             },
@@ -407,6 +412,10 @@ extension _Widgets4 on _NumerologyCalculatorScreenState {
                 // FIX v5.28.0: Navigator aus dem Dialog-Context nutzen
                 final nav = Navigator.of(context);
                 await StorageService().saveNumerologyJournalEntry(entry);
+                await _insSpiritTagebuch(
+                    'Numerologie-Tagebuch, persönliches Jahr '
+                        '${_personalYear ?? ''}',
+                    '${_getMoodEmoji(selectedMood)} ${entry['content']}');
                 await _loadPersonalYearJourney();
                 nav.pop();
               },

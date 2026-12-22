@@ -4,7 +4,11 @@ import '../../data/archetype_texts.dart';
 
 /// 🎭 ARCHETYPEN-ENGINE
 ///
-/// Basiert auf C.G. Jung's Archetypen-Theorie
+/// Die zwölf Typen gehen auf das Modell von Carol S. Pearson und Margaret
+/// Mark zurück, das auf C. G. Jungs Archetypen aufbaut. Jung und Pearson
+/// verbinden Archetypen nicht mit Zahlen. Die Zuordnung Zahl → Archetyp
+/// unten ist eine Regel dieser App: die Zahl zählt im Kreis der zwölf Typen
+/// (13 wäre wieder 1). Siehe [zuordnungHinweis].
 ///
 /// 12 HAUPT-ARCHETYPEN:
 /// - Der Unschuldige, Der Weise, Der Entdecker, Der Rebell
@@ -165,6 +169,43 @@ class ArchetypeEngine {
     },
   };
 
+  /// Plain words for the screen: where the number-to-archetype rule comes from.
+  static const zuordnungHinweis =
+      'Die zwölf Archetypen stammen aus der Psychologie nach C. G. Jung. '
+      'Jung hat sie nicht mit Zahlen verbunden. Diese App zählt deine Zahl '
+      'im Kreis der zwölf Typen ab: Zahl 1 ist Typ 1, Zahl 13 wäre wieder '
+      'Typ 1. Das ist eine Spielregel zum Nachdenken, keine Messung.';
+
+  /// Position 1 to 12 in the circle for [zahl].
+  static int archetypNummer(int zahl) => ((zahl - 1) % 12) + 1;
+
+  /// Archetype at position [nummer] (1 to 12).
+  static Map<String, dynamic> archetyp(int nummer) =>
+      _archetypes[nummer] ?? _archetypes[1]!;
+
+  /// Calculation in words, e.g. "Zahl 22 → Platz 10 im Kreis: Der Fürsorger".
+  static String zuordnungWeg(int zahl) {
+    final n = archetypNummer(zahl);
+    final runden = (zahl - 1) ~/ 12;
+    final umlauf = runden > 0 ? ' ($zahl minus ${runden * 12} = $n)' : '';
+    return 'Zahl $zahl → Platz $n im Kreis der zwölf$umlauf: '
+        '${archetyp(n)['name']}.';
+  }
+
+  /// Shadow position: six places further, the opposite side of the circle.
+  static int schattenNummer(int lifePathNumber) =>
+      ((archetypNummer(lifePathNumber) + 5) % 12) + 1;
+
+  /// How two elements relate, in words: "gleich", "verwandt" or
+  /// "verschieden". Same rule as the old harmony score: Feuer and Luft,
+  /// Wasser and Erde are related, Äther goes with all.
+  static String elementNaehe(Object? a, Object? b) =>
+      switch (_elementHarmony(a, b)) {
+        100 => 'gleich',
+        70 => 'verwandt',
+        _ => 'verschieden',
+      };
+
   /// Berechne Primär-Archetyp basierend auf Lebenszahl
   static Map<String, dynamic> calculatePrimaryArchetype(int lifePathNumber) {
     // Reduziere Lebenszahl auf 1-12 für Archetypen-Zuordnung
@@ -207,7 +248,8 @@ class ArchetypeEngine {
   }
 
   /// Element-Harmonie (40-100): Mittel der drei Paare aus Haupt-, Neben- und
-  /// Schattenarchetyp.
+  /// Schattenarchetyp. Die Zahlen 100/70/40 sind gesetzt, nicht gemessen.
+  /// Der Bildschirm zeigt deshalb nur Worte ([elementNaehe]), keine Punkte.
   static int calculateIntegrationScore(
     Map<String, dynamic> primary,
     Map<String, dynamic> secondary,

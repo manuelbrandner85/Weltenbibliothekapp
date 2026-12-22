@@ -11,6 +11,7 @@ import '../../../services/energie/reiki_ablage.dart';
 import '../../../theme/wb_cinematic_tokens.dart';
 import '../../../utils/wb_toast.dart';
 import '../../../widgets/restriction_gate.dart';
+import '../../../widgets/spirit/stimmung_check.dart';
 import '../../../widgets/spirit_for_you.dart';
 import '../../../widgets/wb/wb_ambient.dart';
 import '../../../widgets/wb/wb_tabs.dart';
@@ -87,7 +88,13 @@ class _QigongScreenState extends State<QigongScreen> {
     setState(() => _bilanz = UebungsBilanz.aus(alle, DateTime.now()));
   }
 
+  int? _vorher;
+
   Future<void> _fertig(String art, int sekunden) async {
+    if (mounted) {
+      await praxisAbschliessen(context,
+          werkzeug: 'Qigong und Tai Chi', sekunden: sekunden, vorher: _vorher);
+    }
     final ok = await UebungsProtokoll.qigong.merke(art, sekunden);
     if (!mounted) return;
     if (!ok && sekunden >= UebungsProtokoll.mindestSekunden) {
@@ -96,7 +103,9 @@ class _QigongScreenState extends State<QigongScreen> {
     await _lade();
   }
 
-  void _oeffne(String titel, List<SitzungsSchritt> schritte) {
+  Future<void> _oeffne(String titel, List<SitzungsSchritt> schritte) async {
+    _vorher = await frageStimmung(context, vorher: true);
+    if (!mounted) return;
     unawaited(Navigator.push<void>(
       context,
       MaterialPageRoute(

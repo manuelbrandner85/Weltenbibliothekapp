@@ -17,7 +17,8 @@ import 'spirit_tool_host.dart';
 import 'spirit_tool_info.dart';
 import 'spirit_tool_photos.dart';
 import '../../services/spirit_day.dart';
-import '../../services/spirit_today.dart';
+import '../../services/spirit_tag_karte.dart';
+import '../../services/personal_transits.dart';
 import '../../widgets/spirit_for_you.dart';
 import '../shared/profile_editor_screen.dart';
 import '../../models/favorite.dart';
@@ -1093,7 +1094,10 @@ Future<void> oeffneSpiritWerkzeug(BuildContext context, String title) =>
 
 /// Moderner Spirit-Tab mit ALLEN 16 originalen Tools
 class SpiritTabModern extends StatefulWidget {
-  const SpiritTabModern({super.key});
+  const SpiritTabModern({super.key, this.jetzt});
+
+  /// Fixed moment for pictures and tests.
+  final DateTime? jetzt;
 
   @override
   State<SpiritTabModern> createState() => _SpiritTabModernState();
@@ -1125,6 +1129,12 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   // "Zuletzt benutzt": geordnete Tool-IDs (most-recent-first).
   List<String> _recentToolIds = [];
 
+  // "Mein Spirit-Tag": stored place of the phone and today's transits.
+  ({double lat, double lng})? _ort;
+  String? _transitTag;
+  EnergieProfile? _transitProfil;
+  List<PersonalTransit> _transite = const [];
+
   @override
   void initState() {
     super.initState();
@@ -1140,6 +1150,9 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     openSpiritTool = oeffneSpiritWerkzeug;
     _loadProfile();
     _loadRecentTools();
+    gespeicherterOrt().then((o) {
+      if (mounted && o != null) setState(() => _ort = o);
+    });
   }
 
   /// Favourites of merged tools go to the tool that replaced them.
@@ -1213,6 +1226,12 @@ class _SpiritTabModernState extends State<SpiritTabModern>
 
   Map<String, dynamic> _tool(String title) =>
       _allTools.firstWhere((t) => t['title'] == title);
+
+  /// Opens the tool [title]; does nothing if there is no such tool.
+  void _openTitle(String title) {
+    final tool = _allTools.where((t) => t['title'] == title).firstOrNull;
+    if (tool != null) _openTool(tool);
+  }
 
   /// One tile per group of related tools.
   late final _tiles = [
@@ -1590,6 +1609,22 @@ class _SpiritTabModernState extends State<SpiritTabModern>
     );
   }
 
+  /// Transits take a moment, so they are computed once a day.
+  List<PersonalTransit> _transiteHeute(DateTime now) {
+    final key = '${now.year}-${now.month}-${now.day}';
+    if (_transitTag != key || !identical(_transitProfil, _profile)) {
+      _transitTag = key;
+      _transitProfil = _profile;
+      try {
+        _transite = transitsForProfile(_profile, now) ?? const [];
+      } catch (e) {
+        debugPrint('Spirit-Tag Transit: $e');
+        _transite = const [];
+      }
+    }
+    return _transite;
+  }
+
   Widget _buildTodaySliver() {
     const quotes = [
       'Deine Energie zieht an, was du ausstrahlst.',
@@ -1598,9 +1633,15 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       'Wahres Erwachen beginnt mit der Stille in dir.',
       'Dein Licht kann die Dunkelheit der Welt erhellen.',
     ];
-    final now = DateTime.now();
-    final lines =
-        spiritToday(now, profile: _profile, card: spiritDayCard(now)?.name);
+    final now = widget.jetzt ?? DateTime.now();
+    final tag = spiritTag(
+      now,
+      profile: _profile,
+      karte: spiritDayCard(now)?.name,
+      lat: _ort?.lat,
+      lng: _ort?.lng,
+      transite: _transiteHeute(now),
+    );
     return SliverToBoxAdapter(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -1611,23 +1652,33 @@ class _SpiritTabModernState extends State<SpiritTabModern>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Heute für dich',
-                  style: TextStyle(
-                    color: Color(0xFFD9BE8C),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                Semantics(
+                  header: true,
+                  child: const Text(
+                    'Mein Spirit-Tag',
+                    style: TextStyle(
+                      color: Color(0xFFD9BE8C),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
+                const SizedBox(height: 2),
+                Text(
+                  _datumText(now),
+                  style: const TextStyle(color: _inkSoft, fontSize: 14),
+                ),
                 const SizedBox(height: 4),
-                for (final l in lines)
+                for (final z in tag.zeilen)
                   _buildTodayLine(
-                      l.emoji, l.label, l.text, () => _openTool(_tool(l.tool))),
+                      z.emoji, z.label, z.text, () => _openTitle(z.tool),
+                      button: z.knopf),
                 if (_profile?.forCalculation == null)
                   _buildTodayLine(
                     '🎂',
                     'Dein Geburtsdatum fehlt',
-                    'Trag es ein, dann siehst du hier auch Biorhythmus und Tageszahl.',
+                    'Trag es ein, dann siehst du hier auch deinen Transit, '
+                        'den Biorhythmus und die Tageszahl.',
                     () async {
                       await Navigator.push(
                         context,
@@ -1639,6 +1690,39 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                       if (mounted) _loadProfile();
                     },
                   ),
+                const SizedBox(height: 10),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0x1FBB85FF),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0x33BB85FF)),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Das heißt für dich heute',
+                          style: TextStyle(
+                            color: Color(0xFFBB85FF),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          tag.satz,
+                          style: const TextStyle(
+                            color: _ink,
+                            fontSize: 16,
+                            height: 1.45,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 10),
                 Text(
                   quotes[now.day % quotes.length],
@@ -1657,6 +1741,33 @@ class _SpiritTabModernState extends State<SpiritTabModern>
       ),
     );
   }
+
+  static const _wochentage = [
+    'Montag',
+    'Dienstag',
+    'Mittwoch',
+    'Donnerstag',
+    'Freitag',
+    'Samstag',
+    'Sonntag',
+  ];
+  static const _monate = [
+    'Januar',
+    'Februar',
+    'März',
+    'April',
+    'Mai',
+    'Juni',
+    'Juli',
+    'August',
+    'September',
+    'Oktober',
+    'November',
+    'Dezember',
+  ];
+
+  static String _datumText(DateTime d) =>
+      '${_wochentage[d.weekday - 1]}, ${d.day}. ${_monate[d.month - 1]} ${d.year}';
 
   Widget _buildOwnSliver() {
     Widget tile(IconData icon, String label, Widget Function() screen) =>
@@ -1707,9 +1818,11 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   }
 
   Widget _buildTodayLine(
-      String emoji, String label, String text, VoidCallback onTap) {
+      String emoji, String label, String text, VoidCallback onTap,
+      {String? button}) {
     return WBPressable(
       onTap: onTap,
+      label: '$label: $text',
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
@@ -1736,7 +1849,27 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: _inkSoft, size: 20),
+            if (button != null)
+              Padding(
+                padding: const EdgeInsets.only(left: 8),
+                child: WBMaterialSurface(
+                  WBMaterial.amethystChip,
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    child: Text(
+                      button,
+                      style: const TextStyle(
+                        color: _ink,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            else
+              const Icon(Icons.chevron_right, color: _inkSoft, size: 20),
           ],
         ),
       ),
