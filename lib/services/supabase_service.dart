@@ -19,6 +19,7 @@ import 'push_notification_manager.dart';
 import 'unified_profile_service.dart';
 import 'account_service.dart';
 import 'tresor_heft_service.dart';
+import 'chat/freunde_zaehler.dart';
 import 'wb_gender_store.dart';
 import '../config/api_config.dart';
 
@@ -170,6 +171,9 @@ class SupabaseAuthService {
     await supabase.auth.signOut();
     await _clearLocalData();
     await TresorHeftService.instance.abmelden(wer);
+    // Friendships and missed calls noted on this phone belong to [wer].
+    await FriendAcceptLog.instance.clear(wer);
+    await CallMissedBadge.instance.clear(wer);
   }
 
   /// Löscht alle lokalen Auth- und Profil-Caches nach Logout.

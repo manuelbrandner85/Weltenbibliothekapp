@@ -7,28 +7,44 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../calls/call_api.dart';
 import '../calls/call_log_groups.dart';
 import 'friend_service.dart';
 
+/// The signed-in account: what this file keeps on the phone belongs to it,
+/// so a second account on the same phone never sees it.
+String currentAccount() {
+  try {
+    return Supabase.instance.client.auth.currentUser?.id ?? 'gast';
+  } catch (_) {
+    return 'gast';
+  }
+}
+
 /// Missed calls since the call list was last looked at.
 class CallMissedBadge {
-  CallMissedBadge();
+  CallMissedBadge({this.account = currentAccount});
   static final CallMissedBadge instance = CallMissedBadge();
 
   static const _kSeen = 'calls_missed_seen_v1';
+  final String Function() account;
 
   final ValueNotifier<int> count = ValueNotifier(0);
   DateTime? _seen;
-  bool _loaded = false;
+  String? _loadedFor;
+
+  String get _key => '${_kSeen}_${account()}';
 
   Future<DateTime> _seenAt() async {
-    if (!_loaded) {
-      _loaded = true;
+    final who = account();
+    if (_loadedFor != who) {
+      _loadedFor = who;
+      _seen = null;
       try {
         final prefs = await SharedPreferences.getInstance();
-        final ms = prefs.getInt(_kSeen);
+        final ms = prefs.getInt(_key);
         if (ms != null) _seen = DateTime.fromMillisecondsSinceEpoch(ms);
       } catch (_) {/* no storage: everything counts as new */}
     }
@@ -54,8 +70,19 @@ class CallMissedBadge {
     count.value = 0;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt(_kSeen, _seen!.millisecondsSinceEpoch);
+      await prefs.setInt(_key, _seen!.millisecondsSinceEpoch);
     } catch (_) {/* counted again next time, nothing lost */}
+  }
+
+  /// After signing out: forget the account [who].
+  Future<void> clear(String? who) async {
+    count.value = 0;
+    _seen = null;
+    _loadedFor = null;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('${_kSeen}_${who ?? 'gast'}');
+    } catch (_) {/* nothing stored */}
   }
 }
 
@@ -123,41 +150,66 @@ class AcceptedFriend {
 /// requests were accepted. The server keeps no such history, so the phone
 /// notices it by comparing the lists of two visits.
 class FriendAcceptLog {
-  FriendAcceptLog({this.keep = 20});
+  FriendAcceptLog({this.keep = 20, this.account = currentAccount});
   static final FriendAcceptLog instance = FriendAcceptLog();
 
   static const _kLog = 'friend_accept_log_v1';
   static const _kAsked = 'friend_asked_ids_v1';
   final int keep;
+  final String Function() account;
 
   final ValueNotifier<List<AcceptedFriend>> list =
       ValueNotifier(const <AcceptedFriend>[]);
   Set<String>? _asked;
-  bool _loaded = false;
+  String? _loadedFor;
 
+  String _logKey(String who) => '${_kLog}_$who';
+  String _askedKey(String who) => '${_kAsked}_$who';
+
+  /// Reads the record of the signed-in account; another account starts
+  /// with its own.
   Future<void> load() async {
-    if (_loaded) return;
-    _loaded = true;
+    final who = account();
+    if (_loadedFor == who) return;
+    _loadedFor = who;
+    list.value = const [];
+    _asked = null;
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = json.decode(prefs.getString(_kLog) ?? '[]');
+      final raw = json.decode(prefs.getString(_logKey(who)) ?? '[]');
       list.value = [
         for (final v in raw is List ? raw : const [])
           if (AcceptedFriend.fromJson(v) case final a?) a,
       ];
-      _asked = (prefs.getStringList(_kAsked) ?? const []).toSet();
+      _asked = (prefs.getStringList(_askedKey(who)) ?? const []).toSet();
     } catch (_) {
       _asked = <String>{};
     }
   }
 
   Future<void> _save() async {
+    final who = _loadedFor;
+    if (who == null) return;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(
-          _kLog, json.encode([for (final a in list.value) a.toJson()]));
-      await prefs.setStringList(_kAsked, (_asked ?? const <String>{}).toList());
+      await prefs.setString(_logKey(who),
+          json.encode([for (final a in list.value) a.toJson()]));
+      await prefs.setStringList(
+          _askedKey(who), (_asked ?? const <String>{}).toList());
     } catch (_) {/* shown again from memory until the app closes */}
+  }
+
+  /// After signing out: the record of [who] leaves the phone.
+  Future<void> clear(String? who) async {
+    list.value = const [];
+    _asked = null;
+    _loadedFor = null;
+    final w = who ?? 'gast';
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_logKey(w));
+      await prefs.remove(_askedKey(w));
+    } catch (_) {/* nothing stored */}
   }
 
   void _add(AcceptedFriend a) {

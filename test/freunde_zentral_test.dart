@@ -161,6 +161,23 @@ void main() {
       expect(again.list.value.first.byMe, isTrue);
     });
 
+    test('another account on the phone sees nothing of the first',
+        () async {
+      var who = 'anna';
+      final log = FriendAcceptLog(account: () => who);
+      await log.accepted(_p('k', 'Karim'));
+      expect(log.list.value.length, 1);
+      who = 'bernd';
+      await log.load();
+      expect(log.list.value, isEmpty);
+      who = 'anna';
+      await log.load();
+      expect(log.list.value.single.name, 'Karim');
+      await log.clear('anna');
+      await log.load();
+      expect(log.list.value, isEmpty);
+    });
+
     test('only the newest are kept', () async {
       final log = FriendAcceptLog(keep: 3);
       for (var i = 0; i < 5; i++) {

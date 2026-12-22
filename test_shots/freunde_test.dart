@@ -330,7 +330,7 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
     await werkstattSetUp(prefs: {
       'freunde_intro_v1': true,
-      'friend_accept_log_v1': jsonEncode([
+      'friend_accept_log_v1_gast': jsonEncode([
         {
           'id': 'e',
           'name': 'Elif Demir',
