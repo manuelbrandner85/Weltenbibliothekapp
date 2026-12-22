@@ -10,6 +10,7 @@ import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_lupe.dart';
 import 'tresor_raum.dart';
 
 Color _standFarbe(String stand) {
@@ -18,6 +19,20 @@ Color _standFarbe(String stand) {
   if (s.contains('teil')) return tresorGelb;
   if (s.contains('schwärz')) return tresorRot;
   return Colors.white70;
+}
+
+/// The oldest and the newest release of one paper that have a picture of
+/// the page, for the slider; null when there are not two.
+(TresorVersion, TresorVersion)? tresorSchieberPaar(
+    List<TresorVersion> fassungen) {
+  final mitBild = [
+    for (final v in fassungen)
+      if (v.hatBild) v,
+  ];
+  if (mitBild.length < 2 || mitBild.first.bild == mitBild.last.bild) {
+    return null;
+  }
+  return (mitBild.first, mitBild.last);
 }
 
 class TresorVergleichScreen extends StatelessWidget {
@@ -42,6 +57,28 @@ class TresorVergleichScreen extends StatelessWidget {
         for (final g in gruppen.entries) ...[
           TresorTitel(g.key),
           const SizedBox(height: 6),
+          if (tresorSchieberPaar(g.value) case (final alt, final neu)) ...[
+            Text(
+                'Zieh den Griff: links die Fassung von ${alt.datum}, rechts '
+                'die von ${neu.datum}.',
+                style: verborgenSub),
+            const SizedBox(height: 8),
+            TresorSchieber(
+              vorher: alt.bild,
+              nachher: neu.bild,
+              vorherText: alt.datum,
+              nachherText: neu.datum,
+              gross: () => verborgenGeh(
+                  context,
+                  TresorSchieberScreen(
+                      titel: g.key,
+                      vorher: alt.bild,
+                      nachher: neu.bild,
+                      vorherText: alt.datum,
+                      nachherText: neu.datum)),
+            ),
+            const SizedBox(height: 10),
+          ],
           IntrinsicHeight(
             child:
                 Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
