@@ -168,7 +168,22 @@ void main() {
         tester,
         'tresor_dossier',
         TresorDossierScreen(ermKissinger,
-            dossier: const TresorDossier(ermKissinger),
+            dossier: const TresorDossier(ermKissinger,
+                leben: '1923–2023',
+                bio: 'Henry Kissinger war von 1969 bis 1975 '
+                    'Sicherheitsberater und von 1973 bis 1977 '
+                    'Außenminister der Vereinigten Staaten.',
+                rollen: [
+                  TresorRolle('Nationaler Sicherheitsberater',
+                      von: '1969', bis: '1975'),
+                  TresorRolle('Außenminister der Vereinigten Staaten',
+                      von: '1973', bis: '1977'),
+                ],
+                quellen: [
+                  TresorBioQuelle('Wikipedia: Henry Kissinger',
+                      'https://de.wikipedia.org/wiki/Henry_Kissinger',
+                      lizenz: 'CC BY-SA 4.0'),
+                ]),
             akten: ermittelnAkten,
             zitate: tresorZitateVon(ermKissinger, ermittelnBeweise)),
         height: 3600,

@@ -28,6 +28,7 @@ import 'tresor_faelle_screen.dart';
 import 'tresor_folgen_screen.dart';
 import 'tresor_fragen_screen.dart';
 import 'tresor_geld_screen.dart';
+import 'tresor_heft_screen.dart';
 import 'tresor_mappe.dart';
 import 'tresor_mitlesen_screen.dart';
 import 'tresor_netz_screen.dart';
@@ -326,6 +327,10 @@ class _TresorScreenState extends State<TresorScreen> {
           Icons.insights, 'Ermittler-Fortschritt', 'Dein Stand in jedem Raum',
           onTap: () => verborgenGeh(
               context, TresorFortschrittScreen(akten: alle, service: s))),
+      TresorWerkzeug(Icons.menu_book_rounded, 'Mein Ermittlungsheft',
+          'Deine Markierungen und Notizen',
+          onTap: () =>
+              verborgenGeh(context, TresorHeftScreen(akten: alle, service: s))),
     ];
     return LayoutBuilder(builder: (context, c) {
       final spalten = c.maxWidth > 560 ? 4 : 2;
@@ -651,6 +656,7 @@ class _TresorAkteScreenState extends State<TresorAkteScreen> {
     );
     return TresorMappenDeckel(
       titel: e.titel,
+      akte: e,
       stand: widget.deckel ?? (widget.vorschau ? 1 : null),
       child: seite,
     );

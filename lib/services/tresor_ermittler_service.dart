@@ -118,7 +118,11 @@ class TresorErmittlerService {
           .order('entry_id')
           .order('sort')
           .limit(300);
-      return _zitate[p.id] = tresorZitateVon(p, _liste(rows), andere: andere);
+      final belegt = (await dossier(p)).zitate;
+      return _zitate[p.id] = [
+        ...belegt,
+        ...tresorZitateVon(p, _liste(rows), andere: andere),
+      ];
     } catch (_) {
       throw const TresorFehler(_keinNetz);
     }

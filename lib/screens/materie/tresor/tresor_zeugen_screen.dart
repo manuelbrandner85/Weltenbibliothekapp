@@ -498,6 +498,8 @@ class _TresorDossierScreenState extends State<TresorDossierScreen> {
                       const SizedBox(height: 4),
                       Text(p.name,
                           style: tresorTinteTitel.copyWith(fontSize: 22)),
+                      if (d.leben.isNotEmpty)
+                        Text(d.leben, style: tresorTinteKlein),
                       if (p.rolle.isNotEmpty)
                         Text(p.rolle, style: tresorTinteKlein),
                     ]),
@@ -515,8 +517,41 @@ class _TresorDossierScreenState extends State<TresorDossierScreen> {
                         : 'Zu dieser Person liegt im Tresor noch kein '
                             'Lebenslauf vor.'),
                 style: tresorTinteText),
-            if (d.bio.isNotEmpty && d.bioQuelle.startsWith('https://'))
+            if (d.bio.isNotEmpty && d.quellen.isEmpty &&
+                d.bioQuelle.startsWith('https://'))
               TresorQuellenZeile('Lebenslauf', d.bioQuelle),
+            for (final q in d.quellen)
+              TresorQuellenZeile(
+                  q.lizenz.isEmpty ? q.titel : '${q.titel} (${q.lizenz})',
+                  q.url),
+            if (d.rollen.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              const Text('Ämter und Rollen', style: tresorTinteTitel),
+              const SizedBox(height: 4),
+              for (final r in d.rollen)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 92,
+                          child: Text(r.zeitraum,
+                              style: tresorTinteKlein.copyWith(
+                                  fontWeight: FontWeight.w700)),
+                        ),
+                        Expanded(
+                            child: Text(r.rolle, style: tresorTinteText)),
+                      ]),
+                ),
+            ],
+            if (!d.offen) ...[
+              const SizedBox(height: 8),
+              const Text(
+                  'Zum Schutz dieser Person zeigt der Tresor nur Name und '
+                  'Rolle.',
+                  style: tresorTinteKlein),
+            ],
           ]),
         ),
         const SizedBox(height: 12),
@@ -564,7 +599,7 @@ class _TresorDossierScreenState extends State<TresorDossierScreen> {
           TresorTitel(_zitate.isEmpty
               ? 'Keine belegten Zitate'
               : 'Belegte Zitate (${_zitate.length})'),
-          for (final z in _zitate.take(4))
+          for (final z in _zitate.take(8))
             TresorZitatKarte(z, akte: _titelVon(z.akteId)),
         ],
         const SizedBox(height: 24),
@@ -609,7 +644,10 @@ class _TresorDossierScreenState extends State<TresorDossierScreen> {
           const SizedBox(height: 4),
           SizedBox(
             width: 114,
-            child: Text('Foto: ${d.bildQuelle}',
+            child: Text(
+                d.bildQuelle.startsWith('Foto')
+                    ? d.bildQuelle
+                    : 'Foto: ${d.bildQuelle}',
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: tresorTinteKlein.copyWith(fontSize: 11)),

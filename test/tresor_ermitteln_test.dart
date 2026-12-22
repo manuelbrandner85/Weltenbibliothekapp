@@ -480,6 +480,66 @@ void main() {
           isFalse);
     });
 
+    test('Dossier liest Lebensdaten, Ämter, Quellen und Zitate', () {
+      final d = TresorDossier.aus({
+        'id': 'kennedy',
+        'name': 'John F. Kennedy',
+        'life': '1917–1963',
+        'bio': 'Lebenslauf',
+        'photo_url': 'https://upload.wikimedia.org/k.jpg',
+        'photo_credit': 'Foto: Archiv, gemeinfrei',
+        'roles': [
+          {'von': '1961', 'bis': '1963', 'rolle': 'Präsident'},
+          {'von': '1953', 'bis': '', 'rolle': 'Senator'},
+          {'von': '', 'bis': '', 'rolle': ''},
+        ],
+        'bio_sources': [
+          {'titel': 'Wikipedia', 'url': 'https://de.wikipedia.org/wiki/K', 'lizenz': 'CC BY-SA 4.0'},
+          {'titel': 'Kaputt', 'url': 'http://unsicher.example'},
+        ],
+        'quotes': [
+          {'de': 'Fragt nicht', 'original': 'Ask not', 'sprache': 'en', 'quelle': 'Rede 1961', 'url': 'https://en.wikiquote.org/wiki/K', 'datum': '1961'},
+          {'de': 'Ohne Quelle', 'url': ''},
+        ],
+      });
+      expect(d.leben, '1917–1963');
+      expect(d.hatBild, isTrue);
+      expect([for (final r in d.rollen) r.zeitraum], ['1961–1963', 'ab 1953']);
+      expect(d.quellen, hasLength(1));
+      expect(d.bioQuelle, 'https://de.wikipedia.org/wiki/K');
+      expect(d.zitate, hasLength(1));
+      final z = d.zitate.single.stueck;
+      expect(z.teil, 'nachricht');
+      expect(z.text, 'Fragt nicht');
+      expect(z.original, 'Ask not');
+      expect(z.von, 'John F. Kennedy');
+      expect(z.quelleUrl, 'https://en.wikiquote.org/wiki/K');
+    });
+
+    test('ohne Dossier nur Name und Rolle, kein Foto, kein Lebenslauf', () {
+      final d = TresorDossier.aus({
+        'id': 'v',
+        'name': 'V',
+        'dossier': false,
+        'bio': 'privat',
+        'life': '* 1990',
+        'photo_url': 'https://upload.wikimedia.org/v.jpg',
+        'photo_credit': 'Foto',
+        'roles': [
+          {'von': '2000', 'bis': '2001', 'rolle': 'X'}
+        ],
+        'quotes': [
+          {'de': 'Satz', 'url': 'https://en.wikiquote.org/wiki/V'}
+        ],
+      });
+      expect(d.offen, isFalse);
+      expect(d.hatBild, isFalse);
+      expect(d.bio, isEmpty);
+      expect(d.leben, isEmpty);
+      expect(d.rollen, isEmpty);
+      expect(d.zitate, isEmpty);
+    });
+
     test('Akten einer Person nach Zeit, Rolle je Akte', () {
       final a = TresorAkte(
           id: 'spaet',

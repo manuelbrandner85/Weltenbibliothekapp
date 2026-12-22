@@ -1229,40 +1229,146 @@ List<List<TresorAkte>> tresorAufRegale(List<TresorAkte> akten, int plaetze) {
 
 // ── Dossier of a person ───────────────────────────────────────────────────
 
+/// One office or role of a person, with its years.
+class TresorRolle {
+  const TresorRolle(this.rolle, {this.von = '', this.bis = ''});
+  final String rolle;
+  final String von;
+  final String bis;
+
+  /// Years as one short text: 1961–1963, seit 1990, bis 1975 or ''.
+  String get zeitraum {
+    if (von.isEmpty && bis.isEmpty) return '';
+    if (von == bis) return von;
+    if (bis.isEmpty) return 'ab $von';
+    if (von.isEmpty) return 'bis $bis';
+    return '$von–$bis';
+  }
+}
+
+/// A source of the biography.
+class TresorBioQuelle {
+  const TresorBioQuelle(this.titel, this.url, {this.lizenz = ''});
+  final String titel;
+  final String url;
+  final String lizenz;
+}
+
 /// A person with everything the dossier shows. Photo and longer text come
 /// from optional columns and stay empty when the database has none.
 class TresorDossier {
   const TresorDossier(this.person,
       {this.bildUrl = '',
       this.bildQuelle = '',
+      this.bildSeite = '',
       this.bio = '',
-      this.bioQuelle = ''});
+      this.bioQuelle = '',
+      this.leben = '',
+      this.rollen = const [],
+      this.quellen = const [],
+      this.zitate = const [],
+      this.offen = true});
 
   final TresorPerson person;
   final String bildUrl;
   final String bildQuelle;
+
+  /// Archive page of the photo with its licence.
+  final String bildSeite;
   final String bio;
   final String bioQuelle;
 
+  /// Life dates, e.g. 1917–1963 or * 1961.
+  final String leben;
+  final List<TresorRolle> rollen;
+  final List<TresorBioQuelle> quellen;
+
+  /// Documented quotations of the person, as exhibits.
+  final List<TresorBeweis> zitate;
+
+  /// False for private people and victims: only name, role and summary.
+  final bool offen;
+
   /// Only a real photo from a trusted place and with its credit.
   bool get hatBild =>
-      bildQuelle.trim().isNotEmpty && tresorBildErlaubt(bildUrl);
+      offen && bildQuelle.trim().isNotEmpty && tresorBildErlaubt(bildUrl);
 
   factory TresorDossier.aus(Map m) {
     String erstes(List<String> keys) {
       for (final k in keys) {
-        final v = _s(m[k]).trim();
-        if (v.isNotEmpty) return v;
+        final v = m[k];
+        if (v is! String) continue;
+        if (v.trim().isNotEmpty) return v.trim();
       }
       return '';
     }
 
-    return TresorDossier(TresorPerson.aus(m),
-        bildUrl: erstes(['image_url', 'photo_url']),
-        bildQuelle: erstes(['image_credit', 'photo_credit']),
-        bio: erstes(['bio', 'biography', 'story']),
-        bioQuelle: erstes(['bio_source', 'bio_source_url', 'source_url']));
+    final person = TresorPerson.aus(m);
+    final quellen = [
+      for (final q in _liste(m['bio_sources']))
+        if (_s(q['url']).startsWith('https://'))
+          TresorBioQuelle(_s(q['titel']).ifLeer('Quelle'), _s(q['url']),
+              lizenz: _s(q['lizenz'])),
+    ];
+    final offen = m['dossier'] != false;
+    return TresorDossier(person,
+        bildUrl: erstes(['photo_url', 'image_url']),
+        bildQuelle: erstes(['photo_credit', 'image_credit']),
+        bildSeite: erstes(['photo_page']),
+        bio: offen ? erstes(['bio', 'biography', 'story']) : '',
+        bioQuelle: quellen.isNotEmpty
+            ? quellen.first.url
+            : erstes(['bio_source', 'bio_source_url', 'source_url']),
+        leben: offen ? erstes(['life']) : '',
+        rollen: offen
+            ? [
+                for (final r in _liste(m['roles']))
+                  if (_s(r['rolle']).trim().isNotEmpty)
+                    TresorRolle(_s(r['rolle']).trim(),
+                        von: _s(r['von']).trim(), bis: _s(r['bis']).trim()),
+              ]
+            : const [],
+        quellen: offen ? quellen : const [],
+        zitate: offen ? tresorZitateAusDossier(person, m['quotes']) : const [],
+        offen: offen);
   }
+}
+
+/// Documented quotations from the dossier column, shaped like exhibits so
+/// that the witness and the dossier show them the same way. Only quotes
+/// with a German text and a checked https source are kept.
+List<TresorBeweis> tresorZitateAusDossier(TresorPerson p, Object? quotes) {
+  final out = <TresorBeweis>[];
+  final liste = _liste(quotes);
+  for (var i = 0; i < liste.length; i++) {
+    final q = liste[i];
+    final de = _s(q['de']).trim();
+    final url = _s(q['url']).trim();
+    if (de.isEmpty || !url.startsWith('https://')) continue;
+    final original = _s(q['original']).trim();
+    final sprache = _s(q['sprache']).trim();
+    out.add(TresorBeweis.aus({
+      'id': 'dossier_${p.id}_$i',
+      'entry_id': '',
+      'part': 'nachricht',
+      'title': _s(q['quelle']).trim().ifLeer('Belegtes Zitat'),
+      'body': de,
+      'date_text': _s(q['datum']).trim(),
+      'source_title': _s(q['quelle']).trim().ifLeer('Wikiquote'),
+      'source_url': url,
+      'data': {
+        'von': p.name,
+        'form': 'zitat',
+        if (original.isNotEmpty && original != de) 'original': original,
+        if (sprache.isNotEmpty && sprache != 'de') 'sprache': sprache,
+      },
+    }));
+  }
+  return out;
+}
+
+extension on String {
+  String ifLeer(String sonst) => trim().isEmpty ? sonst : this;
 }
 
 /// Files in which [personId] appears, oldest first, those without a date
