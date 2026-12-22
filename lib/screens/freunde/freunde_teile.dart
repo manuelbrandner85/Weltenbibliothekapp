@@ -430,7 +430,7 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
                 () => _leave((c) => openDirectChat(c, _p.id, service: svc))),
             _big(
                 Icons.mic_rounded,
-                'Sprach\u00adnachricht',
+                'Sprach-\nnachricht',
                 () => _leave((c) =>
                     openDirectChat(c, _p.id, service: svc, record: true))),
           ]),

@@ -575,6 +575,8 @@ class _FreundeScreenState extends State<FreundeScreen>
                 tooltip: 'Neu: Chat, Anruf, Gruppe oder Freund',
                 backgroundColor: CallInk.gold,
                 foregroundColor: CallInk.page,
+                elevation: 2,
+                highlightElevation: 4,
                 onPressed: _plus,
                 child: const Icon(Icons.add_rounded, size: 30),
               ),
@@ -996,13 +998,14 @@ class _FreundeScreenState extends State<FreundeScreen>
               line: 'Tippen zeigt das Profil',
               onTap: () => _person(p),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
+                IconButton.outlined(
+                  tooltip: '${p.name} ablehnen',
+                  style: IconButton.styleFrom(
                       foregroundColor: CallInk.text2,
                       side: const BorderSide(color: CallInk.line),
-                      minimumSize: const Size(48, 44)),
+                      minimumSize: const Size(48, 48)),
                   onPressed: () => _answer(p, false),
-                  child: Text('Ablehnen', semanticsLabel: '${p.name} ablehnen'),
+                  icon: const Icon(Icons.close_rounded, size: 22),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
