@@ -11,6 +11,18 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-23-01",
+      "titel": "Version 5.84.0",
+      "items": [
+        {
+          "titel": "Zwanzig Mantras mit Stimme",
+          "was": "Die zwanzig Mantras, die bisher nur die Handystimme las, spricht jetzt eine echte Stimme vor, von Om Dum bis Namu Myoho Renge Kyo.",
+          "wo": "Energie, Spirit, Mantra-Praxis",
+          "foto": "intro_neu"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-03",
       "titel": "Spirit persönlicher",
       "items": [
