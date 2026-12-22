@@ -469,8 +469,8 @@ class _FreundeScreenState extends State<FreundeScreen>
                           settings: lists.settings, service: _svc))))),
               SheetChoice(
                   icon: quiet
-                      ? Icons.notifications_paused_rounded
-                      : Icons.bedtime_outlined,
+                      ? Icons.notifications_off_rounded
+                      : Icons.bedtime_rounded,
                   label: quiet
                       ? 'Ruhezeit bis ${quietUntil(until!, _now)}'
                       : 'Ruhezeit für Anrufe',
@@ -479,7 +479,7 @@ class _FreundeScreenState extends State<FreundeScreen>
                       : 'Eine Zeit lang klingelt nichts',
                   onTap: () => go((x) => _quiet(x, quiet))),
               SheetChoice(
-                  icon: Icons.notifications_off_outlined,
+                  icon: Icons.notifications_off_rounded,
                   label: muted.isEmpty
                       ? 'Stummgeschaltete Chats'
                       : 'Stummgeschaltete Chats (${muted.length})',
@@ -639,15 +639,15 @@ class _FreundeScreenState extends State<FreundeScreen>
                     icon(Icons.chat_bubble_rounded, _unread, 'ungelesen'),
                 label: 'Chats'),
             NavigationDestination(
-                icon: icon(Icons.phone_outlined, missed, 'verpasst'),
+                icon: icon(Icons.phone_rounded, missed, 'verpasst'),
                 selectedIcon: icon(Icons.phone_rounded, 0, 'verpasst'),
                 label: 'Anrufe'),
             NavigationDestination(
-                icon: icon(Icons.people_outline_rounded, 0, ''),
+                icon: icon(Icons.people_outline, 0, ''),
                 selectedIcon: icon(Icons.people_rounded, 0, ''),
                 label: 'Freunde'),
             NavigationDestination(
-                icon: icon(Icons.person_add_alt_outlined, requests, 'offen'),
+                icon: icon(Icons.person_add_outlined, requests, 'offen'),
                 selectedIcon:
                     icon(Icons.person_add_alt_1_rounded, requests, 'offen'),
                 label: 'Anfragen'),
@@ -1366,7 +1366,7 @@ class _FreundeSuchenScreenState extends State<FreundeSuchenScreen> {
         const Padding(
           padding: EdgeInsets.fromLTRB(24, 24, 24, 28),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.qr_code_scanner_rounded, color: CallInk.gold, size: 44),
+            Icon(Icons.photo_camera, color: CallInk.gold, size: 44),
             SizedBox(height: 14),
             Text('Code einer anderen Person scannen',
                 textAlign: TextAlign.center,
@@ -1512,10 +1512,10 @@ class _FreundeSuchenScreenState extends State<FreundeSuchenScreen> {
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _way(Icons.qr_code_scanner_rounded, 'Code scannen',
+                _way(Icons.photo_camera, 'Code scannen',
                     'mit der Handykamera', _scanHelp),
                 const SizedBox(width: 10),
-                _way(Icons.qr_code_rounded, 'Meinen Code zeigen', 'zum Scannen',
+                _way(Icons.qr_code, 'Meinen Code zeigen', 'zum Scannen',
                     widget.me == null ? null : _qr),
                 const SizedBox(width: 10),
                 _way(Icons.share_rounded, 'Link schicken',

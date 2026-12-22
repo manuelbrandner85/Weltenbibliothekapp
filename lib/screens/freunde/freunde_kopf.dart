@@ -290,7 +290,7 @@ const _introPages = [
       'Chats, Anrufe, Freunde und Anfragen findest du jetzt hier, unten in '
           'den vier Reitern. Die Zahlen zeigen, wo etwas Neues wartet.'),
   _IntroPage(
-      Icons.how_to_reg_rounded,
+      Icons.how_to_reg,
       'Anfragen',
       'Wer dein Freund sein möchte, steht unter „Anfragen“. Dort nimmst du '
           'an oder lehnst ab und siehst, wen du selbst gefragt hast.'),

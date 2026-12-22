@@ -273,7 +273,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
   }
 
   Widget _friendStateButton() => switch (_friendState) {
-        'friend' => _friendButton(Icons.how_to_reg_rounded, 'Befreundet',
+        'friend' => _friendButton(Icons.how_to_reg, 'Befreundet',
             (c, id) => openFriendById(c, id)),
         'asked' => _friendButton(Icons.schedule_rounded, 'Anfrage läuft',
             (c, id) => openFriendById(c, id)),

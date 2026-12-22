@@ -373,8 +373,8 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
           icon: e.video
               ? Icons.videocam_rounded
               : e.outgoing
-                  ? Icons.call_made_rounded
-                  : Icons.call_received_rounded,
+                  ? Icons.north_east_rounded
+                  : Icons.south_west_rounded,
           text: callLine(e),
           when: callWhen(e.when, now),
           missed: e.missed,
@@ -477,8 +477,8 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
         if (_chat case final c?)
           SheetChoice(
               icon: c.muted
-                  ? Icons.notifications_active_outlined
-                  : Icons.notifications_off_outlined,
+                  ? Icons.notifications_active_rounded
+                  : Icons.notifications_off_rounded,
               label: c.muted ? 'Stumm aufheben' : 'Stummschalten',
               detail: c.muted
                   ? 'Neue Nachrichten melden sich wieder'
