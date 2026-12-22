@@ -43,8 +43,8 @@ class FriendsSearchField extends StatelessWidget {
                 : IconButton(
                     tooltip: 'Suche leeren',
                     onPressed: onClear,
-                    icon: const Icon(Icons.close_rounded,
-                        color: CallInk.text3)),
+                    icon:
+                        const Icon(Icons.close_rounded, color: CallInk.text3)),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide.none),

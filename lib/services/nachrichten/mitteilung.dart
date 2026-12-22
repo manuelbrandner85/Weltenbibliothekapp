@@ -227,7 +227,8 @@ Future<bool> oeffneMitteilung(
       return welt.isEmpty ? false : seite(chatDerWelt(welt));
     case 'dm_message':
       final chat = '${data['chat_id'] ?? ''}';
-      if (chat.isEmpty) return seite(const FreundeScreen(tab: FreundeTab.chats));
+      if (chat.isEmpty)
+        return seite(const FreundeScreen(tab: FreundeTab.chats));
       // Already on screen: nothing to open twice.
       if (FriendService.openChat == chat) return true;
       return seite(DirektChatScreen(

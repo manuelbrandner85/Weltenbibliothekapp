@@ -593,7 +593,8 @@ class _FreundeScreenState extends State<FreundeScreen>
           ],
         ),
       ),
-      if (_intro) Positioned.fill(child: FreundeIntroOverlay(onDone: _introDone)),
+      if (_intro)
+        Positioned.fill(child: FreundeIntroOverlay(onDone: _introDone)),
     ]);
   }
 
@@ -631,8 +632,8 @@ class _FreundeScreenState extends State<FreundeScreen>
           height: 68,
           destinations: [
             NavigationDestination(
-                icon: icon(Icons.chat_bubble_outline_rounded, _unread,
-                    'ungelesen'),
+                icon: icon(
+                    Icons.chat_bubble_outline_rounded, _unread, 'ungelesen'),
                 selectedIcon:
                     icon(Icons.chat_bubble_rounded, _unread, 'ungelesen'),
                 label: 'Chats'),
@@ -710,9 +711,7 @@ class _FreundeScreenState extends State<FreundeScreen>
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           FriendsSearchField(
-              controller: _search,
-              onChanged: _typed,
-              onClear: _clearSearch),
+              controller: _search, onChanged: _typed, onClear: _clearSearch),
           if (_error != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -726,8 +725,8 @@ class _FreundeScreenState extends State<FreundeScreen>
               FavouritesBar(
                 favourites: _favs,
                 online: {for (final f in online) f.id},
-                onCall: (p) => startCall(context, [p.toMember()],
-                    video: false, api: _api),
+                onCall: (p) =>
+                    startCall(context, [p.toMember()], video: false, api: _api),
                 onMore: _favouriteMore,
                 onAdd: _addFavourite,
               ),
@@ -757,8 +756,7 @@ class _FreundeScreenState extends State<FreundeScreen>
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
               child: Row(children: [
-                const Icon(Icons.person_add_alt_1_rounded,
-                    color: CallInk.gold),
+                const Icon(Icons.person_add_alt_1_rounded, color: CallInk.gold),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -778,7 +776,8 @@ class _FreundeScreenState extends State<FreundeScreen>
       );
 
   List<Widget> _results(FriendLists lists, DmOverview chats) {
-    final found = searchFriends(_search.text, lists.friends, chats.chats, _calls);
+    final found =
+        searchFriends(_search.text, lists.friends, chats.chats, _calls);
     final mine = {
       for (final f in lists.friends) f.id,
       if (lists.me != null) lists.me!,
@@ -818,8 +817,7 @@ class _FreundeScreenState extends State<FreundeScreen>
       else
         for (final p in others)
           FriendRow(
-            avatar:
-                FriendAvatar(name: p.name, url: p.avatar, online: p.online),
+            avatar: FriendAvatar(name: p.name, url: p.avatar, online: p.online),
             title: p.name,
             line: switch (p.state) {
               'asked' => 'Anfrage läuft',
@@ -874,9 +872,8 @@ class _FreundeScreenState extends State<FreundeScreen>
         line: c.preview,
         lineColor: c.unread > 0 ? CallInk.text : CallInk.text2,
         onTap: () => _openChat(c),
-        onLongPress: c.other == null || c.isGroup
-            ? null
-            : () => _person(c.other!),
+        onLongPress:
+            c.other == null || c.isGroup ? null : () => _person(c.other!),
         trailing: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
@@ -899,9 +896,8 @@ class _FreundeScreenState extends State<FreundeScreen>
 
   Widget _callRow(CallLogEntry e, {bool missedLine = true}) {
     final o = e.others.first;
-    final title = e.others.length == 1
-        ? o.name
-        : e.others.map((x) => x.name).join(', ');
+    final title =
+        e.others.length == 1 ? o.name : e.others.map((x) => x.name).join(', ');
     return FriendRow(
       avatar: FriendAvatar(name: o.name, url: o.avatar, size: 52),
       title: title,
@@ -913,8 +909,7 @@ class _FreundeScreenState extends State<FreundeScreen>
       onTap: () => _personById(o.id, o.name, o.avatar),
       trailing: e.others.length != 1
           ? null
-          : RoundAction(Icons.phone_rounded, '${o.name} zurückrufen',
-              () async {
+          : RoundAction(Icons.phone_rounded, '${o.name} zurückrufen', () async {
               await startCall(context, [o], video: e.video, api: _api);
               if (mounted) await _load();
             }, strong: missedLine),
@@ -941,14 +936,16 @@ class _FreundeScreenState extends State<FreundeScreen>
   }
 
   Widget _friendRow(FriendPerson p) => FriendRow(
-        avatar:
-            FriendAvatar(name: p.name, url: p.avatar, online: p.online, size: 48),
+        avatar: FriendAvatar(
+            name: p.name, url: p.avatar, online: p.online, size: 48),
         title: p.name,
         line: seenText(p, _now),
         lineColor: p.online ? const Color(0xFF7FD69C) : CallInk.text2,
         onTap: () => _person(p),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-          RoundAction(Icons.chat_bubble_outline_rounded, '${p.name} schreiben',
+          RoundAction(
+              Icons.chat_bubble_outline_rounded,
+              '${p.name} schreiben',
               () => _then(() =>
                   openDirectChat(context, p.id, service: widget.service))),
           const SizedBox(width: 8),
@@ -1002,8 +999,7 @@ class _FreundeScreenState extends State<FreundeScreen>
                       side: const BorderSide(color: CallInk.line),
                       minimumSize: const Size(48, 44)),
                   onPressed: () => _answer(p, false),
-                  child: Text('Ablehnen',
-                      semanticsLabel: '${p.name} ablehnen'),
+                  child: Text('Ablehnen', semanticsLabel: '${p.name} ablehnen'),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
@@ -1012,8 +1008,7 @@ class _FreundeScreenState extends State<FreundeScreen>
                       foregroundColor: CallInk.page,
                       minimumSize: const Size(48, 44)),
                   onPressed: () => _answer(p, true),
-                  child: Text('Annehmen',
-                      semanticsLabel: '${p.name} annehmen'),
+                  child: Text('Annehmen', semanticsLabel: '${p.name} annehmen'),
                 ),
               ]),
             ),
@@ -1044,10 +1039,11 @@ class _FreundeScreenState extends State<FreundeScreen>
                     const FriendsSection('Zuletzt dazugekommen'),
                     for (final a in log.take(8))
                       FriendRow(
-                        avatar: FriendAvatar(
-                            name: a.name, url: a.avatar, size: 44),
+                        avatar:
+                            FriendAvatar(name: a.name, url: a.avatar, size: 44),
                         title: a.name,
-                        line: '${a.byMe ? 'Du hast angenommen' : 'Hat deine Anfrage angenommen'}'
+                        line:
+                            '${a.byMe ? 'Du hast angenommen' : 'Hat deine Anfrage angenommen'}'
                             ' · ${callWhen(a.at, _now)}',
                         onTap: () => _personById(a.id, a.name, a.avatar),
                       ),
@@ -1133,8 +1129,8 @@ class _MutedChatsSheetState extends State<_MutedChatsSheet> {
                           size: 44),
                       title: c.title,
                       trailing: TextButton(
-                        style: TextButton.styleFrom(
-                            foregroundColor: CallInk.gold),
+                        style:
+                            TextButton.styleFrom(foregroundColor: CallInk.gold),
                         onPressed: () => _unmute(c),
                         child: const Text('Ton an'),
                       ),
@@ -1179,7 +1175,9 @@ class UnreadCount extends StatelessWidget {
 class GoldLine extends StatelessWidget {
   const GoldLine(
       {super.key,
-      required this.icon, required this.label, required this.onTap});
+      required this.icon,
+      required this.label,
+      required this.onTap});
   final IconData icon;
   final String label;
   final VoidCallback onTap;
@@ -1236,7 +1234,6 @@ class FriendsNotice extends StatelessWidget {
         ]),
       );
 }
-
 
 /// Finding friends: by name, by QR code, by an invitation link, and
 /// people I already wrote or talked with.
@@ -1382,8 +1379,8 @@ class _FreundeSuchenScreenState extends State<FreundeSuchenScreen> {
                 'Code.\n'
                 '3. Tippe auf den Link, der erscheint: Die Weltenbibliothek '
                 'öffnet sich bei dieser Person, und du kannst sie anfragen.',
-                style:
-                    TextStyle(color: CallInk.text2, fontSize: 15, height: 1.55)),
+                style: TextStyle(
+                    color: CallInk.text2, fontSize: 15, height: 1.55)),
           ]),
         ),
       );
@@ -1510,12 +1507,13 @@ class _FreundeSuchenScreenState extends State<FreundeSuchenScreen> {
             const FriendsSection('Andere Wege'),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child:
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 _way(Icons.qr_code_scanner_rounded, 'Code scannen',
                     'mit der Handykamera', _scanHelp),
                 const SizedBox(width: 10),
-                _way(Icons.qr_code_rounded, 'Meinen Code zeigen',
-                    'zum Scannen', widget.me == null ? null : _qr),
+                _way(Icons.qr_code_rounded, 'Meinen Code zeigen', 'zum Scannen',
+                    widget.me == null ? null : _qr),
                 const SizedBox(width: 10),
                 _way(Icons.share_rounded, 'Link schicken',
                     'per WhatsApp, Mail …', widget.me == null ? null : _share),

@@ -71,8 +71,8 @@ class FreundeBadge {
 
   static ValueNotifier<int> _total() {
     final n = ValueNotifier<int>(0);
-    void sum() =>
-        n.value = FriendService.badge.value + CallMissedBadge.instance.count.value;
+    void sum() => n.value =
+        FriendService.badge.value + CallMissedBadge.instance.count.value;
     FriendService.badge.addListener(sum);
     CallMissedBadge.instance.count.addListener(sum);
     sum();
@@ -272,8 +272,7 @@ FriendsSearch searchFriends(String query, List<FriendPerson> friends,
     ],
     calls: [
       for (final e in calls)
-        if (e.others.any((o) => _has(o.name, q)) &&
-            seenCall.add(peopleKey(e)))
+        if (e.others.any((o) => _has(o.name, q)) && seenCall.add(peopleKey(e)))
           e,
     ].take(5).toList(),
   );

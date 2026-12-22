@@ -285,8 +285,8 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
                       ? Icons.check_rounded
                       : Icons.person_add_rounded,
                   size: 18),
-              label: Text(
-                  _friendState == 'asks' ? 'Annehmen' : 'Freund werden'),
+              label:
+                  Text(_friendState == 'asks' ? 'Annehmen' : 'Freund werden'),
               style: FilledButton.styleFrom(
                 backgroundColor: widget.accent.withValues(alpha: 0.22),
                 foregroundColor: widget.accent,

@@ -28,7 +28,11 @@ DirectChat _chat(String id, String who, DateTime at, {String text = 'Hallo'}) =>
       'other': {'id': who, 'name': 'Person $who', 'state': 'friend'},
       'members': const <Object>[],
       'receipts': const <Object>[],
-      'last': {'text': text, 'type': 'text', 'at': at.toUtc().toIso8601String()},
+      'last': {
+        'text': text,
+        'type': 'text',
+        'at': at.toUtc().toIso8601String()
+      },
       'unread': 0,
     });
 
@@ -114,14 +118,16 @@ void main() {
       [
         _call('1', day, 'a'),
         _call('2', day.add(const Duration(hours: 1)), 'a'),
-      ].map((e) => CallLogEntry(
-          id: e.id,
-          video: false,
-          outgoing: false,
-          myState: 'left',
-          seconds: 10,
-          when: e.when,
-          others: [_m('a', 'Mira Sonnfeld')])).toList(),
+      ]
+          .map((e) => CallLogEntry(
+              id: e.id,
+              video: false,
+              outgoing: false,
+              myState: 'left',
+              seconds: 10,
+              when: e.when,
+              others: [_m('a', 'Mira Sonnfeld')]))
+          .toList(),
     );
     expect(r.friends.map((f) => f.id), ['a']);
     expect(r.chats.map((c) => c.id), ['c2']);
@@ -134,7 +140,8 @@ void main() {
 
     test('my request that became a friendship is noted once', () async {
       final log = FriendAcceptLog();
-      await log.compare(FriendLists(outgoing: [_p('l', 'Lena', state: 'asked')]));
+      await log
+          .compare(FriendLists(outgoing: [_p('l', 'Lena', state: 'asked')]));
       expect(log.list.value, isEmpty);
       await log.compare(FriendLists(friends: [_p('l', 'Lena')]));
       expect(log.list.value.single.name, 'Lena');

@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../services/calls/call_api.dart' show CallError, CallLogEntry, CallMember;
+import '../../services/calls/call_api.dart'
+    show CallError, CallLogEntry, CallMember;
 import '../../services/calls/call_favourites.dart';
 import '../../services/chat/freunde_zaehler.dart';
 import '../../services/chat/friend_service.dart';
@@ -316,8 +317,8 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
 
   Future<void> _favourite() async {
     try {
-      final added = await _favs.toggle(
-          FavouritePerson(id: _p.id, name: _p.name, avatar: _p.avatar));
+      final added = await _favs
+          .toggle(FavouritePerson(id: _p.id, name: _p.name, avatar: _p.avatar));
       if (!mounted) return;
       friendToast(
           context,
@@ -425,11 +426,8 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
                 strong: true),
             _big(Icons.videocam_rounded, 'Video',
                 () => _leave((c) => startCall(c, [member], video: true))),
-            _big(
-                Icons.chat_bubble_outline_rounded,
-                'Schreiben',
-                () =>
-                    _leave((c) => openDirectChat(c, _p.id, service: svc))),
+            _big(Icons.chat_bubble_outline_rounded, 'Schreiben',
+                () => _leave((c) => openDirectChat(c, _p.id, service: svc))),
             _big(
                 Icons.mic_rounded,
                 'Sprach\u00adnachricht',
