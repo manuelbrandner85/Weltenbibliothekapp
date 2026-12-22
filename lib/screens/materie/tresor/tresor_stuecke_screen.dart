@@ -378,25 +378,20 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: MergeSemantics(
-            child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 56,
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 2),
-                      child: Text(tresorZeitText(t.sekunde),
-                          style: _leise.copyWith(
-                              fontWeight: FontWeight.w700,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures()
-                              ])),
-                    ),
-                  ),
-                  Expanded(
-                      child: Text(t.anzeige(original: original),
-                          style: _tinte)),
-                ]),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              SizedBox(
+                width: 56,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(tresorZeitText(t.sekunde),
+                      style: _leise.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const [FontFeature.tabularFigures()])),
+                ),
+              ),
+              Expanded(
+                  child: Text(t.anzeige(original: original), style: _tinte)),
+            ]),
           ),
         ),
     ]);
@@ -441,55 +436,55 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
     final video = s.teil == 'video';
     final mitlesen = s.abschrift.isNotEmpty;
     return _papier([
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(
-              s.teil == 'video'
-                  ? Icons.videocam_rounded
-                  : Icons.graphic_eq_rounded,
-              color: _braun),
-          const SizedBox(width: 10),
-          Expanded(child: Text(s.titel, style: _kopf)),
-        ]),
-        _zeit(s),
-        const SizedBox(height: 8),
-        _markiert(s),
-        if (s.zusammenfassung.isNotEmpty) ...[
-          _abschnitt('ZUSAMMENFASSUNG', ''),
-          Text(s.zusammenfassung, style: _tinte),
-        ],
-        const SizedBox(height: 12),
-        if (s.spielbar)
-          FilledButton.icon(
-            onPressed: () => verborgenGeh(
-                context, TresorMitlesenScreen(tresorAufnahme(widget.akte, s))),
-            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-            icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(video
-                ? (mitlesen ? 'Ansehen und mitlesen' : 'Ansehen')
-                : (mitlesen ? 'Anhören und mitlesen' : 'Anhören')),
-          )
-        else if (seite.isNotEmpty) ...[
-          FilledButton.icon(
-            onPressed: () => oeffneQuelle(context, seite),
-            style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-            icon: const Icon(Icons.open_in_new_rounded),
-            label: const Text('Quelle öffnen'),
-          ),
-          const SizedBox(height: 4),
-          Text(
-              video
-                  ? 'Das Video läuft auf der Seite des Anbieters.'
-                  : 'Die Aufnahme läuft auf der Seite des Anbieters.',
-              style: _leise.copyWith(fontSize: 13)),
-        ] else
-          Text('Die Aufnahme selbst liegt nicht vor.', style: _leise),
-        if (mitlesen) _abschrift(s),
-        // The source shows once; the button may already open it.
-        if (seite != s.quelleUrl) ...[
-          const SizedBox(height: 4),
-          _quelle(s),
-        ],
-      ]);
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(
+            s.teil == 'video'
+                ? Icons.videocam_rounded
+                : Icons.graphic_eq_rounded,
+            color: _braun),
+        const SizedBox(width: 10),
+        Expanded(child: Text(s.titel, style: _kopf)),
+      ]),
+      _zeit(s),
+      const SizedBox(height: 8),
+      _markiert(s),
+      if (s.zusammenfassung.isNotEmpty) ...[
+        _abschnitt('ZUSAMMENFASSUNG', ''),
+        Text(s.zusammenfassung, style: _tinte),
+      ],
+      const SizedBox(height: 12),
+      if (s.spielbar)
+        FilledButton.icon(
+          onPressed: () => verborgenGeh(
+              context, TresorMitlesenScreen(tresorAufnahme(widget.akte, s))),
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(video
+              ? (mitlesen ? 'Ansehen und mitlesen' : 'Ansehen')
+              : (mitlesen ? 'Anhören und mitlesen' : 'Anhören')),
+        )
+      else if (seite.isNotEmpty) ...[
+        FilledButton.icon(
+          onPressed: () => oeffneQuelle(context, seite),
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+          icon: const Icon(Icons.open_in_new_rounded),
+          label: const Text('Quelle öffnen'),
+        ),
+        const SizedBox(height: 4),
+        Text(
+            video
+                ? 'Das Video läuft auf der Seite des Anbieters.'
+                : 'Die Aufnahme läuft auf der Seite des Anbieters.',
+            style: _leise.copyWith(fontSize: 13)),
+      ] else
+        Text('Die Aufnahme selbst liegt nicht vor.', style: _leise),
+      if (mitlesen) _abschrift(s),
+      // The source shows once; the button may already open it.
+      if (seite != s.quelleUrl) ...[
+        const SizedBox(height: 4),
+        _quelle(s),
+      ],
+    ]);
   }
 
   /// A stop on the line of events.

@@ -130,19 +130,18 @@ void main() {
   });
 
   test('transcript and summary of a recording are read', () {
-    final s = stueck('ton',
-        medien: 'https://archive.org/download/x/rede.mp3',
-        data: {
-          'sprache': 'en',
-          'summary': 'Worum es geht.',
-          'transcript_note': 'Zeitmarken ungefähr',
-          'transcript': [
-            {'t': 0, 'text': 'Guten Abend.'},
-            {'t': 4.5, 'text': 'Heute spreche ich.', 'de': ''},
-            {'t': 9, 'text': ' '},
-            'kein Abschnitt',
-          ],
-        });
+    final s =
+        stueck('ton', medien: 'https://archive.org/download/x/rede.mp3', data: {
+      'sprache': 'en',
+      'summary': 'Worum es geht.',
+      'transcript_note': 'Zeitmarken ungefähr',
+      'transcript': [
+        {'t': 0, 'text': 'Guten Abend.'},
+        {'t': 4.5, 'text': 'Heute spreche ich.', 'de': ''},
+        {'t': 9, 'text': ' '},
+        'kein Abschnitt',
+      ],
+    });
     expect([for (final t in s.abschrift) t.sekunde], [0, 4.5]);
     expect(s.abschrift.first.text, 'Guten Abend.');
     expect(s.abschriftHinweis, 'Zeitmarken ungefähr');

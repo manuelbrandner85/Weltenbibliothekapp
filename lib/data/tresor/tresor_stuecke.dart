@@ -172,7 +172,8 @@ class TresorStueck {
       einordnung: _s(d['einordnung']),
       wert: _s(d['wert']),
       volltext: volltext,
-      volltextOriginal: vollOriginal.trim() == volltext.trim() ? '' : vollOriginal,
+      volltextOriginal:
+          vollOriginal.trim() == volltext.trim() ? '' : vollOriginal,
       originalSprache: ursprache,
       abschrift: [
         for (final t in TresorAbschnitt.ausListe(d['transcript']))
@@ -186,8 +187,23 @@ class TresorStueck {
 
 /// Endings of sound and film files the player can open.
 const tresorMedienEndungen = <String>[
-  '.mp3', '.mp4', '.m4a', '.m4v', '.aac', '.ogg', '.oga', '.ogv', '.opus',
-  '.wav', '.webm', '.flac', '.mov', '.m3u8', '.mpd', '.mpeg', '.mpg',
+  '.mp3',
+  '.mp4',
+  '.m4a',
+  '.m4v',
+  '.aac',
+  '.ogg',
+  '.oga',
+  '.ogv',
+  '.opus',
+  '.wav',
+  '.webm',
+  '.flac',
+  '.mov',
+  '.m3u8',
+  '.mpd',
+  '.mpeg',
+  '.mpg',
 ];
 
 /// One tray on the table of exhibits, with the parts that lie in it.
