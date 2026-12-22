@@ -12,6 +12,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:weltenbibliothek/screens/calls/call_sheets.dart' show CallInk;
+import 'package:weltenbibliothek/screens/calls/klingelton_sheet.dart';
+import 'package:weltenbibliothek/screens/freunde/freunde_scanner.dart';
+import 'package:weltenbibliothek/services/calls/call_tones.dart';
 import 'package:weltenbibliothek/screens/freunde/direkt_chat_screen.dart';
 import 'package:weltenbibliothek/screens/freunde/freunde_screen.dart';
 import 'package:weltenbibliothek/screens/freunde/freunde_teile.dart';
@@ -530,4 +533,71 @@ void main() {
       expect(find.text('Stummschalten'), findsOneWidget);
     });
   });
+
+  testWidgets('ringtone and scanner', (tester) async {
+    await werkstattShot(
+        tester,
+        'freunde_klingelton',
+        _overPage(KlingeltonSheet(
+            player: _NoTone(), initial: CallTones.byId('harfe'))),
+        folder: 'freunde', check: () {
+      expect(find.text('Klingelton'), findsOneWidget);
+      expect(find.text('Glocke'), findsOneWidget);
+      expect(find.text('Klingelton des Handys'), findsOneWidget);
+      expect(find.byTooltip('Harfe anhören'), findsOneWidget);
+    });
+    await werkstattShot(
+        tester,
+        'freunde_scanner',
+        Scaffold(
+          backgroundColor: Colors.black,
+          extendBodyBehindAppBar: true,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            foregroundColor: Colors.white,
+            title: const Text('Code scannen'),
+            actions: [
+              IconButton(
+                  onPressed: () {}, icon: const Icon(Icons.flash_off)),
+            ],
+          ),
+          body: Stack(fit: StackFit.expand, children: [
+            // Stands in for the camera picture.
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(colors: [
+                  Color(0xFF4A4236),
+                  Color(0xFF231E19),
+                  Color(0xFF0E0B0A),
+                ], stops: [0, 0.55, 1]),
+              ),
+            ),
+            const IgnorePointer(child: ScannerFrame()),
+            const Positioned(
+              left: 24,
+              right: 24,
+              bottom: 40,
+              child: ScannerHint(),
+            ),
+          ]),
+        ),
+        folder: 'freunde', check: () {
+      expect(find.textContaining('Freunde-Code der anderen Person'),
+          findsOneWidget);
+    });
+    await werkstattShot(tester, 'freunde_scanner_kamera',
+        const Scaffold(body: ScannerProblem(noPermission: true)),
+        folder: 'freunde', check: () {
+      expect(find.text('Einstellungen öffnen'), findsOneWidget);
+    });
+  });
+}
+
+class _NoTone implements TonePlayer {
+  @override
+  Future<void> play(String asset) async {}
+  @override
+  Future<void> stop() async {}
+  @override
+  Future<void> dispose() async {}
 }

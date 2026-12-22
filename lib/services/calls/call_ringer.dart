@@ -4,6 +4,7 @@ import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../door_service.dart';
+import 'call_tones.dart';
 
 /// The ringing screen of the phone (also on the lock screen and when the app
 /// is closed). Works in the push isolate too, so it needs nothing of the
@@ -61,8 +62,10 @@ class CallRinger {
     }
   }
 
+  /// [tone]: the res/raw name of the chosen ringtone; without it our own
+  /// tone rings where the app carries it ([ownTone]).
   static CallKitParams paramsFor(Map<String, dynamic> data,
-      {int? ringMillis, bool ownTone = false}) {
+      {int? ringMillis, bool ownTone = false, String? tone}) {
     final callId = '${data['call_id'] ?? ''}';
     final name = '${data['caller_name'] ?? 'Mitglied'}';
     final avatar = '${data['caller_avatar'] ?? ''}';
@@ -95,8 +98,8 @@ class CallRinger {
         textDecline: 'Ablehnen',
         isCustomNotification: true,
         isShowLogo: false,
-        ringtonePath:
-            ownTone ? 'weltenbibliothek_anruf' : 'system_ringtone_default',
+        ringtonePath: tone ??
+            (ownTone ? 'weltenbibliothek_anruf' : CallTones.systemRaw),
         backgroundColor: '#0E0B16',
         actionColor: '#3DDC84',
         textColor: '#FFFFFF',
@@ -133,8 +136,11 @@ class CallRinger {
       }
       _rung[id] = now;
       if ((await activeCalls()).any((c) => c.id == id)) return;
-      await FlutterCallkitIncoming.showCallkitIncoming(
-          paramsFor(data, ringMillis: left, ownTone: await _hasOwnTone()));
+      final own = await _hasOwnTone();
+      await FlutterCallkitIncoming.showCallkitIncoming(paramsFor(data,
+          ringMillis: left,
+          ownTone: own,
+          tone: CallTones.rawFor(await CallTones.chosen(), ownTones: own)));
     } catch (e) {
       if (kDebugMode) debugPrint('call ring failed: $e');
     }

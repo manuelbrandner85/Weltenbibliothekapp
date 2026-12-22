@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-22-02",
+      "titel": "Version 5.83.0",
+      "items": [
+        {
+          "titel": "Freunde an einem Ort",
+          "was": "Chats, Anrufe, Freunde und Anfragen findest du jetzt in einem Bereich mit vier Reitern. Die Zahlen zeigen, wo etwas Neues wartet.",
+          "wo": "Startseite, Kachel Freunde",
+          "foto": "intro_neu"
+        },
+        {
+          "titel": "Code direkt scannen",
+          "was": "Den Freunde-Code einer anderen Person scannst du jetzt in der App. Halte die Kamera darauf, und ihr Profil öffnet sich.",
+          "wo": "Freunde, Freunde finden, Code scannen",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Dein Klingelton",
+          "was": "Wähle, wie es bei Anrufen klingelt: Glocke, Harfe, Kristall, Sanft, der vertraute Ton der Weltenbibliothek oder der Ton deines Handys. Jeden kannst du vorher anhören.",
+          "wo": "Freunde, Zahnrad oben, Klingelton",
+          "foto": "materie_telefon"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-01",
       "titel": "Alles am richtigen Platz",
       "items": [

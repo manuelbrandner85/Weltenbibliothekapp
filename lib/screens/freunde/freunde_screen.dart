@@ -18,6 +18,8 @@ import '../../services/restriction_guard.dart';
 import '../../services/user_service.dart';
 import '../../widgets/restriction_gate.dart';
 import '../../widgets/wb_skeleton.dart';
+import '../../services/calls/call_tones.dart';
+import '../calls/klingelton_sheet.dart';
 import '../calls/anrufe_screen.dart';
 import '../calls/call_list_parts.dart' show QuietChoiceSheet, quietUntil;
 import '../calls/call_people_sheet.dart';
@@ -25,6 +27,7 @@ import '../calls/call_sheets.dart' show CallInk, SheetChoice, startCall;
 import '../shared/blocked_people_screen.dart';
 import 'direkt_chat_screen.dart';
 import 'freunde_kopf.dart';
+import 'freunde_scanner.dart';
 import 'freunde_teile.dart';
 
 /// "14:05", "Gestern", "Mo", "3.12." for the list of chats.
@@ -493,6 +496,14 @@ class _FreundeScreenState extends State<FreundeScreen>
                   onTap: () => go((x) => Navigator.of(x).push(
                       MaterialPageRoute<void>(
                           builder: (_) => const BlockedPeopleScreen())))),
+              FutureBuilder<CallTone>(
+                  future: CallTones.chosen(),
+                  builder: (_, tone) => SheetChoice(
+                      icon: Icons.music_note_rounded,
+                      label: 'Klingelton',
+                      detail: tone.data?.name ?? 'Wie es bei Anrufen klingelt',
+                      onTap: () => go((x) => friendSheet<void>(
+                          x, const KlingeltonSheet())))),
               SheetChoice(
                   icon: Icons.qr_code,
                   label: 'Mein Freunde-Code',
@@ -1364,32 +1375,13 @@ class _FreundeSuchenScreenState extends State<FreundeSuchenScreen> {
         context, FriendQrSheet(me: me, name: UserService.getCurrentUsername()));
   }
 
-  void _scanHelp() => friendSheet<void>(
-        context,
-        const Padding(
-          padding: EdgeInsets.fromLTRB(24, 24, 24, 28),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.photo_camera, color: CallInk.gold, size: 44),
-            SizedBox(height: 14),
-            Text('Code einer anderen Person scannen',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                    color: CallInk.text,
-                    fontSize: 19,
-                    fontWeight: FontWeight.w600)),
-            SizedBox(height: 10),
-            Text(
-                '1. Die andere Person öffnet „Freunde“ und tippt oben auf das '
-                'QR-Zeichen.\n'
-                '2. Du öffnest die Kamera deines Handys und hältst sie auf den '
-                'Code.\n'
-                '3. Tippe auf den Link, der erscheint: Die Weltenbibliothek '
-                'öffnet sich bei dieser Person, und du kannst sie anfragen.',
-                style: TextStyle(
-                    color: CallInk.text2, fontSize: 15, height: 1.55)),
-          ]),
-        ),
-      );
+  /// Scans the code of another person right in the app and opens her card.
+  Future<void> _scan() async {
+    final id = await Navigator.of(context).push<String>(
+        MaterialPageRoute(builder: (_) => const FreundeScanner()));
+    if (id == null || !mounted) return;
+    await openFriendById(context, id, service: _svc);
+  }
 
   void _share() {
     final me = widget.me;
@@ -1515,8 +1507,8 @@ class _FreundeSuchenScreenState extends State<FreundeSuchenScreen> {
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
               child:
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _way(Icons.photo_camera, 'Code scannen', 'mit der Handykamera',
-                    _scanHelp),
+                _way(Icons.qr_code_scanner_rounded, 'Code scannen',
+                    'mit der Kamera', _scan),
                 const SizedBox(width: 10),
                 _way(Icons.qr_code, 'Meinen Code zeigen', 'zum Scannen',
                     widget.me == null ? null : _qr),

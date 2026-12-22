@@ -17,6 +17,7 @@ import '../calls/anrufe_screen.dart' show callLine, callWhen;
 import '../calls/call_screen.dart' show CallAvatar;
 import '../calls/call_sheets.dart' show CallInk, SheetChoice, startCall;
 import 'direkt_chat_screen.dart';
+import 'freunde_scanner.dart';
 import 'freunde_screen.dart' show chatWhen;
 
 void friendToast(BuildContext context, String text) {
@@ -593,6 +594,26 @@ class FriendQrSheet extends StatelessWidget {
                 'Werde mein Freund in der Weltenbibliothek:\n$link'),
             icon: const Icon(Icons.share_rounded, size: 20),
             label: const Text('Link verschicken'),
+          ),
+        ),
+        const SizedBox(height: 6),
+        SizedBox(
+          width: double.infinity,
+          child: TextButton.icon(
+            style: TextButton.styleFrom(
+                foregroundColor: CallInk.gold,
+                minimumSize: const Size.fromHeight(48)),
+            onPressed: () async {
+              final nav = Navigator.of(context);
+              nav.pop();
+              final id = await nav.push<String>(
+                  MaterialPageRoute(builder: (_) => const FreundeScanner()));
+              if (id != null && nav.context.mounted) {
+                await openFriendById(nav.context, id);
+              }
+            },
+            icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
+            label: const Text('Code einer anderen Person scannen'),
           ),
         ),
       ]),
