@@ -276,6 +276,7 @@ TresorAkte tresorAufnahme(TresorAkte e, TresorStueck s) => TresorAkte(
       herkunft: s.quelleTitel,
       medienUrl: s.spielbar ? s.medienUrl : null,
       transkript: s.abschrift,
+      abschriftHinweis: s.abschriftHinweis,
       quellen: [
         if (s.quelleUrl.startsWith('https://'))
           TresorQuelle(s.quelleTitel, s.quelleUrl),

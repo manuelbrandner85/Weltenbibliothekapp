@@ -171,6 +171,7 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
   Widget build(BuildContext context) {
     final e = widget.akte;
     final sprache = tresorSprachen[e.sprache] ?? e.sprache;
+    final abschrift = tresorAbschriftZeile(e.abschriftSprache, e.sprache);
     return WBSubPage(
       world: WBWorld.materie,
       title: _teile.isEmpty ? 'Aufnahme' : 'Abspielen und mitlesen',
@@ -207,10 +208,10 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                       ? 'Eigene deutsche Übersetzung, gesprochen wird $sprache. '
                           'Tippe auf eine Zeile oder auf das Tonband, um '
                           'dorthin zu springen.'
-                      : 'Text der Aufnahme auf $sprache. Tippe auf eine '
-                          'Zeile oder auf das Tonband, um dorthin zu '
-                          'springen. Das hervorgehobene Wort ist nach der '
-                          'Zeit geschätzt.',
+                      : '$abschrift. '
+                          'Tippe auf eine Zeile oder auf das Tonband, um '
+                          'dorthin zu springen. Das hervorgehobene Wort ist '
+                          'nach der Zeit geschätzt.',
                   style: verborgenSub),
             ),
             IconButton(
@@ -222,6 +223,11 @@ class _TresorMitlesenScreenState extends State<TresorMitlesenScreen> {
                   color: _folgen ? verborgenGold : Colors.white54),
             ),
           ]),
+        if (e.abschriftHinweis.trim().isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text('Hinweis zur Abschrift: ${e.abschriftHinweis.trim()}',
+              style: verborgenSub.copyWith(fontStyle: FontStyle.italic)),
+        ],
         const SizedBox(height: 6),
         for (var i = 0; i < _teile.length; i++) _zeile(i),
         const SizedBox(height: 16),

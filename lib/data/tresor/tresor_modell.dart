@@ -70,6 +70,65 @@ const tresorSprachen = <String, String>{
   'ug': 'Uigurisch',
 };
 
+// Short, frequent words that tell German lines from English ones.
+const _deutscheWoerter = <String>{
+  'der', 'die', 'das', 'und', 'ist', 'nicht', 'ich', 'wir', 'sie', 'ein',
+  'eine', 'mit', 'von', 'zu', 'den', 'dem', 'des', 'auf', 'für', 'auch',
+  'sich', 'es', 'im', 'wie', 'aber', 'haben', 'hat', 'wird', 'sind', 'noch',
+};
+const _englischeWoerter = <String>{
+  'the', 'and', 'is', 'not', 'we', 'they', 'you', 'of', 'to', 'that',
+  'with', 'for', 'this', 'are', 'was', 'have', 'has', 'will', 'it', 'be',
+  'on', 'at', 'from', 'our', 'what', 'which', 'were', 'been', 'he', 'she',
+};
+
+/// The note on a transcript says its lines were put into German.
+bool tresorHinweisDeutsch(String hinweis) => RegExp(
+        r'ins deutsche|auf deutsch|deutsche (übersetzung|kurzfassung|fassung)'
+        r'|übersetzt|übertragen',
+        caseSensitive: false)
+    .hasMatch(hinweis);
+
+/// Language code of the words in the transcript lines ([TresorAbschnitt.text]),
+/// which is not always the language spoken on the tape: many transcripts
+/// were put into German. Counts frequent German and English words first and
+/// falls back to the note ([hinweis]) and then to [gesprochen].
+String tresorAbschriftSprache(List<TresorAbschnitt> teile,
+    {required String gesprochen, String hinweis = ''}) {
+  var de = 0;
+  var en = 0;
+  for (final t in teile) {
+    for (final w in t.text.toLowerCase().split(RegExp(r'[^a-zäöüß]+'))) {
+      if (_deutscheWoerter.contains(w)) de++;
+      if (_englischeWoerter.contains(w)) en++;
+    }
+  }
+  if (de >= 2 && de > en * 2) return 'de';
+  if (en >= 2 && en > de * 2) return 'en';
+  // Lines with their own German translation keep the original in the text.
+  final eigeneUebersetzung = teile.any((t) => t.deutsch.isNotEmpty);
+  if (!eigeneUebersetzung && tresorHinweisDeutsch(hinweis)) return 'de';
+  return gesprochen;
+}
+
+/// German name of a language code, the code itself when it is unknown.
+String tresorSprachName(String code) => tresorSprachen[code] ?? code;
+
+/// Line above a transcript naming the language its lines are written in,
+/// for example "Abschrift auf Deutsch, aus dem Englischen übertragen".
+String tresorAbschriftZeile(String abschrift, String gesprochen) {
+  final name = tresorSprachName(abschrift);
+  if (abschrift.isEmpty) return 'Abschrift der Aufnahme';
+  if (gesprochen.isEmpty || gesprochen == abschrift) {
+    return 'Abschrift auf $name';
+  }
+  final von = tresorSprachen[gesprochen];
+  final herkunft = von == null
+      ? 'aus der Sprache der Aufnahme übertragen'
+      : 'aus dem ${von == 'Latein' ? 'Lateinischen' : '${von}en'} übertragen';
+  return 'Abschrift auf $name, $herkunft';
+}
+
 String _s(Object? v) => v == null ? '' : '$v';
 
 double? _d(Object? v) => v is num ? v.toDouble() : double.tryParse(_s(v));
@@ -218,6 +277,7 @@ class TresorAkte {
     this.bildUrl = '',
     this.bildQuelle = '',
     this.geschichte = '',
+    this.abschriftHinweis = '',
   });
 
   final String id;
@@ -261,6 +321,13 @@ class TresorAkte {
 
   /// The whole story in German, long.
   final String geschichte;
+
+  /// How the transcript was made, for example "ins Deutsche übertragen".
+  final String abschriftHinweis;
+
+  /// Language code of the words in [transkript].
+  String get abschriftSprache => tresorAbschriftSprache(transkript,
+      gesprochen: sprache, hinweis: abschriftHinweis);
 
   /// A photo shows only from a trusted place and with its credit.
   bool get hatBild =>
@@ -323,6 +390,7 @@ class TresorAkte {
       bildUrl: _s(m['image_url']),
       bildQuelle: _s(m['image_credit']),
       geschichte: _s(m['story']),
+      abschriftHinweis: _s(m['transcript_note']),
     );
   }
 }
