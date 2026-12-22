@@ -621,4 +621,63 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')
           AND NOT EXISTS (SELECT 1 FROM tresor_entry_people p WHERE p.entry_id = e.id)) = 0, 'every new file names people';
 END $$;
+-- BEGIN tresor-neu packs (v332 and later): load twice, nothing doubles, every file complete.
+\ir ../migrations/20261223_v332_tresor_neu_03.sql
+\ir ../migrations/20261223_v333_tresor_neu_04.sql
+\ir ../migrations/20261223_v334_tresor_neu_05.sql
+\ir ../migrations/20261223_v335_tresor_neu_06.sql
+\ir ../migrations/20261223_v336_tresor_neu_07.sql
+\ir ../migrations/20261223_v337_tresor_neu_08.sql
+\ir ../migrations/20261223_v338_tresor_neu_09.sql
+\ir ../migrations/20261223_v339_tresor_neu_10.sql
+\ir ../migrations/20261223_v340_tresor_neu_11.sql
+\ir ../migrations/20261223_v341_tresor_neu_12.sql
+\ir ../migrations/20261223_v342_tresor_neu_13.sql
+\ir ../migrations/20261223_v343_tresor_neu_14.sql
+\ir ../migrations/20261223_v344_tresor_neu_15.sql
+\ir ../migrations/20261223_v345_tresor_neu_16.sql
+\ir ../migrations/20261223_v346_tresor_neu_17.sql
+\ir ../migrations/20261223_v347_tresor_neu_18.sql
+\ir ../migrations/20261223_v348_tresor_neu_19.sql
+\ir ../migrations/20261223_v349_tresor_neu_20.sql
+\ir ../migrations/20261223_v370_tresor_neu_21.sql
+\ir ../migrations/20261223_v371_tresor_neu_22.sql
+\ir ../migrations/20261223_v372_tresor_neu_23.sql
+\ir ../migrations/20261223_v373_tresor_neu_24.sql
+\ir ../migrations/20261223_v374_tresor_neu_25.sql
+CREATE TEMP TABLE neu2_before AS SELECT (SELECT count(*) FROM tresor_entries) AS e, (SELECT count(*) FROM tresor_exhibits) AS x;
+\ir ../migrations/20261223_v332_tresor_neu_03.sql
+\ir ../migrations/20261223_v333_tresor_neu_04.sql
+\ir ../migrations/20261223_v334_tresor_neu_05.sql
+\ir ../migrations/20261223_v335_tresor_neu_06.sql
+\ir ../migrations/20261223_v336_tresor_neu_07.sql
+\ir ../migrations/20261223_v337_tresor_neu_08.sql
+\ir ../migrations/20261223_v338_tresor_neu_09.sql
+\ir ../migrations/20261223_v339_tresor_neu_10.sql
+\ir ../migrations/20261223_v340_tresor_neu_11.sql
+\ir ../migrations/20261223_v341_tresor_neu_12.sql
+\ir ../migrations/20261223_v342_tresor_neu_13.sql
+\ir ../migrations/20261223_v343_tresor_neu_14.sql
+\ir ../migrations/20261223_v344_tresor_neu_15.sql
+\ir ../migrations/20261223_v345_tresor_neu_16.sql
+\ir ../migrations/20261223_v346_tresor_neu_17.sql
+\ir ../migrations/20261223_v347_tresor_neu_18.sql
+\ir ../migrations/20261223_v348_tresor_neu_19.sql
+\ir ../migrations/20261223_v349_tresor_neu_20.sql
+\ir ../migrations/20261223_v370_tresor_neu_21.sql
+\ir ../migrations/20261223_v371_tresor_neu_22.sql
+\ir ../migrations/20261223_v372_tresor_neu_23.sql
+\ir ../migrations/20261223_v373_tresor_neu_24.sql
+\ir ../migrations/20261223_v374_tresor_neu_25.sql
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_entries) = (SELECT e FROM neu2_before), 'packs: a repeated load adds no file';
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT x FROM neu2_before), 'packs: a repeated load adds no exhibit';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby', 'ramelow-beobachtung', 'halle-anschlag', 'g36', 'schienenkartell', 'glencore', 'suisse-secrets', 'verdingkinder', 'vincenz-raiffeisen', 'sorge', 'topas', 'staatstrojaner', 'biermann', 'kentler', 'greensill', 'fifa-2015', 'pollard', 'profumo', 'vanunu', 'lockheed-1976', 'tiergartenmord', 'luebcke', 'landshut', 'wurstkartell', 'zementkartell', 'mirage-affaere', 'ajax-iran', 'lidl-ueberwachung', 'bad-kleinen', 'gladbeck', 'swissair', 'swissleaks', 'hanssen', 'kerviel', 'hanau', 'oury-jalloh', 'kirch-breuer', 'hypo-alpe-adria', 'opcw-gru', 'mincemeat', 'abu-ghraib', 'ivy-bells', 'lichtenhagen', 'solingen-1993', 'ddr-zwangsadoption', 'jeanmaire', 'loveparade', 'elbphilharmonie', 'aktion-t4', 'operation-infektion', 'lucona', 'akh-skandal', 'fichenaffaere', 'mitrochin', 'olympus', 'auschwitzprozess', 'heckler-mexiko', 'eurofighter', 'kaprun', 'kopp-affaere', 'archegos', 'telekom-spitzel', 'demjanjuk', 'ber-flughafen', 'schreiber-fuchs', 'ultra-bletchley', 'franz-fuchs', 'gorleben', 'haeftlingsfreikauf', 'schweizerhalle', 'heimkinder-west', 'bvt-razzia', 'forex-kartell', 'ddr-haeftlingsarbeit', 'torgau', 'hypo-real-estate', 'autokartell', 'bawag', 'ben-barka', 'mollath', 'flowtex', 'deutsche-bank-spiegelhandel', 'glykolwein', 'ames', 'berliner-tunnel', 'illegals-2010', 'daimler-fcpa', 'mannesmann', 'vw-betriebsrat', 'toll-collect', 'lillehammer', 'boeing-max', 'oil-for-food', 'teapot-dome', 'noricum', 'commerzialbank', 'ischgl', 'odebrecht', 'klimastiftung-mv', 'telekom-austria', 'credit-suisse', 'barings', 'abramoff', 'qatargate', 'wells-fargo', 'stanford-ponzi', 'onyx', 'asse', 'daschner')) = 138, 'packs: all new files are there';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby', 'ramelow-beobachtung', 'halle-anschlag', 'g36', 'schienenkartell', 'glencore', 'suisse-secrets', 'verdingkinder', 'vincenz-raiffeisen', 'sorge', 'topas', 'staatstrojaner', 'biermann', 'kentler', 'greensill', 'fifa-2015', 'pollard', 'profumo', 'vanunu', 'lockheed-1976', 'tiergartenmord', 'luebcke', 'landshut', 'wurstkartell', 'zementkartell', 'mirage-affaere', 'ajax-iran', 'lidl-ueberwachung', 'bad-kleinen', 'gladbeck', 'swissair', 'swissleaks', 'hanssen', 'kerviel', 'hanau', 'oury-jalloh', 'kirch-breuer', 'hypo-alpe-adria', 'opcw-gru', 'mincemeat', 'abu-ghraib', 'ivy-bells', 'lichtenhagen', 'solingen-1993', 'ddr-zwangsadoption', 'jeanmaire', 'loveparade', 'elbphilharmonie', 'aktion-t4', 'operation-infektion', 'lucona', 'akh-skandal', 'fichenaffaere', 'mitrochin', 'olympus', 'auschwitzprozess', 'heckler-mexiko', 'eurofighter', 'kaprun', 'kopp-affaere', 'archegos', 'telekom-spitzel', 'demjanjuk', 'ber-flughafen', 'schreiber-fuchs', 'ultra-bletchley', 'franz-fuchs', 'gorleben', 'haeftlingsfreikauf', 'schweizerhalle', 'heimkinder-west', 'bvt-razzia', 'forex-kartell', 'ddr-haeftlingsarbeit', 'torgau', 'hypo-real-estate', 'autokartell', 'bawag', 'ben-barka', 'mollath', 'flowtex', 'deutsche-bank-spiegelhandel', 'glykolwein', 'ames', 'berliner-tunnel', 'illegals-2010', 'daimler-fcpa', 'mannesmann', 'vw-betriebsrat', 'toll-collect', 'lillehammer', 'boeing-max', 'oil-for-food', 'teapot-dome', 'noricum', 'commerzialbank', 'ischgl', 'odebrecht', 'klimastiftung-mv', 'telekom-austria', 'credit-suisse', 'barings', 'abramoff', 'qatargate', 'wells-fargo', 'stanford-ponzi', 'onyx', 'asse', 'daschner') AND full_text = '') = 0, 'packs: every file has its full text';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby', 'ramelow-beobachtung', 'halle-anschlag', 'g36', 'schienenkartell', 'glencore', 'suisse-secrets', 'verdingkinder', 'vincenz-raiffeisen', 'sorge', 'topas', 'staatstrojaner', 'biermann', 'kentler', 'greensill', 'fifa-2015', 'pollard', 'profumo', 'vanunu', 'lockheed-1976', 'tiergartenmord', 'luebcke', 'landshut', 'wurstkartell', 'zementkartell', 'mirage-affaere', 'ajax-iran', 'lidl-ueberwachung', 'bad-kleinen', 'gladbeck', 'swissair', 'swissleaks', 'hanssen', 'kerviel', 'hanau', 'oury-jalloh', 'kirch-breuer', 'hypo-alpe-adria', 'opcw-gru', 'mincemeat', 'abu-ghraib', 'ivy-bells', 'lichtenhagen', 'solingen-1993', 'ddr-zwangsadoption', 'jeanmaire', 'loveparade', 'elbphilharmonie', 'aktion-t4', 'operation-infektion', 'lucona', 'akh-skandal', 'fichenaffaere', 'mitrochin', 'olympus', 'auschwitzprozess', 'heckler-mexiko', 'eurofighter', 'kaprun', 'kopp-affaere', 'archegos', 'telekom-spitzel', 'demjanjuk', 'ber-flughafen', 'schreiber-fuchs', 'ultra-bletchley', 'franz-fuchs', 'gorleben', 'haeftlingsfreikauf', 'schweizerhalle', 'heimkinder-west', 'bvt-razzia', 'forex-kartell', 'ddr-haeftlingsarbeit', 'torgau', 'hypo-real-estate', 'autokartell', 'bawag', 'ben-barka', 'mollath', 'flowtex', 'deutsche-bank-spiegelhandel', 'glykolwein', 'ames', 'berliner-tunnel', 'illegals-2010', 'daimler-fcpa', 'mannesmann', 'vw-betriebsrat', 'toll-collect', 'lillehammer', 'boeing-max', 'oil-for-food', 'teapot-dome', 'noricum', 'commerzialbank', 'ischgl', 'odebrecht', 'klimastiftung-mv', 'telekom-austria', 'credit-suisse', 'barings', 'abramoff', 'qatargate', 'wells-fargo', 'stanford-ponzi', 'onyx', 'asse', 'daschner')
+          AND (SELECT count(*) FROM tresor_exhibits x WHERE x.entry_id = e.id) < 40) = 0, 'packs: every file has 40 exhibits';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby', 'ramelow-beobachtung', 'halle-anschlag', 'g36', 'schienenkartell', 'glencore', 'suisse-secrets', 'verdingkinder', 'vincenz-raiffeisen', 'sorge', 'topas', 'staatstrojaner', 'biermann', 'kentler', 'greensill', 'fifa-2015', 'pollard', 'profumo', 'vanunu', 'lockheed-1976', 'tiergartenmord', 'luebcke', 'landshut', 'wurstkartell', 'zementkartell', 'mirage-affaere', 'ajax-iran', 'lidl-ueberwachung', 'bad-kleinen', 'gladbeck', 'swissair', 'swissleaks', 'hanssen', 'kerviel', 'hanau', 'oury-jalloh', 'kirch-breuer', 'hypo-alpe-adria', 'opcw-gru', 'mincemeat', 'abu-ghraib', 'ivy-bells', 'lichtenhagen', 'solingen-1993', 'ddr-zwangsadoption', 'jeanmaire', 'loveparade', 'elbphilharmonie', 'aktion-t4', 'operation-infektion', 'lucona', 'akh-skandal', 'fichenaffaere', 'mitrochin', 'olympus', 'auschwitzprozess', 'heckler-mexiko', 'eurofighter', 'kaprun', 'kopp-affaere', 'archegos', 'telekom-spitzel', 'demjanjuk', 'ber-flughafen', 'schreiber-fuchs', 'ultra-bletchley', 'franz-fuchs', 'gorleben', 'haeftlingsfreikauf', 'schweizerhalle', 'heimkinder-west', 'bvt-razzia', 'forex-kartell', 'ddr-haeftlingsarbeit', 'torgau', 'hypo-real-estate', 'autokartell', 'bawag', 'ben-barka', 'mollath', 'flowtex', 'deutsche-bank-spiegelhandel', 'glykolwein', 'ames', 'berliner-tunnel', 'illegals-2010', 'daimler-fcpa', 'mannesmann', 'vw-betriebsrat', 'toll-collect', 'lillehammer', 'boeing-max', 'oil-for-food', 'teapot-dome', 'noricum', 'commerzialbank', 'ischgl', 'odebrecht', 'klimastiftung-mv', 'telekom-austria', 'credit-suisse', 'barings', 'abramoff', 'qatargate', 'wells-fargo', 'stanford-ponzi', 'onyx', 'asse', 'daschner')
+          AND NOT EXISTS (SELECT 1 FROM tresor_entry_people p WHERE p.entry_id = e.id)) = 0, 'packs: every file names people';
+END $$;
+-- END tresor-neu packs
 SELECT 'tresor ok';
