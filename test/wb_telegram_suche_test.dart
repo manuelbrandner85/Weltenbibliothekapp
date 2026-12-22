@@ -5,9 +5,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:weltenbibliothek/widgets/telegram/wb_telegram_channels.dart';
 
-http.Response _json(Object body) => http.Response.bytes(
-    utf8.encode(jsonEncode(body)), 200,
-    headers: {'content-type': 'application/json'});
+http.Response _json(Object body) =>
+    http.Response.bytes(utf8.encode(jsonEncode(body)), 200,
+        headers: {'content-type': 'application/json'});
 
 void main() {
   test('a word goes as q, a hashtag as topic', () async {

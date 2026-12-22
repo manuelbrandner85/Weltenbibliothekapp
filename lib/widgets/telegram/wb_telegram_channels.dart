@@ -37,11 +37,8 @@ const wbTelegramChannels = <WbTelegramChannel>[
       'Videoarchiv',
       'Dokus, Vorträge und Interviews, nach Themen geordnet.',
       Icons.play_circle_rounded),
-  WbTelegramChannel(
-      'weltenbibliothekbilder',
-      'Bilder',
-      'Karten, Grafiken und historische Bilder.',
-      Icons.image_outlined),
+  WbTelegramChannel('weltenbibliothekbilder', 'Bilder',
+      'Karten, Grafiken und historische Bilder.', Icons.image_outlined),
   WbTelegramChannel('weltenbibliothekhoerbuch', 'Hörbücher',
       'Hörbücher und Hördokus zum Nachhören.', Icons.headset_rounded),
   WbTelegramChannel('weltenbibliothekpdf', 'PDF-Bücher',
@@ -51,10 +48,14 @@ const wbTelegramChannels = <WbTelegramChannel>[
       'Podcast „Wach auf, aber lach dabei“',
       'Gespräche mit Humor und Tiefgang.',
       Icons.mic_rounded),
-  WbTelegramChannel('Weltenbibliothekinfo', 'Info',
+  WbTelegramChannel(
+      'Weltenbibliothekinfo',
+      'Info',
       'Neuigkeiten und Hinweise rund um die Weltenbibliothek.',
       Icons.info_outline_rounded),
-  WbTelegramChannel('weltenbibliothekchat', 'Chat und Diskussion',
+  WbTelegramChannel(
+      'weltenbibliothekchat',
+      'Chat und Diskussion',
       'Hier redest du mit anderen über die Themen. Suche: /suche Stichwort',
       Icons.forum_rounded),
 ];
@@ -115,8 +116,10 @@ Future<WbTelegramSuchErgebnis> sucheInTelegram(String q,
     final res = await c.get(uri).timeout(const Duration(seconds: 12));
     final data = jsonDecode(utf8.decode(res.bodyBytes));
     final roh = (data is Map ? data['treffer'] : null) as List? ?? const [];
-    final treffer =
-        roh.map(WbTelegramTreffer.fromJson).whereType<WbTelegramTreffer>().toList();
+    final treffer = roh
+        .map(WbTelegramTreffer.fromJson)
+        .whereType<WbTelegramTreffer>()
+        .toList();
     final fehler = data is Map ? data['error'] as String? : null;
     if (treffer.isEmpty) {
       return WbTelegramSuchErgebnis(
@@ -135,8 +138,8 @@ Future<void> _oeffne(BuildContext context, Uri uri, String name) async {
   final ok = await launchUrl(uri, mode: LaunchMode.externalApplication)
       .catchError((_) => false);
   if (!ok && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('$name ließ sich nicht öffnen. Adresse: $uri')));
+    ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('$name ließ sich nicht öffnen. Adresse: $uri')));
   }
 }
 
@@ -223,7 +226,6 @@ class _WbTelegramSucheState extends State<WbTelegramSuche> {
     ]);
   }
 }
-
 
 /// Card with all channels; tapping a row opens it in Telegram.
 class WbTelegramChannelsCard extends StatelessWidget {
@@ -336,18 +338,18 @@ class _OrdnerKnopf extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: FilledButton.icon(
-      style: FilledButton.styleFrom(
-        backgroundColor: const Color(0xFF2AABEE),
-        foregroundColor: Colors.white,
-        minimumSize: const Size.fromHeight(52),
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      ),
-      onPressed: () => _oeffne(context, Uri.parse(wbTelegramOrdnerLink),
-          'Der Ordner mit allen Kanälen'),
-      icon: const Icon(Icons.folder_special_rounded),
-      label: const Text('Alle Kanäle mit einem Tipp abonnieren',
-          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+        style: FilledButton.styleFrom(
+          backgroundColor: const Color(0xFF2AABEE),
+          foregroundColor: Colors.white,
+          minimumSize: const Size.fromHeight(52),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        onPressed: () => _oeffne(context, Uri.parse(wbTelegramOrdnerLink),
+            'Der Ordner mit allen Kanälen'),
+        icon: const Icon(Icons.folder_special_rounded),
+        label: const Text('Alle Kanäle mit einem Tipp abonnieren',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
       ),
     );
   }
