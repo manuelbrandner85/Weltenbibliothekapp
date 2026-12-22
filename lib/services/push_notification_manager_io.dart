@@ -326,6 +326,7 @@ class PushNotificationManager with WidgetsBindingObserver {
       const InitializationSettings(android: androidInit, iOS: iosInit),
       onDidReceiveNotificationResponse: _onNotificationTap,
     );
+    unawaited(_handleLaunchNotification());
 
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       final impl = _localPlugin.resolvePlatformSpecificImplementation<
@@ -984,6 +985,21 @@ class PushNotificationManager with WidgetsBindingObserver {
   void _onFcmOpenedApp(RemoteMessage message) {
     if (message.data.isNotEmpty) {
       _deepLinkHandler?.call(Map<String, dynamic>.from(message.data));
+    }
+  }
+
+  /// The app was closed and a tap on a local notification started it: open
+  /// what the notification was about once the first pages are up.
+  Future<void> _handleLaunchNotification() async {
+    try {
+      final details = await _localPlugin.getNotificationAppLaunchDetails();
+      final response = details?.notificationResponse;
+      if (details?.didNotificationLaunchApp != true || response == null) return;
+      await WidgetsBinding.instance.endOfFrame;
+      await Future<void>.delayed(const Duration(seconds: 2));
+      _onNotificationTap(response);
+    } catch (e) {
+      if (kDebugMode) debugPrint('launch notification failed: $e');
     }
   }
 

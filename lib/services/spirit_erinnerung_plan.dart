@@ -43,6 +43,20 @@ enum ErinnerungsArt {
   /// When it rings, in one sentence.
   final String wann;
 
+  /// Title of the Spirit tool a tap on the reminder opens.
+  String get werkzeug => switch (this) {
+        neumond => 'Neumond-Wünsche',
+        vollmond => 'Mondkalender',
+        transit => 'Planeten & Transite',
+        guterTag => 'Guter Tag',
+        biorhythmus => 'Biorhythmus',
+        sigillen => 'Sigillen',
+        binderune => 'Binderune',
+        mantra => 'Mantra-Praxis',
+        pilgerweg => 'Pilgerwege von zu Hause',
+        morgen || abend => 'Deine Praxis',
+      };
+
   /// Kinds that ring at a time the user chooses.
   bool get mitUhrzeit => this == morgen || this == abend || this == pilgerweg;
 
@@ -419,6 +433,7 @@ class SpiritErinnerungPlan {
         titel: t.titel,
         text: t.text,
         wann: t.wann,
+        werkzeug: a.werkzeug,
       );
     }
   }

@@ -652,7 +652,7 @@ const Map<String, SpiritToolInfo> kSpiritToolInfo = {
   'Planeten & Transite': SpiritToolInfo(
     subtitle: 'Was der Himmel heute für dich bedeutet',
     help:
-        'Oben stehen die drei stärksten Einflüsse auf dein Geburtshoroskop. Darunter siehst du, wo die Planeten heute stehen. Unter Finsternisse stehen die Sonnen- und Mondfinsternisse; sie reichen bis 2030. Was zur Mondphase passt, findest du im Mondkalender.',
+        'Oben stehen die drei stärksten Einflüsse auf dein Geburtshoroskop. Darunter siehst du, wo die Planeten heute stehen. Unter Finsternisse stehen die Sonnen- und Mondfinsternisse; sie reichen bis 2040. Was zur Mondphase passt, findest du im Mondkalender.',
     words:
         'astrologie merkur rückläufig finsternis sonnenfinsternis mondfinsternis',
     tab: 'Heute',

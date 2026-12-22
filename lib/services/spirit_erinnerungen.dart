@@ -76,6 +76,9 @@ class SpiritErinnerungen {
   /// tapped (registered in main.dart).
   static const route = 'erinnerungen';
 
+  /// Route of a reminder that opens a Spirit tool: the prefix and its title.
+  static const werkzeugPrefix = 'spirit_werkzeug:';
+
   static Future<Map<String, GeplanteErinnerung>> _lies() async {
     final roh = (await SharedPreferences.getInstance()).getString(schluessel);
     if (roh == null) return {};
@@ -119,6 +122,7 @@ class SpiritErinnerungen {
     required String titel,
     required String text,
     required DateTime wann,
+    String? werkzeug,
   }) async {
     if (!wann.isAfter(DateTime.now())) {
       throw const SpiritErinnerungFehler('Dieser Zeitpunkt ist schon vorbei.');
@@ -158,7 +162,8 @@ class SpiritErinnerungen {
       title: titel,
       body: text,
       when: wann,
-      route: route,
+      // A tap opens the tool the reminder is about, else this list.
+      route: werkzeug == null ? route : '$werkzeugPrefix$werkzeug',
     );
     if (!ok) {
       alle.remove(id);

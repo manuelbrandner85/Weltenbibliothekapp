@@ -571,8 +571,9 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   }
 
   // ── TAB 3: Finsternisse-Kalender ─────────────────────────────────────────
-  // Alle Finsternisse 2026-2030 nach NASA GSFC, SEdecade2021 und LEdecade2021
-  // (eclipse.gsfc.nasa.gov).
+  // Alle Finsternisse 2026-2040 nach NASA GSFC, SEdecade2021/2031 und
+  // LEdecade2021/2031 (eclipse.gsfc.nasa.gov). Ab 2031 rechnet _sinn das
+  // Zeichen zum Zeitpunkt der größten Finsternis aus.
   // Hinweis: kein `const` möglich — DateTime.utc() hat keinen const-Konstruktor.
   static final List<_Eclipse> _eclipses = [
     // 2026
@@ -749,7 +750,374 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       region: 'Amerika, Europa, Afrika, Asien',
       meaning: 'Zwillinge · genau zuhören',
     ),
+    // 2031
+    _Eclipse(
+      date: _d(2031, 5, 7),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Amerika, Europa, Afrika',
+      meaning: _sinn(DateTime.utc(2031, 5, 7, 3, 52), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2031, 5, 21),
+      type: 'Sonne (ringförmig)',
+      name: 'Ringförmige Sonnenfinsternis (5 Min 26 Sek)',
+      region: 'Afrika, Südasien, Indonesien, Australien',
+      meaning: _sinn(DateTime.utc(2031, 5, 21, 7, 16), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2031, 6, 5),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Indonesien, Australien, Pazifik',
+      meaning: _sinn(DateTime.utc(2031, 6, 5, 11, 45), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2031, 10, 30),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Amerika',
+      meaning: _sinn(DateTime.utc(2031, 10, 30, 7, 47), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2031, 11, 14),
+      type: 'Sonne (hybrid)',
+      name: 'Hybride Sonnenfinsternis',
+      region: 'Pazifik, südliche USA, Mittelamerika, Nordwesten Südamerikas',
+      meaning: _sinn(DateTime.utc(2031, 11, 14, 21, 8), sonne: true),
+    ),
+    // 2032
+    _Eclipse(
+      date: _d(2032, 4, 25),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Ostafrika, Asien, Australien, Pazifik',
+      meaning: _sinn(DateTime.utc(2032, 4, 25, 15, 15), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2032, 5, 9),
+      type: 'Sonne (ringförmig)',
+      name: 'Ringförmige Sonnenfinsternis (0 Min 22 Sek)',
+      region: 'Südliches Südamerika, südliches Afrika',
+      meaning: _sinn(DateTime.utc(2032, 5, 9, 13, 27), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2032, 10, 18),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Afrika, Europa, Asien, Australien',
+      meaning: _sinn(DateTime.utc(2032, 10, 18, 19, 4), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2032, 11, 3),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Asien',
+      meaning: _sinn(DateTime.utc(2032, 11, 3, 5, 34), sonne: true),
+    ),
+    // 2033
+    _Eclipse(
+      date: _d(2033, 3, 30),
+      type: 'Sonne (Total)',
+      name: 'Totale Sonnenfinsternis (2 Min 37 Sek)',
+      region: 'Nordamerika',
+      meaning: _sinn(DateTime.utc(2033, 3, 30, 18, 3), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2033, 4, 14),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien',
+      meaning: _sinn(DateTime.utc(2033, 4, 14, 19, 14), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2033, 9, 23),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Südliches Südamerika, Antarktis',
+      meaning: _sinn(DateTime.utc(2033, 9, 23, 13, 55), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2033, 10, 8),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Asien, Australien, Pazifik, Amerika',
+      meaning: _sinn(DateTime.utc(2033, 10, 8, 10, 56), sonne: false),
+    ),
+    // 2034
+    _Eclipse(
+      date: _d(2034, 3, 20),
+      type: 'Sonne (Total)',
+      name: 'Totale Sonnenfinsternis (4 Min 09 Sek)',
+      region: 'Afrika, Europa, Westasien',
+      meaning: _sinn(DateTime.utc(2034, 3, 20, 10, 19), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2034, 4, 3),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien',
+      meaning: _sinn(DateTime.utc(2034, 4, 3, 19, 7), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2034, 9, 12),
+      type: 'Sonne (ringförmig)',
+      name: 'Ringförmige Sonnenfinsternis (2 Min 58 Sek)',
+      region: 'Mittelamerika, Südamerika',
+      meaning: _sinn(DateTime.utc(2034, 9, 12, 16, 19), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2034, 9, 28),
+      type: 'Mond (partiell)',
+      name: 'Partielle Mondfinsternis',
+      region: 'Amerika, Europa, Afrika',
+      meaning: _sinn(DateTime.utc(2034, 9, 28, 2, 48), sonne: false),
+    ),
+    // 2035
+    _Eclipse(
+      date: _d(2035, 2, 22),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Ostasien, Pazifik, Amerika',
+      meaning: _sinn(DateTime.utc(2035, 2, 22, 9, 6), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2035, 3, 9),
+      type: 'Sonne (ringförmig)',
+      name: 'Ringförmige Sonnenfinsternis (0 Min 48 Sek)',
+      region: 'Australien, Neuseeland, Südpazifik, Mexiko, Antarktis',
+      meaning: _sinn(DateTime.utc(2035, 3, 9, 23, 6), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2035, 8, 19),
+      type: 'Mond (partiell)',
+      name: 'Partielle Mondfinsternis',
+      region: 'Amerika, Europa, Afrika, Naher Osten',
+      meaning: _sinn(DateTime.utc(2035, 8, 19, 1, 12), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2035, 9, 2),
+      type: 'Sonne (Total)',
+      name: 'Totale Sonnenfinsternis (2 Min 54 Sek)',
+      region: 'Ostasien, Pazifik',
+      meaning: _sinn(DateTime.utc(2035, 9, 2, 1, 57), sonne: true),
+    ),
+    // 2036
+    _Eclipse(
+      date: _d(2036, 2, 11),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Amerika, Europa, Afrika, Asien, Westaustralien',
+      meaning: _sinn(DateTime.utc(2036, 2, 11, 22, 13), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2036, 2, 27),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Antarktis, Südaustralien, Neuseeland',
+      meaning: _sinn(DateTime.utc(2036, 2, 27, 4, 47), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2036, 7, 23),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Südatlantik',
+      meaning: _sinn(DateTime.utc(2036, 7, 23, 10, 32), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2036, 8, 7),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Amerika, Europa, Afrika, Westasien',
+      meaning: _sinn(DateTime.utc(2036, 8, 7, 2, 53), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2036, 8, 21),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Alaska, Kanada, Arktis, Westeuropa, Nordwestafrika',
+      meaning: _sinn(DateTime.utc(2036, 8, 21, 17, 26), sonne: true),
+    ),
+    // 2037
+    _Eclipse(
+      date: _d(2037, 1, 16),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Nordafrika, Europa, Naher Osten, Westasien',
+      meaning: _sinn(DateTime.utc(2037, 1, 16, 9, 49), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2037, 1, 31),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Osteuropa, Ostafrika, Asien, Australien, Pazifik, Nordamerika',
+      meaning: _sinn(DateTime.utc(2037, 1, 31, 14, 2), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2037, 7, 13),
+      type: 'Sonne (Total)',
+      name: 'Totale Sonnenfinsternis (3 Min 58 Sek)',
+      region: 'Indonesien, Australien, Pazifik',
+      meaning: _sinn(DateTime.utc(2037, 7, 13, 2, 41), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2037, 7, 27),
+      type: 'Mond (partiell)',
+      name: 'Partielle Mondfinsternis',
+      region: 'Amerika, Europa, Afrika',
+      meaning: _sinn(DateTime.utc(2037, 7, 27, 4, 10), sonne: false),
+    ),
+    // 2038
+    _Eclipse(
+      date: _d(2038, 1, 5),
+      type: 'Sonne (ringförmig)',
+      name: 'Ringförmige Sonnenfinsternis (3 Min 18 Sek)',
+      region: 'Östliches Nordamerika, nördliches Südamerika, Atlantik, Afrika, Europa',
+      meaning: _sinn(DateTime.utc(2038, 1, 5, 13, 47), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2038, 1, 21),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Amerika, Europa, Afrika',
+      meaning: _sinn(DateTime.utc(2038, 1, 21, 3, 50), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2038, 6, 17),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Östliches Nordamerika, Mittel- und Südamerika, Afrika, Westeuropa',
+      meaning: _sinn(DateTime.utc(2038, 6, 17, 2, 45), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2038, 7, 2),
+      type: 'Sonne (ringförmig)',
+      name: 'Ringförmige Sonnenfinsternis (1 Min 00 Sek)',
+      region: 'Nord- und Mittelamerika, Südamerika, Afrika, Europa, Naher Osten',
+      meaning: _sinn(DateTime.utc(2038, 7, 2, 13, 33), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2038, 7, 16),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Australien, Ostasien, Pazifik, westliches Amerika',
+      meaning: _sinn(DateTime.utc(2038, 7, 16, 11, 36), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2038, 12, 11),
+      type: 'Mond (Halbschatten)',
+      name: 'Halbschatten-Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien',
+      meaning: _sinn(DateTime.utc(2038, 12, 11, 17, 45), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2038, 12, 26),
+      type: 'Sonne (Total)',
+      name: 'Totale Sonnenfinsternis (2 Min 18 Sek)',
+      region: 'Südostasien, Indonesien, Australien, Neuseeland, Südpazifik, Antarktis',
+      meaning: _sinn(DateTime.utc(2038, 12, 26, 1, 0), sonne: true),
+    ),
+    // 2039
+    _Eclipse(
+      date: _d(2039, 6, 6),
+      type: 'Mond (partiell)',
+      name: 'Partielle Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien',
+      meaning: _sinn(DateTime.utc(2039, 6, 6, 18, 54), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2039, 6, 21),
+      type: 'Sonne (ringförmig)',
+      name: 'Ringförmige Sonnenfinsternis (4 Min 05 Sek)',
+      region: 'Nordamerika, Westeuropa',
+      meaning: _sinn(DateTime.utc(2039, 6, 21, 17, 13), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2039, 11, 30),
+      type: 'Mond (partiell)',
+      name: 'Partielle Mondfinsternis',
+      region: 'Europa, Afrika, Asien, Australien, Pazifik',
+      meaning: _sinn(DateTime.utc(2039, 11, 30, 16, 56), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2039, 12, 15),
+      type: 'Sonne (Total)',
+      name: 'Totale Sonnenfinsternis (1 Min 51 Sek)',
+      region: 'Südliches Südamerika, Antarktis',
+      meaning: _sinn(DateTime.utc(2039, 12, 15, 16, 24), sonne: true),
+    ),
+    // 2040
+    _Eclipse(
+      date: _d(2040, 5, 11),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Australien, Neuseeland, Antarktis',
+      meaning: _sinn(DateTime.utc(2040, 5, 11, 3, 43), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2040, 5, 26),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Ostasien, Australien, Pazifik, westliches Amerika',
+      meaning: _sinn(DateTime.utc(2040, 5, 26, 11, 46), sonne: false),
+    ),
+    _Eclipse(
+      date: _d(2040, 11, 4),
+      type: 'Sonne (partiell)',
+      name: 'Partielle Sonnenfinsternis',
+      region: 'Nord- und Mittelamerika',
+      meaning: _sinn(DateTime.utc(2040, 11, 4, 19, 9), sonne: true),
+    ),
+    _Eclipse(
+      date: _d(2040, 11, 18),
+      type: 'Mond (Total)',
+      name: 'Totale Mondfinsternis',
+      region: 'Östliches Amerika, Europa, Afrika, Asien, Australien',
+      meaning: _sinn(DateTime.utc(2040, 11, 18, 19, 5), sonne: false),
+    ),
   ];
+
+  static const _zeichen = [
+    'Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau',
+    'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische',
+  ];
+  static const _anfang = [
+    'Mut für einen eigenen Anfang',
+    'Sicherheit neu aufbauen',
+    'neue Gespräche und Ideen',
+    'ein Zuhause im Inneren finden',
+    'dich zeigen, wie du bist',
+    'Ordnung im Alltag neu setzen',
+    'Beziehungen neu ausrichten',
+    'tief Verborgenes anschauen',
+    'einen neuen Sinn suchen',
+    'Ziele neu festlegen',
+    'neue Wege mit anderen',
+    'Träume ernst nehmen',
+  ];
+  static const _abschluss = [
+    'Ungeduld loslassen',
+    'Festhalten lösen',
+    'Gerede und Unruhe abschließen',
+    'alte Gefühle verabschieden',
+    'Stolz ablegen',
+    'Perfektion loslassen',
+    'faule Kompromisse beenden',
+    'Kontrolle abgeben',
+    'leere Versprechen beenden',
+    'starre Pflichten lösen',
+    'Distanz überprüfen',
+    'Flucht in Träume beenden',
+  ];
+
+  /// Sign and theme of an eclipse at [utc]: the Sun's sign for a solar
+  /// eclipse, the Moon's sign for a lunar one.
+  static String _sinn(DateTime utc, {required bool sonne}) {
+    final s = calculateMoonSnapshot(utc);
+    final laenge = sonne ? s.sunLongitude : s.moonLongitude;
+    final i = (laenge % 360 ~/ 30).clamp(0, 11);
+    return '${_zeichen[i]} · ${sonne ? _anfang[i] : _abschluss[i]}';
+  }
 
   static DateTime _d(int y, int m, int d) => DateTime.utc(y, m, d);
 
@@ -791,7 +1159,7 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Finsternisse bis 2030',
+                  'Finsternisse bis 2040',
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -803,8 +1171,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
                   'Sonnen- und Mondfinsternisse gelten in der Astrologie als '
                   'Wendepunkte, deren Wirkung etwa sechs Monate dauern soll. Die '
                   'Daten stammen aus dem Finsternis-Katalog der NASA (GSFC) und '
-                  'reichen in dieser App bis Ende 2030. Spätere Finsternisse '
-                  'nehmen wir erst auf, wenn wir sie dort geprüft haben.',
+                  'reichen in dieser App bis Ende 2040. Das Sternzeichen '
+                  'gilt für den Moment der größten Finsternis.',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 14,

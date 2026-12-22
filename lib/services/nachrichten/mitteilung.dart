@@ -5,6 +5,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../screens/energie/spirit_tab_modern.dart'
+    show oeffneSpiritWerkzeug;
 import '../../screens/freunde/direkt_chat_screen.dart';
 import '../../screens/freunde/freunde_screen.dart';
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';
@@ -24,6 +26,7 @@ import '../app_suche/app_suche_quellen.dart';
 import '../chat/friend_service.dart';
 import '../chat/private_room_service.dart';
 import '../live_room.dart';
+import '../spirit_erinnerungen.dart' show SpiritErinnerungen;
 import '../tresor_service.dart';
 import 'neues_im_bestand.dart';
 
@@ -187,6 +190,11 @@ Future<bool> oeffneMitteilung(
     BuildContext context, Map<String, dynamic> data) async {
   final nav = Navigator.of(context);
   final route = '${data['route'] ?? ''}';
+  if (route.startsWith(SpiritErinnerungen.werkzeugPrefix)) {
+    await oeffneSpiritWerkzeug(
+        context, route.substring(SpiritErinnerungen.werkzeugPrefix.length));
+    return true;
+  }
   if (route.isNotEmpty) {
     await nav.pushNamed(route);
     return true;
