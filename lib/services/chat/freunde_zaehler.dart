@@ -192,8 +192,8 @@ class FriendAcceptLog {
     if (who == null) return;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_logKey(who),
-          json.encode([for (final a in list.value) a.toJson()]));
+      await prefs.setString(
+          _logKey(who), json.encode([for (final a in list.value) a.toJson()]));
       await prefs.setStringList(
           _askedKey(who), (_asked ?? const <String>{}).toList());
     } catch (_) {/* shown again from memory until the app closes */}

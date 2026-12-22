@@ -161,8 +161,7 @@ void main() {
       expect(again.list.value.first.byMe, isTrue);
     });
 
-    test('another account on the phone sees nothing of the first',
-        () async {
+    test('another account on the phone sees nothing of the first', () async {
       var who = 'anna';
       final log = FriendAcceptLog(account: () => who);
       await log.accepted(_p('k', 'Karim'));
