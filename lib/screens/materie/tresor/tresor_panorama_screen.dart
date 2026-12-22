@@ -255,10 +255,12 @@ class _TresorPanoramaScreenState extends State<TresorPanoramaScreen>
                                       Icon(Icons.touch_app,
                                           color: verborgenGold),
                                       SizedBox(width: 8),
-                                      Text(
-                                          'Wische, um dich umzusehen. Tipp '
-                                          'auf ein Licht.',
-                                          style: verborgenText),
+                                      Flexible(
+                                        child: Text(
+                                            'Wische, um dich umzusehen. '
+                                            'Tipp auf ein Licht.',
+                                            style: verborgenText),
+                                      ),
                                     ]),
                               ),
                             ),

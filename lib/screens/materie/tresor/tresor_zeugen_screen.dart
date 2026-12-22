@@ -124,7 +124,8 @@ class TresorZeugenWahlScreen extends StatelessWidget {
           VerborgenZeile(
             titel: p.name,
             satz: [
-              if (p.rolleHier.isNotEmpty) p.rolleHier,
+              if (p.rolleHier.isNotEmpty && !p.rolle.contains(p.rolleHier))
+                p.rolleHier,
               if (p.rolle.isNotEmpty) p.rolle,
             ].join(' · ').ifEmpty('Befragen'),
             onTap: () => verborgenGeh(

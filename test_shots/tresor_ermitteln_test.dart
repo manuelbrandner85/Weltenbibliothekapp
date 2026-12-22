@@ -23,8 +23,18 @@ import 'tresor_interaktiv_fixture.dart';
 import 'werkstatt/inter_asset.dart';
 import 'werkstatt/shot.dart';
 
-final _raum = TresorGruppe('vorhang', 'Kriege und Vorwände',
-    [ermChile, ...tresorInteraktivAkten.take(3), ...tresorBeispiel.take(4)]);
+/// The fixtures share some files; every file once.
+List<TresorAkte> _einmal(List<TresorAkte> akten) =>
+    {for (final a in akten) a.id: a}.values.toList();
+
+final _raum = TresorGruppe(
+    'vorhang',
+    'Kriege und Vorwände',
+    _einmal([
+      ermChile,
+      ...tresorInteraktivAkten.take(3),
+      ...tresorBeispiel.take(4),
+    ]));
 
 final _stand = TresorFortschritt(
     gelesen: {ermChile.id, tresorBeispiel.first.id},
@@ -230,7 +240,8 @@ void main() {
         tester,
         'tresor_fortschritt',
         TresorFortschrittScreen(
-            akten: [ermChile, ...tresorBeispiel, ...tresorInteraktivAkten],
+            akten: _einmal(
+                [ermChile, ...tresorBeispiel, ...tresorInteraktivAkten]),
             stand: _stand,
             faelle: tresorBeispielFaelle),
         height: 3400,
