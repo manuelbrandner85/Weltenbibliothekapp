@@ -347,7 +347,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         ? 'Der Wortlaut im Original ($name).'
         : code.isEmpty || code == 'de'
             ? 'Der ganze Wortlaut.'
-            : 'Der ganze Wortlaut, aus dem $name übertragen.';
+            : 'Der ganze Wortlaut auf Deutsch, das Original ist auf $name.';
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _abschnitt('VOLLTEXT', unter),
       if (s.hatVolltextOriginal)
@@ -473,8 +473,10 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         const SizedBox(height: 4),
         Text(
             video
-                ? 'Das Video läuft auf der Seite des Anbieters.'
-                : 'Die Aufnahme läuft auf der Seite des Anbieters.',
+                ? 'Das Video lässt sich hier nicht abspielen. Die Quelle '
+                    'öffnet sich im Browser.'
+                : 'Die Aufnahme lässt sich hier nicht abspielen. Die Quelle '
+                    'öffnet sich im Browser.',
             style: _leise.copyWith(fontSize: 13)),
       ] else
         Text('Die Aufnahme selbst liegt nicht vor.', style: _leise),
