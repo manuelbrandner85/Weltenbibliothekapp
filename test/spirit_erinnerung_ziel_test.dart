@@ -22,7 +22,8 @@ void main() {
     expect(route.substring(SpiritErinnerungen.werkzeugPrefix.length),
         'Planeten & Transite');
     // A plain named route never looks like a tool route.
-    expect(SpiritErinnerungen.route.startsWith(SpiritErinnerungen.werkzeugPrefix),
+    expect(
+        SpiritErinnerungen.route.startsWith(SpiritErinnerungen.werkzeugPrefix),
         isFalse);
   });
 }

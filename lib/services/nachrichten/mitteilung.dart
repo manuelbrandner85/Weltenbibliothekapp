@@ -5,8 +5,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
-import '../../screens/energie/spirit_tab_modern.dart'
-    show oeffneSpiritWerkzeug;
+import '../../screens/energie/spirit_tab_modern.dart' show oeffneSpiritWerkzeug;
 import '../../screens/freunde/direkt_chat_screen.dart';
 import '../../screens/freunde/freunde_screen.dart';
 import '../../screens/materie/recherche_tief/beobachten_screen.dart';

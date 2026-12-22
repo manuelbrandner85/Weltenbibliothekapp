@@ -972,7 +972,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       date: _d(2038, 1, 5),
       type: 'Sonne (ringförmig)',
       name: 'Ringförmige Sonnenfinsternis (3 Min 18 Sek)',
-      region: 'Östliches Nordamerika, nördliches Südamerika, Atlantik, Afrika, Europa',
+      region:
+          'Östliches Nordamerika, nördliches Südamerika, Atlantik, Afrika, Europa',
       meaning: _sinn(DateTime.utc(2038, 1, 5, 13, 47), sonne: true),
     ),
     _Eclipse(
@@ -986,14 +987,16 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       date: _d(2038, 6, 17),
       type: 'Mond (Halbschatten)',
       name: 'Halbschatten-Mondfinsternis',
-      region: 'Östliches Nordamerika, Mittel- und Südamerika, Afrika, Westeuropa',
+      region:
+          'Östliches Nordamerika, Mittel- und Südamerika, Afrika, Westeuropa',
       meaning: _sinn(DateTime.utc(2038, 6, 17, 2, 45), sonne: false),
     ),
     _Eclipse(
       date: _d(2038, 7, 2),
       type: 'Sonne (ringförmig)',
       name: 'Ringförmige Sonnenfinsternis (1 Min 00 Sek)',
-      region: 'Nord- und Mittelamerika, Südamerika, Afrika, Europa, Naher Osten',
+      region:
+          'Nord- und Mittelamerika, Südamerika, Afrika, Europa, Naher Osten',
       meaning: _sinn(DateTime.utc(2038, 7, 2, 13, 33), sonne: true),
     ),
     _Eclipse(
@@ -1014,7 +1017,8 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       date: _d(2038, 12, 26),
       type: 'Sonne (Total)',
       name: 'Totale Sonnenfinsternis (2 Min 18 Sek)',
-      region: 'Südostasien, Indonesien, Australien, Neuseeland, Südpazifik, Antarktis',
+      region:
+          'Südostasien, Indonesien, Australien, Neuseeland, Südpazifik, Antarktis',
       meaning: _sinn(DateTime.utc(2038, 12, 26, 1, 0), sonne: true),
     ),
     // 2039
@@ -1078,8 +1082,18 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
   ];
 
   static const _zeichen = [
-    'Widder', 'Stier', 'Zwillinge', 'Krebs', 'Löwe', 'Jungfrau',
-    'Waage', 'Skorpion', 'Schütze', 'Steinbock', 'Wassermann', 'Fische',
+    'Widder',
+    'Stier',
+    'Zwillinge',
+    'Krebs',
+    'Löwe',
+    'Jungfrau',
+    'Waage',
+    'Skorpion',
+    'Schütze',
+    'Steinbock',
+    'Wassermann',
+    'Fische',
   ];
   static const _anfang = [
     'Mut für einen eigenen Anfang',
