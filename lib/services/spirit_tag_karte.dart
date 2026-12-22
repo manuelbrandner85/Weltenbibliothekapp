@@ -105,9 +105,7 @@ Future<GeoPunkt?> gespeicherterOrt() async {
     final j = jsonDecode(raw);
     if (j is! Map || j['lat'] is! num || j['lng'] is! num) return null;
     return GeoPunkt(
-      lat: (j['lat'] as num).toDouble(),
-      lng: (j['lng'] as num).toDouble()
-    );
+        lat: (j['lat'] as num).toDouble(), lng: (j['lng'] as num).toDouble());
   } catch (_) {
     return null;
   }

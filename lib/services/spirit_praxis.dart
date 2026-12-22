@@ -158,8 +158,7 @@ DateTime wochenBeginn(DateTime d) =>
 
 /// Minutes of the last [wochen] calendar weeks (Monday to Sunday), oldest
 /// first, the running week last.
-List<PraxisWoche> minutenJeWoche(
-    List<PraxisEintrag> eintraege, DateTime jetzt,
+List<PraxisWoche> minutenJeWoche(List<PraxisEintrag> eintraege, DateTime jetzt,
     {int wochen = 4}) {
   final dieseWoche = wochenBeginn(jetzt);
   final starts = [
@@ -178,13 +177,13 @@ List<PraxisWoche> minutenJeWoche(
     }
   }
   return [
-    for (var i = 0; i < wochen; i++) PraxisWoche(beginn: starts[i], minuten: summen[i]),
+    for (var i = 0; i < wochen; i++)
+      PraxisWoche(beginn: starts[i], minuten: summen[i]),
   ];
 }
 
 /// Tools you used most, most first; same count by name.
-List<LieblingsUebung> lieblingsUebungen(
-    List<PraxisEintrag> eintraege,
+List<LieblingsUebung> lieblingsUebungen(List<PraxisEintrag> eintraege,
     {int hoechstens = 5}) {
   final anzahl = <String, int>{};
   final minuten = <String, int>{};

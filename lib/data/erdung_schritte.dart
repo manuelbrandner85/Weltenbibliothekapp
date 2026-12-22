@@ -35,8 +35,7 @@ class ErdungUebung {
 const erdungMindestSekunden = 15;
 
 /// The steps of [u] for [minuten], in seconds that add up exactly.
-List<ErdungSchritt> erdungSchritte(
-    ErdungUebung u, int minuten) {
+List<ErdungSchritt> erdungSchritte(ErdungUebung u, int minuten) {
   final gesamt = minuten * 60;
   final summe = u.phasen.fold<int>(0, (s, p) => s + p.anteil);
   final sek = [
