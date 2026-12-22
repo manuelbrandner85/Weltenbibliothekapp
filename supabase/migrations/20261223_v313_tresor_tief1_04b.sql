@@ -365,7 +365,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 321,
 "t": "Der Senatsbericht über den Verwaltungsrat, Feststellungen und Empfehlungen",
-"b": "„The Role of the Board of Directors in Enron's Collapse“, Bericht des Ständigen Untersuchungsunterausschusses des Senats vom 8. Juli 2002. Unten steht der ganze Abschnitt mit den sechs Feststellungen und den Empfehlungen, auf Englisch und auf Deutsch.",
+"b": "„The Role of the Board of Directors in Enron's Collapse“, Bericht des Ständigen Untersuchungsunterausschusses des Senats vom 8. Juli 2002. Übersetzt ist der ganze Abschnitt mit den sechs Feststellungen und den Empfehlungen.",
 "q": "US-Senat, Ständiger Untersuchungsunterausschuss: The Role of the Board of Directors in Enron's Collapse, Bericht S. Prt. 107-70, 8. Juli 2002, GovInfo",
 "u": "https://www.govinfo.gov/content/pkg/CPRT-107SPRT80393/html/CPRT-107SPRT80393.htm",
 "x": {
@@ -1054,7 +1054,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "e": "epstein-anklage-2019",
 "p": "dokument",
 "s": 330,
-"t": "Der Anfang der Anklageschrift, ganzer Text",
+"t": "Der Anfang der Anklageschrift im Wortlaut",
 "b": "Die ersten Absätze der Anklage 19 Cr. 490: der „Überblick“ zu Anklagepunkt eins. Er fasst die Vorwürfe zusammen, ohne Einzelheiten zu einzelnen Betroffenen. Die weiteren Seiten mit Beschreibungen einzelner Taten sind hier bewusst nicht übernommen.",
 "q": "Bezirksgericht der USA für den Südlichen Bezirk von New York: Anklageschrift United States v. Jeffrey Epstein, 19 Cr. 490, entsiegelt am 8. Juli 2019; Kopie aus DocumentCloud (New York Daily News) im Internet Archive",
 "u": "https://archive.org/details/6184417-U-S-v-Jeffrey-Epstein-Indictment",
@@ -1257,25 +1257,6 @@ SELECT public.tresor_fill_exhibits($tresor$[
 }
 },
 {
-"id": "epstein-bibliothek-48",
-"e": "epstein-bibliothek",
-"p": "nachricht",
-"s": 288,
-"t": "„möglicherweise gefälscht“",
-"b": "Diese Veröffentlichung kann gefälschte oder falsch eingereichte Bilder, Dokumente oder Videos enthalten, da alles, was die Öffentlichkeit dem FBI geschickt hat, in die Veröffentlichung aufgenommen wurde, die unter das Gesetz fällt.",
-"d": "30. Januar 2026",
-"q": "US-Justizministerium, Office of Public Affairs: „Department of Justice Publishes 3.5 Million Responsive Pages in Compliance with the Epstein Files Transparency Act“, 30. Januar 2026",
-"u": "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files",
-"x": {
-"form": "vermerk",
-"von": "US-Justizministerium",
-"an": "Öffentlichkeit, Pressemitteilung",
-"original": "This production may include fake or falsely submitted images, documents or videos, as everything that was sent to the FBI by the public was included in the production that is responsive to the Act.",
-"sprache": "en",
-"einordnung": "Hinweis auf mögliche Fälschungen in den Akten. Einzelne Fundstücke sollten deshalb immer geprüft werden."
-}
-},
-{
 "id": "epstein-bibliothek-49",
 "e": "epstein-bibliothek",
 "p": "nachricht",
@@ -1319,10 +1300,10 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "e": "epstein-bibliothek",
 "p": "frage",
 "s": 292,
-"t": "Wo ist die Liste der Amtsträger?",
-"b": "Abschnitt 3 verlangt binnen 15 Tagen nach der Veröffentlichung eine ungeschwärzte Liste aller genannten Amtsträger und bekannten Politiker. Ob und wie sie vollständig vorgelegt wurde, ist in den hier geöffneten Quellen nicht belegt.",
-"q": "Kongress der USA: Epstein Files Transparency Act, Public Law 119-38, 19. November 2025, congress.gov",
-"u": "https://www.congress.gov/119/plaws/publ38/PLAW-119publ38.htm"
+"t": "Ist die Liste der Amtsträger vollständig?",
+"b": "Abschnitt 3 verlangte binnen 15 Tagen nach der Veröffentlichung eine ungeschwärzte Liste aller genannten Amtsträger und bekannten Politiker. Das Ministerium legte sie mit seinem Schlussbericht am 14. Februar 2026 vor, laut UPI mit mehr als 300 Namen. Ein Name auf der Liste ist kein Vorwurf. Ob die Liste vollständig ist, kann von außen niemand prüfen.",
+"q": "US-Justizministerium: Bericht nach Abschnitt 3 an den Kongress, 14. Februar 2026 (Kopie bei Fox News)",
+"u": "https://static.foxnews.com/foxnews.com/content/uploads/2026/02/efta-final-letter.pdf"
 },
 {
 "id": "epstein-bibliothek-53",
@@ -1444,15 +1425,16 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "e": "epstein-bibliothek",
 "p": "dokument",
 "s": 302,
-"t": "Das Gesetz zur Transparenz der Epstein-Akten, ganzer Text",
-"b": "Public Law 119-38 vom 19. November 2025, drei Abschnitte. Unten steht der ganze Gesetzestext auf Englisch und auf Deutsch.",
-"q": "Kongress der USA: Epstein Files Transparency Act, Public Law 119-38, 19. November 2025, congress.gov",
-"u": "https://www.congress.gov/119/plaws/publ38/PLAW-119publ38.htm",
+"t": "Die Mitteilung des Justizministeriums vom 30. Januar 2026",
+"b": "Mit dieser Pressemitteilung gab das Justizministerium die größte Freigabe bekannt: fast 3,5 Millionen Seiten. Sie nennt die Quellen der Akten, sagt, was zurückgehalten wurde und warum, und warnt vor möglichen Fälschungen unter den eingesandten Stücken. Die Mitteilung gibt die Sicht des Ministeriums wieder, auch bei ihrer Bewertung der Behauptungen gegen Präsident Trump.",
+"d": "30. Januar 2026",
+"q": "US-Justizministerium, Office of Public Affairs: „Department of Justice Publishes 3.5 Million Responsive Pages in Compliance with the Epstein Files Transparency Act“, 30. Januar 2026",
+"u": "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files",
 "x": {
 "original_lang": "en",
 "sprache": "de",
-"full_de": "GESETZ ZUR TRANSPARENZ DER EPSTEIN-AKTEN\n\nÖffentliches Gesetz 119-38\n\n119. Kongress\n\nEin Gesetz, das den Justizminister verpflichtet, alle Dokumente und Unterlagen im Besitz des Justizministeriums zu Jeffrey Epstein zu veröffentlichen, und anderen Zwecken dient.\n\nVom Senat und Repräsentantenhaus der Vereinigten Staaten von Amerika im versammelten Kongress beschlossen:\n\nABSCHNITT 1. KURZTITEL.\n\nDieses Gesetz kann als „Gesetz zur Transparenz der Epstein-Akten“ zitiert werden.\n\nABSCHNITT 2. VERÖFFENTLICHUNG VON DOKUMENTEN ZU JEFFREY EPSTEIN.\n\n(a) Allgemeines. – Spätestens 30 Tage nach Inkrafttreten dieses Gesetzes macht der Justizminister, vorbehaltlich Unterabschnitt (b), in durchsuchbarer und herunterladbarer Form alle nicht als geheim eingestuften Unterlagen, Dokumente, Mitteilungen und Ermittlungsmaterialien im Besitz des Justizministeriums öffentlich zugänglich, einschließlich des FBI und der Büros der Bundesstaatsanwälte, die sich beziehen auf:\n\n(1) Jeffrey Epstein, einschließlich aller Ermittlungen, Strafverfolgungen und Fragen seiner Haft.\n\n(2) Ghislaine Maxwell.\n\n(3) Flugbücher oder Reiseunterlagen, unter anderem Passagierlisten, Reisepläne, Pilotenunterlagen sowie Zoll- oder Einwanderungsunterlagen, für jedes Flugzeug, Schiff oder Fahrzeug, das Jeffrey Epstein oder einer mit ihm verbundenen Einrichtung gehörte oder von ihnen betrieben oder genutzt wurde.\n\n(4) Personen, einschließlich Amtsträgern, die im Zusammenhang mit Epsteins Straftaten, zivilrechtlichen Vergleichen, Immunitäts- oder Strafabsprachen oder Ermittlungsverfahren genannt oder erwähnt werden.\n\n(5) Einrichtungen (Unternehmen, gemeinnützige, akademische oder staatliche Stellen) mit bekannten oder behaupteten Verbindungen zu Epsteins Menschenhandels- oder Finanznetzwerken.\n\n(6) Alle Immunitätsabsprachen, Vereinbarungen über den Verzicht auf Strafverfolgung, Strafabsprachen oder versiegelten Vergleiche, an denen Epstein oder seine Mitstreiter beteiligt waren.\n\n(7) Interne Mitteilungen des Justizministeriums, einschließlich E-Mails, Vermerken und Sitzungsnotizen, über Entscheidungen, Epstein oder seine Mitstreiter anzuklagen, nicht anzuklagen, gegen sie zu ermitteln oder Ermittlungen abzulehnen.\n\n(8) Alle Mitteilungen, Vermerke, Anweisungen, Protokolle oder Metadaten über die Vernichtung, Löschung, Veränderung, das Verlegen oder das Verbergen von Dokumenten, Aufzeichnungen oder elektronischen Daten zu Epstein, seinen Mitstreitern, seiner Haft und seinem Tod oder zu Ermittlungsakten.\n\n(9) Unterlagen über Epsteins Haft oder Tod, einschließlich Vorfallberichten, Zeugenbefragungen, Akten der Gerichtsmedizin, Obduktionsberichten und schriftlichen Unterlagen, die die Umstände und die Ursache des Todes beschreiben.\n\n(b) Unzulässige Gründe für das Zurückhalten. –\n\n(1) Keine Unterlage darf wegen Peinlichkeit, Rufschädigung oder politischer Brisanz zurückgehalten, verzögert oder geschwärzt werden, auch nicht mit Rücksicht auf Amtsträger, Personen des öffentlichen Lebens oder ausländische Würdenträger.\n\n(c) Zulässiges Zurückhalten. –\n\n(1) Der Justizminister darf die abtrennbaren Teile von Unterlagen zurückhalten oder schwärzen, die –\n\n(A) personenbezogene Daten von Opfern oder persönliche und medizinische Akten von Opfern und ähnliche Akten enthalten, deren Offenlegung einen klar ungerechtfertigten Eingriff in die Privatsphäre darstellen würde;\n\n(B) Material über sexuellen Kindesmissbrauch (CSAM) im Sinne von 18 U.S.C. 2256 zeigen oder enthalten, das nach 18 U.S.C. 2252–2252A verboten ist;\n\n(C) eine laufende Ermittlung des Bundes oder eine laufende Strafverfolgung gefährden würden, sofern das Zurückhalten eng begrenzt und vorübergehend ist;\n\n(D) Bilder von Tod, körperlicher Misshandlung oder Verletzung eines Menschen zeigen oder enthalten; oder\n\n(E) Informationen enthalten, die nach Kriterien einer Durchführungsverordnung des Präsidenten im Interesse der Landesverteidigung oder Außenpolitik ausdrücklich geheim zu halten sind und nach dieser Verordnung tatsächlich ordnungsgemäß als geheim eingestuft sind.\n\n(2) Jede Schwärzung muss mit einer schriftlichen Begründung versehen sein, die im Bundesregister veröffentlicht und dem Kongress vorgelegt wird.\n\n(3) Soweit betroffene Informationen nach diesem Abschnitt sonst als geheime Informationen geschwärzt oder zurückgehalten würden, hebt der Justizminister die Geheimhaltung dieser Informationen so weit wie möglich auf.\n\n(A) Stellt der Justizminister fest, dass betroffene Informationen nicht so freigegeben und zugänglich gemacht werden können, dass die nationale Sicherheit der Vereinigten Staaten geschützt bleibt, einschließlich Methoden oder Quellen der nationalen Sicherheit, veröffentlicht der Justizminister zu jeder geschwärzten oder zurückgehaltenen geheimen Information eine nicht geheime Zusammenfassung.\n\n(4) Alle Entscheidungen, betroffene Informationen nach dem 1. Juli 2025 als geheim einzustufen, werden im Bundesregister veröffentlicht und dem Kongress vorgelegt, mit dem Datum der Einstufung, der Angabe der einstufenden Stelle und einer nicht geheimen Zusammenfassung der Begründung.\n\nABSCHNITT 3. BERICHT AN DEN KONGRESS.\n\nInnerhalb von 15 Tagen nach Abschluss der nach Abschnitt 2 vorgeschriebenen Veröffentlichung legt der Justizminister den Rechtsausschüssen des Repräsentantenhauses und des Senats einen Bericht vor, der Folgendes auflistet:\n\n(1) Alle Arten von Unterlagen, die veröffentlicht und die zurückgehalten wurden.\n\n(2) Eine Übersicht über die vorgenommenen Schwärzungen einschließlich ihrer Rechtsgrundlage.\n\n(3) Eine Liste aller Amtsträger und politisch exponierten Personen, die in den veröffentlichten Materialien genannt oder erwähnt werden, wobei nach Unterabschnitt (b)(1) keine Schwärzungen zulässig sind.\n\nGebilligt am 19. November 2025.",
-"abschnitt": "ganzes Gesetz, Abschnitte 1 bis 3"
+"abschnitt": "ganze Mitteilung",
+"full_de": "Justizministerium veröffentlicht 3,5 Millionen Seiten nach dem Epstein Files Transparency Act\n\nOffice of Public Affairs, Freitag, 30. Januar 2026\n\nWASHINGTON – Das Justizministerium hat heute mehr als 3 Millionen weitere Seiten veröffentlicht, die unter den Epstein Files Transparency Act fallen. Präsident Trump hatte das Gesetz am 19. November 2025 unterzeichnet.\n\nDie heutige Veröffentlichung umfasst mehr als 2.000 Videos und 180.000 Bilder. Zusammen mit den früheren Freigaben sind damit fast 3,5 Millionen Seiten nach dem Gesetz veröffentlicht.\n\nDie Dateien stammen aus fünf Hauptquellen, darunter die Verfahren gegen Epstein in Florida und New York, das Verfahren gegen Maxwell in New York, die Ermittlungen in New York zu Epsteins Tod, das Verfahren in Florida gegen einen früheren Butler Epsteins, mehrere Ermittlungen des FBI und die Untersuchung des Generalinspekteurs zu Epsteins Tod.\n\nDas Ministerium hat im Zweifel eher zu viel gesammelt. Alles, was nicht herausgegeben wurde, fällt unter eine der folgenden Gruppen:\n\nDoppelte Dokumente aus den Ermittlungen in SDNY und SDFL.\n\nZurückgehalten wegen eines Vorrechts: Schutz interner Beratungen, Anwaltsgeheimnis.\n\nZurückgehalten nach den Ausnahmen des Gesetzes (Darstellungen von Gewalt).\n\nStücke, die nicht zu den Fallakten von Epstein oder Maxwell gehören und mit diesen Fällen nichts zu tun haben.\n\nMehr als 500 Juristen und Prüfer des Ministeriums haben daran mitgearbeitet. Außerdem wandte die Bundesanwaltschaft für den Südbezirk von New York (USAO-SDNY) ein zusätzliches Prüfverfahren an. Damit folgte sie einem Gerichtsbeschluss, nach dem Bundesanwalt Jay Clayton bestätigen musste, dass keine Angaben, die Opfer erkennbar machen, ungeschwärzt veröffentlicht werden.\n\nDie Prüfer erhielten klare Anweisungen: Schwärzungen waren auf den Schutz der Opfer und ihrer Familien zu beschränken. Einige pornografische Bilder, ob gewerblich oder nicht, wurden geschwärzt, weil das Ministerium alle Frauen auf diesen Bildern als Opfer behandelte. Bekannte Personen und Politiker wurden in keiner Datei geschwärzt.\n\nDiese Veröffentlichung kann gefälschte oder falsch eingereichte Bilder, Dokumente oder Videos enthalten, weil alles, was die Öffentlichkeit dem FBI geschickt hat, in die Veröffentlichung nach dem Gesetz aufgenommen wurde. Einige der Dokumente enthalten unwahre und reißerische Behauptungen gegen Präsident Trump, die dem FBI kurz vor der Wahl 2020 zugeschickt wurden. Um es klar zu sagen: Die Behauptungen sind unbegründet und falsch. Hätten sie auch nur einen Funken Glaubwürdigkeit, wären sie längst gegen Präsident Trump verwendet worden.\n\nDen vollständigen Brief, den das Justizministerium heute an den Kongress geschickt hat, gibt es hier:\n\nhttps://www.justice.gov/letter-to-congress.pdf\n\nAlle veröffentlichten Dateien gibt es hier: https://www.justice.gov/epstein"
 }
 },
 {
@@ -1466,77 +1448,35 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "u": "https://clerk.house.gov/Votes/2025289"
 }
 ]$tresor$::jsonb);
-UPDATE public.tresor_entries SET full_text = $ft$EPSTEIN FILES TRANSPARENCY ACT
+UPDATE public.tresor_entries SET full_text = $ft$Department of Justice Publishes 3.5 Million Responsive Pages in Compliance with the Epstein Files Transparency Act
 
-Public Law 119-38
+Office of Public Affairs, Friday, January 30, 2026
 
-119th Congress
+WASHINGTON – The Department of Justice today published over 3 million additional pages responsive to the Epstein Files Transparency Act, which was signed into law by President Trump on November 19, 2025.
 
-An Act To require the Attorney General to release all documents and records in possession of the Department of Justice relating to Jeffrey Epstein, and for other purposes.
+More than 2,000 videos and 180,000 images are included in today’s additional publication. Combined with prior releases, this makes the total production nearly 3.5 million pages released in compliance with the Act.
 
-Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,
+These files were collected from five primary sources including the Florida and New York cases against Epstein, the New York case against Maxwell, the New York cases investigating Epstein’s death, the Florida case investigating a former butler of Epstein, Multiple FBI investigations, and the Office of Inspector General investigation into Epstein’s death.
 
-SECTION 1. SHORT TITLE.
+The Department erred on the side of over-collecting materials, and any materials not produced fall within one of the following categories:
 
-This Act may be cited as the “Epstein Files Transparency Act”.
+Duplicate documents between SDNY and SDFL investigations.
 
-SEC. 2. RELEASE OF DOCUMENTS RELATING TO JEFFREY EPSTEIN.
+Withheld under privilege - deliberative process privilege, attorney client privilege.
 
-(a) In General.--Not later than 30 days after the date of enactment of this Act, the Attorney General shall, subject to subsection (b), make publicly available in a searchable and downloadable format all unclassified records, documents, communications, and investigative materials in the possession of the Department of Justice, including the Federal Bureau of Investigation and United States Attorneys' Offices, that relate to:
+Withheld based upon exceptions under the act (depictions of violence);
 
-(1) Jeffrey Epstein including all investigations, prosecutions, or custodial matters.
+Items that are not part of the case file for Epstein or Maxwell and were completely unrelated to these cases.
 
-(2) Ghislaine Maxwell.
+More than 500 attorneys and reviewers from the Department contributed to this effort. In addition, the United States Attorney’s Office for the Southern District of New York (USAO-SDNY) employed an additional review protocol to ensure compliance with a Court order requiring United States Attorney Jay Clayton to certify that no victim identifying information would be produced unredacted as part of the public production.
 
-(3) Flight logs or travel records, including but not limited to manifests, itineraries, pilot records, and customs or immigration documentation, for any aircraft, vessel, or vehicle owned, operated, or used by Jeffrey Epstein or any related entity.
+Through the process, the Department provided clear instructions to reviewers that the redactions were to be limited to the protection of victims and their families. Some pornographic images, whether commercial or not, were redacted, given the Department treated all women in those images as victims. Notable individuals and politicians were not redacted in the release of any files.
 
-(4) Individuals, including government officials, named or referenced in connection with Epstein's criminal activities, civil settlements, immunity or plea agreements, or investigatory proceedings.
+This production may include fake or falsely submitted images, documents or videos, as everything that was sent to the FBI by the public was included in the production that is responsive to the Act. Some of the documents contain untrue and sensationalist claims against President Trump that were submitted to the FBI right before the 2020 election. To be clear, the claims are unfounded and false, and if they have a shred of credibility, they certainly would have been weaponized against President Trump already.
 
-(5) Entities (corporate, nonprofit, academic, or governmental) with known or alleged ties to Epstein's trafficking or financial networks.
+To access the full letter the Justice Department sent to Congress today, visit:
 
-(6) Any immunity deals, non-prosecution agreements, plea bargains, or sealed settlements involving Epstein or his associates.
+https://www.justice.gov/letter-to-congress.pdf
 
-(7) Internal DOJ communications, including emails, memos, meeting notes, concerning decisions to charge, not charge, investigate, or decline to investigate Epstein or his associates.
-
-(8) All communications, memoranda, directives, logs, or metadata concerning the destruction, deletion, alteration, misplacement, or concealment of documents, recordings, or electronic data related to Epstein, his associates, his detention and death, or any investigative files.
-
-(9) Documentation of Epstein's detention or death, including incident reports, witness interviews, medical examiner files, autopsy reports, and written records detailing the circumstances and cause of death.
-
-(b) Prohibited Grounds for Withholding.--
-
-(1) No record shall be withheld, delayed, or redacted on the basis of embarrassment, reputational harm, or political sensitivity, including to any government official, public figure, or foreign dignitary.
-
-(c) Permitted Withholdings.--
-
-(1) The Attorney general may withhold or redact the segregable portions of records that--
-
-(A) contain personally identifiable information of victims or victims' personal and medical files and similar files the disclosure of which would constitute a clearly unwarranted invasion of personal privacy;
-
-(B) depict or contain child sexual abuse materials (CSAM) as defined under 18 U.S.C. 2256 and prohibited under 18 U.S.C. 2252-2252A;
-
-(C) would jeopardize an active federal investigation or ongoing prosecution, provided that such withholding is narrowly tailored and temporary;
-
-(D) depict or contain images of death, physical abuse, or injury of any person; or
-
-(E) contain information specifically authorized under criteria established by an Executive order to be kept secret in the interest of national defense or foreign policy and are in fact properly classified pursuant to such Executive order.
-
-(2) All redactions must be accompanied by a written justification published in the Federal Register and submitted to Congress.
-
-(3) To the extent that any covered information would otherwise be redacted or withheld as classified information under this section, the Attorney General shall declassify that classified information to the maximum extent possible.
-
-(A) If the Attorney General makes a determination that covered information may not be declassified and made available in a manner that protects the national security of the United States, including methods or sources related to national security, the Attorney General shall release an unclassified summary for each of the redacted or withheld classified information.
-
-(4) All decisions to classify any covered information after July 1, 2025 shall be published in the Federal Register and submitted to Congress, including the date of classification, the identity of the classifying authority, and an unclassified summary of the justification.
-
-SEC. 3. REPORT TO CONGRESS.
-
-Within 15 days of completion of the release required under Section 2, the Attorney General shall submit to the House and Senate Committees on the Judiciary a report listing:
-
-(1) All categories of records released and withheld.
-
-(2) A summary of redactions made, including legal basis.
-
-(3) A list of all government officials and politically exposed persons named or referenced in the released materials, with no redactions permitted under subsection (b)(1).
-
-Approved November 19, 2025.$ft$
+To access all files produced, visit: https://www.justice.gov/epstein$ft$
 WHERE id = 'epstein-bibliothek' AND full_text = '';

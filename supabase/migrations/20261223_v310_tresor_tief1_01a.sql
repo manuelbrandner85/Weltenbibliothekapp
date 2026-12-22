@@ -2505,8 +2505,8 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "e": "acoustic-kitty",
 "p": "nachricht",
 "s": 214,
-"t": "„Nicht praktikabel“",
-"b": "Doch auch hier zwingen uns die Umgebungs- und Sicherheitsfaktoren beim Einsatz dieser Technik in einer echten Lage im Ausland zu dem Schluss, dass sie für unsere Zwecke nicht praktikabel wäre.",
+"t": "„Nicht für unsere Bedürfnisse“",
+"b": "Unsere abschließende Prüfung abgerichteter Katzen [geschwärzt] für den Einsatz [geschwärzt] im [geschwärzt] hat uns überzeugt, dass sich das Programm praktisch nicht für unsere hochspezialisierten Bedürfnisse eignet.",
 "d": "März 1967",
 "q": "CIA-Memorandum „Views on Trained Cats … for … Use“, März 1967, freigegeben (MORI-Dokument 21897), veröffentlicht vom National Security Archive",
 "u": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB54/st27.pdf",
@@ -2514,9 +2514,9 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "form": "vermerk",
 "von": "CIA (Verfasser geschwärzt)",
 "an": "Empfänger geschwärzt",
-"original": "Again, however, the environmental and security factors in using this technique in a real foreign situation force us to conclude that, for our [deleted] purposes, it would not be practical.",
+"original": "Our final examination of trained cats [deleted] for [deleted] use in the [deleted] convinced us that the program would not lend itself in a practical sense to our highly specialized needs.",
 "sprache": "en",
-"einordnung": "Der Satz, mit dem das Projekt endete."
+"einordnung": "Der erste Satz des Vermerks. Den Schlusssatz mit demselben Ergebnis zeigt das Dokument „Ansichten zu abgerichteten Katzen“."
 }
 },
 {
@@ -3336,7 +3336,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "nachricht",
 "s": 244,
 "t": "Die Strafe",
-"b": "Wolfram Sievers, für Ihre Verbrechen, wegen derer Sie verurteilt worden sind und verurteilt bleiben, verurteilt Sie das Militärgericht I, Wolfram Sievers, zum Tod durch den Strang.",
+"b": "Für Ihre Verbrechen, derentwegen Sie angeklagt und nun verurteilt sind, verurteilt Sie, Wolfram Sievers, das Militärgericht I zum Tod durch den Strang.",
 "d": "20. August 1947",
 "q": "Harvard Law School Library, Nuremberg Trials Project: Wortprotokoll des Ärzteprozesses (Fall 1), Strafverkündung vom 20. August 1947",
 "u": "https://nuremberg.law.harvard.edu/transcripts/1-transcript-for-nmt-1-medical-case?seq=11688",
@@ -3676,25 +3676,6 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "original": "“The 1962 escape from the United States Penitentiary at Alcatraz remains one of the most infamous prison escapes of all time,” said Don O’Keefe of the United States Marshals Service. “None of the escapees have ever been located, but the United States Marshals Service continues to investigate any and all credible leads. Some may believe that we’re chasing shadows, but our efforts are meant not just to perform due diligence, but to be a warning to other fugitives that U.S. Marshals don’t give up because of the passing of time.”",
 "sprache": "en",
 "einordnung": "Gesagt bei der Übergabe der 3D-Kopien der Puppenköpfe an den Nationalpark."
-}
-},
-{
-"id": "alcatraz-48",
-"e": "alcatraz",
-"p": "nachricht",
-"s": 68,
-"t": "„Das ist kein Scherz“",
-"b": "„Wenn Sie im Fernsehen verkünden, dass mir versprochen wird, dass ich zuerst für höchstens ein Jahr ins Gefängnis gehe und ärztlich behandelt werde, schreibe ich zurück und sage Ihnen genau, wo ich bin. Das ist kein Scherz …“",
-"d": "2013, veröffentlicht 2018",
-"q": "CBS News, 24. Januar 2018: Der Brief des John Anglin",
-"u": "https://www.cbsnews.com/news/alcatraz-inmates-survived-infamous-1962-escape-letter-suggests",
-"x": {
-"form": "brief",
-"von": "unbekannter Verfasser, der sich John Anglin nennt",
-"an": "Polizei San Francisco, Richmond-Revier",
-"original": "\"If you announce on TV that I will be promised to first go to jail for no more than a year and get medical attention, I will write back to let you know exactly where I am. This is no joke ...\"",
-"sprache": "en",
-"einordnung": "Das ist der zweite Teil des Briefs, das Angebot an die Polizei. Ob ihn wirklich John Anglin schrieb, ist nicht geklärt. Die Marshals werten die Spur heute als erledigt."
 }
 },
 {

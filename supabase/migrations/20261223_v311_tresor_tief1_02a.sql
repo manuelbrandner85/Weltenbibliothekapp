@@ -4096,119 +4096,20 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "sprache": "de",
 "transcript": [
 {
-"t": 37,
-"text": "Maximilian Schönherr: Das ist eine neue Folge des BStU Podcasts. Ich bin Maximilian Schönherr, Journalist."
-},
-{
-"t": 43,
-"text": "Dagmar Hovestädt: Und ich bin Dagmar Hovestädt und verantworte die Presse- und Onlinekommunikation hier im Stasi-Unterlagen-Archiv."
-},
-{
-"t": 49,
-"text": "Maximilian Schönherr: Der Bundesbeauftragte für die Stasi-Unterlagen veranstaltet immer wieder Podiumsdiskussionen mit hochkarätigen Experten und Zeitzeugen. Wir haben in einer früheren Podcast-Folge von mutigen Menschen gehört, die während der friedlichen Revolution die Stasi-Dienststellen besetzten um die Akten vor der Vernichtung zu schützen. In dieser Folge hören wir in eine Veranstaltung zu Geheimdiensten rein."
-},
-{
-"t": 71,
-"text": "Dagmar Hovestädt: Das ist tatsächlich eine Veranstaltung gewesen, die sich aus einem Projekt ergibt, das seit 2011 in Gange ist."
-},
-{
-"t": 97,
-"text": "Dagmar Hovestädt: Genau DDR-Gründung 1949, aber die Feinheiten dieser gesamten Geschichte, also die OrganiStasion Gehlen, wie der BND quasi am Anfang hieß, formiert sich irgendwie unter Anleitung der Amerikaner 1946, das MfS ja erst 1950, dazwischen passieren die beiden Staaten Gründungen."
-},
-{
-"t": 150,
-"text": "Maximilian Schönherr: Es geht in diesem Podcast primär um den früheren Bundesnachrichtendienst eben Gehlen und BRD. Da spielt das DDR Ministerium für Staatssicherheit natürlich eine zentrale Rolle als Gegenspieler, aber spielt auch das Stasi-Unterlagen-Archiv dabei eine wichtige Rolle?"
-},
-{
-"t": 164,
-"text": "Dagmar Hovestädt: Na ja so ein Gegenspieler ist ja nicht nur eine fiktionale Figur, sondern der erst aktiv. Und alles was er tut und wie er handelt hält er in Dokumenten festen, dann spielt das Archiv natürlich immer eine Rolle, aber wir sind nicht die zentrale Quelle."
-},
-{
-"t": 231,
-"text": "Maximilian Schönherr: Mit ihm werden wir hier im BStU-Podcast noch eine eigene Folge bestreiten. Ich freue mich schon drauf, weil es einige Überschneidungen mit meinen eigenen Recherchen hier im Stasi-Archiv gibt."
-},
-{
-"t": 243,
-"text": "Dagmar Hovestädt: Das finde ich super, dass sozusagen diese frühe Phase noch mal eine Rolle spielt, denn ich weiß ja, dass du dir da schon etliche O-Töne auch angehörst hast, die in dieser frühen Phase hier dokumentiert wurden. Das wird bestimmt sicherlich spannend."
-},
-{
-"t": 259,
-"text": "Maximilian Schönherr: Wir haben den Mitschnitt der Veranstaltung gekürzt, aber Sie können auch die gesamte Veranstaltung, die zwei Stunden lang ist, auf dem YouTube-Kanal des Stasi-Unterlagen-Archiv nachverfolgen. Den Link dazu finden sie auf www.bstu.de/podcast unter dieser Folge."
-},
-{
-"t": 273,
-"text": "Dagmar Hovestädt: Und wie immer enden wir mit diesen Podcast mit einem spannenden Originalton aus unserem gar nicht mal so kleinen, du sagst doch riesigen Audio-Archiv, aber zunächst jetzt erstmal die Ronny Heidenreich."
-},
-{
 "t": 301,
-"text": "Ronny Heidenreich: ich freue mich sehr Ihnen hier heute Abend erstmals ein paar Einblicke in mein Buch über die Anfänge der DDR-Spionage des Bundesnachrichtendienstes zu bieten. Des Bundesnachrichtendienstes und seiner Vorläuferin, der Organisation Gehlen. Wir reden also heutige über den historischen BND."
-},
-{
-"t": 360,
-"text": "Erstens die allgemeine Frage, warum Spionage bei der Betrachtung der Nachkriegsgeschichte, mit der wir uns hier befassen, wichtig ist."
-},
-{
-"t": 367,
-"text": "Zweitens, und damit komme ich zu meinem engeren Thema, bedurfte es konkreter Möglichkeiten an Informationen über den Gegner, in diesem Kontext die Sowjetunion zu kommen. Dafür war der Osten Deutschlands zweifelsohne, aus westlicher Sicht, das wichtigste Einfallstor in den sowjetischen Machtbereich."
-},
-{
-"t": 535,
-"text": "Drittens: Wenn der BND bis Mitte der 50er Jahre so erfolgreich bei der Anwerbung von V-Leuten war, dann war er dann auch ein erfolgreicher Geheimdienst? Nun, damit stellt sich die Frage, ob die Informationen, die gewonnen wurden, tatsächlich geheim und exklusiv waren, also für andere nicht zugänglich und für die Leser der Berichte strategisch wichtig waren."
+"text": "Ronny Heidenreich: Ich freue mich sehr, Ihnen hier heute Abend erstmals ein paar Einblicke in mein Buch über die Anfänge der DDR-Spionage des Bundesnachrichtendienstes zu bieten. […] Wir reden also heute über den historischen BND."
 },
 {
 "t": 694,
-"text": "Neben ineffizienter Nachrichtenbeschaffung trat für die Amerikaner frühzeitig ein zweites und und vielleicht sogar nach gravierenderes Problem hinzu: Bereits in den 1940er Jahren galt die Organisation mit ihrem improvisierten und mitunter dilettantisch anmutenden Arbeitsmethoden als ein großes Sicherheitsproblem."
-},
-{
-"t": 934,
-"text": "Das führt mich zum vierten und letzten Punkt: Wenn der BND also bereits in zeitgenössischer Wahrnehmung ein unzuverlässiger und nur zur Beschaffung von wenig relevanten Informationen fähiger Apparat war, warum wurde er dann westdeutscher Auslandsnachrichtendienst?"
-},
-{
-"t": 1114,
-"text": "Prof. Dr. Klaus-Dietmar Henke: Ich darf Ihnen aber zunächst unser Podium vorstellen. Hier heute Abend neben mir ist Frau Prof. Daniela Münkel..."
-},
-{
-"t": 1123,
-"text": "Dagmar Hovestädt: Das war die Keynote von Ronny Heidenreich. Jetzt stellt der Historiker Klaus-Dietmar Henke das Podium vor. Er ist einer von vier Professoren, die dieser unabhängigen Historiker-Kommission beim BND angehören."
-},
-{
-"t": 1175,
-"text": "Prof. Dr. Klaus-Dietmar Henke: Was macht die Stasi eigentlich? Also, die tausend V-Leute, zum Teil mit ihren Familien. Es gibt eine Spionageabwehr und die Frage ist tatsächlich, aus der Perspektive des MfS: Wie wirkt das? Was wissen die? Und was unternehmen sie? Frau Münkel, bitte."
-},
-{
-"t": 1192,
-"text": "Prof. Dr. Daniela Münkel: Das ist natürlich eine wichtige Frage und wir müssen dabei anfangen."
-},
-{
-"t": 1401,
-"text": "Prof. Dr. Daniela Münkel: Ja, es gab auch Todesurteile. Für die Betroffenen war das natürlich ziemlich fürchterlich. Die sind für sehr wenig zu sehr hohen Strafen verurteilt worden. In dieser ersten Phase, in diesem ersten konzentrierten Schlag '53 gab es keine Todesurteile, aber in den folgenden Schlägen '54, '55 gab es mehrere Todesurteile für nichtige Dinge."
-},
-{
-"t": 1429,
-"text": "Prof. Dr. Klaus-Dietmar Henke: Auch natürlich verursacht durch diesen maßlosen Dilettantismus der Agentenführung, die dann auch buchstäblich verheizt worden sind. Das kann man hier auch bei Herrn Heidenreich sehr schön sehen. Haben Sie noch was?"
+"text": "Ronny Heidenreich: Neben ineffizienter Nachrichtenbeschaffung trat für die Amerikaner frühzeitig ein zweites und vielleicht sogar noch gravierenderes Problem hinzu: Bereits in den 1940er Jahren galt die Organisation […] als ein großes Sicherheitsproblem."
 },
 {
 "t": 1442,
-"text": "Prof. Dr. Daniela Münkel: Ja, also das kann man sagen. Der BND hat sich um diese - das sind ja Wald- und Wiesenagenten, das sind ja keine Top-Leute, die da irgendwelche wichtigen Geheimnisse ausspionieren, sondern das sind junge Leute, junge Männer meistens, die schreiben dann irgendwelche Autonummern von Militärfahrzeugen auf und für so etwas müssen sie dann jahrelang in ein DDR-Zuchthaus."
-},
-{
-"t": 1468,
-"text": "Dagmar Hovestädt: Heute: eine Podiumsdiskussion vom 11. Februar 2020 zum Thema \"Spionage im frühen Kalten Krieg\", die wir in der \"Stasi-Zentrale. Campus für Demokratie\" in Berlin-Lichtenberg veranstaltet haben."
-},
-{
-"t": 1497,
-"text": "Prof. Dr. Klaus-Dietmar Henke: Sie forschen ja jetzt sehr viel weiter und breiter. Gibt es denn aus Ihrer Perspektive auch schon Ergebnisse dafür, wie die anderen westlichen Dienste, die ja viel massiver und viel wichtiger waren in der DDR, die CIA. Gibt es denn schon Erkenntnisse, wie die den BND damals beurteilt hat? Das wäre so eine Fußnote. Aber die erste Frage ist natürlich bedeutender."
-},
-{
-"t": 1522,
-"text": "Dr. Jens Gieseke: Ja, die erste Frage führt natürlich letztendlich zu der Generalfrage: welche Bedeutung hatte dieser Geheimdienstkrieg, den Ronny Heidenreich in Bezug auf die westliche Seite beleuchtet hat. Welchen Stellenwert hat der eigentlich? Ich antworte jetzt mal für die Entwicklung der DDR, das war ja die Frage."
-},
-{
-"t": 1741,
-"text": "Prof. Dr. Klaus-Dietmar Henke: Jetzt könnte man, wenn man ganz ketzerisch ist und der ein oder andere zieht vielleicht auch Honig aus der Studie von Herrn Heidenreich; könnte man sagen: der antifaschistische Schutzwall hat die Spionage beendet."
+"text": "Prof. Dr. Daniela Münkel: […] das sind ja Wald- und Wiesenagenten, das sind ja keine Top-Leute, die da irgendwelche wichtigen Geheimnisse ausspionieren […]"
 }
 ],
-"transcript_note": "Zeitmarken ungefähr (aus der Wortzahl geschätzt), Text nach dem auf der Seite des Bundesarchivs veröffentlichten Wortlaut, lange Beiträge gekürzt."
+"transcript_note": "Nur kurze Zitate aus dem auf der Seite des Bundesarchivs veröffentlichten Wortlaut, offensichtliche Abschreibfehler berichtigt; Zeitmarken ungefähr. Der vollständige Text steht beim Bundesarchiv.",
+"summary": "Die Folge beginnt mit einer Einführung der beiden Gastgeber: Die Organisation Gehlen entstand 1946 unter amerikanischer Anleitung, das Ministerium für Staatssicherheit erst 1950. Dann stellt Ronny Heidenreich in einem Vortrag seine Studie vor. Der frühe BND habe im Osten Deutschlands sehr viele V-Leute angeworben, die Informationen seien aber oft weder geheim noch wichtig gewesen. Schon die Amerikaner hätten den Dienst als Sicherheitsproblem gesehen. Auf dem Podium sprechen danach Klaus-Dietmar Henke, Daniela Münkel und Jens Gieseke. Münkel schildert, dass viele einfache Agenten in der DDR zu hohen Strafen verurteilt wurden, in den Jahren 1954 und 1955 auch zum Tod. Henke spricht vom Dilettantismus der Agentenführung."
 }
 }
 ]$tresor$::jsonb);
@@ -4662,127 +4563,16 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "sprache": "de",
 "transcript": [
 {
-"t": 0,
-"text": "Dagmar Hovestädt: Willkommen zu einer neuen Folge. Ich bin Dagmar Hovestädt und leite die Abteilung Vermittlung und Forschung im Bundesarchiv - Stasi-Unterlagen-Archiv. Mein Co-Host ist der Rundfunk Journalist Maximilian Schönherr."
-},
-{
-"t": 12,
-"text": "Maximilian Schönherr: Wir hatten im Podcast Nummer 14 eine Podiumsdiskussion zum Thema Auschwitz und Staatssicherheit. Dein Kollege Henry Leide hatte dazu eine Studie veröffentlicht, die 2019 erschien und gegen eine Schutzgebühr beim Stasi-Unterlagen-Archiv bestellt oder kostenlos als PDF heruntergeladen werden kann."
-},
-{
-"t": 27,
-"text": "Dagmar Hovestädt: Diese Studie ist mittlerweile auch ins Englische übersetzt, weil das Thema auch auf internationales Interesse stößt. Auch das kann man auf der Webseite runterladen."
-},
-{
-"t": 92,
-"text": "Maximilian Schönherr: Dein Kollege Henry Leide beforscht das Thema Nationalsozialismus und DDR schon lange. Er nutzt dabei unter anderem das NS-Archiv der DDR, das seit den späten 1960er-Jahren unter Kontrolle des Ministeriums für Staatssicherheit stand. Dass ist das überhaupt gab, wurde erst mit der Friedlichen Revolution 1989/1990 einem breiteren Publikum bekannt."
-},
-{
-"t": 135,
-"text": "Dagmar Hovestädt: Theodor Oberländer schaffte es nach dem Ende der NS-Zeit in der Bundesrepublik bis in ein Ministeramt. Unter dem ersten bundesdeutschen Kanzler Konrad Adenauer war er von 1953 bis 1960 Bundesminister für Vertriebene, Flüchtlinge und Kriegsgeschädigte."
-},
-{
 "t": 149,
-"text": "Maximilian Schönherr: Bis die Stasi in ihrem NS-Archiv Oberländers Akte fand und ihm in Abwesenheit den Prozess machte - ein Schauprozess mit viel Presse-Tamtam. Das war im April 1960. Wenige Tage später trat Oberländer als Minister zurück. In den Stasi-Akten können wir heute nachlesen, dass einiges an dem Schauprozess faul war. Unter anderem hatte man Dokumente gefälscht."
-},
-{
-"t": 203,
-"text": "Dagmar Hovestädt: Henry Leide wurde 1965 an der Ostsee, nämlich in Wismar, geboren. Er arbeitete als Mechaniker für Baumaschinen und in diversen anderen Jobs. Jobs, denn eine Karriere war ihm in der DDR versagt. 1988 bürgerte man ihn wegen seiner Opposition gegen die SED aus. Er studierte dann Rechtswissenschaften in Westberlin und war bei der Besetzung der Stasi-Zentrale Anfang 1990 dabei."
-},
-{
-"t": 250,
-"text": "Maximilian Schönherr: Kriegsverbrecher und als SS-Mann am Massaker von Oradour in Frankreich beteiligt. Die Waffen-SS vernichtete das ganze Dorf Oradour und brachte 642 Einwohner um. Heinz Barth wurde Anfang der 1980er-Jahre in der DDR der Prozess gemacht und die Unterlagen befinden sich im NS-Archiv."
-},
-{
-"t": 267,
-"text": "Dagmar Hovestädt: Dann erwähnt ihr Dagmar Unverhau. Sie war, bis sie in die Rente ging, Mitte der 2000er-Jahre, ebenfalls beim BStU tätig, zuerst im Archiv, dann in der Forschung. Von ihr stammt die Publikation \"Das 'NS-Archiv' des Ministeriums für Staatssicherheit. Stationen einer Entwicklung\". Sie zitiert in dem Buch ganz zu Anfang Henry Leides Aufsatz mit dem Titel \"Herr der Akten."
-},
-{
-"t": 300,
-"text": "Maximilian Schönherr: Ich spreche mit Henry Leide. Henry Leide ist in Rostock. Was ist Ihre Funktion da, Herr Leide?"
-},
-{
-"t": 308,
-"text": "Henry Leide: Meine offizielle Funktion nennt sich Sachbearbeiter für politische Bildung und Forschungsanträge und ich betreue also Forschungsanträge von externen Wissenschaftlern, sei es von der Universität, sei es Privatforscher, und nebenbei arbeite ich an Forschungsprojekten im Zusammenhang mit Staatssicherheit- und NS-Verbrechen."
-},
-{
-"t": 323,
-"text": "Henry Leide: Wie überall in der ehemaligen Stasi-Unterlagen-Behörde."
-},
-{
-"t": 327,
-"text": "Maximilian Schönherr: Das würden Sie wahrscheinlich auch nicht mitbekommen?"
-},
-{
-"t": 330,
-"text": "Henry Leide: Nicht wirklich, weil ich mit diesen Sachen eigentlich nichts zu tun habe. Also, wir müssen unterscheiden: einmal die Bürger, die Akteneinsicht beantragen für sich oder für Verwandtschaft, und einmal Forschungsanträge."
-},
-{
-"t": 342,
-"text": "Henry Leide: Und mit dieser normalen - in Anführungsstrichen - Akteneinsicht habe ich gar nichts zu tun, sondern nur von Leuten, Wissenschaftlern oder Studenten, die Forschung machen und aufgrund dessen Akteneinsicht in die Stasi-Unterlagen nehmen wollen."
-},
-{
-"t": 356,
-"text": "Maximilian Schönherr: Sie haben einen Artikel, Aufsatz, eine Arbeit geschrieben über das sogenannte NS-Archiv der Stasi. Es ist eigentlich kein Stasi-Archiv, richtig?"
+"text": "Maximilian Schönherr: Bis die Stasi in ihrem NS-Archiv Oberländers Akte fand und ihm in Abwesenheit den Prozess machte – ein Schauprozess mit viel Presse-Tamtam. […] Unter anderem hatte man Dokumente gefälscht."
 },
 {
 "t": 365,
-"text": "Henry Leide: Die korrekte Bezeichnung ist Aktendepot oder Aktenspeicher. Also, die Bezeichnung NS-Archiv der Stasi ist erst nach 1989 aufgekommen und ist eigentlich nicht zutreffend, weil es war eigentlich kein Archiv im üblichen Sinne, im klassischen Sinne."
-},
-{
-"t": 379,
-"text": "Henry Leide: Es war eine Sammlung von NS-Akten, die ausgenutzt wurden MfS-intern für geheimpolizeiliche Zwecke, und keine klassische Registratur, wie man das aus Stadtkreis oder aus dem Bundesarchiv kennt."
-},
-{
-"t": 390,
-"text": "Henry Leide: Zum Beispiel: Also, ein Teil der Akten ist gleich nach Kriegsende von Aktivisten der Kommunistischen Partei in Ruinen, beispielsweise des Volksgerichtshofes, ausgegraben worden und in den sowjetischen Teil Berlins gebracht worden. Andere Akten wurden bei Altwarenhändlern LKW-weise festgestellt und landeten dann auch in Ostberlin."
-},
-{
-"t": 452,
-"text": "Maximilian Schönherr: Wenn man im Westen was gefunden hat, wo kam es dann hin? Gab es da einen geordneten Prozess? Das frage ich mich gerade."
-},
-{
-"t": 461,
-"text": "Henry Leide: Also, das landete dann bei dem Provenienzbildner, wenn es den noch gegeben hat, oder eben in den Landesarchiven bzw. im Bundesarchiv. Aber wenn zum Beispiel in Göttingen irgendwas gefunden wurde, würde ich denken, dass es erst dem Stadtarchiv angeboten wurde, und wenn es da thematisch nicht hinpasste, dann dem Landesarchiv."
-},
-{
-"t": 481,
-"text": "Maximilian Schönherr: Wann war die DDR so weit, ein Gebäude dafür einzurichten, wo dann diese Akten unterkamen?"
-},
-{
-"t": 488,
-"text": "Henry Leide: Also, es ist rein von der Chronologie her so gewesen, dass die Akten zunächst in Ostberlin dezentral gelagert wurden, bei der Polizei, beispielsweise im Polizeipräsidium in Ostberlin. Mit Bildung des MfS kam eine Vielzahl der Akten zunächst im Zentralarchiv des Ministeriums für Staatssicherheit unter."
-},
-{
-"t": 517,
-"text": "Maximilian Schönherr: Können Sie die Gegend mal beschreiben? Gibt es das Gebäude noch?"
-},
-{
-"t": 522,
-"text": "Henry Leide: Das Gebäude gibt es noch. Das ist ein sehr imposanter Bau, 1911 errichtet als eines der ersten Gebäude in Stahlbeton, Skelett-Bauweise in Berlin. Sehr imposant. Und, wie gesagt, die Villa Heike, benannt nach dem Besitzer Richard Heike, steht noch. Die Produktionshallen, die sich dahinter befanden, die Werkhallen, die gibt es nicht mehr."
-},
-{
-"t": 553,
-"text": "Maximilian Schönherr: Und was war vorher drin? Privatwohnungen?"
-},
-{
-"t": 556,
-"text": "Henry Leide: Also, vor dem Krieg war das eben, wie gesagt, das Wohn- und Geschäftshaus des Maschinenfabrikanten Richard Heike und 1945 hat die sowjetische Besatzungsmacht hat dort in Hohenschönhausen einen Sperrbezirk eingerichtet, ein Sperrgebiet, wozu auch dieses Gelände der Maschinenfabrik Heike gehörte, und hat das Gebäude genutzt als Haftanstalt für den sowjetischen Geheimdienst."
-},
-{
-"t": 599,
-"text": "Henry Leide: Bis zur Friedlichen Revolution. Danach übernahm das Bundesarchiv diese Akten und einen Teil der Akten übernahm die damalige Sonderbehörde unter Joachim Gauck."
-},
-{
-"t": 608,
-"text": "Maximilian Schönherr: Die Friedliche Revolution ging ja tendenziell in die Stasi-Gebäude, also in das Ministerium zum Beispiel und in Leipzig und so weiter. Man kam ja nicht auf die Idee, dass da was ist. Das heißt, das Gebäude in der Freienwalder Straße wurde nicht gestürmt. Wie erfuhr irgendwer, Gauck zum Beispiel, davon, dass da was ist?"
-},
-{
-"t": 630,
-"text": "Henry Leide: Also, das hat sich, glaube ich, relativ schnell rumgesprochen durch die Lage im Sperrbezirk, im Sperrgebiet Hohenschönhausen. Denn nur 20 Meter entfernt davon ist das zentrale Untersuchungsgefängnis des MfS in Hohenschönhausen, heute die Gedenkstätte."
+"text": "Henry Leide: Die korrekte Bezeichnung ist Aktendepot oder Aktenspeicher. Also, die Bezeichnung NS-Archiv der Stasi ist erst nach 1989 aufgekommen […]"
 }
 ],
-"transcript_note": "Zeitmarken ungefähr (aus der Wortzahl geschätzt), Text nach dem auf der Seite des Bundesarchivs veröffentlichten Wortlaut, lange Beiträge gekürzt."
+"transcript_note": "Nur kurze Zitate aus dem auf der Seite des Bundesarchivs veröffentlichten Wortlaut; Zeitmarken ungefähr. Der vollständige Text steht beim Bundesarchiv.",
+"summary": "Die Gastgeber erinnern an Theodor Oberländer, der unter Adenauer Bundesminister war. Die Stasi fand in ihrem NS-Aktenbestand Material über ihn und machte ihm 1960 in Abwesenheit einen Schauprozess, auch mit gefälschten Dokumenten. Danach erzählt der Historiker Henry Leide, wie die NS-Akten nach dem Krieg in Ost-Berlin gesammelt wurden, zum Teil aus Ruinen und von Altwarenhändlern, und wie sie in einem Gebäude in Berlin-Hohenschönhausen landeten. Der Name „NS-Archiv der Stasi“ sei erst nach 1989 aufgekommen; eigentlich sei es ein Aktendepot für geheimpolizeiliche Zwecke gewesen."
 }
 }
 ]$tresor$::jsonb);
@@ -5219,7 +5009,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "x": {
 "original_lang": "de",
 "sprache": "de",
-"full_de": "Bundesgerichtshof, Beschluss vom 23. Dezember 2009 – StB 51/09 (1 BJs 26/77-5), Gründe I und II\n\nI. Der Ermittlungsrichter des Bundesgerichthofs hat gegen die Beschuldigte am 26. August 2009 wegen des dringenden Verdachts des mittäterschaftlich begangenen Mordes (§§ 211, 25 Abs. 2 StGB) in drei tateinheitlich zusammentreffenden Fällen (§ 52 StGB) Haftbefehl erlassen. Danach ist die Beschuldigte dringend verdächtig, an dem Anschlag vom 7. April 1977 in Karlsruhe beteiligt gewesen zu sein, bei dem der damalige Generalbundesanwalt Siegfried Buback, sein Fahrer Wolfgang Göbel und sein weiterer Begleiter Erster Justizhauptwachtmeister Georg Wurster getötet wurden. Die Beschuldigte ist daraufhin am 27. August 2009 festgenommen worden. Mit Beschluss vom 28. August 2009 hat der Ermittlungsrichter des Bundesgerichthofs nach Vorführung der Beschuldigten den Haftbefehl aufrechterhalten und in Vollzug gesetzt. Die Beschuldigte befindet sich seitdem in Untersuchungshaft.\n\nMit Schriftsatz vom 11. November 2009 hat die Beschuldigte gegen den Haftbefehl vom 26. August 2009 und den Beschluss vom 28. August 2009 Beschwerde eingelegt. Sie beantragt, den Haftbefehl aufzuheben. Zur Begründung führt sie aus, es bestehe möglicherweise ein Verfahrenshindernis; außerdem liege weder ein dringender Tatverdacht noch ein Haftgrund vor.\n\nDer Generalbundesanwalt ist der Beschwerde entgegen getreten. Er ist der Auffassung, nach dem derzeitigen Stand der Ermittlungen sei zwar nicht davon auszugehen, dass die Beschuldigte am Tattag unmittelbar an der Ermordung von Generalbundesanwalt Buback sowie seiner Begleiter Göbel und Wurster als Fahrerin des bei der Tat benutzten Motorrads oder als Schützin beteiligt gewesen sei. Sie sei jedoch dringend verdächtig, sich in sonstiger Weise als Mittäterin an dem Anschlag beteiligt zu haben. Der Ermittlungsrichter des Bundesgerichthofs hat der Beschwerde nicht abgeholfen.\n\nII. Die zulässige Haftbeschwerde hat im Ergebnis Erfolg. Der Haftbefehl des Ermittlungsrichters des Bundesgerichtshofs kann keinen Bestand haben. Zwar ist die Beschuldigte nach dem bisherigen Ergebnis der Ermittlungen - wenn auch nicht des mittäterschaftlich begangen Mordes, so doch - der Beihilfe zum Mord (§§ 211, 27 Abs. 1 StGB) in drei tateinheitlich zusammentreffenden Fällen dringend verdächtig. Ein für die Anordnung von Untersuchungshaft zwingend erforderlicher Haftgrund (§ 112 Abs. 1 Satz 1 StPO) besteht indes nicht. Im Einzelnen:\n\nNach dem Ergebnis der Ermittlungen verübte am 7. April 1977 in Karlsruhe ein „Kommando Ulrike Meinhof“ (im Folgenden: „Kommando“) der „Rote Armee Fraktion“ (im Folgenden: „RAF“) im Rahmen der sog. Offensive 77 einen Anschlag auf den damaligen Generalbundesanwalt Buback, dem auch sein Fahrer Göbel und sein weiterer Begleiter Erster Justizhauptwachtmeister Wurster zum Opfer fielen.\n\nAm Tattag lauerten zwei Mitglieder des „Kommandos“ dem Dienstwagen des Generalbundesanwalts Buback auf der Fahrt zum Dienstgebäude der Bundesanwaltschaft auf. Sie verwendeten ein Motorrad Marke Suzuki GS 750, das von dem „RAF“-Mitglied Sonnenberg angemietet worden war. Als das Dienstfahrzeug kurz nach 9.00 Uhr an einer Verkehrsampel anhalten musste, fuhren die Mitglieder des „Kommandos“ mit ihrem Motorrad rechts neben den PKW. Die Person auf dem Soziussitz holte aus einer mitgeführten Reisetasche ein an Lauf und Schaft verkürztes Selbstladegewehr und gab daraus eine Serie von mindestens 15 Schüssen durch die Seitenfenster auf die drei Insassen des Dienstfahrzeugs ab. Generalbundesanwalt Buback und sein Fahrer Göbel verstarben noch am Tatort. Erster Justizhauptwachtmeister Wurster erlag am 13. April 1977 den schweren Schussverletzungen, die er bei dem Attentat erlitten hatte. Nach dem Anschlag flohen die Täter mit dem Motorrad durch die Karlsruher Innenstadt; sodann versteckten sie es in der Kammer eines Pfeilers der Autobahnbrücke in Wolfartsweier. Dort wurden die beiden von einem weiteren Mitglied des „Kommandos“ erwartet; die drei Personen setzten gemeinsam die Flucht in einem PKW Alfa Romeo fort. Sie passierten mit dem Fahrzeug eine Kontrollstelle der Polizei bei Remchingen/Singen. Zwischen 10.00 Uhr und 10.30 Uhr stellten sie den Alfa Romeo in Sachsenheim/Kreis Ludwigsburg ab. Danach verlor sich ihre Spur.\n\nDie Beschuldigte, die zur Tatzeit ebenfalls der „RAF“ angehörte, und Sonnenberg wurden am 3. Mai 1977 in Singen festgenommen. In einem Sonnenberg gehörenden Rucksack führten sie das bei dem Anschlag am 7. April 1977 verwendete Selbstladegewehr bei sich. Um ihre Festnahme zu verhindern, schossen sie mit weiteren mitgeführten Waffen zunächst auf zwei Polizeibeamte und verletzten diese. Sodann erpressten sie die Überlassung eines Kraftfahrzeugs, mit dem sie flüchteten. Schließlich wurden sie von vier weiteren Polizeibeamten gefasst. Bei dem ihrer Überwältigung vorausgehenden Schusswechsel wurde Sonnenberg durch einen Kopfschuss schwer verletzt; die Beschuldigte erlitt eine Schusswunde am Bein.\n\nGegen die Beschuldigte erließ der Ermittlungsrichter des Bundesgerichtshofs unter anderem wegen des dringenden Tatverdachts der mittäterschaftlichen Beteiligung an dem Attentat vom 7. April 1977 Haftbefehl. Gegen Sonnenberg ordnete er ebenfalls unter anderem wegen desselben Tatvorwurfs die Untersuchungshaft an. Die Beschuldigte und Sonnenberg wurden wegen der bei ihrer Festnahme am 3. Mai 1977 begangenen Straftaten vom Oberlandesgericht Stuttgart wie folgt rechtskräftig verurteilt: die Beschuldigte durch Urteil vom 28. Dezember 1977 wegen versuchten Mordes in zwei Fällen, wegen versuchten Mordes in vier tateinheitlich zusammentreffenden Fällen sowie wegen räuberischen Angriffs auf Kraftfahrer in Tateinheit mit schwerer räuberischer Erpressung zu lebenslanger Freiheitsstrafe; Sonnenberg durch Urteil vom 26. April 1978 wegen versuchten Mordes in zwei Fällen ebenfalls zu lebenslanger Freiheitsstrafe. Soweit die Ermittlungen aufgrund der bei der Festnahme sichergestellten Gegenstände den Verdacht von „Beschaffungsstraftaten“ wie Diebstahl, Hehlerei u. a. begründeten, hatte der Generalbundesanwalt bereits zuvor das Verfahren am 25. Juni 1977 nach § 154 Abs. 1 StPO vorläufig eingestellt. Die Vollstreckung der gegen die Beschuldigte verhängten Strafe wurde durch Gnadenentscheidung des Bundespräsidenten vom 25. September 1989 mit Wirkung vom 1. Dezember 1989 zur Bewährung ausgesetzt. Mit Entscheidung vom 30. April 1995 erließ der Bundespräsident im Wege der Gnade den noch nicht vollstreckten Teil der Strafe. Die Beschuldigte verbüßte von der lebenslangen Freiheitsstrafe insgesamt neun Jahre und etwa zwei Monate.\n\nDer Generalbundesanwalt stellte durch Verfügung vom 31. März 1980 das Ermittlungsverfahren wegen des Verdachts der Beteiligung der Beschuldigten an dem Attentat vom 7. April 1977 nach § 170 Abs. 2 StPO in Kenntnis der bis dahin ermittelten, die Beschuldigte teilweise belastenden Umstände ein. Zur Begründung führte er aus, aufgrund der Ermittlungen bestehe zwar ein gewisser Verdacht, dass die Beschuldigte an dem Anschlag beteiligt gewesen sei, zumal sie als im Untergrund lebendes Mitglied der „RAF“ enge Verbindungen zu dem der Tat dringend verdächtigen Sonnenberg gehabt habe. Es lägen jedoch keine ausreichenden Erkenntnisse über eine konkrete Beteiligung insbesondere an der Planung, Vorbereitung oder Durchführung der Tat vor. Ein Nachweis, der nach einer eventuellen Hauptverhandlung eine Verurteilung mit einiger Wahrscheinlichkeit erwarten lasse, sei daher nicht zu führen. Durch Beschluss des Ermittlungsrichters des Bundesgerichtshofs vom 10. April 1980 wurde der Haftbefehl gegen die Beschuldigte aufgehoben. Das Ermittlungsverfahren gegen Sonnenberg wegen mittäterschaftlicher Beteiligung an dem Anschlag vom 7. April 1977 wurde mit Blick auf dessen rechtskräftige Verurteilung zu lebenslanger Freiheitsstrafe wegen der am 3. Mai 1977 in Singen begangenen Mordversuche sowie auf seine aufgrund des Kopfschusses eingetretene dauerhafte erhebliche gesundheitliche Beeinträchtigung vom Generalbundesanwalt am 15. Januar 1982 nach § 154 StPO eingestellt.\n\nDas Oberlandesgericht Stuttgart verurteilte die drei folgenden Mitglieder der „RAF“ wegen Mittäterschaft an dem Attentat vom 7. April 1977: Folkerts durch Urteil vom 31. Juli 1980; Klar und Mohnhaupt durch Urteil vom 2. April 1985. Die Entscheidungen sind rechtskräftig.\n\nMit Verfügung vom 9. April 2008 hat der Generalbundesanwalt das Ermittlungsverfahren gegen die Beschuldigte wegen des Anschlags auf Generalbundesanwalt Buback und seine Begleiter wieder aufgenommen. Zur Begründung hat er ausgeführt, ein neuer Ermittlungsansatz sei deshalb vorhanden, weil an noch vorhandenen Tatasservaten molekulargenetische Spuren festgestellt worden seien, deren Verursacherin möglicherweise die Beschuldigte sei. In der Folgezeit sind zahlreiche Ermittlungsmaßnahmen durchgeführt worden. Diese haben unter anderem zu folgenden Ergebnissen geführt: Die an den unmittelbaren Tatasservaten (Motorradhandschuh, -helm und -jacke) festgestellten DNA-Mischspuren stammten nicht von der Beschuldigten. Diese war jedoch die Verursacherin von Speichelspuren, die an drei Briefumschlägen sichergestellt wurden, mit denen am 13. April 1977 Kopien des Selbstbezichtigungsschreibens zu dem Anschlag vom 7. April 1977 an verschiedene Presseorgane versandt worden waren. Die Beschuldigte kann darüber hinaus als Verursacherin von zwei Spuren auf den in den Briefhüllen befindlichen Selbstbezichtigungsschreiben nicht ausgeschlossen werden.\n\nBei einer Durchsuchung der Wohnung der Beschuldigten am 20. August 2009 wurde eine handschriftliche Aufzeichnung mit folgendem Text gefunden: \"7.04.08 - Nein, ich weiß noch nicht wie ich für Herrn Buback beten soll, ich habe kein wirkliches Gefühl für Schuld u. Reue. Natürlich würde ich es heute nicht mehr machen - aber ist das nicht armselig so zu denken u. zu fühlen?! Das ist nicht Heilung, das scheint noch ein weiter Weg zu sein.„ In einer “I-Ging„-Befragung vom 22. März 2007 befasste sich die Beschuldigte mit dem Thema “Heilung„ und stellte unter anderem die Frage: “Ist es mein Täterwissen?„ In einer handschriftlichen Aufzeichnung vom 27. April 2007 heißt es unter anderem: “Was will ich erreichen? S. (u. andere) reinwaschen. Sagen wie es wirklich war.„\n\nAußerdem hat das ehemalige “RAF\"-Mitglied Boock mehrfach, zuletzt im November 2009, Angaben zu dem damaligen Geschehen gemacht. Er hat bekundet, die Beschuldigte habe sich mit anderen im Sommer/Herbst 1976 in einem militärischen Ausbildungslager der palästinensischen Terrororganisation PFLP („Volksfront für die Befreiung Palästinas“) im Jemen aufgehalten. Dort sei die grundsätzliche Entscheidung getroffen worden, nach Rückkehr in die Bundesrepublik Deutschland Mordanschläge gegen führende Repräsentanten des Staates, darunter Generalbundesanwalt Buback, zu begehen. Von den in Stammheim inhaftierten Gefangenen der „RAF“ sei der Befehl gekommen: „Der General muss weg.“ Die im Jemen entstandene Gruppe dürfe sich nur dann als „RAF“ bezeichnen, wenn sie einen dahingehenden Anschlag verübe. Deshalb sei das Attentat auf Generalbundesanwalt Buback für die Mitglieder der Gruppierung besonders wichtig gewesen. Nach der Rückkehr der Gruppenmitglieder nach Deutschland habe ein Treffen im Harz stattgefunden, bei dem die weitere Vorgehensweise geplant und die Aufgaben verteilt worden seien. Es sei ein Arbeitsplan erstellt worden. Dieser wurde anlässlich der Festnahme der Gruppenmitglieder Haag und Mayer am 30. November 1976 sichergestellt. Die dort als „Paula“ aufgeführte Person sei, so der Zeuge in seiner Vernehmung vom 12. November 2009, die Beschuldigte. Aufgrund der Festnahme von Haag und Mayer habe man den ursprünglich für Dezember 1976 geplanten Anschlag auf Generalbundesanwalt Buback verschoben. Es sei Ende des Jahres 1976 zu einem weiteren Treffen der Gesamtgruppe in Holland gekommen, an dem auch die Beschuldigte teilgenommen habe. Bei diesem Treffen habe man die beschleunigte Durchführung der im Grundsatz bereits beschlossenen Aktionen vereinbart. Der Beschluss, Generalbundesanwalt Buback zu töten, sei eine gemeinsame und von allen getragene Entscheidung der Kerngruppe der „RAF“ gewesen; dazu habe auch die Beschuldigte gezählt. Dieser sei es immer sehr darauf angekommen, den Willen der in Stammheim inhaftierten „RAF“-Mitglieder durchzusetzen; dazu habe auch der Befehl „Der General muss weg“ gehört. Die Beschuldigte sei damals sehr fanatisch gewesen und keinen Millimeter von der Linie abgewichen.\n\nDas Bundesamt für Verfassungsschutz verfügt über Informationen einer Quelle zu dem Anschlag vom 7. April 1977. Unter dem 15. Juni 2007 hat es gegenüber dem Generalbundesanwalt ein Behördenzeugnis abgegeben, nach dem einer älteren unbestätigten Einzelinformation zufolge die „RAF“-Mitglieder Wisniewski als Schütze auf dem Soziussitz des Motorrads, Sonnenberg als Fahrer des Motorrads und Klar als Fahrer des Fluchtfahrzeugs Alfa Romeo an dem Anschlag vom 7. April 1977 beteiligt gewesen seien. Unter Verweis auf dieses Zeugnis hat das Bundesministerium des Innern im Ermittlungsverfahren gegen den Beschuldigten Wisniewski unter dem 25. Januar 2008 eine Sperrerklärung nach § 96 StPO abgegeben. Im hiesigen Ermittlungsverfahren hat der Generalbundesanwalt um die Freigabe der in der Sperrerklärung aufgeführten Quelleninformationen und Aktenvermerke ersucht. Nach gewährter Akteneinsicht hat der Generalbundesanwalt mit Schreiben vom 29. September 2009 die Herausgabe aller Vermerke über Befragungen und Gespräche mit der Quelle begehrt. Über dieses Verlangen ist vom Bundesministerium des Innern bisher nicht entschieden worden.",
+"full_de": "Bundesgerichtshof, Beschluss vom 23. Dezember 2009 – StB 51/09 (1 BJs 26/77-5), Gründe I und II\n\nI. Der Ermittlungsrichter des Bundesgerichthofs hat gegen die Beschuldigte am 26. August 2009 wegen des dringenden Verdachts des mittäterschaftlich begangenen Mordes (§§ 211, 25 Abs. 2 StGB) in drei tateinheitlich zusammentreffenden Fällen (§ 52 StGB) Haftbefehl erlassen. Danach ist die Beschuldigte dringend verdächtig, an dem Anschlag vom 7. April 1977 in Karlsruhe beteiligt gewesen zu sein, bei dem der damalige Generalbundesanwalt Siegfried Buback, sein Fahrer Wolfgang Göbel und sein weiterer Begleiter Erster Justizhauptwachtmeister Georg Wurster getötet wurden. Die Beschuldigte ist daraufhin am 27. August 2009 festgenommen worden. Mit Beschluss vom 28. August 2009 hat der Ermittlungsrichter des Bundesgerichthofs nach Vorführung der Beschuldigten den Haftbefehl aufrechterhalten und in Vollzug gesetzt. Die Beschuldigte befindet sich seitdem in Untersuchungshaft.\n\nMit Schriftsatz vom 11. November 2009 hat die Beschuldigte gegen den Haftbefehl vom 26. August 2009 und den Beschluss vom 28. August 2009 Beschwerde eingelegt. Sie beantragt, den Haftbefehl aufzuheben. Zur Begründung führt sie aus, es bestehe möglicherweise ein Verfahrenshindernis; außerdem liege weder ein dringender Tatverdacht noch ein Haftgrund vor.\n\nDer Generalbundesanwalt ist der Beschwerde entgegen getreten. Er ist der Auffassung, nach dem derzeitigen Stand der Ermittlungen sei zwar nicht davon auszugehen, dass die Beschuldigte am Tattag unmittelbar an der Ermordung von Generalbundesanwalt Buback sowie seiner Begleiter Göbel und Wurster als Fahrerin des bei der Tat benutzten Motorrads oder als Schützin beteiligt gewesen sei. Sie sei jedoch dringend verdächtig, sich in sonstiger Weise als Mittäterin an dem Anschlag beteiligt zu haben. Der Ermittlungsrichter des Bundesgerichthofs hat der Beschwerde nicht abgeholfen.\n\nII. Die zulässige Haftbeschwerde hat im Ergebnis Erfolg. Der Haftbefehl des Ermittlungsrichters des Bundesgerichtshofs kann keinen Bestand haben. Zwar ist die Beschuldigte nach dem bisherigen Ergebnis der Ermittlungen - wenn auch nicht des mittäterschaftlich begangen Mordes, so doch - der Beihilfe zum Mord (§§ 211, 27 Abs. 1 StGB) in drei tateinheitlich zusammentreffenden Fällen dringend verdächtig. Ein für die Anordnung von Untersuchungshaft zwingend erforderlicher Haftgrund (§ 112 Abs. 1 Satz 1 StPO) besteht indes nicht. Im Einzelnen:\n\nNach dem Ergebnis der Ermittlungen verübte am 7. April 1977 in Karlsruhe ein „Kommando Ulrike Meinhof“ (im Folgenden: „Kommando“) der „Rote Armee Fraktion“ (im Folgenden: „RAF“) im Rahmen der sog. Offensive 77 einen Anschlag auf den damaligen Generalbundesanwalt Buback, dem auch sein Fahrer Göbel und sein weiterer Begleiter Erster Justizhauptwachtmeister Wurster zum Opfer fielen.\n\nAm Tattag lauerten zwei Mitglieder des „Kommandos“ dem Dienstwagen des Generalbundesanwalts Buback auf der Fahrt zum Dienstgebäude der Bundesanwaltschaft auf. Sie verwendeten ein Motorrad Marke Suzuki GS 750, das von dem „RAF“-Mitglied Sonnenberg angemietet worden war. Als das Dienstfahrzeug kurz nach 9.00 Uhr an einer Verkehrsampel anhalten musste, fuhren die Mitglieder des „Kommandos“ mit ihrem Motorrad rechts neben den PKW. Die Person auf dem Soziussitz holte aus einer mitgeführten Reisetasche ein an Lauf und Schaft verkürztes Selbstladegewehr und gab daraus eine Serie von mindestens 15 Schüssen durch die Seitenfenster auf die drei Insassen des Dienstfahrzeugs ab. Generalbundesanwalt Buback und sein Fahrer Göbel verstarben noch am Tatort. Erster Justizhauptwachtmeister Wurster erlag am 13. April 1977 den schweren Schussverletzungen, die er bei dem Attentat erlitten hatte. Nach dem Anschlag flohen die Täter mit dem Motorrad durch die Karlsruher Innenstadt; sodann versteckten sie es in der Kammer eines Pfeilers der Autobahnbrücke in Wolfartsweier. Dort wurden die beiden von einem weiteren Mitglied des „Kommandos“ erwartet; die drei Personen setzten gemeinsam die Flucht in einem PKW Alfa Romeo fort. Sie passierten mit dem Fahrzeug eine Kontrollstelle der Polizei bei Remchingen/Singen. Zwischen 10.00 Uhr und 10.30 Uhr stellten sie den Alfa Romeo in Sachsenheim/Kreis Ludwigsburg ab. Danach verlor sich ihre Spur.\n\nDie Beschuldigte, die zur Tatzeit ebenfalls der „RAF“ angehörte, und Sonnenberg wurden am 3. Mai 1977 in Singen festgenommen. In einem Sonnenberg gehörenden Rucksack führten sie das bei dem Anschlag am 7. April 1977 verwendete Selbstladegewehr bei sich. Um ihre Festnahme zu verhindern, schossen sie mit weiteren mitgeführten Waffen zunächst auf zwei Polizeibeamte und verletzten diese. Sodann erpressten sie die Überlassung eines Kraftfahrzeugs, mit dem sie flüchteten. Schließlich wurden sie von vier weiteren Polizeibeamten gefasst. Bei dem ihrer Überwältigung vorausgehenden Schusswechsel wurde Sonnenberg durch einen Kopfschuss schwer verletzt; die Beschuldigte erlitt eine Schusswunde am Bein.\n\nGegen die Beschuldigte erließ der Ermittlungsrichter des Bundesgerichtshofs unter anderem wegen des dringenden Tatverdachts der mittäterschaftlichen Beteiligung an dem Attentat vom 7. April 1977 Haftbefehl. Gegen Sonnenberg ordnete er ebenfalls unter anderem wegen desselben Tatvorwurfs die Untersuchungshaft an. Die Beschuldigte und Sonnenberg wurden wegen der bei ihrer Festnahme am 3. Mai 1977 begangenen Straftaten vom Oberlandesgericht Stuttgart wie folgt rechtskräftig verurteilt: die Beschuldigte durch Urteil vom 28. Dezember 1977 wegen versuchten Mordes in zwei Fällen, wegen versuchten Mordes in vier tateinheitlich zusammentreffenden Fällen sowie wegen räuberischen Angriffs auf Kraftfahrer in Tateinheit mit schwerer räuberischer Erpressung zu lebenslanger Freiheitsstrafe; Sonnenberg durch Urteil vom 26. April 1978 wegen versuchten Mordes in zwei Fällen ebenfalls zu lebenslanger Freiheitsstrafe. Soweit die Ermittlungen aufgrund der bei der Festnahme sichergestellten Gegenstände den Verdacht von „Beschaffungsstraftaten“ wie Diebstahl, Hehlerei u. a. begründeten, hatte der Generalbundesanwalt bereits zuvor das Verfahren am 25. Juni 1977 nach § 154 Abs. 1 StPO vorläufig eingestellt. Die Vollstreckung der gegen die Beschuldigte verhängten Strafe wurde durch Gnadenentscheidung des Bundespräsidenten vom 25. September 1989 mit Wirkung vom 1. Dezember 1989 zur Bewährung ausgesetzt. Mit Entscheidung vom 30. April 1995 erließ der Bundespräsident im Wege der Gnade den noch nicht vollstreckten Teil der Strafe. Die Beschuldigte verbüßte von der lebenslangen Freiheitsstrafe insgesamt neun Jahre und etwa zwei Monate.\n\nDer Generalbundesanwalt stellte durch Verfügung vom 31. März 1980 das Ermittlungsverfahren wegen des Verdachts der Beteiligung der Beschuldigten an dem Attentat vom 7. April 1977 nach § 170 Abs. 2 StPO in Kenntnis der bis dahin ermittelten, die Beschuldigte teilweise belastenden Umstände ein. Zur Begründung führte er aus, aufgrund der Ermittlungen bestehe zwar ein gewisser Verdacht, dass die Beschuldigte an dem Anschlag beteiligt gewesen sei, zumal sie als im Untergrund lebendes Mitglied der „RAF“ enge Verbindungen zu dem der Tat dringend verdächtigen Sonnenberg gehabt habe. Es lägen jedoch keine ausreichenden Erkenntnisse über eine konkrete Beteiligung insbesondere an der Planung, Vorbereitung oder Durchführung der Tat vor. Ein Nachweis, der nach einer eventuellen Hauptverhandlung eine Verurteilung mit einiger Wahrscheinlichkeit erwarten lasse, sei daher nicht zu führen. Durch Beschluss des Ermittlungsrichters des Bundesgerichtshofs vom 10. April 1980 wurde der Haftbefehl gegen die Beschuldigte aufgehoben. Das Ermittlungsverfahren gegen Sonnenberg wegen mittäterschaftlicher Beteiligung an dem Anschlag vom 7. April 1977 wurde mit Blick auf dessen rechtskräftige Verurteilung zu lebenslanger Freiheitsstrafe wegen der am 3. Mai 1977 in Singen begangenen Mordversuche sowie auf seine aufgrund des Kopfschusses eingetretene dauerhafte erhebliche gesundheitliche Beeinträchtigung vom Generalbundesanwalt am 15. Januar 1982 nach § 154 StPO eingestellt.\n\nDas Oberlandesgericht Stuttgart verurteilte die drei folgenden Mitglieder der „RAF“ wegen Mittäterschaft an dem Attentat vom 7. April 1977: Folkerts durch Urteil vom 31. Juli 1980; Klar und Mohnhaupt durch Urteil vom 2. April 1985. Die Entscheidungen sind rechtskräftig.\n\nMit Verfügung vom 9. April 2008 hat der Generalbundesanwalt das Ermittlungsverfahren gegen die Beschuldigte wegen des Anschlags auf Generalbundesanwalt Buback und seine Begleiter wieder aufgenommen. Zur Begründung hat er ausgeführt, ein neuer Ermittlungsansatz sei deshalb vorhanden, weil an noch vorhandenen Tatasservaten molekulargenetische Spuren festgestellt worden seien, deren Verursacherin möglicherweise die Beschuldigte sei. In der Folgezeit sind zahlreiche Ermittlungsmaßnahmen durchgeführt worden. Diese haben unter anderem zu folgenden Ergebnissen geführt: Die an den unmittelbaren Tatasservaten (Motorradhandschuh, -helm und -jacke) festgestellten DNA-Mischspuren stammten nicht von der Beschuldigten. Diese war jedoch die Verursacherin von Speichelspuren, die an drei Briefumschlägen sichergestellt wurden, mit denen am 13. April 1977 Kopien des Selbstbezichtigungsschreibens zu dem Anschlag vom 7. April 1977 an verschiedene Presseorgane versandt worden waren. Die Beschuldigte kann darüber hinaus als Verursacherin von zwei Spuren auf den in den Briefhüllen befindlichen Selbstbezichtigungsschreiben nicht ausgeschlossen werden.\n\nBei einer Durchsuchung der Wohnung der Beschuldigten am 20. August 2009 wurde eine handschriftliche Aufzeichnung mit folgendem Text gefunden: „7.04.08 - Nein, ich weiß noch nicht wie ich für Herrn Buback beten soll, ich habe kein wirkliches Gefühl für Schuld u. Reue. Natürlich würde ich es heute nicht mehr machen - aber ist das nicht armselig so zu denken u. zu fühlen?! Das ist nicht Heilung, das scheint noch ein weiter Weg zu sein.“ In einer „I-Ging“-Befragung vom 22. März 2007 befasste sich die Beschuldigte mit dem Thema „Heilung“ und stellte unter anderem die Frage: „Ist es mein Täterwissen?“ In einer handschriftlichen Aufzeichnung vom 27. April 2007 heißt es unter anderem: „Was will ich erreichen? S. (u. andere) reinwaschen. Sagen wie es wirklich war.“\n\nAußerdem hat das ehemalige „RAF“-Mitglied Boock mehrfach, zuletzt im November 2009, Angaben zu dem damaligen Geschehen gemacht. Er hat bekundet, die Beschuldigte habe sich mit anderen im Sommer/Herbst 1976 in einem militärischen Ausbildungslager der palästinensischen Terrororganisation PFLP („Volksfront für die Befreiung Palästinas“) im Jemen aufgehalten. Dort sei die grundsätzliche Entscheidung getroffen worden, nach Rückkehr in die Bundesrepublik Deutschland Mordanschläge gegen führende Repräsentanten des Staates, darunter Generalbundesanwalt Buback, zu begehen. Von den in Stammheim inhaftierten Gefangenen der „RAF“ sei der Befehl gekommen: „Der General muss weg.“ Die im Jemen entstandene Gruppe dürfe sich nur dann als „RAF“ bezeichnen, wenn sie einen dahingehenden Anschlag verübe. Deshalb sei das Attentat auf Generalbundesanwalt Buback für die Mitglieder der Gruppierung besonders wichtig gewesen. Nach der Rückkehr der Gruppenmitglieder nach Deutschland habe ein Treffen im Harz stattgefunden, bei dem die weitere Vorgehensweise geplant und die Aufgaben verteilt worden seien. Es sei ein Arbeitsplan erstellt worden. Dieser wurde anlässlich der Festnahme der Gruppenmitglieder Haag und Mayer am 30. November 1976 sichergestellt. Die dort als „Paula“ aufgeführte Person sei, so der Zeuge in seiner Vernehmung vom 12. November 2009, die Beschuldigte. Aufgrund der Festnahme von Haag und Mayer habe man den ursprünglich für Dezember 1976 geplanten Anschlag auf Generalbundesanwalt Buback verschoben. Es sei Ende des Jahres 1976 zu einem weiteren Treffen der Gesamtgruppe in Holland gekommen, an dem auch die Beschuldigte teilgenommen habe. Bei diesem Treffen habe man die beschleunigte Durchführung der im Grundsatz bereits beschlossenen Aktionen vereinbart. Der Beschluss, Generalbundesanwalt Buback zu töten, sei eine gemeinsame und von allen getragene Entscheidung der Kerngruppe der „RAF“ gewesen; dazu habe auch die Beschuldigte gezählt. Dieser sei es immer sehr darauf angekommen, den Willen der in Stammheim inhaftierten „RAF“-Mitglieder durchzusetzen; dazu habe auch der Befehl „Der General muss weg“ gehört. Die Beschuldigte sei damals sehr fanatisch gewesen und keinen Millimeter von der Linie abgewichen.\n\nDas Bundesamt für Verfassungsschutz verfügt über Informationen einer Quelle zu dem Anschlag vom 7. April 1977. Unter dem 15. Juni 2007 hat es gegenüber dem Generalbundesanwalt ein Behördenzeugnis abgegeben, nach dem einer älteren unbestätigten Einzelinformation zufolge die „RAF“-Mitglieder Wisniewski als Schütze auf dem Soziussitz des Motorrads, Sonnenberg als Fahrer des Motorrads und Klar als Fahrer des Fluchtfahrzeugs Alfa Romeo an dem Anschlag vom 7. April 1977 beteiligt gewesen seien. Unter Verweis auf dieses Zeugnis hat das Bundesministerium des Innern im Ermittlungsverfahren gegen den Beschuldigten Wisniewski unter dem 25. Januar 2008 eine Sperrerklärung nach § 96 StPO abgegeben. Im hiesigen Ermittlungsverfahren hat der Generalbundesanwalt um die Freigabe der in der Sperrerklärung aufgeführten Quelleninformationen und Aktenvermerke ersucht. Nach gewährter Akteneinsicht hat der Generalbundesanwalt mit Schreiben vom 29. September 2009 die Herausgabe aller Vermerke über Befragungen und Gespräche mit der Quelle begehrt. Über dieses Verlangen ist vom Bundesministerium des Innern bisher nicht entschieden worden.",
 "abschnitt": "Gründe, Abschnitte I und II"
 }
 },

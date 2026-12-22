@@ -842,22 +842,6 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "summary": "Zu Beginn hängt ein ringförmiges Stück Stoff an einem Draht. Samford sagt, die Luftwaffe müsse alles in der Luft untersuchen, was eine Gefahr sein könnte. Der größte Teil der Meldungen seien Schwindel, Irrtümer oder Naturerscheinungen. Der Rest stamme von glaubwürdigen Beobachtern relativ unglaublicher Dinge, und daran arbeite man. Donald Keyhoe, Autor des Buches „The Flying Saucers Are Real“, vertritt die Gegenmeinung.",
 "transcript_note": "Kein Wortprotokoll verfügbar, Zusammenfassung nach der Beschreibung des Nationalarchivs"
 }
-},
-{
-"id": "condon-64",
-"e": "condon",
-"p": "video",
-"s": 274,
-"t": "Blue-Book-Akten im Nationalarchiv-Museum (2019)",
-"b": "Kurzes Video des Nationalarchivs zu einer Ausstellung von Blue-Book-Akten im Museum in Washington, Dezember 2019 bis Januar 2020.",
-"m": "https://archive.org/download/yt_JHeZjJgO9Ns/JHeZjJgO9Ns.mp4",
-"q": "US National Archives, UFO Project Blue Book at National Archives Museum, 2019, via Internet Archive",
-"u": "https://archive.org/details/yt_JHeZjJgO9Ns",
-"x": {
-"sprache": "en",
-"summary": "Das Nationalarchiv zeigt Originalakten aus mehr als 20 Jahren Blue Book, das 1952 begann. Zu sehen sind Fallakten zu Sichtungen, die die Luftwaffe dokumentiert und ausgewertet hat.",
-"transcript_note": "Kein Wortprotokoll verfügbar, Zusammenfassung nach der Beschreibung des Nationalarchivs"
-}
 }
 ]$tresor$::jsonb);
 UPDATE public.tresor_entries SET full_text = $ft$SPECIAL REPORT OF THE USAF SCIENTIFIC ADVISORY BOARD AD HOC COMMITTEE TO REVIEW PROJECT BLUE BOOK
