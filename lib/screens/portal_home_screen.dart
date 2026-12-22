@@ -48,6 +48,8 @@ import 'gespeichert/gespeichert_screen.dart';
 import 'mein_wissen/mein_wissen_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import '../services/calls/call_controller.dart';
+import '../services/chat/freunde_zaehler.dart';
 import '../services/chat/friend_service.dart';
 import '../services/storage_service.dart';
 import '../widgets/global_search_sheet.dart';
@@ -109,6 +111,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
   void initState() {
     super.initState();
     unawaited(FriendService.instance.refreshBadge());
+    unawaited(CallMissedBadge.instance.refresh(CallController.instance.api));
 
     // Needed by the very first frame.
     // v5.40 - Tap Pulse Animation (1.3)
@@ -1098,18 +1101,13 @@ class _PortalHomeScreenState extends State<PortalHomeScreen>
         color: const Color(0xFFBB85FF),
         onTap: () => Navigator.pushNamed(context, '/leaderboard'),
       ),
+      // Chats, calls, friends and requests in one place (Freunde-Bereich).
       _QuickAccessItem(
         icon: Icons.people_alt_rounded,
         label: 'Freunde',
         color: const Color(0xFFE8C98A),
-        badge: FriendService.badge,
+        badge: FreundeBadge.total,
         onTap: () => Navigator.pushNamed(context, '/freunde'),
-      ),
-      _QuickAccessItem(
-        icon: Icons.phone_in_talk_rounded,
-        label: 'Anrufe',
-        color: const Color(0xFF3DDC84),
-        onTap: () => Navigator.pushNamed(context, '/anrufe'),
       ),
       _QuickAccessItem(
         icon: Icons.notifications_none_rounded,

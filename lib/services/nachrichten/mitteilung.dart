@@ -227,7 +227,7 @@ Future<bool> oeffneMitteilung(
       return welt.isEmpty ? false : seite(chatDerWelt(welt));
     case 'dm_message':
       final chat = '${data['chat_id'] ?? ''}';
-      if (chat.isEmpty) return seite(const FreundeScreen());
+      if (chat.isEmpty) return seite(const FreundeScreen(tab: FreundeTab.chats));
       // Already on screen: nothing to open twice.
       if (FriendService.openChat == chat) return true;
       return seite(DirektChatScreen(
@@ -238,12 +238,13 @@ Future<bool> oeffneMitteilung(
                   id: '${data['person_id'] ?? ''}',
                   name: '${data['title'] ?? 'Chat'}'))));
     case 'friend_ask':
+      return seite(const FreundeScreen(tab: FreundeTab.anfragen));
     case 'friend_yes':
-      return seite(const FreundeScreen(startWithFriends: true));
+      return seite(const FreundeScreen(tab: FreundeTab.freunde));
     case 'call_incoming':
     case 'call_cancel':
-      await nav.pushNamed('/anrufe');
-      return true;
+    case 'call_missed':
+      return seite(const FreundeScreen(tab: FreundeTab.anrufe));
     case 'achievement':
       await nav.pushNamed('/achievements');
       return true;

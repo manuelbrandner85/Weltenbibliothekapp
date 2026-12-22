@@ -1,16 +1,22 @@
-// Building blocks of the friends pages: a person in a row, the sheet of one
-// person, the QR code, "Wer darf mich erreichen?" and a new group.
+// Building blocks of the friends pages: a person in a row, the contact card
+// of one person, the QR code, "Wer darf mich erreichen?" and a new group.
+
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../services/calls/call_api.dart' show CallMember;
+import '../../services/calls/call_api.dart' show CallError, CallLogEntry, CallMember;
+import '../../services/calls/call_favourites.dart';
+import '../../services/chat/freunde_zaehler.dart';
 import '../../services/chat/friend_service.dart';
 import '../../widgets/community_safety.dart' show confirmAndBlock;
+import '../calls/anrufe_screen.dart' show callLine, callWhen;
 import '../calls/call_screen.dart' show CallAvatar;
 import '../calls/call_sheets.dart' show CallInk, SheetChoice, startCall;
 import 'direkt_chat_screen.dart';
+import 'freunde_screen.dart' show chatWhen;
 
 void friendToast(BuildContext context, String text) {
   ScaffoldMessenger.maybeOf(context)
@@ -236,13 +242,29 @@ class RoundAction extends StatelessWidget {
       );
 }
 
-/// Everything I can do with one person.
+/// Everything I can do with one person: call, video, write, leave a voice
+/// message, what we last said and called, favourite, mute, friendship and
+/// blocking.
 class FriendPersonSheet extends StatefulWidget {
-  const FriendPersonSheet(
-      {super.key, required this.person, required this.service, this.now});
+  const FriendPersonSheet({
+    super.key,
+    required this.person,
+    required this.service,
+    this.now,
+    this.chat,
+    this.calls = const [],
+    this.favourites,
+  });
   final FriendPerson person;
   final FriendService service;
   final DateTime? now;
+
+  /// Our conversation, when there is one: its last message and muting.
+  final DirectChat? chat;
+
+  /// My calls; the ones with this person are shown.
+  final List<CallLogEntry> calls;
+  final CallFavourites? favourites;
 
   @override
   State<FriendPersonSheet> createState() => _FriendPersonSheetState();
@@ -250,18 +272,60 @@ class FriendPersonSheet extends StatefulWidget {
 
 class _FriendPersonSheetState extends State<FriendPersonSheet> {
   late FriendPerson _p = widget.person;
+  late DirectChat? _chat = widget.chat;
+  late final CallFavourites _favs =
+      widget.favourites ?? CallFavourites.instance;
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _favs.loadLocal();
+  }
 
   Future<void> _do(Future<FriendPerson> Function() change) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
+      final before = _p.state;
       final p = await change();
+      if (before == 'asks' && p.isFriend) {
+        unawaited(FriendAcceptLog.instance.accepted(p));
+      }
       if (mounted) setState(() => _p = p);
     } on FriendError catch (e) {
       if (mounted) friendToast(context, e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _mute() async {
+    final c = _chat;
+    if (c == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      final now = await widget.service.set(c.id, muted: !c.muted);
+      if (mounted) setState(() => _chat = now);
+    } on FriendError catch (e) {
+      if (mounted) friendToast(context, e.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _favourite() async {
+    try {
+      final added = await _favs.toggle(
+          FavouritePerson(id: _p.id, name: _p.name, avatar: _p.avatar));
+      if (!mounted) return;
+      friendToast(
+          context,
+          added
+              ? '${_p.name} steht jetzt bei den Favoriten.'
+              : '${_p.name} ist kein Favorit mehr.');
+    } on CallError catch (e) {
+      if (mounted) friendToast(context, e.message);
     }
   }
 
@@ -271,15 +335,65 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
     then(nav.context);
   }
 
+  Widget _big(IconData icon, String label, VoidCallback onTap,
+          {bool strong = false}) =>
+      Expanded(
+        child: Column(children: [
+          RoundAction(icon, label, onTap, strong: strong),
+          const SizedBox(height: 6),
+          Text(label,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: CallInk.text2, fontSize: 12.5)),
+        ]),
+      );
+
+  List<Widget> _history(DateTime now) {
+    final calls = [
+      for (final e in widget.calls)
+        if (e.others.length == 1 && e.others.first.id == _p.id) e,
+    ]..sort((a, b) => b.when.compareTo(a.when));
+    final c = _chat;
+    final hasText = c != null && c.lastAt != null;
+    if (!hasText && calls.isEmpty) return const [];
+    return [
+      const Padding(
+        padding: EdgeInsets.fromLTRB(20, 16, 20, 6),
+        child: Text('Zuletzt zwischen euch',
+            style: TextStyle(color: CallInk.text3, fontSize: 13.5)),
+      ),
+      if (hasText)
+        _HistoryLine(
+          icon: Icons.chat_bubble_outline_rounded,
+          text: c.preview,
+          when: chatWhen(c.lastAt!, now),
+        ),
+      for (final e in calls.take(4))
+        _HistoryLine(
+          icon: e.video
+              ? Icons.videocam_rounded
+              : e.outgoing
+                  ? Icons.call_made_rounded
+                  : Icons.call_received_rounded,
+          text: callLine(e),
+          when: callWhen(e.when, now),
+          missed: e.missed,
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
-    final seen = seenText(_p, widget.now ?? DateTime.now());
+    final now = widget.now ?? DateTime.now();
+    final seen = seenText(_p, now);
     final svc = widget.service;
+    final member = callMemberOf(_p);
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(0, 28, 0, 12),
-      child: Column(children: [
-        FriendAvatar(
-            name: _p.name, url: _p.avatar, online: _p.online, size: 92),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Center(
+          child: FriendAvatar(
+              name: _p.name, url: _p.avatar, online: _p.online, size: 92),
+        ),
         const SizedBox(height: 14),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -291,35 +405,44 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
                   fontWeight: FontWeight.w600)),
         ),
         const SizedBox(height: 4),
-        Text([if (_p.isFriend) 'Freund', if (seen != null) seen].join(', '),
-            style: const TextStyle(color: CallInk.text2, fontSize: 14)),
+        Text(
+            [
+              if (_p.isFriend) 'Freund',
+              if (_p.state == 'asks') 'möchte dein Freund sein',
+              if (_p.state == 'asked') 'Anfrage läuft',
+              if (seen != null) seen,
+            ].join(' · '),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                color: _p.online ? const Color(0xFF7FD69C) : CallInk.text2,
+                fontSize: 14)),
         const SizedBox(height: 20),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          RoundAction(Icons.chat_bubble_outline_rounded, 'Nachricht schreiben',
-              () => _leave((c) => openDirectChat(c, _p.id, service: svc)),
-              strong: true),
-          const SizedBox(width: 16),
-          RoundAction(
-              Icons.phone_rounded,
-              'Anrufen',
-              () => _leave(
-                  (c) => startCall(c, [callMemberOf(_p)], video: false))),
-          const SizedBox(width: 16),
-          RoundAction(
-              Icons.videocam_rounded,
-              'Videoanruf',
-              () =>
-                  _leave((c) => startCall(c, [callMemberOf(_p)], video: true))),
-        ]),
-        const SizedBox(height: 20),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _big(Icons.phone_rounded, 'Anrufen',
+                () => _leave((c) => startCall(c, [member], video: false)),
+                strong: true),
+            _big(Icons.videocam_rounded, 'Video',
+                () => _leave((c) => startCall(c, [member], video: true))),
+            _big(
+                Icons.chat_bubble_outline_rounded,
+                'Schreiben',
+                () =>
+                    _leave((c) => openDirectChat(c, _p.id, service: svc))),
+            _big(
+                Icons.mic_rounded,
+                'Sprach\u00adnachricht',
+                () => _leave((c) =>
+                    openDirectChat(c, _p.id, service: svc, record: true))),
+          ]),
+        ),
+        ..._history(now),
+        const SizedBox(height: 12),
         const Divider(height: 1, color: CallInk.line),
         const SizedBox(height: 4),
         switch (_p.state) {
-          'friend' => SheetChoice(
-              icon: Icons.person_remove_rounded,
-              label: 'Freundschaft beenden',
-              detail: 'Eure Nachrichten bleiben erhalten',
-              onTap: () => _do(() => svc.remove(_p.id))),
+          'friend' => const SizedBox.shrink(),
           'asked' => SheetChoice(
               icon: Icons.schedule,
               label: 'Anfrage ist unterwegs',
@@ -342,6 +465,33 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
               label: 'Freundschaft anfragen',
               onTap: () => _do(() => svc.ask(_p.id))),
         },
+        ValueListenableBuilder<List<FavouritePerson>>(
+          valueListenable: _favs.people,
+          builder: (_, __, ___) {
+            final fav = _favs.isFavourite(_p.id);
+            return SheetChoice(
+                icon: fav ? Icons.star_rounded : Icons.star_outline_rounded,
+                label: fav ? 'Aus den Favoriten nehmen' : 'Zu den Favoriten',
+                detail: fav ? null : 'Steht dann oben, ein Tipp ruft an',
+                onTap: _favourite);
+          },
+        ),
+        if (_chat case final c?)
+          SheetChoice(
+              icon: c.muted
+                  ? Icons.notifications_active_outlined
+                  : Icons.notifications_off_outlined,
+              label: c.muted ? 'Stumm aufheben' : 'Stummschalten',
+              detail: c.muted
+                  ? 'Neue Nachrichten melden sich wieder'
+                  : 'Nachrichten kommen an, aber ohne Ton',
+              onTap: _mute),
+        if (_p.isFriend)
+          SheetChoice(
+              icon: Icons.person_remove_rounded,
+              label: 'Freundschaft beenden',
+              detail: 'Eure Nachrichten bleiben erhalten',
+              onTap: () => _do(() => svc.remove(_p.id))),
         if (!_p.blocked)
           SheetChoice(
               icon: Icons.block,
@@ -351,6 +501,38 @@ class _FriendPersonSheetState extends State<FriendPersonSheet> {
       ]),
     );
   }
+}
+
+class _HistoryLine extends StatelessWidget {
+  const _HistoryLine(
+      {required this.icon,
+      required this.text,
+      required this.when,
+      this.missed = false});
+  final IconData icon;
+  final String text;
+  final String when;
+  final bool missed;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+        child: Row(children: [
+          Icon(icon, size: 18, color: missed ? CallInk.missed : CallInk.text3),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                    color: missed ? CallInk.missed : CallInk.text,
+                    fontSize: 14.5)),
+          ),
+          const SizedBox(width: 8),
+          Text(when,
+              style: const TextStyle(color: CallInk.text3, fontSize: 13)),
+        ]),
+      );
 }
 
 /// My code: others scan it with the camera of their phone.

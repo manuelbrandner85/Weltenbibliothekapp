@@ -87,7 +87,6 @@ import 'utils/error_boundary.dart'; // 🛡️ Error Boundary
 import 'services/supabase_service.dart'; // 🟢 SUPABASE: Auth + Chat + Community
 import 'services/profile_migration_service.dart'; // 👻 GHOST-USER-MIGRATION (v103)
 import 'services/profile_restore_service.dart'; // 🔄 PROFIL-WIEDERHERSTELLUNG
-import 'screens/calls/anrufe_screen.dart';
 import 'screens/calls/call_screen.dart';
 import 'providers/livekit_call_provider.dart';
 import 'services/calls/call_controller.dart';
@@ -607,7 +606,7 @@ class _WeltenbibliothekAppState extends State<WeltenbibliothekApp>
                 const GespeichertScreen(), // 📚 Alles Gespeicherte
 
             '/notifications': (context) => const PushPreferencesScreen(),
-            '/anrufe': (context) => const AnrufeScreen(),
+            '/anrufe': (context) => const FreundeScreen(tab: FreundeTab.anrufe),
             '/freunde': (context) => const FreundeScreen(),
             '/notification_center': (context) =>
                 const NotificationCenterScreen(),

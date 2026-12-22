@@ -20,6 +20,8 @@ import '../screens/calls/call_sheets.dart' show startCall;
 import '../screens/freunde/freunde_teile.dart'
     show openDirectChat, openFriendById;
 import '../services/calls/call_api.dart' show CallMember;
+import '../services/chat/freunde_zaehler.dart' show FriendAcceptLog;
+import '../services/chat/friend_service.dart';
 import '../services/chat/user_block_service.dart';
 import '../services/livestream_invite_service.dart';
 import '../services/role_lookup_service.dart';
@@ -95,6 +97,11 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
   bool _isOnline = false;
   bool _loading = true;
 
+  /// Friendship with this person: none, friend, asked, asks. Null while
+  /// unknown; then the button opens the card, which asks the server.
+  String? _friendState;
+  bool _friendBusy = false;
+
   @override
   void initState() {
     super.initState();
@@ -138,6 +145,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
           _isOnline = online;
           _loading = false;
         });
+        _loadFriend();
       } else {
         setState(() => _loading = false);
       }
@@ -227,6 +235,69 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
           ),
         ),
       );
+
+  Future<void> _loadFriend() async {
+    final id = _userId;
+    if (id == null || _isMe) return;
+    try {
+      final p = await FriendService.instance.person(id);
+      if (mounted && p != null) setState(() => _friendState = p.state);
+    } catch (_) {/* the button opens the card instead */}
+  }
+
+  /// Asks or accepts right here, without leaving the chat.
+  Future<void> _friendNow() async {
+    final id = _userId;
+    if (id == null || _friendBusy) return;
+    final accept = _friendState == 'asks';
+    setState(() => _friendBusy = true);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final p = accept
+          ? await FriendService.instance.answer(id, yes: true)
+          : await FriendService.instance.ask(id);
+      if (accept && p.isFriend) {
+        FriendAcceptLog.instance.accepted(p).ignore();
+      }
+      if (!mounted) return;
+      setState(() => _friendState = p.state);
+      messenger.showSnackBar(SnackBar(
+          content: Text(p.isFriend
+              ? '${p.name} und du seid jetzt Freunde.'
+              : 'Anfrage an ${p.name} gesendet.')));
+    } on FriendError catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _friendBusy = false);
+    }
+  }
+
+  Widget _friendStateButton() => switch (_friendState) {
+        'friend' => _friendButton(Icons.how_to_reg_rounded, 'Befreundet',
+            (c, id) => openFriendById(c, id)),
+        'asked' => _friendButton(Icons.schedule_rounded, 'Anfrage läuft',
+            (c, id) => openFriendById(c, id)),
+        'asks' || 'none' => Expanded(
+            child: FilledButton.icon(
+              onPressed: _friendBusy ? null : _friendNow,
+              icon: Icon(
+                  _friendState == 'asks'
+                      ? Icons.check_rounded
+                      : Icons.person_add_rounded,
+                  size: 18),
+              label: Text(
+                  _friendState == 'asks' ? 'Annehmen' : 'Freund werden'),
+              style: FilledButton.styleFrom(
+                backgroundColor: widget.accent.withValues(alpha: 0.22),
+                foregroundColor: widget.accent,
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                shape: WBSlabShape(borderRadius: BorderRadius.circular(12)),
+              ),
+            ),
+          ),
+        _ => _friendButton(Icons.person_add_rounded, 'Freund werden',
+            (c, id) => openFriendById(c, id)),
+      };
 
   Widget _blockButton() => ListenableBuilder(
         listenable: UserBlockService.instance,
@@ -429,8 +500,7 @@ class _QuickProfileContentState extends State<_QuickProfileContent> {
               _friendButton(Icons.chat_bubble_outline_rounded, 'Nachricht',
                   (c, id) => openDirectChat(c, id)),
               const SizedBox(width: 10),
-              _friendButton(Icons.person_add_rounded, 'Freund werden',
-                  (c, id) => openFriendById(c, id)),
+              _friendStateButton(),
             ]),
           ],
           if (hasActiveCall) ...[

@@ -1,6 +1,8 @@
-// Previews of friends and direct chats with sample data: the list of chats,
-// the friends, the search, a conversation, a group, a held recording, the
-// QR code and "Wer darf mich erreichen?".
+// Previews of the friends area with sample data: the four tabs (chats with
+// a missed call, calls, friends, requests), the search over everything, the
+// introduction, the plus button, finding friends, a conversation, a group, a
+// held recording, the QR code, "Wer darf mich erreichen?" and the contact
+// card.
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -13,6 +15,8 @@ import 'package:weltenbibliothek/screens/calls/call_sheets.dart' show CallInk;
 import 'package:weltenbibliothek/screens/freunde/direkt_chat_screen.dart';
 import 'package:weltenbibliothek/screens/freunde/freunde_screen.dart';
 import 'package:weltenbibliothek/screens/freunde/freunde_teile.dart';
+import 'package:weltenbibliothek/services/calls/call_api.dart';
+import 'package:weltenbibliothek/services/calls/call_favourites.dart';
 import 'package:weltenbibliothek/services/chat/friend_service.dart';
 import 'package:weltenbibliothek/widgets/chat/voice_hold.dart';
 
@@ -266,32 +270,176 @@ Widget _overPage(Widget sheet) => Scaffold(
 
 DirectChat _chat(Map<String, dynamic> j) => DirectChat.fromJson(j);
 
+class _NoServer implements FavouriteStore {
+  @override
+  Future<void> add(FavouritePerson p) async {}
+  @override
+  Future<List<FavouritePerson>?> fetch() async => null;
+  @override
+  Future<void> remove(String personId) async {}
+}
+
+CallFavourites _favs() => CallFavourites(store: _NoServer())
+  ..seed(const [
+    FavouritePerson(id: 'a', name: 'Mira Sonnfeld'),
+    FavouritePerson(id: 'j', name: 'Jonas Albrecht'),
+    FavouritePerson(id: 'e', name: 'Elif Demir'),
+  ]);
+
+CallMember _cm(String id, String name) =>
+    CallMember(id: id, name: name, avatar: null, state: 'left');
+
+final _calls = [
+  CallLogEntry(
+      id: 'm1',
+      video: false,
+      outgoing: false,
+      myState: 'missed',
+      seconds: 0,
+      when: DateTime(2026, 12, 21, 13, 2),
+      others: [_cm('o', 'Oma Ruth')]),
+  CallLogEntry(
+      id: 'c1',
+      video: true,
+      outgoing: true,
+      myState: 'left',
+      seconds: 754,
+      when: DateTime(2026, 12, 21, 10, 5),
+      others: [_cm('j', 'Jonas Albrecht')]),
+  CallLogEntry(
+      id: 'c2',
+      video: false,
+      outgoing: false,
+      myState: 'left',
+      seconds: 1932,
+      when: DateTime(2026, 12, 20, 20, 15),
+      others: [_cm('a', 'Mira Sonnfeld')]),
+];
+
+FreundeScreen _area(FreundeTab tab, {bool intro = false}) => FreundeScreen(
+      service: _service(),
+      now: _now,
+      tab: tab,
+      calls: _calls,
+      favourites: _favs(),
+      intro: intro,
+    );
+
 void main() {
   setUpAll(() async {
     GoogleFonts.config.allowRuntimeFetching = false;
-    await werkstattSetUp();
+    await werkstattSetUp(prefs: {
+      'freunde_intro_v1': true,
+      'friend_accept_log_v1': jsonEncode([
+        {
+          'id': 'e',
+          'name': 'Elif Demir',
+          'at': DateTime(2026, 12, 20, 18, 4).millisecondsSinceEpoch,
+          'me': true,
+        },
+        {
+          'id': 'j',
+          'name': 'Jonas Albrecht',
+          'at': DateTime(2026, 12, 18, 9, 30).millisecondsSinceEpoch,
+          'me': false,
+        },
+      ]),
+    });
     await interAlsAsset();
     _quietAudio();
   });
 
   testWidgets('chats', (tester) async {
-    await werkstattShot(tester, 'freunde_chats',
-        FreundeScreen(service: _service(), now: _now),
+    await werkstattShot(tester, 'freunde_chats', _area(FreundeTab.chats),
         folder: 'freunde', check: () {
-      expect(find.text('Chats (2 neu)'), findsOneWidget);
       expect(find.text('Sprachnachricht, 23 Sek.'), findsOneWidget);
+      expect(find.textContaining('Verpasster Anruf'), findsOneWidget);
+      expect(find.text('Favoriten'), findsOneWidget);
+      expect(find.text('Jetzt online (1)'), findsOneWidget);
+      expect(find.text('1 Person möchte dein Freund sein'), findsOneWidget);
+      expect(find.text('Anfragen'), findsOneWidget);
     });
     await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('friends', (tester) async {
+    await werkstattShot(tester, 'freunde_liste', _area(FreundeTab.freunde),
+        folder: 'freunde', check: () {
+      expect(find.text('Freunde (3)'), findsOneWidget);
+    });
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('requests', (tester) async {
+    await werkstattShot(tester, 'freunde_anfragen', _area(FreundeTab.anfragen),
+        folder: 'freunde', check: () {
+      expect(find.text('Möchten deine Freunde sein'), findsOneWidget);
+      expect(find.text('Von dir angefragt'), findsOneWidget);
+      expect(find.text('Zuletzt dazugekommen'), findsOneWidget);
+      expect(find.text('Annehmen'), findsOneWidget);
+    });
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('calls tab', (tester) async {
+    await werkstattShot(tester, 'freunde_anrufe', _area(FreundeTab.anrufe),
+        folder: 'freunde', check: () {
+      expect(find.text('Anrufe'), findsWidgets);
+    });
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('search over everything', (tester) async {
+    await werkstattShot(tester, 'freunde_suche_alles', _area(FreundeTab.chats),
+        folder: 'freunde', open: () async {
+      await tester.enterText(find.byType(TextField).first, 'Mar');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await tester.pump(const Duration(milliseconds: 400));
+    }, check: () {
+      expect(find.text('Weitere Personen'), findsOneWidget);
+      expect(find.text('Anfrage senden'), findsOneWidget);
+    });
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('introduction', (tester) async {
+    await werkstattShot(
+        tester, 'freunde_einfuehrung', _area(FreundeTab.chats, intro: true),
+        folder: 'freunde', check: () {
+      expect(find.text('Alles an einem Ort'), findsOneWidget);
+    });
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('plus button', (tester) async {
+    await werkstattShot(tester, 'freunde_plus', _area(FreundeTab.chats),
+        folder: 'freunde', open: () async {
+      await tester.tap(find.byType(FloatingActionButton));
+    }, check: () {
+      expect(find.text('Neuer Chat'), findsOneWidget);
+      expect(find.text('Freund hinzufügen'), findsOneWidget);
+    });
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('finding friends', (tester) async {
     await werkstattShot(
         tester,
-        'freunde_liste',
-        FreundeScreen(
-            service: _service(), now: _now, startWithFriends: true),
-        folder: 'freunde');
-    await tester.pumpWidget(const SizedBox());
+        'freunde_finden',
+        FreundeSuchenScreen(
+          service: _service(),
+          me: 'me',
+          suggestions: [
+            FriendPerson.fromJson(_p('o', 'Oma Ruth', 'none')),
+            FriendPerson.fromJson(_p('r', 'Rafael Brunner', 'none')),
+          ],
+        ),
+        folder: 'freunde', check: () {
+      expect(find.text('Code scannen'), findsOneWidget);
+      expect(find.text('Vorschläge'), findsOneWidget);
+    });
   });
 
   testWidgets('search', (tester) async {
@@ -369,7 +517,17 @@ void main() {
         _overPage(FriendPersonSheet(
             person: FriendPerson.fromJson(_jonas),
             service: _service(),
-            now: _now)),
-        folder: 'freunde');
+            now: _now,
+            chat: _chat(_direct(_jonas,
+                text: 'Alles klar, dann bis morgen um acht',
+                mine: true,
+                at: _t(21, 12, 41))),
+            calls: _calls,
+            favourites: _favs())),
+        folder: 'freunde', check: () {
+      expect(find.text('Zuletzt zwischen euch'), findsOneWidget);
+      expect(find.text('Aus den Favoriten nehmen'), findsOneWidget);
+      expect(find.text('Stummschalten'), findsOneWidget);
+    });
   });
 }
