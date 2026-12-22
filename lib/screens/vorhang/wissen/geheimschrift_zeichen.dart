@@ -188,11 +188,27 @@ class FreimaurerMaler extends CustomPainter {
     final z = freimaurerZeichen(buchstabe);
     if (z == null) return;
     final w = size.width;
-    final h = size.height;
+    // Light colour is chalk on slate: a soft dusty edge under a stroke that
+    // is not quite solid. Dark colour is ink on paper and stays crisp.
+    final kreide = farbe.computeLuminance() > 0.6;
+    if (kreide) {
+      final staub = Paint()
+        ..color = farbe.withValues(alpha: 0.28)
+        ..strokeWidth = w / 6
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w / 28);
+      _zeichne(canvas, size, z, staub);
+    }
     final p = Paint()
-      ..color = farbe
+      ..color = kreide ? farbe.withValues(alpha: 0.88) : farbe
       ..strokeWidth = w / 10
       ..strokeCap = StrokeCap.round;
+    _zeichne(canvas, size, z, p);
+  }
+
+  void _zeichne(Canvas canvas, Size size, FreimaurerZeichen z, Paint p) {
+    final w = size.width;
+    final h = size.height;
     var punkt = Offset(w / 2, h / 2);
     if (z.kreuz) {
       // Wedges of the cross: top, left, right, bottom.
