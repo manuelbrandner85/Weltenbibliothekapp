@@ -4,6 +4,7 @@
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../services/vorhang/geheimschrift.dart';
+import '../../../widgets/wb/wb_craft.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'original_regal.dart';
 
@@ -54,15 +55,21 @@ class FreimaurerTafel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
-        child: Wrap(spacing: 12, runSpacing: 10, children: [
-          for (final c in alphabet.split(''))
-            Column(mainAxisSize: MainAxisSize.min, children: [
-              CustomPaint(
-                  size: const Size.square(26),
-                  painter: FreimaurerMaler(c, Colors.white)),
-              Text(c, style: wissenSub),
+        // Chalk signs on a photographed slate.
+        child: WBBoard.slate(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Wrap(spacing: 12, runSpacing: 10, children: [
+              for (final c in alphabet.split(''))
+                Column(mainAxisSize: MainAxisSize.min, children: [
+                  CustomPaint(
+                      size: const Size.square(26),
+                      painter: FreimaurerMaler(c, const Color(0xFFF2EEE4))),
+                  Text(c, style: wissenSub),
+                ]),
             ]),
-        ]),
+          ),
+        ),
       );
 }
 
@@ -93,15 +100,18 @@ class FreimaurerTastatur extends StatelessWidget {
             label: 'Zeichen für $c',
             child: InkWell(
               onTap: () => _setze(t + c),
-              child: Container(
+              // Chalk on a small photographed slate.
+              child: SizedBox(
                 width: 48,
                 height: 48,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1D1E23),
-                  borderRadius: BorderRadius.circular(8),
+                child: WBBoard.slate(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: CustomPaint(
+                        painter: FreimaurerMaler(c, const Color(0xFFF2EEE4)),
+                        child: const SizedBox.expand()),
+                  ),
                 ),
-                child: CustomPaint(painter: FreimaurerMaler(c, Colors.white)),
               ),
             ),
           ),
@@ -147,20 +157,22 @@ class FreimaurerText extends StatelessWidget {
     return Semantics(
       image: true,
       label: 'Nachricht in Freimaurer-Zeichen',
-      child: Container(
-        width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 80),
-        color: const Color(0xFFEFE5CC),
-        padding: const EdgeInsets.all(18),
-        child: Wrap(spacing: 24, runSpacing: 16, children: [
-          for (final w in worte)
-            Wrap(spacing: 8, runSpacing: 10, children: [
-              for (final c in w.split(''))
-                CustomPaint(
-                    size: const Size.square(22),
-                    painter: FreimaurerMaler(c, const Color(0xFF2A2018))),
-            ]),
-        ]),
+      // Ink on a photographed sheet of paper.
+      child: WBBoard.paper(
+        child: Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 80),
+          padding: const EdgeInsets.all(18),
+          child: Wrap(spacing: 24, runSpacing: 16, children: [
+            for (final w in worte)
+              Wrap(spacing: 8, runSpacing: 10, children: [
+                for (final c in w.split(''))
+                  CustomPaint(
+                      size: const Size.square(22),
+                      painter: FreimaurerMaler(c, wbInk)),
+              ]),
+          ]),
+        ),
       ),
     );
   }
@@ -176,11 +188,27 @@ class FreimaurerMaler extends CustomPainter {
     final z = freimaurerZeichen(buchstabe);
     if (z == null) return;
     final w = size.width;
-    final h = size.height;
+    // Light colour is chalk on slate: a soft dusty edge under a stroke that
+    // is not quite solid. Dark colour is ink on paper and stays crisp.
+    final kreide = farbe.computeLuminance() > 0.6;
+    if (kreide) {
+      final staub = Paint()
+        ..color = farbe.withValues(alpha: 0.28)
+        ..strokeWidth = w / 6
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w / 28);
+      _zeichne(canvas, size, z, staub);
+    }
     final p = Paint()
-      ..color = farbe
+      ..color = kreide ? farbe.withValues(alpha: 0.88) : farbe
       ..strokeWidth = w / 10
       ..strokeCap = StrokeCap.round;
+    _zeichne(canvas, size, z, p);
+  }
+
+  void _zeichne(Canvas canvas, Size size, FreimaurerZeichen z, Paint p) {
+    final w = size.width;
+    final h = size.height;
     var punkt = Offset(w / 2, h / 2);
     if (z.kreuz) {
       // Wedges of the cross: top, left, right, bottom.

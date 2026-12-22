@@ -369,9 +369,7 @@ class _TourCard extends StatelessWidget {
                 SizedBox(
                   width: 72,
                   height: 40,
-                  child: CustomPaint(
-                    painter: WorldDotPainter(stop.lat!, stop.lon!, accent),
-                  ),
+                  child: WorldDotMap(stop.lat!, stop.lon!, accent),
                 ),
               const SizedBox(width: 10),
               Expanded(
@@ -401,7 +399,37 @@ class _TourCard extends StatelessWidget {
       );
 }
 
-/// A small world map: grid lines and a glowing dot at the place.
+/// Real photo of the earth at night (NASA Earth Observatory, Black Marble,
+/// public domain), flat from pole to pole, with the place as a light on it.
+const worldNightPhoto = 'pages:energie/lichtkreis/erde_nacht.webp';
+
+class WorldDotMap extends StatelessWidget {
+  const WorldDotMap(this.lat, this.lon, this.color, {super.key});
+  final double lat;
+  final double lon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: LayoutBuilder(
+          builder: (_, box) => Stack(fit: StackFit.expand, children: [
+            WBRemotePicture(
+              worldNightPhoto,
+              width: box.maxWidth,
+              height: box.maxHeight,
+              // The photo covers the whole earth, so it is stretched to the
+              // box: a place keeps its spot at every size.
+              fit: BoxFit.fill,
+              fallback: const ColoredBox(color: Color(0xFF0E1A24)),
+            ),
+            CustomPaint(painter: WorldDotPainter(lat, lon, color)),
+          ]),
+        ),
+      );
+}
+
+/// The light of the place and the frame; the map itself is [WorldDotMap].
 class WorldDotPainter extends CustomPainter {
   WorldDotPainter(this.lat, this.lon, this.color);
   final double lat;
@@ -412,18 +440,6 @@ class WorldDotPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final r =
         RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(6));
-    canvas.drawRRect(r, Paint()..color = const Color(0xFF0E1A24));
-    final grid = Paint()
-      ..color = Colors.white.withValues(alpha: 0.12)
-      ..strokeWidth = 0.6;
-    for (var i = 1; i < 6; i++) {
-      final x = size.width * i / 6;
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
-    }
-    for (var i = 1; i < 3; i++) {
-      final y = size.height * i / 3;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
-    }
     final p = Offset(
       (lon + 180) / 360 * size.width,
       (90 - lat) / 180 * size.height,
@@ -550,10 +566,7 @@ class _LiveTourPanelState extends State<LiveTourPanel> {
                   label: 'Lage auf der Weltkarte',
                   child: SizedBox(
                     height: 92,
-                    child: CustomPaint(
-                      painter: WorldDotPainter(stop.lat!, stop.lon!, accent),
-                      size: Size.infinite,
-                    ),
+                    child: WorldDotMap(stop.lat!, stop.lon!, accent),
                   ),
                 ),
                 TextButton.icon(

@@ -285,13 +285,24 @@ class _SigilleZeichnenScreenState extends State<SigilleZeichnenScreen> {
                             onPanUpdate: (d) => _punkt(d.localPosition),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12),
-                              child: ColoredBox(
-                                color: const Color(0xFFEDE3CB),
-                                child: CustomPaint(
+                              // Drawn on the same photographed paper the
+                              // finished sign lies on.
+                              child: Stack(fit: StackFit.expand, children: [
+                                LayoutBuilder(
+                                  builder: (_, box) => WBRemotePicture(
+                                    'pages:energie/sigillen/papier.webp',
+                                    width: box.maxWidth,
+                                    height: box.maxHeight,
+                                    fit: BoxFit.cover,
+                                    fallback: const ColoredBox(
+                                        color: Color(0xFFEDE3CB)),
+                                  ),
+                                ),
+                                CustomPaint(
                                   painter: _Skizze(_striche),
                                   child: const SizedBox.expand(),
                                 ),
-                              ),
+                              ]),
                             ),
                           ),
                         ),

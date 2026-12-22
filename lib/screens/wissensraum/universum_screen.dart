@@ -11,6 +11,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../services/wissensraum/welten_index.dart';
@@ -275,16 +276,10 @@ class _Sternbild extends StatelessWidget {
     const hoehe = 340.0;
     return Semantics(
       label: '${mitte.treffer.titel} mit ${nachbarn.length} Verbindungen',
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          height: hoehe,
-          decoration: const BoxDecoration(
-            gradient: RadialGradient(
-              colors: [Color(0xFF1A1D26), Color(0xFF0B0C10)],
-              radius: 0.9,
-            ),
-          ),
+      // The links lie on a slate plate: stone balls joined by metal rods.
+      child: SizedBox(
+        height: hoehe,
+        child: WBBoard.slate(
           child: LayoutBuilder(builder: (context, c) {
             final mittelpunkt = Offset(c.maxWidth / 2, hoehe / 2);
             final r = math.min(c.maxWidth / 2 - 56, hoehe / 2 - 40);
@@ -323,24 +318,12 @@ class _Sternbild extends StatelessWidget {
     final farbe = wrWeltFarben[e.welt]!;
     return Positioned(
       left: o.dx - breite / 2,
-      top: o.dy - (klein ? 9 : 14),
+      top: o.dy - (klein ? 10 : 15),
       width: breite,
       child: GestureDetector(
         onTap: klein ? () => onTap(e) : null,
         child: Column(children: [
-          Container(
-            width: klein ? 18 : 28,
-            height: klein ? 18 : 28,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: farbe,
-              boxShadow: [
-                BoxShadow(
-                    color: farbe.withValues(alpha: 0.55),
-                    blurRadius: klein ? 10 : 18),
-              ],
-            ),
-          ),
+          WBStoneBall(color: farbe, size: klein ? 20 : 30),
           const SizedBox(height: 4),
           // A dark plate keeps the name readable where a line runs below.
           Container(
@@ -368,8 +351,11 @@ class _Sternbild extends StatelessWidget {
   }
 }
 
+/// Metal rods from the middle to each neighbour, anodised in the colour of
+/// its world; a stronger link is a thicker rod.
 class _Linien extends CustomPainter {
-  _Linien(this.mitte, this.orte, this.staerken, this.farben);
+  _Linien(this.mitte, this.orte, this.staerken, this.farben)
+      : super(repaint: WBCraftParts.ready);
   final Offset mitte;
   final List<Offset> orte;
   final List<double> staerken;
@@ -378,11 +364,14 @@ class _Linien extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     for (var i = 0; i < orte.length; i++) {
-      final p = Paint()
-        ..color = farben[i].withValues(alpha: 0.25 + 0.45 * staerken[i])
-        ..strokeWidth = 1 + 2.5 * staerken[i]
-        ..style = PaintingStyle.stroke;
-      canvas.drawLine(mitte, orte[i], p);
+      craftRod(
+          canvas,
+          Path()
+            ..moveTo(mitte.dx, mitte.dy)
+            ..lineTo(orte[i].dx, orte[i].dy),
+          2 + 3 * staerken[i],
+          tint: farben[i],
+          step: 16);
     }
   }
 

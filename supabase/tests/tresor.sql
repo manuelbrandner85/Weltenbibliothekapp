@@ -469,6 +469,27 @@ RESET ROLE;
 \ir ../migrations/20261223_v313_tresor_tief1_04a.sql
 \ir ../migrations/20261223_v313_tresor_tief1_04b.sql
 \ir ../migrations/20261223_v314_tresor_tief1_05a.sql
+\ir ../migrations/20261223_v320_tresor_tief2_01a.sql
+\ir ../migrations/20261223_v320_tresor_tief2_01b.sql
+\ir ../migrations/20261223_v321_tresor_tief2_02a.sql
+\ir ../migrations/20261223_v321_tresor_tief2_02b.sql
+\ir ../migrations/20261223_v322_tresor_tief2_03a.sql
+\ir ../migrations/20261223_v322_tresor_tief2_03b.sql
+\ir ../migrations/20261223_v323_tresor_tief2_04a.sql
+\ir ../migrations/20261223_v323_tresor_tief2_04b.sql
+\ir ../migrations/20261223_v324_tresor_tief2_05a.sql
+\ir ../migrations/20261223_v324_tresor_tief2_05b.sql
+\ir ../migrations/20261223_v325_tresor_tief2_06a.sql
+\ir ../migrations/20261223_v325_tresor_tief2_06b.sql
+\ir ../migrations/20261223_v326_tresor_tief2_07a.sql
+\ir ../migrations/20261223_v326_tresor_tief2_07b.sql
+\ir ../migrations/20261223_v327_tresor_tief2_08a.sql
+\ir ../migrations/20261223_v327_tresor_tief2_08b.sql
+\ir ../migrations/20261223_v328_tresor_tief2_09a.sql
+\ir ../migrations/20261223_v328_tresor_tief2_09b.sql
+\ir ../migrations/20261223_v329_tresor_tief2_10a.sql
+\ir ../migrations/20261223_v329_tresor_tief2_10b.sql
+\ir ../migrations/20261223_v329_tresor_tief2_zz_cleanup.sql
 CREATE TEMP TABLE before_repeat AS SELECT count(*) AS n FROM tresor_exhibits;
 \ir ../migrations/20261222_v290_tresor_exhibits_01.sql
 \ir ../migrations/20261222_v291_tresor_exhibits_02.sql
@@ -489,10 +510,35 @@ CREATE TEMP TABLE before_repeat AS SELECT count(*) AS n FROM tresor_exhibits;
 \ir ../migrations/20261223_v313_tresor_tief1_04a.sql
 \ir ../migrations/20261223_v313_tresor_tief1_04b.sql
 \ir ../migrations/20261223_v314_tresor_tief1_05a.sql
+\ir ../migrations/20261223_v320_tresor_tief2_01a.sql
+\ir ../migrations/20261223_v320_tresor_tief2_01b.sql
+\ir ../migrations/20261223_v321_tresor_tief2_02a.sql
+\ir ../migrations/20261223_v321_tresor_tief2_02b.sql
+\ir ../migrations/20261223_v322_tresor_tief2_03a.sql
+\ir ../migrations/20261223_v322_tresor_tief2_03b.sql
+\ir ../migrations/20261223_v323_tresor_tief2_04a.sql
+\ir ../migrations/20261223_v323_tresor_tief2_04b.sql
+\ir ../migrations/20261223_v324_tresor_tief2_05a.sql
+\ir ../migrations/20261223_v324_tresor_tief2_05b.sql
+\ir ../migrations/20261223_v325_tresor_tief2_06a.sql
+\ir ../migrations/20261223_v325_tresor_tief2_06b.sql
+\ir ../migrations/20261223_v326_tresor_tief2_07a.sql
+\ir ../migrations/20261223_v326_tresor_tief2_07b.sql
+\ir ../migrations/20261223_v327_tresor_tief2_08a.sql
+\ir ../migrations/20261223_v327_tresor_tief2_08b.sql
+\ir ../migrations/20261223_v328_tresor_tief2_09a.sql
+\ir ../migrations/20261223_v328_tresor_tief2_09b.sql
+\ir ../migrations/20261223_v329_tresor_tief2_10a.sql
+\ir ../migrations/20261223_v329_tresor_tief2_10b.sql
+\ir ../migrations/20261223_v329_tresor_tief2_zz_cleanup.sql
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT n FROM before_repeat), 'a repeated load adds nothing';
   ASSERT (SELECT count(*) FROM tresor_exhibits) > 7500, 'no exhibit points to a file that does not exist';
   ASSERT (SELECT count(DISTINCT entry_id) FROM tresor_exhibits) >= 285, 'nearly every file has exhibits';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id = 'olson' AND full_text <> '') = 1, 'a released original fills an empty full text';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id = 'mkultra-rockefeller' AND full_text LIKE 'Die Rockefeller-Kommission%') = 1, 'an existing full text stays';
+  ASSERT NOT EXISTS (SELECT 1 FROM tresor_exhibits WHERE id IN ('ton-oswald-43', 'trotzki-65', 'theranos-64')), 'removed doubles stay removed';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id = 'pius' AND full_text LIKE '%ANSPRACHE VON PAPST FRANZISKUS%') = 0, 'a protected text is not stored';
 END $$;
 DELETE FROM tresor_exhibits;
 DO $$
@@ -541,4 +587,20 @@ DO $$ BEGIN
 END $$;
 RESET ROLE;
 DELETE FROM tresor_exhibits;
+-- New files (v330 and v331): load twice, nothing doubles, every file has people and its full text.
+\ir ../migrations/20261223_v330_tresor_neu_01.sql
+\ir ../migrations/20261223_v331_tresor_neu_02.sql
+CREATE TEMP TABLE neu_before AS SELECT (SELECT count(*) FROM tresor_entries) AS e, (SELECT count(*) FROM tresor_exhibits) AS x;
+\ir ../migrations/20261223_v330_tresor_neu_01.sql
+\ir ../migrations/20261223_v331_tresor_neu_02.sql
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_entries) = (SELECT e FROM neu_before), 'new files: a repeated load adds no file';
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT x FROM neu_before), 'new files: a repeated load adds no exhibit';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')) = 9, 'all nine new files are there';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss') AND full_text = '') = 0, 'every new file has its full text';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')
+          AND (SELECT count(*) FROM tresor_exhibits x WHERE x.entry_id = e.id) < 40) = 0, 'every new file has 40 exhibits';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')
+          AND NOT EXISTS (SELECT 1 FROM tresor_entry_people p WHERE p.entry_id = e.id)) = 0, 'every new file names people';
+END $$;
 SELECT 'tresor ok';

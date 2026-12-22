@@ -10,6 +10,7 @@
 // and are shown as such.
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../data/symbole/symbol_modell.dart';
@@ -240,8 +241,10 @@ class _GliedKarte extends StatelessWidget {
   }
 }
 
+/// A brass rod through the line of ancestors with an enamel stud for each.
 class _Strich extends CustomPainter {
-  _Strich({required this.farbe, required this.oben, required this.unten});
+  _Strich({required this.farbe, required this.oben, required this.unten})
+      : super(repaint: WBCraftParts.ready);
   final Color farbe;
   final bool oben;
   final bool unten;
@@ -250,12 +253,23 @@ class _Strich extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final x = size.width / 2;
     const punkt = 21.0;
-    final linie = Paint()
-      ..color = farbe.withValues(alpha: 0.4)
-      ..strokeWidth = 2;
-    if (oben) canvas.drawLine(Offset(x, 0), Offset(x, punkt), linie);
-    if (unten) canvas.drawLine(Offset(x, punkt), Offset(x, size.height), linie);
-    canvas.drawCircle(Offset(x, punkt), 5, Paint()..color = farbe);
+    final stab = Path();
+    if (oben) {
+      stab
+        ..moveTo(x, 0)
+        ..lineTo(x, punkt);
+    }
+    if (unten) {
+      stab
+        ..moveTo(x, punkt)
+        ..lineTo(x, size.height);
+    }
+    craftRod(canvas, stab, 3, step: 12);
+    craftPlate(
+        canvas,
+        Path()..addOval(Rect.fromCircle(center: Offset(x, punkt), radius: 6)),
+        'plate_round',
+        farbe);
   }
 
   @override
