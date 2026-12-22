@@ -100,7 +100,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "nachricht",
 "s": 310,
 "t": "Das Schild an der Wache",
-"b": "PFLICHT-RUNDGÄNGE MÜSSEN ALLE 30 MINUTEN BEI EPSTEIN # 76318-054 DURCHGEFÜHRT WERDEN, SO WAHR MIR GOTT HELFE!!!!",
+"b": "PFLICHT-RUNDGÄNGE [im Original falsch geschrieben, sic] MÜSSEN ALLE 30 MINUTEN BEI EPSTEIN # 76318-054 DURCHGEFÜHRT WERDEN, AUF GOTTES GEHEISS!!!!",
 "d": "August 2019",
 "q": "Generalinspekteur des US-Justizministeriums: Bericht 23-085, Juni 2023",
 "u": "https://oig.justice.gov/sites/default/files/reports/23-085.pdf",
@@ -110,7 +110,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "an": "alle Mitarbeiter im Trakt",
 "original": "MANADATORY [sic] ROUNDS MUST BE CONDUCTED EVERY 30 MINUTES ON EPSTEIN # 76318-054 AS PER GOD!!!!",
 "sprache": "en",
-"einordnung": "Der Schichtleiter hängte das orangefarbene Blatt an den Computer der Wache. Es hing dort nach seinen Angaben auch am 9. und 10. August. Den Schreibfehler „MANADATORY“ übernahm der Bericht wörtlich."
+"einordnung": "Der Schichtleiter hängte das orangefarbene Blatt an den Computer der Wache. Es hing dort nach seinen Angaben auch am 9. und 10. August. Den Schreibfehler „MANADATORY“ übernahm der Bericht wörtlich. Am Ende steht „AS PER GOD“, wörtlich etwa „auf Gottes Geheiß“. Was der Schichtleiter damit meinte, sagt der Bericht nicht."
 }
 },
 {
@@ -340,7 +340,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 490,
 "t": "Die Antwort der Gefängnisbehörde im Wortlaut",
-"b": "Das Schreiben der Direktorin der US-Gefängnisbehörde, Colette S. Peters, vom 22. Juni 2023 an den Generalinspekteur. Es ist als Anhang A im Bericht 23-085 veröffentlicht, Seiten 116 bis 118. Die Behörde stimmt darin allen acht Empfehlungen zu und widerspricht nur bei der Frage, ob Personalmangel eine Rolle spielte. Abgedruckt ist das ganze Schreiben auf Deutsch. Die Briefköpfe der Seiten sind weggelassen.",
+"b": "Das Schreiben der Direktorin der US-Gefängnisbehörde, Colette S. Peters, vom 22. Juni 2023 an den Generalinspekteur. Es ist als Anhang A im Bericht 23-085 veröffentlicht, Seiten 116 bis 118. Die Behörde stimmt darin allen acht Empfehlungen zu und widerspricht nur bei der Frage, ob Personalmangel eine Rolle spielte. Hinterlegt ist das ganze Schreiben auf Deutsch. Die Briefköpfe der Seiten sind weggelassen. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Generalinspekteur des US-Justizministeriums: Bericht 23-085, Juni 2023",
 "u": "https://oig.justice.gov/sites/default/files/reports/23-085.pdf",
 "x": {
@@ -753,7 +753,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 500,
 "t": "Das Kapitel über die Kameras im Wortlaut",
-"b": "Kapitel 6 aus dem Bericht 23-085 des Generalinspekteurs des US-Justizministeriums, veröffentlicht im Juni 2023. Es erklärt, warum es von der Nacht nur eine brauchbare Aufnahme gibt. Abgedruckt ist der zentrale Abschnitt: die Einleitung des Kapitels, Teil II.A und II.B (Entdeckung und Reaktion am 8. und 9. August) sowie Teil II.D (Untersuchung durch das FBI). Weggelassen sind Teil I (Vorgeschichte der Kameras), Teil II.C (Standorte der einzelnen Kameras), Fußnoten und Seitenzahlen.",
+"b": "Kapitel 6 aus dem Bericht 23-085 des Generalinspekteurs des US-Justizministeriums, veröffentlicht im Juni 2023. Es erklärt, warum es von der Nacht nur eine brauchbare Aufnahme gibt. Hinterlegt ist der zentrale Abschnitt: die Einleitung des Kapitels, Teil II.A und II.B (Entdeckung und Reaktion am 8. und 9. August) sowie Teil II.D (Untersuchung durch das FBI). Weggelassen sind Teil I (Vorgeschichte der Kameras), Teil II.C (Standorte der einzelnen Kameras), Fußnoten und Seitenzahlen. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Generalinspekteur des US-Justizministeriums: Bericht 23-085, Juni 2023",
 "u": "https://oig.justice.gov/sites/default/files/reports/23-085.pdf",
 "x": {
@@ -1120,7 +1120,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 430,
 "t": "Das Urteil zur Öffnung der Akten, zentrale Abschnitte",
-"b": "Das Urteil des US-Berufungsgerichts für den zweiten Bezirk (Second Circuit) vom 3. Juli 2019, geschrieben von Richter José A. Cabranes. Es ordnete an, die Akten der Verleumdungsklage von 2015 teilweise zu öffnen. Veröffentlicht vom Gericht, abrufbar über GovInfo, das amtliche Portal der US-Regierung. Abgedruckt ist der zentrale Abschnitt: die Zusammenfassung am Anfang, Teil II.D (Schutz der Gerichtsverfahren), Teil II.E (die Warnung an Medien und Öffentlichkeit) und der Schluss. Weggelassen sind der Sachverhalt, die übrigen rechtlichen Ausführungen, die Liste der Anwälte und die Fußnoten.",
+"b": "Das Urteil des US-Berufungsgerichts für den zweiten Bezirk (Second Circuit) vom 3. Juli 2019, geschrieben von Richter José A. Cabranes. Es ordnete an, die Akten der Verleumdungsklage von 2015 teilweise zu öffnen. Veröffentlicht vom Gericht, abrufbar über GovInfo, das amtliche Portal der US-Regierung. Hinterlegt ist der zentrale Abschnitt: die Zusammenfassung am Anfang, Teil II.D (Schutz der Gerichtsverfahren), Teil II.E (die Warnung an Medien und Öffentlichkeit) und der Schluss. Weggelassen sind der Sachverhalt, die übrigen rechtlichen Ausführungen, die Liste der Anwälte und die Fußnoten. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "US-Berufungsgericht, Second Circuit: Urteil Nr. 18-2868 vom 3. Juli 2019 (GovInfo)",
 "u": "https://www.govinfo.gov/content/pkg/USCOURTS-ca2-18-02868/pdf/USCOURTS-ca2-18-02868-0.pdf",
 "x": {
@@ -1540,7 +1540,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 520,
 "t": "Die Vereinbarung über das verbindliche Register, Artikel 1 bis 6",
-"b": "Die Interinstitutionelle Vereinbarung vom 20. Mai 2021 zwischen Parlament, Rat und Kommission. Sie ist die Grundlage des heutigen Registers. Abgedruckt sind die Artikel 1 bis 6: Zweck, Begriffe, was als Lobbyarbeit gilt, die Ausnahmen, die Konditionalität und die Regeln für die Eintragung. Die deutsche Fassung ist der amtliche deutsche Wortlaut aus dem Amtsblatt, keine eigene Übersetzung.",
+"b": "Die Interinstitutionelle Vereinbarung vom 20. Mai 2021 zwischen Parlament, Rat und Kommission. Sie ist die Grundlage des heutigen Registers. Hinterlegt sind die Artikel 1 bis 6: Zweck, Begriffe, was als Lobbyarbeit gilt, die Ausnahmen, die Konditionalität und die Regeln für die Eintragung. Die deutsche Fassung ist der amtliche deutsche Wortlaut aus dem Amtsblatt, keine eigene Übersetzung. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Amtsblatt der EU, L 207 vom 11. Juni 2021: Interinstitutionelle Vereinbarung über ein verbindliches Transparenzregister (EUR-Lex)",
 "u": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32021Q0611(01)",
 "x": {
@@ -2326,7 +2326,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 490,
 "t": "Colbys Bericht an Präsident Ford, zweiter Teil",
-"b": "Der Brief, mit dem CIA-Direktor William Colby am 24. Dezember 1974 auf den Artikel der New York Times antwortete. Veröffentlicht vom Historischen Büro des US-Außenministeriums in der amtlichen Aktenedition „Foreign Relations of the United States“. Übersetzt ist der zweite Teil des Briefes: die Zahlen zu den Akten über Amerikaner, die Liste der fragwürdigen Tätigkeiten und Colbys Zusicherung an den Präsidenten. Drei Zeilen sind bis heute nicht freigegeben.",
+"b": "Der Brief, mit dem CIA-Direktor William Colby am 24. Dezember 1974 auf den Artikel der New York Times antwortete. Veröffentlicht vom Historischen Büro des US-Außenministeriums in der amtlichen Aktenedition „Foreign Relations of the United States“. Übersetzt ist der zweite Teil des Briefes: die Zahlen zu den Akten über Amerikaner, die Liste der fragwürdigen Tätigkeiten und Colbys Zusicherung an den Präsidenten. Drei Zeilen sind bis heute nicht freigegeben. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Foreign Relations of the United States 1969–1976, Band XXXVIII Teil 2, Dokument 19: Brief von CIA-Direktor Colby an Präsident Ford, 24. Dezember 1974 (Office of the Historian)",
 "u": "https://history.state.gov/historicaldocuments/frus1969-76v38p2/d19",
 "x": {
@@ -2685,8 +2685,8 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "e": "farmhall",
 "p": "dokument",
 "s": 520,
-"t": "Der Abend von Hiroshima, vollständig",
-"b": "Die britische Meldung über den 6. August 1945, so wie sie der US-Abschrift im Nationalarchiv beiliegt: Vorbemerkung, Hahns erste Reaktion und das Gespräch der Gäste nach der Nachricht um 21 Uhr. Die Auslassungen [...] stammen aus der Vorlage. Das Original ist die englische Übersetzung der Lauscher. Die deutschen Sätze sind nicht erhalten; die deutsche Fassung hier ist eine Rückübersetzung.",
+"t": "Der Abend von Hiroshima, zentrale Abschnitte",
+"b": "Die britische Meldung über den 6. August 1945, so wie sie der US-Abschrift im Nationalarchiv beiliegt: Vorbemerkung, Hahns erste Reaktion und das Gespräch der Gäste nach der Nachricht um 21 Uhr. Die Auslassungen [...] stammen aus der Vorlage. Das Original ist die englische Übersetzung der Lauscher. Die deutschen Sätze sind nicht erhalten; die deutsche Fassung hier ist eine Rückübersetzung. Die Protokolle sind britisches Crown Copyright; die britischen Nationalarchive geben solche Unterlagen in der Regel unter der Open Government Licence zur Weiterverwendung frei. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Operation „Epsilon“, Bericht über den 6. und 7. August 1945, National Archives and Records Administration, RG 77 (Farm-Hall-Protokolle), veröffentlicht in: German History in Documents and Images",
 "u": "https://germanhistorydocs.org/en/nazi-germany-1933-1945/transcript-of-surreptitiously-taped-conversations-among-german-nuclear-physicists-at-farm-hall-august-6-7-1945.pdf",
 "x": {
@@ -3127,7 +3127,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 520,
 "t": "Faucis Eröffnungsrede vor dem Kongress",
-"b": "Die mündliche Eröffnungsrede, die Anthony Fauci am 3. Juni 2024 unter Eid vor dem Corona-Unterausschuss des Repräsentantenhauses hielt. Sie steht im amtlichen Protokoll der Anhörung. Es ist Faucis eigene Darstellung. Die Republikaner im Ausschuss widersprachen ihr in Teilen, siehe ihren Abschlussbericht.",
+"b": "Die mündliche Eröffnungsrede, die Anthony Fauci am 3. Juni 2024 unter Eid vor dem Corona-Unterausschuss des Repräsentantenhauses hielt. Sie steht im amtlichen Protokoll der Anhörung. Es ist Faucis eigene Darstellung. Die Republikaner im Ausschuss widersprachen ihr in Teilen, siehe ihren Abschlussbericht. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "US-Repräsentantenhaus, Select Subcommittee on the Coronavirus Pandemic: A Hearing with Dr. Anthony Fauci, 3. Juni 2024, Serial No. 118-114 (amtliches Protokoll, govinfo.gov)",
 "u": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg55830/html/CHRG-118hhrg55830.htm",
 "x": {
@@ -3547,7 +3547,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 480,
 "t": "Die Schlussfolgerungen der Kommission im Wortlaut",
-"b": "Der Abschlussbericht der Untersuchungskommission zur Finanzkrise erschien im Januar 2011 und ist als amtliche Veröffentlichung der US-Regierung frei zugänglich. Vor den 22 Kapiteln stehen die „Schlussfolgerungen der Kommission“. Abgedruckt ist der zentrale Abschnitt: der Anfang dieser Schlussfolgerungen bis zum Ende des ersten Befunds, dass die Krise vermeidbar war (Seiten xv bis xvii). Die Zahlen stammen aus dem Original; im Netz-PDF fehlen sie teils wegen einer Schriftart, sie wurden mit der Texterkennung des Archivs abgeglichen.",
+"b": "Der Abschlussbericht der Untersuchungskommission zur Finanzkrise erschien im Januar 2011 und ist als amtliche Veröffentlichung der US-Regierung frei zugänglich. Vor den 22 Kapiteln stehen die „Schlussfolgerungen der Kommission“. Hinterlegt ist der zentrale Abschnitt: der Anfang dieser Schlussfolgerungen bis zum Ende des ersten Befunds, dass die Krise vermeidbar war (Seiten xv bis xvii). Die Zahlen stammen aus dem Original; im Netz-PDF fehlen sie teils wegen einer Schriftart, sie wurden mit der Texterkennung des Archivs abgeglichen. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "The Financial Crisis Inquiry Report, Final Report of the National Commission on the Causes of the Financial and Economic Crisis in the United States, Januar 2011 (govinfo.gov)",
 "u": "https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf",
 "x": {
@@ -4123,7 +4123,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 480,
 "t": "Die Senatsrede zum Gesetz gegen Briefkastenfirmen",
-"b": "Am 9. Dezember 2020 sprach Senator Sherrod Brown im Senat über das neue Gesetz gegen Geldwäsche und anonyme Firmen. Die Rede steht im Congressional Record, dem amtlichen Sitzungsprotokoll des Kongresses, und ist dort frei abrufbar. Brown nennt darin die FinCEN Files ausdrücklich. Abgedruckt ist der zentrale Abschnitt seiner Rede zum Verteidigungsgesetz NDAA bis zu der Stelle, an der er erklärt, warum diese Gesetze so wichtig seien.",
+"b": "Am 9. Dezember 2020 sprach Senator Sherrod Brown im Senat über das neue Gesetz gegen Geldwäsche und anonyme Firmen. Die Rede steht im Congressional Record, dem amtlichen Sitzungsprotokoll des Kongresses, und ist dort frei abrufbar. Brown nennt darin die FinCEN Files ausdrücklich. Hinterlegt ist der zentrale Abschnitt seiner Rede zum Verteidigungsgesetz NDAA bis zu der Stelle, an der er erklärt, warum diese Gesetze so wichtig seien. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "d": "9. Dezember 2020",
 "q": "Congressional Record, Senat, 9. Dezember 2020, S7296 ff.: Rede von Senator Sherrod Brown zum National Defense Authorization Act (govinfo.gov)",
 "u": "https://www.govinfo.gov/content/pkg/CREC-2020-12-09/html/CREC-2020-12-09-pt1-PgS7296.htm",
@@ -4687,7 +4687,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 560,
 "t": "Wie der Bundestag die Vorgeschichte festhielt",
-"b": "Diese Abschnitte stehen am Anfang des Ausschussberichts und wurden von Mehrheit und Minderheit gemeinsam getragen. Sie schildern nüchtern, wie die Affäre ans Licht kam: vom Streit um die Steueranträge über den Fund der Aufzeichnungen 1981 bis zur Einsetzung des Ausschusses. Danach folgt der Stand der Strafverfahren und eines Verwaltungsprozesses um die Grace-Bescheinigungen. Der Text ist im Original deutsch und hier vollständig wiedergegeben.",
+"b": "Diese Abschnitte stehen am Anfang des Ausschussberichts und wurden von Mehrheit und Minderheit gemeinsam getragen. Sie schildern nüchtern, wie die Affäre ans Licht kam: vom Streit um die Steueranträge über den Fund der Aufzeichnungen 1981 bis zur Einsetzung des Ausschusses. Danach folgt der Stand der Strafverfahren und eines Verwaltungsprozesses um die Grace-Bescheinigungen. Der Text ist im Original deutsch und hier vollständig hinterlegt. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "d": "21. Februar 1986",
 "q": "Deutscher Bundestag, Drucksache 10/5079 vom 21.02.1986: Beschlußempfehlung und Bericht des 1. Untersuchungsausschusses nach Artikel 44 des Grundgesetzes (Flick)",
 "u": "https://dserver.bundestag.de/btd/10/050/1005079.pdf",
@@ -4794,25 +4794,6 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "b": "Wer die Originale sehen will, findet sie im Nationalarchiv in Fort Worth, Texas. Sie gehören zu den Akten der Marine-Ausbildungskommandos in der Bestandsgruppe 181. Eine Mappe trägt den Titel „Fort Lauderdale – 5 TBM Crash – December 5, 1945 thru PBM – 1946“. TBM ist die Avenger, PBM das Flugboot vom Typ Mariner.\n\nDie Mappe ist auf Mikrofilm veröffentlicht, unter der Nummer M1657 mit dem Titel „The Disappearance of Flight 19“. Im Online-Katalog sind 550 Seiten als Bilder einsehbar. Dazu kommen einzelne Stücke wie die Karte der Übungsroute, ein Laufzettel und die Anfrage des Marinestabs vom Dezember 1945.\n\nDer Katalog bietet die Seiten nur als Bilder, nicht als durchsuchbaren Text. Wer alle Einzelheiten wissen will, muss lesen wie ein Archivar.",
 "q": "National Archives Catalog: Folder A17: Fort Lauderdale-5 TBM Crash-December 5, 1945 THRU PBM-1946 (NAID 146850136, Mikrofilm M1657)",
 "u": "https://catalog.archives.gov/id/146850136"
-},
-{
-"id": "flug19-46",
-"e": "flug19",
-"p": "nachricht",
-"s": 260,
-"t": "„Ich weiß nicht, wo wir sind“",
-"b": "Ich weiß nicht, wo wir sind. Wir müssen uns nach der letzten Kurve verirrt haben.",
-"d": "5. Dezember 1945, 15.40 Uhr",
-"q": "National Archives, Pieces of History: „Uncertain as to in what position lay the Peninsula of Florida“: The Official Record and the Loss of Flight 19 (16. Oktober 2017)",
-"u": "https://prologue.blogs.archives.gov/2017/10/16/uncertain-as-to-in-what-position-lay-the-peninsula-of-florida-the-official-record-and-the-loss-of-flight-19/",
-"x": {
-"form": "funkspruch",
-"von": "ein Pilot von Flug 19",
-"an": "ein anderes Flugzeug der Gruppe",
-"sprache": "en",
-"original": "I don’t know where we are. We must have got lost after that last turn.",
-"einordnung": "Die Antwort auf die Bitte um eine Kompassangabe war laut Nationalarchiv das erste Zeichen, dass etwas schiefgelaufen war."
-}
 },
 {
 "id": "flug19-47",
@@ -5107,7 +5088,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 480,
 "t": "Der Bericht der Archivare",
-"b": "Zwei Archivare des Nationalarchivs in Fort Worth haben 2017 aufgeschrieben, was die amtlichen Akten über Flug 19 sagen. Der Beitrag erschien im Blog des Nationalarchivs und ist als Werk von Bundesbediensteten frei. Er erzählt den Ablauf Stunde für Stunde und endet mit dem Befund der Marine. Hier vollständig, mit deutscher Übersetzung.",
+"b": "Zwei Archivare des Nationalarchivs in Fort Worth haben 2017 aufgeschrieben, was die amtlichen Akten über Flug 19 sagen. Der Beitrag erschien im Blog des Nationalarchivs und ist als Werk von Bundesbediensteten frei. Er erzählt den Ablauf Stunde für Stunde und endet mit dem Befund der Marine. Eine vollständige deutsche Übersetzung ist hinterlegt. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "d": "16. Oktober 2017",
 "q": "National Archives, Pieces of History: „Uncertain as to in what position lay the Peninsula of Florida“: The Official Record and the Loss of Flight 19 (16. Oktober 2017)",
 "u": "https://prologue.blogs.archives.gov/2017/10/16/uncertain-as-to-in-what-position-lay-the-peninsula-of-florida-the-official-record-and-the-loss-of-flight-19/",

@@ -321,22 +321,6 @@ SELECT public.tresor_fill_exhibits($tresor$[
 }
 },
 {
-"id": "khashoggi-65",
-"e": "khashoggi",
-"p": "dokument",
-"s": 310,
-"t": "Volltext: die Einschätzung der US-Geheimdienste",
-"b": "Das Papier stammt vom Amt der Direktorin der Nationalen Nachrichtendienste (ODNI) in Washington. Es ist auf den 11. Februar 2021 datiert. Direktorin Avril Haines gab es am 25. Februar 2021 frei. Abgedruckt ist der ganze freigegebene Text: die Zusammenfassung, die Begründung und die Liste der 21 Männer, die nach Einschätzung der Dienste beteiligt oder verantwortlich waren. Die Liste nennt Vorwürfe der US-Dienste, keine Urteile. Der Kronprinz bestreitet, die Tat angeordnet zu haben.",
-"q": "Office of the Director of National Intelligence, „Assessing the Saudi Government’s Role in the Killing of Jamal Khashoggi“, 11. Februar 2021, freigegeben am 25. Februar 2021",
-"u": "https://s3.documentcloud.org/documents/20492821/assessmentsaudigovroleinjkdeath.pdf",
-"x": {
-"original_lang": "en",
-"sprache": "en",
-"full_de": "Freigegeben von der Direktorin der Nationalen Nachrichtendienste Haines am 25. Februar 2021\nAMT DER DIREKTORIN DER NATIONALEN NACHRICHTENDIENSTE (ODNI)\nEinschätzung der Rolle der saudischen Regierung bei der Tötung von Jamal Khashoggi\n11. Februar 2021\n\n(U) ZUSAMMENFASSUNG\n(U) Dieser Bericht wird vom ODNI vorgelegt. Fragen sind an den Nationalen Nachrichtendienst-Beauftragten für den Nahen Osten zu richten.\n\nWir schätzen ein, dass Saudi-Arabiens Kronprinz Muhammad bin Salman eine Operation in Istanbul in der Türkei genehmigt hat, um den saudischen Journalisten Jamal Khashoggi festzunehmen oder zu töten.\n\nWir stützen diese Einschätzung darauf, dass der Kronprinz die Entscheidungen im Königreich kontrolliert, dass ein wichtiger Berater und Mitglieder der Leibwache Muhammad bin Salmans direkt an der Operation beteiligt waren und dass der Kronprinz gewaltsame Mittel unterstützt, um Andersdenkende im Ausland zum Schweigen zu bringen, auch Khashoggi.\n\nSeit 2017 hat der Kronprinz die absolute Kontrolle über die Sicherheits- und Geheimdienstbehörden des Königreichs. Deshalb ist es höchst unwahrscheinlich, dass saudische Beamte eine Operation dieser Art ohne die Genehmigung des Kronprinzen ausgeführt hätten.\n\nEinschätzung der Rolle der saudischen Regierung bei der Tötung von Jamal Khashoggi\n\nWir schätzen ein, dass Saudi-Arabiens Kronprinz Muhammad bin Salman eine Operation in Istanbul in der Türkei genehmigt hat, um den saudischen Journalisten Jamal Khashoggi festzunehmen oder zu töten. Wir stützen diese Einschätzung darauf, dass der Kronprinz seit 2017 die Entscheidungen im Königreich kontrolliert, dass ein wichtiger Berater und Mitglieder der Leibwache Muhammad bin Salmans direkt an der Operation beteiligt waren und dass der Kronprinz gewaltsame Mittel unterstützt, um Andersdenkende im Ausland zum Schweigen zu bringen, auch Khashoggi. Seit 2017 hat der Kronprinz die absolute Kontrolle über die Sicherheits- und Geheimdienstbehörden des Königreichs. Deshalb ist es höchst unwahrscheinlich, dass saudische Beamte eine Operation dieser Art ohne die Genehmigung des Kronprinzen ausgeführt hätten.\n\nZur Zeit des Mordes an Khashoggi hat der Kronprinz wahrscheinlich ein Klima geschaffen, in dem seine Mitarbeiter fürchteten, er könne sie entlassen oder verhaften lassen, wenn sie zugewiesene Aufgaben nicht erfüllten. Das spricht dafür, dass die Mitarbeiter Befehle Muhammad bin Salmans kaum in Frage stellten oder heikle Schritte ohne seine Zustimmung unternahmen.\n\nDas 15-köpfige saudische Team, das am 2. Oktober 2018 in Istanbul ankam, umfasste Beamte, die für das Saudische Zentrum für Studien und Medienangelegenheiten (CSMARC) am Königlichen Hof arbeiteten oder mit ihm verbunden waren. Zur Zeit der Operation wurde CSMARC von Saud al-Qahtani geleitet, einem engen Berater Muhammad bin Salmans. Er hatte Mitte 2018 öffentlich erklärt, er treffe keine Entscheidungen ohne die Zustimmung des Kronprinzen.\n\nZum Team gehörten außerdem sieben Mitglieder der persönlichen Elite-Leibwache Muhammad bin Salmans, der sogenannten Schnellen Eingreiftruppe (RIF). Die RIF ist ein Teil der Saudischen Königlichen Garde. Sie dient dem Schutz des Kronprinzen, ist nur ihm unterstellt und war auf seine Anweisung direkt an früheren Einsätzen gegen Andersdenkende im Königreich und im Ausland beteiligt. Wir urteilen, dass Mitglieder der RIF nicht ohne Zustimmung Muhammad bin Salmans an der Operation gegen Khashoggi teilgenommen hätten.\n\nDer Kronprinz sah in Khashoggi eine Bedrohung für das Königreich und befürwortete grundsätzlich gewaltsame Mittel, falls nötig, um ihn zum Schweigen zu bringen. Saudische Beamte hatten zwar eine nicht näher bestimmte Operation gegen Khashoggi im Voraus geplant. Wir wissen aber nicht, wie lange im Voraus saudische Beamte beschlossen, ihm Schaden zuzufügen.\n\nWir haben hohe Gewissheit, dass die folgenden Personen im Auftrag Muhammad bin Salmans am Tod von Jamal Khashoggi beteiligt waren, ihn angeordnet haben oder auf andere Weise daran mitschuldig oder dafür verantwortlich sind. Wir wissen nicht, ob diese Personen im Voraus wussten, dass die Operation zu Khashoggis Tod führen würde.\n\nSaud al-Qahtani\nMaher Mutreb\nNaif al-Arifi\nMohammed al-Zahrani\nMansour Abahussain\nBadr al-Utaybah\nAbdul Aziz Al Hawsawi\nWaleed Abdullah Al Shihri\nKhalid Al Utaybah\nTha'ar Al Harbi\nFahd Shiahb Al Balawi\nMeshal al-Bustani\nTurki Al Shihri\nMustafa Al Madani\nSaif Saad Al Qahtani\nAhmed Zayed Asiri\nAbdulla Mohammed Alhoeriny\nYasir Khalid Alsalem\nIbrahim al-Salim\nSalah Al Tubaigy\nMohammed Al Utaybah",
-"abschnitt": "ganzer freigegebener Text (Seiten 1 bis 4)"
-}
-},
-{
 "id": "khashoggi-66",
 "e": "khashoggi",
 "p": "dokument",
@@ -819,7 +803,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 305,
 "t": "Volltext: die Schlussfolgerungen des Untersuchungsausschusses",
-"b": "Bundestagsdrucksache 10/1604 vom 13. Juni 1984 ist der Abschlussbericht des Verteidigungsausschusses als Untersuchungsausschuss. Der Bericht hat rund 100 Seiten. Abgedruckt ist der zentrale Abschnitt: der „Vierte Abschnitt, Teil A“ (Seiten 68 bis 70). Er enthält die gegensätzlichen Urteile über Minister Wörner, einmal von CDU/CSU und FDP, einmal von der SPD. Dazu kommen die gemeinsamen Forderungen aller drei Fraktionen zum MAD. Der Minderheitenbericht der Grünen folgt danach und ist hier nicht enthalten. Der Text steht in der alten Rechtschreibung des Originals, auch der Tippfehler „Wöner“ ist übernommen.",
+"b": "Bundestagsdrucksache 10/1604 vom 13. Juni 1984 ist der Abschlussbericht des Verteidigungsausschusses als Untersuchungsausschuss. Der Bericht hat rund 100 Seiten. Hinterlegt ist der zentrale Abschnitt: der „Vierte Abschnitt, Teil A“ (Seiten 68 bis 70). Er enthält die gegensätzlichen Urteile über Minister Wörner, einmal von CDU/CSU und FDP, einmal von der SPD. Dazu kommen die gemeinsamen Forderungen aller drei Fraktionen zum MAD. Der Minderheitenbericht der Grünen folgt danach und ist hier nicht enthalten. Der Text steht in der alten Rechtschreibung des Originals, auch der Tippfehler „Wöner“ ist übernommen. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Deutscher Bundestag, Drucksache 10/1604: Beschlußempfehlung und Bericht des Verteidigungsausschusses als 1. Untersuchungsausschuß, 13. Juni 1984",
 "u": "https://dserver.bundestag.de/btd/10/016/1001604.pdf",
 "x": {
@@ -1328,12 +1312,12 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 307,
 "t": "Volltext: das Klan-Gesetz vom 20. April 1871",
-"b": "Das Gesetz „zur Durchsetzung der Bestimmungen des Vierzehnten Zusatzartikels“ steht in der amtlichen Gesetzessammlung der USA, Band 17, Seiten 13 bis 15. Abgedruckt sind die Abschnitte 1 bis 4, das Herzstück. Abschnitt 1 erlaubt Klagen gegen jeden, der „unter dem Anschein“ staatlichen Rechts Verfassungsrechte verletzt. Er gilt bis heute. Abschnitt 2 bestraft Verabredungen und das Umherziehen in Verkleidung, um Menschen ihre Rechte zu nehmen. Abschnitt 3 erlaubt dem Präsidenten, Soldaten einzusetzen. Abschnitt 4 erlaubt, Habeas Corpus auszusetzen. Die Abschnitte 5 bis 7 (Eid der Geschworenen, Haftung von Mitwissern, Übergangsregel) fehlen hier.",
+"b": "Das Gesetz „zur Durchsetzung der Bestimmungen des Vierzehnten Zusatzartikels“ steht in der amtlichen Gesetzessammlung der USA, Band 17, Seiten 13 bis 15. Hinterlegt sind die Abschnitte 1 bis 4, das Herzstück. Abschnitt 1 erlaubt Klagen gegen jeden, der „unter dem Anschein“ staatlichen Rechts Verfassungsrechte verletzt. Er gilt bis heute. Abschnitt 2 bestraft Verabredungen und das Umherziehen in Verkleidung, um Menschen ihre Rechte zu nehmen. Abschnitt 3 erlaubt dem Präsidenten, Soldaten einzusetzen. Abschnitt 4 erlaubt, Habeas Corpus auszusetzen. Die Abschnitte 5 bis 7 (Eid der Geschworenen, Haftung von Mitwissern, Übergangsregel) fehlen hier. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "U.S. Statutes at Large, Band 17, 42. Kongress, Sitzung I, Kapitel 22: „An Act to enforce the Provisions of the Fourteenth Amendment“, 20. April 1871 (govinfo.gov)",
 "u": "https://www.govinfo.gov/content/pkg/STATUTE-17/pdf/STATUTE-17-Pg13.pdf",
 "x": {
 "original_lang": "en",
-"sprache": "de",
+"sprache": "en",
 "full_de": "Kapitel XXII. – Ein Gesetz zur Durchsetzung der Bestimmungen des Vierzehnten Zusatzartikels zur Verfassung der Vereinigten Staaten und für andere Zwecke.\n\nVom Senat und vom Repräsentantenhaus der Vereinigten Staaten von Amerika im versammelten Kongress beschlossen: Jede Person, die unter dem Anschein eines Gesetzes, einer Satzung, einer Verordnung, einer Vorschrift, eines Brauchs oder einer Gepflogenheit eines Bundesstaates eine Person im Hoheitsbereich der Vereinigten Staaten der Rechte, Vorrechte oder Freiheiten beraubt, die ihr die Verfassung der Vereinigten Staaten sichert, oder eine solche Beraubung veranlasst, haftet – ungeachtet eines entgegenstehenden Gesetzes, einer Satzung, Verordnung, Vorschrift, eines Brauchs oder einer Gepflogenheit des Bundesstaates – der geschädigten Partei in einer Klage nach gemeinem Recht, einer Klage nach Billigkeitsrecht oder einem anderen geeigneten Verfahren auf Wiedergutmachung. Ein solches Verfahren ist vor den Bezirks- oder Kreisgerichten der Vereinigten Staaten zu führen, mit denselben Rechten auf Berufung, auf Überprüfung wegen Rechtsfehlern und mit denselben anderen Rechtsbehelfen, die in gleichen Fällen vor diesen Gerichten nach den Bestimmungen des Gesetzes vom neunten April achtzehnhundertsechsundsechzig vorgesehen sind, betitelt „Ein Gesetz zum Schutz aller Personen in den Vereinigten Staaten in ihren Bürgerrechten und zur Bereitstellung der Mittel zu ihrer Durchsetzung“, sowie nach den übrigen Abhilfegesetzen der Vereinigten Staaten, die ihrer Natur nach auf solche Fälle anwendbar sind.\n\nAbschnitt 2. Wenn zwei oder mehr Personen in einem Bundesstaat oder Territorium der Vereinigten Staaten sich verabreden, die Regierung der Vereinigten Staaten mit Gewalt zu stürzen, niederzuwerfen oder zu zerstören, oder Krieg gegen die Vereinigten Staaten zu führen, oder sich der Autorität der Regierung der Vereinigten Staaten mit Gewalt zu widersetzen, oder durch Gewalt, Einschüchterung oder Drohung die Ausführung eines Gesetzes der Vereinigten Staaten zu verhindern, zu behindern oder zu verzögern, oder mit Gewalt Eigentum der Vereinigten Staaten entgegen deren Autorität an sich zu nehmen, zu ergreifen oder zu besitzen, oder durch Gewalt, Einschüchterung oder Drohung eine Person daran zu hindern, ein Amt, eine Treuhandstellung oder eine Vertrauensstellung unter den Vereinigten Staaten anzunehmen oder innezuhaben oder deren Pflichten zu erfüllen, oder durch Gewalt, Einschüchterung oder Drohung einen Beamten der Vereinigten Staaten zu veranlassen, einen Bundesstaat, Bezirk oder Ort zu verlassen, an dem er seine Amtspflichten rechtmäßig erfüllen dürfte, oder ihn an Person oder Eigentum wegen der rechtmäßigen Erfüllung seiner Amtspflichten zu schädigen, oder ihn an seiner Person zu verletzen, während er rechtmäßig seine Amtspflichten erfüllt, oder sein Eigentum so zu schädigen, dass er bei der Erfüllung seiner Dienstpflicht belästigt, unterbrochen, behindert oder gestört wird, oder durch Gewalt, Einschüchterung oder Drohung eine Partei oder einen Zeugen in einem Gericht der Vereinigten Staaten davon abzuschrecken, vor diesem Gericht zu erscheinen oder in einer dort anhängigen Sache vollständig, frei und wahrheitsgemäß auszusagen, oder eine solche Partei oder einen solchen Zeugen an Person oder Eigentum zu schädigen, weil er erschienen ist oder ausgesagt hat, oder durch Gewalt, Einschüchterung oder Drohung den Spruch, die Anklagevorlage oder die Anklageerhebung eines Geschworenen oder eines Mitglieds einer Anklagejury in einem Gericht der Vereinigten Staaten zu beeinflussen, oder einen solchen Geschworenen an Person oder Eigentum zu schädigen wegen eines Spruchs, einer Anklagevorlage oder Anklageerhebung, der er rechtmäßig zugestimmt hat, oder weil er Geschworener ist oder war; oder wenn sie sich verabreden oder verkleidet auf öffentlicher Landstraße oder auf dem Grundstück eines anderen umherziehen, um unmittelbar oder mittelbar eine Person oder eine Gruppe von Personen des gleichen Schutzes der Gesetze oder gleicher Vorrechte oder Freiheiten unter den Gesetzen zu berauben, oder um die verfassungsmäßigen Behörden eines Bundesstaates daran zu hindern oder dabei zu behindern, allen Personen in diesem Bundesstaat den gleichen Schutz der Gesetze zu gewähren oder zu sichern; oder wenn sie sich verabreden, den ordentlichen Gang der Justiz in einem Bundesstaat oder Territorium auf irgendeine Weise zu behindern, zu erschweren, zu blockieren oder zu vereiteln, in der Absicht, einem Bürger der Vereinigten Staaten den gebührenden und gleichen Schutz der Gesetze zu verweigern, oder eine Person an Person oder Eigentum zu schädigen, weil sie rechtmäßig das Recht einer Person oder Gruppe von Personen auf gleichen Schutz der Gesetze durchgesetzt hat; oder wenn sie durch Gewalt, Einschüchterung oder Drohung einen wahlberechtigten Bürger der Vereinigten Staaten daran hindern, in rechtmäßiger Weise die Wahl einer rechtmäßig befähigten Person zum Wahlmann für Präsident oder Vizepräsident der Vereinigten Staaten oder zum Mitglied des Kongresses der Vereinigten Staaten zu unterstützen oder zu befürworten, oder einen solchen Bürger wegen dieser Unterstützung oder Befürwortung an Person oder Eigentum schädigen – so ist jede einzelne Person, die so handelt, eines schweren Verbrechens schuldig. Nach einer Verurteilung durch ein Bezirks- oder Kreisgericht der Vereinigten Staaten oder durch ein Bezirks- oder Obergericht eines Territoriums der Vereinigten Staaten, das für ähnliche Straftaten zuständig ist, wird sie mit einer Geldstrafe von nicht weniger als fünfhundert und nicht mehr als fünftausend Dollar bestraft oder mit Freiheitsstrafe, mit oder ohne Zwangsarbeit, nach Bestimmung des Gerichts, für eine Dauer von nicht weniger als sechs Monaten und nicht mehr als sechs Jahren, nach Bestimmung des Gerichts, oder mit beidem, Geld- und Freiheitsstrafe, nach Bestimmung des Gerichts. Und wenn eine oder mehrere an einer solchen Verabredung beteiligte Personen eine Handlung zur Förderung des Ziels dieser Verabredung begehen oder begehen lassen, durch die eine Person an Person oder Eigentum geschädigt oder daran gehindert wird, ein Recht oder Vorrecht eines Bürgers der Vereinigten Staaten zu haben und auszuüben, so kann die so geschädigte oder ihrer Rechte und Vorrechte beraubte Person gegen eine oder mehrere der an der Verabredung beteiligten Personen Klage auf Ersatz des durch diese Schädigung oder Beraubung entstandenen Schadens erheben und führen. Diese Klage ist vor dem zuständigen Bezirks- oder Kreisgericht der Vereinigten Staaten zu führen, mit denselben Rechten auf Berufung, auf Überprüfung wegen Rechtsfehlern und mit denselben anderen Rechtsbehelfen, die in gleichen Fällen vor diesen Gerichten nach den Bestimmungen des Gesetzes vom neunten April achtzehnhundertsechsundsechzig vorgesehen sind, betitelt „Ein Gesetz zum Schutz aller Personen in den Vereinigten Staaten in ihren Bürgerrechten und zur Bereitstellung der Mittel zu ihrer Durchsetzung“.\n\nAbschnitt 3. In allen Fällen, in denen Aufruhr, Gewalt im Inneren, ungesetzliche Zusammenschlüsse oder Verabredungen in einem Bundesstaat die Ausführung der Gesetze dieses Staates und der Vereinigten Staaten so behindern oder erschweren, dass einem Teil oder einer Gruppe der Bevölkerung dieses Staates eines der Rechte, Vorrechte, Freiheiten oder eine der Schutzgarantien genommen wird, die in der Verfassung genannt und durch dieses Gesetz gesichert sind, und die verfassungsmäßigen Behörden dieses Staates entweder nicht in der Lage sind, die Bevölkerung in diesen Rechten zu schützen, oder diesen Schutz aus irgendeinem Grund unterlassen oder verweigern, gelten diese Tatsachen als Verweigerung des gleichen Schutzes der Gesetze durch diesen Staat, auf den die Bevölkerung nach der Verfassung der Vereinigten Staaten Anspruch hat. In allen solchen Fällen, oder wann immer ein solcher Aufruhr, eine solche Gewalt, ein solcher ungesetzlicher Zusammenschluss oder eine solche Verabredung sich den Gesetzen der Vereinigten Staaten oder deren ordnungsgemäßer Ausführung widersetzt oder sie behindert, oder den ordentlichen Gang der Justiz nach diesen Gesetzen hemmt oder behindert, ist der Präsident berechtigt und verpflichtet, durch den Einsatz der Miliz oder der Land- und Seestreitkräfte der Vereinigten Staaten oder einer von beiden oder durch andere Mittel die Maßnahmen zu ergreifen, die er zur Unterdrückung eines solchen Aufruhrs, einer solchen Gewalt im Inneren oder solcher Zusammenschlüsse für nötig hält. Jede Person, die nach den Bestimmungen dieses oder des vorhergehenden Abschnitts festgenommen wird, ist dem Marshal des zuständigen Bezirks zu übergeben, damit nach dem Gesetz mit ihr verfahren wird.\n\nAbschnitt 4. Wann immer in einem Bundesstaat oder einem Teil eines Bundesstaates die im vorhergehenden Abschnitt dieses Gesetzes genannten ungesetzlichen Zusammenschlüsse organisiert und bewaffnet und so zahlreich und mächtig sind, dass sie die verfassungsmäßigen Behörden dieses Staates und der Vereinigten Staaten in diesem Staat mit Gewalt entweder stürzen oder ihnen trotzen können, oder wenn die verfassungsmäßigen Behörden an den ungesetzlichen Zielen solcher mächtigen und bewaffneten Zusammenschlüsse mitwirken oder sie stillschweigend dulden; und wann immer aus einem oder allen dieser Gründe die Verurteilung solcher Täter und die Wahrung der öffentlichen Sicherheit in diesem Gebiet undurchführbar wird, gelten solche Zusammenschlüsse in jedem dieser Fälle als Rebellion gegen die Regierung der Vereinigten Staaten. Während der Dauer einer solchen Rebellion und innerhalb der Grenzen des Gebiets, das unter ihrer Herrschaft steht – diese Grenzen sind durch Proklamation festzulegen –, ist der Präsident der Vereinigten Staaten berechtigt, wenn nach seinem Urteil die öffentliche Sicherheit es erfordert, die Vorrechte des Habeas-Corpus-Schutzes auszusetzen, damit eine solche Rebellion niedergeschlagen werden kann. Vorausgesetzt, dass alle Bestimmungen des zweiten Abschnitts eines Gesetzes mit dem Titel „Ein Gesetz über Habeas Corpus und zur Regelung gerichtlicher Verfahren in bestimmten Fällen“, beschlossen am dritten März achtzehnhundertdreiundsechzig, die sich auf die Freilassung anderer Gefangener als Kriegsgefangener und auf die Strafe für die Weigerung beziehen, der Anordnung des Gerichts zu folgen, voll in Kraft bleiben, soweit sie auf die Bestimmungen dieses Abschnitts anwendbar sind. Weiter vorausgesetzt, dass der Präsident zuvor, wie es das Gesetz bereits vorsieht, eine Proklamation erlassen hat, in der er den Aufständischen befiehlt, sich zu zerstreuen. Und ebenfalls vorausgesetzt, dass die Bestimmungen dieses Abschnitts nach dem Ende der nächsten ordentlichen Sitzungsperiode des Kongresses nicht mehr in Kraft sind.",
 "abschnitt": "Titel und Abschnitte 1 bis 4 (17 Stat. 13–15)"
 }
@@ -1710,7 +1694,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 333,
 "t": "Volltext: der Beschluss des Bundesverfassungsgerichts",
-"b": "Am 18. November 2020 entschied die 2. Kammer des Zweiten Senats über die Verfassungsbeschwerde zweier Angehöriger. Abgedruckt sind der Kopf des Beschlusses, der ganze Teil A (Sachverhalt, Weg durch die Instanzen, Rügen der Beschwerdeführer) und die tragenden Schlussgründe (Randnummern 12 und 32 bis 37). Die Randnummern 13 bis 31 zur Haftung für Grundrechtsverletzungen sind ausgelassen. Die Namen der Beschwerdeführer und des Obersten sind im Original abgekürzt.",
+"b": "Am 18. November 2020 entschied die 2. Kammer des Zweiten Senats über die Verfassungsbeschwerde zweier Angehöriger. Hinterlegt sind der Kopf des Beschlusses, der ganze Teil A (Sachverhalt, Weg durch die Instanzen, Rügen der Beschwerdeführer) und die tragenden Schlussgründe (Randnummern 12 und 32 bis 37). Die Randnummern 13 bis 31 zur Haftung für Grundrechtsverletzungen sind ausgelassen. Die Namen der Beschwerdeführer und des Obersten sind im Original abgekürzt. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Bundesverfassungsgericht, Beschluss der 2. Kammer des Zweiten Senats vom 18. November 2020 – 2 BvR 477/17",
 "u": "https://www.bundesverfassungsgericht.de/SharedDocs/Entscheidungen/DE/2020/11/rk20201118_2bvr047717.html",
 "x": {
@@ -2142,7 +2126,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 325,
 "t": "Volltext: Die Antwort der Bundesregierung vom Januar 2006",
-"b": "Die FDP-Fraktion um Sabine Leutheusser-Schnarrenberger fragte Ende 2005 nach dem „Bremer Inhaftierten in Guantánamo“. Das Auswärtige Amt antwortete am 2. Januar 2006 für die Bundesregierung. Der Text enthält die Fragen und Antworten. Er schildert alle Schritte des Amts von 2002 bis 2005. Kurnaz wird darin nur „M. K.“ genannt. Ausgelassen sind die Fragen 10, 11 und 13 bis 15, deren Antworten nur verweisen.",
+"b": "Die FDP-Fraktion um Sabine Leutheusser-Schnarrenberger fragte Ende 2005 nach dem „Bremer Inhaftierten in Guantánamo“. Das Auswärtige Amt antwortete am 2. Januar 2006 für die Bundesregierung. Der Text enthält die Fragen und Antworten. Er schildert alle Schritte des Amts von 2002 bis 2005. Kurnaz wird darin nur „M. K.“ genannt. Ausgelassen sind die Fragen 10, 11 und 13 bis 15, deren Antworten nur verweisen. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "Deutscher Bundestag, Drucksache 16/346: Antwort der Bundesregierung auf die Kleine Anfrage der FDP „Aufklärung des Falles des Bremer Inhaftierten in Guantánamo“, 4. Januar 2006",
 "u": "https://dserver.bundestag.de/btd/16/003/1600346.pdf",
 "x": {
@@ -2517,7 +2501,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 355,
 "t": "Volltext: Der Auskunftsbericht vom 8. Juni 1967",
-"b": "Sechs Tage nach dem Schuss auf Benno Ohnesorg fasst die Stasi zusammen, wer ihr Mann „Otto Bohl“ ist. Der Bericht beschreibt Herkunft, Charakter, Laufbahn bei der Polizei und was er geliefert hat. Wichtig: Es ist die Sicht der Stasi. Die Stasi-Mediathek hat Angaben zu Privatleuten anonymisiert. Die Wohnanschrift ist hier ausgelassen.",
+"b": "Sechs Tage nach dem Schuss auf Benno Ohnesorg fasst die Stasi zusammen, wer ihr Mann „Otto Bohl“ ist. Der Bericht beschreibt Herkunft, Charakter, Laufbahn bei der Polizei und was er geliefert hat. Wichtig: Es ist die Sicht der Stasi. Die Stasi-Mediathek hat Angaben zu Privatleuten anonymisiert. Die Wohnanschrift ist hier ausgelassen. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "d": "8. Juni 1967",
 "q": "„Auskunftsbericht“ vom 8. Juni 1967 über GM „Otto Bohl“, Transkript Seite 1 – Stasi-Mediathek des Bundesarchivs",
 "u": "https://www.stasi-mediathek.de/geschichten/der-geheime-mitarbeiter-otto-bohl/sheet/41-0/type/coherentEra/",
@@ -2949,7 +2933,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 315,
 "t": "Volltext: Kohls Regierungserklärung zum Terrorismus",
-"b": "Die Rede von Bundeskanzler Kohl am 16. April 1986 im Bundestag, nach dem Stenographischen Bericht. Zwischenrufe und Beifall sind weggelassen, drei Absätze über Afrika und den Nahen Osten gekürzt.",
+"b": "Die Rede von Bundeskanzler Kohl am 16. April 1986 im Bundestag, nach dem Stenographischen Bericht. Zwischenrufe und Beifall sind weggelassen, drei Absätze über Afrika und den Nahen Osten gekürzt. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "d": "16. April 1986",
 "q": "Deutscher Bundestag, Plenarprotokoll 10/209, 16. April 1986 (Regierungserklärung „Internationaler Terrorismus“ und Aussprache)",
 "u": "https://dserver.bundestag.de/btp/10/10209.pdf",
@@ -3502,7 +3486,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 305,
 "t": "Volltext: Was die Bundesregierung im Oktober 2008 zur Lehman-Bank sagte",
-"b": "Die Antwort der Bundesregierung auf eine Kleine Anfrage der FDP-Fraktion, übermittelt vom Bundesfinanzministerium am 10. Oktober 2008 und als Bundestagsdrucksache 16/10639 veröffentlicht. Sie beschreibt, wie und warum die BaFin die Frankfurter Lehman-Bank stoppte, und nennt, wer dort Geld hatte. Abgedruckt sind Vorbemerkung und die zentralen Fragen und Antworten. Ausgelassen sind die Fragen 3, 5, 14 bis 17, 19 bis 23 und 25 bis 27; die Stellen sind mit […] markiert.",
+"b": "Die Antwort der Bundesregierung auf eine Kleine Anfrage der FDP-Fraktion, übermittelt vom Bundesfinanzministerium am 10. Oktober 2008 und als Bundestagsdrucksache 16/10639 veröffentlicht. Sie beschreibt, wie und warum die BaFin die Frankfurter Lehman-Bank stoppte, und nennt, wer dort Geld hatte. Hinterlegt sind Vorbemerkung und die zentralen Fragen und Antworten. Ausgelassen sind die Fragen 3, 5, 14 bis 17, 19 bis 23 und 25 bis 27; die Stellen sind mit […] markiert. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "d": "14. Oktober 2008",
 "q": "Deutscher Bundestag, Drucksache 16/10639: Antwort der Bundesregierung auf die Kleine Anfrage der FDP „Bedeutung des Moratoriums gegenüber der Lehman Brothers Bankhaus Aktiengesellschaft für den Finanzplatz Deutschland“, 14.10.2008",
 "u": "https://dserver.bundestag.de/btd/16/106/1610639.pdf",
@@ -3587,19 +3571,6 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "ic": "Karsten11, gemeinfrei (Public domain), Wikimedia Commons",
 "q": "Wikimedia Commons",
 "u": "https://commons.wikimedia.org/wiki/File:Lehman_Brothers_Frankfurt.jpg"
-},
-{
-"id": "lehman-73",
-"e": "lehman",
-"p": "bild",
-"s": 316,
-"t": "Am Tag der Insolvenz",
-"b": "Die Zentrale von Lehman Brothers in New York am 15. September 2008.",
-"d": "15. September 2008",
-"i": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Lehman_Brothers-20080915.jpg/1280px-Lehman_Brothers-20080915.jpg",
-"ic": "Robert Scoble, CC BY 2.0, Wikimedia Commons",
-"q": "Wikimedia Commons",
-"u": "https://commons.wikimedia.org/wiki/File:Lehman_Brothers-20080915.jpg"
 }
 ]$tresor$::jsonb);
 UPDATE public.tresor_entries SET full_text = $ft$Deutscher Bundestag Drucksache 16/10639 16. Wahlperiode 14. 10. 2008 Die Antwort wurde namens der Bundesregierung mit Schreiben des Bundesministeriums der Finanzen vom 10. Oktober 2008 übermittelt. Die Drucksache enthält zusätzlich – in kleinerer Schrifttype – den Fragetext. Antwort der Bundesregierung auf die Kleine Anfrage der Abgeordneten Frank Schäffler, Martin Zeil, Jens Ackermann, weiterer Abgeordneter und der Fraktion der FDP – Drucksache 16/10364 – Bedeutung des Moratoriums gegenüber der Lehman Brothers Bankhaus Aktiengesellschaft für den Finanzplatz Deutschland
@@ -3953,7 +3924,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 360,
 "t": "Shultz an Reagan: „Pinochet und die Morde“",
-"b": "Memorandum von Außenminister George P. Shultz an Präsident Ronald Reagan vom 6. Oktober 1987, Geheimstufe „Secret“. Das US-Außenministerium gab es am 1. Oktober 2015 vollständig frei (Fall M-2015-14753). Shultz fasst darin die CIA-Auswertung zusammen und fordert, die Politik gegenüber Chile zu ändern. Abgedruckt ist der ganze Text. Die Vorlage ist ein Scan; Lesefehler sind berichtigt, die handschriftlichen Kürzel der Abzeichnungsliste sind nur teilweise lesbar.",
+"b": "Memorandum von Außenminister George P. Shultz an Präsident Ronald Reagan vom 6. Oktober 1987, Geheimstufe „Secret“. Das US-Außenministerium gab es am 1. Oktober 2015 vollständig frei (Fall M-2015-14753). Shultz fasst darin die CIA-Auswertung zusammen und fordert, die Politik gegenüber Chile zu ändern. Hinterlegt ist der ganze Text. Die Vorlage ist ein Scan; Lesefehler sind berichtigt, die handschriftlichen Kürzel der Abzeichnungsliste sind nur teilweise lesbar. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "US-Außenministerium: Memorandum for the President „Pinochet and the Letelier-Moffitt Murders: Implications for US Policy“ (6.10.1987), freigegeben 2015, PDF beim National Security Archive",
 "u": "https://nsarchive.gwu.edu/sites/default/files/documents/ChilbomDoc10-DOS-Pinochet-and-the-Letelier.pdf",
 "x": {
@@ -3974,76 +3945,12 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "u": "https://nsarchive.gwu.edu/sites/default/files/documents/ChilbomDoc11.pdf"
 },
 {
-"id": "letelier-64",
-"e": "letelier",
-"p": "video",
-"s": 370,
-"t": "Am Ort der Tat: der Historiker am Sheridan Circle",
-"b": "Sendung von C-SPAN3 „American History TV“, rund 12 Minuten. Der Historiker Alan McPherson steht am Gedenkstein und erklärt, wie die Bombe explodierte und was danach geschah. Die Aufnahme liegt im Fernseharchiv des Internet Archive; dort kann man sie im Browser ansehen.",
-"m": "https://archive.org/details/CSPAN3_20191027_173000_Orlando_Letelier__Ronni_Moffitt_Memorial",
-"q": "Internet Archive, TV-Archiv: Orlando Letelier & Ronni Moffitt Memorial, C-SPAN3, 27.10.2019",
-"u": "https://archive.org/details/CSPAN3_20191027_173000_Orlando_Letelier__Ronni_Moffitt_Memorial",
-"x": {
-"sprache": "en",
-"transcript_note": "Keine geprüfte Abschrift verfügbar. Die Aufnahme ist nur verlinkt; der Text oben fasst sie zusammen."
-}
-},
-{
-"id": "letelier-65",
-"e": "letelier",
-"p": "ton",
-"s": 372,
-"t": "Kornbluh über das gestoppte Telegramm",
-"b": "Radiosendung Democracy Now! vom 12. April 2010, knapp eine Stunde. Ein Beitrag darin behandelt das Telegramm vom 16. September 1976. Peter Kornbluh vom National Security Archive erklärt, wie Kissinger die Warnung an die Condor-Staaten zurückzog. Die Sendung steht unter einer Creative-Commons-Lizenz (BY-NC-ND 3.0).",
-"m": "https://archive.org/download/dn2010-0412/dn2010-0412-1_64kb.mp3",
-"q": "Internet Archive: Democracy Now! Monday, April 12, 2010",
-"u": "https://www.democracynow.org/2010/4/12/new_docs_show_kissinger_rescinded_warning",
-"x": {
-"sprache": "en",
-"transcript_note": "Zeitmarken ungefähr und gerechnet ab Beginn des Beitrags über Letelier, nicht ab Beginn der ganzen Sendung. Text nach der Abschrift von Democracy Now!, gekürzt und übersetzt.",
-"transcript": [
-{
-"t": 0,
-"text": "Juan González: Ein neu freigegebenes Dokument zeigt, dass Henry Kissinger wenige Tage vor dem Mord an Orlando Letelier eine Warnung vor politischen Morden zurückzog."
-},
-{
-"t": 40,
-"text": "Amy Goodman: Fünf Tage später wurden der chilenische Exilant Orlando Letelier und eine Kollegin durch eine Autobombe getötet."
-},
-{
-"t": 70,
-"text": "Kornbluh: Wir haben das fehlende Glied in der Geschichte der Operation Condor gefunden. Das Schlüsseldokument ist ein Telegramm vom 16. September."
-},
-{
-"t": 90,
-"text": "Kornbluh: Darin nimmt Kissinger seine eigene Anweisung von drei Wochen zuvor zurück: eine diplomatische Warnung an die Länder, die internationale Morde planten. Weitere Schritte wurden nicht unternommen."
-},
-{
-"t": 130,
-"text": "Kornbluh: Agenten der chilenischen Geheimpolizei DINA brachten eine Bombe unter dem Auto von Orlando Letelier an. Sie wurde am Sheridan Circle gezündet."
-},
-{
-"t": 170,
-"text": "Kornbluh: Es war vor dem 11. September der schlimmste internationale Terrorakt in unserer Hauptstadt."
-},
-{
-"t": 260,
-"text": "Kornbluh: Am 20. September gab Kissingers Stellvertreter Harry Shlaudeman die Anweisung an alle Botschafter weiter: keine weiteren Schritte. Am nächsten Morgen explodierte die Bombe."
-},
-{
-"t": 300,
-"text": "Kornbluh: Ich glaube nicht, dass Kissinger von dem Mordplan wusste. Aber wäre die Warnung Ende August übergeben worden, hätte Pinochet den Plan wohl abblasen müssen."
-}
-]
-}
-},
-{
 "id": "letelier-66",
 "e": "letelier",
 "p": "video",
 "s": 374,
 "t": "Vortrag: „The Letelier Assassination“",
-"b": "Vortrag des Historikers Alan McPherson im International Relations Virtual Forum vom 18. Februar 2021, gut 47 Minuten, auf Englisch. Der Titel lautet „Menschenrechte gegen Faschismus in Amerika“. Die Datei ist im Internet Archive gemeinfrei (CC0) eingestellt.",
+"b": "Vortrag des Historikers Alan McPherson im International Relations Virtual Forum vom 18. Februar 2021, gut 47 Minuten, auf Englisch. Der Titel lautet „Menschenrechte gegen Faschismus in Amerika“. Die Datei ist im Internet Archive gemeinfrei (CC0) eingestellt. Zwei weitere Aufnahmen zum Fall, das Video von C-SPAN3 mit McPherson am Sheridan Circle und die Sendung von Democracy Now! mit Peter Kornbluh, liegen in der Akte „Operation Condor“.",
 "m": "https://archive.org/download/irvf-alan-mcpherson/Ponencia%20Alan%20McPherson.mp4",
 "q": "Internet Archive: The Letelier Assasination - Alan McPherson (International Relations Virtual Forum, 2021)",
 "u": "https://archive.org/details/irvf-alan-mcpherson",
@@ -4386,7 +4293,7 @@ SELECT public.tresor_fill_exhibits($tresor$[
 "p": "dokument",
 "s": 360,
 "t": "Das Urteil des Supreme Court, Einleitung",
-"b": "Urteil des Obersten Gerichtshofs des Vereinigten Königreichs vom 23. Juli 2025 in den Verfahren R gegen Hayes und R gegen Palombo, [2025] UKSC 29. Die Gründe schrieb Lord Leggatt, die anderen vier Richter stimmten zu. Abgedruckt ist der zentrale Abschnitt: die Einleitung mit den Randnummern 1 bis 9. Sie fasst den Fall und das Ergebnis zusammen.",
+"b": "Urteil des Obersten Gerichtshofs des Vereinigten Königreichs vom 23. Juli 2025 in den Verfahren R gegen Hayes und R gegen Palombo, [2025] UKSC 29. Die Gründe schrieb Lord Leggatt, die anderen vier Richter stimmten zu. Hinterlegt ist der zentrale Abschnitt: die Einleitung mit den Randnummern 1 bis 9. Sie fasst den Fall und das Ergebnis zusammen. Den vollständigen Wortlaut der Quelle öffnet der Link.",
 "q": "UK Supreme Court: R v Hayes; R v Palombo [2025] UKSC 29, Urteil vom 23.7.2025",
 "u": "https://supremecourt.uk/uploads/uksc_2024_0087_0088_judgment_f9b6ff1bb1.pdf",
 "x": {
