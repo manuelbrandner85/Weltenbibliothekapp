@@ -1158,27 +1158,45 @@ List<TresorRegalPunkt> _plan(double l, double m, double r, String links,
     ];
 
 final tresorPanoramaPunkte = <String, List<TresorRegalPunkt>>{
-  'raum': _plan(0.1, 0.36, 0.93, 'Hohes Regal mit Kisten', 'Großer Holztisch', 'Regal rechts'),
-  'attentate': _plan(0.1, 0.38, 0.85, 'Regal mit Beweiskisten', 'Stahltisch', 'Spinde'),
-  'buecher': _plan(0.12, 0.39, 0.91, 'Bücherwand', 'Schreibtisch', 'Bücherregal rechts'),
-  'deutschland': _plan(0.12, 0.5, 0.8, 'Aktenschränke', 'Säcke mit Schnipseln', 'Aktenschränke rechts'),
-  'epstein': _plan(0.06, 0.4, 0.79, 'Regal mit Kisten', 'Schreibtisch mit Kisten', 'Aktenschränke'),
-  'forschung': _plan(0.13, 0.4, 0.85, 'Werkbank mit Spule', 'Tisch mit Bauplänen', 'Holzschrank'),
-  'geheimdienste': _plan(0.06, 0.38, 0.86, 'Regal mit Bändern', 'Tonbandgerät', 'Tresor'),
-  'geld': _plan(0.1, 0.41, 0.84, 'Goldregal', 'Pult mit Kassenbuch', 'Stahlschrank'),
-  'kirche': _plan(0.12, 0.5, 0.93, 'Regal mit Pergamenten', 'Tisch mit Handschrift', 'Bücherregal'),
+  'raum': _plan(0.1, 0.36, 0.93, 'Hohes Regal mit Kisten', 'Großer Holztisch',
+      'Regal rechts'),
+  'attentate':
+      _plan(0.1, 0.38, 0.85, 'Regal mit Beweiskisten', 'Stahltisch', 'Spinde'),
+  'buecher': _plan(
+      0.12, 0.39, 0.91, 'Bücherwand', 'Schreibtisch', 'Bücherregal rechts'),
+  'deutschland': _plan(0.12, 0.5, 0.8, 'Aktenschränke', 'Säcke mit Schnipseln',
+      'Aktenschränke rechts'),
+  'epstein': _plan(0.06, 0.4, 0.79, 'Regal mit Kisten',
+      'Schreibtisch mit Kisten', 'Aktenschränke'),
+  'forschung': _plan(0.13, 0.4, 0.85, 'Werkbank mit Spule',
+      'Tisch mit Bauplänen', 'Holzschrank'),
+  'geheimdienste':
+      _plan(0.06, 0.38, 0.86, 'Regal mit Bändern', 'Tonbandgerät', 'Tresor'),
+  'geld': _plan(
+      0.1, 0.41, 0.84, 'Goldregal', 'Pult mit Kassenbuch', 'Stahlschrank'),
+  'kirche': _plan(0.12, 0.5, 0.93, 'Regal mit Pergamenten',
+      'Tisch mit Handschrift', 'Bücherregal'),
   'kulte': _plan(0.1, 0.39, 0.88, 'Dunkler Schrank', 'Runder Tisch', 'Regal'),
-  'leaks': _plan(0.09, 0.52, 0.84, 'Schließfächer', 'Glasvitrine', 'Serverschrank'),
+  'leaks':
+      _plan(0.09, 0.52, 0.84, 'Schließfächer', 'Glasvitrine', 'Serverschrank'),
   'logen': _plan(0.11, 0.4, 0.85, 'Holzschrank', 'Tisch', 'Bücherschrank'),
-  'machenschaften': _plan(0.08, 0.4, 0.85, 'Regal mit Kisten', 'Tisch mit Akte', 'Aktenschrank'),
-  'medizin': _plan(0.11, 0.42, 0.84, 'Medizinschrank', 'Sessel und Wagen', 'Aktenschrank'),
-  'nachrichten': _plan(0.07, 0.43, 0.72, 'Regal mit Kisten', 'Tisch mit Telefonen', 'Koffer auf dem Schrank'),
-  'pharma': _plan(0.1, 0.41, 0.85, 'Schrank mit Flaschen', 'Labortisch', 'Regal mit Kisten'),
-  'schriften': _plan(0.11, 0.4, 0.86, 'Vitrine', 'Tisch mit Kodex', 'Regal mit Rollen'),
+  'machenschaften': _plan(
+      0.08, 0.4, 0.85, 'Regal mit Kisten', 'Tisch mit Akte', 'Aktenschrank'),
+  'medizin': _plan(
+      0.11, 0.42, 0.84, 'Medizinschrank', 'Sessel und Wagen', 'Aktenschrank'),
+  'nachrichten': _plan(0.07, 0.43, 0.72, 'Regal mit Kisten',
+      'Tisch mit Telefonen', 'Koffer auf dem Schrank'),
+  'pharma': _plan(0.1, 0.41, 0.85, 'Schrank mit Flaschen', 'Labortisch',
+      'Regal mit Kisten'),
+  'schriften':
+      _plan(0.11, 0.4, 0.86, 'Vitrine', 'Tisch mit Kodex', 'Regal mit Rollen'),
   'staat': _plan(0.12, 0.41, 0.86, 'Kartenschrank', 'Runder Tisch', 'Spind'),
-  'ton': _plan(0.09, 0.43, 0.92, 'Filmrollen', 'Projektor', 'Filmrollen rechts'),
-  'ueberwachung': _plan(0.08, 0.45, 0.86, 'Geräteschrank', 'Pult mit Monitoren', 'Schrank'),
-  'ufo': _plan(0.15, 0.41, 0.85, 'Radarschrank', 'Tisch mit Fotos', 'Aktenschrank'),
+  'ton':
+      _plan(0.09, 0.43, 0.92, 'Filmrollen', 'Projektor', 'Filmrollen rechts'),
+  'ueberwachung':
+      _plan(0.08, 0.45, 0.86, 'Geräteschrank', 'Pult mit Monitoren', 'Schrank'),
+  'ufo': _plan(
+      0.15, 0.41, 0.85, 'Radarschrank', 'Tisch mit Fotos', 'Aktenschrank'),
 };
 
 /// The places of a room; a room without its own plan gets the reading hall.

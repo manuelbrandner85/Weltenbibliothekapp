@@ -434,7 +434,8 @@ void main() {
       expect(tresorPanoramaBild('ufo'), 'pages:tresor/panorama/raum_ufo.webp');
       expect(tresorPanoramaBild('raum'), 'pages:tresor/panorama/raum.webp');
       for (final k in tresorPanoramaPunkte.keys) {
-        final f = File('pages_extra/tresor/panorama/${k == 'raum' ? 'raum' : 'raum_$k'}.webp');
+        final f = File(
+            'pages_extra/tresor/panorama/${k == 'raum' ? 'raum' : 'raum_$k'}.webp');
         expect(f.existsSync(), isTrue, reason: k);
       }
       expect(tresorRaumPunkte('gibtsnicht'), tresorRaumPunkte('raum'));
