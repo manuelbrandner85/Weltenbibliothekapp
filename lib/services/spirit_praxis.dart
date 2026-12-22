@@ -158,7 +158,7 @@ DateTime wochenBeginn(DateTime d) =>
 
 /// Minutes of the last [wochen] calendar weeks (Monday to Sunday), oldest
 /// first, the running week last.
-List<({DateTime beginn, int minuten})> minutenJeWoche(
+List<PraxisWoche> minutenJeWoche(
     List<PraxisEintrag> eintraege, DateTime jetzt,
     {int wochen = 4}) {
   final dieseWoche = wochenBeginn(jetzt);
@@ -178,12 +178,12 @@ List<({DateTime beginn, int minuten})> minutenJeWoche(
     }
   }
   return [
-    for (var i = 0; i < wochen; i++) (beginn: starts[i], minuten: summen[i]),
+    for (var i = 0; i < wochen; i++) PraxisWoche(beginn: starts[i], minuten: summen[i]),
   ];
 }
 
 /// Tools you used most, most first; same count by name.
-List<({String werkzeug, int anzahl, int minuten})> lieblingsUebungen(
+List<LieblingsUebung> lieblingsUebungen(
     List<PraxisEintrag> eintraege,
     {int hoechstens = 5}) {
   final anzahl = <String, int>{};
@@ -199,7 +199,7 @@ List<({String werkzeug, int anzahl, int minuten})> lieblingsUebungen(
     });
   return [
     for (final n in namen.take(hoechstens))
-      (werkzeug: n, anzahl: anzahl[n]!, minuten: minuten[n]!),
+      LieblingsUebung(werkzeug: n, anzahl: anzahl[n]!, minuten: minuten[n]!),
   ];
 }
 
@@ -265,4 +265,20 @@ String minutenText(int m) {
   if (m < 60) return '$m Minuten';
   final h = m ~/ 60, r = m % 60;
   return r == 0 ? '$h Std.' : '$h Std. $r Min.';
+}
+
+/// Minutes of practice in one week.
+class PraxisWoche {
+  const PraxisWoche({required this.beginn, required this.minuten});
+  final DateTime beginn;
+  final int minuten;
+}
+
+/// An exercise done often.
+class LieblingsUebung {
+  const LieblingsUebung(
+      {required this.werkzeug, required this.anzahl, required this.minuten});
+  final String werkzeug;
+  final int anzahl;
+  final int minuten;
 }

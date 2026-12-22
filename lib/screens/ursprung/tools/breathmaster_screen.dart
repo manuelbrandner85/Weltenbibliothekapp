@@ -134,7 +134,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
   int? _nachher;
 
   /// Shown after the end: rounds and seconds.
-  ({int runden, int sekunden})? _ergebnis;
+  _AtemErgebnis? _ergebnis;
 
   @override
   void initState() {
@@ -281,7 +281,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       return;
     }
     _audio.finish().ignore();
-    setState(() => _ergebnis = (runden: runden, sekunden: sekunden));
+    setState(() => _ergebnis = _AtemErgebnis(runden, sekunden));
     final nachher = await frageStimmung(context, vorher: false);
     if (sekunden >= 30) {
       await SpiritPraxis.eintragen(
@@ -684,4 +684,10 @@ class _BreathPattern {
   const _BreathPattern(
       this.name, this.subtitle, this.herkunft, this.steps, this.color,
       {this.startRunden = 0});
+}
+
+class _AtemErgebnis {
+  const _AtemErgebnis(this.runden, this.sekunden);
+  final int runden;
+  final int sekunden;
 }

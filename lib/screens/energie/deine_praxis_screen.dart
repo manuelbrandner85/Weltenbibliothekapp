@@ -208,7 +208,7 @@ class _DeinePraxisScreenState extends State<DeinePraxisScreen> {
         ),
       );
 
-  Widget _wochenBalken(List<({DateTime beginn, int minuten})> wochen) {
+  Widget _wochenBalken(List<PraxisWoche> wochen) {
     final hoechst =
         wochen.fold<int>(0, (m, w) => w.minuten > m ? w.minuten : m);
     return Semantics(

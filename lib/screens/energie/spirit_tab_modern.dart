@@ -1048,7 +1048,7 @@ class _SpiritTabModernState extends State<SpiritTabModern>
   List<String> _recentToolIds = [];
 
   // "Mein Spirit-Tag": stored place of the phone and today's transits.
-  ({double lat, double lng})? _ort;
+  GeoPunkt? _ort;
   String? _transitTag;
   EnergieProfile? _transitProfil;
   List<PersonalTransit> _transite = const [];

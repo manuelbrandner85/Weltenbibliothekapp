@@ -8,6 +8,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:weltenbibliothek/models/energie_profile.dart';
 import 'package:weltenbibliothek/screens/energie/calculators/archetype_calculator_screen.dart';
 import 'package:weltenbibliothek/screens/energie/calculators/gematria_calculator_screen.dart';
@@ -46,6 +47,15 @@ void main() {
       }),
     });
     await interAlsAsset();
+    // Saving mirrors to the account in the background: give it a client.
+    await Supabase.initialize(
+      url: 'https://example.invalid',
+      anonKey: 'test',
+      authOptions: const FlutterAuthClientOptions(
+        localStorage: EmptyLocalStorage(),
+        detectSessionInUri: false,
+      ),
+    );
   });
 
   Future<void> tab(WidgetTester t, String name) async {

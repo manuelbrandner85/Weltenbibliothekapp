@@ -97,14 +97,14 @@ class SpiritTag {
 
 /// Last place of the phone that the app has stored, without asking for it.
 /// Null if there is none.
-Future<({double lat, double lng})?> gespeicherterOrt() async {
+Future<GeoPunkt?> gespeicherterOrt() async {
   try {
     final raw = (await SharedPreferences.getInstance())
         .getString('device_location_cache_v1');
     if (raw == null) return null;
     final j = jsonDecode(raw);
     if (j is! Map || j['lat'] is! num || j['lng'] is! num) return null;
-    return (
+    return GeoPunkt(
       lat: (j['lat'] as num).toDouble(),
       lng: (j['lng'] as num).toDouble()
     );
@@ -252,4 +252,11 @@ SpiritTag spiritTag(
   }
 
   return SpiritTag(zeilen, '${saetze.join('. ')}.');
+}
+
+/// A place on earth.
+class GeoPunkt {
+  const GeoPunkt({required this.lat, required this.lng});
+  final double lat;
+  final double lng;
 }

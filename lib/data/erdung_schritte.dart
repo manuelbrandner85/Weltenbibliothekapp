@@ -35,7 +35,7 @@ class ErdungUebung {
 const erdungMindestSekunden = 15;
 
 /// The steps of [u] for [minuten], in seconds that add up exactly.
-List<({String titel, String text, int sekunden})> erdungSchritte(
+List<ErdungSchritt> erdungSchritte(
     ErdungUebung u, int minuten) {
   final gesamt = minuten * 60;
   final summe = u.phasen.fold<int>(0, (s, p) => s + p.anteil);
@@ -53,7 +53,8 @@ List<({String titel, String text, int sekunden})> erdungSchritte(
   sek[groesste] += gesamt - sek.fold<int>(0, (s, x) => s + x);
   return [
     for (var i = 0; i < u.phasen.length; i++)
-      (titel: u.phasen[i].titel, text: u.phasen[i].text, sekunden: sek[i]),
+      ErdungSchritt(
+          titel: u.phasen[i].titel, text: u.phasen[i].text, sekunden: sek[i]),
   ];
 }
 
@@ -377,3 +378,12 @@ const erdungUebungen = <ErdungUebung>[
     ],
   ),
 ];
+
+/// One timed step of a grounding exercise.
+class ErdungSchritt {
+  const ErdungSchritt(
+      {required this.titel, required this.text, required this.sekunden});
+  final String titel;
+  final String text;
+  final int sekunden;
+}
