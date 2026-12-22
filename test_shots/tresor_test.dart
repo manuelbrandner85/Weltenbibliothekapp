@@ -92,7 +92,8 @@ void main() {
     await interAlsAsset();
     tresorTonErlaubt = false;
     tresorBilderAusNetz = false;
-    for (final f in Directory('pages_extra/tresor').listSync()) {
+    for (final f
+        in Directory('pages_extra/tresor').listSync().whereType<File>()) {
       final name = f.uri.pathSegments.last.split('.').first;
       WBRemoteAsset.legeHin(tresorBild(name), File(f.path).readAsBytesSync());
     }
