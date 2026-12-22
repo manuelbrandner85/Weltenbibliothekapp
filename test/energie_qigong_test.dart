@@ -105,6 +105,10 @@ void main() {
     await _tipp(t, find.text('Tai Chi').last);
     await _tipp(t, find.text('10 Minuten'));
     await _tipp(t, find.text('Programm öffnen'));
+    // The mood question comes first now.
+    if (find.text('Überspringen').evaluate().isNotEmpty) {
+      await _tipp(t, find.text('Überspringen'));
+    }
     expect(find.text('Starten'), findsOneWidget);
   });
 }

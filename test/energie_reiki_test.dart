@@ -112,6 +112,10 @@ void main() {
   testWidgets('die Sitzung öffnet sich', (t) async {
     await _zeig(t, const ReikiScreen());
     await _tipp(t, find.text('Sitzung öffnen'));
+    // The mood question comes first now.
+    if (find.text('Überspringen').evaluate().isNotEmpty) {
+      await _tipp(t, find.text('Überspringen'));
+    }
     expect(find.text('24 Minuten'), findsOneWidget);
     expect(find.text('Starten'), findsOneWidget);
   });

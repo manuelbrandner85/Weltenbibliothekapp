@@ -270,6 +270,8 @@ void main() {
 
     testWidgets('Atemmeister', (tester) async {
       await _klein(tester, const BreathmasterScreen());
+      await tester.scrollUntilVisible(find.text('Gleichmäßig atmen'), 200,
+          scrollable: find.byType(Scrollable).first);
       expect(find.text('Gleichmäßig atmen'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
