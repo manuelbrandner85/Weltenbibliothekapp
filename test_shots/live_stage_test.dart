@@ -15,6 +15,7 @@ import 'package:weltenbibliothek/widgets/live/live_tools_panels.dart';
 import 'package:weltenbibliothek/widgets/live/live_whiteboard.dart';
 import 'package:weltenbibliothek/widgets/live/wb_call_avatar.dart';
 
+import 'seiten_bilder.dart';
 import 'werkstatt/shot.dart';
 
 const _names = [
@@ -66,7 +67,11 @@ Widget _panel(String world, IconData icon, String title, Widget child) =>
     );
 
 void main() {
-  setUpAll(werkstattSetUp);
+  setUpAll(() async {
+    await werkstattSetUp();
+    bilderOrdner();
+    seitenBilderHin(const ['energie/lichtkreis/erde_nacht.webp']);
+  });
 
   testWidgets('live circle stage', (tester) async {
     for (final world in ['vorhang', 'energie']) {

@@ -4,6 +4,7 @@
 import 'dart:math' as math;
 
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
+import 'package:weltenbibliothek/widgets/wb/wb_craft.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
 import '../../../widgets/wb/wb_world_home.dart';
@@ -126,9 +127,14 @@ class _PlanetenMusterScreenState extends State<PlanetenMusterScreen> {
         Semantics(
           image: true,
           label: 'Bahn des Planeten ${_p.name} um die Erde nach $jahre Jahren',
+          // Gold line on a photographed slate, as on an old drawing table.
           child: AspectRatio(
             aspectRatio: 1,
-            child: CustomPaint(painter: _MusterPainter(_p, _teil)),
+            child: WBBoard.slate(
+              child: CustomPaint(
+                  painter: _MusterPainter(_p, _teil),
+                  child: const SizedBox.expand()),
+            ),
           ),
         ),
         Slider(
