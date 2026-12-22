@@ -462,8 +462,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(titel,
-                  style: const TextStyle(
-                      color: Color(0xFFBB85FF), fontSize: 14)),
+                  style:
+                      const TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
               const SizedBox(height: 4),
               Text(name,
                   style: const TextStyle(
@@ -962,8 +962,8 @@ class _ArchetypeCalculatorScreenState extends State<ArchetypeCalculatorScreen>
           child: Text(
             '$a (${x['element']}) und $b (${y['element']}): '
             '${ArchetypeEngine.elementNaehe(x['element'], y['element'])}',
-            style: const TextStyle(
-                fontSize: 16, color: Colors.white, height: 1.4),
+            style:
+                const TextStyle(fontSize: 16, color: Colors.white, height: 1.4),
           ),
         );
     return Container(

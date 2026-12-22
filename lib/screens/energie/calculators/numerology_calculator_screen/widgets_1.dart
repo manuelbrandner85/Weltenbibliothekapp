@@ -680,8 +680,8 @@ extension _Widgets1 on _NumerologyCalculatorScreenState {
             accent: const Color(0xFF80FFE0),
           ),
           const SizedBox(height: 12),
-          _kosmosFuerDich(lp, kab['sephira'] as String,
-              tarot['card'] as String, planet['planet'] as String),
+          _kosmosFuerDich(lp, kab['sephira'] as String, tarot['card'] as String,
+              planet['planet'] as String),
         ],
       ),
     );

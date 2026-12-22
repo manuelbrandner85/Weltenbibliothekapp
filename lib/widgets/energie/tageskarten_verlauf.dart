@@ -151,7 +151,8 @@ class _TageskartenVerlaufState extends State<TageskartenVerlauf> {
         if (l.length > widget.hoechstens)
           TextButton(
             onPressed: () => setState(() => _alle = !_alle),
-            child: Text(_alle ? 'Weniger zeigen' : 'Alle ${l.length} Tage zeigen'),
+            child:
+                Text(_alle ? 'Weniger zeigen' : 'Alle ${l.length} Tage zeigen'),
           ),
       ],
     );

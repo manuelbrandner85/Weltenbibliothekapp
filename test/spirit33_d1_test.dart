@@ -25,15 +25,17 @@ void main() {
     test('Maya, Feng Shui and Human Design get their own themes', () {
       expect(themaFuerSystem('Maya und Baumkreis', 'Maya-Tag', '4 Ahau'),
           mayaThemen[mayaTage.indexOf('Ahau')]);
-      expect(themaFuerSystem('Maya und Baumkreis', 'Lange Zählung', '13.0.0'),
-          '');
+      expect(
+          themaFuerSystem('Maya und Baumkreis', 'Lange Zählung', '13.0.0'), '');
       expect(themaFuerSystem('Feng Shui', 'Jahresstern', '1'), sternThemen[0]);
       expect(themaFuerSystem('Feng Shui', 'Kua-Zahl', '8'), '');
       expect(themaFuerSystem('Human Design', 'Typ', 'Projektor'), 'Verbindung');
       expect(themaFuerSystem('Human Design', 'Typ', 'generator'), 'Kraft');
       expect(themaFuerSystem('Human Design', 'Profil', '1/3'), '');
-      expect(themaFuerSystem('Chinesisches Horoskop', 'Tagesmeister',
-          'Feuer (Yang)'), 'Ausdruck');
+      expect(
+          themaFuerSystem(
+              'Chinesisches Horoskop', 'Tagesmeister', 'Feuer (Yang)'),
+          'Ausdruck');
       expect(themaFuerSystem('Vedisches Horoskop', 'Lebensphase', 'Saturn'),
           'Aufbau');
       expect(themaFuerSystem('Ayurveda-Typ', 'Typ', 'Pitta'), 'Kraft');
@@ -181,8 +183,7 @@ void main() {
       final d = deutung('d3', 'generator', '2026-12-10T10:00:00Z');
       (d['result'] as Map)['birth_time_unknown'] = true;
       expect(hdKarteAusDeutung(d)!['birth_time'], isNull);
-      expect(hdKarteAusDeutung({'tool': 'human_design', 'result': {}}),
-          isNull);
+      expect(hdKarteAusDeutung({'tool': 'human_design', 'result': {}}), isNull);
     });
   });
 
@@ -251,8 +252,8 @@ void main() {
     test('one history from scans, daily values and journal', () {
       final v = chakraVerlaufAus(
         scans: [
-          chakraScanRoh([0.5, 0.6, 0.7, 0.8, 0.4, 0.6, 0.5],
-              DateTime(2026, 12, 3, 9)),
+          chakraScanRoh(
+              [0.5, 0.6, 0.7, 0.8, 0.4, 0.6, 0.5], DateTime(2026, 12, 3, 9)),
         ],
         tageswerte: [
           {
@@ -271,7 +272,9 @@ void main() {
           {'date': '2026-12-05T08:00:00.000', 'note': ''},
         ],
       );
-      expect([for (final e in v) e.quelle], [
+      expect([
+        for (final e in v) e.quelle
+      ], [
         ChakraQuelle.tagebuch,
         ChakraQuelle.scan,
         ChakraQuelle.tageswert,

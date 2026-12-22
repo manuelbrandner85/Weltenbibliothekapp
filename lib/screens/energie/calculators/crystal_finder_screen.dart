@@ -455,6 +455,7 @@ class _CrystalFinderScreenState extends State<CrystalFinderScreen> {
       return 'Passt genauso gut wie Platz ${top + 1}. Bei Gleichstand stehen '
           'die Steine nach dem Alphabet.';
     }
+
     return ListView(
       key: const ValueKey('result'),
       children: [

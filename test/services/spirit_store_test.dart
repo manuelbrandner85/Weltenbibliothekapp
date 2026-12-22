@@ -126,8 +126,7 @@ void main() {
     final rows = await s.rows();
     expect(SpiritStore.nurHier(rows.single), isTrue);
     await s.insert({'name': 'Konto'});
-    expect(
-        (await s.rows()).where(SpiritStore.nurHier).map((r) => r['name']),
+    expect((await s.rows()).where(SpiritStore.nurHier).map((r) => r['name']),
         ['Freund']);
   });
 

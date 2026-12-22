@@ -51,7 +51,8 @@ void main() {
         final falsch = ablenker(11, Random(seed), typischeFehler: const [2, 4]);
         expect(falsch, hasLength(3));
         expect(falsch, isNot(contains(11)));
-        expect(falsch.where((n) => n == 2 || n == 4).length, lessThanOrEqualTo(2));
+        expect(
+            falsch.where((n) => n == 2 || n == 4).length, lessThanOrEqualTo(2));
         expect(falsch.toSet(), hasLength(3));
       }
     });
@@ -101,13 +102,19 @@ void main() {
       final fragen = [
         for (final id in ['a', 'b', 'c'])
           QuizFrage(
-              id: id, frage: id, antworten: const ['1', '2'], richtig: 0, erklaerung: ''),
+              id: id,
+              frage: id,
+              antworten: const ['1', '2'],
+              richtig: 0,
+              erklaerung: ''),
       ];
       var falsch = merkeAntwort(<String>{}, 'c', false);
-      expect(wiederholungZuerst(fragen, falsch).map((f) => f.id), ['c', 'a', 'b']);
+      expect(
+          wiederholungZuerst(fragen, falsch).map((f) => f.id), ['c', 'a', 'b']);
       falsch = merkeAntwort(falsch, 'c', true);
       expect(falsch, isEmpty);
-      expect(wiederholungZuerst(fragen, falsch).map((f) => f.id), ['a', 'b', 'c']);
+      expect(
+          wiederholungZuerst(fragen, falsch).map((f) => f.id), ['a', 'b', 'c']);
     });
   });
 
@@ -122,7 +129,9 @@ void main() {
       // 9 + 9 + (2+0+0+8 = 10 → 1) = 19 → 10 → 1.
       expect(KabbalahEngine.sephiraNummer(DateTime(2008, 9, 9)), 1);
       final alle = <int>{};
-      for (var d = DateTime(1950); d.year < 2010; d = d.add(const Duration(days: 7))) {
+      for (var d = DateTime(1950);
+          d.year < 2010;
+          d = d.add(const Duration(days: 7))) {
         final n = KabbalahEngine.sephiraNummer(d);
         expect(n, inInclusiveRange(1, 10));
         alle.add(n);

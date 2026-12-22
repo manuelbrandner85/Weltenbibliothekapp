@@ -273,8 +273,8 @@ class SpiritErinnerungPlan {
     switch (a) {
       case ErinnerungsArt.transit:
       case ErinnerungsArt.biorhythmus:
-        final profil = (await StorageService().loadEnergieProfile())
-            ?.forCalculation;
+        final profil =
+            (await StorageService().loadEnergieProfile())?.forCalculation;
         return profil == null
             ? 'Dafür braucht die App dein Geburtsdatum. Trag es in deinem '
                 'Spirit-Profil ein.'
@@ -314,7 +314,9 @@ class SpiritErinnerungPlan {
         for (final t in liste) {
           final w = ErinnerungsTermine.amTag(t.strongest, 9, jetzt);
           if (w == null) continue;
-          out.add(ErinnerungsTermin(w, 'Heute steht dein Transit genau',
+          out.add(ErinnerungsTermin(
+              w,
+              'Heute steht dein Transit genau',
               // Notifications show on the lock screen: nothing personal.
               'Schau in deine Transite, was heute für dich gilt.'));
         }
@@ -348,12 +350,9 @@ class SpiritErinnerungPlan {
         return [
           for (final s in await SigillenBuch.alle())
             if (s.ruhtBis != null && s.ergebnis == null)
-              if (_sigillenZeit(s.ruhtBis!) case final w
-                  when w.isAfter(jetzt))
-                ErinnerungsTermin(
-                  w,
-                  'Deine Sigille hat genug geruht',
-                  'Schau nach, was aus deinem Wunsch geworden ist.'),
+              if (_sigillenZeit(s.ruhtBis!) case final w when w.isAfter(jetzt))
+                ErinnerungsTermin(w, 'Deine Sigille hat genug geruht',
+                    'Schau nach, was aus deinem Wunsch geworden ist.'),
         ];
       case ErinnerungsArt.binderune:
         final roh = (await SharedPreferences.getInstance())

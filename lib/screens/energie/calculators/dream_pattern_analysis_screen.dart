@@ -371,16 +371,16 @@ class _DreamPatternAnalysisScreenState
           ),
           if (!widget.eingebettet)
             if (openSpiritTool case final open?)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: TextButton(
-                style: TextButton.styleFrom(
-                    foregroundColor: const Color(0xFFBB85FF),
-                    minimumSize: const Size(0, 44)),
-                onPressed: () => open(context, 'Traumdeutung'),
-                child: const Text('Zur Traumdeutung'),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: TextButton(
+                  style: TextButton.styleFrom(
+                      foregroundColor: const Color(0xFFBB85FF),
+                      minimumSize: const Size(0, 44)),
+                  onPressed: () => open(context, 'Traumdeutung'),
+                  child: const Text('Zur Traumdeutung'),
+                ),
               ),
-            ),
         ]),
       ),
     );

@@ -112,8 +112,7 @@ List<Widget> jahresherrscherTeile(
           Text('Steht für ${text.thema}.', style: geburtText),
           Text(text.text, style: geburtText),
           if (andere != null && andere != planet)
-            OffenHinweis(
-                'Dein Aszendent liegt nah an einer Grenze. Stimmt die '
+            OffenHinweis('Dein Aszendent liegt nah an einer Grenze. Stimmt die '
                 'Geburtszeit nicht auf die Minute, kann es auch '
                 '${jahresherrscherNamen[andere]} sein.'),
         ],

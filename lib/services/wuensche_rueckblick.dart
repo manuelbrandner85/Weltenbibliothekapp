@@ -103,8 +103,7 @@ class RueckblickRegel {
   static WunschStand zuWunsch(RueckblickStand s, WunschStand alt) =>
       switch (s) {
         // A wish under way stays under way when it is still open.
-        RueckblickStand.offen =>
-          alt.laeuft ? alt : WunschStand.offen,
+        RueckblickStand.offen => alt.laeuft ? alt : WunschStand.offen,
         RueckblickStand.erfuellt => WunschStand.erfuellt,
         RueckblickStand.losgelassen => WunschStand.losgelassen,
       };
@@ -145,10 +144,11 @@ class WuenscheRueckblick {
           jsonEncode({for (final e in m.entries) e.key: e.value.name}));
 
   /// Bind runes whose week is over, the newest first.
-  static Future<List<BinderuneWoche>> binderunenVerlauf() async =>
-      savedEntries(await SharedPreferences.getInstance(),
-          binderuneVerlaufSchluessel, BinderuneWoche.fromJson)
-        ..sort((a, b) => b.start.compareTo(a.start));
+  static Future<List<BinderuneWoche>> binderunenVerlauf() async => savedEntries(
+      await SharedPreferences.getInstance(),
+      binderuneVerlaufSchluessel,
+      BinderuneWoche.fromJson)
+    ..sort((a, b) => b.start.compareTo(a.start));
 
   /// Keeps a finished week of a bind rune for the look back.
   static Future<bool> binderuneAblegen(BinderuneWoche w) async {
@@ -241,8 +241,7 @@ class WuenscheRueckblick {
         if (s == RueckblickStand.erfuellt) {
           for (final x in await SigillenBuch.alle()) {
             if (x.id == e.id && x.ergebnis == null) {
-              await SigillenBuch.sichere(
-                  x.mit(ergebnis: SigillenErgebnis.ja));
+              await SigillenBuch.sichere(x.mit(ergebnis: SigillenErgebnis.ja));
             }
           }
         }

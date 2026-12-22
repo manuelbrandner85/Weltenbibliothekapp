@@ -1000,11 +1000,13 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
               'Die Linien im Rad, hier als Liste. Ein Aspekt ist ein '
               'besonderer Winkel zwischen zwei Planeten. Tippe auf ein '
               'unterstrichenes Wort, dann erklären wir es.',
-              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.5)),
+              style:
+                  TextStyle(color: Colors.white70, fontSize: 14, height: 1.5)),
           if (list.isEmpty)
             const Padding(
               padding: EdgeInsets.only(top: 10),
-              child: Text('Zwischen deinen Planeten gibt es keinen der fünf '
+              child: Text(
+                  'Zwischen deinen Planeten gibt es keinen der fünf '
                   'großen Aspekte.',
                   style: TextStyle(color: Colors.white, fontSize: 15)),
             ),
@@ -1056,7 +1058,8 @@ class _BirthChart360ScreenState extends State<BirthChart360Screen>
                               erklaerung: orbisErklaerung,
                               style: const TextStyle(
                                   color: Colors.white70, fontSize: 14)),
-                          Text(' ${grad(a.orbis)}'
+                          Text(
+                              ' ${grad(a.orbis)}'
                               '${a.unsicher ? ' (ohne Geburtszeit unsicher)' : ''}',
                               style: const TextStyle(
                                   color: Colors.white70, fontSize: 14)),

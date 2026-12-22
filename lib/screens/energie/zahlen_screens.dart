@@ -197,8 +197,12 @@ List<NamenZeile> namenVergleichen(List<String> namen) {
   for (var i = 1; i < namen.length; i++) {
     final (titel, grund) =
         NumerologyEngine.compatibilityReason(zahlen[0], zahlen[i]);
-    zeilen.add(NamenZeile(namen[i], zahlen[i],
-        NumerologyEngine.compatibilityKind(zahlen[0], zahlen[i]), titel, grund));
+    zeilen.add(NamenZeile(
+        namen[i],
+        zahlen[i],
+        NumerologyEngine.compatibilityKind(zahlen[0], zahlen[i]),
+        titel,
+        grund));
   }
   return zeilen;
 }
@@ -326,8 +330,7 @@ class _NamenVergleichScreenState extends State<NamenVergleichScreen> {
                   'Außen, aus den übrigen Buchstaben',
                   _zahl(NumerologyEngine.calculatePersonalityNumber(
                       namen[i], ''))),
-              if (i > 0)
-                ZeichenZeile('Neben „$erster“', zeilen[i].titel),
+              if (i > 0) ZeichenZeile('Neben „$erster“', zeilen[i].titel),
             ]),
             if (i > 0) Text(zeilen[i].grund, style: geburtKlein),
           ],
@@ -337,7 +340,10 @@ class _NamenVergleichScreenState extends State<NamenVergleichScreen> {
             ? 'Alle Namen tragen die ${zahlen.first}. Nach der Zahlenlehre '
                 'klingen sie gleich. Entscheide nach deinem Gefühl.'
             : '$klaenge Neben „$erster“: '
-                '${[for (final z in zeilen.skip(1)) '„${z.name}“ ${_naeheWort(z.naehe)}'].join(', ')}. '
+                '${[
+                for (final z in zeilen.skip(1))
+                  '„${z.name}“ ${_naeheWort(z.naehe)}'
+              ].join(', ')}. '
                 'Keiner ist besser. Nimm den, der sich richtig anfühlt.',
         today: [
           for (final z in zeilen.skip(1))

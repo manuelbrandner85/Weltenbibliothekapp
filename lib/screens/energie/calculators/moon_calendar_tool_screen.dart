@@ -386,7 +386,8 @@ class _GardeningTab extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           SpiritForYou(
-            meaning: 'Heute ist nach Maria Thun ein ${thun.typ}: Der Mond steht '
+            meaning:
+                'Heute ist nach Maria Thun ein ${thun.typ}: Der Mond steht '
                 'vor dem Sternbild $sign. Dazu kommt die Mondphase: $phaseRec',
             today: trigon == null
                 ? 'Geh heute fünf Minuten zu einer Pflanze und schau, was sie '
@@ -569,7 +570,8 @@ class _WocheKarte extends StatelessWidget {
     final next = nextFourMoonPhases(from.toUtc()).entries.toList()
       ..sort((a, b) => a.value.compareTo(b.value));
     final days = [
-      for (var i = 1; i <= 7; i++) DateTime(now.year, now.month, now.day + i, 12),
+      for (var i = 1; i <= 7; i++)
+        DateTime(now.year, now.month, now.day + i, 12),
     ];
     const head = TextStyle(
         color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600);
@@ -621,7 +623,7 @@ class _WocheKarte extends StatelessWidget {
                 _icon(calculateMoonSnapshot(day.toUtc()).phaseKey),
                 calculateMoonSnapshot(day.toUtc()).phaseLabel,
                 '${_datum(day)} · Mond '
-                    '${imZeichen(calculateMoonSnapshot(day.toUtc()).moonSignIndex)}',
+                '${imZeichen(calculateMoonSnapshot(day.toUtc()).moonSignIndex)}',
                 calculateMoonSnapshot(day.toUtc()).illuminationPercent),
           const SizedBox(height: 12),
           const Text('Die nächsten Haupttermine', style: head),
@@ -648,9 +650,11 @@ class _PassendKarte extends StatelessWidget {
 
   String get _meditation {
     final p = snapshot.phaseAngle / 360;
-    if (p < 0.25) return 'Eine stille Meditation, in der du eine Absicht setzt.';
+    if (p < 0.25)
+      return 'Eine stille Meditation, in der du eine Absicht setzt.';
     if (p < 0.5) return 'Eine bewegte Meditation, etwa Gehen in Stille.';
-    if (p < 0.75) return 'Eine Dankbarkeitsmeditation für das, was schon da ist.';
+    if (p < 0.75)
+      return 'Eine Dankbarkeitsmeditation für das, was schon da ist.';
     return 'Eine Loslass-Meditation: Was darf jetzt gehen?';
   }
 
@@ -663,7 +667,8 @@ class _PassendKarte extends StatelessWidget {
 
   String get _kreativ {
     final p = snapshot.phaseAngle / 360;
-    if (p < 0.25) return 'Sammle Bilder und Wörter für das, was du dir wünschst.';
+    if (p < 0.25)
+      return 'Sammle Bilder und Wörter für das, was du dir wünschst.';
     if (p < 0.5) return 'Fang etwas an und mach eine Idee sichtbar.';
     if (p < 0.75) return 'Zeig jemandem, was du gemacht hast.';
     return 'Schau auf alte Werke zurück: Was hat dich damals bewegt?';

@@ -44,7 +44,8 @@ class _ErinnerungenScreenState extends State<ErinnerungenScreen> {
 
   Future<void> _lade({bool planen = false}) async {
     try {
-      final hinweis = planen ? await SpiritErinnerungPlan.planeAlle() : _hinweis;
+      final hinweis =
+          planen ? await SpiritErinnerungPlan.planeAlle() : _hinweis;
       final an = await SpiritErinnerungPlan.gewaehlt();
       final zeiten = await SpiritErinnerungPlan.zeiten();
       final vorhabenName = await SpiritErinnerungPlan.vorhabenName();
@@ -282,9 +283,8 @@ class _ErinnerungenScreenState extends State<ErinnerungenScreen> {
                       Text(_nichts(a), style: geburtKlein),
                     if (a.mitUhrzeit)
                       TextButton.icon(
-                        onPressed: arbeitet
-                            ? null
-                            : () => unawaited(_uhrzeit(a)),
+                        onPressed:
+                            arbeitet ? null : () => unawaited(_uhrzeit(a)),
                         icon: const Icon(Icons.schedule, size: 18),
                         label: Text('Uhrzeit: '
                             '${_uhr(_zeiten[a] ?? a.vorgabeMinuten)} Uhr'),

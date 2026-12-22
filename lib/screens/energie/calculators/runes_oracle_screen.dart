@@ -908,8 +908,7 @@ class _RunesOracleScreenState extends State<RunesOracleScreen>
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: FilledButton(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => BindRuneScreen(
-                    startNamen: [
+                builder: (_) => BindRuneScreen(startNamen: [
                       for (final i in _bindSelection) _drawn[i].rune.name
                     ]))),
             child: const Text('In der Binderune weitermachen: tragen, '

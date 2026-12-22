@@ -39,8 +39,7 @@ const atemWerkzeuge = [
       'Wim-Hof-Atmung',
       'Viele tiefe Atemzüge, dann eine lange Pause. Macht eher wach, mit '
           'Rundenzähler.'),
-  AtemWerkzeug(
-      'Atemmeditation',
+  AtemWerkzeug('Atemmeditation',
       'Den Atem nur beobachten, nicht lenken. Eine stille Meditation mit Gong.',
       kachel: 'Meditation'),
 ];
@@ -54,8 +53,8 @@ class AtemWegweiser extends StatelessWidget {
   void _oeffnen(BuildContext context, AtemWerkzeug w) {
     final kachel = w.kachel;
     if (kachel == null) {
-      Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (_) => const WimHofScreen()));
+      Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const WimHofScreen()));
       return;
     }
     openSpiritTool?.call(context, kachel);

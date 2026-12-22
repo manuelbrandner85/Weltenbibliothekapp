@@ -12,7 +12,8 @@ import 'package:weltenbibliothek/services/mantra_serie.dart';
 import 'package:weltenbibliothek/services/spirit_praxis.dart';
 import 'package:weltenbibliothek/widgets/spirit/uebung_player.dart';
 
-PraxisEintrag _e(DateTime wann, {int min = 10, int? v, int? n, String w = 'Meditation'}) =>
+PraxisEintrag _e(DateTime wann,
+        {int min = 10, int? v, int? n, String w = 'Meditation'}) =>
     PraxisEintrag(werkzeug: w, wann: wann, minuten: min, vorher: v, nachher: n);
 
 void main() {
@@ -68,14 +69,20 @@ void main() {
       expect(zurueck.werkzeug, 'Meditation');
       expect(zurueck.aenderung, 3);
       expect(PraxisEintrag.fromJson({'w': '', 't': 'x'}), isNull);
-      expect(PraxisEintrag.fromJson({'w': 'A', 't': jetzt.toIso8601String(), 'v': 9})!.vorher,
+      expect(
+          PraxisEintrag.fromJson(
+                  {'w': 'A', 't': jetzt.toIso8601String(), 'v': 9})!
+              .vorher,
           isNull);
     });
 
     test('Speichern und Lesen', () async {
       SharedPreferences.setMockInitialValues({});
       await SpiritPraxis.eintragen(
-          werkzeug: 'Atemmeister', minuten: 6, stimmungVorher: 2, stimmungNachher: 4);
+          werkzeug: 'Atemmeister',
+          minuten: 6,
+          stimmungVorher: 2,
+          stimmungNachher: 4);
       await SpiritPraxis.eintragen(werkzeug: ' ', minuten: 3);
       final alle = await SpiritPraxis.alle();
       expect(alle.length, 2);
@@ -165,8 +172,8 @@ void main() {
         final schritte = erdungSchritte(u, m);
         expect(schritte.fold<int>(0, (a, x) => a + x.sekunden), m * 60,
             reason: '$m Minuten');
-        expect(schritte.every((x) => x.sekunden >= erdungMindestSekunden),
-            isTrue);
+        expect(
+            schritte.every((x) => x.sekunden >= erdungMindestSekunden), isTrue);
         expect(schritte.length, u.phasen.length);
       }
     });
@@ -185,7 +192,13 @@ void main() {
 
   group('Meditation und Atem', () {
     test('Schrittzeiten: kurzer Anfang und Schluss, Summe stimmt', () {
-      for (final (gesamt, n) in [(300, 4), (600, 7), (1200, 4), (3600, 7), (180, 2)]) {
+      for (final (gesamt, n) in [
+        (300, 4),
+        (600, 7),
+        (1200, 4),
+        (3600, 7),
+        (180, 2)
+      ]) {
         final z = meditationsSchrittZeiten(gesamt, n);
         expect(z.length, n);
         expect(z.fold<int>(0, (a, b) => a + b), gesamt);
@@ -198,9 +211,11 @@ void main() {
 
     test('Eigene Absicht steht in den Schritten', () {
       final s = persoenlicheSchritte('Ich bin ruhig', '4-7-8');
-      expect(s.where((x) => x.contains('Ich bin ruhig')).length, greaterThan(1));
+      expect(
+          s.where((x) => x.contains('Ich bin ruhig')).length, greaterThan(1));
       expect(s.any((x) => x.contains('4 Sekunden ein')), isTrue);
-      expect(persoenlicheSchritte('', '4-4-8').any((x) => x.contains('„')), isFalse);
+      expect(persoenlicheSchritte('', '4-4-8').any((x) => x.contains('„')),
+          isFalse);
     });
 
     test('CO2- und O2-Tabelle aus der Bestzeit', () {
@@ -213,7 +228,8 @@ void main() {
       expect(o2.every((r) => r.atmen == 120), isTrue);
       expect(o2.first.halten, 40);
       expect(o2.last.halten, 80);
-      expect(tabellenDauer(co2), co2.fold<int>(0, (a, r) => a + r.atmen + r.halten));
+      expect(tabellenDauer(co2),
+          co2.fold<int>(0, (a, r) => a + r.atmen + r.halten));
     });
 
     test('Wim-Hof-Runden halten JSON aus', () {
@@ -234,7 +250,8 @@ void main() {
       expect(texte.toSet().length, texte.length);
     });
 
-    test('die Texte der alten Bibliothek bleiben, damit die Zähler bleiben', () {
+    test('die Texte der alten Bibliothek bleiben, damit die Zähler bleiben',
+        () {
       final texte = mantraLibrary.map((m) => m.bibliothek).toSet();
       for (final alt in [
         'OM',
@@ -291,7 +308,12 @@ void main() {
       expect(chakren.length, 7);
       expect(chakren.first.chakra, startsWith('Wurzelchakra'));
       expect(FrequencyPreset.searchByKeyword('wurzel').length, 1);
-      for (final id in ['planet_earth', 'solfeggio_174', 'binaural_beta', 'binaural_theta']) {
+      for (final id in [
+        'planet_earth',
+        'solfeggio_174',
+        'binaural_beta',
+        'binaural_theta'
+      ]) {
         expect(FrequencyPreset.getById(id), isNotNull, reason: id);
       }
     });

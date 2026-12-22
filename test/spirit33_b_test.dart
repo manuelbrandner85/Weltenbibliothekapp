@@ -99,7 +99,9 @@ void main() {
 
     test('found with orb, closest first', () {
       final list = geburtsAspekte(planeten);
-      expect([for (final a in list) a.art.name], [
+      expect([
+        for (final a in list) a.art.name
+      ], [
         'Opposition',
         'Trigon',
         'Quadrat',
@@ -108,7 +110,9 @@ void main() {
       ]);
       expect(list.first.orbis, closeTo(1, 1e-9));
       expect(list.first.titel, 'Sonne – Opposition – Venus');
-      expect([for (final a in list) a.orbis], [
+      expect([
+        for (final a in list) a.orbis
+      ], [
         closeTo(1, 1e-9),
         closeTo(2, 1e-9),
         closeTo(2.5, 1e-9),
@@ -133,7 +137,8 @@ void main() {
     test('meaning is plain German', () {
       final quadrat = geburtsAspekte(planeten)
           .firstWhere((a) => a.a == 'sun' && a.b == 'mars');
-      expect(quadrat.bedeutung,
+      expect(
+          quadrat.bedeutung,
           'Zwischen deinem Wesenskern und deinem Mut und deiner Tatkraft '
           'gibt es Reibung. Daraus kann Antrieb werden.');
     });
@@ -171,8 +176,8 @@ void main() {
       tester.view.physicalSize = const Size(360, 9000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-          MaterialApp(theme: ThemeData.dark(), home: screen));
+      await tester
+          .pumpWidget(MaterialApp(theme: ThemeData.dark(), home: screen));
       await tester.pump(const Duration(milliseconds: 500));
       expect(tester.takeException(), isNull);
     }
@@ -181,8 +186,10 @@ void main() {
 
     testWidgets('without time: no house of the sun, the reason is named',
         (tester) async {
-      await show(tester,
-          JahreshoroskopScreen(daten: _person(DateTime(2000, 2, 4)), jetzt: now));
+      await show(
+          tester,
+          JahreshoroskopScreen(
+              daten: _person(DateTime(2000, 2, 4)), jetzt: now));
       expect(has('Darum nennen wir dafür kein Haus'), findsOneWidget);
       expect(has('Hier scheint dein Jahr'), findsNothing);
     });

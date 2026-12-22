@@ -142,8 +142,11 @@ class _WuenscheRueckblickScreenState extends State<WuenscheRueckblickScreen> {
           else
             for (final e in sichtbar) _karte(e),
           const WissenTitel('Zu den Werkzeugen'),
-          _werkzeug('Neumond-Wünsche', 'Wünsche aufschreiben und am Vollmond '
-              'zurückschauen', () => _oeffne(const NeumondWuenscheScreen())),
+          _werkzeug(
+              'Neumond-Wünsche',
+              'Wünsche aufschreiben und am Vollmond '
+                  'zurückschauen',
+              () => _oeffne(const NeumondWuenscheScreen())),
           _werkzeug('Sigillen', 'Einen Wunsch in ein Zeichen verwandeln',
               () => _oeffne(const SigillenScreen())),
           _werkzeug('Binderune', 'Zwei oder drei Runen eine Woche lang tragen',
@@ -161,7 +164,8 @@ class _WuenscheRueckblickScreenState extends State<WuenscheRueckblickScreen> {
                 ? 'Nimm dir einen offenen Wunsch und schreib einen kleinen '
                     'Schritt auf, den du heute dafür tun kannst.'
                 : 'Schreib heute einen neuen Wunsch auf, klein und konkret.',
-            question: 'Welcher Wunsch hat sich anders erfüllt, als du dachtest?',
+            question:
+                'Welcher Wunsch hat sich anders erfüllt, als du dachtest?',
             source: 'Wünsche-Rückblick',
           ),
         ],

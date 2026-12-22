@@ -609,8 +609,7 @@ class _JourneyTimerScreenState extends State<_JourneyTimerScreen> {
       ];
 
   List<Widget> _donePart() {
-    final words =
-        reiseWorte(journeyWords[_worldKey]!, frage: widget.intention);
+    final words = reiseWorte(journeyWords[_worldKey]!, frage: widget.intention);
     return [
       const Text(
         'Du bist zurück. Atme tief und beweg deine Finger und Zehen.',
@@ -2036,8 +2035,7 @@ class _GuideDetailSheet extends StatelessWidget {
                       _starteGefuehrteReise(Navigator.of(context), guide),
                   icon: const Icon(Icons.play_arrow_rounded),
                   label: const Text('Diese Reise starten'),
-                  style: FilledButton.styleFrom(
-                      minimumSize: const Size(0, 48)),
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
                 ),
                 if (intentions.isNotEmpty) ...[
                   const SizedBox(height: 16),

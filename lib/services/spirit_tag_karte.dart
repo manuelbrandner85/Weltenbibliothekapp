@@ -104,7 +104,10 @@ Future<({double lat, double lng})?> gespeicherterOrt() async {
     if (raw == null) return null;
     final j = jsonDecode(raw);
     if (j is! Map || j['lat'] is! num || j['lng'] is! num) return null;
-    return (lat: (j['lat'] as num).toDouble(), lng: (j['lng'] as num).toDouble());
+    return (
+      lat: (j['lat'] as num).toDouble(),
+      lng: (j['lng'] as num).toDouble()
+    );
   } catch (_) {
     return null;
   }
@@ -217,9 +220,9 @@ SpiritTag spiritTag(
     zeilen.add(SpiritTagZeile(
       emoji: '💗',
       label: 'Biorhythmus heute',
-      text: [for (final e in bio.entries) '${e.key} ${e.value.wort}']
-              .join(', ') +
-          '.',
+      text:
+          [for (final e in bio.entries) '${e.key} ${e.value.wort}'].join(', ') +
+              '.',
       tool: 'Biorhythmus',
     ));
     final b = _bioSatz(bio);

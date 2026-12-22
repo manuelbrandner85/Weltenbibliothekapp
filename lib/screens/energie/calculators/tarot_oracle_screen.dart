@@ -60,6 +60,7 @@ class _TarotOracleScreenState extends State<TarotOracleScreen>
   static const String _kvKey = 'tarot_history_v1';
 
   _Phase _phase = _Phase.pickSpread;
+
   /// The card of the day has its own tool, see TarotDailyDrawScreen.
   _Spread _spread = _spreads[1];
   String _question = '';

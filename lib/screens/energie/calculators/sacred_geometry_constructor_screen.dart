@@ -408,26 +408,25 @@ class _SacredGeometryConstructorScreenState
   List<Widget> _actions() {
     final info = _stages[_stage];
     return [
-          IconButton(
-            icon: const Icon(Icons.share_rounded, color: Colors.white),
-            tooltip: 'Bild speichern oder teilen',
-            onPressed: () => shareShape(context, _picture, info.name),
-          ),
-          IconButton(
-            icon: const Icon(Icons.info_outline_rounded, color: Colors.white),
-            tooltip: 'Bedeutung',
-            onPressed: _showInfo,
-          ),
-          IconButton(
-            icon: Icon(
-                _isMeditation
-                    ? Icons.self_improvement_rounded
-                    : Icons.brightness_4_rounded,
-                color: _gold),
-            tooltip:
-                _isMeditation ? 'Konstruktion zeigen' : 'Meditations-Modus',
-            onPressed: _toggleMeditation,
-          ),
+      IconButton(
+        icon: const Icon(Icons.share_rounded, color: Colors.white),
+        tooltip: 'Bild speichern oder teilen',
+        onPressed: () => shareShape(context, _picture, info.name),
+      ),
+      IconButton(
+        icon: const Icon(Icons.info_outline_rounded, color: Colors.white),
+        tooltip: 'Bedeutung',
+        onPressed: _showInfo,
+      ),
+      IconButton(
+        icon: Icon(
+            _isMeditation
+                ? Icons.self_improvement_rounded
+                : Icons.brightness_4_rounded,
+            color: _gold),
+        tooltip: _isMeditation ? 'Konstruktion zeigen' : 'Meditations-Modus',
+        onPressed: _toggleMeditation,
+      ),
     ];
   }
 
@@ -730,8 +729,8 @@ class _SacredGeometryConstructorScreenState
                                     foregroundColor: Colors.white70,
                                     minimumSize: const Size(0, 44)),
                                 onPressed: () => _restore(last),
-                                icon: const Icon(Icons.history_rounded,
-                                    size: 18),
+                                icon:
+                                    const Icon(Icons.history_rounded, size: 18),
                                 label: Text(
                                     'Gespeicherte Form laden: '
                                     '${last.result['stage_name'] ?? 'Form'}',

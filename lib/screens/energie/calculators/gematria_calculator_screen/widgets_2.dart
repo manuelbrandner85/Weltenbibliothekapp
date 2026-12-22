@@ -840,9 +840,8 @@ extension _Widgets2 on _GematriaCalculatorScreenState {
       ((entry['textValue'] ?? entry['totalVibration']) as num? ?? 0).toInt();
 
   Widget _journalForYou() {
-    final value = _journalEntries.isEmpty
-        ? 0
-        : _eintragWert(_journalEntries.first);
+    final value =
+        _journalEntries.isEmpty ? 0 : _eintragWert(_journalEntries.first);
     final number = value > 0
         ? _digit(value)
         : spiritDayNumber(_profile, DateTime.now()) ?? _digit(_personalYear);

@@ -123,7 +123,8 @@ JahresSternVergleich jahresSternVergleich(int deinStern, DateTime jetztUtc) {
 // ── Vedic periods ──────────────────────────────────────────────────────────
 
 class NaechstePhase {
-  const NaechstePhase(this.jetzt, this.naechste, this.teilJetzt, this.teilNaechste);
+  const NaechstePhase(
+      this.jetzt, this.naechste, this.teilJetzt, this.teilNaechste);
 
   /// Main period now and the next one, null after 120 years.
   final Lebensphase? jetzt;

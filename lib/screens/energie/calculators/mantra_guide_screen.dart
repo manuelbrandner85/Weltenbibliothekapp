@@ -469,7 +469,10 @@ class _JourneyTabState extends State<_JourneyTab> {
     final start = await MantraSerie.start();
     if (!mounted) return;
     setState(() {
-      _done = {for (final r in raw) if (int.tryParse(r) case final d?) d};
+      _done = {
+        for (final r in raw)
+          if (int.tryParse(r) case final d?) d
+      };
       _start = start;
       _loading = false;
     });

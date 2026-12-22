@@ -207,7 +207,8 @@ class _HerzatemScreenState extends State<HerzatemScreen>
     });
     final alle = await HerzatemSpeicher.dazu(e);
     if (_geatmet > 0) {
-      await SpiritPraxis.eintragen(werkzeug: 'Atem und Herz', minuten: _geatmet);
+      await SpiritPraxis.eintragen(
+          werkzeug: 'Atem und Herz', minuten: _geatmet);
     }
     if (mounted) setState(() => _verlauf = alle);
   }

@@ -332,156 +332,166 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
             children: tabelle != null
                 ? _tabellenSeite(tabelle)
                 : [
-              const AtemWegweiser(aktuell: 'Atem anhalten'),
-              const SizedBox(height: 16),
-              WBTabs(
-                world: WBWorld.energie,
-                labels: const ['Frei', 'CO2-Tabelle', 'O2-Tabelle'],
-                selected: _art,
-                onSelected: _running ? (_) {} : (i) => setState(() => _art = i),
-              ),
-              const SizedBox(height: 16),
-              if (_art != 0) ..._tabellenAuswahl() else ...[
-              const Text(
-                'Tief einatmen, dann tippen zum Starten. Erneut tippen, '
-                'sobald du Luft holen musst.',
-                style:
-                    TextStyle(color: Colors.white70, fontSize: 14, height: 1.5),
-              ),
-              const SizedBox(height: 24),
-              GestureDetector(
-                onTap: _toggle,
-                child: Center(
-                    child: WBStoneBall(
-                  size: 230,
-                  color:
-                      _running ? _cyan : Color.lerp(_cyan, Colors.black, 0.45)!,
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          _fmtLive(_elapsedMs),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 48,
-                            fontWeight: FontWeight.w200,
-                            fontFeatures: [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          _running
-                              ? 'TIPPEN ZUM STOPPEN'
-                              : 'TIPPEN ZUM STARTEN',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.95),
-                            fontSize: 14,
-                            letterSpacing: 0,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                )),
-              ),
-              const SizedBox(height: 28),
-              Row(
-                children: [
-                  Expanded(
-                    child: _statCard(
-                      'Bestzeit',
-                      _bestSeconds > 0 ? _fmt(_bestSeconds) : '--',
-                      Icons.emoji_events_outlined,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _statCard(
-                      'Durchschnitt',
-                      _avgSeconds > 0 ? _fmt(_avgSeconds) : '--',
-                      Icons.timeline_rounded,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _statCard(
-                      'Sessions',
-                      '${_records.length}',
-                      Icons.repeat_rounded,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              if (_loaded && _records.isNotEmpty) ...[
-                const Text('Verlauf',
-                    style: TextStyle(
-                        color: Colors.white54,
-                        fontSize: 14,
-                        letterSpacing: 0,
-                        fontWeight: FontWeight.bold)),
-                const SizedBox(height: 10),
-                for (final r in _records.take(20))
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 6),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 10),
-                    decoration: WBBoxDecoration(
+                    const AtemWegweiser(aktuell: 'Atem anhalten'),
+                    const SizedBox(height: 16),
+                    WBTabs(
                       world: WBWorld.energie,
-                      color: _surface,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: _cyan.withValues(alpha: 0.15)),
+                      labels: const ['Frei', 'CO2-Tabelle', 'O2-Tabelle'],
+                      selected: _art,
+                      onSelected:
+                          _running ? (_) {} : (i) => setState(() => _art = i),
                     ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          r.seconds == _bestSeconds
-                              ? Icons.emoji_events
-                              : Icons.air_rounded,
-                          size: 16,
-                          color: r.seconds == _bestSeconds
-                              ? const Color(0xFFFFD700)
-                              : _cyan,
-                        ),
-                        const SizedBox(width: 10),
-                        Text(_fmt(r.seconds),
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600)),
-                        const Spacer(),
-                        Text(_relTime(r.timestamp),
-                            style: const TextStyle(
-                                color: Colors.white60, fontSize: 14)),
+                    const SizedBox(height: 16),
+                    if (_art != 0)
+                      ..._tabellenAuswahl()
+                    else ...[
+                      const Text(
+                        'Tief einatmen, dann tippen zum Starten. Erneut tippen, '
+                        'sobald du Luft holen musst.',
+                        style: TextStyle(
+                            color: Colors.white70, fontSize: 14, height: 1.5),
+                      ),
+                      const SizedBox(height: 24),
+                      GestureDetector(
+                        onTap: _toggle,
+                        child: Center(
+                            child: WBStoneBall(
+                          size: 230,
+                          color: _running
+                              ? _cyan
+                              : Color.lerp(_cyan, Colors.black, 0.45)!,
+                          child: Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  _fmtLive(_elapsedMs),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 48,
+                                    fontWeight: FontWeight.w200,
+                                    fontFeatures: [
+                                      FontFeature.tabularFigures()
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  _running
+                                      ? 'TIPPEN ZUM STOPPEN'
+                                      : 'TIPPEN ZUM STARTEN',
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.95),
+                                    fontSize: 14,
+                                    letterSpacing: 0,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )),
+                      ),
+                      const SizedBox(height: 28),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _statCard(
+                              'Bestzeit',
+                              _bestSeconds > 0 ? _fmt(_bestSeconds) : '--',
+                              Icons.emoji_events_outlined,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _statCard(
+                              'Durchschnitt',
+                              _avgSeconds > 0 ? _fmt(_avgSeconds) : '--',
+                              Icons.timeline_rounded,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _statCard(
+                              'Sessions',
+                              '${_records.length}',
+                              Icons.repeat_rounded,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      if (_loaded && _records.isNotEmpty) ...[
+                        const Text('Verlauf',
+                            style: TextStyle(
+                                color: Colors.white54,
+                                fontSize: 14,
+                                letterSpacing: 0,
+                                fontWeight: FontWeight.bold)),
+                        const SizedBox(height: 10),
+                        for (final r in _records.take(20))
+                          Container(
+                            margin: const EdgeInsets.only(bottom: 6),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 10),
+                            decoration: WBBoxDecoration(
+                              world: WBWorld.energie,
+                              color: _surface,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                  color: _cyan.withValues(alpha: 0.15)),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  r.seconds == _bestSeconds
+                                      ? Icons.emoji_events
+                                      : Icons.air_rounded,
+                                  size: 16,
+                                  color: r.seconds == _bestSeconds
+                                      ? const Color(0xFFFFD700)
+                                      : _cyan,
+                                ),
+                                const SizedBox(width: 10),
+                                Text(_fmt(r.seconds),
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600)),
+                                const Spacer(),
+                                Text(_relTime(r.timestamp),
+                                    style: const TextStyle(
+                                        color: Colors.white60, fontSize: 14)),
+                              ],
+                            ),
+                          ),
                       ],
+                      if (_loaded && _records.isNotEmpty && !_running) ...[
+                        const SizedBox(height: 16),
+                        _freiFuerDich(),
+                      ],
+                    ],
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: WBBoxDecoration(
+                        world: WBWorld.energie,
+                        color: const Color(0xFFFFB300).withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                            color:
+                                const Color(0xFFFFB300).withValues(alpha: 0.3)),
+                      ),
+                      child: const Text(
+                        'Sicherheit: niemals im oder am Wasser üben. Bei '
+                        'Schwindel sofort normal weiteratmen. Kein Hyperventilieren.',
+                        style: TextStyle(
+                            color: Color(0xFFFFD08A),
+                            fontSize: 14,
+                            height: 1.5),
+                      ),
                     ),
-                  ),
-              ],
-              if (_loaded && _records.isNotEmpty && !_running) ...[
-                const SizedBox(height: 16),
-                _freiFuerDich(),
-              ],
-              ],
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color: const Color(0xFFFFB300).withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                      color: const Color(0xFFFFB300).withValues(alpha: 0.3)),
-                ),
-                child: const Text(
-                  'Sicherheit: niemals im oder am Wasser üben. Bei '
-                  'Schwindel sofort normal weiteratmen. Kein Hyperventilieren.',
-                  style: TextStyle(
-                      color: Color(0xFFFFD08A), fontSize: 14, height: 1.5),
-                ),
-              ),
-            ],
+                  ],
           ),
         ),
       ),
@@ -606,7 +616,8 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
               Border.all(color: const Color(0xFFFFB300).withValues(alpha: 0.3)),
         ),
         child: const Text(_sicher,
-            style: TextStyle(color: Color(0xFFFFD08A), fontSize: 14, height: 1.5)),
+            style:
+                TextStyle(color: Color(0xFFFFD08A), fontSize: 14, height: 1.5)),
       ),
       const SizedBox(height: 12),
       ElevatedButton.icon(
@@ -630,7 +641,9 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
       return [
         const Text('Tabelle geschafft',
             style: TextStyle(
-                color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600)),
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         Text(
             '$_geschafft von ${t.length} Runden ganz gehalten. Eine kürzere '
@@ -638,7 +651,8 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
             style: text),
         if (v != null && n != null) ...[
           const SizedBox(height: 6),
-          Text('Stimmung vorher: ${stimmungName(v)}. Jetzt: ${stimmungName(n)}.',
+          Text(
+              'Stimmung vorher: ${stimmungName(v)}. Jetzt: ${stimmungName(n)}.',
               style: text),
         ],
         const SizedBox(height: 16),
@@ -718,7 +732,8 @@ class _BreathHoldTimerScreenState extends State<BreathHoldTimerScreen> {
       ),
       const SizedBox(height: 12),
       const Text(_sicher,
-          style: TextStyle(color: Color(0xFFFFD08A), fontSize: 14, height: 1.5)),
+          style:
+              TextStyle(color: Color(0xFFFFD08A), fontSize: 14, height: 1.5)),
     ];
   }
 

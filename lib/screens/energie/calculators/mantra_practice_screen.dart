@@ -790,7 +790,8 @@ class _MantraPracticeScreenState extends State<MantraPracticeScreen>
           const Text(
               'Sprich die Silbe, die gerade leuchtet. Jede ganze Runde zählt '
               'auf der Mala.',
-              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4)),
+              style:
+                  TextStyle(color: Colors.white70, fontSize: 14, height: 1.4)),
           const SizedBox(height: 12),
           Semantics(
             label: an && _silbe >= 0 && _silbe < silben.length

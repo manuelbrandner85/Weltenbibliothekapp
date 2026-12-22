@@ -93,8 +93,8 @@ void main() {
       expect(bioStand(12, 23), BioStand.wechsel);
       expect(bioStand(17, 23), BioStand.tief);
       expect(bioStand(23, 23), BioStand.wechsel);
-      expect(tageSeitGeburt(DateTime(2026, 1, 1), DateTime(2026, 1, 11, 23)),
-          10);
+      expect(
+          tageSeitGeburt(DateTime(2026, 1, 1), DateTime(2026, 1, 11, 23)), 10);
     });
 
     test('without a birth date: moon, hour and card', () {
@@ -119,8 +119,9 @@ void main() {
       final karte = tag.zeilen.firstWhere((z) => z.label == 'Tageskarte');
       expect(karte.text, 'Der Magier');
       expect(karte.knopf, isNull);
-      expect(tag.zeilen.firstWhere((z) => z.label == 'Planetenstunde jetzt')
-          .text, isNot(contains('Mitte Deutschlands')));
+      expect(
+          tag.zeilen.firstWhere((z) => z.label == 'Planetenstunde jetzt').text,
+          isNot(contains('Mitte Deutschlands')));
       expect(tag.satz, contains('Deine Tageszahl'));
     });
 
@@ -132,10 +133,13 @@ void main() {
           expect(kSpiritToolInfo, contains(z.tool), reason: z.tool);
           expect(z.text.length, greaterThan(5));
         }
-        final bio = tag.zeilen.firstWhere((z) => z.label == 'Biorhythmus heute');
-        expect(bio.text, matches(RegExp(
-            r'^Körper (hoch|tief|Wechseltag), Gefühl (hoch|tief|Wechseltag), '
-            r'Geist (hoch|tief|Wechseltag)\.$')));
+        final bio =
+            tag.zeilen.firstWhere((z) => z.label == 'Biorhythmus heute');
+        expect(
+            bio.text,
+            matches(RegExp(
+                r'^Körper (hoch|tief|Wechseltag), Gefühl (hoch|tief|Wechseltag), '
+                r'Geist (hoch|tief|Wechseltag)\.$')));
         expect(tag.satz, endsWith('.'));
         expect(tag.satz, isNot(contains('..')));
       }
@@ -152,8 +156,8 @@ void main() {
 
     test('filters by tool and words, newest first', () {
       expect(spiritDiaryFilter(all).map((e) => e.id), ['b', 'c', 'a', 'd']);
-      expect(spiritDiaryFilter(all, tool: 'Traum').map((e) => e.id),
-          ['c', 'a']);
+      expect(
+          spiritDiaryFilter(all, tool: 'Traum').map((e) => e.id), ['c', 'a']);
       expect(spiritDiaryFilter(all, query: 'meer haus').single.id, 'c');
       expect(spiritDiaryFilter(all, tool: 'Tarot', query: 'fluss'), isEmpty);
     });
@@ -229,7 +233,8 @@ void main() {
       }
       // Nothing was written back.
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('zeichen_alltag_v1'), contains('Eine weiße Feder'));
+      expect(
+          prefs.getString('zeichen_alltag_v1'), contains('Eine weiße Feder'));
     });
 
     test('a journal entry the tool also wrote into the diary shows once', () {
@@ -238,11 +243,12 @@ void main() {
         _e('n', at.add(const Duration(seconds: 2)), 'Gematria',
             'Gematria-Tagebuch, Buchstabenwert 57\n😊 Heute war ein guter Tag'),
       ];
-      expect(isCopyInDiary('Heute war ein guter Tag\nStimmung: Freude', at, own),
+      expect(
+          isCopyInDiary('Heute war ein guter Tag\nStimmung: Freude', at, own),
           isTrue);
       expect(
-          isCopyInDiary('Heute war ein guter Tag',
-              at.add(const Duration(hours: 2)), own),
+          isCopyInDiary(
+              'Heute war ein guter Tag', at.add(const Duration(hours: 2)), own),
           isFalse);
       expect(isCopyInDiary('Etwas anderes', at, own), isFalse);
     });

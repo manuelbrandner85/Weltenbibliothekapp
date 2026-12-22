@@ -87,9 +87,11 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
         world: WBWorld.energie,
         actions: [
           IconButton(
-            icon: Icon(_lernen ? Icons.menu_book_outlined : Icons.school_outlined,
+            icon: Icon(
+                _lernen ? Icons.menu_book_outlined : Icons.school_outlined,
                 color: Colors.white),
-            tooltip: _lernen ? 'Zurück zum Lexikon' : 'Lernmodus: Karten abfragen',
+            tooltip:
+                _lernen ? 'Zurück zum Lexikon' : 'Lernmodus: Karten abfragen',
             onPressed: () => setState(() => _lernen = !_lernen),
           ),
         ],
@@ -109,41 +111,42 @@ class _TarotLexiconScreenState extends State<TarotLexiconScreen> {
                       Expanded(child: TarotLernmodus(karten: _all)),
                     ])
                   : Column(
-                children: [
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: () => setState(() => _lernen = true),
-                      icon: const Icon(Icons.school_outlined, size: 18),
-                      label: const Text('Lernmodus: Karten abfragen'),
+                      children: [
+                        const SizedBox(height: 8),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton.icon(
+                            onPressed: () => setState(() => _lernen = true),
+                            icon: const Icon(Icons.school_outlined, size: 18),
+                            label: const Text('Lernmodus: Karten abfragen'),
+                          ),
+                        ),
+                        _buildSearch(),
+                        const SizedBox(height: 10),
+                        _buildSuiteFilter(),
+                        const SizedBox(height: 4),
+                        const TarotStilSchalter(),
+                        const SizedBox(height: 4),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 4),
+                          child: Row(children: [
+                            Text(
+                                '${_filtered.length} von ${_all.length} Karten',
+                                style: const TextStyle(
+                                    color: Colors.white60, fontSize: 14)),
+                            const Spacer(),
+                            if (_viewed.length >= 5)
+                              Text('${_viewed.length} angesehen',
+                                  style: TextStyle(
+                                      color: _gold.withValues(alpha: 0.85),
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w700)),
+                          ]),
+                        ),
+                        const SizedBox(height: 8),
+                        Expanded(child: _buildList()),
+                      ],
                     ),
-                  ),
-                  _buildSearch(),
-                  const SizedBox(height: 10),
-                  _buildSuiteFilter(),
-                  const SizedBox(height: 4),
-                  const TarotStilSchalter(),
-                  const SizedBox(height: 4),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 4),
-                    child: Row(children: [
-                      Text('${_filtered.length} von ${_all.length} Karten',
-                          style: const TextStyle(
-                              color: Colors.white60, fontSize: 14)),
-                      const Spacer(),
-                      if (_viewed.length >= 5)
-                        Text('${_viewed.length} angesehen',
-                            style: TextStyle(
-                                color: _gold.withValues(alpha: 0.85),
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700)),
-                    ]),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(child: _buildList()),
-                ],
-              ),
             ),
           ),
         ],

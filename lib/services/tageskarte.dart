@@ -90,8 +90,7 @@ class TageskartenRegel {
   static const hoechstens = 400;
 
   /// The card of [jetzt]'s day in [liste], null if none was drawn yet.
-  static TageskartenZug? vonHeute(
-      List<TageskartenZug> liste, DateTime jetzt) {
+  static TageskartenZug? vonHeute(List<TageskartenZug> liste, DateTime jetzt) {
     final tag = dayKey(jetzt);
     for (final z in liste) {
       if (z.tag == tag) return z;
@@ -137,8 +136,7 @@ class Tageskarte {
   /// The card of today, null if none was drawn yet.
   static Future<TageskartenZug?> heute(TageskartenArt art,
           {DateTime? jetzt}) async =>
-      TageskartenRegel.vonHeute(
-          await verlauf(art), jetzt ?? DateTime.now());
+      TageskartenRegel.vonHeute(await verlauf(art), jetzt ?? DateTime.now());
 
   /// Keeps [karte] as the card of today. If one was drawn today already,
   /// that one is returned unchanged: one card per day.

@@ -130,7 +130,8 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Konnte nicht gespeichert werden. Versuch es noch einmal.')));
+          content: Text(
+              'Konnte nicht gespeichert werden. Versuch es noch einmal.')));
     }
   }
 
@@ -271,9 +272,7 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                  profil == null
-                      ? 'Gesetz des Tages'
-                      : 'Dein Gesetz für heute',
+                  profil == null ? 'Gesetz des Tages' : 'Dein Gesetz für heute',
                   style:
                       const TextStyle(color: Color(0xFFBB85FF), fontSize: 14)),
               const SizedBox(height: 4),
@@ -317,8 +316,8 @@ class _HermeticCalculatorScreenState extends State<HermeticCalculatorScreen>
                             'es wieder von vorn los: Tag $tag ist Gesetz '
                             '$stelle.',
                     merken: false),
-                const RechenSchritt('Woher die Zuordnung kommt',
-                    'Regel dieser App',
+                const RechenSchritt(
+                    'Woher die Zuordnung kommt', 'Regel dieser App',
                     rechnung: 'Das Kybalion von 1908 nennt die sieben '
                         'Gesetze, aber keine Rechnung, welches an welchem '
                         'Tag gilt. Diese Zählung über den persönlichen Tag '

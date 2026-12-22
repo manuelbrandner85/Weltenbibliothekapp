@@ -29,7 +29,8 @@ List<AtemRunde> co2Tabelle(int best) {
 /// of your best. Eight rounds.
 List<AtemRunde> o2Tabelle(int best) => [
       for (var i = 0; i < 8; i++)
-        AtemRunde(120, _fuenf(best * (0.4 + 0.4 * i / 7)).clamp(10, 240).toInt()),
+        AtemRunde(
+            120, _fuenf(best * (0.4 + 0.4 * i / 7)).clamp(10, 240).toInt()),
     ];
 
 /// Whole length of a table in seconds.

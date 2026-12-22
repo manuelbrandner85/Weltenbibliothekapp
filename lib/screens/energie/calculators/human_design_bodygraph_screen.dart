@@ -618,8 +618,8 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                 hintStyle: const TextStyle(color: Colors.white38),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.05),
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
               ),
               onSubmitted: (_) {
                 if (_birthDate != null) _compute();
@@ -915,8 +915,7 @@ class _HumanDesignBodyGraphScreenState extends State<HumanDesignBodyGraphScreen>
                     'der 64 Tore, Zahl hinter dem Punkt ist die Linie: '
                     '${_aktiv(hd.personality)}.'),
             RechenSchritt('Tore drei Monate davor', '${hd.design.length}',
-                merken: false,
-                rechnung: _aktiv(hd.design)),
+                merken: false, rechnung: _aktiv(hd.design)),
             RechenSchritt('Kanäle', '${hd.definedChannels.length}',
                 merken: false,
                 rechnung: kanaele.isEmpty

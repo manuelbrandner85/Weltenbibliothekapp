@@ -28,7 +28,8 @@ class WimHofSitzung {
   final DateTime wann;
   final List<int> pausen;
 
-  int get laengste => pausen.isEmpty ? 0 : pausen.reduce((a, b) => a > b ? a : b);
+  int get laengste =>
+      pausen.isEmpty ? 0 : pausen.reduce((a, b) => a > b ? a : b);
 
   Map<String, dynamic> toJson() => {'t': wann.toIso8601String(), 'p': pausen};
 
@@ -37,7 +38,10 @@ class WimHofSitzung {
     final t = DateTime.tryParse('${j['t']}');
     final p = j['p'];
     if (t == null || p is! List) return null;
-    return WimHofSitzung(t, [for (final x in p) if (x is int && x >= 0) x]);
+    return WimHofSitzung(t, [
+      for (final x in p)
+        if (x is int && x >= 0) x
+    ]);
   }
 }
 
@@ -228,7 +232,8 @@ class _WimHofScreenState extends State<WimHofScreen> {
     });
     final n = await frageStimmung(context, vorher: false);
     final beginn = _beginn;
-    final sek = beginn == null ? 0 : DateTime.now().difference(beginn).inSeconds;
+    final sek =
+        beginn == null ? 0 : DateTime.now().difference(beginn).inSeconds;
     if (_pausen.isNotEmpty) {
       await SpiritPraxis.eintragen(
         werkzeug: 'Wim-Hof-Atmung',
@@ -237,7 +242,8 @@ class _WimHofScreenState extends State<WimHofScreen> {
         stimmungNachher: n,
       );
     }
-    final alle = _pausen.isEmpty ? _verlauf : await WimHofSpeicher.dazu(sitzung);
+    final alle =
+        _pausen.isEmpty ? _verlauf : await WimHofSpeicher.dazu(sitzung);
     if (!mounted) return;
     setState(() {
       _nachher = n;
@@ -274,10 +280,10 @@ class _WimHofScreenState extends State<WimHofScreen> {
         ),
       );
 
-  static const _gross = TextStyle(
-      color: Colors.white, fontSize: 40, fontWeight: FontWeight.w700);
-  static const _titel = TextStyle(
-      color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600);
+  static const _gross =
+      TextStyle(color: Colors.white, fontSize: 40, fontWeight: FontWeight.w700);
+  static const _titel =
+      TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600);
 
   List<Widget> _start() => [
         const AtemWegweiser(aktuell: 'Wim-Hof-Atmung'),
@@ -364,9 +370,11 @@ class _WimHofScreenState extends State<WimHofScreen> {
         ),
       ),
       const SizedBox(height: 16),
-      Text('von $_atemzuege Atemzügen. Bauch und Brust füllen, ohne Druck '
+      Text(
+          'von $_atemzuege Atemzügen. Bauch und Brust füllen, ohne Druck '
           'loslassen.',
-          textAlign: TextAlign.center, style: geburtKlein),
+          textAlign: TextAlign.center,
+          style: geburtKlein),
       const SizedBox(height: 20),
       OutlinedButton(
         style: ausbauLeise,
@@ -425,7 +433,8 @@ class _WimHofScreenState extends State<WimHofScreen> {
       const SizedBox(height: 24),
       Center(child: Text('$rest', style: _gross.copyWith(fontSize: 56))),
       Center(
-          child: Text('Sekunden halten, Pause eben: '
+          child: Text(
+              'Sekunden halten, Pause eben: '
               '${pausenText(_pausen.isEmpty ? 0 : _pausen.last)}',
               style: geburtKlein)),
       const SizedBox(height: 16),
@@ -452,8 +461,7 @@ class _WimHofScreenState extends State<WimHofScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           child: Row(
             children: [
-              Expanded(
-                  child: Text('Runde ${i + 1}', style: geburtText)),
+              Expanded(child: Text('Runde ${i + 1}', style: geburtText)),
               Text(pausenText(_pausen[i]),
                   style: const TextStyle(
                       color: Colors.white,

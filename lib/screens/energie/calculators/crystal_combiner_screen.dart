@@ -65,36 +65,36 @@ class _CrystalCombinerScreenState extends State<CrystalCombinerScreen> {
       fontWeight: FontWeight.w600,
     );
     final children = <Widget>[
-        const Text('1. Was wünschst du dir?', style: head),
-        const SizedBox(height: 8),
-        SpiritChoice(
-          labels: [for (final g in crystalGoals) g.name],
-          selected: goal?.name,
-          onSelected: (name) => setState(() {
-            _goal = crystalGoals.firstWhere((g) => g.name == name);
-            _turn = 0;
-          }),
+      const Text('1. Was wünschst du dir?', style: head),
+      const SizedBox(height: 8),
+      SpiritChoice(
+        labels: [for (final g in crystalGoals) g.name],
+        selected: goal?.name,
+        onSelected: (name) => setState(() {
+          _goal = crystalGoals.firstWhere((g) => g.name == name);
+          _turn = 0;
+        }),
+      ),
+      const SizedBox(height: 20),
+      const Text('2. Welchen Stein hast du?', style: head),
+      const SizedBox(height: 8),
+      if (stone == null)
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+          onPressed: _pickStone,
+          icon: const Icon(Icons.search),
+          label: const Text('Stein auswählen'),
+        )
+      else
+        CrystalPanel(
+          crystal: stone,
+          text: goal == null
+              ? crystalTraits(stone).take(3).join(', ')
+              : crystalWhy(stone, goal),
+          onTap: _pickStone,
+          trailing: const Icon(Icons.swap_horiz, color: Colors.white60),
         ),
-        const SizedBox(height: 20),
-        const Text('2. Welchen Stein hast du?', style: head),
-        const SizedBox(height: 8),
-        if (stone == null)
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
-            onPressed: _pickStone,
-            icon: const Icon(Icons.search),
-            label: const Text('Stein auswählen'),
-          )
-        else
-          CrystalPanel(
-            crystal: stone,
-            text: goal == null
-                ? crystalTraits(stone).take(3).join(', ')
-                : crystalWhy(stone, goal),
-            onTap: _pickStone,
-            trailing: const Icon(Icons.swap_horiz, color: Colors.white60),
-          ),
-        if (goal != null && stone != null) ..._result(goal, stone, head),
+      if (goal != null && stone != null) ..._result(goal, stone, head),
     ];
     if (widget.eingebettet) {
       return ListView(

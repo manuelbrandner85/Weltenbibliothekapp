@@ -169,7 +169,8 @@ class _ShamanicGuidedJourneyScreenState
       WBToast.info(context, '$name steht jetzt bei deinen Krafttieren.');
     } catch (e) {
       if (!mounted) return;
-      WBToast.info(context,
+      WBToast.info(
+          context,
           'Das Krafttier ließ sich gerade nicht speichern. Versuch es noch '
           'einmal.');
     }
@@ -844,8 +845,8 @@ class _ShamanicGuidedJourneyScreenState
   Widget _completePhase() {
     final words = reiseWorte(journeyWords[_world.code]!,
         frage: _question, tier: _tier, notiz: _notiz.text);
-    final neuesTier = _tier.isNotEmpty &&
-        !_sammlung.contains(_tier.trim().toLowerCase());
+    final neuesTier =
+        _tier.isNotEmpty && !_sammlung.contains(_tier.trim().toLowerCase());
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),

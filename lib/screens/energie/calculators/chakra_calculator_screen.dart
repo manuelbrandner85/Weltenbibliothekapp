@@ -1576,28 +1576,27 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
               ),
               const SizedBox(width: 8),
               if (gleich != null)
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: WBBoxDecoration(
-                  world: WBWorld.energie,
-                  color:
-                      farbe.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: farbe,
-                    width: 1.5,
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
+                    color: farbe.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: farbe,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: Text(
+                    gleich.wort,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: farbe,
+                    ),
                   ),
                 ),
-                child: Text(
-                  gleich.wort,
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: farbe,
-                  ),
-                ),
-              ),
             ],
           ),
           if (entry.notiz.isNotEmpty) ...[
@@ -1610,56 +1609,56 @@ class _ChakraCalculatorScreenState extends State<ChakraCalculatorScreen>
 
           // Chakra Scores Mini-Viz
           if (entry.werte.isNotEmpty)
-          Row(
-            children: List.generate(7, (index) {
-              final chakraNum = index + 1;
-              final score = entry.werte[chakraNum] ?? 0;
-              final color = _getChakraColor(chakraNum);
+            Row(
+              children: List.generate(7, (index) {
+                final chakraNum = index + 1;
+                final score = entry.werte[chakraNum] ?? 0;
+                final color = _getChakraColor(chakraNum);
 
-              return Expanded(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 2),
-                  child: Column(
-                    children: [
-                      Container(
-                        height: 40,
-                        decoration: WBBoxDecoration(
-                          world: WBWorld.energie,
-                          gradient: LinearGradient(
-                            colors: [
-                              color,
-                              color.withValues(alpha: 0.5),
-                            ],
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
+                return Expanded(
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 40,
+                          decoration: WBBoxDecoration(
+                            world: WBWorld.energie,
+                            gradient: LinearGradient(
+                              colors: [
+                                color,
+                                color.withValues(alpha: 0.5),
+                              ],
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                            ),
+                            borderRadius: BorderRadius.circular(4),
                           ),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Center(
-                          child: Text(
-                            score.toString(),
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                          child: Center(
+                            child: Text(
+                              score.toString(),
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        chakraNum.toString(),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: color.withValues(alpha: 0.8),
+                        const SizedBox(height: 4),
+                        Text(
+                          chakraNum.toString(),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: color.withValues(alpha: 0.8),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              );
-            }),
-          ),
+                );
+              }),
+            ),
         ],
       ),
     );

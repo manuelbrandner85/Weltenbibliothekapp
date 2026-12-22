@@ -23,7 +23,8 @@ import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/wb_skeleton.dart';
 import '../../../widgets/welten/pages_bild.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
-import '../../energie/ausbau/sternenhimmel_screen.dart' show SternenhimmelScreen;
+import '../../energie/ausbau/sternenhimmel_screen.dart'
+    show SternenhimmelScreen;
 import '../../shared/akten/akten_screen.dart';
 import '../vergessen/urhimmel_screen.dart';
 import 'planetenmuster_screen.dart';

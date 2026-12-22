@@ -227,9 +227,7 @@ class _MudraUhrState extends State<MudraUhr>
             Semantics(
               liveRegion: true,
               child: Text(
-                laeuft
-                    ? (_einatmen ? 'Einatmen' : 'Ausatmen')
-                    : 'Pause',
+                laeuft ? (_einatmen ? 'Einatmen' : 'Ausatmen') : 'Pause',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                     color: jlGold, fontSize: 24, fontWeight: FontWeight.w600),
@@ -282,7 +280,8 @@ class _MudraUhrState extends State<MudraUhr>
                   style: jlSub),
             ),
           SpiritForYou(
-            meaning: 'Du hast ${minutenText((_gehalten / 60).round().clamp(1, 120))} lang die Geste '
+            meaning:
+                'Du hast ${minutenText((_gehalten / 60).round().clamp(1, 120))} lang die Geste '
                 '${widget.mudra.name} gehalten und ruhig geatmet. Sie steht '
                 'für ${widget.mudra.sinn}.',
             today: 'Halte sie heute noch einmal ein paar Atemzüge lang. '

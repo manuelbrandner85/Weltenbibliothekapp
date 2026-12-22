@@ -121,8 +121,7 @@ class SpiritErinnerungen {
     required DateTime wann,
   }) async {
     if (!wann.isAfter(DateTime.now())) {
-      throw const SpiritErinnerungFehler(
-          'Dieser Zeitpunkt ist schon vorbei.');
+      throw const SpiritErinnerungFehler('Dieser Zeitpunkt ist schon vorbei.');
     }
     final push = PushNotificationManager.instance;
     try {

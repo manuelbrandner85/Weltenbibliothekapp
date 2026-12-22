@@ -249,9 +249,9 @@ class _SpiritPairScreenState extends State<SpiritPairScreen> {
                 rechnung: 'Aus beiden Geburtshoroskopen nehmen wir Sonne, '
                     'Mond, Venus und Mars und messen die Winkel zwischen '
                     'ihnen. Am engsten sind: ${[
-                      for (final x in aspects)
-                        '${source(x)}, ${x.orb.toStringAsFixed(1).replaceAll('.', ',')} Grad daneben',
-                    ].join('; ')}.'),
+                  for (final x in aspects)
+                    '${source(x)}, ${x.orb.toStringAsFixed(1).replaceAll('.', ',')} Grad daneben',
+                ].join('; ')}.'),
           RechenSchritt('Heute', today.$1,
               merken: false,
               rechnung: 'Jeder von euch hat drei Wellen: Körper 23 Tage, '

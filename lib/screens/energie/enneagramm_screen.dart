@@ -239,8 +239,7 @@ class _EnneagrammScreenState extends State<EnneagrammScreen> {
           ),
       ];
 
-  String _datum(DateTime d) =>
-      '${d.day}.${d.month}.${d.year}';
+  String _datum(DateTime d) => '${d.day}.${d.month}.${d.year}';
 
   /// Bars, comparison, own steps and how the points came about.
   List<Widget> _punkteTeil() {

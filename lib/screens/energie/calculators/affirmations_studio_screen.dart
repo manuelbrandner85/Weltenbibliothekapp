@@ -424,7 +424,9 @@ class _AffirmationsStudioScreenState extends State<AffirmationsStudioScreen> {
         const SizedBox(height: 20),
         const Text('Gespeichert',
             style: TextStyle(
-                color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)),
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         for (final r in _gespeichert.take(12))
           if (_saetzeAus(r) case final saetze when saetze.isNotEmpty)

@@ -87,7 +87,8 @@ const List<MantraEntry> mantraLibrary = [
     wochentag: 'Alle Tage',
     element: 'Äther',
     sprechText: 'Aaa-Uuu-Mmm',
-    kurzSinn: 'Urklang des Universums · Brahman · Schöpfung-Erhaltung-Auflösung',
+    kurzSinn:
+        'Urklang des Universums · Brahman · Schöpfung-Erhaltung-Auflösung',
     bibliothekText: 'OM',
   ),
   MantraEntry(
@@ -183,9 +184,11 @@ const List<MantraEntry> mantraLibrary = [
     emoji: '☀️',
     wochentag: 'Sonntag (Sonne)',
     element: 'Feuer',
-    sprechText: 'Om Bhuur Bhuu-vah Sva-ha. Tat Sa-vee-tur Va-rein-yam. Bhar-go De-vas-ya Dhee-ma-hi. Dhee-yo Yo Nah Pra-cho-da-yaat',
+    sprechText:
+        'Om Bhuur Bhuu-vah Sva-ha. Tat Sa-vee-tur Va-rein-yam. Bhar-go De-vas-ya Dhee-ma-hi. Dhee-yo Yo Nah Pra-cho-da-yaat',
     kurzSinn: 'Erleuchte unseren Geist · Sonnen-Hymnus (Rigveda)',
-    bibliothekText: 'OM BHUR BHUVAH SVAHA, TAT SAVITUR VARENYAM, BHARGO DEVASYA DHIMAHI, DHIYO YO NAH PRACHODAYAT',
+    bibliothekText:
+        'OM BHUR BHUVAH SVAHA, TAT SAVITUR VARENYAM, BHARGO DEVASYA DHIMAHI, DHIYO YO NAH PRACHODAYAT',
   ),
   MantraEntry(
     id: 'ganapati',
@@ -209,7 +212,8 @@ const List<MantraEntry> mantraLibrary = [
     wochentag: 'Mittwoch (Merkur · neue Anfänge)',
     element: 'Erde',
     sprechText: 'Om Gam Ga-na-pa-tai-eh Na-ma-ha',
-    kurzSinn: 'Anrufung Ganeshas · Beseitiger der Hindernisse · vor jedem Beginnen',
+    kurzSinn:
+        'Anrufung Ganeshas · Beseitiger der Hindernisse · vor jedem Beginnen',
   ),
   MantraEntry(
     id: 'shanti',
@@ -394,14 +398,18 @@ const List<MantraEntry> mantraLibrary = [
   ),
   MantraEntry(
     id: 'hare-krishna-hare-krishna',
-    sanskrit: 'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
-    translit: 'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
-    pronunciation: 'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
+    sanskrit:
+        'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
+    translit:
+        'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
+    pronunciation:
+        'Hare Krishna Hare Krishna, Krishna Krishna Hare Hare, Hare Rama Hare Rama, Rama Rama Hare Hare',
     simpleTranslation: 'Anrufung von Hari, Krishna und Rama',
     beginnerExplanation: 'Freude und Hingabe.',
     effects: [],
     situations: [],
-    bibliothekText: 'HARE KRISHNA HARE KRISHNA, KRISHNA KRISHNA HARE HARE, HARE RAMA HARE RAMA, RAMA RAMA HARE HARE',
+    bibliothekText:
+        'HARE KRISHNA HARE KRISHNA, KRISHNA KRISHNA HARE HARE, HARE RAMA HARE RAMA, RAMA RAMA HARE HARE',
   ),
   MantraEntry(
     id: 'om-sri-ramaya-namaha',
@@ -449,25 +457,35 @@ const List<MantraEntry> mantraLibrary = [
   ),
   MantraEntry(
     id: 'om-tryambakam-yajamahe-sugandhim',
-    sanskrit: 'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
-    translit: 'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
-    pronunciation: 'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
-    simpleTranslation: 'Mahamrityunjaya-Mantra: Anrufung des dreiäugigen Shiva um Befreiung',
+    sanskrit:
+        'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
+    translit:
+        'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
+    pronunciation:
+        'Om Tryambakam Yajamahe, Sugandhim Pushtivardhanam, Urvarukamiva Bandhanan, Mrityor Mukshiya Mamritat',
+    simpleTranslation:
+        'Mahamrityunjaya-Mantra: Anrufung des dreiäugigen Shiva um Befreiung',
     beginnerExplanation: 'Heilung und Zuversicht.',
     effects: [],
     situations: [],
-    bibliothekText: 'OM TRYAMBAKAM YAJAMAHE, SUGANDHIM PUSHTIVARDHANAM, URVARUKAMIVA BANDHANAN, MRITYOR MUKSHIYA MAMRITAT',
+    bibliothekText:
+        'OM TRYAMBAKAM YAJAMAHE, SUGANDHIM PUSHTIVARDHANAM, URVARUKAMIVA BANDHANAN, MRITYOR MUKSHIYA MAMRITAT',
   ),
   MantraEntry(
     id: 'asato-ma-sad-gamaya',
-    sanskrit: 'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
-    translit: 'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
-    pronunciation: 'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
-    simpleTranslation: 'Führe mich vom Unwirklichen zum Wirklichen, vom Dunkel zum Licht, vom Tod zur Unsterblichkeit',
+    sanskrit:
+        'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
+    translit:
+        'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
+    pronunciation:
+        'Asato Ma Sad Gamaya, Tamaso Ma Jyotir Gamaya, Mrityor Ma Amritam Gamaya',
+    simpleTranslation:
+        'Führe mich vom Unwirklichen zum Wirklichen, vom Dunkel zum Licht, vom Tod zur Unsterblichkeit',
     beginnerExplanation: 'Innere Führung.',
     effects: [],
     situations: [],
-    bibliothekText: 'ASATO MA SAD GAMAYA, TAMASO MA JYOTIR GAMAYA, MRITYOR MA AMRITAM GAMAYA',
+    bibliothekText:
+        'ASATO MA SAD GAMAYA, TAMASO MA JYOTIR GAMAYA, MRITYOR MA AMRITAM GAMAYA',
   ),
   MantraEntry(
     id: 'aham-brahmasmi',
@@ -517,19 +535,22 @@ const List<MantraEntry> mantraLibrary = [
     id: 'tayata-om-bekandze-bekandze',
     sanskrit: 'Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha',
     translit: 'Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha',
-    pronunciation: 'Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha',
+    pronunciation:
+        'Tayata Om Bekandze Bekandze Maha Bekandze Radza Samudgate Soha',
     simpleTranslation: 'Mantra des Medizinbuddha',
     beginnerExplanation: 'Heilung und Mitgefühl.',
     effects: [],
     situations: [],
-    bibliothekText: 'TAYATA OM BEKANDZE BEKANDZE MAHA BEKANDZE RADZA SAMUDGATE SOHA',
+    bibliothekText:
+        'TAYATA OM BEKANDZE BEKANDZE MAHA BEKANDZE RADZA SAMUDGATE SOHA',
   ),
   MantraEntry(
     id: 'gate-gate-paragate-parasamgate',
     sanskrit: 'Gate Gate Paragate Parasamgate Bodhi Svaha',
     translit: 'Gate Gate Paragate Parasamgate Bodhi Svaha',
     pronunciation: 'Gate Gate Paragate Parasamgate Bodhi Svaha',
-    simpleTranslation: 'Gegangen, gegangen, hinübergegangen, ganz hinübergegangen, Erwachen',
+    simpleTranslation:
+        'Gegangen, gegangen, hinübergegangen, ganz hinübergegangen, Erwachen',
     beginnerExplanation: 'Herz-Sutra: Loslassen und Einsicht.',
     effects: [],
     situations: [],

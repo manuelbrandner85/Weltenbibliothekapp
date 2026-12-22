@@ -85,16 +85,16 @@ class _MyCrystalsScreenState extends State<MyCrystalsScreen> {
       appBar: widget.eingebettet
           ? null
           : WBGlassAppBar(
-        title: 'Meine Kristalle',
-        world: WBWorld.energie,
-        actions: [
-          IconButton(
-            tooltip: 'Stein hinzufügen',
-            icon: const Icon(Icons.add, color: Colors.white),
-            onPressed: _add,
-          ),
-        ],
-      ),
+              title: 'Meine Kristalle',
+              world: WBWorld.energie,
+              actions: [
+                IconButton(
+                  tooltip: 'Stein hinzufügen',
+                  icon: const Icon(Icons.add, color: Colors.white),
+                  onPressed: _add,
+                ),
+              ],
+            ),
       body: Stack(
         children: [
           const IgnorePointer(

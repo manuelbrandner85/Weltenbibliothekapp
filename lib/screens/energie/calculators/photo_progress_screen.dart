@@ -126,14 +126,18 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
     _compareReflection = null;
     _reflectionSaved = null;
     if (_compareIdxA < 0 || _compareIdxB < 0) return;
-    final r = _reflexionen[_paarKey(_snaps[_compareIdxA], _snaps[_compareIdxB])];
+    final r =
+        _reflexionen[_paarKey(_snaps[_compareIdxA], _snaps[_compareIdxB])];
     if (r == null) return;
     _compareReflection = '${r['text'] ?? ''}';
     _reflectionSaved = DateTime.tryParse('${r['wann']}');
   }
 
   Future<void> _reflexionSpeichern(String key, String text) async {
-    _reflexionen[key] = {'text': text, 'wann': DateTime.now().toIso8601String()};
+    _reflexionen[key] = {
+      'text': text,
+      'wann': DateTime.now().toIso8601String()
+    };
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_kReflexionen, jsonEncode(_reflexionen));
@@ -155,7 +159,8 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
       final a = _snaps.indexWhere((s) => s.date.toIso8601String() == teile[0]);
       final b = _snaps.indexWhere((s) => s.date.toIso8601String() == teile[1]);
       if (a < 0 || b < 0) continue;
-      out.add((a, b, DateTime.tryParse('${e.value['wann']}') ?? DateTime(2000)));
+      out.add(
+          (a, b, DateTime.tryParse('${e.value['wann']}') ?? DateTime(2000)));
     }
     out.sort((x, y) => y.$3.compareTo(x.$3));
     return out;
@@ -594,29 +599,29 @@ class _PhotoProgressScreenState extends State<PhotoProgressScreen>
 
   Widget _body() {
     return Stack(fit: StackFit.expand, children: [
-        Container(
-          decoration: const WBBoxDecoration(
-            world: WBWorld.energie,
-            gradient: RadialGradient(
-              center: Alignment(0, -0.3),
-              radius: 1.5,
-              colors: [Color(0x55BF360C), Color(0x33260C08), _bg],
-            ),
+      Container(
+        decoration: const WBBoxDecoration(
+          world: WBWorld.energie,
+          gradient: RadialGradient(
+            center: Alignment(0, -0.3),
+            radius: 1.5,
+            colors: [Color(0x55BF360C), Color(0x33260C08), _bg],
           ),
         ),
-        const IgnorePointer(
-            child: WBAmbientParticles(world: WBWorld.energie, count: 30)),
-        SafeArea(
-          child: _loading
-              ? const WBLoading(world: WBWorld.energie)
-              : _snaps.isEmpty
-                  ? _buildEmpty()
-                  : _compareIdxA >= 0 && _compareIdxB >= 0
-                      ? _buildCompare()
-                      : _buildList(),
-        ),
-        const IgnorePointer(child: WBVignette()),
-      ]);
+      ),
+      const IgnorePointer(
+          child: WBAmbientParticles(world: WBWorld.energie, count: 30)),
+      SafeArea(
+        child: _loading
+            ? const WBLoading(world: WBWorld.energie)
+            : _snaps.isEmpty
+                ? _buildEmpty()
+                : _compareIdxA >= 0 && _compareIdxB >= 0
+                    ? _buildCompare()
+                    : _buildList(),
+      ),
+      const IgnorePointer(child: WBVignette()),
+    ]);
   }
 
   Widget _buildEmpty() {

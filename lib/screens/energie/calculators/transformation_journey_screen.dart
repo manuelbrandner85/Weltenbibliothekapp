@@ -245,41 +245,41 @@ class _TransformationJourneyScreenState
 
   Widget _body() {
     return Stack(fit: StackFit.expand, children: [
-        Container(
-          decoration: const WBBoxDecoration(
-            world: WBWorld.energie,
-            gradient: RadialGradient(
-              center: Alignment(0, -0.3),
-              radius: 1.5,
-              colors: [Color(0x55BF360C), Color(0x33260C08), _bgDark],
-            ),
+      Container(
+        decoration: const WBBoxDecoration(
+          world: WBWorld.energie,
+          gradient: RadialGradient(
+            center: Alignment(0, -0.3),
+            radius: 1.5,
+            colors: [Color(0x55BF360C), Color(0x33260C08), _bgDark],
           ),
         ),
-        const IgnorePointer(
-            child: WBAmbientParticles(world: WBWorld.energie, count: 40)),
-        SafeArea(
-          child: _loading
-              ? const WBLoading(world: WBWorld.energie)
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
-                  children: [
-                    _streakRow(),
-                    const SizedBox(height: 12),
-                    _checkInCard(),
+      ),
+      const IgnorePointer(
+          child: WBAmbientParticles(world: WBWorld.energie, count: 40)),
+      SafeArea(
+        child: _loading
+            ? const WBLoading(world: WBWorld.energie)
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
+                children: [
+                  _streakRow(),
+                  const SizedBox(height: 12),
+                  _checkInCard(),
+                  const SizedBox(height: 14),
+                  if (_snaps.isNotEmpty &&
+                      _snaps.first.date.startsWith(_today())) ...[
+                    _forYou(),
                     const SizedBox(height: 14),
-                    if (_snaps.isNotEmpty &&
-                        _snaps.first.date.startsWith(_today())) ...[
-                      _forYou(),
-                      const SizedBox(height: 14),
-                    ],
-                    _chartCard(),
-                    const SizedBox(height: 12),
-                    _correlationsCard(),
                   ],
-                ),
-        ),
-        const IgnorePointer(child: WBVignette()),
-      ]);
+                  _chartCard(),
+                  const SizedBox(height: 12),
+                  _correlationsCard(),
+                ],
+              ),
+      ),
+      const IgnorePointer(child: WBVignette()),
+    ]);
   }
 
   Widget _forYou() {
@@ -579,39 +579,45 @@ class _TransformationJourneyScreenState
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                Row(children: [
-                  Text('${p.a.emoji}${p.a.label}',
-                      style: TextStyle(
-                          color: p.a.color,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600)),
-                  Icon(pos ? Icons.swap_horiz_rounded : Icons.swap_vert_rounded,
-                      color: color, size: 18),
-                  Text('${p.b.emoji}${p.b.label}',
-                      style: TextStyle(
-                          color: p.b.color,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600)),
-                  const Spacer(),
-                  Text(
-                      '${zusammenhangStaerke(p.value)} · '
-                      '${p.value.toStringAsFixed(2).replaceAll('.', ',')}',
-                      style: TextStyle(
-                          color: color,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold)),
-                ]),
-                const SizedBox(height: 2),
-                Text(zusammenhangInWorten(p.value, p.a.label, p.b.label, n),
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 14, height: 1.45)),
+                      Row(children: [
+                        Text('${p.a.emoji}${p.a.label}',
+                            style: TextStyle(
+                                color: p.a.color,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600)),
+                        Icon(
+                            pos
+                                ? Icons.swap_horiz_rounded
+                                : Icons.swap_vert_rounded,
+                            color: color,
+                            size: 18),
+                        Text('${p.b.emoji}${p.b.label}',
+                            style: TextStyle(
+                                color: p.b.color,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600)),
+                        const Spacer(),
+                        Text(
+                            '${zusammenhangStaerke(p.value)} · '
+                            '${p.value.toStringAsFixed(2).replaceAll('.', ',')}',
+                            style: TextStyle(
+                                color: color,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold)),
+                      ]),
+                      const SizedBox(height: 2),
+                      Text(
+                          zusammenhangInWorten(
+                              p.value, p.a.label, p.b.label, n),
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 14, height: 1.45)),
                     ]),
               );
             }),
             const SizedBox(height: 6),
             Theme(
-              data: Theme.of(context)
-                  .copyWith(dividerColor: Colors.transparent),
+              data:
+                  Theme.of(context).copyWith(dividerColor: Colors.transparent),
               child: ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 iconColor: _gold,

@@ -144,7 +144,8 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
 
   Widget _forYou(int? year, List<GesamtThema> themen) {
     final top = themen.isEmpty ? null : themen.first;
-    final lehren = top == null ? 0 : {for (final q in top.quellen) q.system}.length;
+    final lehren =
+        top == null ? 0 : {for (final q in top.quellen) q.system}.length;
     if (top != null && top.anzahl >= 3 && lehren >= 2) {
       return SpiritForYou(
         meaning: 'Bei dir kommt „${top.thema}“ ${malWort(top.anzahl)} vor, in '
@@ -190,8 +191,8 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
     );
   }
 
-  static const _head = TextStyle(
-      color: _accent, fontSize: 16, fontWeight: FontWeight.w600);
+  static const _head =
+      TextStyle(color: _accent, fontSize: 16, fontWeight: FontWeight.w600);
   static const _text =
       TextStyle(color: Color(0xFFF3ECE0), fontSize: 16, height: 1.5);
   static const _small =
@@ -410,7 +411,9 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
       ),
       _row(
         Icons.local_fire_department,
-        _ayurveda == null ? 'Dein Ayurveda-Typ' : 'Ayurveda: ${_ayurveda!.titel}',
+        _ayurveda == null
+            ? 'Dein Ayurveda-Typ'
+            : 'Ayurveda: ${_ayurveda!.titel}',
         _ayurveda == null
             ? 'Noch offen. ${doshaFragen.length} kurze Fragen zeigen deine Mischung.'
             : 'Aus deinen Antworten${_ago(_ayurvedaAm)}',
@@ -418,7 +421,9 @@ class _SpiritProfileScreenState extends State<SpiritProfileScreen> {
       ),
       _row(
         Icons.blur_on,
-        _aura == null ? 'Deine Aura-Farbe' : 'Aura: ${_aura!.farben.join(' und ')}',
+        _aura == null
+            ? 'Deine Aura-Farbe'
+            : 'Aura: ${_aura!.farben.join(' und ')}',
         _aura == null
             ? 'Noch offen. Ein paar kurze Fragen zu deinen Farben.'
             : 'Aus deinem Quiz${_ago(_aura!.at)}',

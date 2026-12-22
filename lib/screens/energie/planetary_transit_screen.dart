@@ -1314,7 +1314,6 @@ class _PlanetaryTransitScreenState extends State<PlanetaryTransitScreen>
       ),
     );
   }
-
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

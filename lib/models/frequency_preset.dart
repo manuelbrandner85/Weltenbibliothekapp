@@ -69,7 +69,18 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für Mut und Loslassen',
         icon: '🔴',
-        keywords: ['angst', 'schuld', 'blockaden', 'befreiung', 'wurzel', 'erdung', 'sicherheit', 'rot', 'wurzelchakra', 'chakra'],
+        keywords: [
+          'angst',
+          'schuld',
+          'blockaden',
+          'befreiung',
+          'wurzel',
+          'erdung',
+          'sicherheit',
+          'rot',
+          'wurzelchakra',
+          'chakra'
+        ],
         chakra: 'Wurzelchakra (Muladhara): Erdung, Überleben, Sicherheit',
       ),
       FrequencyPreset(
@@ -80,8 +91,19 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für einen Neuanfang',
         icon: '🟠',
-        keywords: ['veränderung', 'transformation', 'neuanfang', 'sakral', 'kreativität', 'sexualität', 'orange', 'sakralchakra', 'chakra'],
-        chakra: 'Sakralchakra (Svadhisthana): Kreativität, Sexualität, Emotionen',
+        keywords: [
+          'veränderung',
+          'transformation',
+          'neuanfang',
+          'sakral',
+          'kreativität',
+          'sexualität',
+          'orange',
+          'sakralchakra',
+          'chakra'
+        ],
+        chakra:
+            'Sakralchakra (Svadhisthana): Kreativität, Sexualität, Emotionen',
       ),
       FrequencyPreset(
         id: 'solfeggio_528',
@@ -91,7 +113,19 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Gilt in der Tradition als Ton der Liebe',
         icon: '💚',
-        keywords: ['liebe', 'dna', 'heilung', 'herz', 'wunder', 'solar', 'kraft', 'selbstbewusstsein', 'gelb', 'solarplexus', 'chakra'],
+        keywords: [
+          'liebe',
+          'dna',
+          'heilung',
+          'herz',
+          'wunder',
+          'solar',
+          'kraft',
+          'selbstbewusstsein',
+          'gelb',
+          'solarplexus',
+          'chakra'
+        ],
         chakra: 'Solarplexus (Manipura): Persönliche Kraft, Selbstbewusstsein',
       ),
       FrequencyPreset(
@@ -102,7 +136,17 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Harmonische Beziehungen, Verständnis',
         icon: '💙',
-        keywords: ['beziehung', 'kommunikation', 'harmonie', 'herz', 'liebe', 'mitgefühl', 'grün', 'herzchakra', 'chakra'],
+        keywords: [
+          'beziehung',
+          'kommunikation',
+          'harmonie',
+          'herz',
+          'liebe',
+          'mitgefühl',
+          'grün',
+          'herzchakra',
+          'chakra'
+        ],
         chakra: 'Herzchakra (Anahata): Liebe, Mitgefühl, Heilung',
       ),
       FrequencyPreset(
@@ -113,7 +157,17 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für klare Worte',
         icon: '💜',
-        keywords: ['intuition', 'lösungen', 'entgiftung', 'hals', 'ausdruck', 'kommunikation', 'blau', 'halschakra', 'chakra'],
+        keywords: [
+          'intuition',
+          'lösungen',
+          'entgiftung',
+          'hals',
+          'ausdruck',
+          'kommunikation',
+          'blau',
+          'halschakra',
+          'chakra'
+        ],
         chakra: 'Halschakra (Vishuddha): Ausdruck, Kommunikation, Wahrheit',
       ),
       FrequencyPreset(
@@ -124,7 +178,16 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Steht in der Tradition für das dritte Auge',
         icon: '🔮',
-        keywords: ['spirituell', 'drittes auge', 'erwachen', 'stirn', 'intuition', 'indigo', 'stirnchakra', 'chakra'],
+        keywords: [
+          'spirituell',
+          'drittes auge',
+          'erwachen',
+          'stirn',
+          'intuition',
+          'indigo',
+          'stirnchakra',
+          'chakra'
+        ],
         chakra: 'Stirnchakra (Ajna): Intuition, Weisheit, Hellsichtigkeit',
       ),
       FrequencyPreset(
@@ -135,7 +198,16 @@ class FrequencyPreset {
         category: 'solfeggio',
         benefit: 'Kronenchakra, Einheitsbewusstsein',
         icon: '👑',
-        keywords: ['krone', 'göttlich', 'einheit', 'erleuchtung', 'spiritualität', 'violett', 'kronenchakra', 'chakra'],
+        keywords: [
+          'krone',
+          'göttlich',
+          'einheit',
+          'erleuchtung',
+          'spiritualität',
+          'violett',
+          'kronenchakra',
+          'chakra'
+        ],
         chakra: 'Kronenchakra (Sahasrara): Spiritualität, Erleuchtung, Einheit',
       ),
 

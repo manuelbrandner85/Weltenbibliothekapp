@@ -466,10 +466,10 @@ class _VoiceAffirmationScreenState extends State<VoiceAffirmationScreen> {
                 ),
                 IconButton(
                   tooltip: 'Nächster Satz',
-                  onPressed: _recording ||
-                          _vorlage >= widget.vorlagen.length - 1
-                      ? null
-                      : () => setState(() => _vorlage++),
+                  onPressed:
+                      _recording || _vorlage >= widget.vorlagen.length - 1
+                          ? null
+                          : () => setState(() => _vorlage++),
                   icon: const Icon(Icons.chevron_right, color: Colors.white70),
                 ),
               ],

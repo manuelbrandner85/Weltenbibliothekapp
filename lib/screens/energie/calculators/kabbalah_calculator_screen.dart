@@ -194,9 +194,8 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
       );
     }
     final sephira = KabbalahEngine.calculatePersonalSephira(nummer);
-    final own = nummer <= sephiraTexts.length
-        ? sephiraTexts[nummer - 1]
-        : _malkuthText;
+    final own =
+        nummer <= sephiraTexts.length ? sephiraTexts[nummer - 1] : _malkuthText;
     final path = kabbalahPathOfTheDay(own.name, DateTime.now());
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 80),
@@ -264,9 +263,8 @@ class _KabbalahCalculatorScreenState extends State<KabbalahCalculatorScreen>
                 rechnung: 'Aus deinem Geburtsdatum, wie in der Numerologie.',
                 merken: false),
             RechenSchritt('Deine Sephira', '${sephira['name']}',
-                rechnung: _geburt == null
-                    ? ''
-                    : KabbalahEngine.sephiraWeg(_geburt!)),
+                rechnung:
+                    _geburt == null ? '' : KabbalahEngine.sephiraWeg(_geburt!)),
           ],
         ),
         SoulReadingCard(person: _person),

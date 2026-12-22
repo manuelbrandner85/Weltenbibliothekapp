@@ -953,8 +953,8 @@ class _EnergieRechercheScreenState extends State<EnergieRechercheScreen>
                   fontWeight: FontWeight.w600)),
           subtitle: Text('${b.autor} · ${b.lesezeit} · in der App lesen',
               style: const TextStyle(color: Colors.white70, fontSize: 14)),
-          onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => BuchAnsicht(b))),
+          onTap: () => Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => BuchAnsicht(b))),
         ),
       );
 

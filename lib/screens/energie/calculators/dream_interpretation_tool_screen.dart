@@ -1268,26 +1268,26 @@ class _PatternsTabState extends State<_PatternsTab> {
   }
 
   List<Widget> _inhalt() => [
-          _sectionHeader('Gesamt: $_total Träume'),
-          const SizedBox(height: 12),
-          if (_topTags.isNotEmpty) ...[
-            _sectionHeader('Häufigste Symbole'),
-            const SizedBox(height: 8),
-            ..._topTags.map((t) => _TagBar(tag: t, max: _topTags.first.count)),
-            const SizedBox(height: 20),
-          ],
-          if (_moodCounts.isNotEmpty) ...[
-            _sectionHeader('Stimmungsverteilung'),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: _moodCounts.entries
-                  .map((e) => _MoodBubble(mood: e.key, count: e.value))
-                  .toList(),
-            ),
-          ],
-        ];
+        _sectionHeader('Gesamt: $_total Träume'),
+        const SizedBox(height: 12),
+        if (_topTags.isNotEmpty) ...[
+          _sectionHeader('Häufigste Symbole'),
+          const SizedBox(height: 8),
+          ..._topTags.map((t) => _TagBar(tag: t, max: _topTags.first.count)),
+          const SizedBox(height: 20),
+        ],
+        if (_moodCounts.isNotEmpty) ...[
+          _sectionHeader('Stimmungsverteilung'),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _moodCounts.entries
+                .map((e) => _MoodBubble(mood: e.key, count: e.value))
+                .toList(),
+          ),
+        ],
+      ];
 
   Widget _sectionHeader(String text) => Text(text,
       style: const TextStyle(

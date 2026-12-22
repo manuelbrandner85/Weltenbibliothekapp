@@ -138,173 +138,172 @@ class _AnimatedSacredGeometryScreenState
   }
 
   List<Widget> _actions() => [
-          if (_current.atlas != null && _current.has2D)
-            IconButton(
-              icon: Icon(_in3D ? Icons.gesture : Icons.view_in_ar),
-              tooltip: _in3D ? '2D-Zeichnung zeigen' : '3D-Ansicht zeigen',
-              onPressed: () => setState(() => _show3D = !_show3D),
-            ),
-          if (!_in3D) ...[
-            IconButton(
-              icon: Icon(_autoRotate ? Icons.pause : Icons.rotate_right),
-              tooltip: _autoRotate ? 'Rotation stoppen' : 'Auto-Rotation',
-              onPressed: () {
-                setState(() => _autoRotate = !_autoRotate);
-                if (_autoRotate) {
-                  _rotate.repeat();
-                } else {
-                  _rotate.stop();
-                }
-              },
-            ),
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: 'Neu zeichnen',
-              onPressed: () => _draw
-                ..reset()
-                ..forward(),
-            ),
-          ],
-        ];
+        if (_current.atlas != null && _current.has2D)
+          IconButton(
+            icon: Icon(_in3D ? Icons.gesture : Icons.view_in_ar),
+            tooltip: _in3D ? '2D-Zeichnung zeigen' : '3D-Ansicht zeigen',
+            onPressed: () => setState(() => _show3D = !_show3D),
+          ),
+        if (!_in3D) ...[
+          IconButton(
+            icon: Icon(_autoRotate ? Icons.pause : Icons.rotate_right),
+            tooltip: _autoRotate ? 'Rotation stoppen' : 'Auto-Rotation',
+            onPressed: () {
+              setState(() => _autoRotate = !_autoRotate);
+              if (_autoRotate) {
+                _rotate.repeat();
+              } else {
+                _rotate.stop();
+              }
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            tooltip: 'Neu zeichnen',
+            onPressed: () => _draw
+              ..reset()
+              ..forward(),
+          ),
+        ],
+      ];
 
   Widget _body(BuildContext context) {
     return Column(
-        children: [
-          Expanded(
-            flex: 3,
-            child: RepaintBoundary(
-              key: _picture,
-              child: ColoredBox(
-                color: _bg,
-                child: _in3D
-                    ? LayoutBuilder(
-                        builder: (_, c) => Center(
-                          child: _turntable(
-                              math.min(c.maxWidth, c.maxHeight) * 0.94),
-                        ),
-                      )
-                    : GestureDetector(
-                        onPanUpdate: (d) {
-                          setState(() => _userRotation += d.delta.dx / 100);
-                        },
-                        child: AnimatedBuilder(
-                          animation: Listenable.merge([_draw, _rotate]),
-                          builder: (_, __) {
-                            return WBBoard.slate(
-                                child: CustomPaint(
-                              size: Size.infinite,
-                              painter: _GeometryPainter(
-                                pattern: _current,
-                                progress: _draw.value,
-                                rotation: _userRotation +
-                                    (_autoRotate
-                                        ? _rotate.value * 2 * math.pi
-                                        : 0),
-                                color: _accent,
-                              ),
-                            ));
-                          },
-                        ),
+      children: [
+        Expanded(
+          flex: 3,
+          child: RepaintBoundary(
+            key: _picture,
+            child: ColoredBox(
+              color: _bg,
+              child: _in3D
+                  ? LayoutBuilder(
+                      builder: (_, c) => Center(
+                        child: _turntable(
+                            math.min(c.maxWidth, c.maxHeight) * 0.94),
                       ),
-              ),
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            decoration: const BoxDecoration(
-              color: Color(0xFF1C1720),
-              border: Border(top: BorderSide(color: _accent, width: 0.5)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(_current.title,
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold)),
-                const SizedBox(height: 2),
-                Text(_current.meaning,
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 14, height: 1.4),
-                    maxLines: 4,
-                    overflow: TextOverflow.ellipsis),
-                if (_current == _Pattern.merkaba)
-                  TextButton(
-                    style: TextButton.styleFrom(
-                        minimumSize: const Size(0, 44),
-                        padding: EdgeInsets.zero),
-                    onPressed: _merkabaHerkunft,
-                    child: const Text('Woher der Name Merkaba kommt'),
-                  ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: _gaze,
-                        child: const Text('2 Minuten schauen und atmen'),
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Bild speichern oder teilen',
-                      icon: const Icon(Icons.share_rounded,
-                          color: Colors.white70),
-                      onPressed: () =>
-                          shareShape(context, _picture, _current.title),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          SizedBox(
-            height: 62 + MediaQuery.textScalerOf(context).scale(26),
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              itemCount: _Pattern.values.length,
-              itemBuilder: (_, i) {
-                final p = _Pattern.values[i];
-                final selected = p == _current;
-                return GestureDetector(
-                  onTap: () => _select(p),
-                  child: Container(
-                    width: 92,
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    decoration: WBBoxDecoration(
-                      world: WBWorld.energie,
-                      color: selected
-                          ? _accent.withValues(alpha: 0.3)
-                          : const Color(0xFF1E1922),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color:
-                            selected ? _accent : _accent.withValues(alpha: 0.2),
-                        width: selected ? 2 : 1,
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        WBEmojiIcon(p.emoji, size: 22),
-                        const SizedBox(height: 4),
-                        Text(p.shortLabel,
-                            style: TextStyle(
-                              color: selected ? Colors.white : Colors.white70,
-                              fontSize: 14,
+                    )
+                  : GestureDetector(
+                      onPanUpdate: (d) {
+                        setState(() => _userRotation += d.delta.dx / 100);
+                      },
+                      child: AnimatedBuilder(
+                        animation: Listenable.merge([_draw, _rotate]),
+                        builder: (_, __) {
+                          return WBBoard.slate(
+                              child: CustomPaint(
+                            size: Size.infinite,
+                            painter: _GeometryPainter(
+                              pattern: _current,
+                              progress: _draw.value,
+                              rotation: _userRotation +
+                                  (_autoRotate
+                                      ? _rotate.value * 2 * math.pi
+                                      : 0),
+                              color: _accent,
                             ),
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis),
-                      ],
+                          ));
+                        },
+                      ),
                     ),
-                  ),
-                );
-              },
             ),
           ),
-        ],
+        ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          decoration: const BoxDecoration(
+            color: Color(0xFF1C1720),
+            border: Border(top: BorderSide(color: _accent, width: 0.5)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_current.title,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold)),
+              const SizedBox(height: 2),
+              Text(_current.meaning,
+                  style: const TextStyle(
+                      color: Colors.white70, fontSize: 14, height: 1.4),
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis),
+              if (_current == _Pattern.merkaba)
+                TextButton(
+                  style: TextButton.styleFrom(
+                      minimumSize: const Size(0, 44), padding: EdgeInsets.zero),
+                  onPressed: _merkabaHerkunft,
+                  child: const Text('Woher der Name Merkaba kommt'),
+                ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: _gaze,
+                      child: const Text('2 Minuten schauen und atmen'),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Bild speichern oder teilen',
+                    icon:
+                        const Icon(Icons.share_rounded, color: Colors.white70),
+                    onPressed: () =>
+                        shareShape(context, _picture, _current.title),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 62 + MediaQuery.textScalerOf(context).scale(26),
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            itemCount: _Pattern.values.length,
+            itemBuilder: (_, i) {
+              final p = _Pattern.values[i];
+              final selected = p == _current;
+              return GestureDetector(
+                onTap: () => _select(p),
+                child: Container(
+                  width: 92,
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  decoration: WBBoxDecoration(
+                    world: WBWorld.energie,
+                    color: selected
+                        ? _accent.withValues(alpha: 0.3)
+                        : const Color(0xFF1E1922),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color:
+                          selected ? _accent : _accent.withValues(alpha: 0.2),
+                      width: selected ? 2 : 1,
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      WBEmojiIcon(p.emoji, size: 22),
+                      const SizedBox(height: 4),
+                      Text(p.shortLabel,
+                          style: TextStyle(
+                            color: selected ? Colors.white : Colors.white70,
+                            fontSize: 14,
+                          ),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 

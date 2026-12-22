@@ -458,7 +458,8 @@ class _UebungPlayerState extends State<UebungPlayer>
     final jetzt = aktiv && i == _ablauf.index;
     return Semantics(
       button: aktiv,
-      label: '${aktiv ? 'Zu Schritt ${i + 1} springen: ' : 'Schritt ${i + 1}: '}'
+      label:
+          '${aktiv ? 'Zu Schritt ${i + 1} springen: ' : 'Schritt ${i + 1}: '}'
           '${s.titel}, ${dauerText(s.sekunden)}',
       excludeSemantics: true,
       child: InkWell(
@@ -572,9 +573,8 @@ class _UebungPlayerState extends State<UebungPlayer>
             ),
             const SizedBox(width: 8),
             IconButton(
-              tooltip: a.index == a.anzahl - 1
-                  ? 'Abschließen'
-                  : 'Nächster Schritt',
+              tooltip:
+                  a.index == a.anzahl - 1 ? 'Abschließen' : 'Nächster Schritt',
               iconSize: 30,
               constraints: const BoxConstraints(minWidth: 56, minHeight: 56),
               color: Colors.white,

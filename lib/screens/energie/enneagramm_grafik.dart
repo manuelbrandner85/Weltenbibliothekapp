@@ -104,7 +104,10 @@ class _Balken extends CustomPainter {
       }
       _text(canvas, '${jetzt[i]}', Offset(x + w / 2, 16 + hoehe - h - 15),
           const TextStyle(color: Colors.white, fontSize: 11));
-      _text(canvas, '${i + 1}', Offset(x + w / 2, size.height - unten + 4),
+      _text(
+          canvas,
+          '${i + 1}',
+          Offset(x + w / 2, size.height - unten + 4),
           const TextStyle(
               color: Colors.white70,
               fontSize: 13,
@@ -114,8 +117,7 @@ class _Balken extends CustomPainter {
 
   void _text(Canvas canvas, String s, Offset mitte, TextStyle style) {
     final tp = TextPainter(
-        text: TextSpan(text: s, style: style),
-        textDirection: TextDirection.ltr)
+        text: TextSpan(text: s, style: style), textDirection: TextDirection.ltr)
       ..layout();
     tp.paint(canvas, Offset(mitte.dx - tp.width / 2, mitte.dy));
   }

@@ -82,8 +82,8 @@ List<MapEntry<String, int>> spiritDiaryTools(Iterable<SpiritDiaryEntry> all) {
 }
 
 /// Entries of [tool] (all with null) that match [query], newest first.
-List<SpiritDiaryEntry> spiritDiaryFilter(
-    Iterable<SpiritDiaryEntry> all, {String? tool, String query = ''}) {
+List<SpiritDiaryEntry> spiritDiaryFilter(Iterable<SpiritDiaryEntry> all,
+    {String? tool, String query = ''}) {
   final q = query.trim();
   return [
     for (final e in all)
@@ -93,8 +93,7 @@ List<SpiritDiaryEntry> spiritDiaryFilter(
 
 /// True if a tool wrote the journal entry with [text] at [when] into the
 /// diary as well (see SpiritTagebuch): then it is shown only once.
-bool isCopyInDiary(
-    String text, DateTime when, Iterable<SpiritDiaryEntry> own) {
+bool isCopyInDiary(String text, DateTime when, Iterable<SpiritDiaryEntry> own) {
   final first = text.split('\n').first.trim();
   if (first.length < 3) return false;
   return own.any((e) =>

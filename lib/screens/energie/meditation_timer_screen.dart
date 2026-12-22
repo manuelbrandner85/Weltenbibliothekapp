@@ -1974,6 +1974,7 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
     with TickerProviderStateMixin {
   late AnimationController _breathCtrl;
   late AnimationController _orbPulse;
+
   /// Chosen before the start; the suggestion of the meditation at first.
   late int _dauer = widget.durationMin;
   late PracticeClock _clock = PracticeClock(Duration(minutes: _dauer));
@@ -2173,8 +2174,8 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final m in {..._dauerWahl, widget.durationMin}.toList()
-                ..sort())
+              for (final m
+                  in {..._dauerWahl, widget.durationMin}.toList()..sort())
                 ChoiceChip(
                   label: Text('$m Min'),
                   selected: _dauer == m,
@@ -2242,13 +2243,13 @@ class _MeditationSessionScreenState extends State<_MeditationSessionScreen>
                     '„${widget.intention!.trim()}“. Ein Satz, den du oft '
                     'wiederholst, wird dir vertraut.'
                 : _dauer <= 5
-                ? 'Du hast dir $_minutes nur für dich genommen. Kurz und oft '
-                    'hilft dir mehr als selten und lang.'
-                : _dauer <= 15
-                    ? '$_minutes ohne Ablenkung sind heute selten. Merk dir, '
-                        'wie sich dein Atem jetzt anfühlt.'
-                    : '$_minutes sitzen zu bleiben braucht Geduld. Lass dir '
-                        'jetzt Zeit für den Übergang in den Alltag.',
+                    ? 'Du hast dir $_minutes nur für dich genommen. Kurz und oft '
+                        'hilft dir mehr als selten und lang.'
+                    : _dauer <= 15
+                        ? '$_minutes ohne Ablenkung sind heute selten. Merk dir, '
+                            'wie sich dein Atem jetzt anfühlt.'
+                        : '$_minutes sitzen zu bleiben braucht Geduld. Lass dir '
+                            'jetzt Zeit für den Übergang in den Alltag.',
             today: _dauer <= 15
                 ? 'Leg fest, wann du morgen wieder sitzt, am besten gleich '
                     'nach etwas, das du sowieso jeden Tag tust.'

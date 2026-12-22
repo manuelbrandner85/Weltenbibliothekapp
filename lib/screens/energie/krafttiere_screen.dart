@@ -280,7 +280,8 @@ class _KrafttierVerbindungState extends State<_KrafttierVerbindung> {
     final steht = 'Dieses Tier steht für ${tier.eigenschaften.join(', ')}.';
     var meaning = steht;
     if (reisen.isNotEmpty) {
-      final wie = reisen.length == 1 ? 'einer Reise' : '${reisen.length} Reisen';
+      final wie =
+          reisen.length == 1 ? 'einer Reise' : '${reisen.length} Reisen';
       meaning = '$steht Es ist dir schon auf $wie begegnet.';
       final notiz = reisen.first.$2;
       if (notiz.isNotEmpty) {

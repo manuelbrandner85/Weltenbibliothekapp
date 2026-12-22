@@ -35,9 +35,8 @@ class TarotLernSpeicher {
 }
 
 /// What a card means in a few words, for the answers.
-String tarotKurzbedeutung(TarotCard c) => c.keywords.isNotEmpty
-    ? c.keywords.take(3).join(', ')
-    : c.meaning;
+String tarotKurzbedeutung(TarotCard c) =>
+    c.keywords.isNotEmpty ? c.keywords.take(3).join(', ') : c.meaning;
 
 /// Pure logic of one question, so it can be tested.
 class TarotLernFrage {
@@ -129,8 +128,8 @@ class _TarotLernmodusState extends State<TarotLernmodus> {
   }
 
   void _neu() {
-    _frage = TarotLernFrage.naechste(widget.karten, _gelernt ?? {}, _nochmal,
-        _frage?.karte.fullId, _zufall);
+    _frage = TarotLernFrage.naechste(
+        widget.karten, _gelernt ?? {}, _nochmal, _frage?.karte.fullId, _zufall);
     _gewaehlt = null;
     _aufgedeckt = false;
   }
@@ -164,7 +163,9 @@ class _TarotLernmodusState extends State<TarotLernmodus> {
       return;
     }
     setState(() {
-      gelernt ? _gelernt!.add(f.karte.fullId) : _gelernt!.remove(f.karte.fullId);
+      gelernt
+          ? _gelernt!.add(f.karte.fullId)
+          : _gelernt!.remove(f.karte.fullId);
     });
   }
 

@@ -55,10 +55,8 @@ class TagebuchFunde {
   final List<String> fehlend;
 }
 
-String _join(Iterable<Object?> parts) => parts
-    .map((p) => '${p ?? ''}'.trim())
-    .where((p) => p.isNotEmpty)
-    .join('\n');
+String _join(Iterable<Object?> parts) =>
+    parts.map((p) => '${p ?? ''}'.trim()).where((p) => p.isNotEmpty).join('\n');
 
 DateTime? _zeit(Object? v) => DateTime.tryParse('${v ?? ''}')?.toLocal();
 

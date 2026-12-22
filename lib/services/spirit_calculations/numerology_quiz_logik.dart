@@ -76,8 +76,8 @@ QuizFrage zahlenFrage({
   List<int> vorrat = zahlenMitMeister,
   List<int> typischeFehler = const [],
 }) {
-  final falsch = ablenker(richtig, zufall,
-      vorrat: vorrat, typischeFehler: typischeFehler);
+  final falsch =
+      ablenker(richtig, zufall, vorrat: vorrat, typischeFehler: typischeFehler);
   return QuizFrage(
     id: id,
     frage: frage,
@@ -172,7 +172,8 @@ List<QuizFrage> eigeneFragen({
 }
 
 /// Questions answered wrong before come first, the rest keeps its order.
-List<QuizFrage> wiederholungZuerst(List<QuizFrage> fragen, Set<String> falsch) =>
+List<QuizFrage> wiederholungZuerst(
+        List<QuizFrage> fragen, Set<String> falsch) =>
     [
       for (final f in fragen)
         if (falsch.contains(f.id)) f,

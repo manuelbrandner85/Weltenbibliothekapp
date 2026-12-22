@@ -365,7 +365,6 @@ final List<Map<String, dynamic>> _spiritTools = [
     'screen': const AuraQuizScreen(),
   },
 
-
   // 🎵 Frequenz-Generator
   {
     'icon': Icons.graphic_eq,
@@ -688,7 +687,6 @@ final List<Map<String, dynamic>> _spiritTools = [
     'category': 'rituale',
     'screen': const BindRuneScreen(),
   },
-
 
   // 💫 Affirmationen · Cinematic AI-Studio
   {
@@ -1796,8 +1794,8 @@ class _SpiritTabModernState extends State<SpiritTabModern>
                 child: WBMaterialSurface(
                   WBMaterial.amethystChip,
                   child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                     child: Text(
                       button,
                       style: const TextStyle(

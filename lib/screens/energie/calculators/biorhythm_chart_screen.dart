@@ -603,7 +603,9 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                     ),
                     const SizedBox(width: 3),
                     Text(
-                      _zusatz(c) ? '${c.length} Tage · Zusatz' : '${c.length} Tage',
+                      _zusatz(c)
+                          ? '${c.length} Tage · Zusatz'
+                          : '${c.length} Tage',
                       style: const TextStyle(
                         color: Colors.white60,
                         fontSize: 12,
@@ -732,8 +734,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
   static const _wochentage = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
   /// Change days of the switched-on waves in the next 30 days.
-  List<Wechseltag> get _wechsel => wechseltage(_birthDate!, DateTime.now(),
-      perioden: [
+  List<Wechseltag> get _wechsel =>
+      wechseltage(_birthDate!, DateTime.now(), perioden: [
         for (final c in _cycles)
           if (_enabled.contains(c.code)) c.length,
       ]);
@@ -793,7 +795,8 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                 'stark und ruhig. Die alte Lehre nennt sie kritische Tage. Nimm '
                 'dir da etwas mehr Zeit. Wechseln zwei Wellen am selben Tag, '
                 'heißt das Doppel-Wechseltag.',
-                style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.45),
+                style: TextStyle(
+                    color: Colors.white70, fontSize: 14, height: 1.45),
               ),
               const SizedBox(height: 8),
               if (list.isEmpty)
@@ -846,11 +849,11 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                           ),
                         ),
                         Text(
-                          switch (DateTime.utc(
-                                  w.tag.year, w.tag.month, w.tag.day)
-                              .difference(DateTime.utc(
-                                  heute.year, heute.month, heute.day))
-                              .inDays) {
+                          switch (
+                              DateTime.utc(w.tag.year, w.tag.month, w.tag.day)
+                                  .difference(DateTime.utc(
+                                      heute.year, heute.month, heute.day))
+                                  .inDays) {
                             1 => 'morgen',
                             final n => 'in $n Tagen',
                           },
@@ -867,8 +870,7 @@ class _BiorhythmChartScreenState extends State<BiorhythmChartScreen>
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
                     style: TextButton.styleFrom(
-                        foregroundColor: _gold,
-                        minimumSize: const Size(0, 48)),
+                        foregroundColor: _gold, minimumSize: const Size(0, 48)),
                     onPressed: () => _erinnern(list.first),
                     icon: const Icon(Icons.notifications_active, size: 20),
                     label: const Text('An den nächsten Wechseltag erinnern'),

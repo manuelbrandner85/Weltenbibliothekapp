@@ -14,17 +14,15 @@ import 'package:weltenbibliothek/services/zusammenhang_worte.dart';
 void main() {
   group('Ikigai', () {
     test('Garten, Gärten und Gartenarbeit treffen sich', () {
-      expect(ikigaiAehnlich(ikigaiStamm('Garten'), ikigaiStamm('Gärten')),
+      expect(
+          ikigaiAehnlich(ikigaiStamm('Garten'), ikigaiStamm('Gärten')), isTrue);
+      expect(ikigaiAehnlich(ikigaiStamm('Garten'), ikigaiStamm('Gartenarbeit')),
           isTrue);
       expect(
-          ikigaiAehnlich(ikigaiStamm('Garten'), ikigaiStamm('Gartenarbeit')),
-          isTrue);
-      expect(ikigaiAehnlich(ikigaiStamm('Garten'), ikigaiStamm('Musik')),
-          isFalse);
+          ikigaiAehnlich(ikigaiStamm('Garten'), ikigaiStamm('Musik')), isFalse);
     });
 
-    test('Überschneidungen ergeben Leidenschaft, Mission, Beruf, Berufung',
-        () {
+    test('Überschneidungen ergeben Leidenschaft, Mission, Beruf, Berufung', () {
       final e = ikigaiAuswerten({
         'liebe': 'Ich liebe Gärten und Musik',
         'koennen': 'Gartenarbeit und Kochen',

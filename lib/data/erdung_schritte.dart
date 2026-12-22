@@ -207,10 +207,8 @@ const erdungUebungen = <ErdungUebung>[
           'Lass den Blick in die Ferne gehen, zu Bäumen, Himmel oder Wolken. '
               'Atme weiter ruhig, ohne etwas zu erzwingen.',
           3),
-      ErdungPhase(
-          'Nachspüren',
-          'Leg eine Hand auf den Bauch und spür drei Atemzüge lang nach.',
-          1),
+      ErdungPhase('Nachspüren',
+          'Leg eine Hand auf den Bauch und spür drei Atemzüge lang nach.', 1),
     ],
   ),
   ErdungUebung(
@@ -295,13 +293,12 @@ const erdungUebungen = <ErdungUebung>[
           2),
       ErdungPhase('3 Dinge hören',
           'Nenne drei Geräusche, nah und fern. Auch Stille hat Geräusche.', 2),
-      ErdungPhase('2 Dinge riechen',
+      ErdungPhase(
+          '2 Dinge riechen',
           'Nenne zwei Gerüche. Riech an deinem Ärmel, wenn dir nichts auffällt.',
           1),
-      ErdungPhase(
-          '1 Ding schmecken',
-          'Nenne einen Geschmack im Mund, oder nimm einen Schluck Wasser.',
-          1),
+      ErdungPhase('1 Ding schmecken',
+          'Nenne einen Geschmack im Mund, oder nimm einen Schluck Wasser.', 1),
       ErdungPhase('Ankommen',
           'Atme einmal lang aus. Du bist hier, an diesem Ort, jetzt.', 1),
     ],
@@ -370,10 +367,8 @@ const erdungUebungen = <ErdungUebung>[
           'Topf um, jäte oder lockere den Boden. Mach eine Sache nach der '
               'anderen, langsam und genau.',
           5),
-      ErdungPhase(
-          'Gießen',
-          'Gieß die Pflanze und sieh zu, wie das Wasser einsickert.',
-          1),
+      ErdungPhase('Gießen',
+          'Gieß die Pflanze und sieh zu, wie das Wasser einsickert.', 1),
       ErdungPhase(
           'Ansehen',
           'Wasch dir die Hände und sieh dir an, was du geschafft hast. Gib der '

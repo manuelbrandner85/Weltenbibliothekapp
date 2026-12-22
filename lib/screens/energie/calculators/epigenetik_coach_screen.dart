@@ -241,19 +241,19 @@ class _EpigenetikCoachScreenState extends State<EpigenetikCoachScreen> {
     final progress =
         _practices.isEmpty ? 0.0 : _doneToday.length / _practices.length;
     final body = _loading
-          ? const WBLoading(world: WBWorld.energie)
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
-              children: [
-                _buildHabit(),
-                const SizedBox(height: 14),
-                _buildForYou(),
-                const SizedBox(height: 14),
-                _buildHeader(progress),
-                const SizedBox(height: 20),
-                for (final p in _practices) _buildPracticeCard(p),
-              ],
-            );
+        ? const WBLoading(world: WBWorld.energie)
+        : ListView(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 40),
+            children: [
+              _buildHabit(),
+              const SizedBox(height: 14),
+              _buildForYou(),
+              const SizedBox(height: 14),
+              _buildHeader(progress),
+              const SizedBox(height: 20),
+              for (final p in _practices) _buildPracticeCard(p),
+            ],
+          );
     if (widget.eingebettet) return body;
     return WBScaffold(
       world: WBWorld.energie,

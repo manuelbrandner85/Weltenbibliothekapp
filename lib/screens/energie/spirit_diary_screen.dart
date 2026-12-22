@@ -282,8 +282,8 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
       showDragHandle: true,
       builder: (sheet) => SafeArea(
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(sheet).height * 0.85),
+          constraints:
+              BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.85),
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
             child: Column(
@@ -345,7 +345,9 @@ class _SpiritDiaryScreenState extends State<SpiritDiaryScreen> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _sheetButton(sheet, Icons.edit_note,
+                    _sheetButton(
+                        sheet,
+                        Icons.edit_note,
                         e.note.isEmpty ? 'Notiz schreiben' : 'Notiz ändern',
                         'note'),
                     if (tool != null && open != null)

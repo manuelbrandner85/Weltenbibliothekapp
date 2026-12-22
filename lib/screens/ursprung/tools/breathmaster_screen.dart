@@ -225,10 +225,10 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       _scaleCtrl.reverse(from: 1);
     } else {
       // Holding after breathing in stays full, after breathing out empty.
-      _scaleCtrl.value = _stepIdx > 0 &&
-              pattern.steps[_stepIdx - 1].label == 'Ausatmen'
-          ? 0
-          : 1;
+      _scaleCtrl.value =
+          _stepIdx > 0 && pattern.steps[_stepIdx - 1].label == 'Ausatmen'
+              ? 0
+              : 1;
     }
   }
 
@@ -351,8 +351,7 @@ class _BreathmasterScreenState extends State<BreathmasterScreen>
       ),
       if (v != null && n != null) ...[
         const SizedBox(height: 12),
-        Text(
-            'Stimmung vorher: ${stimmungName(v)}. Jetzt: ${stimmungName(n)}.',
+        Text('Stimmung vorher: ${stimmungName(v)}. Jetzt: ${stimmungName(n)}.',
             textAlign: TextAlign.center,
             style: const TextStyle(color: Colors.white70, fontSize: 14)),
       ],

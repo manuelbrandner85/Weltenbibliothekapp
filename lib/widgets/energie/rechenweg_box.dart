@@ -170,8 +170,8 @@ class _RechenwegBoxState extends State<RechenwegBox> {
                         margin: const EdgeInsets.only(top: 1, right: 10),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(
-                              color: accent.withValues(alpha: 0.6)),
+                          border:
+                              Border.all(color: accent.withValues(alpha: 0.6)),
                         ),
                         child: Text('${i + 1}',
                             style: TextStyle(
@@ -207,7 +207,8 @@ class _RechenwegBoxState extends State<RechenwegBox> {
                   ),
                 ),
               if (u != null) ...[
-                Divider(color: Colors.white.withValues(alpha: 0.08), height: 20),
+                Divider(
+                    color: Colors.white.withValues(alpha: 0.08), height: 20),
                 const Text('Was die Überlieferung sagt', style: head),
                 const SizedBox(height: 4),
                 Text(u.tradition, style: body),

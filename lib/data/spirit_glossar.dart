@@ -83,9 +83,10 @@ const Map<String, String> spiritGlossar = {
   'Tzolkin': 'Der heilige Kalender der Maya mit 260 Tagen: 13 Töne mal 20 '
       'Siegel.',
   // ── Vedisch ────────────────────────────────────────────────────────────
-  'Nakshatra': 'Eines der 27 Mondhäuser der indischen Astrologie. Der Tierkreis '
-      'wird dafür in 27 Abschnitte von je 13 Grad 20 Minuten geteilt. Das '
-      'Nakshatra des Mondes bei deiner Geburt gilt als besonders wichtig.',
+  'Nakshatra':
+      'Eines der 27 Mondhäuser der indischen Astrologie. Der Tierkreis '
+          'wird dafür in 27 Abschnitte von je 13 Grad 20 Minuten geteilt. Das '
+          'Nakshatra des Mondes bei deiner Geburt gilt als besonders wichtig.',
   'Dasha': 'In der indischen Astrologie ein Zeitabschnitt deines Lebens, über '
       'den ein Planet herrscht. Die Reihenfolge und Länge der Abschnitte '
       'ergeben sich aus dem Stand des Mondes bei der Geburt.',
@@ -115,9 +116,10 @@ const Map<String, String> spiritGlossar = {
   'Autorität': 'Im Human Design die Stelle im Körperbild, nach der du gute '
       'Entscheidungen treffen sollst, zum Beispiel Bauchgefühl oder Gefühle '
       'erst abwarten.',
-  'Profil': 'Im Human Design zwei Zahlen wie 3/5. Sie kommen aus den Linien der '
-      'Sonnen-Tore bei Geburt und etwa 88 Tage davor und beschreiben deine '
-      'Rolle im Leben.',
+  'Profil':
+      'Im Human Design zwei Zahlen wie 3/5. Sie kommen aus den Linien der '
+          'Sonnen-Tore bei Geburt und etwa 88 Tage davor und beschreiben deine '
+          'Rolle im Leben.',
   'Strategie': 'Im Human Design die Art, wie dein Typ nach der Lehre am besten '
       'handelt, zum Beispiel „auf eine Gelegenheit antworten“.',
   // ── Runen ──────────────────────────────────────────────────────────────
@@ -137,7 +139,8 @@ const Map<String, String> spiritGlossar = {
   'Sephira': 'Eine der zehn Kugeln am kabbalistischen Lebensbaum, zum Beispiel '
       'Kether (Krone) oben und Malkuth (Reich) unten. Jede steht für eine '
       'Eigenschaft. Mehrzahl: Sephiroth.',
-  'Sephiroth': 'Die zehn Kugeln am kabbalistischen Lebensbaum, Einzahl Sephira.',
+  'Sephiroth':
+      'Die zehn Kugeln am kabbalistischen Lebensbaum, Einzahl Sephira.',
   'Pfad': 'Am kabbalistischen Lebensbaum eine der 22 Verbindungen zwischen den '
       'Sephiroth. Jeder Pfad ist einem hebräischen Buchstaben zugeordnet.',
   'Lebensbaum': 'Das Bild der Kabbala aus zehn Sephiroth und 22 Pfaden. Es '
@@ -155,8 +158,9 @@ const Map<String, String> spiritGlossar = {
   'Karmazahl': 'Die Zahlen 13, 14, 16 und 19, wenn sie unterwegs in einer '
       'Rechnung auftauchen. Sie gelten in der Numerologie als Hinweis auf ein '
       'Lebensthema, an dem man wachsen soll.',
-  'Quersumme': 'Alle Ziffern einer Zahl zusammengezählt. Die Quersumme von 1990 '
-      'ist 1+9+9+0 = 19.',
+  'Quersumme':
+      'Alle Ziffern einer Zahl zusammengezählt. Die Quersumme von 1990 '
+          'ist 1+9+9+0 = 19.',
   'Ausdruckszahl': 'Die Summe aller Buchstaben deines vollen Geburtsnamens, '
       'auf eine Ziffer gebracht. Sie steht für deine Begabungen.',
   'Seelenzahl': 'Die Summe der Vokale deines Namens. Sie steht in der '
@@ -188,10 +192,12 @@ const Map<String, String> spiritGlossar = {
       'Daumen und Zeigefinger zum Kreis. Sie wird in der Meditation gehalten.',
   'Mantra': 'Ein Wort, eine Silbe oder ein Satz, die man wiederholt, laut oder '
       'still, um sich zu sammeln. Bekannt ist „Om“.',
-  'Sigille': 'Ein selbst gezeichnetes Zeichen für einen Wunsch. Man formt es aus '
-      'den Buchstaben des Wunsches, bis man den Satz nicht mehr lesen kann.',
-  'Tageskarte': 'Eine Karte, die du einmal am Tag ziehst. Sie gilt als Anregung '
-      'für den Tag, nicht als Vorhersage.',
+  'Sigille':
+      'Ein selbst gezeichnetes Zeichen für einen Wunsch. Man formt es aus '
+          'den Buchstaben des Wunsches, bis man den Satz nicht mehr lesen kann.',
+  'Tageskarte':
+      'Eine Karte, die du einmal am Tag ziehst. Sie gilt als Anregung '
+          'für den Tag, nicht als Vorhersage.',
 };
 
 String _schluessel(String wort) => wort

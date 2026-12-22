@@ -235,10 +235,12 @@ class _IkigaiScreenState extends State<IkigaiScreen> {
       today = 'Schreib heute zu dem leeren Bereich drei Stichworte, auch '
           'wenn sie dir klein vorkommen.';
     } else if (e.mitte.isNotEmpty) {
-      meaning = '${_liste(e.mitte)} ${e.mitte.length == 1 ? 'taucht' : 'tauchen'} bei dir in drei oder vier '
+      meaning =
+          '${_liste(e.mitte)} ${e.mitte.length == 1 ? 'taucht' : 'tauchen'} bei dir in drei oder vier '
           'Bereichen auf. Dort berühren sich Freude, Können, Bedarf und '
           'Halt am stärksten, das ist der Kern deines Ikigai.';
-      today = 'Nimm dir heute 15 Minuten für ${_liste(e.mitte.take(1).toList())}, '
+      today =
+          'Nimm dir heute 15 Minuten für ${_liste(e.mitte.take(1).toList())}, '
           'ganz bewusst, und schreib danach auf, wie es sich angefühlt hat.';
     } else if (gefunden.isNotEmpty) {
       final erster = gefunden.first;

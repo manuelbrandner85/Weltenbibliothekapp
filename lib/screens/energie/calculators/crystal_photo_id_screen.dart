@@ -342,8 +342,8 @@ class _CrystalPhotoIdScreenState extends State<CrystalPhotoIdScreen> {
     }
     if (!mounted) return;
     setState(() => _added = true);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('${c.name} steht jetzt in „Meine Kristalle“.')));
+    ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${c.name} steht jetzt in „Meine Kristalle“.')));
   }
 
   List<Widget> _forStone(CrystalEntry c) {

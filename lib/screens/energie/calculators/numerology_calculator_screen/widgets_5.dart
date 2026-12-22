@@ -83,8 +83,10 @@ extension _Widgets5 on _NumerologyCalculatorScreenState {
 
   // ── Zyklen ─────────────────────────────────────────────────────────────
 
-  Map<String, dynamic>? _aktuell(List<Map<String, dynamic>>? phasen,
-      int Function(Map<String, dynamic>) start, int? Function(Map<String, dynamic>) ende) {
+  Map<String, dynamic>? _aktuell(
+      List<Map<String, dynamic>>? phasen,
+      int Function(Map<String, dynamic>) start,
+      int? Function(Map<String, dynamic>) ende) {
     if (phasen == null) return null;
     for (final p in phasen) {
       final e = ende(p);
@@ -116,9 +118,8 @@ extension _Widgets5 on _NumerologyCalculatorScreenState {
     final aStart = abschnitt['startAge'] as int;
     final aEnde = abschnitt['cycle'] == 3 ? null : abschnitt['endAge'] as int;
     final gStart = gipfel['startAge'] as int;
-    final gEnde = gipfel['pinnacle'] == 4
-        ? null
-        : gStart + (gipfel['duration'] as int);
+    final gEnde =
+        gipfel['pinnacle'] == 4 ? null : gStart + (gipfel['duration'] as int);
     final aTexte = cycleSections(aNr, aStart, aEnde, _age);
     final gTexte = pinnacleSections(gNr, gStart, gEnde, _age);
     final aWorum = _abschnittText(aTexte, 'Hier stehst du gerade') ?? '';
@@ -131,7 +132,8 @@ extension _Widgets5 on _NumerologyCalculatorScreenState {
         orElse: () => const <String, dynamic>{});
     final hNr = ganz?['number'] as int?;
     final b = _profile!.birthDate;
-    final bis = gEnde == null ? 'für den Rest des Lebens' : 'bis du $gEnde bist';
+    final bis =
+        gEnde == null ? 'für den Rest des Lebens' : 'bis du $gEnde bist';
     return [
       const SizedBox(height: 12),
       RechenwegBox(
@@ -280,8 +282,7 @@ extension _Widgets5 on _NumerologyCalculatorScreenState {
         ? 0
         : NumerologyEngine.calculatePersonalMonth(_profile!.birthDate, now);
     final m = monthTexts(monat);
-    final gutFuer =
-        _abschnittText(yearSections(personalYear), 'Gut für') ?? '';
+    final gutFuer = _abschnittText(yearSections(personalYear), 'Gut für') ?? '';
     return SpiritForYou(
       meaning: 'Dein Jahr ${now.year} steht unter der $personalYear: '
           '${yearTitle(personalYear)}. ${gutFuer.isEmpty ? '' : 'Gut dafür: $gutFuer '}'

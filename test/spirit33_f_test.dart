@@ -102,8 +102,7 @@ void main() {
   });
 
   group('Erinnerungs-Termine', () {
-    test('new moon evenings lie ahead, at 18 o clock, about a month apart',
-        () {
+    test('new moon evenings lie ahead, at 18 o clock, about a month apart', () {
       final jetzt = DateTime(2026, 12, 22, 12);
       final abende = NeumondErinnerung.termine(0, jetzt);
       expect(abende, hasLength(3));

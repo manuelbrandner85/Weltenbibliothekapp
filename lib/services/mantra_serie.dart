@@ -61,5 +61,4 @@ DateTime? startAusText(String? text) {
 
 /// Day of the journey that [heute] is, counted from 1. Past day 21 it keeps
 /// counting, so the page can say the journey is over.
-int serienTag(DateTime start, DateTime heute) =>
-    daysBetween(start, heute) + 1;
+int serienTag(DateTime start, DateTime heute) => daysBetween(start, heute) + 1;

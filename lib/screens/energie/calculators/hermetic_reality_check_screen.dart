@@ -154,7 +154,8 @@ class _HermeticRealityCheckScreenState
     }
   }
 
-  Future<void> _speichereKi(String situation, String gesetz, String antwort) async {
+  Future<void> _speichereKi(
+      String situation, String gesetz, String antwort) async {
     final eintrag = {
       'datum': DateTime.now().toIso8601String(),
       'situation': situation,
@@ -165,8 +166,7 @@ class _HermeticRealityCheckScreenState
     setState(() => _frueher = neu);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setStringList(
-          _kiKey, [for (final e in neu) jsonEncode(e)]);
+      await prefs.setStringList(_kiKey, [for (final e in neu) jsonEncode(e)]);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(

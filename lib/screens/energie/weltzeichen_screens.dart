@@ -624,9 +624,9 @@ class VedischScreen extends StatelessWidget {
                     'gelaufen war, so viel von dieser ersten Phase war schon '
                     'vorbei. Danach folgen die Phasen in fester Reihe: '
                     '${[
-                      for (var i = 0; i < 9; i++)
-                        '${dashaHerrscher[i]} ${dashaJahre[i]}',
-                    ].join(', ')} Jahre.'),
+                  for (var i = 0; i < 9; i++)
+                    '${dashaHerrscher[i]} ${dashaJahre[i]}',
+                ].join(', ')} Jahre.'),
           const RechenSchritt('Tierkreis', 'nach den Sternen',
               merken: false,
               rechnung: 'In Indien misst man an den Sternen, bei uns am '

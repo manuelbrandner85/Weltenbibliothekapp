@@ -110,7 +110,8 @@ List<GesamtQuelle> _ausGeburt(EnergieProfile p, DateTime jetzt) {
   final zeit = _zeit(p);
   final b = p.birthDate;
   // Clock at the birth place, held as UTC like GeburtDaten.local.
-  final local = DateTime.utc(b.year, b.month, b.day, zeit?.$1 ?? 12, zeit?.$2 ?? 0);
+  final local =
+      DateTime.utc(b.year, b.month, b.day, zeit?.$1 ?? 12, zeit?.$2 ?? 0);
   final utc = TimezoneHelper.birthMomentUtc(
     local: local,
     latitude: p.birthLatitude,
@@ -336,7 +337,9 @@ List<GesamtThema> themenZaehlen(List<GesamtQuelle> quellen) {
   final order = byTheme.keys.toList();
   out.sort((a, b) {
     final c = b.anzahl.compareTo(a.anzahl);
-    return c != 0 ? c : order.indexOf(a.thema).compareTo(order.indexOf(b.thema));
+    return c != 0
+        ? c
+        : order.indexOf(a.thema).compareTo(order.indexOf(b.thema));
   });
   return out;
 }

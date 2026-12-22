@@ -183,11 +183,11 @@ class _FruehereLebenScreenState extends State<FruehereLebenScreen> {
           Text(
               switch (_letzte(notizen)) {
                 ('heute', final zitat) =>
-                    'Achte heute darauf, wo dir das Gefühl aus „$zitat“ '
-                        'begegnet. Schreib abends einen Satz dazu.',
+                  'Achte heute darauf, wo dir das Gefühl aus „$zitat“ '
+                      'begegnet. Schreib abends einen Satz dazu.',
                 (_, final zitat) =>
-                    'Frag dich heute: Was in meinem jetzigen Leben passt zu '
-                        '„$zitat“? Schreib die Antwort in dein Tagebuch.',
+                  'Frag dich heute: Was in meinem jetzigen Leben passt zu '
+                      '„$zitat“? Schreib die Antwort in dein Tagebuch.',
                 null =>
                   'Such ein Land oder eine Zeit aus, die dich schon immer '
                       'angezogen hat. Schreib drei Sätze: Was zieht mich '
