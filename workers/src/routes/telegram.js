@@ -8,6 +8,7 @@
 import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, jsonResponse } from '../lib/http.js';
 import { allowed } from '../lib/actor.js';
+import { rateLimitKey } from '../../media.mjs';
 
 export const KANAL_NAMEN = {
   weltenbibliothek: 'Hauptkanal',
@@ -172,7 +173,7 @@ export async function handleTelegramRoutes(request, env, ctx, url, path, method)
     const kanal = KANAL_NAMEN[kanalRaw] ? kanalRaw : null;
     if (!q && !thema) return jsonResponse({ error: 'Bitte ein Suchwort mit mindestens zwei Zeichen eingeben.', treffer: [] }, 200);
     const ip = request.headers.get('CF-Connecting-IP') || 'x';
-    if (!await allowed(env.SUCHE_LIMITER, `tgsuche:${ip}`)) {
+    if (!await allowed(env.SUCHE_LIMITER, `tgsuche:${rateLimitKey(ip)}`)) {
       return jsonResponse({ error: 'Zu viele Suchen in kurzer Zeit. Bitte kurz warten.', treffer: [] }, 200);
     }
     try {
