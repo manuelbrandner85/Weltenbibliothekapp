@@ -502,8 +502,8 @@ class _FreundeScreenState extends State<FreundeScreen>
                       icon: Icons.music_note_rounded,
                       label: 'Klingelton',
                       detail: tone.data?.name ?? 'Wie es bei Anrufen klingelt',
-                      onTap: () => go((x) => friendSheet<void>(
-                          x, const KlingeltonSheet())))),
+                      onTap: () => go((x) =>
+                          friendSheet<void>(x, const KlingeltonSheet())))),
               SheetChoice(
                   icon: Icons.qr_code,
                   label: 'Mein Freunde-Code',

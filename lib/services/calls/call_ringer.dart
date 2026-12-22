@@ -98,8 +98,8 @@ class CallRinger {
         textDecline: 'Ablehnen',
         isCustomNotification: true,
         isShowLogo: false,
-        ringtonePath: tone ??
-            (ownTone ? 'weltenbibliothek_anruf' : CallTones.systemRaw),
+        ringtonePath:
+            tone ?? (ownTone ? 'weltenbibliothek_anruf' : CallTones.systemRaw),
         backgroundColor: '#0E0B16',
         actionColor: '#3DDC84',
         textColor: '#FFFFFF',

@@ -71,7 +71,7 @@ class _FreundeScannerState extends State<FreundeScanner> {
     if (capture.barcodes.isNotEmpty && mounted) {
       setState(() => _hint =
           'Das ist kein Freunde-Code der Weltenbibliothek. Halte die Kamera '
-          'auf den Code, den die andere Person unter „Freunde“ zeigt.');
+              'auf den Code, den die andere Person unter „Freunde“ zeigt.');
     }
   }
 

@@ -58,8 +58,8 @@ void main() {
         expect(t.asset, startsWith('sounds/klingel_'));
         expect(t.raw, isNotEmpty);
       }
-      expect(CallTones.all.map((t) => t.id).toSet().length,
-          CallTones.all.length);
+      expect(
+          CallTones.all.map((t) => t.id).toSet().length, CallTones.all.length);
     });
 
     test('the ringing screen plays the chosen tone', () {
