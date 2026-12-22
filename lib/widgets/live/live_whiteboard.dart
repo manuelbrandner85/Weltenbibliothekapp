@@ -8,6 +8,7 @@ import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 import '../../config/wb_design.dart';
 import '../../services/live_stage.dart';
 import '../../services/live_stage_service.dart';
+import '../wb/wb_craft.dart';
 
 class LiveWhiteboard extends StatefulWidget {
   const LiveWhiteboard({super.key, required this.stage, required this.world});
@@ -145,13 +146,16 @@ class _LiveWhiteboardState extends State<LiveWhiteboard> {
                           onPanUpdate:
                               mayDraw ? (d) => _add(d.localPosition) : null,
                           onPanEnd: mayDraw ? (_) => _finish() : null,
-                          child: CustomPaint(
-                            size: Size.infinite,
-                            painter: BoardPainter(
-                              stage.strokes,
-                              current: _current,
-                              color: _color,
-                              width: _width,
+                          // Chalk on a photographed slate board.
+                          child: WBBoard.slate(
+                            child: CustomPaint(
+                              size: Size.infinite,
+                              painter: BoardPainter(
+                                stage.strokes,
+                                current: _current,
+                                color: _color,
+                                width: _width,
+                              ),
                             ),
                           ),
                         ),
@@ -166,7 +170,7 @@ class _LiveWhiteboardState extends State<LiveWhiteboard> {
       );
 }
 
-/// Paints a slate board: dark, slightly lit in the middle, chalk lines.
+/// Paints the chalk lines; the slate itself is a photo below (WBBoard.slate).
 class BoardPainter extends CustomPainter {
   BoardPainter(this.strokes,
       {this.current = const [], this.color = 0, this.width = 4});
@@ -180,16 +184,7 @@ class BoardPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(0, -0.2),
-          radius: 1.1,
-          colors: [Color(0xFF26302C), Color(0xFF151B19)],
-        ).createShader(rect),
-    );
+    canvas.clipRect(Offset.zero & size);
     for (final s in strokes) {
       _line(canvas, size, s.points, s.color, s.width);
     }

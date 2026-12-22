@@ -8,6 +8,7 @@ import '../../../data/vorhang_wissen/schriften.dart';
 import '../../../services/vorhang/geheimschrift.dart';
 import '../../../widgets/wb/wb_box_decoration.dart';
 import '../../../widgets/wb/wb_panel.dart';
+import '../../../widgets/wb/wb_remote_picture.dart';
 import 'original_regal.dart';
 
 /// The puzzle of a writing, null when it has none.
@@ -394,14 +395,25 @@ class _ZahlenRaetselState extends State<ZahlenRaetsel> {
           label: 'Minoische Zahl aus ${_zahl ~/ 1000} Strahlenkreisen, '
               '${_zahl ~/ 100 % 10} Kreisen, ${_zahl ~/ 10 % 10} waagerechten '
               'und ${_zahl % 10} senkrechten Strichen',
-          child: Container(
-            height: 120,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: const Color(0xFFB98B5E),
-              borderRadius: BorderRadius.circular(12),
+          // Signs pressed into a photographed tablet of fired clay.
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(
+              height: 120,
+              width: double.infinity,
+              child: Stack(fit: StackFit.expand, children: [
+                LayoutBuilder(
+                  builder: (_, box) => WBRemotePicture(
+                    'pages:vorhang/ton_tafel.webp',
+                    width: box.maxWidth,
+                    height: box.maxHeight,
+                    fit: BoxFit.cover,
+                    fallback: const ColoredBox(color: Color(0xFFB98B5E)),
+                  ),
+                ),
+                CustomPaint(painter: _ZahlenMaler(_zahl)),
+              ]),
             ),
-            child: CustomPaint(painter: _ZahlenMaler(_zahl)),
           ),
         ),
         const SizedBox(height: 12),
@@ -440,6 +452,13 @@ class _ZahlenMaler extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // A groove in clay: its lower edge catches the light from the upper
+    // left, so a light line lies just below the dark one.
+    final licht = Paint()
+      ..color = const Color(0x8CFFE6C4)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.5
+      ..strokeCap = StrokeCap.round;
     final p = Paint()
       ..color = const Color(0xFF3B2413)
       ..style = PaintingStyle.stroke
@@ -456,11 +475,17 @@ class _ZahlenMaler extends CustomPainter {
         if (stellen[i] > 0) i
     ];
     final breite = min(size.width / used.length, 90.0);
-    var x = (size.width - breite * used.length) / 2;
-    for (final art in used) {
-      _gruppe(canvas, p, Rect.fromLTWH(x, 0, breite, size.height), art,
-          stellen[art]);
-      x += breite;
+    for (final (stift, versatz) in [(licht, 1.4), (p, 0.0)]) {
+      var x = (size.width - breite * used.length) / 2;
+      for (final art in used) {
+        _gruppe(
+            canvas,
+            stift,
+            Rect.fromLTWH(x + versatz, versatz, breite, size.height),
+            art,
+            stellen[art]);
+        x += breite;
+      }
     }
   }
 

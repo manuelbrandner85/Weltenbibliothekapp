@@ -228,6 +228,7 @@ class TresorRangKarte extends StatelessWidget {
                         naechster == null
                             ? rang.satz
                             : 'Akten gelesen: ${stand.gelesen.length} · '
+                                'Ermittelt: ${stand.ermittelt.length} · '
                                 'Fälle gelöst: ${stand.geloest.length}\n'
                                 'Noch ${naechster.ab - p} bis „${naechster.name}“.',
                         style: verborgenSub),
@@ -257,7 +258,8 @@ class TresorRangKarte extends StatelessWidget {
                         fontSize: 18, color: verborgenGold)),
                 const SizedBox(height: 6),
                 const Text(
-                    'Eine gelesene Akte zählt 1 Punkt, ein gelöster Fall 3.',
+                    'Eine gelesene Akte zählt 1 Punkt, eine eigene Ermittlung 2, '
+                    'ein gelöster Fall 3.',
                     style: verborgenSub),
                 for (final r in tresorRaenge)
                   Padding(

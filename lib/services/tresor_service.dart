@@ -158,10 +158,9 @@ class TresorService {
       final ok =
           await _db.rpc('tresor_mark', params: {'p_kind': art, 'p_id': id});
       if (ok != true) return;
-      final n = fortschritt.value;
-      fortschritt.value = TresorFortschritt(
-        gelesen: art == 'akte' ? {...n.gelesen, id} : n.gelesen,
-        geloest: art == 'fall' ? {...n.geloest, id} : n.geloest,
+      fortschritt.value = fortschritt.value.mit(
+        gelesen: art == 'akte' ? {id} : const {},
+        geloest: art == 'fall' ? {id} : const {},
       );
     } catch (_) {
       // Counted the next time the entry is opened.

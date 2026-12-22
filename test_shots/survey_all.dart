@@ -266,6 +266,13 @@ import 'package:weltenbibliothek/screens/vorhang/manipulation_detector_screen.da
 import 'package:weltenbibliothek/screens/materie/spurensuche_screen.dart' as spur;
 import 'package:weltenbibliothek/services/spurensuche_service.dart' as spur_svc;
 import 'spur_fixture.dart';
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_ermitteln_screen.dart' as te1;
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_geld_screen.dart' as te2;
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_zeugen_screen.dart' as te3;
+import 'package:weltenbibliothek/screens/materie/tresor/tresor_panorama_screen.dart' as te4;
+import 'package:weltenbibliothek/data/tresor/tresor_ermitteln.dart' as te5;
+import 'package:weltenbibliothek/data/tresor/tresor_modell.dart' as te6;
+import 'tresor_ermitteln_fixture.dart' as te7;
 import 'package:weltenbibliothek/screens/materie/recherche_tief/aenderungen_screen.dart' as rt_diff;
 import 'package:weltenbibliothek/screens/materie/recherche_tief/beobachten_screen.dart' as rt_watch;
 import 'package:weltenbibliothek/screens/materie/recherche_tief/live_rueckblick_screen.dart' as rt_live;
@@ -1111,6 +1118,24 @@ void main() {
             frage: 'meer',
           ),
         ),
+    'tresor_ermitteln': () => te1.TresorErmittelnScreen(te7.ermChile,
+        beweise: te7.chileBeweise,
+        faelle: const [],
+        alle: te7.ermittelnAlle),
+    'tresor_geldstroeme': () => te2.TresorGeldScreen(
+        beweise: te7.ermittelnBeweise, akten: te7.ermittelnAkten),
+    'tresor_wer_wusste': () => te2.TresorWissenScreen(
+        beweise: te7.ermittelnBeweise, akten: te7.ermittelnAkten),
+    'tresor_zeuge': () => te3.TresorZeugeScreen(te7.ermKissinger,
+        kiErlaubt: false,
+        zitate: te5.tresorZitateVon(te7.ermKissinger, te7.ermittelnBeweise)),
+    'tresor_dossier': () => te3.TresorDossierScreen(te7.ermKissinger,
+        dossier: const te5.TresorDossier(te7.ermKissinger),
+        akten: te7.ermittelnAkten,
+        zitate: te5.tresorZitateVon(te7.ermKissinger, te7.ermittelnBeweise)),
+    'tresor_panorama': () => te4.TresorPanoramaScreen(
+        te6.TresorGruppe('vorhang', 'Kriege und Vorwände', [te7.ermChile]),
+        vorschau: true),
   };
 
   setUpAll(() async {

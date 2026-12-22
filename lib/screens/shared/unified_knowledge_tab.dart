@@ -18,6 +18,7 @@ import '../../utils/wb_network_image.dart';
 import '../../widgets/wb/wb_box_decoration.dart';
 import '../../widgets/wb/wb_kit.dart';
 import '../../widgets/wb/wb_panel.dart';
+import '../../widgets/wb/wb_remote_picture.dart';
 import '../../widgets/wb/wb_tabs.dart';
 import '../../widgets/welten/pages_bild.dart';
 import '../wissen/buecher/buchseite.dart';
@@ -285,6 +286,37 @@ class _UnifiedKnowledgeTabState extends State<UnifiedKnowledgeTab>
   }
 
   Widget _header() {
+    // Shelves of a real library behind the title, darkened for the text;
+    // the slow light of the world drifts over them.
+    return Stack(children: [
+      Positioned.fill(
+        child: LayoutBuilder(
+          builder: (_, box) => WBRemotePicture(
+            'assets/live/library.webp',
+            width: box.maxWidth,
+            height: box.maxHeight,
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, 0.45),
+            fallback: const SizedBox.shrink(),
+          ),
+        ),
+      ),
+      const Positioned.fill(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xB3000000), Color(0xE6000000)],
+            ),
+          ),
+        ),
+      ),
+      _headerContent(),
+    ]);
+  }
+
+  Widget _headerContent() {
     return CustomPaint(
       painter: _AmbientPainter(_ambient, context.wb.palette(_world).primary),
       child: Padding(
@@ -724,7 +756,7 @@ class _AmbientPainter extends CustomPainter {
         110,
         Paint()
           ..shader = RadialGradient(
-            colors: [color.withValues(alpha: 0.10), color.withValues(alpha: 0)],
+            colors: [color.withValues(alpha: 0.2), color.withValues(alpha: 0)],
           ).createShader(area),
       );
     }

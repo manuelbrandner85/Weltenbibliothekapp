@@ -69,19 +69,38 @@ TresorAkte? tresorAkteDerWoche(List<TresorAkte> alle, DateTime heute) {
 
 /// What the person has read and solved, counted by the server.
 class TresorFortschritt {
-  const TresorFortschritt({this.gelesen = const {}, this.geloest = const {}});
+  const TresorFortschritt(
+      {this.gelesen = const {},
+      this.geloest = const {},
+      this.ermittelt = const {}});
   final Set<String> gelesen;
   final Set<String> geloest;
+
+  /// Files the person investigated on her own.
+  final Set<String> ermittelt;
 
   static Set<String> _ids(Object? v) =>
       {for (final e in v is List ? v : const []) '$e'};
 
   factory TresorFortschritt.aus(Object? v) => v is Map
-      ? TresorFortschritt(gelesen: _ids(v['read']), geloest: _ids(v['solved']))
+      ? TresorFortschritt(
+          gelesen: _ids(v['read']),
+          geloest: _ids(v['solved']),
+          ermittelt: _ids(v['investigated']))
       : const TresorFortschritt();
 
-  /// A solved case counts like three entries.
-  int get punkte => gelesen.length + geloest.length * 3;
+  /// A copy with more read, solved or investigated.
+  TresorFortschritt mit(
+          {Set<String> gelesen = const {},
+          Set<String> geloest = const {},
+          Set<String> ermittelt = const {}}) =>
+      TresorFortschritt(
+          gelesen: {...this.gelesen, ...gelesen},
+          geloest: {...this.geloest, ...geloest},
+          ermittelt: {...this.ermittelt, ...ermittelt});
+
+  /// An own investigation counts like two entries, a solved case like three.
+  int get punkte => gelesen.length + ermittelt.length * 2 + geloest.length * 3;
 }
 
 class TresorRang {
