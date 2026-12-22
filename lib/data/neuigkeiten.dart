@@ -11,6 +11,30 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-22-03",
+      "titel": "Spirit persönlicher",
+      "items": [
+        {
+          "titel": "Mein Spirit-Tag",
+          "was": "Oben in Spirit steht jetzt dein Tag auf einen Blick: Mond, Planetenstunde, dein stärkster Transit, Biorhythmus, Tageskarte und Tageszahl, dazu ein Satz, was das für dich heißt.",
+          "wo": "Energie, Spirit, ganz oben",
+          "foto": "intro_neu"
+        },
+        {
+          "titel": "Deine Praxis und Erinnerungen",
+          "was": "Die App zählt deine Übungen, zeigt Minuten je Woche und was dir guttut. Erinnerungen an Neumond, Vollmond, gute Tage und mehr schaltest du einzeln ein.",
+          "wo": "Energie, Spirit, Deine Praxis und Erinnerungen",
+          "foto": "intro_halle"
+        },
+        {
+          "titel": "Klarer und ohne Doppeltes",
+          "was": "Werkzeuge, die dasselbe taten, sind zusammengelegt. Ein Tagebuch sammelt alle Ergebnisse, Fachwörter werden beim Antippen erklärt, und viele Rechner sagen jetzt in Worten statt Prozent, was sie meinen.",
+          "wo": "Energie, Spirit",
+          "foto": "intro_neu"
+        }
+      ]
+    },
+    {
       "id": "2026-12-22-02",
       "titel": "Version 5.83.0",
       "items": [

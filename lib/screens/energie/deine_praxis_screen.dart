@@ -122,7 +122,7 @@ class _DeinePraxisScreenState extends State<DeinePraxisScreen> {
           style: geburtKlein),
       Text(
           'Insgesamt ${alle.length == 1 ? '1 Übung' : '${alle.length} Übungen'}'
-          ', ${minutenText(gesamt)}.',
+          ', ${minutenText(gesamt).replaceFirst(RegExp(r'\.$'), '')}.',
           style: geburtKlein),
       const WissenTitel('Minuten je Woche'),
       _wochenBalken(wochen),
