@@ -56,7 +56,8 @@ void main() {
       expect(ids.add(id), isTrue, reason: 'doppelt: $id');
       expect(p['roles'], isA<List<dynamic>>(), reason: id);
       expect(p['bio_sources'], isA<List<dynamic>>(), reason: id);
-      for (final r in (p['roles'] as List<dynamic>).cast<Map<String, dynamic>>()) {
+      for (final r
+          in (p['roles'] as List<dynamic>).cast<Map<String, dynamic>>()) {
         expect((r['rolle'] as String).isNotEmpty, isTrue, reason: id);
       }
       for (final q
@@ -73,7 +74,8 @@ void main() {
       if (url.isEmpty) continue;
       expect(url, startsWith('https://upload.wikimedia.org/'));
       expect((p['photo_credit'] as String), contains('Wikimedia Commons'));
-      expect((p['photo_page'] as String), startsWith('https://commons.wikimedia.org/'));
+      expect((p['photo_page'] as String),
+          startsWith('https://commons.wikimedia.org/'));
     }
   });
 
