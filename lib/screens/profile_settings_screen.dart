@@ -21,6 +21,7 @@ import '../models/energie_profile.dart';
 import '../services/avatar_upload_service.dart'; // 👤 AVATAR UPLOAD
 import '../services/supabase_service.dart'; // 🔥 Supabase Auth
 import '../services/tresor_heft_service.dart';
+import '../services/chat/freunde_zaehler.dart';
 import '../services/haptic_service.dart';
 import '../services/haptic_feedback_service.dart'; // 📳 NEW: Haptic Feedback
 import '../services/privacy_mode_service.dart'; // 🛡️ D3
@@ -1111,6 +1112,9 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       final wer = supabase.auth.currentUser?.id;
       await TresorHeftService.instance.vorAbmelden();
       await TresorHeftService.instance.abmelden(wer);
+      // So do the friendships and missed calls noted on this phone.
+      await FriendAcceptLog.instance.clear(wer);
+      await CallMissedBadge.instance.clear(wer);
       await _storageService.deleteEnergieProfile();
       await _storageService.deleteMaterieProfile();
       await WbGenderStore.clear();
