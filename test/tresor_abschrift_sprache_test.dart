@@ -9,7 +9,8 @@ void main() {
   ];
   const englisch = [
     TresorAbschnitt(0, 'Good evening, my fellow citizens.'),
-    TresorAbschnitt(8, 'This is the situation we are in, and it has been hard.'),
+    TresorAbschnitt(
+        8, 'This is the situation we are in, and it has been hard.'),
   ];
 
   test('German lines are named German even when English is spoken', () {
@@ -27,7 +28,8 @@ void main() {
     const kurz = [TresorAbschnitt(0, 'Moskau, 1962.')];
     expect(
         tresorAbschriftSprache(kurz,
-            gesprochen: 'ru', hinweis: 'Zeitmarken ungefähr, ins Deutsche übertragen.'),
+            gesprochen: 'ru',
+            hinweis: 'Zeitmarken ungefähr, ins Deutsche übertragen.'),
         'de');
     expect(tresorAbschriftSprache(kurz, gesprochen: 'ru'), 'ru');
     expect(tresorAbschriftZeile('de', 'ru'),
