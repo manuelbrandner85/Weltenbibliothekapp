@@ -478,7 +478,7 @@ RESET ROLE;
 \ir ../migrations/20261223_v327_tresor_tief2_08b.sql
 \ir ../migrations/20261223_v328_tresor_tief2_09a.sql
 \ir ../migrations/20261223_v329_tresor_tief2_10a.sql
-\ir ../migrations/20261223_v329_tresor_tief2_10b.sql
+\ir ../migrations/20261223_v329_tresor_tief2_zz_cleanup.sql
 CREATE TEMP TABLE before_repeat AS SELECT count(*) AS n FROM tresor_exhibits;
 \ir ../migrations/20261222_v290_tresor_exhibits_01.sql
 \ir ../migrations/20261222_v291_tresor_exhibits_02.sql
@@ -508,13 +508,15 @@ CREATE TEMP TABLE before_repeat AS SELECT count(*) AS n FROM tresor_exhibits;
 \ir ../migrations/20261223_v327_tresor_tief2_08b.sql
 \ir ../migrations/20261223_v328_tresor_tief2_09a.sql
 \ir ../migrations/20261223_v329_tresor_tief2_10a.sql
-\ir ../migrations/20261223_v329_tresor_tief2_10b.sql
+\ir ../migrations/20261223_v329_tresor_tief2_zz_cleanup.sql
 DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT n FROM before_repeat), 'a repeated load adds nothing';
   ASSERT (SELECT count(*) FROM tresor_exhibits) > 7500, 'no exhibit points to a file that does not exist';
   ASSERT (SELECT count(DISTINCT entry_id) FROM tresor_exhibits) >= 285, 'nearly every file has exhibits';
   ASSERT (SELECT count(*) FROM tresor_entries WHERE id = 'olson' AND full_text <> '') = 1, 'a released original fills an empty full text';
   ASSERT (SELECT count(*) FROM tresor_entries WHERE id = 'mkultra-rockefeller' AND full_text LIKE 'Die Rockefeller-Kommission%') = 1, 'an existing full text stays';
+  ASSERT NOT EXISTS (SELECT 1 FROM tresor_exhibits WHERE id IN ('ton-oswald-43', 'trotzki-65', 'theranos-64')), 'removed doubles stay removed';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id = 'pius' AND full_text LIKE '%ANSPRACHE VON PAPST FRANZISKUS%') = 0, 'a protected text is not stored';
 END $$;
 DELETE FROM tresor_exhibits;
 DO $$
