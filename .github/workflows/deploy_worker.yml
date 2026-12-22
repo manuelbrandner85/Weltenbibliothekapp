@@ -110,6 +110,10 @@ jobs:
           MIGRATION_TOKEN_V13: ${{ secrets.MIGRATION_TOKEN_V13 }}
           MIGRATION_TOKEN_V14: ${{ secrets.MIGRATION_TOKEN_V14 }}
           MIGRATION_TOKEN_V15: ${{ secrets.MIGRATION_TOKEN_V15 }}
+          # Telegram search bot and the weekly channel index (src/routes/telegram.js)
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_WEBHOOK_SECRET: ${{ secrets.TG_WEBHOOK_SECRET }}
+          TG_INDEX_SECRET: ${{ secrets.TG_INDEX_SECRET }}
         working-directory: workers
         run: |
           set -euo pipefail
@@ -153,6 +157,9 @@ jobs:
           else
             echo "ℹ️  LIVEKIT_API_SECRET fehlt — LiveKit-Secrets bleiben unverändert"
           fi
+          [ -n "${TELEGRAM_BOT_TOKEN:-}" ]        && set_secret "TELEGRAM_BOT_TOKEN" "$TELEGRAM_BOT_TOKEN"              || echo "ℹ️  TELEGRAM_BOT_TOKEN fehlt -- Such-Bot antwortet nicht"
+          [ -n "${TG_WEBHOOK_SECRET:-}" ]         && set_secret "TG_WEBHOOK_SECRET" "$TG_WEBHOOK_SECRET"                || echo "ℹ️  TG_WEBHOOK_SECRET fehlt"
+          [ -n "${TG_INDEX_SECRET:-}" ]           && set_secret "TG_INDEX_SECRET" "$TG_INDEX_SECRET"                    || echo "ℹ️  TG_INDEX_SECRET fehlt -- Wochen-Update des Telegram-Index aus"
           echo "✅ Secret-Deploy abgeschlossen"
 
       # HINWEIS: Der frühere Step "livekit.yaml auf VPS aktualisieren" wurde entfernt.
