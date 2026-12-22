@@ -11,8 +11,9 @@ List<dynamic> _daten(String name) {
   final text = File('$_ordner/$name').readAsStringSync();
   final start = text.indexOf(r'$j$');
   final ende = text.lastIndexOf(r'$j$');
-  expect(start, greaterThanOrEqualTo(0), reason: name);
-  expect(ende, greaterThan(start), reason: name);
+  if (start < 0 || ende <= start) {
+    throw StateError('no data block in $name');
+  }
   return jsonDecode(text.substring(start + 3, ende)) as List<dynamic>;
 }
 
