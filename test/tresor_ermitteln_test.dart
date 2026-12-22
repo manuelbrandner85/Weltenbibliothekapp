@@ -494,11 +494,22 @@ void main() {
           {'von': '', 'bis': '', 'rolle': ''},
         ],
         'bio_sources': [
-          {'titel': 'Wikipedia', 'url': 'https://de.wikipedia.org/wiki/K', 'lizenz': 'CC BY-SA 4.0'},
+          {
+            'titel': 'Wikipedia',
+            'url': 'https://de.wikipedia.org/wiki/K',
+            'lizenz': 'CC BY-SA 4.0'
+          },
           {'titel': 'Kaputt', 'url': 'http://unsicher.example'},
         ],
         'quotes': [
-          {'de': 'Fragt nicht', 'original': 'Ask not', 'sprache': 'en', 'quelle': 'Rede 1961', 'url': 'https://en.wikiquote.org/wiki/K', 'datum': '1961'},
+          {
+            'de': 'Fragt nicht',
+            'original': 'Ask not',
+            'sprache': 'en',
+            'quelle': 'Rede 1961',
+            'url': 'https://en.wikiquote.org/wiki/K',
+            'datum': '1961'
+          },
           {'de': 'Ohne Quelle', 'url': ''},
         ],
       });

@@ -517,7 +517,8 @@ class _TresorDossierScreenState extends State<TresorDossierScreen> {
                         : 'Zu dieser Person liegt im Tresor noch kein '
                             'Lebenslauf vor.'),
                 style: tresorTinteText),
-            if (d.bio.isNotEmpty && d.quellen.isEmpty &&
+            if (d.bio.isNotEmpty &&
+                d.quellen.isEmpty &&
                 d.bioQuelle.startsWith('https://'))
               TresorQuellenZeile('Lebenslauf', d.bioQuelle),
             for (final q in d.quellen)
@@ -540,8 +541,7 @@ class _TresorDossierScreenState extends State<TresorDossierScreen> {
                               style: tresorTinteKlein.copyWith(
                                   fontWeight: FontWeight.w700)),
                         ),
-                        Expanded(
-                            child: Text(r.rolle, style: tresorTinteText)),
+                        Expanded(child: Text(r.rolle, style: tresorTinteText)),
                       ]),
                 ),
             ],
