@@ -156,7 +156,12 @@ class SpiritDiary {
       'summary': tool,
       'result': {'ref': ref, 'result': result, 'note': note},
     };
-    if (noteId != null) {
+    if (noteId != null && onlyHere) {
+      // An older note may already sit in the account: remove that copy and
+      // keep the note on this phone only.
+      await _notes.delete(noteId);
+      await _notes.insert(row, onlyHere: true);
+    } else if (noteId != null) {
       await _notes.update(noteId, row);
     } else {
       // Notes to entries that never leave the phone are not uploaded either.
