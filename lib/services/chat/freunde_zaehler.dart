@@ -88,7 +88,10 @@ class CallMissedBadge {
 
 /// Missed calls that came in after [seen].
 int missedSince(List<CallLogEntry> calls, DateTime seen) =>
-    calls.where((e) => e.missed && e.when.isAfter(seen)).length;
+    calls
+        .where((e) =>
+            e.missed && e.when.isAfter(seen) && missedIsOpen(e, calls))
+        .length;
 
 /// One number for the "Freunde" tile: unread messages, open requests and
 /// missed calls together.

@@ -169,6 +169,7 @@ class _FreundeScreenState extends State<FreundeScreen>
 
   void _go(FreundeTab t) {
     if (t == _tab) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _tab = t);
     if (t == FreundeTab.anrufe) _seenCalls();
   }
@@ -675,6 +676,7 @@ class _FreundeScreenState extends State<FreundeScreen>
       if (mounted) setState(() => _people = null);
       return;
     }
+    if (!mounted) return;
     setState(() => _peopleLoading = true);
     try {
       final r = await _svc.find(q);
@@ -707,6 +709,7 @@ class _FreundeScreenState extends State<FreundeScreen>
       backgroundColor: CallInk.sheet,
       onRefresh: _load,
       child: ListView(
+        primary: false,
         padding: const EdgeInsets.only(bottom: 104),
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
