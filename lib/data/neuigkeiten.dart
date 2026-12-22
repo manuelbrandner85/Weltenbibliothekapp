@@ -11,6 +11,24 @@ const neuigkeitenJson = r'''
 {
   "updates": [
     {
+      "id": "2026-12-23-02",
+      "titel": "Telegram-Kanäle durchsuchen",
+      "items": [
+        {
+          "titel": "Alle Kanäle durchsuchen",
+          "was": "Du kannst jetzt alle Beiträge unserer Telegram-Kanäle durchsuchen, mit einem Wort oder einem Thema wie #Hochkulturen. Ein Tipp öffnet den Beitrag in Telegram.",
+          "wo": "Startseite, Unsere Telegram-Kanäle",
+          "foto": "intro_neu"
+        },
+        {
+          "titel": "Alle Kanäle mit einem Tipp",
+          "was": "Ein Knopf legt alle Kanäle der Weltenbibliothek als eigenen Ordner in deinem Telegram an. Neu in der Liste: Podcast, Info und Verzeichnis.",
+          "wo": "Startseite, Unsere Telegram-Kanäle",
+          "foto": "intro_neu"
+        }
+      ]
+    },
+    {
       "id": "2026-12-23-01",
       "titel": "Version 5.84.0",
       "items": [

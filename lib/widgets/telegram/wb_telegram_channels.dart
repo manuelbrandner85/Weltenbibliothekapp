@@ -62,7 +62,7 @@ const wbTelegramChannels = <WbTelegramChannel>[
 
 /// Telegram folder link (t.me/addlist/...): adds all channels above with
 /// one tap. Empty until the folder exists; the button stays hidden then.
-const wbTelegramOrdnerLink = '';
+const wbTelegramOrdnerLink = 'https://t.me/addlist/-hs3bNiHh0MyMzhi';
 
 /// One hit of the channel search.
 class WbTelegramTreffer {
