@@ -18,6 +18,7 @@ import 'sqlite_storage_service.dart';
 import 'push_notification_manager.dart';
 import 'unified_profile_service.dart';
 import 'account_service.dart';
+import 'tresor_heft_service.dart';
 import 'wb_gender_store.dart';
 import '../config/api_config.dart';
 
@@ -163,8 +164,12 @@ class SupabaseAuthService {
     } catch (e) {
       if (kDebugMode) debugPrint('⚠️ Push-Unsubscribe vor SignOut: $e');
     }
+    // The Tresor notebook sends what still waits while the session lives.
+    final wer = supabase.auth.currentUser?.id;
+    await TresorHeftService.instance.vorAbmelden();
     await supabase.auth.signOut();
     await _clearLocalData();
+    await TresorHeftService.instance.abmelden(wer);
   }
 
   /// Löscht alle lokalen Auth- und Profil-Caches nach Logout.

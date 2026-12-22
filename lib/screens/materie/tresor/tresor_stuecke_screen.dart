@@ -6,14 +6,16 @@ import 'dart:async';
 import 'package:weltenbibliothek/widgets/wb/wb_box_decoration.dart';
 import 'package:weltenbibliothek/widgets/wb/wb_material.dart';
 
+import '../../../data/tresor/tresor_heft.dart';
 import '../../../data/tresor/tresor_modell.dart';
 import '../../../data/tresor/tresor_stuecke.dart';
-import '../../../widgets/cinematic/wb_glass_app_bar.dart';
 import '../../../widgets/verborgen/verborgen_bausteine.dart';
 import '../../../widgets/wb/wb_world_home.dart';
 import '../../../widgets/welten/wissen_bausteine.dart';
 import 'tresor_bausteine.dart';
+import 'tresor_lupe.dart';
 import 'tresor_mappe.dart';
+import 'tresor_markier_text.dart';
 import 'tresor_mitlesen_screen.dart';
 import 'tresor_raum.dart';
 
@@ -204,6 +206,13 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
     );
   }
 
+  /// The German text of an exhibit, markable for the notebook.
+  Widget _markiert(TresorStueck s) => TresorMarkierText(s.text,
+      stil: _tinte,
+      ort: tresorOrtStueck(s.id),
+      ortTitel: '${widget.fach.titel} · ${s.titel}',
+      akte: widget.akte);
+
   Widget _papier(List<Widget> kinder) => TresorPapier(
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch, children: kinder),
@@ -233,8 +242,8 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         button: true,
         label: 'Bild vergrößern: ${s.titel}',
         child: GestureDetector(
-          onTap: () =>
-              verborgenGeh(context, TresorBildGross(s.titel, s.bildUrl)),
+          onTap: () => verborgenGeh(context,
+              TresorBildGross(s.titel, s.bildUrl, nachweis: s.bildQuelle)),
           child:
               SizedBox(height: hoehe, width: double.infinity, child: _Abzug(s)),
         ),
@@ -251,7 +260,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         Text(s.titel, style: _kopf),
         _zeit(s),
         const SizedBox(height: 6),
-        Text(s.text, style: _tinte),
+        _markiert(s),
         const SizedBox(height: 8),
         _bildnachweis(s),
       ]);
@@ -264,7 +273,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         Text(s.titel, style: _kopf),
         _zeit(s),
         const SizedBox(height: 8),
-        Text(s.text, style: _tinte),
+        _markiert(s),
         const SizedBox(height: 4),
         _quelle(s),
       ]);
@@ -293,7 +302,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         Text(s.titel, style: _kopf),
         _zeit(s),
         const SizedBox(height: 8),
-        Text(s.text, style: _tinte),
+        _markiert(s),
         if (s.hatOriginal) _sprachKnopf(s),
         if (s.original.isNotEmpty &&
             (!s.hatOriginal || _original.contains(s.id))) ...[
@@ -334,7 +343,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         padding: EdgeInsets.symmetric(vertical: 10),
         child: Divider(height: 1, color: Color(0x665C4B38)),
       ),
-      Text(original ? s.original : s.text, style: _tinte),
+      original ? Text(s.original, style: _tinte) : _markiert(s),
       if (s.hatOriginal) _sprachKnopf(s, zurueck: 'Auf Deutsch zeigen'),
       if (s.einordnung.isNotEmpty) ...[
         const SizedBox(height: 10),
@@ -356,7 +365,7 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
         ]),
         _zeit(s),
         const SizedBox(height: 8),
-        Text(s.text, style: _tinte),
+        _markiert(s),
         const SizedBox(height: 12),
         FilledButton.icon(
           onPressed: () => verborgenGeh(
@@ -423,20 +432,14 @@ class _TresorFachScreenState extends State<TresorFachScreen> {
       );
 }
 
-/// A picture on its own, to zoom into.
+/// A picture on its own, to zoom into with two fingers or a double tap.
 class TresorBildGross extends StatelessWidget {
-  const TresorBildGross(this.titel, this.url, {super.key});
+  const TresorBildGross(this.titel, this.url, {super.key, this.nachweis = ''});
   final String titel;
   final String url;
+  final String nachweis;
 
   @override
-  Widget build(BuildContext context) => WBScaffold(
-        world: WBWorld.materie,
-        appBar: WBGlassAppBar(world: WBWorld.materie, title: titel),
-        body: InteractiveViewer(
-          maxScale: 8,
-          child: SizedBox.expand(
-              child: tresorNetzBild(url, fit: BoxFit.contain, scharf: true)),
-        ),
-      );
+  Widget build(BuildContext context) =>
+      TresorLupeScreen(titel, url, nachweis: nachweis);
 }
