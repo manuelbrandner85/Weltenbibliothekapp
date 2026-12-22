@@ -603,4 +603,25 @@ DO $$ BEGIN
   ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('bnd-journalisten', 'el-masri', 'lockheed-starfighter', 'masken-affaere', 'otto-john', 'pkw-maut', 'spiegel-affaere', 'traube-lauschangriff', 'visa-ausschuss')
           AND NOT EXISTS (SELECT 1 FROM tresor_entry_people p WHERE p.entry_id = e.id)) = 0, 'every new file names people';
 END $$;
+-- BEGIN tresor-neu packs (v332 and later): load twice, nothing doubles, every file complete.
+\ir ../migrations/20261223_v332_tresor_neu_03.sql
+\ir ../migrations/20261223_v333_tresor_neu_04.sql
+\ir ../migrations/20261223_v334_tresor_neu_05.sql
+\ir ../migrations/20261223_v335_tresor_neu_06.sql
+CREATE TEMP TABLE neu2_before AS SELECT (SELECT count(*) FROM tresor_entries) AS e, (SELECT count(*) FROM tresor_exhibits) AS x;
+\ir ../migrations/20261223_v332_tresor_neu_03.sql
+\ir ../migrations/20261223_v333_tresor_neu_04.sql
+\ir ../migrations/20261223_v334_tresor_neu_05.sql
+\ir ../migrations/20261223_v335_tresor_neu_06.sql
+DO $$ BEGIN
+  ASSERT (SELECT count(*) FROM tresor_entries) = (SELECT e FROM neu2_before), 'packs: a repeated load adds no file';
+  ASSERT (SELECT count(*) FROM tresor_exhibits) = (SELECT x FROM neu2_before), 'packs: a repeated load adds no exhibit';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby')) = 30, 'packs: all new files are there';
+  ASSERT (SELECT count(*) FROM tresor_entries WHERE id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby') AND full_text = '') = 0, 'packs: every file has its full text';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby')
+          AND (SELECT count(*) FROM tresor_exhibits x WHERE x.entry_id = e.id) < 40) = 0, 'packs: every file has 40 exhibits';
+  ASSERT (SELECT count(*) FROM tresor_entries e WHERE e.id IN ('aserbaidschan-affaere', 'netzpolitik-landesverrat', 'olympia-1972', 'raf-ddr', 'ikb-sachsenlb', 'p26', 'tinner', 'cambridge-five', 'gordijewski', 'bnd-markus-r', 'mauerschuetzen', 'lkw-kartell', 'ibiza', 'stuxnet', 'ftx', 'worldcom', 'hildebrand-snb', 'bundestag-hack', 'volkszaehlung', 'vorratsdaten', 'eichmann-bnd', 'buwog', 'waldheim', 'tuna-bonds', 'parmalat', 'npd-verbot-vleute', 'harry-woerz', 'siemens-korruption', 'airbus-bestechung', 'strasser-lobby')
+          AND NOT EXISTS (SELECT 1 FROM tresor_entry_people p WHERE p.entry_id = e.id)) = 0, 'packs: every file names people';
+END $$;
+-- END tresor-neu packs
 SELECT 'tresor ok';
