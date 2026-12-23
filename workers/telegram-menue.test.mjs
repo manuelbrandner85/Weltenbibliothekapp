@@ -7,7 +7,8 @@ const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 const AUTH = { apikey: 'svc', Authorization: 'Bearer svc' };
 const ENV = { TELEGRAM_BOT_TOKEN: 'T' };
-const ZWEI_UHR = Date.UTC(2026, 11, 24, 2, 1);
+// 06:01 in Berlin (winter, UTC+1)
+const ZWEI_UHR = Date.UTC(2026, 11, 24, 5, 1);
 const VORLAGE = { chat: '@Weltenbibliothekchat', foto: 'FILEID', caption: 'Menü', entities: [],
   markup: { inline_keyboard: [[{ text: 'A', url: 'https://t.me/a' }]] }, angepinnt_id: 10 };
 
@@ -22,10 +23,12 @@ function fake(wert) {
   return calls;
 }
 
-test('due only in the first five minutes of every second hour', () => {
+test('due at 0, 6, 12 and 18 German time, also in summer', () => {
   assert.equal(istFaellig(ZWEI_UHR), true);
-  assert.equal(istFaellig(Date.UTC(2026, 11, 24, 3, 1)), false);
-  assert.equal(istFaellig(Date.UTC(2026, 11, 24, 2, 6)), false);
+  assert.equal(istFaellig(Date.UTC(2026, 11, 24, 23, 2)), true); // 00:02 Berlin
+  assert.equal(istFaellig(Date.UTC(2026, 11, 24, 6, 1)), false); // 07:01 Berlin
+  assert.equal(istFaellig(Date.UTC(2026, 11, 24, 5, 6)), false);
+  assert.equal(istFaellig(Date.UTC(2026, 6, 1, 10, 0)), true); // 12:00 summer time
 });
 
 test('posts the menu, removes only the previous copy, remembers the new one', async () => {
@@ -51,5 +54,5 @@ test('never deletes the pinned original and never posts twice in a window', asyn
 test('does nothing without a template or outside the time', async () => {
   fake(null);
   assert.equal(await telegramChatMenue(ENV, AUTH, ZWEI_UHR), 'keine Vorlage');
-  assert.equal(await telegramChatMenue(ENV, AUTH, Date.UTC(2026, 11, 24, 3, 0)), 'nicht faellig');
+  assert.equal(await telegramChatMenue(ENV, AUTH, Date.UTC(2026, 11, 24, 7, 0)), 'nicht faellig');
 });

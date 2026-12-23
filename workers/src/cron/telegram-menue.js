@@ -1,4 +1,5 @@
-// Every two hours the button menu of the Weltenbibliothek appears anew in the
+// Every six hours (0, 6, 12, 18 o'clock German time, the slot the old rules
+// post had) the button menu of the Weltenbibliothek appears anew in the
 // chat group, and the bot's previous copy is removed, so there is always
 // exactly one fresh copy at the bottom (the pinned original is never touched).
 // The template comes from the owner's PC via POST /api/telegram/menue.
@@ -7,8 +8,12 @@ import { SUPABASE_URL } from '../lib/http.js';
 const SCHLUESSEL = 'chat_menue';
 
 export function istFaellig(now) {
-  const d = new Date(now);
-  return d.getUTCHours() % 2 === 0 && d.getUTCMinutes() < 5;
+  const teile = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Berlin', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
+  }).formatToParts(new Date(now));
+  const h = Number(teile.find((t) => t.type === 'hour').value);
+  const m = Number(teile.find((t) => t.type === 'minute').value);
+  return h % 6 === 0 && m < 5;
 }
 
 async function lesen(auth) {
