@@ -230,6 +230,9 @@ class _UsersTabState extends State<_UsersTab> {
         onDelete: AppRoles.canDeleteUsers(widget.admin.role)
             ? () => _deleteUser(u)
             : null,
+        onMerge: AppRoles.canDeleteUsers(widget.admin.role)
+            ? () => _mergeUser(u)
+            : null,
         onWarn: () => _warn(u),
         onNotes: () => _showNotes(u),
         onModuleAccess: AppRoles.canBanUsers(widget.admin.role)
@@ -282,7 +285,7 @@ class _UsersTabState extends State<_UsersTab> {
                 padding: EdgeInsets.fromLTRB(12, 6, 12, 10),
                 child: Text(
                   'Oft dieselbe Person nach einer Neuinstallation oder auf einem zweiten Handy. '
-                  'Prüfe Erstelldatum und letzte Aktivität, bevor du ein Konto sperrst oder löschst.',
+                  'Prüfe Erstelldatum und letzte Aktivität, bevor du Konten zusammenführst, sperrst oder löschst.',
                   style: TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ),
@@ -312,6 +315,12 @@ class _UsersTabState extends State<_UsersTab> {
                       : null,
                   onDelete: AppRoles.canDeleteUsers(widget.admin.role)
                       ? () => _deleteUser(a)
+                      : null,
+                  onMerge: AppRoles.canDeleteUsers(widget.admin.role)
+                      ? () {
+                          Navigator.pop(ctx);
+                          _mergeUser(a);
+                        }
                       : null,
                   onWarn: () => _warn(a),
                   onNotes: () => _showNotes(a),
@@ -1193,6 +1202,33 @@ class _UsersTabState extends State<_UsersTab> {
       final errMsg = _lastAdminError();
       _snack('Zurückstufen hat nicht geklappt: $errMsg', color: Colors.red);
     }
+  }
+
+  /// Two accounts of one person become one (root admin only).
+  Future<void> _mergeUser(WorldUser u) async {
+    final kept = await showModalBottomSheet<WorldUser>(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: false,
+      enableDrag: false,
+      showDragHandle: false,
+      backgroundColor: const Color(0xFF14141C),
+      builder: (_) => Stack(children: [
+        _MergeSheet(
+          user: u,
+          all: _all,
+          accent: widget.accentBright,
+          call: WorldAdminServiceV162.mergeUsers,
+        ),
+        const Positioned(right: 6, top: 6, child: CloseButton()),
+      ]),
+    );
+    if (!mounted) return;
+    if (kept != null) {
+      _snack('Zusammengeführt. @${kept.username} hat jetzt alles.',
+          color: Colors.green);
+    }
+    _load();
   }
 
   // v98: Endgültig löschen eines Users. Nur Root-Admin. Verlangt Eingabe des

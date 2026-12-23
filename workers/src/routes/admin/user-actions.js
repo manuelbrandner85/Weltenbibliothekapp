@@ -3,6 +3,7 @@ import { checkAdminRateLimit } from '../../lib/auth.js';
 import { UUID_RE, allowed, pgValue } from '../../lib/actor.js';
 import { personId } from './user-restrictions.js';
 import { linkProfile } from '../../lib/profile-link.js';
+import { mergeProfiles } from '../../lib/profile-merge.js';
 import { readProgress } from '../../lib/module-progress.js';
 import { NO_MATCH } from '../../lib/dispatch.js';
 import { SUPABASE_URL, errorResponse, jsonResponse } from '../../lib/http.js';
@@ -37,6 +38,34 @@ export async function handleAdminUserActions(request, env, ctx, url, path, metho
           body: JSON.stringify({ status: 'approved', handled_by: caller.username, handled_at: new Date().toISOString() }),
         }).catch(() => {});
         return jsonResponse({ success: true, result: 'linked', profile_id: profileId, auth_uid: authUid });
+      }
+
+      // ── POST /api/admin/users/:oldId/merge ──────────────────
+      // Two accounts of one person become one (v378). Body: { into, reason?,
+      // commit? }. Without commit: true only a preview. Root admin only,
+      // like the final delete in the app.
+      if (method === 'POST' && /^\/api\/admin\/users\/[^/]+\/merge\/?$/.test(path)) {
+        if (caller.role !== 'root_admin') return errorResponse('Nur der Haupt-Admin darf Konten zusammenführen.', 403, 'insufficient_privilege');
+        if (!svcKey || svcKey === env.SUPABASE_ANON_KEY) return errorResponse('Zusammenführen ist gerade nicht möglich.', 503);
+        const body = await request.clone().json().catch(() => ({}));
+        const commit = body?.commit === true;
+        const reason = String(body?.reason || '').trim().slice(0, 200);
+        const from = await checkOutranks(caller, decodeURIComponent(path.split('/')[4] || ''), svcHeaders);
+        if (from.error) return errorResponse(from.error.message, from.error.status, 'merge_old');
+        const into = await checkOutranks(caller, String(body?.into || ''), svcHeaders);
+        if (into.error) return errorResponse(into.error.message, into.error.status, 'merge_new');
+        const done = await mergeProfiles(svcHeaders, {
+          oldId: from.profileId, newId: into.profileId, by: caller.username, reason, commit });
+        if (!done.ok) return errorResponse(done.text, done.status, done.result);
+        if (commit) {
+          logAudit(svcHeaders, {
+            admin_username: caller.username, action: 'user_merge', target_id: into.profileId,
+            target_username: done.data.new?.username || null,
+            details: { old_id: from.profileId, old_username: done.data.old?.username || null, reason,
+              points_total: done.data.points_total, entries: done.data.entries },
+          });
+        }
+        return jsonResponse({ success: true, ...done.data });
       }
 
       // ── GET /api/admin/users/:userId/detail ─────────────────

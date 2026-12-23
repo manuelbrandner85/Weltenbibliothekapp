@@ -76,6 +76,7 @@ part 'world_admin_dashboard/users_tab.dart';
 part 'world_admin_dashboard/chat_moderation_tab.dart';
 part 'world_admin_dashboard/system_tab.dart';
 part 'world_admin_dashboard/widgets.dart';
+part 'world_admin_dashboard/merge_sheet.dart';
 part 'world_admin_dashboard/notes_sheet.dart';
 part 'world_admin_dashboard/moderation_sheet.dart';
 part 'world_admin_dashboard/module_access_sheet.dart';

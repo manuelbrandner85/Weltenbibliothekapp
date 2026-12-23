@@ -360,6 +360,8 @@ class _UserTile extends StatelessWidget {
   final VoidCallback? onGrantXp;
   // v98: Hard-Delete -- nur Root-Admin sieht den Button.
   final VoidCallback? onDelete;
+  // Puts this account and another one of the same person together.
+  final VoidCallback? onMerge;
   // v115 Feature B/C: Verwarnen + interne Notizen.
   final VoidCallback? onWarn;
   final VoidCallback? onNotes;
@@ -390,6 +392,7 @@ class _UserTile extends StatelessWidget {
     required this.onDemote,
     this.onGrantXp,
     this.onDelete,
+    this.onMerge,
     this.onWarn,
     this.onNotes,
     this.onModuleAccess,
@@ -687,6 +690,9 @@ class _UserTile extends StatelessWidget {
                         Colors.blueGrey,
                         onTempMute!,
                       ),
+                    if (onMerge != null)
+                      _ActionBtn(Icons.people_alt_rounded, 'Zusammenführen',
+                          const Color(0xFF7FD1A5), onMerge!),
                     if (onDelete != null)
                       _ActionBtn(Icons.delete_forever_rounded, 'Löschen',
                           Colors.redAccent, onDelete!),

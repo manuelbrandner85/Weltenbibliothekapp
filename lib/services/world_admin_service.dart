@@ -955,6 +955,19 @@ extension WorldAdminServiceV162 on WorldAdminService {
     }
   }
 
+  /// Puts the account [oldId] into [newId] and removes the old one. Without
+  /// [commit] only a preview. Throws [AdminApiException] with the reason.
+  static Future<Map<String, dynamic>> mergeUsers({
+    required String oldId,
+    required String newId,
+    required bool commit,
+  }) =>
+      AdminApiClient.instance.postJson(
+        '/api/admin/users/${Uri.encodeComponent(oldId)}/merge',
+        body: {'into': newId, 'commit': commit},
+        timeout: const Duration(seconds: 75),
+      );
+
   /// v98: Sync-Endpoint. Backfillt Profile fuer auth.users und optional
   /// fuer InvisibleAuth-Sessions aus dem Client.
   static Future<Map<String, dynamic>?> syncUsers({

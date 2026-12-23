@@ -61,6 +61,7 @@ const _auditTexts = <String, String>{
   'profile_update': '{a} hat das Profil von {zd} geändert.',
   'profile_link': '{a} hat ein Konto mit {zd} verknüpft.',
   'user_hard_delete': '{a} hat das Konto von {zd} gelöscht.',
+  'user_merge': '{a} hat ein altes Konto mit dem von {zd} zusammengeführt.',
   'blacklist_remove': '{a} hat {z} wieder für die Anmeldung freigegeben.',
   'linked_accounts_query': '{a} hat verknüpfte Konten von {zd} angesehen.',
   'impersonation_view': '{a} hat die App mit den Augen von {zd} angesehen.',
