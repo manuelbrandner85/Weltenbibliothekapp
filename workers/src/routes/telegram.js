@@ -11,6 +11,7 @@ import { allowed } from '../lib/actor.js';
 import { rateLimitKey } from '../../media.mjs';
 import { alleZeilen, lies, seiteFuer, startZiel } from './telegram_stoebern.js';
 import { lesenMenue, speichern } from '../cron/telegram-menue.js';
+import { podcastDatei, podcastFolge } from './telegram_podcast.js';
 
 export const KANAL_NAMEN = {
   weltenbibliothek: 'Hauptkanal',
@@ -256,5 +257,13 @@ export async function handleTelegramRoutes(request, env, ctx, url, path, method)
   if (path === '/api/telegram/bot' && method === 'POST') return bot(request, env);
   if (path === '/api/telegram/index' && method === 'POST') return index(request, env);
   if (path === '/api/telegram/menue' && method === 'POST') return menueVorlage(request, env);
+  if (path === '/api/telegram/podcast-datei' || path === '/api/telegram/podcast-folge') {
+    const auth = request.headers.get('Authorization') || '';
+    if (!env.TG_INDEX_SECRET || !gleich(auth, `Bearer ${env.TG_INDEX_SECRET}`) || !env.SUPABASE_SERVICE_ROLE_KEY) {
+      return jsonResponse({ error: 'Nicht erlaubt.' }, 403);
+    }
+    if (path === '/api/telegram/podcast-datei' && method === 'PUT') return podcastDatei(request, env, new URL(request.url));
+    if (path === '/api/telegram/podcast-folge' && method === 'POST') return podcastFolge(request, env);
+  }
   return NO_MATCH;
 }
