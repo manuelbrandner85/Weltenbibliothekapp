@@ -21,8 +21,10 @@ void main() {
     final b = _u('2', 'A', created: '2026-11-01', seen: '2026-11-02');
     expect(staysOver(a, b), isTrue);
     expect(staysOver(b, a), isFalse);
-    expect(staysOver(_u('3', 'A', created: '2026-12-01'),
-        _u('4', 'A', created: '2026-01-01')), isTrue);
+    expect(
+        staysOver(_u('3', 'A', created: '2026-12-01'),
+            _u('4', 'A', created: '2026-01-01')),
+        isTrue);
   });
 
   test('offers the same name first, a search finds others, never itself', () {
@@ -38,9 +40,8 @@ void main() {
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
     final calls = <(String, String, bool)>[];
-    await tester.pumpWidget(MaterialApp(
-        home: adminMergePreview((
-            {required oldId, required newId, required commit}) async {
+    await tester.pumpWidget(MaterialApp(home: adminMergePreview((
+        {required oldId, required newId, required commit}) async {
       calls.add((oldId, newId, commit));
       if (oldId == '2') {
         throw AdminApiException(

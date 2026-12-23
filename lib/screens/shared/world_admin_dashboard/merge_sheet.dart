@@ -20,7 +20,8 @@ bool staysOver(WorldUser a, WorldUser b) {
 /// with a search everyone it finds. Never [user] itself.
 @visibleForTesting
 List<WorldUser> mergeChoices(WorldUser user, List<WorldUser> all, String q) {
-  String name(WorldUser u) => (u.displayName ?? u.username).trim().toLowerCase();
+  String name(WorldUser u) =>
+      (u.displayName ?? u.username).trim().toLowerCase();
   final others = all.where((u) => _mergeId(u) != _mergeId(user));
   final query = q.trim().toLowerCase();
   if (query.isEmpty) {
@@ -134,8 +135,8 @@ class _MergeSheetState extends State<_MergeSheet> {
         canPop: !_merging,
         child: SafeArea(
           child: Padding(
-            padding:
-                EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context).viewInsets.bottom),
             child: ConstrainedBox(
               constraints: BoxConstraints(
                   maxHeight: MediaQuery.of(context).size.height * 0.88),
@@ -153,7 +154,9 @@ class _MergeSheetState extends State<_MergeSheet> {
         header: true,
         child: Text(text,
             style: const TextStyle(
-                color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
+                color: Colors.white,
+                fontSize: 19,
+                fontWeight: FontWeight.w700)),
       );
 
   static const _body =
@@ -280,7 +283,8 @@ class _MergeSheetState extends State<_MergeSheet> {
               child: CircularProgressIndicator(strokeWidth: 2)),
           SizedBox(width: 12),
           Expanded(
-              child: Text('Ich sehe nach, was übernommen wird …', style: _body)),
+              child:
+                  Text('Ich sehe nach, was übernommen wird …', style: _body)),
         ]),
       if (_error != null)
         Semantics(
@@ -395,8 +399,8 @@ Widget adminMergePreview(MergeCall call) {
       user: old,
       all: [
         old,
-        user('2', 'sternenlena', '2026-12-02T10:00:00Z',
-            '2026-12-22T18:00:00Z'),
+        user(
+            '2', 'sternenlena', '2026-12-02T10:00:00Z', '2026-12-22T18:00:00Z'),
         user('3', 'tom_r', '2026-11-02T10:00:00Z', '2026-12-20T18:00:00Z',
             'Tom'),
       ],
