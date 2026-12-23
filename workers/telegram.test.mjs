@@ -27,7 +27,10 @@ test('bot commands are understood, also with the bot name', () => {
   assert.deepEqual(befehl('/suche Atlantis'), { art: 'suche', q: 'Atlantis', thema: null });
   assert.deepEqual(befehl('/suche@WeltenbibliothekSucheBot #Religion Templer'), { art: 'suche', q: 'Templer', thema: 'Religion' });
   assert.deepEqual(befehl('/themen'), { art: 'themen' });
-  assert.deepEqual(befehl('/start'), { art: 'hilfe' });
+  assert.deepEqual(befehl('/start'), { art: 'stoebern', ziel: { art: 's' } });
+  assert.deepEqual(befehl('/start k4'), { art: 'stoebern', ziel: { art: 'k', ki: 4 } });
+  assert.deepEqual(befehl('/stoebern'), { art: 'stoebern', ziel: { art: 's' } });
+  assert.deepEqual(befehl('/hilfe'), { art: 'hilfe' });
   assert.equal(befehl('Hallo zusammen'), null);
 });
 

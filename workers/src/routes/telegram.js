@@ -9,6 +9,7 @@ import { NO_MATCH } from '../lib/dispatch.js';
 import { SUPABASE_URL, jsonResponse } from '../lib/http.js';
 import { allowed } from '../lib/actor.js';
 import { rateLimitKey } from '../../media.mjs';
+import { alleZeilen, lies, seiteFuer, startZiel } from './telegram_stoebern.js';
 
 export const KANAL_NAMEN = {
   weltenbibliothek: 'Hauptkanal',
@@ -53,9 +54,12 @@ async function suche(env, q, thema, kanal, anzahl) {
 
 /** Turns '/suche atlantis' or '/suche #Hochkulturen pyramide' into a query. */
 export function befehl(text) {
-  const m = String(text ?? '').trim().match(/^\/(suche|search|themen|start|hilfe|help)(?:@\w+)?(?:\s+([\s\S]*))?$/i);
+  const m = String(text ?? '').trim().match(/^\/(suche|search|themen|start|hilfe|help|stoebern|stöbern|menu|menue)(?:@\w+)?(?:\s+([\s\S]*))?$/i);
   if (!m) return null;
   const cmd = m[1].toLowerCase();
+  if (cmd === 'start' || cmd.startsWith('st') || cmd.startsWith('menu')) {
+    return { art: 'stoebern', ziel: startZiel(cmd === 'start' ? (m[2] ?? '').trim() : '') };
+  }
   if (cmd !== 'suche' && cmd !== 'search') return { art: cmd === 'themen' ? 'themen' : 'hilfe' };
   let rest = (m[2] ?? '').trim();
   let thema = null;
@@ -91,7 +95,8 @@ export function antwortText(treffer, q, thema) {
 
 const HILFE = '📚 <b>Suche in der Weltenbibliothek</b>\n\n'
   + 'Schreib /suche und ein Stichwort, z. B. <code>/suche Atlantis</code>.\n'
-  + 'Mit Thema: <code>/suche #Religion Templer</code>\nAlle Themen: /themen';
+  + 'Mit Thema: <code>/suche #Religion Templer</code>\nAlle Themen: /themen\n\n'
+  + '🧭 Lieber mit Knöpfen stöbern? Schreib mir privat /stoebern.';
 
 async function sende(env, chatId, text, replyTo) {
   await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -104,6 +109,36 @@ async function sende(env, chatId, text, replyTo) {
   });
 }
 
+async function botApi(env, methode, body) {
+  return fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${methode}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+}
+
+/** Shows a browsing page: a new message, or the tapped one edited in place. */
+async function zeige(env, chatId, ziel, messageId) {
+  let seite;
+  try {
+    seite = seiteFuer(ziel, await alleZeilen(env));
+  } catch {
+    seite = { text: 'Das Verzeichnis lädt gerade nicht. Bitte gleich nochmal versuchen.', keyboard: [[{ text: '🏠 Start', callback_data: 's' }]] };
+  }
+  const body = {
+    chat_id: chatId, text: seite.text, parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+    reply_markup: { inline_keyboard: seite.keyboard },
+  };
+  await botApi(env, messageId ? 'editMessageText' : 'sendMessage', messageId ? { ...body, message_id: messageId } : body);
+}
+
+async function stoebernKnopf(env, cq) {
+  const ziel = lies(cq.data);
+  await botApi(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+  // Only in private chats: there the message belongs to this reader alone.
+  if (!ziel || cq.message?.chat?.type !== 'private') return;
+  if (!await allowed(env.SUCHE_LIMITER, `tgbot:${cq.from?.id}`)) return;
+  await zeige(env, cq.message.chat.id, ziel, cq.message.message_id);
+}
+
 async function bot(request, env) {
   // Telegram sends the secret we set with setWebhook; anything else is ignored.
   const secret = request.headers.get('X-Telegram-Bot-Api-Secret-Token');
@@ -111,13 +146,24 @@ async function bot(request, env) {
     return jsonResponse({ error: 'Nicht erlaubt.' }, 403);
   }
   const update = await request.json().catch(() => null);
+  if (update?.callback_query) {
+    await stoebernKnopf(env, update.callback_query);
+    return jsonResponse({ ok: true });
+  }
   const msg = update?.message;
   const b = befehl(msg?.text);
   if (!msg || !b) return jsonResponse({ ok: true });
   if (!await allowed(env.SUCHE_LIMITER, `tgbot:${msg.from?.id ?? msg.chat.id}`)) {
     return jsonResponse({ ok: true });
   }
-  if (b.art === 'hilfe') {
+  if (b.art === 'stoebern') {
+    if (msg.chat.type === 'private') {
+      await zeige(env, msg.chat.id, b.ziel, null);
+    } else {
+      const bot = env.TELEGRAM_BOT_NAME || 'WeltenbibliothekSucheBot';
+      await sende(env, msg.chat.id, `🧭 Stöbern mit Knöpfen geht im privaten Chat: <a href="https://t.me/${bot}?start=menu">hier tippen</a>`, msg.message_id);
+    }
+  } else if (b.art === 'hilfe') {
     await sende(env, msg.chat.id, HILFE, msg.message_id);
   } else if (b.art === 'themen') {
     await sende(env, msg.chat.id, `Themen: ${THEMEN.map((t) => `#${t}`).join(' ')}\n\nBeispiel: <code>/suche #Kosmos Mond</code>`, msg.message_id);
