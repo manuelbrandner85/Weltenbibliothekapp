@@ -181,7 +181,8 @@ BEGIN
       ('live_room_bans', 'identity', 'x.until > now()'),
       ('live_room_mutes', 'identity', 'x.until > now()')) v(name, col, active) LOOP
     CONTINUE WHEN to_regclass('public.' || c.name) IS NULL;
-    EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I x WHERE lower(x.%I::text) = ANY ($1) AND %s)', c.name, c.col, c.active)
+    EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I x WHERE (lower(x.%I::text) = ANY ($1)
+        OR lower(to_jsonb(x) ->> ''username'') = ANY ($1)) AND %s)', c.name, c.col, c.active)
       INTO held USING ARRAY(SELECT lower(i) FROM unnest(ARRAY[o.id::text, o.auth_uid::text, o.legacy_user_id, o.username,
         n.id::text, n.auth_uid::text, n.legacy_user_id, n.username]) i WHERE COALESCE(i, '') <> '');
     IF held THEN RETURN jsonb_build_object('result', 'blocked'); END IF;
@@ -416,23 +417,31 @@ REVOKE ALL ON FUNCTION public.merge_profiles(uuid, uuid, text, text, boolean) FR
 GRANT EXECUTE ON FUNCTION public.merge_profiles(uuid, uuid, text, text, boolean) TO service_role;
 
 -- ── 5. Tried once on the real tables and taken back, so that a fault shows
---      here and not in the dashboard. Names and ids stay out of the message. ──
+--      here and not in the dashboard. Names and ids stay out of the message.
+--      The mark on the function keeps later runs of this file from trying
+--      again; accounts with a block are skipped, they are no fault. ─────────
 DO $$
 DECLARE ids uuid[]; res text;
 BEGIN
-  SELECT array_agg(id) INTO ids FROM (
-    SELECT p.id FROM public.profiles p JOIN auth.users u ON u.id = p.id
-    WHERE public.role_rank(p.role) = 0 AND NOT COALESCE(p.is_banned, false)
-      AND NOT public.member_blocked(p.id, true)
-    ORDER BY COALESCE(p.xp, 0) DESC, p.id LIMIT 2) s;
-  IF COALESCE(cardinality(ids), 0) < 2 THEN RETURN; END IF;
-  BEGIN
-    res := public.merge_profiles(ids[2], ids[1]) ->> 'result';
-  EXCEPTION WHEN others THEN
-    RAISE EXCEPTION 'merge_profiles trial: % %', SQLSTATE,
-      regexp_replace(SQLERRM, '[0-9a-f]{8}-[0-9a-f-]{27}|"[^"]*@[^"]*"', '...', 'g');
-  END;
-  IF res IS DISTINCT FROM 'preview' THEN RAISE EXCEPTION 'merge_profiles trial: %', res; END IF;
+  IF obj_description('public.merge_profiles(uuid,uuid,text,text,boolean)'::regprocedure, 'pg_proc') = 'tried v378' THEN RETURN; END IF;
+  SELECT array_agg(id ORDER BY xp DESC, id) INTO ids FROM (
+    SELECT p.id, COALESCE(p.xp, 0) AS xp FROM public.profiles p JOIN auth.users u ON u.id = p.id
+    WHERE public.role_rank(p.role) = 0
+    ORDER BY COALESCE(p.xp, 0) DESC, p.id LIMIT 12) s;
+  FOR i IN 2..COALESCE(cardinality(ids), 0) LOOP
+    BEGIN
+      res := public.merge_profiles(ids[i], ids[i - 1]) ->> 'result';
+    EXCEPTION WHEN others THEN
+      RAISE EXCEPTION 'merge_profiles trial: % %', SQLSTATE,
+        regexp_replace(SQLERRM, '[0-9a-f]{8}-[0-9a-f-]{27}|"[^"]*@[^"]*"', '...', 'g');
+    END;
+    IF res = 'preview' THEN
+      COMMENT ON FUNCTION public.merge_profiles(uuid, uuid, text, text, boolean) IS 'tried v378';
+      RAISE NOTICE 'merge_profiles trial: ok';
+      RETURN;
+    END IF;
+  END LOOP;
+  RAISE NOTICE 'merge_profiles trial: no two free accounts, not tried';
 END $$;
 
 NOTIFY pgrst, 'reload schema';

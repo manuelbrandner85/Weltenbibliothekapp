@@ -50,7 +50,7 @@ CREATE TABLE public.tresor_marks (id int PRIMARY KEY, user_id uuid REFERENCES pu
   note text, created_at timestamptz, updated_at timestamptz);
 CREATE TABLE public.user_blocks (blocker uuid REFERENCES public.profiles(id) ON DELETE CASCADE,
   blocked uuid REFERENCES public.profiles(id) ON DELETE CASCADE, PRIMARY KEY (blocker, blocked), CHECK (blocker <> blocked));
-CREATE TABLE public.user_restrictions (user_id text, scope text, is_permanent boolean DEFAULT false, expires_at timestamptz);
+CREATE TABLE public.user_restrictions (user_id text, username text, scope text, is_permanent boolean DEFAULT false, expires_at timestamptz);
 CREATE TABLE public.live_room_bans (room_name text, identity text, until timestamptz);
 CREATE TABLE public.prediction_votes (id int PRIMARY KEY, user_id text, legacy_user_id text);
 
@@ -118,16 +118,24 @@ SELECT pg_temp.must(public.merge_profiles(:o, :l, '', '', true) ->> 'result' = '
 SELECT pg_temp.must(public.merge_profiles(gen_random_uuid(), :n) ->> 'result' = 'not_found', 'not found');
 
 -- A block for one area or one live room counts too; one that is over does not.
-INSERT INTO public.user_restrictions VALUES (:o, 'comment', false, now() + interval '1 day');
+INSERT INTO public.user_restrictions VALUES (:o, NULL, 'comment', false, now() + interval '1 day');
 SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'area block of the old account');
 UPDATE public.user_restrictions SET user_id = 'user_123_ab', is_permanent = true, expires_at = NULL;
 SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'area block by device id');
-UPDATE public.user_restrictions SET user_id = :n;
+UPDATE public.user_restrictions SET user_id = 'someone', username = 'AltName';
+SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'area block by name only');
+UPDATE public.user_restrictions SET user_id = :n, username = NULL;
 SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'area block of the new account');
 UPDATE public.user_restrictions SET is_permanent = false, expires_at = now() - interval '1 day';
 INSERT INTO public.live_room_bans VALUES ('r', 'Altname', now() + interval '1 hour');
 SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'live room ban');
+\ir ../migrations/20261223_v378_merge_accounts.sql
+SELECT pg_temp.must(obj_description('public.merge_profiles(uuid,uuid,text,text,boolean)'::regprocedure, 'pg_proc') IS NOT DISTINCT FROM NULL
+  OR (SELECT count(*) FROM public.profile_merges) = 0, 'the trial leaves nothing behind');
 DELETE FROM public.live_room_bans;
+\ir ../migrations/20261223_v378_merge_accounts.sql
+SELECT pg_temp.must(obj_description('public.merge_profiles(uuid,uuid,text,text,boolean)'::regprocedure, 'pg_proc') = 'tried v378'
+  AND (SELECT count(*) FROM public.profile_merges) = 0 AND (SELECT count(*) FROM public.profiles) = 6, 'tried once and taken back');
 -- the friend emptied the old chat; the team member blocked the old account
 UPDATE public.dm_members SET cleared_at = '2026-05-05' WHERE chat_id = '00000000-0000-0000-0000-0000000000c1' AND profile_id = :x;
 INSERT INTO public.user_blocks VALUES (:t, :o);
