@@ -10,6 +10,7 @@ import { SUPABASE_URL, jsonResponse } from '../lib/http.js';
 import { allowed } from '../lib/actor.js';
 import { rateLimitKey } from '../../media.mjs';
 import { alleZeilen, lies, seiteFuer, startZiel } from './telegram_stoebern.js';
+import { lesenMenue, speichern } from '../cron/telegram-menue.js';
 
 export const KANAL_NAMEN = {
   weltenbibliothek: 'Hauptkanal',
@@ -211,6 +212,27 @@ async function index(request, env) {
   return jsonResponse({ ok: true, gespeichert: sauberRows.length });
 }
 
+/** The owner's PC stores the chat menu template (Bearer TG_INDEX_SECRET). */
+async function menueVorlage(request, env) {
+  const auth = request.headers.get('Authorization') || '';
+  if (!env.TG_INDEX_SECRET || !gleich(auth, `Bearer ${env.TG_INDEX_SECRET}`) || !env.SUPABASE_SERVICE_ROLE_KEY) {
+    return jsonResponse({ error: 'Nicht erlaubt.' }, 403);
+  }
+  const v = await request.json().catch(() => null);
+  const ok = v && /^@\w{5,32}$/.test(v.chat) && typeof v.foto === 'string' && typeof v.caption === 'string'
+    && v.caption.length <= 1024 && Array.isArray(v.entities) && Array.isArray(v.markup?.inline_keyboard)
+    && Number.isInteger(v.angepinnt_id);
+  if (!ok) return jsonResponse({ error: 'Ungültige Vorlage.' }, 400);
+  const key = env.SUPABASE_SERVICE_ROLE_KEY;
+  const svc = { apikey: key, Authorization: `Bearer ${key}` };
+  const alt = await lesenMenue(svc).catch(() => null);
+  await speichern(svc, {
+    chat: v.chat, foto: v.foto, caption: v.caption, entities: v.entities, markup: v.markup,
+    angepinnt_id: v.angepinnt_id, zuletzt_id: alt?.zuletzt_id ?? null, zuletzt_zeit: alt?.zuletzt_zeit ?? null,
+  });
+  return jsonResponse({ ok: true });
+}
+
 export async function handleTelegramRoutes(request, env, ctx, url, path, method) {
   if (path === '/api/telegram/suche' && method === 'GET') {
     const q = sauber(url.searchParams.get('q'));
@@ -233,5 +255,6 @@ export async function handleTelegramRoutes(request, env, ctx, url, path, method)
   }
   if (path === '/api/telegram/bot' && method === 'POST') return bot(request, env);
   if (path === '/api/telegram/index' && method === 'POST') return index(request, env);
+  if (path === '/api/telegram/menue' && method === 'POST') return menueVorlage(request, env);
   return NO_MATCH;
 }

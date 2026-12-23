@@ -12,6 +12,7 @@ import { runResearchWatches } from './watch.js';
 import { enqueuePush, logAudit } from '../lib/admin-helpers.js';
 import { sendDuePlanned } from '../lib/chat-scheduled.js';
 import { SUPABASE_URL } from '../lib/http.js';
+import { telegramChatMenue } from './telegram-menue.js';
 import { DAILY_WISDOM, dispatchPushQueue, sendPushToTopic } from '../lib/push.js';
 
 // Reminds everybody who tapped "Erinnern", about ten minutes before a talk.
@@ -63,6 +64,12 @@ export async function runScheduled(event, env, ctx) {
       'apikey': serviceKey,
       'Authorization': `Bearer ${serviceKey}`,
     };
+    try {
+      const r = await telegramChatMenue(env, pushAuth);
+      if (r.startsWith('gepostet')) console.log('cron telegram-menue:', r);
+    } catch (e) {
+      console.error('cron telegram-menue failed:', e.message);
+    }
     try {
       await sendDuePlanned(pushAuth);
     } catch (e) {
