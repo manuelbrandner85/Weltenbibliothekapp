@@ -79,6 +79,8 @@ BEGIN
       IF a.n IN ('joined_at', 'completed_at', 'unlocked_at')
          OR (progress AND a.n = 'created_at') THEN
         sets := sets || format('%1$I = LEAST(s.%1$I, o.%1$I)', a.n);
+      ELSIF a.n = 'cleared_at' THEN  -- an emptied chat stays empty
+        sets := sets || format('%1$I = GREATEST(s.%1$I, o.%1$I)', a.n);
       ELSIF a.n = 'role' AND cardinality(keys) > 1 THEN
         sets := sets || format('%1$I = CASE WHEN o.%1$I IN (''leader'', ''owner'') THEN o.%1$I ELSE s.%1$I END', a.n);
       ELSIF progress AND a.t = 'boolean' THEN
@@ -145,6 +147,7 @@ DECLARE
   dropped jsonb := '[]'::jsonb;
   row_json jsonb;
   fill text;
+  held boolean;
 BEGIN
   IF session_user = 'authenticator' AND NOT public.caller_is_service() THEN
     RAISE EXCEPTION 'not allowed' USING ERRCODE = '42501';
@@ -165,6 +168,24 @@ BEGIN
      OR public.member_blocked(p_old, true) OR public.member_blocked(p_new, true) THEN
     RETURN jsonb_build_object('result', 'blocked');
   END IF;
+  -- The same for every smaller measure: a single area, one live room, a mute.
+  IF COALESCE((to_jsonb(o) ->> 'shadow_banned')::boolean, false) OR COALESCE((to_jsonb(n) ->> 'shadow_banned')::boolean, false)
+     OR COALESCE((to_jsonb(o) ->> 'muted_until')::timestamptz > now(), false)
+     OR COALESCE((to_jsonb(n) ->> 'muted_until')::timestamptz > now(), false) THEN
+    RETURN jsonb_build_object('result', 'blocked');
+  END IF;
+  FOR c IN SELECT * FROM (VALUES
+      ('user_restrictions', 'user_id', '(x.is_permanent OR x.expires_at IS NULL OR x.expires_at > now())'),
+      ('admin_bans', 'user_id', '(x.is_permanent OR x.expires_at IS NULL OR x.expires_at > now())'),
+      ('admin_mutes', 'user_id', '(x.expires_at IS NULL OR x.expires_at > now())'),
+      ('live_room_bans', 'identity', 'x.until > now()'),
+      ('live_room_mutes', 'identity', 'x.until > now()')) v(name, col, active) LOOP
+    CONTINUE WHEN to_regclass('public.' || c.name) IS NULL;
+    EXECUTE format('SELECT EXISTS (SELECT 1 FROM public.%I x WHERE lower(x.%I::text) = ANY ($1) AND %s)', c.name, c.col, c.active)
+      INTO held USING ARRAY(SELECT lower(i) FROM unnest(ARRAY[o.id::text, o.auth_uid::text, o.legacy_user_id, o.username,
+        n.id::text, n.auth_uid::text, n.legacy_user_id, n.username]) i WHERE COALESCE(i, '') <> '');
+    IF held THEN RETURN jsonb_build_object('result', 'blocked'); END IF;
+  END LOOP;
 
   new_auth := COALESCE(n.auth_uid, (SELECT u.id FROM auth.users u WHERE u.id = p_new));
   IF new_auth IS NULL THEN RETURN jsonb_build_object('result', 'no_sign_in'); END IF;
@@ -234,7 +255,10 @@ BEGIN
         ELSE
           -- Older messages are only shown from joined_at on.
           UPDATE public.dm_members m SET joined_at = LEAST(m.joined_at,
-              (SELECT min(x.joined_at) FROM public.dm_members x WHERE x.chat_id = r.id))
+              (SELECT min(x.joined_at) FROM public.dm_members x WHERE x.chat_id = r.id)),
+              -- What somebody emptied for themself stays hidden from them.
+              cleared_at = GREATEST(m.cleared_at, (SELECT max(x.cleared_at) FROM public.dm_members x
+                WHERE x.chat_id = r.id AND CASE WHEN x.profile_id = p_old THEN p_new ELSE x.profile_id END = m.profile_id))
             WHERE m.chat_id = chat;
           UPDATE public.dm_messages SET chat_id = chat WHERE chat_id = r.id;
           UPDATE public.dm_reactions SET chat_id = chat WHERE chat_id = r.id;
@@ -322,6 +346,13 @@ BEGIN
 
     IF to_regclass('public.call_favourites') IS NOT NULL THEN
       DELETE FROM public.call_favourites WHERE owner_id::text = ANY (new_ids) AND person_id::text = ANY (new_ids);
+    END IF;
+
+    -- A block of either account ends a friendship of the other one.
+    IF to_regclass('public.user_blocks') IS NOT NULL AND to_regclass('public.friendships') IS NOT NULL THEN
+      DELETE FROM public.friendships f USING public.user_blocks b
+        WHERE p_new IN (b.blocker, b.blocked) AND f.a = LEAST(b.blocker, b.blocked)
+          AND f.b = GREATEST(b.blocker, b.blocked) AND f.status IN ('accepted', 'pending');
     END IF;
 
     -- The name next to older entries.

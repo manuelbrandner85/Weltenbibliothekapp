@@ -39,7 +39,7 @@ CREATE TABLE public.dm_chats (id int PRIMARY KEY, kind text DEFAULT 'direct', pa
 -- the real table has a uuid here
 ALTER TABLE public.dm_chats ALTER COLUMN id TYPE uuid USING lpad(id::text, 32, '0')::uuid;
 CREATE TABLE public.dm_members (chat_id uuid REFERENCES public.dm_chats(id) ON DELETE CASCADE,
-  profile_id uuid REFERENCES public.profiles(id) ON DELETE CASCADE, joined_at timestamptz, PRIMARY KEY (chat_id, profile_id));
+  profile_id uuid REFERENCES public.profiles(id) ON DELETE CASCADE, joined_at timestamptz, cleared_at timestamptz, PRIMARY KEY (chat_id, profile_id));
 CREATE TABLE public.dm_messages (id int PRIMARY KEY, chat_id uuid REFERENCES public.dm_chats(id) ON DELETE CASCADE,
   profile_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL, content text);
 CREATE TABLE public.dm_reactions (message_id int, profile_id uuid, chat_id uuid REFERENCES public.dm_chats(id) ON DELETE CASCADE);
@@ -48,6 +48,10 @@ CREATE TABLE public.username_change_requests (id serial PRIMARY KEY, profile_id 
 CREATE TABLE public.admin_audit_log (id serial PRIMARY KEY, target_id text, target_username text);
 CREATE TABLE public.tresor_marks (id int PRIMARY KEY, user_id uuid REFERENCES public.profiles(id) ON DELETE CASCADE,
   note text, created_at timestamptz, updated_at timestamptz);
+CREATE TABLE public.user_blocks (blocker uuid REFERENCES public.profiles(id) ON DELETE CASCADE,
+  blocked uuid REFERENCES public.profiles(id) ON DELETE CASCADE, PRIMARY KEY (blocker, blocked), CHECK (blocker <> blocked));
+CREATE TABLE public.user_restrictions (user_id text, scope text, is_permanent boolean DEFAULT false, expires_at timestamptz);
+CREATE TABLE public.live_room_bans (room_name text, identity text, until timestamptz);
 CREATE TABLE public.prediction_votes (id int PRIMARY KEY, user_id text, legacy_user_id text);
 
 \ir ../migrations/20261223_v378_merge_accounts.sql
@@ -113,6 +117,22 @@ SELECT pg_temp.must(public.merge_profiles(:o, :z, '', '', true) ->> 'result' = '
 SELECT pg_temp.must(public.merge_profiles(:o, :l, '', '', true) ->> 'result' = 'no_sign_in', 'no sign-in');
 SELECT pg_temp.must(public.merge_profiles(gen_random_uuid(), :n) ->> 'result' = 'not_found', 'not found');
 
+-- A block for one area or one live room counts too; one that is over does not.
+INSERT INTO public.user_restrictions VALUES (:o, 'comment', false, now() + interval '1 day');
+SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'area block of the old account');
+UPDATE public.user_restrictions SET user_id = 'user_123_ab', is_permanent = true, expires_at = NULL;
+SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'area block by device id');
+UPDATE public.user_restrictions SET user_id = :n;
+SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'area block of the new account');
+UPDATE public.user_restrictions SET is_permanent = false, expires_at = now() - interval '1 day';
+INSERT INTO public.live_room_bans VALUES ('r', 'Altname', now() + interval '1 hour');
+SELECT pg_temp.must(public.merge_profiles(:o, :n, '', '', true) ->> 'result' = 'blocked', 'live room ban');
+DELETE FROM public.live_room_bans;
+-- the friend emptied the old chat; the team member blocked the old account
+UPDATE public.dm_members SET cleared_at = '2026-05-05' WHERE chat_id = '00000000-0000-0000-0000-0000000000c1' AND profile_id = :x;
+INSERT INTO public.user_blocks VALUES (:t, :o);
+INSERT INTO public.friendships VALUES (:n, :t, :n, 'accepted', now(), now());
+
 -- The preview tells the numbers and changes nothing.
 CREATE TEMP TABLE before AS SELECT md5(string_agg(p::text, '|' ORDER BY id)) AS h FROM public.profiles p;
 CREATE TEMP TABLE pre AS SELECT public.merge_profiles(:o, :n) AS j;
@@ -144,6 +164,9 @@ SELECT pg_temp.must((SELECT count(*) FROM public.bookmark_items) = 3 AND (SELECT
 SELECT pg_temp.must((SELECT count(*) = 1 AND bool_and(a = :n AND b = :x AND status = 'accepted') FROM public.friendships), 'friends');
 SELECT pg_temp.must((SELECT count(*) FROM public.dm_messages WHERE chat_id = '00000000-0000-0000-0000-0000000000c2' AND profile_id = :n) = 2, 'direct chat is one');
 SELECT pg_temp.must((SELECT bool_and(joined_at < '2026-03-01') FROM public.dm_members WHERE chat_id = '00000000-0000-0000-0000-0000000000c2'), 'old messages visible');
+SELECT pg_temp.must((SELECT cleared_at = '2026-05-05' FROM public.dm_members WHERE chat_id = '00000000-0000-0000-0000-0000000000c2' AND profile_id = :x)
+  AND (SELECT cleared_at IS NULL FROM public.dm_members WHERE chat_id = '00000000-0000-0000-0000-0000000000c2' AND profile_id = :n), 'an emptied chat stays empty');
+SELECT pg_temp.must((SELECT count(*) = 1 AND bool_and(blocker = :t AND blocked = :n) FROM public.user_blocks), 'the block moves');
 SELECT pg_temp.must((SELECT pair FROM public.dm_chats WHERE id = '00000000-0000-0000-0000-0000000000c3')
   = '10000000-0000-0000-0000-000000000002:80000000-0000-0000-0000-000000000004', 'pair of the other chat');
 SELECT pg_temp.must((SELECT count(*) = 1 AND bool_and(status = 'approved') FROM public.username_change_requests), 'name requests');
